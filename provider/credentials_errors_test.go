@@ -56,8 +56,7 @@ func TestValidateCredentialsErrorMessages(t *testing.T) {
 		credentials string
 		profile     string
 		expected    string
-		// signIn is the command offered as a remediation, or nil when none is.
-		signIn []string
+		signIn      []string // nil when no remediation is offered
 	}{
 		{
 			name:     "no credentials",

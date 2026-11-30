@@ -154,8 +154,7 @@ func validateCredentials(vars resource.PropertyMap, _ shim.ResourceConfig) error
 	return validateCredentialsWith(vars, systemAWSCLI)
 }
 
-// validateCredentialsWith validates credentials like [validateCredentials], consulting cli to decide whether to
-// offer an AWS CLI sign-in.
+// validateCredentialsWith is [validateCredentials] with the AWS CLI replaceable in tests.
 func validateCredentialsWith(vars resource.PropertyMap, cli awsCLI) error {
 	config := &awsbase.Config{
 		AccessKey: stringValue(vars, "accessKey", []string{"AWS_ACCESS_KEY_ID"}),

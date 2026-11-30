@@ -183,8 +183,6 @@ func TestMissingCredentialsErrorMessage(t *testing.T) {
 	}]`, "'''", "`"))
 }
 
-// TestMissingCredentialsRemediation checks that the provider offers to run `aws login` when the AWS CLI on PATH
-// supports it.
 func TestMissingCredentialsRemediation(t *testing.T) {
 	skipIfNotShort(t)
 	if runtime.GOOS == "windows" {
@@ -206,7 +204,6 @@ func TestMissingCredentialsRemediation(t *testing.T) {
 	p, err := pfbridge.MakeMuxedServer(context.Background(), info.Name, info, []byte("{}"))(nil)
 	require.NoError(t, err)
 
-	// Remediations are only carried by CheckConfig2, which the replay harness does not support yet.
 	resp, err := p.CheckConfig2(context.Background(), &pulumirpc.CheckConfigRequest{
 		Urn:       "urn:pulumi:dev::aws_no_creds::pulumi:providers:aws::default_6_18_2",
 		NewInputs: mustStruct(t, map[string]any{"version": "6.18.2", "region": "us-west-2"}),

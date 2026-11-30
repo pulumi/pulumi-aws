@@ -26,7 +26,7 @@ var credentialsErrorTemplates = template.Must(template.ParseFS(credentialsErrorF
 var credentialsErrors = []struct {
 	markers  []string
 	template string
-	// signIn is the AWS CLI sign-in that the message recommends, if any.
+	// signIn is the sign-in that the message recommends, if any.
 	signIn *awsSignInCommand
 }{
 	// Normally it'd query sts.REGION.amazonaws.com
@@ -75,8 +75,7 @@ func (d credentialsErrorData) ProfileFlag() string {
 	}
 }
 
-// credentialsFailure turns the diagnostics of a failed credentials validation into an actionable failure. When the
-// message recommends an AWS CLI sign-in that this machine can run, the failure also offers it as a remediation.
+// credentialsFailure adds the sign-in that the message recommends as a remediation, if this machine can run it.
 func credentialsFailure(
 	ctx context.Context, formattedDiag string, config *awsbase.Config, cli awsCLI,
 ) tfbridge.CheckFailureErrorElement {
@@ -91,7 +90,7 @@ func credentialsFailure(
 }
 
 // credentialsFailureReason turns the diagnostics of a failed credentials validation into an actionable message,
-// and returns the AWS CLI sign-in that the message recommends, if any.
+// along with the sign-in it recommends, if any.
 func credentialsFailureReason(formattedDiag string, config *awsbase.Config) (string, *awsSignInCommand) {
 	for _, e := range credentialsErrors {
 		if !slices.ContainsFunc(e.markers, func(m string) bool { return strings.Contains(formattedDiag, m) }) {

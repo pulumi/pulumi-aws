@@ -19,8 +19,7 @@ const (
 	tooOldForLogin = "aws-cli/2.31.0 Python/3.13.7 Linux/6.8.0 exe/x86_64\n"
 )
 
-// fakeAWSCLI is an AWS CLI whose `aws --version` prints version, or fails with err, on a machine whose environment
-// is env.
+// env holds alternating environment variable names and values.
 func fakeAWSCLI(version string, err error, env ...string) awsCLI {
 	vars := map[string]string{}
 	for i := 0; i+1 < len(env); i += 2 {
@@ -32,7 +31,6 @@ func fakeAWSCLI(version string, err error, env ...string) awsCLI {
 	}
 }
 
-// signInRemediation is the remediation that runs command.
 func signInRemediation(command ...string) tfbridge.CommandRemediation {
 	return tfbridge.CommandRemediation{
 		Description: "Sign in to AWS",
@@ -213,8 +211,6 @@ func TestSignInRemediationSettings(t *testing.T) {
 	}
 }
 
-// resetAWSCLIVersionCache makes the next credentials check run `aws --version` again, for a test that changes which
-// AWS CLI is on PATH.
 func resetAWSCLIVersionCache(t *testing.T) {
 	systemAWSCLIVersion = cachedAWSCLIVersion()
 	t.Cleanup(func() { systemAWSCLIVersion = cachedAWSCLIVersion() })
