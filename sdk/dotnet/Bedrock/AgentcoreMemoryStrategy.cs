@@ -359,6 +359,7 @@ namespace Pulumi.Aws.Bedrock
         /// ARN of the IAM role that the memory service assumes to perform operations.
         /// </summary>
         [Output("memoryExecutionRoleArn")]
+        [Obsolete(@"memory_execution_role_arn is deprecated. Use MemoryExecutionRoleArn on the aws.bedrock.AgentcoreMemory resource instead.")]
         public Output<string?> MemoryExecutionRoleArn { get; private set; } = null!;
 
         /// <summary>
@@ -395,6 +396,7 @@ namespace Pulumi.Aws.Bedrock
         /// Set of namespace identifiers where this strategy applies. Exactly one of `Namespaces` or `NamespaceTemplates` must be configured, except for `CUSTOM` strategies using `SELF_MANAGED` configuration, where neither can be configured. The API treats this as a legacy parameter; prefer `NamespaceTemplates`. Since the API mirrors the two fields, switching an existing configuration from `Namespaces` to `NamespaceTemplates` with the same value is an in-place no-op.
         /// </summary>
         [Output("namespaces")]
+        [Obsolete(@"namespaces is deprecated. Use NamespaceTemplates instead.")]
         public Output<ImmutableArray<string>> Namespaces { get; private set; } = null!;
 
         /// <summary>
@@ -482,6 +484,7 @@ namespace Pulumi.Aws.Bedrock
         /// ARN of the IAM role that the memory service assumes to perform operations.
         /// </summary>
         [Input("memoryExecutionRoleArn")]
+        [Obsolete(@"memory_execution_role_arn is deprecated. Use MemoryExecutionRoleArn on the aws.bedrock.AgentcoreMemory resource instead.")]
         public Input<string>? MemoryExecutionRoleArn { get; set; }
 
         /// <summary>
@@ -574,6 +577,7 @@ namespace Pulumi.Aws.Bedrock
         /// ARN of the IAM role that the memory service assumes to perform operations.
         /// </summary>
         [Input("memoryExecutionRoleArn")]
+        [Obsolete(@"memory_execution_role_arn is deprecated. Use MemoryExecutionRoleArn on the aws.bedrock.AgentcoreMemory resource instead.")]
         public Input<string>? MemoryExecutionRoleArn { get; set; }
 
         /// <summary>

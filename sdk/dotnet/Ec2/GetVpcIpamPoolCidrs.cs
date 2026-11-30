@@ -85,15 +85,15 @@ namespace Pulumi.Aws.Ec2
         ///         IpamPoolId = "ipam-pool-123",
         ///     });
         /// 
-        ///     var mycidrs = .Where(cidr =&gt; cidr.State == "provisioned").Select(cidr =&gt; 
-        ///     {
+        ///     var mycidrs = .Where(cidr =&gt; {
+        ///         return cidr.State == "provisioned";
+        ///     }).Select(cidr =&gt; {
         ///         return cidr.Cidr;
         ///     }).ToList();
         /// 
         ///     var pls = new Aws.Ec2.ManagedPrefixList("pls", new()
         ///     {
-        ///         Entries = mycidrs.Select(entry =&gt; 
-        ///         {
+        ///         Entries = mycidrs.Select(entry =&gt; {
         ///             return new Aws.Ec2.Inputs.ManagedPrefixListEntryArgs
         ///             {
         ///                 Cidr = entry,
@@ -185,15 +185,15 @@ namespace Pulumi.Aws.Ec2
         ///         IpamPoolId = "ipam-pool-123",
         ///     });
         /// 
-        ///     var mycidrs = .Where(cidr =&gt; cidr.State == "provisioned").Select(cidr =&gt; 
-        ///     {
+        ///     var mycidrs = .Where(cidr =&gt; {
+        ///         return cidr.State == "provisioned";
+        ///     }).Select(cidr =&gt; {
         ///         return cidr.Cidr;
         ///     }).ToList();
         /// 
         ///     var pls = new Aws.Ec2.ManagedPrefixList("pls", new()
         ///     {
-        ///         Entries = mycidrs.Select(entry =&gt; 
-        ///         {
+        ///         Entries = mycidrs.Select(entry =&gt; {
         ///             return new Aws.Ec2.Inputs.ManagedPrefixListEntryArgs
         ///             {
         ///                 Cidr = entry,
@@ -285,15 +285,15 @@ namespace Pulumi.Aws.Ec2
         ///         IpamPoolId = "ipam-pool-123",
         ///     });
         /// 
-        ///     var mycidrs = .Where(cidr =&gt; cidr.State == "provisioned").Select(cidr =&gt; 
-        ///     {
+        ///     var mycidrs = .Where(cidr =&gt; {
+        ///         return cidr.State == "provisioned";
+        ///     }).Select(cidr =&gt; {
         ///         return cidr.Cidr;
         ///     }).ToList();
         /// 
         ///     var pls = new Aws.Ec2.ManagedPrefixList("pls", new()
         ///     {
-        ///         Entries = mycidrs.Select(entry =&gt; 
-        ///         {
+        ///         Entries = mycidrs.Select(entry =&gt; {
         ///             return new Aws.Ec2.Inputs.ManagedPrefixListEntryArgs
         ///             {
         ///                 Cidr = entry,

@@ -31,12 +31,14 @@ namespace Pulumi.Aws.Ecr
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["imageDigests"] = .Where(img =&gt; img.ImageDigest != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageDigests"] = .Where(img =&gt; {
+        ///             return img.ImageDigest != null;
+        ///         }).Select(img =&gt; {
         ///             return img.ImageDigest;
         ///         }).ToList(),
-        ///         ["imageTags"] = .Where(img =&gt; img.ImageTag != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageTags"] = .Where(img =&gt; {
+        ///             return img.ImageTag != null;
+        ///         }).Select(img =&gt; {
         ///             return img.ImageTag;
         ///         }).ToList(),
         ///     };
@@ -66,12 +68,14 @@ namespace Pulumi.Aws.Ecr
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["imageDigests"] = .Where(img =&gt; img.ImageDigest != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageDigests"] = .Where(img =&gt; {
+        ///             return img.ImageDigest != null;
+        ///         }).Select(img =&gt; {
         ///             return img.ImageDigest;
         ///         }).ToList(),
-        ///         ["imageTags"] = .Where(img =&gt; img.ImageTag != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageTags"] = .Where(img =&gt; {
+        ///             return img.ImageTag != null;
+        ///         }).Select(img =&gt; {
         ///             return img.ImageTag;
         ///         }).ToList(),
         ///     };
@@ -101,12 +105,14 @@ namespace Pulumi.Aws.Ecr
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["imageDigests"] = .Where(img =&gt; img.ImageDigest != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageDigests"] = .Where(img =&gt; {
+        ///             return img.ImageDigest != null;
+        ///         }).Select(img =&gt; {
         ///             return img.ImageDigest;
         ///         }).ToList(),
-        ///         ["imageTags"] = .Where(img =&gt; img.ImageTag != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageTags"] = .Where(img =&gt; {
+        ///             return img.ImageTag != null;
+        ///         }).Select(img =&gt; {
         ///             return img.ImageTag;
         ///         }).ToList(),
         ///     };

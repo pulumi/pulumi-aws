@@ -186,7 +186,7 @@ import javax.annotation.Nullable;
  *             .name("mylambda")
  *             .role(role.arn())
  *             .handler("lambda.lambda_handler")
- *             .runtime("python3.12")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
  *             .sourceCodeHash(StdFunctions.filebase64sha256(Filebase64sha256Args.builder()
  *                 .input("lambda.zip")
  *                 .build()).result())

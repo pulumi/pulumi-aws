@@ -346,7 +346,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(subnetId.value())
      *             .build());
      * 
@@ -397,7 +397,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(subnetId.value())
      *             .build());
      * 
@@ -448,7 +448,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(subnetId.value())
      *             .build());
      * 
@@ -499,7 +499,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(subnetId.value())
      *             .build());
      * 
@@ -550,7 +550,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(subnetId.value())
      *             .build());
      * 
@@ -599,7 +599,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(network.outputs().SubnetId())
      *             .tags(Map.of("Name", "HelloWorld"))
      *             .build());
@@ -649,7 +649,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(network.outputs().SubnetId())
      *             .tags(Map.of("Name", "HelloWorld"))
      *             .build());
@@ -699,7 +699,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(network.outputs().SubnetId())
      *             .tags(Map.of("Name", "HelloWorld"))
      *             .build());
@@ -749,7 +749,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(network.outputs().SubnetId())
      *             .tags(Map.of("Name", "HelloWorld"))
      *             .build());
@@ -799,7 +799,7 @@ public final class CloudformationFunctions {
      * 
      *         var web = new Instance("web", InstanceArgs.builder()
      *             .ami("ami-abb07bcb")
-     *             .instanceType("t2.micro")
+     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
      *             .subnetId(network.outputs().SubnetId())
      *             .tags(Map.of("Name", "HelloWorld"))
      *             .build());

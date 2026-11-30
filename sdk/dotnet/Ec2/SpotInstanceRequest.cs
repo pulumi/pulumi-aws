@@ -255,6 +255,7 @@ namespace Pulumi.Aws.Ec2
         /// Customize network interfaces to be attached at instance boot time. See Network Interfaces below for more details.
         /// </summary>
         [Output("networkInterfaces")]
+        [Obsolete(@"network_interface is deprecated. To specify the primary network interface, use PrimaryNetworkInterface instead. To attach additional network interfaces, use the aws.ec2.NetworkInterfaceAttachment resource.")]
         public Output<ImmutableArray<Outputs.SpotInstanceRequestNetworkInterface>> NetworkInterfaces { get; private set; } = null!;
 
         [Output("outpostArn")]

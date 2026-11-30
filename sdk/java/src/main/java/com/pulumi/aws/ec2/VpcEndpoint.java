@@ -432,7 +432,7 @@ import javax.annotation.Nullable;
  *         var ptfeServiceRecord = new Record("ptfeServiceRecord", RecordArgs.builder()
  *             .zoneId(internal.zoneId())
  *             .name(String.format("ptfe.%s", internal.name()))
- *             .type("CNAME")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
  *             .ttl(300)
  *             .records(ptfeService.dnsEntries().applyValue(_dnsEntries -> _dnsEntries.get(0).dns_name()))
  *             .build());

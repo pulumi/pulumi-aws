@@ -89,7 +89,7 @@ import javax.annotation.Nullable;
  *                 .zoneId(example.cloudfrontZoneId())
  *                 .build())
  *             .name(example.domainName())
- *             .type("A")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
  *             .zoneId(exampleAwsRoute53Zone.get("id"))
  *             .build());
  * 
@@ -143,7 +143,7 @@ import javax.annotation.Nullable;
  *                 .zoneId(example.regionalZoneId())
  *                 .build())
  *             .name(example.domainName())
- *             .type("A")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
  *             .zoneId(exampleAwsRoute53Zone.get("id"))
  *             .build());
  * 

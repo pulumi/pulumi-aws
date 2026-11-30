@@ -16,6 +16,7 @@ namespace Pulumi.Aws.S3.Inputs
         /// Display name of the owner.
         /// </summary>
         [Input("displayName")]
+        [Obsolete(@"display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.")]
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>

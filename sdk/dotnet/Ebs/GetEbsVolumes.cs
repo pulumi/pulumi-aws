@@ -59,11 +59,9 @@ namespace Pulumi.Aws.Ebs
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["availabilityZoneToVolumeId"] = (exampleGetVolume).Values.ToDictionary(item =&gt; {
-        ///             var s = item.Value;
+        ///         ["availabilityZoneToVolumeId"] = (exampleGetVolume).Values.ToDictionary(s =&gt; {
         ///             return s.Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        ///         }, item =&gt; {
-        ///             var s = item.Value;
+        ///         }, s =&gt; {
         ///             return s.AvailabilityZone;
         ///         }),
         ///     };
@@ -121,11 +119,9 @@ namespace Pulumi.Aws.Ebs
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["availabilityZoneToVolumeId"] = (exampleGetVolume).Values.ToDictionary(item =&gt; {
-        ///             var s = item.Value;
+        ///         ["availabilityZoneToVolumeId"] = (exampleGetVolume).Values.ToDictionary(s =&gt; {
         ///             return s.Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        ///         }, item =&gt; {
-        ///             var s = item.Value;
+        ///         }, s =&gt; {
         ///             return s.AvailabilityZone;
         ///         }),
         ///     };
@@ -183,11 +179,9 @@ namespace Pulumi.Aws.Ebs
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["availabilityZoneToVolumeId"] = (exampleGetVolume).Values.ToDictionary(item =&gt; {
-        ///             var s = item.Value;
+        ///         ["availabilityZoneToVolumeId"] = (exampleGetVolume).Values.ToDictionary(s =&gt; {
         ///             return s.Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        ///         }, item =&gt; {
-        ///             var s = item.Value;
+        ///         }, s =&gt; {
         ///             return s.AvailabilityZone;
         ///         }),
         ///     };

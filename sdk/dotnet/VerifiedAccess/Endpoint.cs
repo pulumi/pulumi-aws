@@ -31,8 +31,7 @@ namespace Pulumi.Aws.VerifiedAccess
     ///             LoadBalancerArn = exampleAwsLb.Arn,
     ///             Port = 443,
     ///             Protocol = "https",
-    ///             SubnetIds = .Select(subnet =&gt; 
-    ///             {
+    ///             SubnetIds = .Select(subnet =&gt; {
     ///                 return subnet.Id;
     ///             }).ToList(),
     ///         },
@@ -110,8 +109,7 @@ namespace Pulumi.Aws.VerifiedAccess
     ///             },
     ///             Cidr = test[0].CidrBlock,
     ///             Protocol = "tcp",
-    ///             SubnetIds = .Select(subnet =&gt; 
-    ///             {
+    ///             SubnetIds = .Select(subnet =&gt; {
     ///                 return subnet.Id;
     ///             }).ToList(),
     ///         },

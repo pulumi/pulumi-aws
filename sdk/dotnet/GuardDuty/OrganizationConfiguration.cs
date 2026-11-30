@@ -83,6 +83,7 @@ namespace Pulumi.Aws.GuardDuty
         /// Configuration for the collected datasources. See `Datasources` below. [Deprecated](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-feature-object-api-changes-march2023.html) in favor of `aws.guardduty.OrganizationConfigurationFeature` resources.
         /// </summary>
         [Output("datasources")]
+        [Obsolete(@"datasources is deprecated. Use ""aws.guardduty.OrganizationConfigurationFeature"" resources instead.")]
         public Output<Outputs.OrganizationConfigurationDatasources> Datasources { get; private set; } = null!;
 
         /// <summary>
@@ -155,6 +156,7 @@ namespace Pulumi.Aws.GuardDuty
         /// Configuration for the collected datasources. See `Datasources` below. [Deprecated](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-feature-object-api-changes-march2023.html) in favor of `aws.guardduty.OrganizationConfigurationFeature` resources.
         /// </summary>
         [Input("datasources")]
+        [Obsolete(@"datasources is deprecated. Use ""aws.guardduty.OrganizationConfigurationFeature"" resources instead.")]
         public Input<Inputs.OrganizationConfigurationDatasourcesArgs>? Datasources { get; set; }
 
         /// <summary>
@@ -189,6 +191,7 @@ namespace Pulumi.Aws.GuardDuty
         /// Configuration for the collected datasources. See `Datasources` below. [Deprecated](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-feature-object-api-changes-march2023.html) in favor of `aws.guardduty.OrganizationConfigurationFeature` resources.
         /// </summary>
         [Input("datasources")]
+        [Obsolete(@"datasources is deprecated. Use ""aws.guardduty.OrganizationConfigurationFeature"" resources instead.")]
         public Input<Inputs.OrganizationConfigurationDatasourcesGetArgs>? Datasources { get; set; }
 
         /// <summary>

@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  *             new Record("exampleAmazonsesDkimRecord-" + i, RecordArgs.builder()
  *                 .zoneId("ABCDEFGHIJ123")
  *                 .name(exampleDomainDkim.dkimTokens().applyValue(_dkimTokens -> String.format("%s._domainkey", _dkimTokens[range.value()])))
- *                 .type("CNAME")
+ *                 .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
  *                 .ttl(600)
  *                 .records(exampleDomainDkim.dkimTokens().applyValue(_dkimTokens -> String.format("%s.dkim.amazonses.com", _dkimTokens[range.value()])))
  *                 .build());

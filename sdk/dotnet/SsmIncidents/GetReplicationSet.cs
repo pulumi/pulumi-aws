@@ -155,6 +155,7 @@ namespace Pulumi.Aws.SsmIncidents
         /// <summary>
         /// (**Deprecated**) The replication set's Regions. Use `Regions` instead.
         /// </summary>
+        [Obsolete(@"region is deprecated. Use regions instead.")]
         public readonly ImmutableArray<Outputs.GetReplicationSetRegionResult> Region;
         /// <summary>
         /// The replication set's Regions.
@@ -195,7 +196,9 @@ namespace Pulumi.Aws.SsmIncidents
             DeletionProtected = deletionProtected;
             Id = id;
             LastModifiedBy = lastModifiedBy;
+#pragma warning disable CS0618
             Region = region;
+#pragma warning restore CS0618
             Regions = regions;
             Status = status;
             Tags = tags;

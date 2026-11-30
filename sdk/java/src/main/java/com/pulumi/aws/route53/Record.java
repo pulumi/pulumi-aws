@@ -56,7 +56,7 @@ import javax.annotation.Nullable;
  *         var www = new Record("www", RecordArgs.builder()
  *             .zoneId(primary.get("zoneId"))
  *             .name("www.example.com")
- *             .type("A")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
  *             .ttl(300)
  *             .records(lb.get("publicIp"))
  *             .build());
@@ -99,7 +99,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .zoneId(primary.get("zoneId"))
  *             .name("www")
- *             .type("CNAME")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
  *             .ttl(5)
  *             .setIdentifier("dev")
  *             .records("dev.example.com")
@@ -111,7 +111,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .zoneId(primary.get("zoneId"))
  *             .name("www")
- *             .type("CNAME")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
  *             .ttl(5)
  *             .setIdentifier("live")
  *             .records("live.example.com")
@@ -157,7 +157,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .zoneId(primary.get("zoneId"))
  *             .name("www.example.com")
- *             .type("CNAME")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
  *             .ttl(300)
  *             .setIdentifier("dev")
  *             .records("dev.example.com")
@@ -221,7 +221,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .zoneId(primary.get("zoneId"))
  *             .name("example.com")
- *             .type("A")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
  *             .build());
  * 
  *     }
@@ -270,7 +270,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .zoneId(primary.get("zoneId"))
  *             .name("example.com")
- *             .type("A")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
  *             .build());
  * 
  *     }
@@ -314,7 +314,7 @@ import javax.annotation.Nullable;
  *             .allowOverwrite(true)
  *             .name("test.example.com")
  *             .ttl(172800)
- *             .type("NS")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.NS)
  *             .zoneId(example.zoneId())
  *             .records(            
  *                 example.nameServers().applyValue(_nameServers -> _nameServers.get(0)),

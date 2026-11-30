@@ -72,7 +72,7 @@ namespace Pulumi.Aws.SecretsManager
         ///         ["example"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = exampleAwsSecretsmanagerSecretVersion.SecretString,
-        ///         }).Apply(invoke =&gt; invoke.Result?.Key1),
+        ///         }).Apply(invoke =&gt; invoke.Result["key1"]),
         ///     };
         /// });
         /// ```
@@ -141,7 +141,7 @@ namespace Pulumi.Aws.SecretsManager
         ///         ["example"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = exampleAwsSecretsmanagerSecretVersion.SecretString,
-        ///         }).Apply(invoke =&gt; invoke.Result?.Key1),
+        ///         }).Apply(invoke =&gt; invoke.Result["key1"]),
         ///     };
         /// });
         /// ```
@@ -210,7 +210,7 @@ namespace Pulumi.Aws.SecretsManager
         ///         ["example"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = exampleAwsSecretsmanagerSecretVersion.SecretString,
-        ///         }).Apply(invoke =&gt; invoke.Result?.Key1),
+        ///         }).Apply(invoke =&gt; invoke.Result["key1"]),
         ///     };
         /// });
         /// ```
@@ -291,6 +291,7 @@ namespace Pulumi.Aws.SecretsManager
         /// <summary>
         /// (**Deprecated**) ARN of the secret. Use `SecretArn` instead.
         /// </summary>
+        [Obsolete(@"arn is deprecated. Use SecretArn instead.")]
         public readonly string Arn;
         /// <summary>
         /// Created date of the secret in UTC.
@@ -348,7 +349,9 @@ namespace Pulumi.Aws.SecretsManager
 
             ImmutableArray<string> versionStages)
         {
+#pragma warning disable CS0618
             Arn = arn;
+#pragma warning restore CS0618
             CreatedDate = createdDate;
             Id = id;
             Region = region;

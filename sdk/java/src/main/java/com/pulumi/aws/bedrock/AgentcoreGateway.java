@@ -195,7 +195,7 @@ import javax.annotation.Nullable;
  *             .name("gateway-interceptor")
  *             .role(lambda.get("arn"))
  *             .handler("index.handler")
- *             .runtime("python3.12")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
  *             .build());
  * 
  *         var example = new AgentcoreGateway("example", AgentcoreGatewayArgs.builder()

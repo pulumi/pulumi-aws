@@ -75,6 +75,7 @@ namespace Pulumi.Aws.SecurityLake
         /// (**Deprecated**) The subscriber endpoint to which exception messages are posted.
         /// </summary>
         [Output("endpointId")]
+        [Obsolete(@"Use SubscriberEndpoint instead")]
         public Output<string> EndpointId { get; private set; } = null!;
 
         /// <summary>
@@ -177,6 +178,7 @@ namespace Pulumi.Aws.SecurityLake
         /// (**Deprecated**) The subscriber endpoint to which exception messages are posted.
         /// </summary>
         [Input("endpointId")]
+        [Obsolete(@"Use SubscriberEndpoint instead")]
         public Input<string>? EndpointId { get; set; }
 
         /// <summary>

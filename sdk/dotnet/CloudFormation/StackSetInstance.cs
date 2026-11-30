@@ -206,6 +206,7 @@ namespace Pulumi.Aws.CloudFormation
         /// Target AWS Region to create a Stack based on the StackSet. Defaults to current region. Use `StackSetInstanceRegion` instead.
         /// </summary>
         [Output("region")]
+        [Obsolete(@"region is deprecated. Use StackSetInstanceRegion instead.")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
@@ -324,6 +325,7 @@ namespace Pulumi.Aws.CloudFormation
         /// Target AWS Region to create a Stack based on the StackSet. Defaults to current region. Use `StackSetInstanceRegion` instead.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use StackSetInstanceRegion instead.")]
         public Input<string>? Region { get; set; }
 
         /// <summary>
@@ -398,6 +400,7 @@ namespace Pulumi.Aws.CloudFormation
         /// Target AWS Region to create a Stack based on the StackSet. Defaults to current region. Use `StackSetInstanceRegion` instead.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use StackSetInstanceRegion instead.")]
         public Input<string>? Region { get; set; }
 
         /// <summary>

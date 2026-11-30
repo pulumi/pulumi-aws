@@ -143,7 +143,7 @@ import javax.annotation.Nullable;
  * 
  *         var samplePlacementGroup = new PlacementGroup("samplePlacementGroup", PlacementGroupArgs.builder()
  *             .name("sample")
- *             .strategy("cluster")
+ *             .strategy(com.pulumi.aws.ec2_PlacementStrategy.enums.PlacementStrategy.Cluster)
  *             .build());
  * 
  *         var sampleComputeEnvironment = new ComputeEnvironment("sampleComputeEnvironment", ComputeEnvironmentArgs.builder()

@@ -69,6 +69,7 @@ namespace Pulumi.Aws.Pinpoint
         /// Content and settings for a message template that can be used in messages that are sent through the email channel. See below.
         /// </summary>
         [Output("emailTemplates")]
+        [Obsolete(@"email_template is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<ImmutableArray<Outputs.EmailTemplateEmailTemplate>> EmailTemplates { get; private set; } = null!;
 
         /// <summary>
@@ -93,6 +94,7 @@ namespace Pulumi.Aws.Pinpoint
         /// Name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.
         /// </summary>
         [Output("templateName")]
+        [Obsolete(@"template_name is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<string> TemplateName { get; private set; } = null!;
 
 
@@ -176,6 +178,7 @@ namespace Pulumi.Aws.Pinpoint
         /// Name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.
         /// </summary>
         [Input("templateName", required: true)]
+        [Obsolete(@"template_name is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string> TemplateName { get; set; } = null!;
 
         public EmailTemplateArgs()
@@ -239,6 +242,7 @@ namespace Pulumi.Aws.Pinpoint
         /// Name of the message template. A template name must start with an alphanumeric character and can contain a maximum of 128 characters. The characters can be alphanumeric characters, underscores (_), or hyphens (-). Template names are case sensitive.
         /// </summary>
         [Input("templateName")]
+        [Obsolete(@"template_name is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? TemplateName { get; set; }
 
         public EmailTemplateState()

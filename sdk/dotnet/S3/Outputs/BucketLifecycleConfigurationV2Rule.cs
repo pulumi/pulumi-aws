@@ -40,6 +40,7 @@ namespace Pulumi.Aws.S3.Outputs
         /// <summary>
         /// Prefix identifying one or more objects to which the rule applies. Use `Filter` instead, as this has been deprecated by Amazon S3.
         /// </summary>
+        [Obsolete(@"Specify a prefix using 'filter' instead")]
         public readonly string? Prefix;
         /// <summary>
         /// Whether the rule is currently being applied. Valid values: `Enabled` or `Disabled`.
@@ -76,7 +77,9 @@ namespace Pulumi.Aws.S3.Outputs
             Id = id;
             NoncurrentVersionExpiration = noncurrentVersionExpiration;
             NoncurrentVersionTransitions = noncurrentVersionTransitions;
+#pragma warning disable CS0618
             Prefix = prefix;
+#pragma warning restore CS0618
             Status = status;
             Transitions = transitions;
         }

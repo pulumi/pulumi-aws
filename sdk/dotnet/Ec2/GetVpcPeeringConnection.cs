@@ -343,6 +343,7 @@ namespace Pulumi.Aws.Ec2
         /// <summary>
         /// (**Deprecated**) Region of the requester VPC. Use `RequesterRegion` instead.
         /// </summary>
+        [Obsolete(@"region is deprecated. Use RequesterRegion instead.")]
         public readonly string Region;
         /// <summary>
         /// Configuration block that describes [VPC Peering Connection](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html) options set for the requester VPC. The map contains `AllowRemoteVpcDnsResolution`, which is whether a local VPC can resolve public DNS hostnames to private IP addresses when queried from instances in a peer VPC.
@@ -409,7 +410,9 @@ namespace Pulumi.Aws.Ec2
             PeerOwnerId = peerOwnerId;
             PeerRegion = peerRegion;
             PeerVpcId = peerVpcId;
+#pragma warning disable CS0618
             Region = region;
+#pragma warning restore CS0618
             Requester = requester;
             RequesterRegion = requesterRegion;
             Status = status;

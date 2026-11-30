@@ -64,6 +64,9 @@ namespace Pulumi.Aws.WorkSpacesWeb
     ///         {
     ///             { "Name", "example-portal" },
     ///         },
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "10m", update: "10m", delete: "10m"),
     ///     });
     /// 
     /// });
