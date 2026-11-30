@@ -111,12 +111,17 @@ var extraTypes = map[string]schema.ComplexTypeSpec{
 			{Value: "GroupStandbyCapacity"},
 			{Value: "GroupTerminatingInstances"},
 			{Value: "GroupTerminatingCapacity"},
+			{Value: "GroupTerminatingRetainedInstances"},
+			{Value: "GroupTerminatingRetainedCapacity"},
 			{Value: "GroupTotalInstances"},
 			{Value: "GroupTotalCapacity"},
+			{Value: "WarmPoolMinSize"},
 			{Value: "WarmPoolDesiredCapacity"},
 			{Value: "WarmPoolWarmedCapacity"},
 			{Value: "WarmPoolPendingCapacity"},
+			{Value: "WarmPoolPendingRetainedCapacity"},
 			{Value: "WarmPoolTerminatingCapacity"},
+			{Value: "WarmPoolTerminatingRetainedCapacity"},
 			{Value: "WarmPoolTotalCapacity"},
 			{Value: "GroupAndWarmPoolDesiredCapacity"},
 			{Value: "GroupAndWarmPoolTotalCapacity"},
@@ -736,6 +741,13 @@ var extraTypes = map[string]schema.ComplexTypeSpec{
 						},
 					},
 					Description: "The tag status of the image. Either 'tagged', 'untagged', or 'any'.",
+				},
+				"tagPatternList": {
+					TypeSpec: schema.TypeSpec{
+						Type:  "array",
+						Items: &schema.TypeSpec{Type: "string"},
+					},
+					Description: "A list of image tag patterns on which to take action.",
 				},
 				"tagPrefixList": {
 					TypeSpec: schema.TypeSpec{

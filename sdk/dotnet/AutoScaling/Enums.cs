@@ -31,12 +31,17 @@ namespace Pulumi.Aws.AutoScaling
         public static Metric GroupStandbyCapacity { get; } = new Metric("GroupStandbyCapacity");
         public static Metric GroupTerminatingInstances { get; } = new Metric("GroupTerminatingInstances");
         public static Metric GroupTerminatingCapacity { get; } = new Metric("GroupTerminatingCapacity");
+        public static Metric GroupTerminatingRetainedInstances { get; } = new Metric("GroupTerminatingRetainedInstances");
+        public static Metric GroupTerminatingRetainedCapacity { get; } = new Metric("GroupTerminatingRetainedCapacity");
         public static Metric GroupTotalInstances { get; } = new Metric("GroupTotalInstances");
         public static Metric GroupTotalCapacity { get; } = new Metric("GroupTotalCapacity");
+        public static Metric WarmPoolMinSize { get; } = new Metric("WarmPoolMinSize");
         public static Metric WarmPoolDesiredCapacity { get; } = new Metric("WarmPoolDesiredCapacity");
         public static Metric WarmPoolWarmedCapacity { get; } = new Metric("WarmPoolWarmedCapacity");
         public static Metric WarmPoolPendingCapacity { get; } = new Metric("WarmPoolPendingCapacity");
+        public static Metric WarmPoolPendingRetainedCapacity { get; } = new Metric("WarmPoolPendingRetainedCapacity");
         public static Metric WarmPoolTerminatingCapacity { get; } = new Metric("WarmPoolTerminatingCapacity");
+        public static Metric WarmPoolTerminatingRetainedCapacity { get; } = new Metric("WarmPoolTerminatingRetainedCapacity");
         public static Metric WarmPoolTotalCapacity { get; } = new Metric("WarmPoolTotalCapacity");
         public static Metric GroupAndWarmPoolDesiredCapacity { get; } = new Metric("GroupAndWarmPoolDesiredCapacity");
         public static Metric GroupAndWarmPoolTotalCapacity { get; } = new Metric("GroupAndWarmPoolTotalCapacity");

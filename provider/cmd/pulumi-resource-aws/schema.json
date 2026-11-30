@@ -22768,10 +22768,19 @@
                     "value": "GroupTerminatingCapacity"
                 },
                 {
+                    "value": "GroupTerminatingRetainedInstances"
+                },
+                {
+                    "value": "GroupTerminatingRetainedCapacity"
+                },
+                {
                     "value": "GroupTotalInstances"
                 },
                 {
                     "value": "GroupTotalCapacity"
+                },
+                {
+                    "value": "WarmPoolMinSize"
                 },
                 {
                     "value": "WarmPoolDesiredCapacity"
@@ -22783,7 +22792,13 @@
                     "value": "WarmPoolPendingCapacity"
                 },
                 {
+                    "value": "WarmPoolPendingRetainedCapacity"
+                },
+                {
                     "value": "WarmPoolTerminatingCapacity"
+                },
+                {
+                    "value": "WarmPoolTerminatingRetainedCapacity"
                 },
                 {
                     "value": "WarmPoolTotalCapacity"
@@ -93317,6 +93332,13 @@
                 "storageClass": {
                     "type": "string",
                     "description": "The image storage class to select. Required when 'countType' is 'sinceImageTransitioned' (must be 'archive'). For 'imageCountMoreThan', 'sinceImagePushed', and 'sinceImagePulled', the only supported value is 'standard'. If omitted, ECR uses 'standard'."
+                },
+                "tagPatternList": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "A list of image tag patterns on which to take action."
                 },
                 "tagPrefixList": {
                     "type": "array",

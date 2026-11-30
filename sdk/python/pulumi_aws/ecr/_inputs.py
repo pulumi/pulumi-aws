@@ -254,6 +254,10 @@ class LifecyclePolicySelectionArgsDict(TypedDict):
     """
     The image storage class to select. Required when 'countType' is 'sinceImageTransitioned' (must be 'archive'). For 'imageCountMoreThan', 'sinceImagePushed', and 'sinceImagePulled', the only supported value is 'standard'. If omitted, ECR uses 'standard'.
     """
+    tag_pattern_list: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    A list of image tag patterns on which to take action.
+    """
     tag_prefix_list: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     A list of image tag prefixes on which to take action.
@@ -267,6 +271,7 @@ class LifecyclePolicySelectionArgs:
                  tag_status: pulumi.Input[Union[_builtins.str, 'LifecyclePolicyTagStatus']],
                  count_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_class: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag_pattern_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tag_prefix_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Represents selection criteria for an ECR lifecycle policy rule.
@@ -276,6 +281,7 @@ class LifecyclePolicySelectionArgs:
         :param pulumi.Input[Union[_builtins.str, 'LifecyclePolicyTagStatus']] tag_status: The tag status of the image. Either 'tagged', 'untagged', or 'any'.
         :param pulumi.Input[_builtins.str] count_unit: The unit of time for count types based on image age. Required when 'countType' is 'sinceImagePushed', 'sinceImagePulled', or 'sinceImageTransitioned'. The only supported value is 'days'.
         :param pulumi.Input[_builtins.str] storage_class: The image storage class to select. Required when 'countType' is 'sinceImageTransitioned' (must be 'archive'). For 'imageCountMoreThan', 'sinceImagePushed', and 'sinceImagePulled', the only supported value is 'standard'. If omitted, ECR uses 'standard'.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tag_pattern_list: A list of image tag patterns on which to take action.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tag_prefix_list: A list of image tag prefixes on which to take action.
         """
         pulumi.set(__self__, "count_number", count_number)
@@ -285,6 +291,8 @@ class LifecyclePolicySelectionArgs:
             pulumi.set(__self__, "count_unit", count_unit)
         if storage_class is not None:
             pulumi.set(__self__, "storage_class", storage_class)
+        if tag_pattern_list is not None:
+            pulumi.set(__self__, "tag_pattern_list", tag_pattern_list)
         if tag_prefix_list is not None:
             pulumi.set(__self__, "tag_prefix_list", tag_prefix_list)
 
@@ -347,6 +355,18 @@ class LifecyclePolicySelectionArgs:
     @storage_class.setter
     def storage_class(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "storage_class", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagPatternList")
+    def tag_pattern_list(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A list of image tag patterns on which to take action.
+        """
+        return pulumi.get(self, "tag_pattern_list")
+
+    @tag_pattern_list.setter
+    def tag_pattern_list(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tag_pattern_list", value)
 
     @_builtins.property
     @pulumi.getter(name="tagPrefixList")

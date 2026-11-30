@@ -14,26 +14,31 @@ import (
 type Metric string
 
 const (
-	MetricGroupMinSize                    = Metric("GroupMinSize")
-	MetricGroupMaxSize                    = Metric("GroupMaxSize")
-	MetricGroupDesiredCapacity            = Metric("GroupDesiredCapacity")
-	MetricGroupInServiceInstances         = Metric("GroupInServiceInstances")
-	MetricGroupInServiceCapacity          = Metric("GroupInServiceCapacity")
-	MetricGroupPendingInstances           = Metric("GroupPendingInstances")
-	MetricGroupPendingCapacity            = Metric("GroupPendingCapacity")
-	MetricGroupStandbyInstances           = Metric("GroupStandbyInstances")
-	MetricGroupStandbyCapacity            = Metric("GroupStandbyCapacity")
-	MetricGroupTerminatingInstances       = Metric("GroupTerminatingInstances")
-	MetricGroupTerminatingCapacity        = Metric("GroupTerminatingCapacity")
-	MetricGroupTotalInstances             = Metric("GroupTotalInstances")
-	MetricGroupTotalCapacity              = Metric("GroupTotalCapacity")
-	MetricWarmPoolDesiredCapacity         = Metric("WarmPoolDesiredCapacity")
-	MetricWarmPoolWarmedCapacity          = Metric("WarmPoolWarmedCapacity")
-	MetricWarmPoolPendingCapacity         = Metric("WarmPoolPendingCapacity")
-	MetricWarmPoolTerminatingCapacity     = Metric("WarmPoolTerminatingCapacity")
-	MetricWarmPoolTotalCapacity           = Metric("WarmPoolTotalCapacity")
-	MetricGroupAndWarmPoolDesiredCapacity = Metric("GroupAndWarmPoolDesiredCapacity")
-	MetricGroupAndWarmPoolTotalCapacity   = Metric("GroupAndWarmPoolTotalCapacity")
+	MetricGroupMinSize                        = Metric("GroupMinSize")
+	MetricGroupMaxSize                        = Metric("GroupMaxSize")
+	MetricGroupDesiredCapacity                = Metric("GroupDesiredCapacity")
+	MetricGroupInServiceInstances             = Metric("GroupInServiceInstances")
+	MetricGroupInServiceCapacity              = Metric("GroupInServiceCapacity")
+	MetricGroupPendingInstances               = Metric("GroupPendingInstances")
+	MetricGroupPendingCapacity                = Metric("GroupPendingCapacity")
+	MetricGroupStandbyInstances               = Metric("GroupStandbyInstances")
+	MetricGroupStandbyCapacity                = Metric("GroupStandbyCapacity")
+	MetricGroupTerminatingInstances           = Metric("GroupTerminatingInstances")
+	MetricGroupTerminatingCapacity            = Metric("GroupTerminatingCapacity")
+	MetricGroupTerminatingRetainedInstances   = Metric("GroupTerminatingRetainedInstances")
+	MetricGroupTerminatingRetainedCapacity    = Metric("GroupTerminatingRetainedCapacity")
+	MetricGroupTotalInstances                 = Metric("GroupTotalInstances")
+	MetricGroupTotalCapacity                  = Metric("GroupTotalCapacity")
+	MetricWarmPoolMinSize                     = Metric("WarmPoolMinSize")
+	MetricWarmPoolDesiredCapacity             = Metric("WarmPoolDesiredCapacity")
+	MetricWarmPoolWarmedCapacity              = Metric("WarmPoolWarmedCapacity")
+	MetricWarmPoolPendingCapacity             = Metric("WarmPoolPendingCapacity")
+	MetricWarmPoolPendingRetainedCapacity     = Metric("WarmPoolPendingRetainedCapacity")
+	MetricWarmPoolTerminatingCapacity         = Metric("WarmPoolTerminatingCapacity")
+	MetricWarmPoolTerminatingRetainedCapacity = Metric("WarmPoolTerminatingRetainedCapacity")
+	MetricWarmPoolTotalCapacity               = Metric("WarmPoolTotalCapacity")
+	MetricGroupAndWarmPoolDesiredCapacity     = Metric("GroupAndWarmPoolDesiredCapacity")
+	MetricGroupAndWarmPoolTotalCapacity       = Metric("GroupAndWarmPoolTotalCapacity")
 )
 
 func (Metric) ElementType() reflect.Type {
@@ -169,12 +174,17 @@ func (o MetricPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulum
 //	MetricGroupStandbyCapacity
 //	MetricGroupTerminatingInstances
 //	MetricGroupTerminatingCapacity
+//	MetricGroupTerminatingRetainedInstances
+//	MetricGroupTerminatingRetainedCapacity
 //	MetricGroupTotalInstances
 //	MetricGroupTotalCapacity
+//	MetricWarmPoolMinSize
 //	MetricWarmPoolDesiredCapacity
 //	MetricWarmPoolWarmedCapacity
 //	MetricWarmPoolPendingCapacity
+//	MetricWarmPoolPendingRetainedCapacity
 //	MetricWarmPoolTerminatingCapacity
+//	MetricWarmPoolTerminatingRetainedCapacity
 //	MetricWarmPoolTotalCapacity
 //	MetricGroupAndWarmPoolDesiredCapacity
 //	MetricGroupAndWarmPoolTotalCapacity

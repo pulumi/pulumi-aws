@@ -44436,6 +44436,10 @@ export namespace ecr {
          */
         storageClass?: pulumi.Input<string | undefined>;
         /**
+         * A list of image tag patterns on which to take action.
+         */
+        tagPatternList?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
          * A list of image tag prefixes on which to take action.
          */
         tagPrefixList?: pulumi.Input<pulumi.Input<string>[] | undefined>;
