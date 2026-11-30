@@ -86,6 +86,21 @@ public final class LifecyclePolicySelectionArgs extends com.pulumi.resources.Res
     }
 
     /**
+     * A list of image tag patterns on which to take action.
+     * 
+     */
+    @Import(name="tagPatternList")
+    private @Nullable Output<List<String>> tagPatternList;
+
+    /**
+     * @return A list of image tag patterns on which to take action.
+     * 
+     */
+    public Optional<Output<List<String>>> tagPatternList() {
+        return Optional.ofNullable(this.tagPatternList);
+    }
+
+    /**
      * A list of image tag prefixes on which to take action.
      * 
      */
@@ -122,6 +137,7 @@ public final class LifecyclePolicySelectionArgs extends com.pulumi.resources.Res
         this.countType = $.countType;
         this.countUnit = $.countUnit;
         this.storageClass = $.storageClass;
+        this.tagPatternList = $.tagPatternList;
         this.tagPrefixList = $.tagPrefixList;
         this.tagStatus = $.tagStatus;
     }
@@ -246,6 +262,37 @@ public final class LifecyclePolicySelectionArgs extends com.pulumi.resources.Res
          */
         public Builder storageClass(String storageClass) {
             return storageClass(Output.of(storageClass));
+        }
+
+        /**
+         * @param tagPatternList A list of image tag patterns on which to take action.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tagPatternList(@Nullable Output<List<String>> tagPatternList) {
+            $.tagPatternList = tagPatternList;
+            return this;
+        }
+
+        /**
+         * @param tagPatternList A list of image tag patterns on which to take action.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tagPatternList(List<String> tagPatternList) {
+            return tagPatternList(Output.of(tagPatternList));
+        }
+
+        /**
+         * @param tagPatternList A list of image tag patterns on which to take action.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tagPatternList(String... tagPatternList) {
+            return tagPatternList(List.of(tagPatternList));
         }
 
         /**

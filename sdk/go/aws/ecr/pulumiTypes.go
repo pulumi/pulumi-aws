@@ -352,6 +352,8 @@ type LifecyclePolicySelection struct {
 	CountUnit *string `pulumi:"countUnit"`
 	// The image storage class to select. Required when 'countType' is 'sinceImageTransitioned' (must be 'archive'). For 'imageCountMoreThan', 'sinceImagePushed', and 'sinceImagePulled', the only supported value is 'standard'. If omitted, ECR uses 'standard'.
 	StorageClass *string `pulumi:"storageClass"`
+	// A list of image tag patterns on which to take action.
+	TagPatternList []string `pulumi:"tagPatternList"`
 	// A list of image tag prefixes on which to take action.
 	TagPrefixList []string `pulumi:"tagPrefixList"`
 	// The tag status of the image. Either 'tagged', 'untagged', or 'any'.
@@ -379,6 +381,8 @@ type LifecyclePolicySelectionArgs struct {
 	CountUnit pulumi.StringPtrInput `pulumi:"countUnit"`
 	// The image storage class to select. Required when 'countType' is 'sinceImageTransitioned' (must be 'archive'). For 'imageCountMoreThan', 'sinceImagePushed', and 'sinceImagePulled', the only supported value is 'standard'. If omitted, ECR uses 'standard'.
 	StorageClass pulumi.StringPtrInput `pulumi:"storageClass"`
+	// A list of image tag patterns on which to take action.
+	TagPatternList pulumi.StringArrayInput `pulumi:"tagPatternList"`
 	// A list of image tag prefixes on which to take action.
 	TagPrefixList pulumi.StringArrayInput `pulumi:"tagPrefixList"`
 	// The tag status of the image. Either 'tagged', 'untagged', or 'any'.
@@ -430,6 +434,11 @@ func (o LifecyclePolicySelectionOutput) CountUnit() pulumi.StringPtrOutput {
 // The image storage class to select. Required when 'countType' is 'sinceImageTransitioned' (must be 'archive'). For 'imageCountMoreThan', 'sinceImagePushed', and 'sinceImagePulled', the only supported value is 'standard'. If omitted, ECR uses 'standard'.
 func (o LifecyclePolicySelectionOutput) StorageClass() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LifecyclePolicySelection) *string { return v.StorageClass }).(pulumi.StringPtrOutput)
+}
+
+// A list of image tag patterns on which to take action.
+func (o LifecyclePolicySelectionOutput) TagPatternList() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LifecyclePolicySelection) []string { return v.TagPatternList }).(pulumi.StringArrayOutput)
 }
 
 // A list of image tag prefixes on which to take action.

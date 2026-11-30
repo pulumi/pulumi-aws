@@ -39,6 +39,18 @@ namespace Pulumi.Aws.Ecr.Inputs
         [Input("storageClass")]
         public Input<string>? StorageClass { get; set; }
 
+        [Input("tagPatternList")]
+        private InputList<string>? _tagPatternList;
+
+        /// <summary>
+        /// A list of image tag patterns on which to take action.
+        /// </summary>
+        public InputList<string> TagPatternList
+        {
+            get => _tagPatternList ?? (_tagPatternList = new InputList<string>());
+            set => _tagPatternList = value;
+        }
+
         [Input("tagPrefixList")]
         private InputList<string>? _tagPrefixList;
 
