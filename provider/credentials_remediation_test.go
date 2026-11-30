@@ -3,9 +3,12 @@ package provider
 import (
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
 	"testing"
 
 	awsbase "github.com/hashicorp/aws-sdk-go-base/v2"
+	"github.com/mitchellh/go-homedir"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -31,12 +34,13 @@ func fakeAWSCLI(version string, err error, env ...string) awsCLI {
 	}
 }
 
-func signInRemediation(command ...string) tfbridge.CommandRemediation {
-	return tfbridge.CommandRemediation{
-		Description: "Sign in to AWS",
-		Command:     command,
-		Env:         map[string]string{"AWS_CLI_AGENT_TOOLKIT_HINT_DISABLED": "true"},
+// configFile is the expected AWS_CONFIG_FILE, or empty when the command should not set it.
+func signInRemediation(configFile string, command ...string) tfbridge.CommandRemediation {
+	env := map[string]string{"AWS_CLI_AGENT_TOOLKIT_HINT_DISABLED": "true"}
+	if configFile != "" {
+		env["AWS_CONFIG_FILE"] = configFile
 	}
+	return tfbridge.CommandRemediation{Description: "Sign in to AWS", Command: command, Env: env}
 }
 
 func TestParseAWSCLIVersion(t *testing.T) {
@@ -148,7 +152,7 @@ func TestSignInRemediation(t *testing.T) {
 				return
 			}
 			require.True(t, ok)
-			assert.Equal(t, signInRemediation(tt.command...), r)
+			assert.Equal(t, signInRemediation("", tt.command...), r)
 		})
 	}
 }
@@ -205,8 +209,56 @@ func TestSignInRemediationSettings(t *testing.T) {
 			var failure tfbridge.CheckFailureError
 			require.ErrorAs(t, err, &failure)
 			require.Len(t, failure.Failures, 1)
-			require.Equal(t, []tfbridge.CommandRemediation{signInRemediation(tt.command...)},
+			require.Equal(t, []tfbridge.CommandRemediation{signInRemediation(configPath, tt.command...)},
 				failure.Failures[0].Remediations, failure.Failures[0].Reason)
+		})
+	}
+}
+
+func TestSignInRemediationConfigFile(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	cwd, err := os.Getwd()
+	require.NoError(t, err)
+	custom, other := filepath.Join(dir, "custom"), filepath.Join(dir, "other")
+	defaultFile, err := homedir.Expand("~/.aws/config")
+	require.NoError(t, err)
+
+	tests := []struct {
+		name       string
+		files      []string
+		cli        awsCLI
+		offered    bool
+		configFile string
+	}{
+		{"default", []string{defaultFile}, fakeAWSCLI(supportedAWSCLI, nil), true, ""},
+		{
+			"from the environment", []string{custom},
+			fakeAWSCLI(supportedAWSCLI, nil, "AWS_CONFIG_FILE", custom), true, "",
+		},
+		{"custom", []string{custom}, fakeAWSCLI(supportedAWSCLI, nil), true, custom},
+		{
+			"custom overrides the environment", []string{custom},
+			fakeAWSCLI(supportedAWSCLI, nil, "AWS_CONFIG_FILE", other), true, custom,
+		},
+		{
+			"default overrides the environment", []string{defaultFile},
+			fakeAWSCLI(supportedAWSCLI, nil, "AWS_CONFIG_FILE", other), true, defaultFile,
+		},
+		{
+			"relative", []string{"custom"}, fakeAWSCLI(supportedAWSCLI, nil), true,
+			filepath.Join(cwd, "custom"),
+		},
+		{"several", []string{custom, other}, fakeAWSCLI(supportedAWSCLI, nil), false, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			config := &awsbase.Config{Profile: "corp", SharedConfigFiles: tt.files}
+			r, ok := awsSSOLogin.remediation(t.Context(), tt.cli, config)
+			require.Equal(t, tt.offered, ok)
+			if ok {
+				assert.Equal(t, signInRemediation(tt.configFile, "aws", "sso", "login", "--profile", "corp"), r)
+			}
 		})
 	}
 }

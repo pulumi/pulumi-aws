@@ -157,7 +157,7 @@ func TestValidateCredentialsErrorMessages(t *testing.T) {
 			if tt.signIn == nil {
 				require.Empty(t, failure.Failures[0].Remediations)
 			} else {
-				require.Equal(t, []tfbridge.CommandRemediation{signInRemediation(tt.signIn...)},
+				require.Equal(t, []tfbridge.CommandRemediation{signInRemediation(configPath, tt.signIn...)},
 					failure.Failures[0].Remediations)
 			}
 		})

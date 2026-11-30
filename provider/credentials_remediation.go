@@ -5,12 +5,14 @@ import (
 	"log"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/blang/semver"
 	awsbase "github.com/hashicorp/aws-sdk-go-base/v2"
+	"github.com/mitchellh/go-homedir"
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 )
@@ -90,6 +92,18 @@ func (c *awsSignInCommand) remediation(
 		return tfbridge.CommandRemediation{}, false
 	}
 
+	// `aws login` otherwise follows a successful sign-in with an offer to set up AI coding agents.
+	env := map[string]string{"AWS_CLI_AGENT_TOOLKIT_HINT_DISABLED": "true"}
+	configFile, ok := configFileOverride(cli, config)
+	if !ok {
+		log.Printf("[DEBUG] pulumi-aws: not offering `aws %s`: the AWS CLI cannot use the shared config files %q",
+			strings.Join(c.args, " "), config.SharedConfigFiles)
+		return tfbridge.CommandRemediation{}, false
+	}
+	if configFile != "" {
+		env["AWS_CONFIG_FILE"] = configFile
+	}
+
 	command := append([]string{awsCLIProgram}, c.args...)
 	if config.Profile != "" {
 		command = append(command, "--profile", config.Profile)
@@ -103,7 +117,29 @@ func (c *awsSignInCommand) remediation(
 	return tfbridge.CommandRemediation{
 		Description: "Sign in to AWS",
 		Command:     command,
-		// `aws login` otherwise follows a successful sign-in with an offer to set up AI coding agents.
-		Env: map[string]string{"AWS_CLI_AGENT_TOOLKIT_HINT_DISABLED": "true"},
+		Env:         env,
 	}, true
+}
+
+// configFileOverride returns the AWS_CONFIG_FILE that makes the AWS CLI use the same shared config file as the
+// provider, or "" if it already does. The AWS CLI takes a single file, so it returns false when there are several.
+func configFileOverride(cli awsCLI, config *awsbase.Config) (string, bool) {
+	switch len(config.SharedConfigFiles) {
+	case 0:
+		return "", true
+	case 1:
+	default:
+		return "", false
+	}
+
+	cliFile := cli.getenv("AWS_CONFIG_FILE")
+	if cliFile == "" {
+		cliFile = "~/.aws/config"
+	}
+	if cliFile, err := homedir.Expand(cliFile); err == nil && cliFile == config.SharedConfigFiles[0] {
+		return "", true
+	}
+	// The command may not run in the provider's working directory.
+	file, err := filepath.Abs(config.SharedConfigFiles[0])
+	return file, err == nil
 }
