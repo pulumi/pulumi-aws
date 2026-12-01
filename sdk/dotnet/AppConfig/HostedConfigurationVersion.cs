@@ -155,8 +155,7 @@ namespace Pulumi.Aws.AppConfig
     ///                     {
     ///                         Input = new[]
     ///                         {
-    ///                             .Select(userId =&gt; 
-    ///                             {
+    ///                             .Select(userId =&gt; {
     ///                                 return 
     ///                                 {
     ///                                     { "enabled", true },

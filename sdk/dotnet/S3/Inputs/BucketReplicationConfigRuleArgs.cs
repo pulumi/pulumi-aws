@@ -46,6 +46,7 @@ namespace Pulumi.Aws.S3.Inputs
         /// Object key name prefix identifying one or more objects to which the rule applies. Must be less than or equal to 1024 characters in length. Defaults to an empty string (`""`) if `Filter` is not specified.
         /// </summary>
         [Input("prefix")]
+        [Obsolete(@"prefix is deprecated. Use filter instead.")]
         public Input<string>? Prefix { get; set; }
 
         /// <summary>

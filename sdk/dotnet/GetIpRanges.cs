@@ -175,6 +175,7 @@ namespace Pulumi.Aws
     public sealed class GetIpRangesArgs : global::Pulumi.InvokeArgs
     {
         [Input("id")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public string? Id { get; set; }
 
         [Input("regions")]
@@ -225,6 +226,7 @@ namespace Pulumi.Aws
     public sealed class GetIpRangesInvokeArgs : global::Pulumi.InvokeArgs
     {
         [Input("id")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Input<string>? Id { get; set; }
 
         [Input("regions")]
@@ -284,6 +286,7 @@ namespace Pulumi.Aws
         /// Publication time of the IP ranges (e.g., `2016-08-03-23-46-05`).
         /// </summary>
         public readonly string CreateDate;
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public readonly string Id;
         /// <summary>
         /// Lexically ordered list of IPv6 CIDR blocks.
@@ -318,7 +321,9 @@ namespace Pulumi.Aws
         {
             CidrBlocks = cidrBlocks;
             CreateDate = createDate;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             Ipv6CidrBlocks = ipv6CidrBlocks;
             Regions = regions;
             Services = services;

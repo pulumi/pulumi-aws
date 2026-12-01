@@ -103,6 +103,7 @@ namespace Pulumi.Aws.ServiceQuotas
         /// AWS Region to which the quota increases apply. Use `aws.getRegion` instead.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use aws.getRegion instead.")]
         public string? Region { get; set; }
 
         public GetTemplatesArgs()
@@ -123,6 +124,7 @@ namespace Pulumi.Aws.ServiceQuotas
         /// AWS Region to which the quota increases apply. Use `aws.getRegion` instead.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use aws.getRegion instead.")]
         public Input<string>? Region { get; set; }
 
         public GetTemplatesInvokeArgs()
@@ -140,6 +142,7 @@ namespace Pulumi.Aws.ServiceQuotas
         /// <summary>
         /// AWS Region to which the template applies.
         /// </summary>
+        [Obsolete(@"region is deprecated. Use aws.getRegion instead.")]
         public readonly string? Region;
         /// <summary>
         /// A list of quota increase templates for specified region. See `Templates`.
@@ -158,7 +161,9 @@ namespace Pulumi.Aws.ServiceQuotas
         {
             AwsRegion = awsRegion;
             Id = id;
+#pragma warning disable CS0618
             Region = region;
+#pragma warning restore CS0618
             Templates = templates;
         }
     }

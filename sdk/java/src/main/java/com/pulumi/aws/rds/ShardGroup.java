@@ -52,7 +52,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var example = new Cluster("example", ClusterArgs.builder()
  *             .clusterIdentifier("example-limitless-cluster")
- *             .engine("aurora-postgresql")
+ *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.AuroraPostgresql)
  *             .engineVersion("16.6-limitless")
  *             .engineMode("")
  *             .storageType("aurora-iopt1")

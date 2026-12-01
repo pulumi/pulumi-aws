@@ -16,6 +16,7 @@ namespace Pulumi.Aws.DynamoDB.Outputs
         /// <summary>
         /// Name of the hash key in the index; must be defined as an attribute in the resource. Mutually exclusive with `KeySchema`. Use `KeySchema` instead.
         /// </summary>
+        [Obsolete(@"hash_key is deprecated. Use KeySchema instead.")]
         public readonly string? HashKey;
         /// <summary>
         /// Configuration block(s) for the key schema. Mutually exclusive with `HashKey` and `RangeKey`. Required if `HashKey` is not specified. Supports multi-attribute keys for the [Multi-Attribute Keys design pattern](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.html). See below.
@@ -40,6 +41,7 @@ namespace Pulumi.Aws.DynamoDB.Outputs
         /// <summary>
         /// Name of the range key; must be defined as an attribute in the resource. Mutually exclusive with `KeySchema`. Use `KeySchema` instead.
         /// </summary>
+        [Obsolete(@"range_key is deprecated. Use KeySchema instead.")]
         public readonly string? RangeKey;
         /// <summary>
         /// Number of read units for this index. Must be set if BillingMode is set to PROVISIONED.
@@ -76,13 +78,17 @@ namespace Pulumi.Aws.DynamoDB.Outputs
 
             int? writeCapacity)
         {
+#pragma warning disable CS0618
             HashKey = hashKey;
+#pragma warning restore CS0618
             KeySchemas = keySchemas;
             Name = name;
             NonKeyAttributes = nonKeyAttributes;
             OnDemandThroughput = onDemandThroughput;
             ProjectionType = projectionType;
+#pragma warning disable CS0618
             RangeKey = rangeKey;
+#pragma warning restore CS0618
             ReadCapacity = readCapacity;
             WarmThroughput = warmThroughput;
             WriteCapacity = writeCapacity;

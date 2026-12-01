@@ -170,7 +170,7 @@ import javax.annotation.Nullable;
  *             .dbName("test")
  *             .engine("mysql")
  *             .engineVersion("5.7")
- *             .instanceClass("db.t3.micro")
+ *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T3_Micro)
  *             .username("foo")
  *             .password("foobarbaz")
  *             .parameterGroupName("default.mysql5.7")

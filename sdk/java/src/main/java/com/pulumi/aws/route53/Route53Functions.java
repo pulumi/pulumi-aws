@@ -6175,7 +6175,7 @@ public final class Route53Functions {
      *         var www = new Record("www", RecordArgs.builder()
      *             .zoneId(selected.zoneId())
      *             .name(String.format("www.%s", selected.name()))
-     *             .type("A")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
      *             .ttl(300)
      *             .records("10.0.0.1")
      *             .build());
@@ -6267,7 +6267,7 @@ public final class Route53Functions {
      *         var www = new Record("www", RecordArgs.builder()
      *             .zoneId(selected.zoneId())
      *             .name(String.format("www.%s", selected.name()))
-     *             .type("A")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
      *             .ttl(300)
      *             .records("10.0.0.1")
      *             .build());
@@ -6359,7 +6359,7 @@ public final class Route53Functions {
      *         var www = new Record("www", RecordArgs.builder()
      *             .zoneId(selected.zoneId())
      *             .name(String.format("www.%s", selected.name()))
-     *             .type("A")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
      *             .ttl(300)
      *             .records("10.0.0.1")
      *             .build());
@@ -6451,7 +6451,7 @@ public final class Route53Functions {
      *         var www = new Record("www", RecordArgs.builder()
      *             .zoneId(selected.zoneId())
      *             .name(String.format("www.%s", selected.name()))
-     *             .type("A")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
      *             .ttl(300)
      *             .records("10.0.0.1")
      *             .build());
@@ -6543,7 +6543,7 @@ public final class Route53Functions {
      *         var www = new Record("www", RecordArgs.builder()
      *             .zoneId(selected.zoneId())
      *             .name(String.format("www.%s", selected.name()))
-     *             .type("A")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
      *             .ttl(300)
      *             .records("10.0.0.1")
      *             .build());
@@ -6635,7 +6635,7 @@ public final class Route53Functions {
      *         var www = new Record("www", RecordArgs.builder()
      *             .zoneId(selected.zoneId())
      *             .name(String.format("www.%s", selected.name()))
-     *             .type("A")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
      *             .ttl(300)
      *             .records("10.0.0.1")
      *             .build());
@@ -6727,7 +6727,7 @@ public final class Route53Functions {
      *         var www = new Record("www", RecordArgs.builder()
      *             .zoneId(selected.zoneId())
      *             .name(String.format("www.%s", selected.name()))
-     *             .type("A")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
      *             .ttl(300)
      *             .records("10.0.0.1")
      *             .build());

@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  * 
  *         var exampleInstance = new Instance("exampleInstance", InstanceArgs.builder()
  *             .ami(example.id())
- *             .instanceType("t2.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
  *             .build());
  * 
  *         var exampleLicenseConfiguration = new LicenseConfiguration("exampleLicenseConfiguration", LicenseConfigurationArgs.builder()

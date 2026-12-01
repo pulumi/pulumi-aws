@@ -36,18 +36,14 @@ namespace Pulumi.Aws.AutoScaling
     ///     var exampleTag = new List&lt;Aws.AutoScaling.Tag&gt;();
     ///     foreach (var range in Std.Flatten.Invoke(new()
     ///     {
-    ///         Input = example.Resources.Apply(resources =&gt; resources.Select(resources =&gt; 
-    ///         {
+    ///         Input = example.Resources.Apply(resources =&gt; resources.Select(resources =&gt; {
     ///             return resources.AutoscalingGroups;
     ///         }).ToList()),
-    ///     }).Apply(invoke =&gt; .Select(asg =&gt; 
-    ///     {
+    ///     }).Apply(invoke =&gt; .Select(asg =&gt; {
     ///         return asg.Name;
-    ///     }).ToList().ToDictionary(item =&gt; {
-    ///         var entry = item.Value;
+    ///     }).ToList().ToDictionary(entry =&gt; {
     ///         return entry.ToString(System.Globalization.CultureInfo.InvariantCulture);
-    ///     }, item =&gt; {
-    ///         var entry = item.Value;
+    ///     }, entry =&gt; {
     ///         return entry;
     ///     })).Select(pair =&gt; new { pair.Key, pair.Value }))
     ///     {

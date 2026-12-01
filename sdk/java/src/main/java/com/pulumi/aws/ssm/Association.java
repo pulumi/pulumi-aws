@@ -216,7 +216,7 @@ import javax.annotation.Nullable;
  *         // First EC2 instance
  *         var webServer1 = new Instance("webServer1", InstanceArgs.builder()
  *             .ami(amazonLinux.get("id"))
- *             .instanceType("t3.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T3_Micro)
  *             .subnetId(public_.get("id"))
  *             .vpcSecurityGroupIds(ec2Sg.get("id"))
  *             .iamInstanceProfile(ec2SsmProfile.get("name"))
@@ -232,7 +232,7 @@ import javax.annotation.Nullable;
  *         // Second EC2 instance
  *         var webServer2 = new Instance("webServer2", InstanceArgs.builder()
  *             .ami(amazonLinux.get("id"))
- *             .instanceType("t3.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T3_Micro)
  *             .subnetId(public_.get("id"))
  *             .vpcSecurityGroupIds(ec2Sg.get("id"))
  *             .iamInstanceProfile(ec2SsmProfile.get("name"))
@@ -334,7 +334,7 @@ import javax.annotation.Nullable;
  *         // EC2 Instance 1 - Web Server with "ServerType" tag
  *         var webServer = new Instance("webServer", InstanceArgs.builder()
  *             .ami(amazonLinux.get("id"))
- *             .instanceType("t3.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T3_Micro)
  *             .subnetId(default_.get("id"))
  *             .vpcSecurityGroupIds(ec2Sg.get("id"))
  *             .iamInstanceProfile(ec2SsmProfile.get("name"))
@@ -365,7 +365,7 @@ import javax.annotation.Nullable;
  *         // EC2 Instance 2 - Database Server with "Role" tag
  *         var databaseServer = new Instance("databaseServer", InstanceArgs.builder()
  *             .ami(amazonLinux.get("id"))
- *             .instanceType("t3.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T3_Micro)
  *             .subnetId(default_.get("id"))
  *             .vpcSecurityGroupIds(ec2Sg.get("id"))
  *             .iamInstanceProfile(ec2SsmProfile.get("name"))

@@ -49,6 +49,7 @@ namespace Pulumi.Aws.S3
         /// Lists object keys in this S3 bucket. Alternatively, an [S3 access point](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-access-points.html) ARN can be specified. Use the `aws.s3.getObjects` data source instead.
         /// </summary>
         [Input("bucket", required: true)]
+        [Obsolete(@"bucket is deprecated. Use the aws.s3.getObjects data source instead.")]
         public string Bucket { get; set; } = null!;
 
         /// <summary>
@@ -105,6 +106,7 @@ namespace Pulumi.Aws.S3
         /// Lists object keys in this S3 bucket. Alternatively, an [S3 access point](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-access-points.html) ARN can be specified. Use the `aws.s3.getObjects` data source instead.
         /// </summary>
         [Input("bucket", required: true)]
+        [Obsolete(@"bucket is deprecated. Use the aws.s3.getObjects data source instead.")]
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
@@ -159,6 +161,7 @@ namespace Pulumi.Aws.S3
     [OutputType]
     public sealed class GetBucketObjectsResult
     {
+        [Obsolete(@"bucket is deprecated. Use the aws.s3.getObjects data source instead.")]
         public readonly string Bucket;
         /// <summary>
         /// List of any keys between `Prefix` and the next occurrence of `Delimiter` (i.e., similar to subdirectories of the `Prefix` "directory"); the list is only returned when you specify `Delimiter`
@@ -210,7 +213,9 @@ namespace Pulumi.Aws.S3
 
             string? startAfter)
         {
+#pragma warning disable CS0618
             Bucket = bucket;
+#pragma warning restore CS0618
             CommonPrefixes = commonPrefixes;
             Delimiter = delimiter;
             EncodingType = encodingType;

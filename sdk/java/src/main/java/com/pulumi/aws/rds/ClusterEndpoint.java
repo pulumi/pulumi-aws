@@ -65,7 +65,7 @@ import javax.annotation.Nullable;
  *             .applyImmediately(true)
  *             .clusterIdentifier(default_.id())
  *             .identifier("test1")
- *             .instanceClass("db.t2.small")
+ *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
  *             .engine(default_.engine())
  *             .engineVersion(default_.engineVersion())
  *             .build());
@@ -74,7 +74,7 @@ import javax.annotation.Nullable;
  *             .applyImmediately(true)
  *             .clusterIdentifier(default_.id())
  *             .identifier("test2")
- *             .instanceClass("db.t2.small")
+ *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
  *             .engine(default_.engine())
  *             .engineVersion(default_.engineVersion())
  *             .build());
@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
  *             .applyImmediately(true)
  *             .clusterIdentifier(default_.id())
  *             .identifier("test3")
- *             .instanceClass("db.t2.small")
+ *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
  *             .engine(default_.engine())
  *             .engineVersion(default_.engineVersion())
  *             .build());

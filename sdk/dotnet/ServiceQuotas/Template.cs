@@ -76,6 +76,7 @@ namespace Pulumi.Aws.ServiceQuotas
         /// AWS Region to which the template applies. Use `aws.getRegion` instead.
         /// </summary>
         [Output("region")]
+        [Obsolete(@"region is deprecated. Use aws.getRegion instead.")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
@@ -164,6 +165,7 @@ namespace Pulumi.Aws.ServiceQuotas
         /// AWS Region to which the template applies. Use `aws.getRegion` instead.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use aws.getRegion instead.")]
         public Input<string>? Region { get; set; }
 
         /// <summary>
@@ -214,6 +216,7 @@ namespace Pulumi.Aws.ServiceQuotas
         /// AWS Region to which the template applies. Use `aws.getRegion` instead.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use aws.getRegion instead.")]
         public Input<string>? Region { get; set; }
 
         /// <summary>
