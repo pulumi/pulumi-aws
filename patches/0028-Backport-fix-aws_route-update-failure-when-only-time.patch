@@ -6,10 +6,10 @@ Subject: [PATCH] Backport fix aws_route update failure when only timeouts
 
 
 diff --git a/internal/service/ec2/vpc_route.go b/internal/service/ec2/vpc_route.go
-index 286fb0568e58..cdc01f2f7c41 100644
+index 8171af69f6c0..8dc467a32272 100644
 --- a/internal/service/ec2/vpc_route.go
 +++ b/internal/service/ec2/vpc_route.go
-@@ -379,6 +379,12 @@ func resourceRouteFlatten(d *schema.ResourceData, route *awstypes.Route) diag.Di
+@@ -417,6 +417,12 @@ func resourceRouteFlatten(d *schema.ResourceData, route *awstypes.Route) diag.Di
  
  func resourceRouteUpdate(ctx context.Context, d *schema.ResourceData, meta any) diag.Diagnostics {
  	var diags diag.Diagnostics
@@ -23,10 +23,10 @@ index 286fb0568e58..cdc01f2f7c41 100644
  
  	destinationAttributeKey, destination, err := routeDestinationAttribute(d)
 diff --git a/internal/service/ec2/vpc_route_test.go b/internal/service/ec2/vpc_route_test.go
-index 618e778c7f0d..59f8a689eb3c 100644
+index e655f89b1c18..1f8513df5819 100644
 --- a/internal/service/ec2/vpc_route_test.go
 +++ b/internal/service/ec2/vpc_route_test.go
-@@ -1531,6 +1531,37 @@ func TestAccVPCRoute_IPv6Update_target(t *testing.T) {
+@@ -1532,6 +1532,37 @@ func TestAccVPCRoute_IPv6Update_target(t *testing.T) {
  	})
  }
  
@@ -64,7 +64,7 @@ index 618e778c7f0d..59f8a689eb3c 100644
  func TestAccVPCRoute_ipv4ToVPCEndpoint(t *testing.T) {
  	ctx := acctest.Context(t)
  	if testing.Short() {
-@@ -2727,6 +2758,45 @@ resource "aws_route" "test" {
+@@ -2728,6 +2759,45 @@ resource "aws_route" "test" {
  `, rName, destinationCidr)
  }
  

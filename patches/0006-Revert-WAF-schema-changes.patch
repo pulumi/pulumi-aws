@@ -6,10 +6,10 @@ Subject: [PATCH] Revert WAF schema changes
 - This causes far too many types to be generated downstream.
 
 diff --git a/internal/service/wafv2/schemas.go b/internal/service/wafv2/schemas.go
-index c4ef2d91d87d..28359f75d249 100644
+index cfff1c56b1d3..252d3ecf7c78 100644
 --- a/internal/service/wafv2/schemas.go
 +++ b/internal/service/wafv2/schemas.go
-@@ -56,15 +56,15 @@ func ruleGroupRootStatementSchema(level int) *schema.Schema {
+@@ -53,15 +53,15 @@ func ruleGroupRootStatementSchema(level int) *schema.Schema {
  		MaxItems: 1,
  		Elem: &schema.Resource{
  			Schema: map[string]*schema.Schema{
