@@ -501,6 +501,7 @@ namespace Pulumi.Aws.Eks
         public Output<string> CreatedAt { get; private set; } = null!;
 
         [Output("defaultAddonsToRemoves")]
+        [Obsolete(@"Configure BootstrapSelfManagedAddons instead. This attribute will be removed in the next major version of the provider")]
         public Output<ImmutableArray<string>> DefaultAddonsToRemoves { get; private set; } = null!;
 
         /// <summary>

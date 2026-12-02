@@ -94,6 +94,7 @@ namespace Pulumi.Aws
         public string Arn { get; set; } = null!;
 
         [Input("id")]
+        [Obsolete(@"Use 'arn' instead. This attribute will be removed in a future version of the provider.")]
         public string? Id { get; set; }
 
         public GetArnArgs()
@@ -111,6 +112,7 @@ namespace Pulumi.Aws
         public Input<string> Arn { get; set; } = null!;
 
         [Input("id")]
+        [Obsolete(@"Use 'arn' instead. This attribute will be removed in a future version of the provider.")]
         public Input<string>? Id { get; set; }
 
         public GetArnInvokeArgs()
@@ -128,6 +130,7 @@ namespace Pulumi.Aws
         /// </summary>
         public readonly string Account;
         public readonly string Arn;
+        [Obsolete(@"Use 'arn' instead. This attribute will be removed in a future version of the provider.")]
         public readonly string Id;
         /// <summary>
         /// Partition that the resource is in.
@@ -166,7 +169,9 @@ namespace Pulumi.Aws
         {
             Account = account;
             Arn = arn;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             Partition = partition;
             Region = region;
             Resource = resource;

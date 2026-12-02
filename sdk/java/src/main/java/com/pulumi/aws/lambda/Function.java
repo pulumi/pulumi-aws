@@ -140,7 +140,7 @@ import javax.annotation.Nullable;
  *             .name("example_layered_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .layers(example.arn())
  *             .build());
  * 
@@ -195,7 +195,7 @@ import javax.annotation.Nullable;
  *             .name("example_vpc_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("app.handler")
- *             .runtime("python3.12")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
  *             .memorySize(1024)
  *             .timeout(30)
  *             .build());
@@ -294,7 +294,7 @@ import javax.annotation.Nullable;
  *             .name("example_efs_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(exampleMountTarget)
  *                 .build());
@@ -433,7 +433,7 @@ import javax.annotation.Nullable;
  *             .name("example_s3files_function")
  *             .role(iamForLambda.get("arn"))
  *             .handler("exports.example")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(forLambdaAwsS3filesMountTarget)
  *                 .build());
@@ -491,7 +491,7 @@ import javax.annotation.Nullable;
  *             .name("example_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(example)
  *                 .build());
@@ -619,7 +619,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .name(lambdaFunctionName)
  *             .handler("index.lambda_handler")
- *             .runtime("python3.13")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d13)
  *             .role(example.get("arn"))
  *             .code(new FileArchive("function.zip"))
  *             .build(), CustomResourceOptions.builder()
@@ -671,7 +671,7 @@ import javax.annotation.Nullable;
  *             .name("example_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .build());
  * 
  *         // Event invoke configuration for retries
@@ -795,7 +795,7 @@ import javax.annotation.Nullable;
  *             .name(functionName)
  *             .role(exampleRole.arn())
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(                
  *                     lambdaLogs,
@@ -850,7 +850,7 @@ import javax.annotation.Nullable;
  *             .name("example_durable_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .memorySize(512)
  *             .timeout(30)
  *             .tags(Map.ofEntries(
@@ -952,7 +952,7 @@ import javax.annotation.Nullable;
  *             .name("example_durable_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .customTimeouts(CustomTimeouts.builder()
  *                     .delete(CustomTimeouts.parseTimeoutString("60m"))
@@ -1016,7 +1016,7 @@ import javax.annotation.Nullable;
  *             .name("example")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .memorySize(2048)
  *             .publish(true)
  *             .build());

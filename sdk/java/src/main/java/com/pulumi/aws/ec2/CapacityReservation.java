@@ -45,8 +45,8 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var default_ = new CapacityReservation("default", CapacityReservationArgs.builder()
- *             .instanceType("t2.micro")
- *             .instancePlatform("Linux/UNIX")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+ *             .instancePlatform(com.pulumi.aws.ec2_InstancePlatform.enums.InstancePlatform.LinuxUnix)
  *             .availabilityZone("eu-west-1a")
  *             .instanceCount(1)
  *             .build());

@@ -93,6 +93,7 @@ namespace Pulumi.Aws.RedShift
         /// Always returns `Auto`.
         /// </summary>
         [Output("aquaConfigurationStatus")]
+        [Obsolete(@"aqua_configuration_status is deprecated. This parameter is no longer supported by the AWS API. It will be removed in the next major version of the provider.")]
         public Output<string> AquaConfigurationStatus { get; private set; } = null!;
 
         /// <summary>
@@ -457,6 +458,7 @@ namespace Pulumi.Aws.RedShift
         /// Always returns `Auto`.
         /// </summary>
         [Input("aquaConfigurationStatus")]
+        [Obsolete(@"aqua_configuration_status is deprecated. This parameter is no longer supported by the AWS API. It will be removed in the next major version of the provider.")]
         public Input<string>? AquaConfigurationStatus { get; set; }
 
         /// <summary>
@@ -762,6 +764,7 @@ namespace Pulumi.Aws.RedShift
         /// Always returns `Auto`.
         /// </summary>
         [Input("aquaConfigurationStatus")]
+        [Obsolete(@"aqua_configuration_status is deprecated. This parameter is no longer supported by the AWS API. It will be removed in the next major version of the provider.")]
         public Input<string>? AquaConfigurationStatus { get; set; }
 
         /// <summary>

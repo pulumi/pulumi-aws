@@ -20,6 +20,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// <summary>
         /// The preferred edge to use.
         /// </summary>
+        [Obsolete(@"use_edge is deprecated. Use UseEdgeLocation instead.")]
         public readonly string? UseEdge;
         /// <summary>
         /// The preferred edge to use.
@@ -35,7 +36,9 @@ namespace Pulumi.Aws.NetworkManager.Outputs
             string? useEdgeLocation)
         {
             EdgeSets = edgeSets;
+#pragma warning disable CS0618
             UseEdge = useEdge;
+#pragma warning restore CS0618
             UseEdgeLocation = useEdgeLocation;
         }
     }

@@ -98,7 +98,7 @@ import javax.annotation.Nullable;
  *         var dev_ns = new Record("dev-ns", RecordArgs.builder()
  *             .zoneId(main.zoneId())
  *             .name("dev.example.com")
- *             .type("NS")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.NS)
  *             .ttl(30)
  *             .records(dev.nameServers())
  *             .build());

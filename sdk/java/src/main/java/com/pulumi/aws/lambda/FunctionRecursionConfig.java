@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *             .name("recursive_processor")
  *             .role(lambdaRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("python3.12")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
  *             .build());
  * 
  *         // Allow the function to invoke itself recursively
@@ -100,7 +100,7 @@ import javax.annotation.Nullable;
  *             .name("production-data-processor")
  *             .role(lambdaRole.get("arn"))
  *             .handler("app.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .tags(Map.ofEntries(
  *                 Map.entry("Environment", "production"),
  *                 Map.entry("Purpose", "data-processing")

@@ -62,7 +62,7 @@ import javax.annotation.Nullable;
  *             new Record("validation-" + i, RecordArgs.builder()
  *                 .zoneId(exampleAwsRoute53Zone.get("zoneId"))
  *                 .name(certificateValidationRecords.applyValue(_certificateValidationRecords -> _certificateValidationRecords[range.value()].name()))
- *                 .type("CNAME")
+ *                 .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
  *                 .ttl(300)
  *                 .records(certificateValidationRecords.applyValue(_certificateValidationRecords -> _certificateValidationRecords[range.value()].value()))
  *                 .build());

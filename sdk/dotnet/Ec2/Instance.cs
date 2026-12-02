@@ -523,6 +523,7 @@ namespace Pulumi.Aws.Ec2
         /// Customize network interfaces to be attached at instance boot time. See Network Interfaces below for more details.
         /// </summary>
         [Output("networkInterfaces")]
+        [Obsolete(@"network_interface is deprecated. To specify the primary network interface, use PrimaryNetworkInterface instead. To attach additional network interfaces, use the aws.ec2.NetworkInterfaceAttachment resource.")]
         public Output<ImmutableArray<Outputs.InstanceNetworkInterface>> NetworkInterfaces { get; private set; } = null!;
 
         /// <summary>
@@ -627,6 +628,7 @@ namespace Pulumi.Aws.Ec2
         /// &gt; **NOTE:** If you are creating Instances in a VPC, use `VpcSecurityGroupIds` instead.
         /// </summary>
         [Output("securityGroups")]
+        [Obsolete(@"Use of `securityGroups` is discouraged as it does not allow for changes and will force your instance to be replaced if changes are made. To avoid this, use `vpcSecurityGroupIds` which allows for updates.")]
         public Output<ImmutableArray<string>> SecurityGroups { get; private set; } = null!;
 
         /// <summary>

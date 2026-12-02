@@ -109,19 +109,19 @@ import javax.annotation.Nullable;
  * 
  *         var instance1 = new Instance("instance1", InstanceArgs.builder()
  *             .ami(amazonLinux.id())
- *             .instanceType("t2.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
  *             .subnetId(subnet1.id())
  *             .build());
  * 
  *         var instance2 = new Instance("instance2", InstanceArgs.builder()
  *             .ami(amazonLinux.id())
- *             .instanceType("t2.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
  *             .subnetId(subnet2.id())
  *             .build());
  * 
  *         var instance3 = new Instance("instance3", InstanceArgs.builder()
  *             .ami(amazonLinux.id())
- *             .instanceType("t2.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
  *             .subnetId(subnet3.id())
  *             .build());
  * 

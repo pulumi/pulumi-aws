@@ -32,14 +32,14 @@ namespace Pulumi.Aws.EcrPublic
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["imageDigests"] = .Where(img =&gt; img.Digest != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageDigests"] = .Where(img =&gt; {
+        ///             return img.Digest != null;
+        ///         }).Select(img =&gt; {
         ///             return img.Digest;
         ///         }).ToList(),
         ///         ["imageTags"] = Std.Flatten.Invoke(new()
         ///         {
-        ///             Input = .Select(img =&gt; 
-        ///             {
+        ///             Input = .Select(img =&gt; {
         ///                 return img.Tags;
         ///             }).ToList(),
         ///         }).Apply(invoke =&gt; Std.Distinct.Invoke(new()
@@ -74,14 +74,14 @@ namespace Pulumi.Aws.EcrPublic
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["imageDigests"] = .Where(img =&gt; img.Digest != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageDigests"] = .Where(img =&gt; {
+        ///             return img.Digest != null;
+        ///         }).Select(img =&gt; {
         ///             return img.Digest;
         ///         }).ToList(),
         ///         ["imageTags"] = Std.Flatten.Invoke(new()
         ///         {
-        ///             Input = .Select(img =&gt; 
-        ///             {
+        ///             Input = .Select(img =&gt; {
         ///                 return img.Tags;
         ///             }).ToList(),
         ///         }).Apply(invoke =&gt; Std.Distinct.Invoke(new()
@@ -116,14 +116,14 @@ namespace Pulumi.Aws.EcrPublic
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["imageDigests"] = .Where(img =&gt; img.Digest != null).Select(img =&gt; 
-        ///         {
+        ///         ["imageDigests"] = .Where(img =&gt; {
+        ///             return img.Digest != null;
+        ///         }).Select(img =&gt; {
         ///             return img.Digest;
         ///         }).ToList(),
         ///         ["imageTags"] = Std.Flatten.Invoke(new()
         ///         {
-        ///             Input = .Select(img =&gt; 
-        ///             {
+        ///             Input = .Select(img =&gt; {
         ///                 return img.Tags;
         ///             }).ToList(),
         ///         }).Apply(invoke =&gt; Std.Distinct.Invoke(new()

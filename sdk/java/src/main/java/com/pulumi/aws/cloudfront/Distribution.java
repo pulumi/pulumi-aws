@@ -259,7 +259,7 @@ import javax.annotation.Nullable;
  *                     .build())
  *                 .zoneId(myDomainGetZone.zoneId())
  *                 .name(range.value())
- *                 .type("A")
+ *                 .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
  *                 .build());
  *         }
  * 

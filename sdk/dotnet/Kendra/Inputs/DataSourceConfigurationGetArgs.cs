@@ -16,6 +16,7 @@ namespace Pulumi.Aws.Kendra.Inputs
         /// Configuration information to connect to an Amazon S3 bucket as your data source. Required when `Type` is set to `S3`. Detailed below.
         /// </summary>
         [Input("s3Configuration")]
+        [Obsolete(@"s3_configuration is deprecated. Use TemplateConfiguration instead.")]
         public Input<Inputs.DataSourceConfigurationS3ConfigurationGetArgs>? S3Configuration { get; set; }
 
         /// <summary>
@@ -28,6 +29,7 @@ namespace Pulumi.Aws.Kendra.Inputs
         /// Configuration information required for Amazon Kendra Web Crawler. Required when `Type` is set to `WEBCRAWLER`. Detailed below.
         /// </summary>
         [Input("webCrawlerConfiguration")]
+        [Obsolete(@"web_crawler_configuration is deprecated. Use TemplateConfiguration instead.")]
         public Input<Inputs.DataSourceConfigurationWebCrawlerConfigurationGetArgs>? WebCrawlerConfiguration { get; set; }
 
         public DataSourceConfigurationGetArgs()

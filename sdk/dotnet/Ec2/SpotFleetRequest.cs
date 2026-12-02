@@ -176,14 +176,12 @@ namespace Pulumi.Aws.Ec2
     ///     var subnets = config.RequireObject&lt;dynamic&gt;("subnets");
     ///     var example = new Aws.Ec2.SpotFleetRequest("example", new()
     ///     {
-    ///         LaunchSpecifications = .Select(s =&gt; 
-    ///         {
+    ///         LaunchSpecifications = .Select(s =&gt; {
     ///             return 
     ///             {
     ///                 { "subnetId", s[1] },
     ///             };
-    ///         }).ToList().Select(entry =&gt; 
-    ///         {
+    ///         }).ToList().Select(entry =&gt; {
     ///             return new Aws.Ec2.Inputs.SpotFleetRequestLaunchSpecificationArgs
     ///             {
     ///                 RootBlockDevices = new[]

@@ -16,6 +16,7 @@ namespace Pulumi.Aws.S3.Inputs
         /// Whether this bucket has an Object Lock configuration enabled. Valid value is `Enabled`. Use the top-level argument `ObjectLockEnabled` instead.
         /// </summary>
         [Input("objectLockEnabled")]
+        [Obsolete(@"object_lock_enabled is deprecated. Use the top-level parameter ObjectLockEnabled instead.")]
         public Input<string>? ObjectLockEnabled { get; set; }
 
         [Input("rules")]

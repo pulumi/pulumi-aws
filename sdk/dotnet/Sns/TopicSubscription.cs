@@ -141,7 +141,7 @@ namespace Pulumi.Aws.Sns
     ///                         Variable = "AWS:SourceOwner",
     ///                         Values = new[]
     ///                         {
-    ///                             sns.Account_id,
+    ///                             sns["account-id"],
     ///                         },
     ///                     },
     ///                 },
@@ -170,7 +170,7 @@ namespace Pulumi.Aws.Sns
     ///                 Effect = "Allow",
     ///                 Resources = new[]
     ///                 {
-    ///                     $"arn:aws:sns:{sns.Region}:{sns.Account_id}:{sns.Name}",
+    ///                     $"arn:aws:sns:{sns["region"]}:{sns["account-id"]}:{sns["name"]}",
     ///                 },
     ///                 Sid = "__default_statement_ID",
     ///             },
@@ -184,7 +184,7 @@ namespace Pulumi.Aws.Sns
     ///                         Variable = "SNS:Endpoint",
     ///                         Values = new[]
     ///                         {
-    ///                             $"arn:aws:sqs:{sqs.Region}:{sqs.Account_id}:{sqs.Name}",
+    ///                             $"arn:aws:sqs:{sqs["region"]}:{sqs["account-id"]}:{sqs["name"]}",
     ///                         },
     ///                     },
     ///                 },
@@ -207,7 +207,7 @@ namespace Pulumi.Aws.Sns
     ///                 Effect = "Allow",
     ///                 Resources = new[]
     ///                 {
-    ///                     $"arn:aws:sns:{sns.Region}:{sns.Account_id}:{sns.Name}",
+    ///                     $"arn:aws:sns:{sns["region"]}:{sns["account-id"]}:{sns["name"]}",
     ///                 },
     ///                 Sid = "__console_sub_0",
     ///             },
@@ -229,7 +229,7 @@ namespace Pulumi.Aws.Sns
     ///                         Variable = "aws:SourceArn",
     ///                         Values = new[]
     ///                         {
-    ///                             $"arn:aws:sns:{sns.Region}:{sns.Account_id}:{sns.Name}",
+    ///                             $"arn:aws:sns:{sns["region"]}:{sns["account-id"]}:{sns["name"]}",
     ///                         },
     ///                     },
     ///                 },
@@ -252,23 +252,23 @@ namespace Pulumi.Aws.Sns
     ///                 },
     ///                 Resources = new[]
     ///                 {
-    ///                     $"arn:aws:sqs:{sqs.Region}:{sqs.Account_id}:{sqs.Name}",
+    ///                     $"arn:aws:sqs:{sqs["region"]}:{sqs["account-id"]}:{sqs["name"]}",
     ///                 },
     ///             },
     ///         },
-    ///         PolicyId = $"arn:aws:sqs:{sqs.Region}:{sqs.Account_id}:{sqs.Name}/SQSDefaultPolicy",
+    ///         PolicyId = $"arn:aws:sqs:{sqs["region"]}:{sqs["account-id"]}:{sqs["name"]}/SQSDefaultPolicy",
     ///     });
     /// 
     ///     var snsTopic = new Aws.Sns.Topic("sns_topic", new()
     ///     {
-    ///         Name = sns.Name,
-    ///         DisplayName = sns.Display_name,
+    ///         Name = sns["name"],
+    ///         DisplayName = sns["display_name"],
     ///         Policy = snsTopicPolicy.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
     ///     });
     /// 
     ///     var sqsQueue = new Aws.Sqs.Queue("sqs_queue", new()
     ///     {
-    ///         Name = sqs.Name,
+    ///         Name = sqs["name"],
     ///         Policy = sqsQueuePolicy.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
     ///     });
     /// 

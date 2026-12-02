@@ -63,7 +63,7 @@ import javax.annotation.Nullable;
  *         var exampleSesDomainMailFromMx = new Record("exampleSesDomainMailFromMx", RecordArgs.builder()
  *             .zoneId(exampleAwsRoute53Zone.get("id"))
  *             .name(example.mailFromDomain())
- *             .type("MX")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.MX)
  *             .ttl(600)
  *             .records("10 feedback-smtp.us-east-1.amazonses.com")
  *             .build());
@@ -72,7 +72,7 @@ import javax.annotation.Nullable;
  *         var exampleSesDomainMailFromTxt = new Record("exampleSesDomainMailFromTxt", RecordArgs.builder()
  *             .zoneId(exampleAwsRoute53Zone.get("id"))
  *             .name(example.mailFromDomain())
- *             .type("TXT")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.TXT)
  *             .ttl(600)
  *             .records("v=spf1 include:amazonses.com ~all")
  *             .build());
