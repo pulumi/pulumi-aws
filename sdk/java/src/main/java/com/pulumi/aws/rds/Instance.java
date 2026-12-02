@@ -1611,14 +1611,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.replicateSourceDb);
     }
     /**
-     * Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster&#39;s `clusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backupRetentionPeriod` greater than `0`. Conflicts with `replicateSourceDb`. The replica inherits encryption from the source cluster, so set `storageEncrypted` to match the cluster, otherwise Terraform plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+     * Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster&#39;s `clusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backupRetentionPeriod` greater than `0`. Conflicts with `replicateSourceDb`. The replica inherits encryption from the source cluster, so set `storageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
      * 
      */
     @Export(name="replicateSourceDbCluster", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> replicateSourceDbCluster;
 
     /**
-     * @return Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster&#39;s `clusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backupRetentionPeriod` greater than `0`. Conflicts with `replicateSourceDb`. The replica inherits encryption from the source cluster, so set `storageEncrypted` to match the cluster, otherwise Terraform plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+     * @return Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster&#39;s `clusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backupRetentionPeriod` greater than `0`. Conflicts with `replicateSourceDb`. The replica inherits encryption from the source cluster, so set `storageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
      * 
      */
     public Output<Optional<String>> replicateSourceDbCluster() {
