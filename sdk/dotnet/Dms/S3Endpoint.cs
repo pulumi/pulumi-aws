@@ -357,6 +357,7 @@ namespace Pulumi.Aws.Dms
         /// ARN for the KMS key that will be used to encrypt the connection parameters. If you do not specify a value for `KmsKeyArn`, then AWS DMS will use your default encryption key. AWS KMS creates the default encryption key for your AWS account. Your AWS account has a different default encryption key for each AWS region.
         /// </summary>
         [Output("kmsKeyArn")]
+        [Obsolete(@"kms_key_arn is deprecated. Use ServerSideEncryptionKmsKeyId instead.")]
         public Output<string> KmsKeyArn { get; private set; } = null!;
 
         /// <summary>
@@ -711,6 +712,7 @@ namespace Pulumi.Aws.Dms
         /// ARN for the KMS key that will be used to encrypt the connection parameters. If you do not specify a value for `KmsKeyArn`, then AWS DMS will use your default encryption key. AWS KMS creates the default encryption key for your AWS account. Your AWS account has a different default encryption key for each AWS region.
         /// </summary>
         [Input("kmsKeyArn")]
+        [Obsolete(@"kms_key_arn is deprecated. Use ServerSideEncryptionKmsKeyId instead.")]
         public Input<string>? KmsKeyArn { get; set; }
 
         /// <summary>
@@ -1039,6 +1041,7 @@ namespace Pulumi.Aws.Dms
         /// ARN for the KMS key that will be used to encrypt the connection parameters. If you do not specify a value for `KmsKeyArn`, then AWS DMS will use your default encryption key. AWS KMS creates the default encryption key for your AWS account. Your AWS account has a different default encryption key for each AWS region.
         /// </summary>
         [Input("kmsKeyArn")]
+        [Obsolete(@"kms_key_arn is deprecated. Use ServerSideEncryptionKmsKeyId instead.")]
         public Input<string>? KmsKeyArn { get; set; }
 
         /// <summary>

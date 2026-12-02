@@ -277,6 +277,7 @@ namespace Pulumi.Aws.S3
         /// Name of the bucket to read the object from. Alternatively, an [S3 access point](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-access-points.html) ARN can be specified. Use the `aws.s3.BucketObjectv2` data source instead.
         /// </summary>
         [Input("bucket", required: true)]
+        [Obsolete(@"bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead.")]
         public string Bucket { get; set; } = null!;
 
         /// <summary>
@@ -327,6 +328,7 @@ namespace Pulumi.Aws.S3
         /// Name of the bucket to read the object from. Alternatively, an [S3 access point](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-access-points.html) ARN can be specified. Use the `aws.s3.BucketObjectv2` data source instead.
         /// </summary>
         [Input("bucket", required: true)]
+        [Obsolete(@"bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead.")]
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
@@ -383,6 +385,7 @@ namespace Pulumi.Aws.S3
         /// Object data (see **limitations above** to understand cases in which this field is actually available)
         /// </summary>
         public readonly string Body;
+        [Obsolete(@"bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead.")]
         public readonly string Bucket;
         /// <summary>
         /// Whether or not to use [Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html) for SSE-KMS.
@@ -533,7 +536,9 @@ namespace Pulumi.Aws.S3
         {
             Arn = arn;
             Body = body;
+#pragma warning disable CS0618
             Bucket = bucket;
+#pragma warning restore CS0618
             BucketKeyEnabled = bucketKeyEnabled;
             CacheControl = cacheControl;
             ContentDisposition = contentDisposition;

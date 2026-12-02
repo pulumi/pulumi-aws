@@ -339,6 +339,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Output("region")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
@@ -480,6 +481,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Input<string>? Region { get; set; }
 
         [Input("regions", required: true)]
@@ -613,6 +615,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Input<string>? Region { get; set; }
 
         [Input("regions")]

@@ -68,12 +68,14 @@ namespace Pulumi.Aws.Pinpoint
         /// Settings for invoking an AWS Lambda function that customizes a segment for a campaign. See below.
         /// </summary>
         [Output("campaignHook")]
+        [Obsolete(@"campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Output<Outputs.AppCampaignHook?> CampaignHook { get; private set; } = null!;
 
         /// <summary>
         /// Default campaign limits for the app. These limits apply to each campaign for the app, unless the campaign overrides the default with limits of its own. See below.
         /// </summary>
         [Output("limits")]
+        [Obsolete(@"limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Output<Outputs.AppLimits?> Limits { get; private set; } = null!;
 
         /// <summary>
@@ -92,6 +94,7 @@ namespace Pulumi.Aws.Pinpoint
         /// Default quiet time for the app. Each campaign for this app sends no messages during this time unless the campaign overrides the default with a quiet time of its own. See below.
         /// </summary>
         [Output("quietTime")]
+        [Obsolete(@"quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Output<Outputs.AppQuietTime?> QuietTime { get; private set; } = null!;
 
         /// <summary>
@@ -162,12 +165,14 @@ namespace Pulumi.Aws.Pinpoint
         /// Settings for invoking an AWS Lambda function that customizes a segment for a campaign. See below.
         /// </summary>
         [Input("campaignHook")]
+        [Obsolete(@"campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Input<Inputs.AppCampaignHookArgs>? CampaignHook { get; set; }
 
         /// <summary>
         /// Default campaign limits for the app. These limits apply to each campaign for the app, unless the campaign overrides the default with limits of its own. See below.
         /// </summary>
         [Input("limits")]
+        [Obsolete(@"limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Input<Inputs.AppLimitsArgs>? Limits { get; set; }
 
         /// <summary>
@@ -186,6 +191,7 @@ namespace Pulumi.Aws.Pinpoint
         /// Default quiet time for the app. Each campaign for this app sends no messages during this time unless the campaign overrides the default with a quiet time of its own. See below.
         /// </summary>
         [Input("quietTime")]
+        [Obsolete(@"quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Input<Inputs.AppQuietTimeArgs>? QuietTime { get; set; }
 
         /// <summary>
@@ -230,12 +236,14 @@ namespace Pulumi.Aws.Pinpoint
         /// Settings for invoking an AWS Lambda function that customizes a segment for a campaign. See below.
         /// </summary>
         [Input("campaignHook")]
+        [Obsolete(@"campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Input<Inputs.AppCampaignHookGetArgs>? CampaignHook { get; set; }
 
         /// <summary>
         /// Default campaign limits for the app. These limits apply to each campaign for the app, unless the campaign overrides the default with limits of its own. See below.
         /// </summary>
         [Input("limits")]
+        [Obsolete(@"limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Input<Inputs.AppLimitsGetArgs>? Limits { get; set; }
 
         /// <summary>
@@ -254,6 +262,7 @@ namespace Pulumi.Aws.Pinpoint
         /// Default quiet time for the app. Each campaign for this app sends no messages during this time unless the campaign overrides the default with a quiet time of its own. See below.
         /// </summary>
         [Input("quietTime")]
+        [Obsolete(@"quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.")]
         public Input<Inputs.AppQuietTimeGetArgs>? QuietTime { get; set; }
 
         /// <summary>

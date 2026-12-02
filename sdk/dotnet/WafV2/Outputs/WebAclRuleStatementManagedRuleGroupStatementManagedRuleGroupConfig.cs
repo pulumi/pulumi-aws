@@ -17,9 +17,13 @@ namespace Pulumi.Aws.WafV2.Outputs
         public readonly Outputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAntiDdosRuleSet? AwsManagedRulesAntiDdosRuleSet;
         public readonly Outputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSet? AwsManagedRulesAtpRuleSet;
         public readonly Outputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesBotControlRuleSet? AwsManagedRulesBotControlRuleSet;
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet login_path")]
         public readonly string? LoginPath;
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet request_inspection password_field")]
         public readonly Outputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigPasswordField? PasswordField;
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet request_inspection payload_type")]
         public readonly string? PayloadType;
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet request_inspection username_field")]
         public readonly Outputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigUsernameField? UsernameField;
 
         [OutputConstructor]
@@ -44,10 +48,18 @@ namespace Pulumi.Aws.WafV2.Outputs
             AwsManagedRulesAntiDdosRuleSet = awsManagedRulesAntiDdosRuleSet;
             AwsManagedRulesAtpRuleSet = awsManagedRulesAtpRuleSet;
             AwsManagedRulesBotControlRuleSet = awsManagedRulesBotControlRuleSet;
+#pragma warning disable CS0618
             LoginPath = loginPath;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             PasswordField = passwordField;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             PayloadType = payloadType;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             UsernameField = usernameField;
+#pragma warning restore CS0618
         }
     }
 }

@@ -114,6 +114,7 @@ namespace Pulumi.Aws.SecretsManager
         /// (**Deprecated**) ARN of the secret. Use `SecretArn` instead.
         /// </summary>
         [Output("arn")]
+        [Obsolete(@"arn is deprecated. Use SecretArn instead.")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
@@ -324,6 +325,7 @@ namespace Pulumi.Aws.SecretsManager
         /// (**Deprecated**) ARN of the secret. Use `SecretArn` instead.
         /// </summary>
         [Input("arn")]
+        [Obsolete(@"arn is deprecated. Use SecretArn instead.")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>

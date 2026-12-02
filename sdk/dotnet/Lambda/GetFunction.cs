@@ -783,6 +783,7 @@ namespace Pulumi.Aws.Lambda
         /// <summary>
         /// (**Deprecated** use `CodeSha256` instead) Base64-encoded representation of raw SHA-256 sum of the zip file.
         /// </summary>
+        [Obsolete(@"source_code_hash is deprecated. Use CodeSha256 instead.")]
         public readonly string SourceCodeHash;
         /// <summary>
         /// Size in bytes of the function .zip file.
@@ -933,7 +934,9 @@ namespace Pulumi.Aws.Lambda
             Runtime = runtime;
             SigningJobArn = signingJobArn;
             SigningProfileVersionArn = signingProfileVersionArn;
+#pragma warning disable CS0618
             SourceCodeHash = sourceCodeHash;
+#pragma warning restore CS0618
             SourceCodeSize = sourceCodeSize;
             SourceKmsKeyArn = sourceKmsKeyArn;
             Tags = tags;

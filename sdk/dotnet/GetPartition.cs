@@ -142,6 +142,7 @@ namespace Pulumi.Aws
         /// (**Deprecated**) Identifier of the current partition (e.g., `Aws` in AWS Commercial, `aws-cn` in AWS China). Use `Partition` instead.
         /// </summary>
         [Input("id")]
+        [Obsolete(@"Use 'partition' instead. This attribute will be removed in a future version of the provider.")]
         public string? Id { get; set; }
 
         public GetPartitionArgs()
@@ -156,6 +157,7 @@ namespace Pulumi.Aws
         /// (**Deprecated**) Identifier of the current partition (e.g., `Aws` in AWS Commercial, `aws-cn` in AWS China). Use `Partition` instead.
         /// </summary>
         [Input("id")]
+        [Obsolete(@"Use 'partition' instead. This attribute will be removed in a future version of the provider.")]
         public Input<string>? Id { get; set; }
 
         public GetPartitionInvokeArgs()
@@ -175,6 +177,7 @@ namespace Pulumi.Aws
         /// <summary>
         /// (**Deprecated**) Identifier of the current partition (e.g., `Aws` in AWS Commercial, `aws-cn` in AWS China). Use `Partition` instead.
         /// </summary>
+        [Obsolete(@"Use 'partition' instead. This attribute will be removed in a future version of the provider.")]
         public readonly string Id;
         /// <summary>
         /// Identifier of the current partition (e.g., `Aws` in AWS Commercial, `aws-cn` in AWS China).
@@ -196,7 +199,9 @@ namespace Pulumi.Aws
             string reverseDnsPrefix)
         {
             DnsSuffix = dnsSuffix;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             Partition = partition;
             ReverseDnsPrefix = reverseDnsPrefix;
         }

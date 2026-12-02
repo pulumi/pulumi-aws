@@ -170,6 +170,7 @@ namespace Pulumi.Aws.SsmIncidents
         /// The replication set's Regions. Use `Regions` instead.
         /// </summary>
         [Output("region")]
+        [Obsolete(@"region is deprecated. Use regions instead.")]
         public Output<ImmutableArray<Outputs.ReplicationSetRegion>> Region { get; private set; } = null!;
 
         /// <summary>

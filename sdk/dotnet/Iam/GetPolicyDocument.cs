@@ -2287,6 +2287,7 @@ namespace Pulumi.Aws.Iam
     public sealed class GetPolicyDocumentArgs : global::Pulumi.InvokeArgs
     {
         [Input("overrideJson")]
+        [Obsolete(@"override_json is deprecated. This argument is retained only for backward compatibility with previous versions of this data source.")]
         public string? OverrideJson { get; set; }
 
         [Input("overridePolicyDocuments")]
@@ -2308,6 +2309,7 @@ namespace Pulumi.Aws.Iam
         public string? PolicyId { get; set; }
 
         [Input("sourceJson")]
+        [Obsolete(@"source_json is deprecated. This argument is retained only for backward compatibility with previous versions of this data source.")]
         public string? SourceJson { get; set; }
 
         [Input("sourcePolicyDocuments")]
@@ -2349,6 +2351,7 @@ namespace Pulumi.Aws.Iam
     public sealed class GetPolicyDocumentInvokeArgs : global::Pulumi.InvokeArgs
     {
         [Input("overrideJson")]
+        [Obsolete(@"override_json is deprecated. This argument is retained only for backward compatibility with previous versions of this data source.")]
         public Input<string>? OverrideJson { get; set; }
 
         [Input("overridePolicyDocuments")]
@@ -2370,6 +2373,7 @@ namespace Pulumi.Aws.Iam
         public Input<string>? PolicyId { get; set; }
 
         [Input("sourceJson")]
+        [Obsolete(@"source_json is deprecated. This argument is retained only for backward compatibility with previous versions of this data source.")]
         public Input<string>? SourceJson { get; set; }
 
         [Input("sourcePolicyDocuments")]
@@ -2424,9 +2428,11 @@ namespace Pulumi.Aws.Iam
         /// Minified JSON policy document rendered based on the arguments above.
         /// </summary>
         public readonly string MinifiedJson;
+        [Obsolete(@"override_json is deprecated. This argument is retained only for backward compatibility with previous versions of this data source.")]
         public readonly string? OverrideJson;
         public readonly ImmutableArray<string> OverridePolicyDocuments;
         public readonly string? PolicyId;
+        [Obsolete(@"source_json is deprecated. This argument is retained only for backward compatibility with previous versions of this data source.")]
         public readonly string? SourceJson;
         public readonly ImmutableArray<string> SourcePolicyDocuments;
         public readonly ImmutableArray<Outputs.GetPolicyDocumentStatementResult> Statements;
@@ -2457,10 +2463,14 @@ namespace Pulumi.Aws.Iam
             Id = id;
             Json = json;
             MinifiedJson = minifiedJson;
+#pragma warning disable CS0618
             OverrideJson = overrideJson;
+#pragma warning restore CS0618
             OverridePolicyDocuments = overridePolicyDocuments;
             PolicyId = policyId;
+#pragma warning disable CS0618
             SourceJson = sourceJson;
+#pragma warning restore CS0618
             SourcePolicyDocuments = sourcePolicyDocuments;
             Statements = statements;
             Version = version;

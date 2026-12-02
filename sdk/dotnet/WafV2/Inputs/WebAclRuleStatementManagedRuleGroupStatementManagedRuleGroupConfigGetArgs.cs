@@ -25,15 +25,19 @@ namespace Pulumi.Aws.WafV2.Inputs
         public Input<Inputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesBotControlRuleSetGetArgs>? AwsManagedRulesBotControlRuleSet { get; set; }
 
         [Input("loginPath")]
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet login_path")]
         public Input<string>? LoginPath { get; set; }
 
         [Input("passwordField")]
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet request_inspection password_field")]
         public Input<Inputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigPasswordFieldGetArgs>? PasswordField { get; set; }
 
         [Input("payloadType")]
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet request_inspection payload_type")]
         public Input<string>? PayloadType { get; set; }
 
         [Input("usernameField")]
+        [Obsolete(@"Use AwsManagedRulesAtpRuleSet request_inspection username_field")]
         public Input<Inputs.WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigUsernameFieldGetArgs>? UsernameField { get; set; }
 
         public WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigGetArgs()

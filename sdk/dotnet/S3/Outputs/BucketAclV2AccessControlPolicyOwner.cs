@@ -16,6 +16,7 @@ namespace Pulumi.Aws.S3.Outputs
         /// <summary>
         /// Display name of the owner.
         /// </summary>
+        [Obsolete(@"display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.")]
         public readonly string? DisplayName;
         /// <summary>
         /// ID of the owner.
@@ -28,7 +29,9 @@ namespace Pulumi.Aws.S3.Outputs
 
             string id)
         {
+#pragma warning disable CS0618
             DisplayName = displayName;
+#pragma warning restore CS0618
             Id = id;
         }
     }

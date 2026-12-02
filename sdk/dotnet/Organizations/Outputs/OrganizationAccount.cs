@@ -44,6 +44,7 @@ namespace Pulumi.Aws.Organizations.Outputs
         /// <summary>
         /// Status of the policy type as it relates to the associated root.
         /// </summary>
+        [Obsolete(@"status is deprecated. Use state instead.")]
         public readonly string? Status;
 
         [OutputConstructor]
@@ -71,7 +72,9 @@ namespace Pulumi.Aws.Organizations.Outputs
             JoinedTimestamp = joinedTimestamp;
             Name = name;
             State = state;
+#pragma warning disable CS0618
             Status = status;
+#pragma warning restore CS0618
         }
     }
 }

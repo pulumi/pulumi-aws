@@ -119,6 +119,7 @@ namespace Pulumi.Aws.DirectConnect
         /// (**Deprecated**) The AWS Region where the connection is located. Use `ConnectionRegion` instead.
         /// </summary>
         [Output("region")]
+        [Obsolete(@"region is deprecated. Use ConnectionRegion instead.")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
@@ -299,6 +300,7 @@ namespace Pulumi.Aws.DirectConnect
         /// (**Deprecated**) The AWS Region where the connection is located. Use `ConnectionRegion` instead.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use ConnectionRegion instead.")]
         public Input<string>? Region { get; set; }
 
         /// <summary>

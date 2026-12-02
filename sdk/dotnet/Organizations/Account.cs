@@ -166,6 +166,7 @@ namespace Pulumi.Aws.Organizations
         /// (**Deprecated** use `State` instead) Status of the account in the organization.
         /// </summary>
         [Output("status")]
+        [Obsolete(@"status is deprecated. Use state instead.")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
@@ -368,6 +369,7 @@ namespace Pulumi.Aws.Organizations
         /// (**Deprecated** use `State` instead) Status of the account in the organization.
         /// </summary>
         [Input("status")]
+        [Obsolete(@"status is deprecated. Use state instead.")]
         public Input<string>? Status { get; set; }
 
         [Input("tags")]

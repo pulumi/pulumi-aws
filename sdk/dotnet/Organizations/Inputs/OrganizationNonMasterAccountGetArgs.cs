@@ -58,6 +58,7 @@ namespace Pulumi.Aws.Organizations.Inputs
         /// Status of the policy type as it relates to the associated root.
         /// </summary>
         [Input("status")]
+        [Obsolete(@"status is deprecated. Use state instead.")]
         public Input<string>? Status { get; set; }
 
         public OrganizationNonMasterAccountGetArgs()

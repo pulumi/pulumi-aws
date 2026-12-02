@@ -178,6 +178,7 @@ namespace Pulumi.Aws
     public sealed class GetDefaultTagsArgs : global::Pulumi.InvokeArgs
     {
         [Input("id")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public string? Id { get; set; }
 
         public GetDefaultTagsArgs()
@@ -189,6 +190,7 @@ namespace Pulumi.Aws
     public sealed class GetDefaultTagsInvokeArgs : global::Pulumi.InvokeArgs
     {
         [Input("id")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Input<string>? Id { get; set; }
 
         public GetDefaultTagsInvokeArgs()
@@ -201,6 +203,7 @@ namespace Pulumi.Aws
     [OutputType]
     public sealed class GetDefaultTagsResult
     {
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public readonly string Id;
         /// <summary>
         /// Key-value mapping of provider default tags.
@@ -213,7 +216,9 @@ namespace Pulumi.Aws
 
             ImmutableDictionary<string, string> tags)
         {
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             Tags = tags;
         }
     }

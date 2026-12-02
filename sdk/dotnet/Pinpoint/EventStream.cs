@@ -118,12 +118,14 @@ namespace Pulumi.Aws.Pinpoint
         /// Application ID.
         /// </summary>
         [Output("applicationId")]
+        [Obsolete(@"application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Output<string> ApplicationId { get; private set; } = null!;
 
         /// <summary>
         /// ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
         /// </summary>
         [Output("destinationStreamArn")]
+        [Obsolete(@"destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Output<string> DestinationStreamArn { get; private set; } = null!;
 
         /// <summary>
@@ -136,6 +138,7 @@ namespace Pulumi.Aws.Pinpoint
         /// IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
         /// </summary>
         [Output("roleArn")]
+        [Obsolete(@"role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Output<string> RoleArn { get; private set; } = null!;
 
 
@@ -188,12 +191,14 @@ namespace Pulumi.Aws.Pinpoint
         /// Application ID.
         /// </summary>
         [Input("applicationId", required: true)]
+        [Obsolete(@"application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Input<string> ApplicationId { get; set; } = null!;
 
         /// <summary>
         /// ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
         /// </summary>
         [Input("destinationStreamArn", required: true)]
+        [Obsolete(@"destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Input<string> DestinationStreamArn { get; set; } = null!;
 
         /// <summary>
@@ -206,6 +211,7 @@ namespace Pulumi.Aws.Pinpoint
         /// IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
         /// </summary>
         [Input("roleArn", required: true)]
+        [Obsolete(@"role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Input<string> RoleArn { get; set; } = null!;
 
         public EventStreamArgs()
@@ -220,12 +226,14 @@ namespace Pulumi.Aws.Pinpoint
         /// Application ID.
         /// </summary>
         [Input("applicationId")]
+        [Obsolete(@"application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Input<string>? ApplicationId { get; set; }
 
         /// <summary>
         /// ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
         /// </summary>
         [Input("destinationStreamArn")]
+        [Obsolete(@"destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Input<string>? DestinationStreamArn { get; set; }
 
         /// <summary>
@@ -238,6 +246,7 @@ namespace Pulumi.Aws.Pinpoint
         /// IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
         /// </summary>
         [Input("roleArn")]
+        [Obsolete(@"role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.")]
         public Input<string>? RoleArn { get; set; }
 
         public EventStreamState()

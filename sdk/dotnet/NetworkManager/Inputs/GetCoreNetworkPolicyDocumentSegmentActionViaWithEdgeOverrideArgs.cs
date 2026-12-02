@@ -28,6 +28,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         /// The preferred edge to use.
         /// </summary>
         [Input("useEdge")]
+        [Obsolete(@"use_edge is deprecated. Use UseEdgeLocation instead.")]
         public Input<string>? UseEdge { get; set; }
 
         /// <summary>

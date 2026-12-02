@@ -145,6 +145,7 @@ namespace Pulumi.Aws.CloudWatch
         /// Whether the rule should be enabled. Defaults to `True`. Conflicts with `State`.
         /// </summary>
         [Output("isEnabled")]
+        [Obsolete(@"is_enabled is deprecated. Use state instead.")]
         public Output<bool?> IsEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -271,6 +272,7 @@ namespace Pulumi.Aws.CloudWatch
         /// Whether the rule should be enabled. Defaults to `True`. Conflicts with `State`.
         /// </summary>
         [Input("isEnabled")]
+        [Obsolete(@"is_enabled is deprecated. Use state instead.")]
         public Input<bool>? IsEnabled { get; set; }
 
         /// <summary>
@@ -365,6 +367,7 @@ namespace Pulumi.Aws.CloudWatch
         /// Whether the rule should be enabled. Defaults to `True`. Conflicts with `State`.
         /// </summary>
         [Input("isEnabled")]
+        [Obsolete(@"is_enabled is deprecated. Use state instead.")]
         public Input<bool>? IsEnabled { get; set; }
 
         /// <summary>
