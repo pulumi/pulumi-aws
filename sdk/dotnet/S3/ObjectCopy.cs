@@ -288,6 +288,24 @@ namespace Pulumi.Aws.S3
         public Output<string?> MetadataDirective { get; private set; } = null!;
 
         /// <summary>
+        /// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `ObjectLockMode`. An event hold duration must not be set while this is `OFF`.
+        /// </summary>
+        [Output("objectLockEventHold")]
+        public Output<string> ObjectLockEventHold { get; private set; } = null!;
+
+        /// <summary>
+        /// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `ObjectLockEventHoldDurationYears`.
+        /// </summary>
+        [Output("objectLockEventHoldDurationDays")]
+        public Output<int> ObjectLockEventHoldDurationDays { get; private set; } = null!;
+
+        /// <summary>
+        /// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `ObjectLockEventHoldDurationDays`.
+        /// </summary>
+        [Output("objectLockEventHoldDurationYears")]
+        public Output<int> ObjectLockEventHoldDurationYears { get; private set; } = null!;
+
+        /// <summary>
         /// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
         /// </summary>
         [Output("objectLockLegalHoldStatus")]
@@ -396,6 +414,8 @@ namespace Pulumi.Aws.S3
 
         /// <summary>
         /// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+        /// 
+        /// &gt; **NOTE:** While an event hold is active, S3 advances `ObjectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `DefaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
         /// </summary>
         [Output("websiteRedirect")]
         public Output<string> WebsiteRedirect { get; private set; } = null!;
@@ -652,6 +672,24 @@ namespace Pulumi.Aws.S3
         public Input<string>? MetadataDirective { get; set; }
 
         /// <summary>
+        /// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `ObjectLockMode`. An event hold duration must not be set while this is `OFF`.
+        /// </summary>
+        [Input("objectLockEventHold")]
+        public Input<string>? ObjectLockEventHold { get; set; }
+
+        /// <summary>
+        /// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `ObjectLockEventHoldDurationYears`.
+        /// </summary>
+        [Input("objectLockEventHoldDurationDays")]
+        public Input<int>? ObjectLockEventHoldDurationDays { get; set; }
+
+        /// <summary>
+        /// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `ObjectLockEventHoldDurationDays`.
+        /// </summary>
+        [Input("objectLockEventHoldDurationYears")]
+        public Input<int>? ObjectLockEventHoldDurationYears { get; set; }
+
+        /// <summary>
         /// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
         /// </summary>
         [Input("objectLockLegalHoldStatus")]
@@ -752,6 +790,8 @@ namespace Pulumi.Aws.S3
 
         /// <summary>
         /// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+        /// 
+        /// &gt; **NOTE:** While an event hold is active, S3 advances `ObjectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `DefaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
         /// </summary>
         [Input("websiteRedirect")]
         public Input<string>? WebsiteRedirect { get; set; }
@@ -1017,6 +1057,24 @@ namespace Pulumi.Aws.S3
         public Input<string>? MetadataDirective { get; set; }
 
         /// <summary>
+        /// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `ObjectLockMode`. An event hold duration must not be set while this is `OFF`.
+        /// </summary>
+        [Input("objectLockEventHold")]
+        public Input<string>? ObjectLockEventHold { get; set; }
+
+        /// <summary>
+        /// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `ObjectLockEventHoldDurationYears`.
+        /// </summary>
+        [Input("objectLockEventHoldDurationDays")]
+        public Input<int>? ObjectLockEventHoldDurationDays { get; set; }
+
+        /// <summary>
+        /// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `ObjectLockEventHoldDurationDays`.
+        /// </summary>
+        [Input("objectLockEventHoldDurationYears")]
+        public Input<int>? ObjectLockEventHoldDurationYears { get; set; }
+
+        /// <summary>
         /// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
         /// </summary>
         [Input("objectLockLegalHoldStatus")]
@@ -1147,6 +1205,8 @@ namespace Pulumi.Aws.S3
 
         /// <summary>
         /// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+        /// 
+        /// &gt; **NOTE:** While an event hold is active, S3 advances `ObjectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `DefaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
         /// </summary>
         [Input("websiteRedirect")]
         public Input<string>? WebsiteRedirect { get; set; }

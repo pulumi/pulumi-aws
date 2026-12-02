@@ -66,42 +66,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:waf/regexPatternSet:RegexPatternSet")
 public class RegexPatternSet extends com.pulumi.resources.CustomResource {
     /**
-     * ARN
+     * ARN.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return ARN
+     * @return ARN.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The name or description of the Regex Pattern Set.
+     * Name or description of the Regex Pattern Set.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the Regex Pattern Set.
+     * @return Name or description of the Regex Pattern Set.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
+     * List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
      * 
      */
     @Export(name="regexPatternStrings", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> regexPatternStrings;
 
     /**
-     * @return A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
+     * @return List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
      * 
      */
     public Output<Optional<List<String>>> regexPatternStrings() {

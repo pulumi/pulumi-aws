@@ -17,14 +17,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     public static final DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs Empty = new DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs();
 
     /**
-     * The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+     * Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
      * 
      */
     @Import(name="redactionPlaceHolderText")
     private @Nullable Output<String> redactionPlaceHolderText;
 
     /**
-     * @return The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+     * @return Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
      * 
      */
     public Optional<Output<String>> redactionPlaceHolderText() {
@@ -32,14 +32,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+     * Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
      * 
      */
     @Import(name="redactionPlaceHolderType", required=true)
     private Output<String> redactionPlaceHolderType;
 
     /**
-     * @return The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+     * @return Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
      * 
      */
     public Output<String> redactionPlaceHolderType() {
@@ -72,7 +72,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param redactionPlaceHolderText The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+         * @param redactionPlaceHolderText Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param redactionPlaceHolderText The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+         * @param redactionPlaceHolderText Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param redactionPlaceHolderType The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+         * @param redactionPlaceHolderType Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param redactionPlaceHolderType The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+         * @param redactionPlaceHolderType Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
          * 
          * @return builder
          * 

@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Basic Usage
+ *
  * The following example below creates an HSM module in CloudHSM cluster.
  *
  * ```typescript
@@ -22,6 +24,32 @@ import * as utilities from "../utilities";
  *     subnetId: cluster.then(cluster => cluster.subnetIds?.[0]),
  *     clusterId: cluster.then(cluster => cluster.clusterId),
  * });
+ * ```
+ *
+ * ### Cluster Certificate Signing Request
+ *
+ * A cluster's certificate signing request (CSR) is only available after the first HSM is added to the cluster. This example creates a cluster and its first HSM, then reads the CSR with the `aws.cloudhsmv2.Cluster` data source. Sign the CSR and initialize the cluster outside of Terraform.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const exampleCluster = new aws.cloudhsmv2.Cluster("example", {
+ *     hsmType: "hsm2m.medium",
+ *     mode: "FIPS",
+ *     subnetIds: [
+ *         example1.id,
+ *         example2.id,
+ *     ],
+ * });
+ * const exampleHsm = new aws.cloudhsmv2.Hsm("example", {
+ *     clusterId: exampleCluster.clusterId,
+ *     subnetId: example1.id,
+ * });
+ * const example = aws.cloudhsmv2.getClusterOutput({
+ *     clusterId: exampleCluster.clusterId,
+ * });
+ * export const clusterCsr = example.apply(example => example.clusterCertificates?.[0]?.clusterCsr);
  * ```
  *
  * ## Import

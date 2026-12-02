@@ -166,6 +166,8 @@ type LookupSubnetResult struct {
 	MapCustomerOwnedIpOnLaunch bool `pulumi:"mapCustomerOwnedIpOnLaunch"`
 	// Whether public IP addresses are assigned on instance launch.
 	MapPublicIpOnLaunch bool `pulumi:"mapPublicIpOnLaunch"`
+	// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+	NetworkFirewallConnectivityType string `pulumi:"networkFirewallConnectivityType"`
 	// ARN of the Outpost.
 	OutpostArn string `pulumi:"outpostArn"`
 	// ID of the AWS account that owns the subnet.
@@ -314,6 +316,11 @@ func (o LookupSubnetResultOutput) MapCustomerOwnedIpOnLaunch() pulumi.BoolOutput
 // Whether public IP addresses are assigned on instance launch.
 func (o LookupSubnetResultOutput) MapPublicIpOnLaunch() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupSubnetResult) bool { return v.MapPublicIpOnLaunch }).(pulumi.BoolOutput)
+}
+
+// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+func (o LookupSubnetResultOutput) NetworkFirewallConnectivityType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupSubnetResult) string { return v.NetworkFirewallConnectivityType }).(pulumi.StringOutput)
 }
 
 // ARN of the Outpost.

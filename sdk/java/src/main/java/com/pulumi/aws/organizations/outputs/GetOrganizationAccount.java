@@ -48,10 +48,11 @@ public final class GetOrganizationAccount {
     /**
      * @return Status of the policy type as it relates to the associated root.
      * 
-     * @deprecated status is deprecated. Use state instead.
+     * @deprecated
+     * status is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* status is deprecated. Use state instead. */
     private String status;
 
     private GetOrganizationAccount() {}
@@ -107,10 +108,11 @@ public final class GetOrganizationAccount {
     /**
      * @return Status of the policy type as it relates to the associated root.
      * 
-     * @deprecated status is deprecated. Use state instead.
+     * @deprecated
+     * status is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* status is deprecated. Use state instead. */
     public String status() {
         return this.status;
     }

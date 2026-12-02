@@ -78,7 +78,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     /**
      * Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     @Import(name="region")
@@ -87,7 +87,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     public Optional<Output<String>> region() {
@@ -95,7 +95,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / &#92; , [ ] {@literal @}`.
+     * SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / \ , [ ] {@literal @}`.
      * 
      * The following arguments are optional:
      * 
@@ -104,7 +104,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> samAccountName;
 
     /**
-     * @return SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / &#92; , [ ] {@literal @}`.
+     * @return SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / \ , [ ] {@literal @}`.
      * 
      * The following arguments are optional:
      * 
@@ -245,7 +245,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param region Region where the group is managed. Defaults to the provider region.
          * 
-         * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+         * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param region Region where the group is managed. Defaults to the provider region.
          * 
-         * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+         * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param samAccountName SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / &#92; , [ ] {@literal @}`.
+         * @param samAccountName SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / \ , [ ] {@literal @}`.
          * 
          * The following arguments are optional:
          * 
@@ -281,7 +281,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param samAccountName SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / &#92; , [ ] {@literal @}`.
+         * @param samAccountName SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / \ , [ ] {@literal @}`.
          * 
          * The following arguments are optional:
          * 

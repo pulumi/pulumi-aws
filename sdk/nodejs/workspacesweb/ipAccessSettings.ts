@@ -141,11 +141,11 @@ export class IpAccessSettings extends pulumi.CustomResource {
      */
     declare public readonly customerManagedKey: pulumi.Output<string | undefined>;
     /**
-     * The description of the IP access settings.
+     * Description of the IP access settings.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The display name of the IP access settings.
+     * Display name of the IP access settings.
      */
     declare public readonly displayName: pulumi.Output<string>;
     /**
@@ -153,7 +153,7 @@ export class IpAccessSettings extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly ipAccessSettingsArn: pulumi.Output<string>;
     /**
-     * The IP rules of the IP access settings. See IP Rule below.
+     * IP rules of the IP access settings. See `ipRule` Block below.
      *
      * The following arguments are optional:
      */
@@ -235,11 +235,11 @@ export interface IpAccessSettingsState {
      */
     customerManagedKey?: pulumi.Input<string | undefined>;
     /**
-     * The description of the IP access settings.
+     * Description of the IP access settings.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The display name of the IP access settings.
+     * Display name of the IP access settings.
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
@@ -247,7 +247,7 @@ export interface IpAccessSettingsState {
      */
     ipAccessSettingsArn?: pulumi.Input<string | undefined>;
     /**
-     * The IP rules of the IP access settings. See IP Rule below.
+     * IP rules of the IP access settings. See `ipRule` Block below.
      *
      * The following arguments are optional:
      */
@@ -279,15 +279,15 @@ export interface IpAccessSettingsArgs {
      */
     customerManagedKey?: pulumi.Input<string | undefined>;
     /**
-     * The description of the IP access settings.
+     * Description of the IP access settings.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The display name of the IP access settings.
+     * Display name of the IP access settings.
      */
     displayName: pulumi.Input<string>;
     /**
-     * The IP rules of the IP access settings. See IP Rule below.
+     * IP rules of the IP access settings. See `ipRule` Block below.
      *
      * The following arguments are optional:
      */

@@ -36,15 +36,6 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * ARN of the PinPoint Application.
-     * * `campaign_hook[0].lambda_function_name` - Lambda function name or ARN to be called for delivery.
-     * * `campaign_hook[0].mode` - What mode Lambda should be invoked in.
-     * * `campaign_hook[0].web_url` - Web URL to call for hook.
-     * * `limits[0].daily` - Maximum number of messages that the campaign can send daily.
-     * * `limits[0].maximum_duration` - Length of time (in seconds) that the campaign can run before it ends and message deliveries stop.
-     * * `limits[0].messages_per_second` - Number of messages that the campaign can send per second.
-     * * `limits[0].total` - Maximum total number of messages that the campaign can send.
-     * * `quiet_time[0].end` - Default end time for quiet time in ISO 8601 format.
-     * * `quiet_time[0].start` - Default start time for quiet time in ISO 8601 format.
      * 
      */
     @Import(name="arn")
@@ -52,15 +43,6 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return ARN of the PinPoint Application.
-     * * `campaign_hook[0].lambda_function_name` - Lambda function name or ARN to be called for delivery.
-     * * `campaign_hook[0].mode` - What mode Lambda should be invoked in.
-     * * `campaign_hook[0].web_url` - Web URL to call for hook.
-     * * `limits[0].daily` - Maximum number of messages that the campaign can send daily.
-     * * `limits[0].maximum_duration` - Length of time (in seconds) that the campaign can run before it ends and message deliveries stop.
-     * * `limits[0].messages_per_second` - Number of messages that the campaign can send per second.
-     * * `limits[0].total` - Maximum total number of messages that the campaign can send.
-     * * `quiet_time[0].end` - Default end time for quiet time in ISO 8601 format.
-     * * `quiet_time[0].start` - Default start time for quiet time in ISO 8601 format.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -70,20 +52,22 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
     /**
      * Settings for invoking an AWS Lambda function that customizes a segment for a campaign. See below.
      * 
-     * @deprecated campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+     * @deprecated
+     * campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
      * 
      */
-    @Deprecated
+    @Deprecated /* campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
     @Import(name="campaignHook")
     private @Nullable Output<AppCampaignHookArgs> campaignHook;
 
     /**
      * @return Settings for invoking an AWS Lambda function that customizes a segment for a campaign. See below.
      * 
-     * @deprecated campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+     * @deprecated
+     * campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
      * 
      */
-    @Deprecated
+    @Deprecated /* campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
     public Optional<Output<AppCampaignHookArgs>> campaignHook() {
         return Optional.ofNullable(this.campaignHook);
     }
@@ -91,20 +75,22 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
     /**
      * Default campaign limits for the app. These limits apply to each campaign for the app, unless the campaign overrides the default with limits of its own. See below.
      * 
-     * @deprecated limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+     * @deprecated
+     * limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
      * 
      */
-    @Deprecated
+    @Deprecated /* limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
     @Import(name="limits")
     private @Nullable Output<AppLimitsArgs> limits;
 
     /**
      * @return Default campaign limits for the app. These limits apply to each campaign for the app, unless the campaign overrides the default with limits of its own. See below.
      * 
-     * @deprecated limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+     * @deprecated
+     * limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
      * 
      */
-    @Deprecated
+    @Deprecated /* limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
     public Optional<Output<AppLimitsArgs>> limits() {
         return Optional.ofNullable(this.limits);
     }
@@ -142,20 +128,22 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
     /**
      * Default quiet time for the app. Each campaign for this app sends no messages during this time unless the campaign overrides the default with a quiet time of its own. See below.
      * 
-     * @deprecated quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+     * @deprecated
+     * quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
      * 
      */
-    @Deprecated
+    @Deprecated /* quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
     @Import(name="quietTime")
     private @Nullable Output<AppQuietTimeArgs> quietTime;
 
     /**
      * @return Default quiet time for the app. Each campaign for this app sends no messages during this time unless the campaign overrides the default with a quiet time of its own. See below.
      * 
-     * @deprecated quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+     * @deprecated
+     * quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
      * 
      */
-    @Deprecated
+    @Deprecated /* quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
     public Optional<Output<AppQuietTimeArgs>> quietTime() {
         return Optional.ofNullable(this.quietTime);
     }
@@ -261,15 +249,6 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param arn ARN of the PinPoint Application.
-         * * `campaign_hook[0].lambda_function_name` - Lambda function name or ARN to be called for delivery.
-         * * `campaign_hook[0].mode` - What mode Lambda should be invoked in.
-         * * `campaign_hook[0].web_url` - Web URL to call for hook.
-         * * `limits[0].daily` - Maximum number of messages that the campaign can send daily.
-         * * `limits[0].maximum_duration` - Length of time (in seconds) that the campaign can run before it ends and message deliveries stop.
-         * * `limits[0].messages_per_second` - Number of messages that the campaign can send per second.
-         * * `limits[0].total` - Maximum total number of messages that the campaign can send.
-         * * `quiet_time[0].end` - Default end time for quiet time in ISO 8601 format.
-         * * `quiet_time[0].start` - Default start time for quiet time in ISO 8601 format.
          * 
          * @return builder
          * 
@@ -281,15 +260,6 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param arn ARN of the PinPoint Application.
-         * * `campaign_hook[0].lambda_function_name` - Lambda function name or ARN to be called for delivery.
-         * * `campaign_hook[0].mode` - What mode Lambda should be invoked in.
-         * * `campaign_hook[0].web_url` - Web URL to call for hook.
-         * * `limits[0].daily` - Maximum number of messages that the campaign can send daily.
-         * * `limits[0].maximum_duration` - Length of time (in seconds) that the campaign can run before it ends and message deliveries stop.
-         * * `limits[0].messages_per_second` - Number of messages that the campaign can send per second.
-         * * `limits[0].total` - Maximum total number of messages that the campaign can send.
-         * * `quiet_time[0].end` - Default end time for quiet time in ISO 8601 format.
-         * * `quiet_time[0].start` - Default start time for quiet time in ISO 8601 format.
          * 
          * @return builder
          * 
@@ -303,10 +273,11 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+         * @deprecated
+         * campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
          * 
          */
-        @Deprecated
+        @Deprecated /* campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
         public Builder campaignHook(@Nullable Output<AppCampaignHookArgs> campaignHook) {
             $.campaignHook = campaignHook;
             return this;
@@ -317,10 +288,11 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+         * @deprecated
+         * campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
          * 
          */
-        @Deprecated
+        @Deprecated /* campaign_hook is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
         public Builder campaignHook(AppCampaignHookArgs campaignHook) {
             return campaignHook(Output.of(campaignHook));
         }
@@ -330,10 +302,11 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+         * @deprecated
+         * limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
          * 
          */
-        @Deprecated
+        @Deprecated /* limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
         public Builder limits(@Nullable Output<AppLimitsArgs> limits) {
             $.limits = limits;
             return this;
@@ -344,10 +317,11 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+         * @deprecated
+         * limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
          * 
          */
-        @Deprecated
+        @Deprecated /* limits is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
         public Builder limits(AppLimitsArgs limits) {
             return limits(Output.of(limits));
         }
@@ -399,10 +373,11 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+         * @deprecated
+         * quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
          * 
          */
-        @Deprecated
+        @Deprecated /* quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
         public Builder quietTime(@Nullable Output<AppQuietTimeArgs> quietTime) {
             $.quietTime = quietTime;
             return this;
@@ -413,10 +388,11 @@ public final class AppState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
+         * @deprecated
+         * quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details.
          * 
          */
-        @Deprecated
+        @Deprecated /* quiet_time is deprecated. AWS End User Messaging engagement features are being discontinued on October 30, 2026. See the AWS End User Messaging migration guide for details. */
         public Builder quietTime(AppQuietTimeArgs quietTime) {
             return quietTime(Output.of(quietTime));
         }

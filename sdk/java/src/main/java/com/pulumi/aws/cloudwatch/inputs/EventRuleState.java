@@ -95,20 +95,22 @@ public final class EventRuleState extends com.pulumi.resources.ResourceArgs {
     /**
      * Whether the rule should be enabled. Defaults to `true`. Conflicts with `state`.
      * 
-     * @deprecated is_enabled is deprecated. Use state instead.
+     * @deprecated
+     * is_enabled is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* is_enabled is deprecated. Use state instead. */
     @Import(name="isEnabled")
     private @Nullable Output<Boolean> isEnabled;
 
     /**
      * @return Whether the rule should be enabled. Defaults to `true`. Conflicts with `state`.
      * 
-     * @deprecated is_enabled is deprecated. Use state instead.
+     * @deprecated
+     * is_enabled is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* is_enabled is deprecated. Use state instead. */
     public Optional<Output<Boolean>> isEnabled() {
         return Optional.ofNullable(this.isEnabled);
     }
@@ -384,10 +386,11 @@ public final class EventRuleState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated is_enabled is deprecated. Use state instead.
+         * @deprecated
+         * is_enabled is deprecated. Use state instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* is_enabled is deprecated. Use state instead. */
         public Builder isEnabled(@Nullable Output<Boolean> isEnabled) {
             $.isEnabled = isEnabled;
             return this;
@@ -398,10 +401,11 @@ public final class EventRuleState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated is_enabled is deprecated. Use state instead.
+         * @deprecated
+         * is_enabled is deprecated. Use state instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* is_enabled is deprecated. Use state instead. */
         public Builder isEnabled(Boolean isEnabled) {
             return isEnabled(Output.of(isEnabled));
         }

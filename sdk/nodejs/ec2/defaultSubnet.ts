@@ -108,6 +108,10 @@ export class DefaultSubnet extends pulumi.CustomResource {
     declare public readonly ipv6Native: pulumi.Output<boolean | undefined>;
     declare public readonly mapCustomerOwnedIpOnLaunch: pulumi.Output<boolean | undefined>;
     declare public readonly mapPublicIpOnLaunch: pulumi.Output<boolean | undefined>;
+    /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+     */
+    declare public /*out*/ readonly networkFirewallConnectivityType: pulumi.Output<string>;
     declare public /*out*/ readonly outpostArn: pulumi.Output<string>;
     declare public /*out*/ readonly ownerId: pulumi.Output<string>;
     declare public readonly privateDnsHostnameTypeOnLaunch: pulumi.Output<string>;
@@ -152,6 +156,7 @@ export class DefaultSubnet extends pulumi.CustomResource {
             resourceInputs["ipv6Native"] = state?.ipv6Native;
             resourceInputs["mapCustomerOwnedIpOnLaunch"] = state?.mapCustomerOwnedIpOnLaunch;
             resourceInputs["mapPublicIpOnLaunch"] = state?.mapPublicIpOnLaunch;
+            resourceInputs["networkFirewallConnectivityType"] = state?.networkFirewallConnectivityType;
             resourceInputs["outpostArn"] = state?.outpostArn;
             resourceInputs["ownerId"] = state?.ownerId;
             resourceInputs["privateDnsHostnameTypeOnLaunch"] = state?.privateDnsHostnameTypeOnLaunch;
@@ -184,6 +189,7 @@ export class DefaultSubnet extends pulumi.CustomResource {
             resourceInputs["enableLniAtDeviceIndex"] = undefined /*out*/;
             resourceInputs["existingDefaultSubnet"] = undefined /*out*/;
             resourceInputs["ipv6CidrBlockAssociationId"] = undefined /*out*/;
+            resourceInputs["networkFirewallConnectivityType"] = undefined /*out*/;
             resourceInputs["outpostArn"] = undefined /*out*/;
             resourceInputs["ownerId"] = undefined /*out*/;
             resourceInputs["tagsAll"] = undefined /*out*/;
@@ -231,6 +237,10 @@ export interface DefaultSubnetState {
     ipv6Native?: pulumi.Input<boolean | undefined>;
     mapCustomerOwnedIpOnLaunch?: pulumi.Input<boolean | undefined>;
     mapPublicIpOnLaunch?: pulumi.Input<boolean | undefined>;
+    /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+     */
+    networkFirewallConnectivityType?: pulumi.Input<string | undefined>;
     outpostArn?: pulumi.Input<string | undefined>;
     ownerId?: pulumi.Input<string | undefined>;
     privateDnsHostnameTypeOnLaunch?: pulumi.Input<string | undefined>;

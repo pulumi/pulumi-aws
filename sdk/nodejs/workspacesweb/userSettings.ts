@@ -149,7 +149,7 @@ export class UserSettings extends pulumi.CustomResource {
      */
     declare public readonly additionalEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * List of web portal ARNs to associate with the user settings.
+     * List of web portal ARNs associated with the user settings.
      */
     declare public /*out*/ readonly associatedPortalArns: pulumi.Output<string[]>;
     /**
@@ -157,7 +157,7 @@ export class UserSettings extends pulumi.CustomResource {
      */
     declare public readonly cookieSynchronizationConfiguration: pulumi.Output<outputs.workspacesweb.UserSettingsCookieSynchronizationConfiguration | undefined>;
     /**
-     * Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      */
     declare public readonly copyAllowed: pulumi.Output<string>;
     /**
@@ -165,7 +165,7 @@ export class UserSettings extends pulumi.CustomResource {
      */
     declare public readonly customerManagedKey: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
      */
     declare public readonly deepLinkAllowed: pulumi.Output<string>;
     /**
@@ -173,7 +173,7 @@ export class UserSettings extends pulumi.CustomResource {
      */
     declare public readonly disconnectTimeoutInMinutes: pulumi.Output<number | undefined>;
     /**
-     * Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      */
     declare public readonly downloadAllowed: pulumi.Output<string>;
     /**
@@ -181,11 +181,11 @@ export class UserSettings extends pulumi.CustomResource {
      */
     declare public readonly idleDisconnectTimeoutInMinutes: pulumi.Output<number | undefined>;
     /**
-     * Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      */
     declare public readonly pasteAllowed: pulumi.Output<string>;
     /**
-     * Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
      */
     declare public readonly printAllowed: pulumi.Output<string>;
     /**
@@ -205,7 +205,7 @@ export class UserSettings extends pulumi.CustomResource {
      */
     declare public readonly toolbarConfiguration: pulumi.Output<outputs.workspacesweb.UserSettingsToolbarConfiguration | undefined>;
     /**
-     * Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      *
      * The following arguments are optional:
      */
@@ -296,7 +296,7 @@ export interface UserSettingsState {
      */
     additionalEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * List of web portal ARNs to associate with the user settings.
+     * List of web portal ARNs associated with the user settings.
      */
     associatedPortalArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -304,7 +304,7 @@ export interface UserSettingsState {
      */
     cookieSynchronizationConfiguration?: pulumi.Input<inputs.workspacesweb.UserSettingsCookieSynchronizationConfiguration | undefined>;
     /**
-     * Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      */
     copyAllowed?: pulumi.Input<string | undefined>;
     /**
@@ -312,7 +312,7 @@ export interface UserSettingsState {
      */
     customerManagedKey?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
      */
     deepLinkAllowed?: pulumi.Input<string | undefined>;
     /**
@@ -320,7 +320,7 @@ export interface UserSettingsState {
      */
     disconnectTimeoutInMinutes?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      */
     downloadAllowed?: pulumi.Input<string | undefined>;
     /**
@@ -328,11 +328,11 @@ export interface UserSettingsState {
      */
     idleDisconnectTimeoutInMinutes?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      */
     pasteAllowed?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
      */
     printAllowed?: pulumi.Input<string | undefined>;
     /**
@@ -352,7 +352,7 @@ export interface UserSettingsState {
      */
     toolbarConfiguration?: pulumi.Input<inputs.workspacesweb.UserSettingsToolbarConfiguration | undefined>;
     /**
-     * Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      *
      * The following arguments are optional:
      */
@@ -376,7 +376,7 @@ export interface UserSettingsArgs {
      */
     cookieSynchronizationConfiguration?: pulumi.Input<inputs.workspacesweb.UserSettingsCookieSynchronizationConfiguration | undefined>;
     /**
-     * Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      */
     copyAllowed: pulumi.Input<string>;
     /**
@@ -384,7 +384,7 @@ export interface UserSettingsArgs {
      */
     customerManagedKey?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
      */
     deepLinkAllowed?: pulumi.Input<string | undefined>;
     /**
@@ -392,7 +392,7 @@ export interface UserSettingsArgs {
      */
     disconnectTimeoutInMinutes?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      */
     downloadAllowed: pulumi.Input<string>;
     /**
@@ -400,11 +400,11 @@ export interface UserSettingsArgs {
      */
     idleDisconnectTimeoutInMinutes?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      */
     pasteAllowed: pulumi.Input<string>;
     /**
-     * Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
      */
     printAllowed: pulumi.Input<string>;
     /**
@@ -420,7 +420,7 @@ export interface UserSettingsArgs {
      */
     toolbarConfiguration?: pulumi.Input<inputs.workspacesweb.UserSettingsToolbarConfiguration | undefined>;
     /**
-     * Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      *
      * The following arguments are optional:
      */

@@ -3,9 +3,11 @@
 
 package com.pulumi.aws.ec2.inputs;
 
+import com.pulumi.aws.ec2.inputs.RouteIgwFirewallArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -122,6 +124,21 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> gatewayId() {
         return Optional.ofNullable(this.gatewayId);
+    }
+
+    /**
+     * Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+     * 
+     */
+    @Import(name="igwFirewalls")
+    private @Nullable Output<List<RouteIgwFirewallArgs>> igwFirewalls;
+
+    /**
+     * @return Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+     * 
+     */
+    public Optional<Output<List<RouteIgwFirewallArgs>>> igwFirewalls() {
+        return Optional.ofNullable(this.igwFirewalls);
     }
 
     /**
@@ -337,6 +354,7 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
         this.destinationPrefixListId = $.destinationPrefixListId;
         this.egressOnlyGatewayId = $.egressOnlyGatewayId;
         this.gatewayId = $.gatewayId;
+        this.igwFirewalls = $.igwFirewalls;
         this.instanceId = $.instanceId;
         this.instanceOwnerId = $.instanceOwnerId;
         this.localGatewayId = $.localGatewayId;
@@ -519,6 +537,37 @@ public final class RouteState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder gatewayId(String gatewayId) {
             return gatewayId(Output.of(gatewayId));
+        }
+
+        /**
+         * @param igwFirewalls Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder igwFirewalls(@Nullable Output<List<RouteIgwFirewallArgs>> igwFirewalls) {
+            $.igwFirewalls = igwFirewalls;
+            return this;
+        }
+
+        /**
+         * @param igwFirewalls Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder igwFirewalls(List<RouteIgwFirewallArgs> igwFirewalls) {
+            return igwFirewalls(Output.of(igwFirewalls));
+        }
+
+        /**
+         * @param igwFirewalls Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder igwFirewalls(RouteIgwFirewallArgs... igwFirewalls) {
+            return igwFirewalls(List.of(igwFirewalls));
         }
 
         /**

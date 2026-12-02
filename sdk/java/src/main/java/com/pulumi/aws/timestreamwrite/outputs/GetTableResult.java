@@ -24,10 +24,6 @@ public final class GetTableResult {
      * 
      */
     private String creationTime;
-    /**
-     * @return Name of database.
-     * 
-     */
     private String databaseName;
     /**
      * @return Last time table was updated.
@@ -76,10 +72,6 @@ public final class GetTableResult {
     public String creationTime() {
         return this.creationTime;
     }
-    /**
-     * @return Name of database.
-     * 
-     */
     public String databaseName() {
         return this.databaseName;
     }

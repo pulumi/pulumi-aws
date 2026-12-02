@@ -79,7 +79,7 @@ export interface GetImageResult {
      */
     readonly appstreamAgentVersion: string;
     /**
-     * ARN of the image.
+     * ARN of the application.
      */
     readonly arn: string;
     /**

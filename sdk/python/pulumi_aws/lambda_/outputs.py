@@ -47,6 +47,7 @@ __all__ = [
     'EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigAccessConfig',
     'EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfig',
     'EventSourceMappingSourceAccessConfiguration',
+    'FunctionAcceleratorConfig',
     'FunctionCapacityProviderConfig',
     'FunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig',
     'FunctionDeadLetterConfig',
@@ -71,6 +72,7 @@ __all__ = [
     'MicrovmsImageTimeouts',
     'GetCodeSigningConfigAllowedPublisherResult',
     'GetCodeSigningConfigPolicyResult',
+    'GetFunctionAcceleratorConfigResult',
     'GetFunctionCapacityProviderConfigResult',
     'GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigResult',
     'GetFunctionDeadLetterConfigResult',
@@ -1313,6 +1315,41 @@ class EventSourceMappingSourceAccessConfiguration(dict):
 
 
 @pulumi.output_type
+class FunctionAcceleratorConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "acceleratorMemorySize":
+            suggest = "accelerator_memory_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FunctionAcceleratorConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FunctionAcceleratorConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FunctionAcceleratorConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 accelerator_memory_size: _builtins.int):
+        """
+        :param _builtins.int accelerator_memory_size: Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+        """
+        pulumi.set(__self__, "accelerator_memory_size", accelerator_memory_size)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorMemorySize")
+    def accelerator_memory_size(self) -> _builtins.int:
+        """
+        Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+        """
+        return pulumi.get(self, "accelerator_memory_size")
+
+
+@pulumi.output_type
 class FunctionCapacityProviderConfig(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2311,6 +2348,24 @@ class GetCodeSigningConfigPolicyResult(dict):
         Code signing configuration policy for deployment validation failure. Valid values: `Warn`, `Enforce`.
         """
         return pulumi.get(self, "untrusted_artifact_on_deployment")
+
+
+@pulumi.output_type
+class GetFunctionAcceleratorConfigResult(dict):
+    def __init__(__self__, *,
+                 accelerator_memory_size: _builtins.int):
+        """
+        :param _builtins.int accelerator_memory_size: Minimum accelerator (GPU) memory per execution environment, in GiB.
+        """
+        pulumi.set(__self__, "accelerator_memory_size", accelerator_memory_size)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorMemorySize")
+    def accelerator_memory_size(self) -> _builtins.int:
+        """
+        Minimum accelerator (GPU) memory per execution environment, in GiB.
+        """
+        return pulumi.get(self, "accelerator_memory_size")
 
 
 @pulumi.output_type

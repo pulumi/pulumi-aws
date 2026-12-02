@@ -54,7 +54,7 @@ type LookupDirectoryArgs struct {
 	DirectoryId string `pulumi:"directoryId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags assigned to the WorkSpaces directory.
+	// Map of tags assigned to the WorkSpaces directory.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -63,7 +63,8 @@ type LookupDirectoryResult struct {
 	// Configuration for Active Directory integration when `workspaceType` is set to `POOLS`.
 	ActiveDirectoryConfigs []GetDirectoryActiveDirectoryConfig `pulumi:"activeDirectoryConfigs"`
 	// Directory alias.
-	Alias                          string                                     `pulumi:"alias"`
+	Alias string `pulumi:"alias"`
+	// Configuration of certificate-based authentication (CBA) integration.
 	CertificateBasedAuthProperties []GetDirectoryCertificateBasedAuthProperty `pulumi:"certificateBasedAuthProperties"`
 	// User name for the service account.
 	CustomerUserName string `pulumi:"customerUserName"`
@@ -82,29 +83,30 @@ type LookupDirectoryResult struct {
 	IpGroupIds []string `pulumi:"ipGroupIds"`
 	Region     string   `pulumi:"region"`
 	// Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
-	RegistrationCode string                     `pulumi:"registrationCode"`
-	SamlProperties   []GetDirectorySamlProperty `pulumi:"samlProperties"`
-	// The permissions to enable or disable self-service capabilities.
+	RegistrationCode string `pulumi:"registrationCode"`
+	// Configuration of SAML authentication integration.
+	SamlProperties []GetDirectorySamlProperty `pulumi:"samlProperties"`
+	// Permissions to enable or disable self-service capabilities.
 	SelfServicePermissions []GetDirectorySelfServicePermission `pulumi:"selfServicePermissions"`
 	// Identifiers of the subnets where the directory resides.
 	SubnetIds []string `pulumi:"subnetIds"`
-	// A map of tags assigned to the WorkSpaces directory.
+	// Map of tags assigned to the WorkSpaces directory.
 	Tags map[string]string `pulumi:"tags"`
 	// Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
 	Tenancy string `pulumi:"tenancy"`
-	// The user identity type for the WorkSpaces directory.
+	// User identity type for the WorkSpaces directory.
 	UserIdentityType string `pulumi:"userIdentityType"`
-	// Specifies which devices and operating systems users can use to access their WorkSpaces.
+	// Devices and operating systems that users can use to access their WorkSpaces.
 	WorkspaceAccessProperties []GetDirectoryWorkspaceAccessProperty `pulumi:"workspaceAccessProperties"`
-	// The default properties that are used for creating WorkSpaces.
+	// Default properties that are used for creating WorkSpaces.
 	WorkspaceCreationProperties []GetDirectoryWorkspaceCreationProperty `pulumi:"workspaceCreationProperties"`
-	// The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+	// Description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
 	WorkspaceDirectoryDescription string `pulumi:"workspaceDirectoryDescription"`
-	// The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+	// Name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
 	WorkspaceDirectoryName string `pulumi:"workspaceDirectoryName"`
-	// The identifier of the security group that is assigned to new WorkSpaces.
+	// Identifier of the security group that is assigned to new WorkSpaces.
 	WorkspaceSecurityGroupId string `pulumi:"workspaceSecurityGroupId"`
-	// The type of WorkSpaces directory.
+	// Type of WorkSpaces directory.
 	WorkspaceType string `pulumi:"workspaceType"`
 }
 
@@ -119,7 +121,7 @@ type LookupDirectoryOutputArgs struct {
 	DirectoryId pulumi.StringInput `pulumi:"directoryId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// A map of tags assigned to the WorkSpaces directory.
+	// Map of tags assigned to the WorkSpaces directory.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -152,6 +154,7 @@ func (o LookupDirectoryResultOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.Alias }).(pulumi.StringOutput)
 }
 
+// Configuration of certificate-based authentication (CBA) integration.
 func (o LookupDirectoryResultOutput) CertificateBasedAuthProperties() GetDirectoryCertificateBasedAuthPropertyArrayOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) []GetDirectoryCertificateBasedAuthProperty {
 		return v.CertificateBasedAuthProperties
@@ -206,11 +209,12 @@ func (o LookupDirectoryResultOutput) RegistrationCode() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.RegistrationCode }).(pulumi.StringOutput)
 }
 
+// Configuration of SAML authentication integration.
 func (o LookupDirectoryResultOutput) SamlProperties() GetDirectorySamlPropertyArrayOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) []GetDirectorySamlProperty { return v.SamlProperties }).(GetDirectorySamlPropertyArrayOutput)
 }
 
-// The permissions to enable or disable self-service capabilities.
+// Permissions to enable or disable self-service capabilities.
 func (o LookupDirectoryResultOutput) SelfServicePermissions() GetDirectorySelfServicePermissionArrayOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) []GetDirectorySelfServicePermission { return v.SelfServicePermissions }).(GetDirectorySelfServicePermissionArrayOutput)
 }
@@ -220,7 +224,7 @@ func (o LookupDirectoryResultOutput) SubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) []string { return v.SubnetIds }).(pulumi.StringArrayOutput)
 }
 
-// A map of tags assigned to the WorkSpaces directory.
+// Map of tags assigned to the WorkSpaces directory.
 func (o LookupDirectoryResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -230,41 +234,41 @@ func (o LookupDirectoryResultOutput) Tenancy() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.Tenancy }).(pulumi.StringOutput)
 }
 
-// The user identity type for the WorkSpaces directory.
+// User identity type for the WorkSpaces directory.
 func (o LookupDirectoryResultOutput) UserIdentityType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.UserIdentityType }).(pulumi.StringOutput)
 }
 
-// Specifies which devices and operating systems users can use to access their WorkSpaces.
+// Devices and operating systems that users can use to access their WorkSpaces.
 func (o LookupDirectoryResultOutput) WorkspaceAccessProperties() GetDirectoryWorkspaceAccessPropertyArrayOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) []GetDirectoryWorkspaceAccessProperty {
 		return v.WorkspaceAccessProperties
 	}).(GetDirectoryWorkspaceAccessPropertyArrayOutput)
 }
 
-// The default properties that are used for creating WorkSpaces.
+// Default properties that are used for creating WorkSpaces.
 func (o LookupDirectoryResultOutput) WorkspaceCreationProperties() GetDirectoryWorkspaceCreationPropertyArrayOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) []GetDirectoryWorkspaceCreationProperty {
 		return v.WorkspaceCreationProperties
 	}).(GetDirectoryWorkspaceCreationPropertyArrayOutput)
 }
 
-// The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+// Description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
 func (o LookupDirectoryResultOutput) WorkspaceDirectoryDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.WorkspaceDirectoryDescription }).(pulumi.StringOutput)
 }
 
-// The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+// Name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
 func (o LookupDirectoryResultOutput) WorkspaceDirectoryName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.WorkspaceDirectoryName }).(pulumi.StringOutput)
 }
 
-// The identifier of the security group that is assigned to new WorkSpaces.
+// Identifier of the security group that is assigned to new WorkSpaces.
 func (o LookupDirectoryResultOutput) WorkspaceSecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.WorkspaceSecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The type of WorkSpaces directory.
+// Type of WorkSpaces directory.
 func (o LookupDirectoryResultOutput) WorkspaceType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDirectoryResult) string { return v.WorkspaceType }).(pulumi.StringOutput)
 }

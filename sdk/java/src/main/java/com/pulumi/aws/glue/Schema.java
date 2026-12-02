@@ -37,22 +37,22 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new Schema("example", SchemaArgs.builder()
  *             .schemaName("example")
  *             .registryArn(test.get("arn"))
  *             .dataFormat("AVRO")
  *             .compatibility("NONE")
- *             .schemaDefinition("}{&#92;{@code "type}&#92;{@code ": }&#92;{@code "record}&#92;{@code ", }&#92;{@code "name}&#92;{@code ": }&#92;{@code "r1}&#92;{@code ", }&#92;{@code "fields}&#92;{@code ": [ }{&#92;{@code "name}&#92;{@code ": }&#92;{@code "f1}&#92;{@code ", }&#92;{@code "type}&#92;{@code ": }&#92;{@code "int}&#92;{@code "}}{@code , }{&#92;{@code "name}&#92;{@code ": }&#92;{@code "f2}&#92;{@code ", }&#92;{@code "type}&#92;{@code ": }&#92;{@code "string}&#92;{@code "}}{@code  ]}}{@code ")
+ *             .schemaDefinition("{\"type\": \"record\", \"name\": \"r1\", \"fields\": [ {\"name\": \"f1\", \"type\": \"int\"}, {\"name\": \"f2\", \"type\": \"string\"} ]}")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

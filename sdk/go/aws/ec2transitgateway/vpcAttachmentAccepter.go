@@ -22,6 +22,8 @@ import (
 //
 // ## Example Usage
 //
+// ### Basic Usage
+//
 // ```go
 // package main
 //
@@ -38,6 +40,115 @@ import (
 //				TransitGatewayAttachmentId: pulumi.Any(exampleAwsEc2TransitGatewayVpcAttachment.Id),
 //				Tags: pulumi.StringMap{
 //					"Name": pulumi.String("Example cross-account attachment"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Cross-Account Usage
+//
+// This example creates a Transit Gateway in one AWS account (the accepter), shares it with a second AWS account (the VPC owner) using Resource Access Manager (RAM), attaches a VPC in the second account to the Transit Gateway, and accepts the attachment in the first account.
+//
+// > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). For accounts outside the Organization, set `allowExternalPrincipals = true` on the `ram.ResourceShare`, accept the RAM invitation in the VPC owner's account with the `ram.ResourceShareAccepter` resource, and add the accepter to the attachment's `dependsOn`.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2transitgateway"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ram"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			vpcOwner, err := aws.GetCallerIdentity(ctx, &aws.GetCallerIdentityArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			available, err := aws.GetAvailabilityZones(ctx, &aws.GetAvailabilityZonesArgs{
+//				State: pulumi.StringRef("available"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: create and share the Transit Gateway.
+//			example, err := ec2transitgateway.NewTransitGateway(ctx, "example", &ec2transitgateway.TransitGatewayArgs{
+//				Tags: pulumi.StringMap{
+//					"Name": pulumi.String("example"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleResourceShare, err := ram.NewResourceShare(ctx, "example", &ram.ResourceShareArgs{
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleResourceAssociation, err := ram.NewResourceAssociation(ctx, "example", &ram.ResourceAssociationArgs{
+//				ResourceArn:      example.Arn,
+//				ResourceShareArn: exampleResourceShare.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			examplePrincipalAssociation, err := ram.NewPrincipalAssociation(ctx, "example", &ram.PrincipalAssociationArgs{
+//				Principal:        pulumi.String(vpcOwner.AccountId),
+//				ResourceShareArn: exampleResourceShare.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// VPC owner's side: create the VPC and the attachment.
+//			exampleVpc, err := ec2.NewVpc(ctx, "example", &ec2.VpcArgs{
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleSubnet, err := ec2.NewSubnet(ctx, "example", &ec2.SubnetArgs{
+//				AvailabilityZone: pulumi.String(available.Names[0]),
+//				CidrBlock:        pulumi.String("10.0.0.0/24"),
+//				VpcId:            exampleVpc.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleVpcAttachment, err := ec2transitgateway.NewVpcAttachment(ctx, "example", &ec2transitgateway.VpcAttachmentArgs{
+//				SubnetIds: pulumi.StringArray{
+//					exampleSubnet.ID(),
+//				},
+//				TransitGatewayId: example.ID(),
+//				VpcId:            exampleVpc.ID(),
+//				Tags: pulumi.StringMap{
+//					"Name": pulumi.String("example"),
+//					"Side": pulumi.String("Creator"),
+//				},
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				examplePrincipalAssociation,
+//				exampleResourceAssociation,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: accept the attachment.
+//			_, err = ec2transitgateway.NewVpcAttachmentAccepter(ctx, "example", &ec2transitgateway.VpcAttachmentAccepterArgs{
+//				TransitGatewayAttachmentId: exampleVpcAttachment.ID(),
+//				Tags: pulumi.StringMap{
+//					"Name": pulumi.String("example"),
+//					"Side": pulumi.String("Accepter"),
 //				},
 //			})
 //			if err != nil {

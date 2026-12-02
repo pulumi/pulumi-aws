@@ -73,25 +73,25 @@ namespace Pulumi.Aws.Waf
     public partial class RateBasedRule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ARN
+        /// ARN.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description for the Amazon CloudWatch metric of this rule.
+        /// Name or description for the Amazon CloudWatch metric of this rule.
         /// </summary>
         [Output("metricName")]
         public Output<string> MetricName { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description of the rule.
+        /// Name or description of the rule.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The objects to include in a rule (documented below).
+        /// Objects to include in a rule. See `Predicates` Block below for details.
         /// </summary>
         [Output("predicates")]
         public Output<ImmutableArray<Outputs.RateBasedRulePredicate>> Predicates { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.Aws.Waf
         public Output<string> RateKey { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        /// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         /// </summary>
         [Output("rateLimit")]
         public Output<int> RateLimit { get; private set; } = null!;
@@ -115,7 +115,7 @@ namespace Pulumi.Aws.Waf
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -167,13 +167,13 @@ namespace Pulumi.Aws.Waf
     public sealed class RateBasedRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name or description for the Amazon CloudWatch metric of this rule.
+        /// Name or description for the Amazon CloudWatch metric of this rule.
         /// </summary>
         [Input("metricName", required: true)]
         public Input<string> MetricName { get; set; } = null!;
 
         /// <summary>
-        /// The name or description of the rule.
+        /// Name or description of the rule.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -182,7 +182,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.RateBasedRulePredicateArgs>? _predicates;
 
         /// <summary>
-        /// The objects to include in a rule (documented below).
+        /// Objects to include in a rule. See `Predicates` Block below for details.
         /// </summary>
         public InputList<Inputs.RateBasedRulePredicateArgs> Predicates
         {
@@ -197,7 +197,7 @@ namespace Pulumi.Aws.Waf
         public Input<string> RateKey { get; set; } = null!;
 
         /// <summary>
-        /// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        /// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         /// </summary>
         [Input("rateLimit", required: true)]
         public Input<int> RateLimit { get; set; } = null!;
@@ -223,19 +223,19 @@ namespace Pulumi.Aws.Waf
     public sealed class RateBasedRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN
+        /// ARN.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The name or description for the Amazon CloudWatch metric of this rule.
+        /// Name or description for the Amazon CloudWatch metric of this rule.
         /// </summary>
         [Input("metricName")]
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The name or description of the rule.
+        /// Name or description of the rule.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -244,7 +244,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.RateBasedRulePredicateGetArgs>? _predicates;
 
         /// <summary>
-        /// The objects to include in a rule (documented below).
+        /// Objects to include in a rule. See `Predicates` Block below for details.
         /// </summary>
         public InputList<Inputs.RateBasedRulePredicateGetArgs> Predicates
         {
@@ -259,7 +259,7 @@ namespace Pulumi.Aws.Waf
         public Input<string>? RateKey { get; set; }
 
         /// <summary>
-        /// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        /// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         /// </summary>
         [Input("rateLimit")]
         public Input<int>? RateLimit { get; set; }
@@ -280,7 +280,7 @@ namespace Pulumi.Aws.Waf
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

@@ -100,7 +100,113 @@ import (
 //
 // ### Transit Gateway Attached Firewall (Cross Account)
 //
-// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `networkfirewall.Firewall` and `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+// This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+//
+// > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2transitgateway"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/networkfirewall"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ram"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			firewallOwner, err := aws.GetCallerIdentity(ctx, &aws.GetCallerIdentityArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			available, err := aws.GetAvailabilityZones(ctx, &aws.GetAvailabilityZonesArgs{
+//				Filters: []aws.GetAvailabilityZonesFilter{
+//					{
+//						Name: "opt-in-status",
+//						Values: []string{
+//							"opt-in-not-required",
+//						},
+//					},
+//				},
+//				State: pulumi.StringRef("available"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: create and share the Transit Gateway.
+//			example, err := ec2transitgateway.NewTransitGateway(ctx, "example", nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleResourceShare, err := ram.NewResourceShare(ctx, "example", &ram.ResourceShareArgs{
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleResourceAssociation, err := ram.NewResourceAssociation(ctx, "example", &ram.ResourceAssociationArgs{
+//				ResourceArn:      example.Arn,
+//				ResourceShareArn: exampleResourceShare.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			examplePrincipalAssociation, err := ram.NewPrincipalAssociation(ctx, "example", &ram.PrincipalAssociationArgs{
+//				Principal:        pulumi.String(firewallOwner.AccountId),
+//				ResourceShareArn: exampleResourceShare.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+//			exampleFirewallPolicy, err := networkfirewall.NewFirewallPolicy(ctx, "example", &networkfirewall.FirewallPolicyArgs{
+//				FirewallPolicy: &networkfirewall.FirewallPolicyFirewallPolicyArgs{
+//					StatelessFragmentDefaultActions: pulumi.StringArray{
+//						pulumi.String("aws:drop"),
+//					},
+//					StatelessDefaultActions: pulumi.StringArray{
+//						pulumi.String("aws:pass"),
+//					},
+//				},
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleFirewall, err := networkfirewall.NewFirewall(ctx, "example", &networkfirewall.FirewallArgs{
+//				AvailabilityZoneMappings: networkfirewall.FirewallAvailabilityZoneMappingArray{
+//					&networkfirewall.FirewallAvailabilityZoneMappingArgs{
+//						AvailabilityZoneId: pulumi.String(available.ZoneIds[0]),
+//					},
+//				},
+//				Name:              pulumi.String("example"),
+//				FirewallPolicyArn: exampleFirewallPolicy.Arn,
+//				TransitGatewayId:  example.ID(),
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				examplePrincipalAssociation,
+//				exampleResourceAssociation,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: accept the attachment.
+//			_, err = networkfirewall.NewFirewallTransitGatewayAttachmentAccepter(ctx, "example", &networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs{
+//				TransitGatewayAttachmentId: exampleFirewall.FirewallStatuses.ApplyT(func(firewallStatuses []networkfirewall.FirewallFirewallStatus) (*string, error) {
+//					return firewallStatuses[0].TransitGatewayAttachmentSyncStates[0].AttachmentId, nil
+//				}).(pulumi.StringPtrOutput),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 //
 // ## Import
 //

@@ -40,12 +40,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new OrganizationCustomPolicyRule("example", OrganizationCustomPolicyRuleArgs.builder()
  *             .name("example_rule_name")
  *             .policyRuntime("guard-2.x.x")
@@ -53,22 +53,22 @@ import javax.annotation.Nullable;
  * let status = ['ACTIVE']
  * 
  * rule tableisactive when
- *     resourceType == }&#92;{@code "AWS::DynamoDB::Table}&#92;{@code " }{{@code
+ *     resourceType == \"AWS::DynamoDB::Table\" {
  *     configuration.tableStatus == %status
- * }}{@code
+ * }
  * 
  * rule checkcompliance when
- *     resourceType == }&#92;{@code "AWS::DynamoDB::Table}&#92;{@code "
- *     tableisactive }{{@code
+ *     resourceType == \"AWS::DynamoDB::Table\"
+ *     tableisactive {
  *         let pitr = supplementaryConfiguration.ContinuousBackupsDescription.pointInTimeRecoveryDescription.pointInTimeRecoveryStatus
- *         %pitr == }&#92;{@code "ENABLED}&#92;{@code "
- *     }}{@code
+ *         %pitr == \"ENABLED\"
+ *     }
  *             """)
  *             .resourceTypesScopes("AWS::DynamoDB::Table")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

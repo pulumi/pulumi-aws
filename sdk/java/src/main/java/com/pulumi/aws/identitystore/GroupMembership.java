@@ -18,6 +18,8 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
+ * ### Basic Usage
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -79,6 +81,18 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
+ * ### Identity Schema
+ * 
+ * #### Required
+ * 
+ * * `identityStoreId` (String) ID of the Identity Store.
+ * * `membershipId` (String) ID of the group membership.
+ * 
+ * #### Optional
+ * 
+ * * `accountId` (String) AWS Account where this resource is managed.
+ * * `region` (String) Region where this resource is managed.
+ * 
  * Using `pulumi import`, import `aws.identitystore.GroupMembership` using the `identity_store_id/membership_id`. For example:
  * 
  * ```sh
@@ -89,14 +103,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:identitystore/groupMembership:GroupMembership")
 public class GroupMembership extends com.pulumi.resources.CustomResource {
     /**
-     * The identifier for a group in the Identity Store.
+     * Identifier for a group in the Identity Store.
      * 
      */
     @Export(name="groupId", refs={String.class}, tree="[0]")
     private Output<String> groupId;
 
     /**
-     * @return The identifier for a group in the Identity Store.
+     * @return Identifier for a group in the Identity Store.
      * 
      */
     public Output<String> groupId() {
@@ -117,28 +131,28 @@ public class GroupMembership extends com.pulumi.resources.CustomResource {
         return this.identityStoreId;
     }
     /**
-     * The identifier for a user in the Identity Store.
+     * Identifier for a user in the Identity Store.
      * 
      */
     @Export(name="memberId", refs={String.class}, tree="[0]")
     private Output<String> memberId;
 
     /**
-     * @return The identifier for a user in the Identity Store.
+     * @return Identifier for a user in the Identity Store.
      * 
      */
     public Output<String> memberId() {
         return this.memberId;
     }
     /**
-     * The identifier of the newly created group membership in the Identity Store.
+     * Identifier of the newly created group membership in the Identity Store.
      * 
      */
     @Export(name="membershipId", refs={String.class}, tree="[0]")
     private Output<String> membershipId;
 
     /**
-     * @return The identifier of the newly created group membership in the Identity Store.
+     * @return Identifier of the newly created group membership in the Identity Store.
      * 
      */
     public Output<String> membershipId() {

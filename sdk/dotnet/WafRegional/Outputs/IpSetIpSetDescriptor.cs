@@ -14,11 +14,11 @@ namespace Pulumi.Aws.WafRegional.Outputs
     public sealed class IpSetIpSetDescriptor
     {
         /// <summary>
-        /// The string like IPV4 or IPV6.
+        /// Type of the IP address, either `IPV4` or `IPV6`.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The CIDR notation.
+        /// CIDR notation of the IP address range from which web requests originate.
         /// </summary>
         public readonly string Value;
 

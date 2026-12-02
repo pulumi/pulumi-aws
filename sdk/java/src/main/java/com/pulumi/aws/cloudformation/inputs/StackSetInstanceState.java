@@ -114,20 +114,22 @@ public final class StackSetInstanceState extends com.pulumi.resources.ResourceAr
     /**
      * Target AWS Region to create a Stack based on the StackSet. Defaults to current region. Use `stackSetInstanceRegion` instead.
      * 
-     * @deprecated region is deprecated. Use stackSetInstanceRegion instead.
+     * @deprecated
+     * region is deprecated. Use stackSetInstanceRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use stackSetInstanceRegion instead. */
     @Import(name="region")
     private @Nullable Output<String> region;
 
     /**
      * @return Target AWS Region to create a Stack based on the StackSet. Defaults to current region. Use `stackSetInstanceRegion` instead.
      * 
-     * @deprecated region is deprecated. Use stackSetInstanceRegion instead.
+     * @deprecated
+     * region is deprecated. Use stackSetInstanceRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use stackSetInstanceRegion instead. */
     public Optional<Output<String>> region() {
         return Optional.ofNullable(this.region);
     }
@@ -373,10 +375,11 @@ public final class StackSetInstanceState extends com.pulumi.resources.ResourceAr
          * 
          * @return builder
          * 
-         * @deprecated region is deprecated. Use stackSetInstanceRegion instead.
+         * @deprecated
+         * region is deprecated. Use stackSetInstanceRegion instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* region is deprecated. Use stackSetInstanceRegion instead. */
         public Builder region(@Nullable Output<String> region) {
             $.region = region;
             return this;
@@ -387,10 +390,11 @@ public final class StackSetInstanceState extends com.pulumi.resources.ResourceAr
          * 
          * @return builder
          * 
-         * @deprecated region is deprecated. Use stackSetInstanceRegion instead.
+         * @deprecated
+         * region is deprecated. Use stackSetInstanceRegion instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* region is deprecated. Use stackSetInstanceRegion instead. */
         public Builder region(String region) {
             return region(Output.of(region));
         }

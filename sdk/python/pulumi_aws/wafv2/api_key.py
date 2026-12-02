@@ -25,8 +25,8 @@ class ApiKeyArgs:
         """
         The set of arguments for constructing a ApiKey resource.
 
-        :param pulumi.Input[_builtins.str] scope: Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] scope: Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "scope", scope)
@@ -38,7 +38,7 @@ class ApiKeyArgs:
     @pulumi.getter
     def scope(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
         """
         return pulumi.get(self, "scope")
 
@@ -50,7 +50,7 @@ class ApiKeyArgs:
     @pulumi.getter(name="tokenDomains")
     def token_domains(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "token_domains")
 
@@ -81,10 +81,10 @@ class _ApiKeyState:
         """
         Input properties used for looking up and filtering ApiKey resources.
 
-        :param pulumi.Input[_builtins.str] api_key: The generated API key. This value is sensitive.
+        :param pulumi.Input[_builtins.str] api_key: Generated API key. This value is sensitive.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] scope: Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] scope: Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
@@ -99,7 +99,7 @@ class _ApiKeyState:
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The generated API key. This value is sensitive.
+        Generated API key. This value is sensitive.
         """
         return pulumi.get(self, "api_key")
 
@@ -123,7 +123,7 @@ class _ApiKeyState:
     @pulumi.getter
     def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
         """
         return pulumi.get(self, "scope")
 
@@ -135,7 +135,7 @@ class _ApiKeyState:
     @pulumi.getter(name="tokenDomains")
     def token_domains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "token_domains")
 
@@ -180,8 +180,8 @@ class ApiKey(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] scope: Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] scope: Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         """
         ...
     @overload
@@ -270,10 +270,10 @@ class ApiKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] api_key: The generated API key. This value is sensitive.
+        :param pulumi.Input[_builtins.str] api_key: Generated API key. This value is sensitive.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] scope: Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        :param pulumi.Input[_builtins.str] scope: Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] token_domains: Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -303,7 +303,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Output[_builtins.str]:
         """
-        The generated API key. This value is sensitive.
+        Generated API key. This value is sensitive.
         """
         return pulumi.get(self, "api_key")
 
@@ -319,7 +319,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter
     def scope(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
         """
         return pulumi.get(self, "scope")
 
@@ -327,7 +327,7 @@ class ApiKey(pulumi.CustomResource):
     @pulumi.getter(name="tokenDomains")
     def token_domains(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         """
         return pulumi.get(self, "token_domains")
 

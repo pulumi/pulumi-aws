@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * ### Encryption Security Policy
  *
- * ### Applies to a single collection
+ * ### Single Collection
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -31,7 +31,7 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * ### Applies to multiple collections
+ * ### Multiple Collections
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -51,7 +51,7 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * ### Using a customer managed key
+ * ### Customer Managed Key
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -74,7 +74,7 @@ import * as utilities from "../utilities";
  *
  * ### Network Security Policy
  *
- * ### Allow public access to the collection endpoint and the Dashboards endpoint
+ * ### Public Access
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -101,7 +101,7 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * ### Allow VPC access to the collection endpoint and the Dashboards endpoint
+ * ### VPC Access
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -129,7 +129,7 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * ### Mixed access for different collections
+ * ### Mixed Access by Collection
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -160,6 +160,46 @@ import * as utilities from "../utilities";
  *             Rules: [{
  *                 ResourceType: "collection",
  *                 Resource: ["collection/finance"],
+ *             }],
+ *             AllowFromPublic: true,
+ *         },
+ *     ]),
+ * });
+ * ```
+ *
+ * ### VPC Collection with Public Dashboards
+ *
+ * This example creates an OpenSearch Serverless VPC endpoint and references it in the policy, so the collection endpoint is reachable only from the VPC while the Dashboards endpoint remains public.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = new aws.opensearch.ServerlessVpcEndpoint("example", {
+ *     name: "example",
+ *     vpcId: exampleAwsVpc.id,
+ *     subnetIds: [exampleAwsSubnet.id],
+ *     securityGroupIds: [exampleAwsSecurityGroup.id],
+ * });
+ * const exampleServerlessSecurityPolicy = new aws.opensearch.ServerlessSecurityPolicy("example", {
+ *     name: "example",
+ *     type: "network",
+ *     description: "VPC access for collection endpoint, public access for Dashboards",
+ *     policy: pulumi.jsonStringify([
+ *         {
+ *             Description: "VPC access for collection endpoint",
+ *             Rules: [{
+ *                 ResourceType: "collection",
+ *                 Resource: ["collection/example-collection"],
+ *             }],
+ *             AllowFromPublic: false,
+ *             SourceVPCEs: [example.id],
+ *         },
+ *         {
+ *             Description: "Public access for Dashboards",
+ *             Rules: [{
+ *                 ResourceType: "dashboard",
+ *                 Resource: ["collection/example-collection"],
  *             }],
  *             AllowFromPublic: true,
  *         },

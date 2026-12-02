@@ -22,7 +22,7 @@ namespace Pulumi.Aws.WafV2.Inputs
         private InputList<Inputs.WebAclLoggingConfigurationLoggingFilterFilterArgs>? _filters;
 
         /// <summary>
-        /// Filter(s) that you want to apply to the logs. See Filter below for more details.
+        /// Filter(s) that you want to apply to the logs. See `Filter` Block below for more details.
         /// </summary>
         public InputList<Inputs.WebAclLoggingConfigurationLoggingFilterFilterArgs> Filters
         {

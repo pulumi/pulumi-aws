@@ -133,8 +133,7 @@ type LookupSecretVersionResult struct {
 	SecretBinary string `pulumi:"secretBinary"`
 	SecretId     string `pulumi:"secretId"`
 	// Decrypted part of the protected secret information that was originally provided as a string.
-	SecretString string `pulumi:"secretString"`
-	// Unique identifier of this version of the secret.
+	SecretString string  `pulumi:"secretString"`
 	VersionId    string  `pulumi:"versionId"`
 	VersionStage *string `pulumi:"versionStage"`
 	// List of staging labels attached to this version of the secret.
@@ -217,7 +216,6 @@ func (o LookupSecretVersionResultOutput) SecretString() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSecretVersionResult) string { return v.SecretString }).(pulumi.StringOutput)
 }
 
-// Unique identifier of this version of the secret.
 func (o LookupSecretVersionResultOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSecretVersionResult) string { return v.VersionId }).(pulumi.StringOutput)
 }

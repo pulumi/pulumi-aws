@@ -67,13 +67,7 @@ export interface GetProfilesProfileResult {
      * ARN of the Profile.
      */
     readonly arn: string;
-    /**
-     * ID of the Profile.
-     */
     readonly id: string;
-    /**
-     * Name of the Profile.
-     */
     readonly name: string;
     /**
      * ID of the AWS account that owns the Profile.

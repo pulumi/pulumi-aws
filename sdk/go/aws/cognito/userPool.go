@@ -43,22 +43,62 @@ import (
 //
 // ### Enabling SMS and Software Token Multi-Factor Authentication
 //
+// The IAM role in `snsCallerArn` must trust Amazon Cognito, with an `sts:ExternalId` condition matching `externalId`, and allow `sns:Publish`.
+//
 // ```go
 // package main
 //
 // import (
 //
 //	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cognito"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cognito.NewUserPool(ctx, "example", &cognito.UserPoolArgs{
+//			assumeRole, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+//				Statements: []iam.GetPolicyDocumentStatement{
+//					{
+//						Conditions: []iam.GetPolicyDocumentStatementCondition{
+//							{
+//								Test:     "StringEquals",
+//								Variable: "sts:ExternalId",
+//								Values: []string{
+//									"example",
+//								},
+//							},
+//						},
+//						Principals: []iam.GetPolicyDocumentStatementPrincipal{
+//							{
+//								Type: "Service",
+//								Identifiers: []string{
+//									"cognito-idp.amazonaws.com",
+//								},
+//							},
+//						},
+//						Effect: pulumi.StringRef("Allow"),
+//						Actions: []string{
+//							"sts:AssumeRole",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleRole, err := iam.NewRole(ctx, "example", &iam.RoleArgs{
+//				Name:             pulumi.String("example-cognito-sms"),
+//				AssumeRolePolicy: pulumi.String(assumeRole.Json),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cognito.NewUserPool(ctx, "example", &cognito.UserPoolArgs{
 //				SmsConfiguration: &cognito.UserPoolSmsConfigurationArgs{
 //					ExternalId:   pulumi.String("example"),
-//					SnsCallerArn: pulumi.Any(exampleAwsIamRole.Arn),
+//					SnsCallerArn: exampleRole.Arn,
 //					SnsRegion:    pulumi.String("us-east-1"),
 //				},
 //				SoftwareTokenMfaConfiguration: &cognito.UserPoolSoftwareTokenMfaConfigurationArgs{
@@ -66,6 +106,30 @@ import (
 //				},
 //				MfaConfiguration:         pulumi.String("ON"),
 //				SmsAuthenticationMessage: pulumi.String("Your code is {####}"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			snsPublish, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+//				Statements: []iam.GetPolicyDocumentStatement{
+//					{
+//						Effect: pulumi.StringRef("Allow"),
+//						Actions: []string{
+//							"sns:Publish",
+//						},
+//						Resources: []string{
+//							"*",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = iam.NewRolePolicy(ctx, "example", &iam.RolePolicyArgs{
+//				Name:   pulumi.String("sns-publish"),
+//				Role:   exampleRole.ID(),
+//				Policy: pulumi.String(snsPublish.Json),
 //			})
 //			if err != nil {
 //				return err
@@ -104,6 +168,53 @@ import (
 //					},
 //				},
 //				Name: pulumi.String("mypool"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Lambda Triggers
+//
+// Each Lambda function used as a trigger must grant Amazon Cognito permission to invoke it. Access token customization with `preTokenGenerationConfig` `lambdaVersion` `V2_0` or `V3_0` requires the `ESSENTIALS` or `PLUS` `userPoolTier`.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cognito"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/lambda"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := cognito.NewUserPool(ctx, "example", &cognito.UserPoolArgs{
+//				LambdaConfig: &cognito.UserPoolLambdaConfigArgs{
+//					PreTokenGenerationConfig: &cognito.UserPoolLambdaConfigPreTokenGenerationConfigArgs{
+//						LambdaArn:     pulumi.Any(exampleAwsLambdaFunction.Arn),
+//						LambdaVersion: pulumi.String("V2_0"),
+//					},
+//					PreSignUp:        pulumi.Any(exampleAwsLambdaFunction.Arn),
+//					PostConfirmation: pulumi.Any(exampleAwsLambdaFunction.Arn),
+//				},
+//				Name:         pulumi.String("example"),
+//				UserPoolTier: pulumi.String("ESSENTIALS"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = lambda.NewPermission(ctx, "example", &lambda.PermissionArgs{
+//				Action:    pulumi.String("lambda:InvokeFunction"),
+//				Function:  pulumi.Any(exampleAwsLambdaFunction.FunctionName),
+//				Principal: pulumi.String("cognito-idp.amazonaws.com"),
+//				SourceArn: example.Arn,
 //			})
 //			if err != nil {
 //				return err

@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson {
     /**
-     * @return Strings that indicate a failed login or account creation attempt
+     * @return Values in the response&#39;s JSON that indicate a failed login attempt.
      * 
      */
     private List<String> failureValues;
@@ -22,14 +22,14 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
      */
     private String identifier;
     /**
-     * @return Strings that indicate a successful login or account creation attempt
+     * @return Values in the response&#39;s JSON that indicate a successful login attempt.
      * 
      */
     private List<String> successValues;
 
     private WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson() {}
     /**
-     * @return Strings that indicate a failed login or account creation attempt
+     * @return Values in the response&#39;s JSON that indicate a failed login attempt.
      * 
      */
     public List<String> failureValues() {
@@ -43,7 +43,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         return this.identifier;
     }
     /**
-     * @return Strings that indicate a successful login or account creation attempt
+     * @return Values in the response&#39;s JSON that indicate a successful login attempt.
      * 
      */
     public List<String> successValues() {

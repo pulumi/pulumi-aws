@@ -16,10 +16,11 @@ public final class GetSecretVersionResult {
     /**
      * @return (**Deprecated**) ARN of the secret. Use `secretArn` instead.
      * 
-     * @deprecated arn is deprecated. Use secretArn instead.
+     * @deprecated
+     * arn is deprecated. Use secretArn instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* arn is deprecated. Use secretArn instead. */
     private String arn;
     /**
      * @return Created date of the secret in UTC.
@@ -48,10 +49,6 @@ public final class GetSecretVersionResult {
      * 
      */
     private String secretString;
-    /**
-     * @return Unique identifier of this version of the secret.
-     * 
-     */
     private String versionId;
     private @Nullable String versionStage;
     /**
@@ -64,10 +61,11 @@ public final class GetSecretVersionResult {
     /**
      * @return (**Deprecated**) ARN of the secret. Use `secretArn` instead.
      * 
-     * @deprecated arn is deprecated. Use secretArn instead.
+     * @deprecated
+     * arn is deprecated. Use secretArn instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* arn is deprecated. Use secretArn instead. */
     public String arn() {
         return this.arn;
     }
@@ -112,10 +110,6 @@ public final class GetSecretVersionResult {
     public String secretString() {
         return this.secretString;
     }
-    /**
-     * @return Unique identifier of this version of the secret.
-     * 
-     */
     public String versionId() {
         return this.versionId;
     }

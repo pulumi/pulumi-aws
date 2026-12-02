@@ -581,14 +581,14 @@ public class WebAclRuleGroupAssociation extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.timeouts);
     }
     /**
-     * Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      * 
      */
     @Export(name="visibilityConfig", refs={WebAclRuleGroupAssociationVisibilityConfig.class}, tree="[0]")
     private Output</* @Nullable */ WebAclRuleGroupAssociationVisibilityConfig> visibilityConfig;
 
     /**
-     * @return Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * @return Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      * 
      */
     public Output<Optional<WebAclRuleGroupAssociationVisibilityConfig>> visibilityConfig() {

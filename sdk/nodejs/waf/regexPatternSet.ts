@@ -70,15 +70,15 @@ export class RegexPatternSet extends pulumi.CustomResource {
     }
 
     /**
-     * ARN
+     * ARN.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name or description of the Regex Pattern Set.
+     * Name or description of the Regex Pattern Set.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+     * List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
      */
     declare public readonly regexPatternStrings: pulumi.Output<string[] | undefined>;
 
@@ -114,15 +114,15 @@ export class RegexPatternSet extends pulumi.CustomResource {
  */
 export interface RegexPatternSetState {
     /**
-     * ARN
+     * ARN.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name or description of the Regex Pattern Set.
+     * Name or description of the Regex Pattern Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+     * List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
      */
     regexPatternStrings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -132,11 +132,11 @@ export interface RegexPatternSetState {
  */
 export interface RegexPatternSetArgs {
     /**
-     * The name or description of the Regex Pattern Set.
+     * Name or description of the Regex Pattern Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+     * List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
      */
     regexPatternStrings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

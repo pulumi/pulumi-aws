@@ -1144,14 +1144,32 @@ class UserPool(pulumi.CustomResource):
 
         ### Enabling SMS and Software Token Multi-Factor Authentication
 
+        The IAM role in `sns_caller_arn` must trust Amazon Cognito, with an `sts:ExternalId` condition matching `external_id`, and allow `sns:Publish`.
+
         ```python
         import pulumi
         import pulumi_aws as aws
 
+        assume_role = aws.iam.get_policy_document(statements=[{
+            "conditions": [{
+                "test": "StringEquals",
+                "variable": "sts:ExternalId",
+                "values": ["example"],
+            }],
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["cognito-idp.amazonaws.com"],
+            }],
+            "effect": "Allow",
+            "actions": ["sts:AssumeRole"],
+        }])
+        example_role = aws.iam.Role("example",
+            name="example-cognito-sms",
+            assume_role_policy=assume_role.json)
         example = aws.cognito.UserPool("example",
             sms_configuration={
                 "external_id": "example",
-                "sns_caller_arn": example_aws_iam_role["arn"],
+                "sns_caller_arn": example_role.arn,
                 "sns_region": "us-east-1",
             },
             software_token_mfa_configuration={
@@ -1159,6 +1177,15 @@ class UserPool(pulumi.CustomResource):
             },
             mfa_configuration="ON",
             sms_authentication_message="Your code is {####}")
+        sns_publish = aws.iam.get_policy_document(statements=[{
+            "effect": "Allow",
+            "actions": ["sns:Publish"],
+            "resources": ["*"],
+        }])
+        example_role_policy = aws.iam.RolePolicy("example",
+            name="sns-publish",
+            role=example_role.id,
+            policy=sns_publish.json)
         ```
 
         ### Using Account Recovery Setting
@@ -1181,6 +1208,32 @@ class UserPool(pulumi.CustomResource):
                 ],
             },
             name="mypool")
+        ```
+
+        ### Lambda Triggers
+
+        Each Lambda function used as a trigger must grant Amazon Cognito permission to invoke it. Access token customization with `pre_token_generation_config` `lambda_version` `V2_0` or `V3_0` requires the `ESSENTIALS` or `PLUS` `user_pool_tier`.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.cognito.UserPool("example",
+            lambda_config={
+                "pre_token_generation_config": {
+                    "lambda_arn": example_aws_lambda_function["arn"],
+                    "lambda_version": "V2_0",
+                },
+                "pre_sign_up": example_aws_lambda_function["arn"],
+                "post_confirmation": example_aws_lambda_function["arn"],
+            },
+            name="example",
+            user_pool_tier="ESSENTIALS")
+        example_permission = aws.lambda_.Permission("example",
+            action="lambda:InvokeFunction",
+            function=example_aws_lambda_function["functionName"],
+            principal="cognito-idp.amazonaws.com",
+            source_arn=example.arn)
         ```
 
         ## Import
@@ -1246,14 +1299,32 @@ class UserPool(pulumi.CustomResource):
 
         ### Enabling SMS and Software Token Multi-Factor Authentication
 
+        The IAM role in `sns_caller_arn` must trust Amazon Cognito, with an `sts:ExternalId` condition matching `external_id`, and allow `sns:Publish`.
+
         ```python
         import pulumi
         import pulumi_aws as aws
 
+        assume_role = aws.iam.get_policy_document(statements=[{
+            "conditions": [{
+                "test": "StringEquals",
+                "variable": "sts:ExternalId",
+                "values": ["example"],
+            }],
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["cognito-idp.amazonaws.com"],
+            }],
+            "effect": "Allow",
+            "actions": ["sts:AssumeRole"],
+        }])
+        example_role = aws.iam.Role("example",
+            name="example-cognito-sms",
+            assume_role_policy=assume_role.json)
         example = aws.cognito.UserPool("example",
             sms_configuration={
                 "external_id": "example",
-                "sns_caller_arn": example_aws_iam_role["arn"],
+                "sns_caller_arn": example_role.arn,
                 "sns_region": "us-east-1",
             },
             software_token_mfa_configuration={
@@ -1261,6 +1332,15 @@ class UserPool(pulumi.CustomResource):
             },
             mfa_configuration="ON",
             sms_authentication_message="Your code is {####}")
+        sns_publish = aws.iam.get_policy_document(statements=[{
+            "effect": "Allow",
+            "actions": ["sns:Publish"],
+            "resources": ["*"],
+        }])
+        example_role_policy = aws.iam.RolePolicy("example",
+            name="sns-publish",
+            role=example_role.id,
+            policy=sns_publish.json)
         ```
 
         ### Using Account Recovery Setting
@@ -1283,6 +1363,32 @@ class UserPool(pulumi.CustomResource):
                 ],
             },
             name="mypool")
+        ```
+
+        ### Lambda Triggers
+
+        Each Lambda function used as a trigger must grant Amazon Cognito permission to invoke it. Access token customization with `pre_token_generation_config` `lambda_version` `V2_0` or `V3_0` requires the `ESSENTIALS` or `PLUS` `user_pool_tier`.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.cognito.UserPool("example",
+            lambda_config={
+                "pre_token_generation_config": {
+                    "lambda_arn": example_aws_lambda_function["arn"],
+                    "lambda_version": "V2_0",
+                },
+                "pre_sign_up": example_aws_lambda_function["arn"],
+                "post_confirmation": example_aws_lambda_function["arn"],
+            },
+            name="example",
+            user_pool_tier="ESSENTIALS")
+        example_permission = aws.lambda_.Permission("example",
+            action="lambda:InvokeFunction",
+            function=example_aws_lambda_function["functionName"],
+            principal="cognito-idp.amazonaws.com",
+            source_arn=example.arn)
         ```
 
         ## Import

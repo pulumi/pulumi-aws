@@ -241,6 +241,8 @@ type Subnet struct {
 	MapCustomerOwnedIpOnLaunch pulumi.BoolPtrOutput `pulumi:"mapCustomerOwnedIpOnLaunch"`
 	// Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
 	MapPublicIpOnLaunch pulumi.BoolPtrOutput `pulumi:"mapPublicIpOnLaunch"`
+	// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
+	NetworkFirewallConnectivityType pulumi.StringOutput `pulumi:"networkFirewallConnectivityType"`
 	// ARN of the Outpost.
 	OutpostArn pulumi.StringPtrOutput `pulumi:"outpostArn"`
 	// The ID of the AWS account that owns the subnet.
@@ -331,6 +333,8 @@ type subnetState struct {
 	MapCustomerOwnedIpOnLaunch *bool `pulumi:"mapCustomerOwnedIpOnLaunch"`
 	// Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
 	MapPublicIpOnLaunch *bool `pulumi:"mapPublicIpOnLaunch"`
+	// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
+	NetworkFirewallConnectivityType *string `pulumi:"networkFirewallConnectivityType"`
 	// ARN of the Outpost.
 	OutpostArn *string `pulumi:"outpostArn"`
 	// The ID of the AWS account that owns the subnet.
@@ -389,6 +393,8 @@ type SubnetState struct {
 	MapCustomerOwnedIpOnLaunch pulumi.BoolPtrInput
 	// Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
 	MapPublicIpOnLaunch pulumi.BoolPtrInput
+	// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
+	NetworkFirewallConnectivityType pulumi.StringPtrInput
 	// ARN of the Outpost.
 	OutpostArn pulumi.StringPtrInput
 	// The ID of the AWS account that owns the subnet.
@@ -699,6 +705,11 @@ func (o SubnetOutput) MapCustomerOwnedIpOnLaunch() pulumi.BoolPtrOutput {
 // Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
 func (o SubnetOutput) MapPublicIpOnLaunch() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Subnet) pulumi.BoolPtrOutput { return v.MapPublicIpOnLaunch }).(pulumi.BoolPtrOutput)
+}
+
+// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
+func (o SubnetOutput) NetworkFirewallConnectivityType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Subnet) pulumi.StringOutput { return v.NetworkFirewallConnectivityType }).(pulumi.StringOutput)
 }
 
 // ARN of the Outpost.

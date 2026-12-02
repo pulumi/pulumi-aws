@@ -19,10 +19,11 @@ public final class GetTemplatesResult {
     /**
      * @return AWS Region to which the template applies.
      * 
-     * @deprecated region is deprecated. Use aws.getRegion instead.
+     * @deprecated
+     * region is deprecated. Use aws.getRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use aws.getRegion instead. */
     private @Nullable String region;
     /**
      * @return A list of quota increase templates for specified region. See `templates`.
@@ -40,10 +41,11 @@ public final class GetTemplatesResult {
     /**
      * @return AWS Region to which the template applies.
      * 
-     * @deprecated region is deprecated. Use aws.getRegion instead.
+     * @deprecated
+     * region is deprecated. Use aws.getRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use aws.getRegion instead. */
     public Optional<String> region() {
         return Optional.ofNullable(this.region);
     }

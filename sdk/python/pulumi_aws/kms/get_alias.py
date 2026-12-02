@@ -65,9 +65,6 @@ class GetAliasResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        Name of the alias
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property

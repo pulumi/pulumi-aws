@@ -30,11 +30,11 @@ class WebAclArgs:
         """
         The set of arguments for constructing a WebAcl resource.
 
-        :param pulumi.Input['WebAclDefaultActionArgs'] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this web ACL.
-        :param pulumi.Input['WebAclLoggingConfigurationArgs'] logging_configuration: Configuration block to enable WAF logging. Detailed below.
-        :param pulumi.Input[_builtins.str] name: The name or description of the web ACL.
-        :param pulumi.Input[Sequence[pulumi.Input['WebAclRuleArgs']]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        :param pulumi.Input['WebAclDefaultActionArgs'] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `default_action` Block below for details.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this web ACL.
+        :param pulumi.Input['WebAclLoggingConfigurationArgs'] logging_configuration: Configuration block to enable WAF logging. See `logging_configuration` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the web ACL.
+        :param pulumi.Input[Sequence[pulumi.Input['WebAclRuleArgs']]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "default_action", default_action)
@@ -52,7 +52,7 @@ class WebAclArgs:
     @pulumi.getter(name="defaultAction")
     def default_action(self) -> pulumi.Input['WebAclDefaultActionArgs']:
         """
-        Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+        Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `default_action` Block below for details.
         """
         return pulumi.get(self, "default_action")
 
@@ -64,7 +64,7 @@ class WebAclArgs:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name or description for the Amazon CloudWatch metric of this web ACL.
+        Name or description for the Amazon CloudWatch metric of this web ACL.
         """
         return pulumi.get(self, "metric_name")
 
@@ -76,7 +76,7 @@ class WebAclArgs:
     @pulumi.getter(name="loggingConfiguration")
     def logging_configuration(self) -> pulumi.Input[Optional['WebAclLoggingConfigurationArgs']]:
         """
-        Configuration block to enable WAF logging. Detailed below.
+        Configuration block to enable WAF logging. See `logging_configuration` Block below for details.
         """
         return pulumi.get(self, "logging_configuration")
 
@@ -88,7 +88,7 @@ class WebAclArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the web ACL.
+        Name or description of the web ACL.
         """
         return pulumi.get(self, "name")
 
@@ -100,7 +100,7 @@ class WebAclArgs:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WebAclRuleArgs']]]]:
         """
-        Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
         """
         return pulumi.get(self, "rules")
 
@@ -135,14 +135,14 @@ class _WebAclState:
         """
         Input properties used for looking up and filtering WebAcl resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF WebACL.
-        :param pulumi.Input['WebAclDefaultActionArgs'] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
-        :param pulumi.Input['WebAclLoggingConfigurationArgs'] logging_configuration: Configuration block to enable WAF logging. Detailed below.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this web ACL.
-        :param pulumi.Input[_builtins.str] name: The name or description of the web ACL.
-        :param pulumi.Input[Sequence[pulumi.Input['WebAclRuleArgs']]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF WebACL.
+        :param pulumi.Input['WebAclDefaultActionArgs'] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `default_action` Block below for details.
+        :param pulumi.Input['WebAclLoggingConfigurationArgs'] logging_configuration: Configuration block to enable WAF logging. See `logging_configuration` Block below for details.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this web ACL.
+        :param pulumi.Input[_builtins.str] name: Name or description of the web ACL.
+        :param pulumi.Input[Sequence[pulumi.Input['WebAclRuleArgs']]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -165,7 +165,7 @@ class _WebAclState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the WAF WebACL.
+        ARN of the WAF WebACL.
         """
         return pulumi.get(self, "arn")
 
@@ -177,7 +177,7 @@ class _WebAclState:
     @pulumi.getter(name="defaultAction")
     def default_action(self) -> pulumi.Input[Optional['WebAclDefaultActionArgs']]:
         """
-        Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+        Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `default_action` Block below for details.
         """
         return pulumi.get(self, "default_action")
 
@@ -189,7 +189,7 @@ class _WebAclState:
     @pulumi.getter(name="loggingConfiguration")
     def logging_configuration(self) -> pulumi.Input[Optional['WebAclLoggingConfigurationArgs']]:
         """
-        Configuration block to enable WAF logging. Detailed below.
+        Configuration block to enable WAF logging. See `logging_configuration` Block below for details.
         """
         return pulumi.get(self, "logging_configuration")
 
@@ -201,7 +201,7 @@ class _WebAclState:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description for the Amazon CloudWatch metric of this web ACL.
+        Name or description for the Amazon CloudWatch metric of this web ACL.
         """
         return pulumi.get(self, "metric_name")
 
@@ -213,7 +213,7 @@ class _WebAclState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the web ACL.
+        Name or description of the web ACL.
         """
         return pulumi.get(self, "name")
 
@@ -225,7 +225,7 @@ class _WebAclState:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WebAclRuleArgs']]]]:
         """
-        Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
         """
         return pulumi.get(self, "rules")
 
@@ -249,7 +249,7 @@ class _WebAclState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -352,11 +352,11 @@ class WebAcl(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['WebAclDefaultActionArgs', 'WebAclDefaultActionArgsDict', 'outputs.WebAclDefaultAction']] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
-        :param pulumi.Input[Union['WebAclLoggingConfigurationArgs', 'WebAclLoggingConfigurationArgsDict', 'outputs.WebAclLoggingConfiguration']] logging_configuration: Configuration block to enable WAF logging. Detailed below.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this web ACL.
-        :param pulumi.Input[_builtins.str] name: The name or description of the web ACL.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WebAclRuleArgs', 'WebAclRuleArgsDict', 'outputs.WebAclRule']]]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        :param pulumi.Input[Union['WebAclDefaultActionArgs', 'WebAclDefaultActionArgsDict', 'outputs.WebAclDefaultAction']] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `default_action` Block below for details.
+        :param pulumi.Input[Union['WebAclLoggingConfigurationArgs', 'WebAclLoggingConfigurationArgsDict', 'outputs.WebAclLoggingConfiguration']] logging_configuration: Configuration block to enable WAF logging. See `logging_configuration` Block below for details.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this web ACL.
+        :param pulumi.Input[_builtins.str] name: Name or description of the web ACL.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WebAclRuleArgs', 'WebAclRuleArgsDict', 'outputs.WebAclRule']]]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
@@ -511,14 +511,14 @@ class WebAcl(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF WebACL.
-        :param pulumi.Input[Union['WebAclDefaultActionArgs', 'WebAclDefaultActionArgsDict', 'outputs.WebAclDefaultAction']] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
-        :param pulumi.Input[Union['WebAclLoggingConfigurationArgs', 'WebAclLoggingConfigurationArgsDict', 'outputs.WebAclLoggingConfiguration']] logging_configuration: Configuration block to enable WAF logging. Detailed below.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this web ACL.
-        :param pulumi.Input[_builtins.str] name: The name or description of the web ACL.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WebAclRuleArgs', 'WebAclRuleArgsDict', 'outputs.WebAclRule']]]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF WebACL.
+        :param pulumi.Input[Union['WebAclDefaultActionArgs', 'WebAclDefaultActionArgsDict', 'outputs.WebAclDefaultAction']] default_action: Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `default_action` Block below for details.
+        :param pulumi.Input[Union['WebAclLoggingConfigurationArgs', 'WebAclLoggingConfigurationArgsDict', 'outputs.WebAclLoggingConfiguration']] logging_configuration: Configuration block to enable WAF logging. See `logging_configuration` Block below for details.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this web ACL.
+        :param pulumi.Input[_builtins.str] name: Name or description of the web ACL.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WebAclRuleArgs', 'WebAclRuleArgsDict', 'outputs.WebAclRule']]]] rules: Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -560,7 +560,7 @@ class WebAcl(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the WAF WebACL.
+        ARN of the WAF WebACL.
         """
         return pulumi.get(self, "arn")
 
@@ -568,7 +568,7 @@ class WebAcl(pulumi.CustomResource):
     @pulumi.getter(name="defaultAction")
     def default_action(self) -> pulumi.Output['outputs.WebAclDefaultAction']:
         """
-        Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+        Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `default_action` Block below for details.
         """
         return pulumi.get(self, "default_action")
 
@@ -576,7 +576,7 @@ class WebAcl(pulumi.CustomResource):
     @pulumi.getter(name="loggingConfiguration")
     def logging_configuration(self) -> pulumi.Output[Optional['outputs.WebAclLoggingConfiguration']]:
         """
-        Configuration block to enable WAF logging. Detailed below.
+        Configuration block to enable WAF logging. See `logging_configuration` Block below for details.
         """
         return pulumi.get(self, "logging_configuration")
 
@@ -584,7 +584,7 @@ class WebAcl(pulumi.CustomResource):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description for the Amazon CloudWatch metric of this web ACL.
+        Name or description for the Amazon CloudWatch metric of this web ACL.
         """
         return pulumi.get(self, "metric_name")
 
@@ -592,7 +592,7 @@ class WebAcl(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the web ACL.
+        Name or description of the web ACL.
         """
         return pulumi.get(self, "name")
 
@@ -600,7 +600,7 @@ class WebAcl(pulumi.CustomResource):
     @pulumi.getter
     def rules(self) -> pulumi.Output[Optional[Sequence['outputs.WebAclRule']]]:
         """
-        Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
         """
         return pulumi.get(self, "rules")
 
@@ -616,7 +616,7 @@ class WebAcl(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

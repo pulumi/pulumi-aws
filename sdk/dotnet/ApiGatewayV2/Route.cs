@@ -75,15 +75,6 @@ namespace Pulumi.Aws.ApiGatewayV2
     /// });
     /// ```
     /// 
-    /// ## Import
-    /// 
-    /// ### Identity Schema
-    /// 
-    /// #### Required
-    /// 
-    /// * `ApiId` (String) API identifier.
-    /// * `Id` (String) Route identifier.
-    /// 
     /// #### Optional
     /// 
     /// * `AccountId` (String) AWS Account where this resource is managed.

@@ -48,10 +48,11 @@ public final class GetOrganizationalUnitDescendantAccountsAccount {
     /**
      * @return (**Deprecated** use `state` instead) Status of the account in the organization.
      * 
-     * @deprecated status is deprecated. Use state instead.
+     * @deprecated
+     * status is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* status is deprecated. Use state instead. */
     private String status;
 
     private GetOrganizationalUnitDescendantAccountsAccount() {}
@@ -107,10 +108,11 @@ public final class GetOrganizationalUnitDescendantAccountsAccount {
     /**
      * @return (**Deprecated** use `state` instead) Status of the account in the organization.
      * 
-     * @deprecated status is deprecated. Use state instead.
+     * @deprecated
+     * status is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* status is deprecated. Use state instead. */
     public String status() {
         return this.status;
     }

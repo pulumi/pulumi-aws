@@ -479,6 +479,10 @@ namespace Pulumi.Aws.Ec2
         /// </summary>
         public readonly bool MapPublicIpOnLaunch;
         /// <summary>
+        /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `Bidirectional`, `Exclude`, `Flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+        /// </summary>
+        public readonly string NetworkFirewallConnectivityType;
+        /// <summary>
         /// ARN of the Outpost.
         /// </summary>
         public readonly string OutpostArn;
@@ -535,6 +539,8 @@ namespace Pulumi.Aws.Ec2
 
             bool mapPublicIpOnLaunch,
 
+            string networkFirewallConnectivityType,
+
             string outpostArn,
 
             string ownerId,
@@ -568,6 +574,7 @@ namespace Pulumi.Aws.Ec2
             Ipv6Native = ipv6Native;
             MapCustomerOwnedIpOnLaunch = mapCustomerOwnedIpOnLaunch;
             MapPublicIpOnLaunch = mapPublicIpOnLaunch;
+            NetworkFirewallConnectivityType = networkFirewallConnectivityType;
             OutpostArn = outpostArn;
             OwnerId = ownerId;
             PrivateDnsHostnameTypeOnLaunch = privateDnsHostnameTypeOnLaunch;

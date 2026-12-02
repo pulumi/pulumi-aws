@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class UserSettingsCookieSynchronizationConfiguration {
     /**
-     * @return List of cookie specifications that are allowed to be synchronized to the remote browser.
+     * @return List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
      * 
      */
     private @Nullable List<UserSettingsCookieSynchronizationConfigurationAllowlist> allowlists;
     /**
-     * @return List of cookie specifications that are blocked from being synchronized to the remote browser.
+     * @return List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
      * 
      */
     private @Nullable List<UserSettingsCookieSynchronizationConfigurationBlocklist> blocklists;
 
     private UserSettingsCookieSynchronizationConfiguration() {}
     /**
-     * @return List of cookie specifications that are allowed to be synchronized to the remote browser.
+     * @return List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
      * 
      */
     public List<UserSettingsCookieSynchronizationConfigurationAllowlist> allowlists() {
         return this.allowlists == null ? List.of() : this.allowlists;
     }
     /**
-     * @return List of cookie specifications that are blocked from being synchronized to the remote browser.
+     * @return List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
      * 
      */
     public List<UserSettingsCookieSynchronizationConfigurationBlocklist> blocklists() {

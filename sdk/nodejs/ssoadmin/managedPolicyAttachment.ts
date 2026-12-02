@@ -68,6 +68,19 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
+ * ### Identity Schema
+ *
+ * #### Required
+ *
+ * * `instanceArn` (String) ARN of the SSO Instance.
+ * * `managedPolicyArn` (String) ARN of the IAM Managed Policy.
+ * * `permissionSetArn` (String) ARN of the Permission Set.
+ *
+ * #### Optional
+ *
+ * * `accountId` (String) AWS Account where this resource is managed.
+ * * `region` (String) Region where this resource is managed.
+ *
  * Using `pulumi import`, import SSO Managed Policy Attachments using the `managedPolicyArn`, `permissionSetArn`, and `instanceArn` separated by a comma (`,`). For example:
  *
  * ```sh

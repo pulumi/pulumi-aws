@@ -14,7 +14,7 @@ namespace Pulumi.Aws.WafV2.Outputs
     public sealed class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson
     {
         /// <summary>
-        /// Strings that indicate a failed login or account creation attempt
+        /// Values in the response's JSON that indicate a failed login attempt.
         /// </summary>
         public readonly ImmutableArray<string> FailureValues;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.Aws.WafV2.Outputs
         /// </summary>
         public readonly string Identifier;
         /// <summary>
-        /// Strings that indicate a successful login or account creation attempt
+        /// Values in the response's JSON that indicate a successful login attempt.
         /// </summary>
         public readonly ImmutableArray<string> SuccessValues;
 

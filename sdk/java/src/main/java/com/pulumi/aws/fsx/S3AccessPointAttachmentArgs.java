@@ -3,6 +3,7 @@
 
 package com.pulumi.aws.fsx;
 
+import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs;
 import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOpenzfsConfigurationArgs;
 import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentS3AccessPointArgs;
 import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentTimeoutsArgs;
@@ -35,18 +36,33 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
      * 
      */
-    @Import(name="openzfsConfiguration", required=true)
-    private Output<S3AccessPointAttachmentOpenzfsConfigurationArgs> openzfsConfiguration;
+    @Import(name="ontapConfiguration")
+    private @Nullable Output<S3AccessPointAttachmentOntapConfigurationArgs> ontapConfiguration;
 
     /**
-     * @return Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * @return Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
      * 
      */
-    public Output<S3AccessPointAttachmentOpenzfsConfigurationArgs> openzfsConfiguration() {
-        return this.openzfsConfiguration;
+    public Optional<Output<S3AccessPointAttachmentOntapConfigurationArgs>> ontapConfiguration() {
+        return Optional.ofNullable(this.ontapConfiguration);
+    }
+
+    /**
+     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
+     * 
+     */
+    @Import(name="openzfsConfiguration")
+    private @Nullable Output<S3AccessPointAttachmentOpenzfsConfigurationArgs> openzfsConfiguration;
+
+    /**
+     * @return Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
+     * 
+     */
+    public Optional<Output<S3AccessPointAttachmentOpenzfsConfigurationArgs>> openzfsConfiguration() {
+        return Optional.ofNullable(this.openzfsConfiguration);
     }
 
     /**
@@ -87,7 +103,7 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Type of S3 access point. Valid values: `OpenZFS`.
+     * Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
      * 
      * The following arguments are optional:
      * 
@@ -96,7 +112,7 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
     private Output<String> type;
 
     /**
-     * @return Type of S3 access point. Valid values: `OpenZFS`.
+     * @return Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
      * 
      * The following arguments are optional:
      * 
@@ -109,6 +125,7 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
 
     private S3AccessPointAttachmentArgs(S3AccessPointAttachmentArgs $) {
         this.name = $.name;
+        this.ontapConfiguration = $.ontapConfiguration;
         this.openzfsConfiguration = $.openzfsConfiguration;
         this.region = $.region;
         this.s3AccessPoint = $.s3AccessPoint;
@@ -156,18 +173,39 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+         * @param ontapConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
          * 
          * @return builder
          * 
          */
-        public Builder openzfsConfiguration(Output<S3AccessPointAttachmentOpenzfsConfigurationArgs> openzfsConfiguration) {
+        public Builder ontapConfiguration(@Nullable Output<S3AccessPointAttachmentOntapConfigurationArgs> ontapConfiguration) {
+            $.ontapConfiguration = ontapConfiguration;
+            return this;
+        }
+
+        /**
+         * @param ontapConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ontapConfiguration(S3AccessPointAttachmentOntapConfigurationArgs ontapConfiguration) {
+            return ontapConfiguration(Output.of(ontapConfiguration));
+        }
+
+        /**
+         * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder openzfsConfiguration(@Nullable Output<S3AccessPointAttachmentOpenzfsConfigurationArgs> openzfsConfiguration) {
             $.openzfsConfiguration = openzfsConfiguration;
             return this;
         }
 
         /**
-         * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+         * @param openzfsConfiguration Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
          * 
          * @return builder
          * 
@@ -228,7 +266,7 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param type Type of S3 access point. Valid values: `OpenZFS`.
+         * @param type Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
          * 
          * The following arguments are optional:
          * 
@@ -241,7 +279,7 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param type Type of S3 access point. Valid values: `OpenZFS`.
+         * @param type Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
          * 
          * The following arguments are optional:
          * 
@@ -253,9 +291,6 @@ public final class S3AccessPointAttachmentArgs extends com.pulumi.resources.Reso
         }
 
         public S3AccessPointAttachmentArgs build() {
-            if ($.openzfsConfiguration == null) {
-                throw new MissingRequiredPropertyException("S3AccessPointAttachmentArgs", "openzfsConfiguration");
-            }
             if ($.type == null) {
                 throw new MissingRequiredPropertyException("S3AccessPointAttachmentArgs", "type");
             }

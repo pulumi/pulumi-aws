@@ -3421,6 +3421,14 @@ _utilities.register(
  },
  {
   "pkg": "aws",
+  "mod": "cloudwatchomni/alert",
+  "fqn": "pulumi_aws.cloudwatchomni",
+  "classes": {
+   "aws:cloudwatchomni/alert:Alert": "Alert"
+  }
+ },
+ {
+  "pkg": "aws",
   "mod": "cloudwatchomni/dashboard",
   "fqn": "pulumi_aws.cloudwatchomni",
   "classes": {
@@ -3433,6 +3441,14 @@ _utilities.register(
   "fqn": "pulumi_aws.cloudwatchomni",
   "classes": {
    "aws:cloudwatchomni/domain:Domain": "Domain"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "cloudwatchomni/organizationAccessGrant",
+  "fqn": "pulumi_aws.cloudwatchomni",
+  "classes": {
+   "aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant": "OrganizationAccessGrant"
   }
  },
  {
@@ -4457,6 +4473,14 @@ _utilities.register(
   "fqn": "pulumi_aws.devopsagent",
   "classes": {
    "aws:devopsagent/asset:Asset": "Asset"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "devopsagent/assetFile",
+  "fqn": "pulumi_aws.devopsagent",
+  "classes": {
+   "aws:devopsagent/assetFile:AssetFile": "AssetFile"
   }
  },
  {
@@ -10445,6 +10469,14 @@ _utilities.register(
  },
  {
   "pkg": "aws",
+  "mod": "pinpoint/smsvoicev2AccountDefaultProtectConfiguration",
+  "fqn": "pulumi_aws.pinpoint",
+  "classes": {
+   "aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration": "Smsvoicev2AccountDefaultProtectConfiguration"
+  }
+ },
+ {
+  "pkg": "aws",
   "mod": "pinpoint/smsvoicev2ConfigurationSet",
   "fqn": "pulumi_aws.pinpoint",
   "classes": {
@@ -10497,6 +10529,14 @@ _utilities.register(
   "fqn": "pulumi_aws.pinpoint",
   "classes": {
    "aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration": "Smsvoicev2ProtectConfiguration"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "pinpoint/smsvoicev2ProtectConfigurationAssociation",
+  "fqn": "pulumi_aws.pinpoint",
+  "classes": {
+   "aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation": "Smsvoicev2ProtectConfigurationAssociation"
   }
  },
  {

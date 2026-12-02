@@ -96,7 +96,9 @@ type DefaultVpc struct {
 	Ipv6IpamPoolId                  pulumi.StringPtrOutput `pulumi:"ipv6IpamPoolId"`
 	Ipv6NetmaskLength               pulumi.IntPtrOutput    `pulumi:"ipv6NetmaskLength"`
 	MainRouteTableId                pulumi.StringOutput    `pulumi:"mainRouteTableId"`
-	OwnerId                         pulumi.StringOutput    `pulumi:"ownerId"`
+	// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `ec2.Vpc` for its attributes.
+	NetworkFirewallAssociations DefaultVpcNetworkFirewallAssociationArrayOutput `pulumi:"networkFirewallAssociations"`
+	OwnerId                     pulumi.StringOutput                             `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 	Region  pulumi.StringOutput    `pulumi:"region"`
 	Tags    pulumi.StringMapOutput `pulumi:"tags"`
@@ -155,7 +157,9 @@ type defaultVpcState struct {
 	Ipv6IpamPoolId                  *string `pulumi:"ipv6IpamPoolId"`
 	Ipv6NetmaskLength               *int    `pulumi:"ipv6NetmaskLength"`
 	MainRouteTableId                *string `pulumi:"mainRouteTableId"`
-	OwnerId                         *string `pulumi:"ownerId"`
+	// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `ec2.Vpc` for its attributes.
+	NetworkFirewallAssociations []DefaultVpcNetworkFirewallAssociation `pulumi:"networkFirewallAssociations"`
+	OwnerId                     *string                                `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 	Region  *string           `pulumi:"region"`
 	Tags    map[string]string `pulumi:"tags"`
@@ -185,7 +189,9 @@ type DefaultVpcState struct {
 	Ipv6IpamPoolId                  pulumi.StringPtrInput
 	Ipv6NetmaskLength               pulumi.IntPtrInput
 	MainRouteTableId                pulumi.StringPtrInput
-	OwnerId                         pulumi.StringPtrInput
+	// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `ec2.Vpc` for its attributes.
+	NetworkFirewallAssociations DefaultVpcNetworkFirewallAssociationArrayInput
+	OwnerId                     pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 	Region  pulumi.StringPtrInput
 	Tags    pulumi.StringMapInput
@@ -399,6 +405,13 @@ func (o DefaultVpcOutput) Ipv6NetmaskLength() pulumi.IntPtrOutput {
 
 func (o DefaultVpcOutput) MainRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefaultVpc) pulumi.StringOutput { return v.MainRouteTableId }).(pulumi.StringOutput)
+}
+
+// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `ec2.Vpc` for its attributes.
+func (o DefaultVpcOutput) NetworkFirewallAssociations() DefaultVpcNetworkFirewallAssociationArrayOutput {
+	return o.ApplyT(func(v *DefaultVpc) DefaultVpcNetworkFirewallAssociationArrayOutput {
+		return v.NetworkFirewallAssociations
+	}).(DefaultVpcNetworkFirewallAssociationArrayOutput)
 }
 
 func (o DefaultVpcOutput) OwnerId() pulumi.StringOutput {

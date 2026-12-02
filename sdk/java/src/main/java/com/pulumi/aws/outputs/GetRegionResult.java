@@ -19,16 +19,18 @@ public final class GetRegionResult {
     /**
      * @return (**Deprecated**) Region&#39;s name (e.g. `us-east-1`).
      * 
-     * @deprecated Use &#39;region&#39; instead. This attribute will be removed in a future version of the provider.
+     * @deprecated
+     * Use &#39;region&#39; instead. This attribute will be removed in a future version of the provider.
      * 
      */
-    @Deprecated
+    @Deprecated /* Use 'region' instead. This attribute will be removed in a future version of the provider. */
     private String id;
     /**
-     * @deprecated name is deprecated. Use region instead.
+     * @deprecated
+     * name is deprecated. Use region instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* name is deprecated. Use region instead. */
     private String name;
     private String region;
 
@@ -46,18 +48,20 @@ public final class GetRegionResult {
     /**
      * @return (**Deprecated**) Region&#39;s name (e.g. `us-east-1`).
      * 
-     * @deprecated Use &#39;region&#39; instead. This attribute will be removed in a future version of the provider.
+     * @deprecated
+     * Use &#39;region&#39; instead. This attribute will be removed in a future version of the provider.
      * 
      */
-    @Deprecated
+    @Deprecated /* Use 'region' instead. This attribute will be removed in a future version of the provider. */
     public String id() {
         return this.id;
     }
     /**
-     * @deprecated name is deprecated. Use region instead.
+     * @deprecated
+     * name is deprecated. Use region instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* name is deprecated. Use region instead. */
     public String name() {
         return this.name;
     }

@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Waf.Outputs
     public sealed class WebAclLoggingConfigurationRedactedFields
     {
         /// <summary>
-        /// Set of configuration blocks for fields to redact. Detailed below.
+        /// Set of configuration blocks for fields to redact. See `FieldToMatch` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.WebAclLoggingConfigurationRedactedFieldsFieldToMatch> FieldToMatches;
 

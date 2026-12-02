@@ -27,13 +27,9 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
      * 
      */
     private @Nullable WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField emailField;
-    /**
-     * @return Details about your login page password field. See below.
-     * 
-     */
     private @Nullable WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField passwordField;
     /**
-     * @return Payload type for your login endpoint, either JSON or form encoded.
+     * @return Payload type for inspection, either JSON or FORM_ENCODED.
      * 
      */
     private String payloadType;
@@ -42,10 +38,6 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
      * 
      */
     private @Nullable WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields phoneNumberFields;
-    /**
-     * @return Details about your login page username field. See below.
-     * 
-     */
     private @Nullable WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField usernameField;
 
     private WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection() {}
@@ -63,15 +55,11 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
     public Optional<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField> emailField() {
         return Optional.ofNullable(this.emailField);
     }
-    /**
-     * @return Details about your login page password field. See below.
-     * 
-     */
     public Optional<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField> passwordField() {
         return Optional.ofNullable(this.passwordField);
     }
     /**
-     * @return Payload type for your login endpoint, either JSON or form encoded.
+     * @return Payload type for inspection, either JSON or FORM_ENCODED.
      * 
      */
     public String payloadType() {
@@ -84,10 +72,6 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
     public Optional<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields> phoneNumberFields() {
         return Optional.ofNullable(this.phoneNumberFields);
     }
-    /**
-     * @return Details about your login page username field. See below.
-     * 
-     */
     public Optional<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField> usernameField() {
         return Optional.ofNullable(this.usernameField);
     }

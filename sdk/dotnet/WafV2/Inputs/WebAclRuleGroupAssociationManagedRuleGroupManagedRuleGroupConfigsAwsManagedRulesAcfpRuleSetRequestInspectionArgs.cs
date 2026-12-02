@@ -24,14 +24,11 @@ namespace Pulumi.Aws.WafV2.Inputs
         [Input("emailField")]
         public Input<Inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailFieldArgs>? EmailField { get; set; }
 
-        /// <summary>
-        /// Details about your login page password field. See below.
-        /// </summary>
         [Input("passwordField")]
         public Input<Inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldArgs>? PasswordField { get; set; }
 
         /// <summary>
-        /// Payload type for your login endpoint, either JSON or form encoded.
+        /// Payload type for inspection, either JSON or FORM_ENCODED.
         /// </summary>
         [Input("payloadType", required: true)]
         public Input<string> PayloadType { get; set; } = null!;
@@ -42,9 +39,6 @@ namespace Pulumi.Aws.WafV2.Inputs
         [Input("phoneNumberFields")]
         public Input<Inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFieldsArgs>? PhoneNumberFields { get; set; }
 
-        /// <summary>
-        /// Details about your login page username field. See below.
-        /// </summary>
         [Input("usernameField")]
         public Input<Inputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldArgs>? UsernameField { get; set; }
 

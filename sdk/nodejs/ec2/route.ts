@@ -2,6 +2,9 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
+import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
@@ -154,6 +157,10 @@ export class Route extends pulumi.CustomResource {
      */
     declare public readonly gatewayId: pulumi.Output<string | undefined>;
     /**
+     * Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+     */
+    declare public /*out*/ readonly igwFirewalls: pulumi.Output<outputs.ec2.RouteIgwFirewall[]>;
+    /**
      * Identifier of an EC2 instance.
      */
     declare public /*out*/ readonly instanceId: pulumi.Output<string>;
@@ -230,6 +237,7 @@ export class Route extends pulumi.CustomResource {
             resourceInputs["destinationPrefixListId"] = state?.destinationPrefixListId;
             resourceInputs["egressOnlyGatewayId"] = state?.egressOnlyGatewayId;
             resourceInputs["gatewayId"] = state?.gatewayId;
+            resourceInputs["igwFirewalls"] = state?.igwFirewalls;
             resourceInputs["instanceId"] = state?.instanceId;
             resourceInputs["instanceOwnerId"] = state?.instanceOwnerId;
             resourceInputs["localGatewayId"] = state?.localGatewayId;
@@ -264,6 +272,7 @@ export class Route extends pulumi.CustomResource {
             resourceInputs["transitGatewayId"] = args?.transitGatewayId;
             resourceInputs["vpcEndpointId"] = args?.vpcEndpointId;
             resourceInputs["vpcPeeringConnectionId"] = args?.vpcPeeringConnectionId;
+            resourceInputs["igwFirewalls"] = undefined /*out*/;
             resourceInputs["instanceId"] = undefined /*out*/;
             resourceInputs["instanceOwnerId"] = undefined /*out*/;
             resourceInputs["origin"] = undefined /*out*/;
@@ -308,6 +317,10 @@ export interface RouteState {
      * Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
      */
     gatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+     */
+    igwFirewalls?: pulumi.Input<pulumi.Input<inputs.ec2.RouteIgwFirewall>[] | undefined>;
     /**
      * Identifier of an EC2 instance.
      */

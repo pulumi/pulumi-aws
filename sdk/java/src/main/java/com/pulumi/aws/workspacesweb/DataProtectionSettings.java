@@ -128,12 +128,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new Key("example", KeyArgs.builder()
  *             .description("KMS key for WorkSpaces Web Data Protection Settings")
  *             .deletionWindowInDays(7)
@@ -155,7 +155,7 @@ import javax.annotation.Nullable;
  *                     DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs.builder()
  *                         .customPattern(DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs.builder()
  *                             .patternName("CustomPattern")
- *                             .patternRegex("/}&#92;&#92;{@code d}{{@code 3}}{@code -}&#92;&#92;{@code d}{{@code 2}}{@code -}&#92;&#92;{@code d}{{@code 4}}{@code /g")
+ *                             .patternRegex("/\\d{3}-\\d{2}-\\d{4}/g")
  *                             .keywordRegex("/SSN|Social Security/gi")
  *                             .patternDescription("Custom SSN pattern")
  *                             .build())
@@ -177,8 +177,8 @@ import javax.annotation.Nullable;
  *             .tags(Map.of("Name", "example-data-protection-settings"))
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -250,21 +250,21 @@ public class DataProtectionSettings extends com.pulumi.resources.CustomResource 
         return this.dataProtectionSettingsArn;
     }
     /**
-     * The description of the data protection settings.
+     * Description of the data protection settings.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the data protection settings.
+     * @return Description of the data protection settings.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The display name of the data protection settings.
+     * Display name of the data protection settings.
      * 
      * The following arguments are optional:
      * 
@@ -273,7 +273,7 @@ public class DataProtectionSettings extends com.pulumi.resources.CustomResource 
     private Output<String> displayName;
 
     /**
-     * @return The display name of the data protection settings.
+     * @return Display name of the data protection settings.
      * 
      * The following arguments are optional:
      * 
@@ -282,14 +282,14 @@ public class DataProtectionSettings extends com.pulumi.resources.CustomResource 
         return this.displayName;
     }
     /**
-     * The inline redaction configuration of the data protection settings. Detailed below.
+     * Inline redaction configuration of the data protection settings. Detailed below.
      * 
      */
     @Export(name="inlineRedactionConfiguration", refs={DataProtectionSettingsInlineRedactionConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ DataProtectionSettingsInlineRedactionConfiguration> inlineRedactionConfiguration;
 
     /**
-     * @return The inline redaction configuration of the data protection settings. Detailed below.
+     * @return Inline redaction configuration of the data protection settings. Detailed below.
      * 
      */
     public Output<Optional<DataProtectionSettingsInlineRedactionConfiguration>> inlineRedactionConfiguration() {

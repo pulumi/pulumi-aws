@@ -68,9 +68,6 @@ export interface GetSecretArgs {
  * A collection of values returned by getSecret.
  */
 export interface GetSecretResult {
-    /**
-     * ARN of the secret.
-     */
     readonly arn: string;
     /**
      * Created date of the secret in UTC.

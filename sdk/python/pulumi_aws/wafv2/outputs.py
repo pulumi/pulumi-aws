@@ -1081,7 +1081,7 @@ class RegexPatternSetRegularExpression(dict):
     def __init__(__self__, *,
                  regex_string: _builtins.str):
         """
-        :param _builtins.str regex_string: The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+        :param _builtins.str regex_string: String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
         """
         pulumi.set(__self__, "regex_string", regex_string)
 
@@ -1089,7 +1089,7 @@ class RegexPatternSetRegularExpression(dict):
     @pulumi.getter(name="regexString")
     def regex_string(self) -> _builtins.str:
         """
-        The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+        String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
         """
         return pulumi.get(self, "regex_string")
 
@@ -16644,7 +16644,7 @@ class WebAclLoggingConfigurationLoggingFilter(dict):
                  filters: Sequence['outputs.WebAclLoggingConfigurationLoggingFilterFilter']):
         """
         :param _builtins.str default_behavior: Default handling for logs that don't match any of the specified filtering conditions. Valid values for `default_behavior` are `KEEP` or `DROP`.
-        :param Sequence['WebAclLoggingConfigurationLoggingFilterFilterArgs'] filters: Filter(s) that you want to apply to the logs. See Filter below for more details.
+        :param Sequence['WebAclLoggingConfigurationLoggingFilterFilterArgs'] filters: Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
         """
         pulumi.set(__self__, "default_behavior", default_behavior)
         pulumi.set(__self__, "filters", filters)
@@ -16661,7 +16661,7 @@ class WebAclLoggingConfigurationLoggingFilter(dict):
     @pulumi.getter
     def filters(self) -> Sequence['outputs.WebAclLoggingConfigurationLoggingFilterFilter']:
         """
-        Filter(s) that you want to apply to the logs. See Filter below for more details.
+        Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
         """
         return pulumi.get(self, "filters")
 
@@ -16674,7 +16674,7 @@ class WebAclLoggingConfigurationLoggingFilterFilter(dict):
                  requirement: _builtins.str):
         """
         :param _builtins.str behavior: Parameter that determines how to handle logs that meet the conditions and requirements of the filter. The valid values for `behavior` are `KEEP` or `DROP`.
-        :param Sequence['WebAclLoggingConfigurationLoggingFilterFilterConditionArgs'] conditions: Match condition(s) for the filter. See Condition below for more details.
+        :param Sequence['WebAclLoggingConfigurationLoggingFilterFilterConditionArgs'] conditions: Match condition(s) for the filter. See `condition` Block below for more details.
         :param _builtins.str requirement: Logic to apply to the filtering conditions. You can specify that a log must match all conditions or at least one condition in order to satisfy the filter. Valid values for `requirement` are `MEETS_ALL` or `MEETS_ANY`.
         """
         pulumi.set(__self__, "behavior", behavior)
@@ -16693,7 +16693,7 @@ class WebAclLoggingConfigurationLoggingFilterFilter(dict):
     @pulumi.getter
     def conditions(self) -> Sequence['outputs.WebAclLoggingConfigurationLoggingFilterFilterCondition']:
         """
-        Match condition(s) for the filter. See Condition below for more details.
+        Match condition(s) for the filter. See `condition` Block below for more details.
         """
         return pulumi.get(self, "conditions")
 
@@ -16731,8 +16731,8 @@ class WebAclLoggingConfigurationLoggingFilterFilterCondition(dict):
                  action_condition: Optional['outputs.WebAclLoggingConfigurationLoggingFilterFilterConditionActionCondition'] = None,
                  label_name_condition: Optional['outputs.WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameCondition'] = None):
         """
-        :param 'WebAclLoggingConfigurationLoggingFilterFilterConditionActionConditionArgs' action_condition: Configuration for a single action condition. See Action Condition below for more details.
-        :param 'WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameConditionArgs' label_name_condition: Condition for a single label name. See Label Name Condition below for more details.
+        :param 'WebAclLoggingConfigurationLoggingFilterFilterConditionActionConditionArgs' action_condition: Configuration for a single action condition. See `action_condition` Block below for more details.
+        :param 'WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameConditionArgs' label_name_condition: Condition for a single label name. See `label_name_condition` Block below for more details.
         """
         if action_condition is not None:
             pulumi.set(__self__, "action_condition", action_condition)
@@ -16743,7 +16743,7 @@ class WebAclLoggingConfigurationLoggingFilterFilterCondition(dict):
     @pulumi.getter(name="actionCondition")
     def action_condition(self) -> Optional['outputs.WebAclLoggingConfigurationLoggingFilterFilterConditionActionCondition']:
         """
-        Configuration for a single action condition. See Action Condition below for more details.
+        Configuration for a single action condition. See `action_condition` Block below for more details.
         """
         return pulumi.get(self, "action_condition")
 
@@ -16751,7 +16751,7 @@ class WebAclLoggingConfigurationLoggingFilterFilterCondition(dict):
     @pulumi.getter(name="labelNameCondition")
     def label_name_condition(self) -> Optional['outputs.WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameCondition']:
         """
-        Condition for a single label name. See Label Name Condition below for more details.
+        Condition for a single label name. See `label_name_condition` Block below for more details.
         """
         return pulumi.get(self, "label_name_condition")
 
@@ -16840,7 +16840,7 @@ class WebAclLoggingConfigurationRedactedField(dict):
         """
         :param 'WebAclLoggingConfigurationRedactedFieldMethodArgs' method: HTTP method to be redacted. It must be specified as an empty configuration block `{}`. The method indicates the type of operation that the request is asking the origin to perform.
         :param 'WebAclLoggingConfigurationRedactedFieldQueryStringArgs' query_string: Whether to redact the query string. It must be specified as an empty configuration block `{}`. The query string is the part of a URL that appears after a `?` character, if any.
-        :param 'WebAclLoggingConfigurationRedactedFieldSingleHeaderArgs' single_header: "single_header" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+        :param 'WebAclLoggingConfigurationRedactedFieldSingleHeaderArgs' single_header: "single_header" refers to the redaction of a single header. For more information, please see the details below under `single_header` Block.
         :param 'WebAclLoggingConfigurationRedactedFieldUriPathArgs' uri_path: Configuration block that redacts the request URI path. It should be specified as an empty configuration block `{}`. The URI path is the part of a web request that identifies a resource, such as `/images/daily-ad.jpg`.
         """
         if method is not None:
@@ -16872,7 +16872,7 @@ class WebAclLoggingConfigurationRedactedField(dict):
     @pulumi.getter(name="singleHeader")
     def single_header(self) -> Optional['outputs.WebAclLoggingConfigurationRedactedFieldSingleHeader']:
         """
-        "single_header" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+        "single_header" refers to the redaction of a single header. For more information, please see the details below under `single_header` Block.
         """
         return pulumi.get(self, "single_header")
 
@@ -18172,7 +18172,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
         :param _builtins.str creation_path: Path of the account creation endpoint for your application. This is the page on your website that accepts the completed registration form for a new user. This page must accept POST requests.
         :param _builtins.str registration_page_path: Path of the account registration endpoint for your application. This is the page on your website that presents the registration form to new users. This page must accept GET text/html requests.
         :param _builtins.bool enable_regex_in_path: Whether or not to allow the use of regular expressions in the login page path.
-        :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs' request_inspection: Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+        :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs' request_inspection: Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
         :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionArgs' response_inspection: Criteria for inspecting responses to login requests, used by the ATP rule group to track login failure rates. Note that Response Inspection is available only on web ACLs that protect CloudFront distributions. See below.
         """
         pulumi.set(__self__, "creation_path", creation_path)
@@ -18212,7 +18212,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @pulumi.getter(name="requestInspection")
     def request_inspection(self) -> Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection']:
         """
-        Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+        Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
         """
         return pulumi.get(self, "request_inspection")
 
@@ -18262,12 +18262,10 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
                  phone_number_fields: Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields'] = None,
                  username_field: Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField'] = None):
         """
-        :param _builtins.str payload_type: Payload type for your login endpoint, either JSON or form encoded.
+        :param _builtins.str payload_type: Payload type for inspection, either JSON or FORM_ENCODED.
         :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionAddressFieldsArgs' address_fields: Names of the fields in the request payload that contain your customer's primary physical address. See below.
         :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailFieldArgs' email_field: Name of the field in the request payload that contains your customer's email. See below.
-        :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldArgs' password_field: Details about your login page password field. See below.
         :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFieldsArgs' phone_number_fields: Names of the fields in the request payload that contain your customer's primary phone number. See below.
-        :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldArgs' username_field: Details about your login page username field. See below.
         """
         pulumi.set(__self__, "payload_type", payload_type)
         if address_fields is not None:
@@ -18285,7 +18283,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @pulumi.getter(name="payloadType")
     def payload_type(self) -> _builtins.str:
         """
-        Payload type for your login endpoint, either JSON or form encoded.
+        Payload type for inspection, either JSON or FORM_ENCODED.
         """
         return pulumi.get(self, "payload_type")
 
@@ -18308,9 +18306,6 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @_builtins.property
     @pulumi.getter(name="passwordField")
     def password_field(self) -> Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField']:
-        """
-        Details about your login page password field. See below.
-        """
         return pulumi.get(self, "password_field")
 
     @_builtins.property
@@ -18324,9 +18319,6 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @_builtins.property
     @pulumi.getter(name="usernameField")
     def username_field(self) -> Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField']:
-        """
-        Details about your login page username field. See below.
-        """
         return pulumi.get(self, "username_field")
 
 
@@ -18627,9 +18619,9 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
                  identifier: _builtins.str,
                  success_values: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] failure_values: Strings that indicate a failed login or account creation attempt
+        :param Sequence[_builtins.str] failure_values: Values in the response's JSON that indicate a failed login attempt.
         :param _builtins.str identifier: Identifier for the value to match against in the JSON.
-        :param Sequence[_builtins.str] success_values: Strings that indicate a successful login or account creation attempt
+        :param Sequence[_builtins.str] success_values: Values in the response's JSON that indicate a successful login attempt.
         """
         pulumi.set(__self__, "failure_values", failure_values)
         pulumi.set(__self__, "identifier", identifier)
@@ -18639,7 +18631,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @pulumi.getter(name="failureValues")
     def failure_values(self) -> Sequence[_builtins.str]:
         """
-        Strings that indicate a failed login or account creation attempt
+        Values in the response's JSON that indicate a failed login attempt.
         """
         return pulumi.get(self, "failure_values")
 
@@ -18655,7 +18647,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @pulumi.getter(name="successValues")
     def success_values(self) -> Sequence[_builtins.str]:
         """
-        Strings that indicate a successful login or account creation attempt
+        Values in the response's JSON that indicate a successful login attempt.
         """
         return pulumi.get(self, "success_values")
 
@@ -18979,9 +18971,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
                  password_field: Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField'] = None,
                  username_field: Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField'] = None):
         """
-        :param _builtins.str payload_type: Payload type for your login endpoint, either JSON or form encoded.
-        :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldArgs' password_field: Details about your login page password field. See below.
-        :param 'WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldArgs' username_field: Details about your login page username field. See below.
+        :param _builtins.str payload_type: Payload type for inspection, either JSON or FORM_ENCODED.
         """
         pulumi.set(__self__, "payload_type", payload_type)
         if password_field is not None:
@@ -18993,24 +18983,18 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @pulumi.getter(name="payloadType")
     def payload_type(self) -> _builtins.str:
         """
-        Payload type for your login endpoint, either JSON or form encoded.
+        Payload type for inspection, either JSON or FORM_ENCODED.
         """
         return pulumi.get(self, "payload_type")
 
     @_builtins.property
     @pulumi.getter(name="passwordField")
     def password_field(self) -> Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField']:
-        """
-        Details about your login page password field. See below.
-        """
         return pulumi.get(self, "password_field")
 
     @_builtins.property
     @pulumi.getter(name="usernameField")
     def username_field(self) -> Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField']:
-        """
-        Details about your login page username field. See below.
-        """
         return pulumi.get(self, "username_field")
 
 
@@ -19257,9 +19241,9 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
                  identifier: _builtins.str,
                  success_values: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] failure_values: Strings that indicate a failed login or account creation attempt
+        :param Sequence[_builtins.str] failure_values: Values in the response's JSON that indicate a failed login attempt.
         :param _builtins.str identifier: Identifier for the value to match against in the JSON.
-        :param Sequence[_builtins.str] success_values: Strings that indicate a successful login or account creation attempt
+        :param Sequence[_builtins.str] success_values: Values in the response's JSON that indicate a successful login attempt.
         """
         pulumi.set(__self__, "failure_values", failure_values)
         pulumi.set(__self__, "identifier", identifier)
@@ -19269,7 +19253,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @pulumi.getter(name="failureValues")
     def failure_values(self) -> Sequence[_builtins.str]:
         """
-        Strings that indicate a failed login or account creation attempt
+        Values in the response's JSON that indicate a failed login attempt.
         """
         return pulumi.get(self, "failure_values")
 
@@ -19285,7 +19269,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     @pulumi.getter(name="successValues")
     def success_values(self) -> Sequence[_builtins.str]:
         """
-        Strings that indicate a successful login or account creation attempt
+        Values in the response's JSON that indicate a successful login attempt.
         """
         return pulumi.get(self, "success_values")
 
@@ -19852,18 +19836,12 @@ class WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseCha
 
     def __init__(__self__, *,
                  custom_request_handling: Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling'] = None):
-        """
-        :param 'WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandlingArgs' custom_request_handling: Custom handling for challenge requests. See below.
-        """
         if custom_request_handling is not None:
             pulumi.set(__self__, "custom_request_handling", custom_request_handling)
 
     @_builtins.property
     @pulumi.getter(name="customRequestHandling")
     def custom_request_handling(self) -> Optional['outputs.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling']:
-        """
-        Custom handling for challenge requests. See below.
-        """
         return pulumi.get(self, "custom_request_handling")
 
 
@@ -20545,18 +20523,12 @@ class WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseC
 
     def __init__(__self__, *,
                  custom_request_handling: Optional['outputs.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandling'] = None):
-        """
-        :param 'WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandlingArgs' custom_request_handling: Custom handling for challenge requests. See below.
-        """
         if custom_request_handling is not None:
             pulumi.set(__self__, "custom_request_handling", custom_request_handling)
 
     @_builtins.property
     @pulumi.getter(name="customRequestHandling")
     def custom_request_handling(self) -> Optional['outputs.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandling']:
-        """
-        Custom handling for challenge requests. See below.
-        """
         return pulumi.get(self, "custom_request_handling")
 
 
@@ -30435,7 +30407,7 @@ class WebAclRuleStatementRateBasedStatement(dict):
                  forwarded_ip_config: Optional['outputs.WebAclRuleStatementRateBasedStatementForwardedIpConfig'] = None,
                  scope_down_statement: Optional['outputs.WebAclRuleStatementRateBasedStatementScopeDownStatement'] = None):
         """
-        :param _builtins.str aggregate_key_type: Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+        :param _builtins.str aggregate_key_type: Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
         :param _builtins.int limit: Rate limit threshold (requests per evaluation window period).
         :param Sequence['WebAclRuleStatementRateBasedStatementCustomKeyArgs'] custom_keys: Aggregate the request counts using one or more web request components as the aggregate keys. See Custom Keys below.
         :param _builtins.int evaluation_window_sec: Time window for which the rate limit applies, in seconds. Defaults to `300` (5 minutes). Valid values: `60`, `120`, `300`, `600`.
@@ -30457,7 +30429,7 @@ class WebAclRuleStatementRateBasedStatement(dict):
     @pulumi.getter(name="aggregateKeyType")
     def aggregate_key_type(self) -> _builtins.str:
         """
-        Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+        Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
         """
         return pulumi.get(self, "aggregate_key_type")
 
@@ -43199,7 +43171,7 @@ class GetRegexPatternSetRegularExpressionResult(dict):
     def __init__(__self__, *,
                  regex_string: _builtins.str):
         """
-        :param _builtins.str regex_string: (Required) String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+        :param _builtins.str regex_string: String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
         """
         pulumi.set(__self__, "regex_string", regex_string)
 
@@ -43207,7 +43179,7 @@ class GetRegexPatternSetRegularExpressionResult(dict):
     @pulumi.getter(name="regexString")
     def regex_string(self) -> _builtins.str:
         """
-        (Required) String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+        String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
         """
         return pulumi.get(self, "regex_string")
 

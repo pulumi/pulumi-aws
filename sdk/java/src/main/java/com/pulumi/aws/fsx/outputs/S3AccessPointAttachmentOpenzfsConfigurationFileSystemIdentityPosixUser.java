@@ -18,7 +18,7 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity
      */
     private Integer gid;
     /**
-     * @return List of secondary GIDs for the file system user..
+     * @return List of secondary GIDs for the file system user.
      * 
      */
     private @Nullable List<Integer> secondaryGids;
@@ -37,7 +37,7 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity
         return this.gid;
     }
     /**
-     * @return List of secondary GIDs for the file system user..
+     * @return List of secondary GIDs for the file system user.
      * 
      */
     public List<Integer> secondaryGids() {

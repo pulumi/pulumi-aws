@@ -78,9 +78,6 @@ class GetTableResult:
     @_builtins.property
     @pulumi.getter(name="databaseName")
     def database_name(self) -> _builtins.str:
-        """
-        Name of database.
-        """
         return pulumi.get(self, "database_name")
 
     @_builtins.property

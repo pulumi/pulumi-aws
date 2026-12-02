@@ -29,7 +29,7 @@ class TemplateArgs:
         """
         The set of arguments for constructing a Template resource.
 
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rule_arns: Ordered list of ARNs of the rules to associate with the template. Specify 1 to 50 rules. Each rule can be associated only once.
                
                The following arguments are optional:
@@ -56,7 +56,7 @@ class TemplateArgs:
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Firewall type of the template. Valid values: `WAF`.
+        Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         """
         return pulumi.get(self, "firewall_type")
 
@@ -156,7 +156,7 @@ class _TemplateState:
 
         :param pulumi.Input[_builtins.str] arn: ARN of the template.
         :param pulumi.Input[_builtins.str] description: Description of the template.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the template.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -213,7 +213,7 @@ class _TemplateState:
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Firewall type of the template. Valid values: `WAF`.
+        Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         """
         return pulumi.get(self, "firewall_type")
 
@@ -356,7 +356,7 @@ class Template(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Description of the template.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the template.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -486,7 +486,7 @@ class Template(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN of the template.
         :param pulumi.Input[_builtins.str] description: Description of the template.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the template.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -555,7 +555,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Firewall type of the template. Valid values: `WAF`.
+        Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         """
         return pulumi.get(self, "firewall_type")
 

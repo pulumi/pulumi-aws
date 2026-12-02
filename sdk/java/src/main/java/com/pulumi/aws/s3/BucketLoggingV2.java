@@ -202,10 +202,11 @@ import javax.annotation.Nullable;
  * $ pulumi import aws:s3/bucketLoggingV2:BucketLoggingV2 example bucket-name,123456789012
  * ```
  * 
- * @deprecated aws.s3/bucketloggingv2.BucketLoggingV2 has been deprecated in favor of aws.s3/bucketlogging.BucketLogging
+ * @deprecated
+ * aws.s3/bucketloggingv2.BucketLoggingV2 has been deprecated in favor of aws.s3/bucketlogging.BucketLogging
  * 
  */
-@Deprecated
+@Deprecated /* aws.s3/bucketloggingv2.BucketLoggingV2 has been deprecated in favor of aws.s3/bucketlogging.BucketLogging */
 @ResourceType(type="aws:s3/bucketLoggingV2:BucketLoggingV2")
 public class BucketLoggingV2 extends com.pulumi.resources.CustomResource {
     /**
@@ -225,10 +226,11 @@ public class BucketLoggingV2 extends com.pulumi.resources.CustomResource {
     /**
      * Account ID of the expected bucket owner.
      * 
-     * @deprecated expected_bucket_owner is deprecated. It will be removed in a future verion of the provider.
+     * @deprecated
+     * expected_bucket_owner is deprecated. It will be removed in a future verion of the provider.
      * 
      */
-    @Deprecated
+    @Deprecated /* expected_bucket_owner is deprecated. It will be removed in a future verion of the provider. */
     @Export(name="expectedBucketOwner", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> expectedBucketOwner;
 

@@ -113,7 +113,7 @@ type TrustStore struct {
 
 	// List of ARNs of the web portals associated with the trust store.
 	AssociatedPortalArns pulumi.StringArrayOutput `pulumi:"associatedPortalArns"`
-	// Set of certificates to include in the trust store. See Certificate below.
+	// Set of certificates to include in the trust store. See `certificate` Block below.
 	Certificates TrustStoreCertificateArrayOutput `pulumi:"certificates"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -157,7 +157,7 @@ func GetTrustStore(ctx *pulumi.Context,
 type trustStoreState struct {
 	// List of ARNs of the web portals associated with the trust store.
 	AssociatedPortalArns []string `pulumi:"associatedPortalArns"`
-	// Set of certificates to include in the trust store. See Certificate below.
+	// Set of certificates to include in the trust store. See `certificate` Block below.
 	Certificates []TrustStoreCertificate `pulumi:"certificates"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -172,7 +172,7 @@ type trustStoreState struct {
 type TrustStoreState struct {
 	// List of ARNs of the web portals associated with the trust store.
 	AssociatedPortalArns pulumi.StringArrayInput
-	// Set of certificates to include in the trust store. See Certificate below.
+	// Set of certificates to include in the trust store. See `certificate` Block below.
 	Certificates TrustStoreCertificateArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -195,7 +195,7 @@ func TrustStoreExists(ctx *pulumi.Context,
 }
 
 type trustStoreArgs struct {
-	// Set of certificates to include in the trust store. See Certificate below.
+	// Set of certificates to include in the trust store. See `certificate` Block below.
 	Certificates []TrustStoreCertificate `pulumi:"certificates"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -205,7 +205,7 @@ type trustStoreArgs struct {
 
 // The set of arguments for constructing a TrustStore resource.
 type TrustStoreArgs struct {
-	// Set of certificates to include in the trust store. See Certificate below.
+	// Set of certificates to include in the trust store. See `certificate` Block below.
 	Certificates TrustStoreCertificateArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -305,7 +305,7 @@ func (o TrustStoreOutput) AssociatedPortalArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *TrustStore) pulumi.StringArrayOutput { return v.AssociatedPortalArns }).(pulumi.StringArrayOutput)
 }
 
-// Set of certificates to include in the trust store. See Certificate below.
+// Set of certificates to include in the trust store. See `certificate` Block below.
 func (o TrustStoreOutput) Certificates() TrustStoreCertificateArrayOutput {
 	return o.ApplyT(func(v *TrustStore) TrustStoreCertificateArrayOutput { return v.Certificates }).(TrustStoreCertificateArrayOutput)
 }

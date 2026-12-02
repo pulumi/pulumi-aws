@@ -18,14 +18,14 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
     public static final GeoMatchSetState Empty = new GeoMatchSetState();
 
     /**
-     * ARN
+     * ARN.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return ARN
+     * @return ARN.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -33,14 +33,14 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      * 
      */
     @Import(name="geoMatchConstraints")
     private @Nullable Output<List<GeoMatchSetGeoMatchConstraintArgs>> geoMatchConstraints;
 
     /**
-     * @return The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * @return GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      * 
      */
     public Optional<Output<List<GeoMatchSetGeoMatchConstraintArgs>>> geoMatchConstraints() {
@@ -48,14 +48,14 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description of the GeoMatchSet.
+     * Name or description of the GeoMatchSet.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the GeoMatchSet.
+     * @return Name or description of the GeoMatchSet.
      * 
      */
     public Optional<Output<String>> name() {
@@ -89,7 +89,7 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn ARN
+         * @param arn ARN.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn ARN
+         * @param arn ARN.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param geoMatchConstraints The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+         * @param geoMatchConstraints GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param geoMatchConstraints The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+         * @param geoMatchConstraints GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param geoMatchConstraints The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+         * @param geoMatchConstraints GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the GeoMatchSet.
+         * @param name Name or description of the GeoMatchSet.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class GeoMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the GeoMatchSet.
+         * @param name Name or description of the GeoMatchSet.
          * 
          * @return builder
          * 

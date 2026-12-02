@@ -57,8 +57,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Output("portalArn")]
         public Output<string> PortalArn { get; private set; } = null!;
@@ -71,6 +69,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Output("userAccessLoggingSettingsArn")]
         public Output<string> UserAccessLoggingSettingsArn { get; private set; } = null!;
@@ -123,8 +123,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Input("portalArn", required: true)]
         public Input<string> PortalArn { get; set; } = null!;
@@ -137,6 +135,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("userAccessLoggingSettingsArn", required: true)]
         public Input<string> UserAccessLoggingSettingsArn { get; set; } = null!;
@@ -151,8 +151,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Input("portalArn")]
         public Input<string>? PortalArn { get; set; }
@@ -165,6 +163,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("userAccessLoggingSettingsArn")]
         public Input<string>? UserAccessLoggingSettingsArn { get; set; }

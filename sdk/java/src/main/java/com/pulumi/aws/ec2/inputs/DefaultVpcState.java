@@ -3,11 +3,13 @@
 
 package com.pulumi.aws.ec2.inputs;
 
+import com.pulumi.aws.ec2.inputs.DefaultVpcNetworkFirewallAssociationArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -175,6 +177,21 @@ public final class DefaultVpcState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.mainRouteTableId);
     }
 
+    /**
+     * Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+     * 
+     */
+    @Import(name="networkFirewallAssociations")
+    private @Nullable Output<List<DefaultVpcNetworkFirewallAssociationArgs>> networkFirewallAssociations;
+
+    /**
+     * @return Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+     * 
+     */
+    public Optional<Output<List<DefaultVpcNetworkFirewallAssociationArgs>>> networkFirewallAssociations() {
+        return Optional.ofNullable(this.networkFirewallAssociations);
+    }
+
     @Import(name="ownerId")
     private @Nullable Output<String> ownerId;
 
@@ -233,6 +250,7 @@ public final class DefaultVpcState extends com.pulumi.resources.ResourceArgs {
         this.ipv6IpamPoolId = $.ipv6IpamPoolId;
         this.ipv6NetmaskLength = $.ipv6NetmaskLength;
         this.mainRouteTableId = $.mainRouteTableId;
+        this.networkFirewallAssociations = $.networkFirewallAssociations;
         this.ownerId = $.ownerId;
         this.region = $.region;
         this.tags = $.tags;
@@ -462,6 +480,37 @@ public final class DefaultVpcState extends com.pulumi.resources.ResourceArgs {
 
         public Builder mainRouteTableId(String mainRouteTableId) {
             return mainRouteTableId(Output.of(mainRouteTableId));
+        }
+
+        /**
+         * @param networkFirewallAssociations Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallAssociations(@Nullable Output<List<DefaultVpcNetworkFirewallAssociationArgs>> networkFirewallAssociations) {
+            $.networkFirewallAssociations = networkFirewallAssociations;
+            return this;
+        }
+
+        /**
+         * @param networkFirewallAssociations Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallAssociations(List<DefaultVpcNetworkFirewallAssociationArgs> networkFirewallAssociations) {
+            return networkFirewallAssociations(Output.of(networkFirewallAssociations));
+        }
+
+        /**
+         * @param networkFirewallAssociations Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallAssociations(DefaultVpcNetworkFirewallAssociationArgs... networkFirewallAssociations) {
+            return networkFirewallAssociations(List.of(networkFirewallAssociations));
         }
 
         public Builder ownerId(@Nullable Output<String> ownerId) {

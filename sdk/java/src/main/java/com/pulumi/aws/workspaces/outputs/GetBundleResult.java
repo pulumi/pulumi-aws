@@ -16,18 +16,14 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetBundleResult {
-    /**
-     * @return The ID of the bundle.
-     * 
-     */
     private @Nullable String bundleId;
     /**
-     * @return The compute type. See supported fields below.
+     * @return Compute type. See supported fields below.
      * 
      */
     private List<GetBundleComputeType> computeTypes;
     /**
-     * @return The description of the bundle.
+     * @return Description of the bundle.
      * 
      */
     private String description;
@@ -41,40 +37,32 @@ public final class GetBundleResult {
      * 
      */
     private @Nullable String name;
-    /**
-     * @return The owner of the bundle.
-     * 
-     */
     private @Nullable String owner;
     private String region;
     /**
-     * @return The root volume. See supported fields below.
+     * @return Root volume. See supported fields below.
      * 
      */
     private List<GetBundleRootStorage> rootStorages;
     /**
-     * @return The user storage. See supported fields below.
+     * @return User storage. See supported fields below.
      * 
      */
     private List<GetBundleUserStorage> userStorages;
 
     private GetBundleResult() {}
-    /**
-     * @return The ID of the bundle.
-     * 
-     */
     public Optional<String> bundleId() {
         return Optional.ofNullable(this.bundleId);
     }
     /**
-     * @return The compute type. See supported fields below.
+     * @return Compute type. See supported fields below.
      * 
      */
     public List<GetBundleComputeType> computeTypes() {
         return this.computeTypes;
     }
     /**
-     * @return The description of the bundle.
+     * @return Description of the bundle.
      * 
      */
     public String description() {
@@ -94,10 +82,6 @@ public final class GetBundleResult {
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
-    /**
-     * @return The owner of the bundle.
-     * 
-     */
     public Optional<String> owner() {
         return Optional.ofNullable(this.owner);
     }
@@ -105,14 +89,14 @@ public final class GetBundleResult {
         return this.region;
     }
     /**
-     * @return The root volume. See supported fields below.
+     * @return Root volume. See supported fields below.
      * 
      */
     public List<GetBundleRootStorage> rootStorages() {
         return this.rootStorages;
     }
     /**
-     * @return The user storage. See supported fields below.
+     * @return User storage. See supported fields below.
      * 
      */
     public List<GetBundleUserStorage> userStorages() {

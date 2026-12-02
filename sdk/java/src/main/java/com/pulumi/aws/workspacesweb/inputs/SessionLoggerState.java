@@ -80,14 +80,14 @@ public final class SessionLoggerState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Event filter that determines which events are logged. See Event Filter below.
+     * Event filter that determines which events are logged. See `eventFilter` Block below.
      * 
      */
     @Import(name="eventFilter")
     private @Nullable Output<SessionLoggerEventFilterArgs> eventFilter;
 
     /**
-     * @return Event filter that determines which events are logged. See Event Filter below.
+     * @return Event filter that determines which events are logged. See `eventFilter` Block below.
      * 
      */
     public Optional<Output<SessionLoggerEventFilterArgs>> eventFilter() {
@@ -95,7 +95,7 @@ public final class SessionLoggerState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -104,7 +104,7 @@ public final class SessionLoggerState extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<SessionLoggerLogConfigurationArgs> logConfiguration;
 
     /**
-     * @return Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * @return Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -301,7 +301,7 @@ public final class SessionLoggerState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param eventFilter Event filter that determines which events are logged. See Event Filter below.
+         * @param eventFilter Event filter that determines which events are logged. See `eventFilter` Block below.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class SessionLoggerState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param eventFilter Event filter that determines which events are logged. See Event Filter below.
+         * @param eventFilter Event filter that determines which events are logged. See `eventFilter` Block below.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class SessionLoggerState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param logConfiguration Configuration block for specifying where logs are delivered. See Log Configuration below.
+         * @param logConfiguration Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
          * 
          * The following arguments are optional:
          * 
@@ -335,7 +335,7 @@ public final class SessionLoggerState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param logConfiguration Configuration block for specifying where logs are delivered. See Log Configuration below.
+         * @param logConfiguration Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
          * 
          * The following arguments are optional:
          * 

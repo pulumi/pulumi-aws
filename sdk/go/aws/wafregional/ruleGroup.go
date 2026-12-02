@@ -67,19 +67,19 @@ import (
 type RuleGroup struct {
 	pulumi.CustomResourceState
 
-	// A list of activated rules, see below
+	// List of activated rules. See `activatedRule` Block below for details.
 	ActivatedRules RuleGroupActivatedRuleArrayOutput `pulumi:"activatedRules"`
-	// The ARN of the WAF Regional Rule Group.
+	// ARN of the WAF Regional Rule Group.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// A friendly name for the metrics from the rule group
+	// Friendly name for the metrics from the rule group.
 	MetricName pulumi.StringOutput `pulumi:"metricName"`
-	// A friendly name of the rule group
+	// Friendly name of the rule group.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -116,36 +116,36 @@ func GetRuleGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RuleGroup resources.
 type ruleGroupState struct {
-	// A list of activated rules, see below
+	// List of activated rules. See `activatedRule` Block below for details.
 	ActivatedRules []RuleGroupActivatedRule `pulumi:"activatedRules"`
-	// The ARN of the WAF Regional Rule Group.
+	// ARN of the WAF Regional Rule Group.
 	Arn *string `pulumi:"arn"`
-	// A friendly name for the metrics from the rule group
+	// Friendly name for the metrics from the rule group.
 	MetricName *string `pulumi:"metricName"`
-	// A friendly name of the rule group
+	// Friendly name of the rule group.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type RuleGroupState struct {
-	// A list of activated rules, see below
+	// List of activated rules. See `activatedRule` Block below for details.
 	ActivatedRules RuleGroupActivatedRuleArrayInput
-	// The ARN of the WAF Regional Rule Group.
+	// ARN of the WAF Regional Rule Group.
 	Arn pulumi.StringPtrInput
-	// A friendly name for the metrics from the rule group
+	// Friendly name for the metrics from the rule group.
 	MetricName pulumi.StringPtrInput
-	// A friendly name of the rule group
+	// Friendly name of the rule group.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -160,11 +160,11 @@ func RuleGroupExists(ctx *pulumi.Context,
 }
 
 type ruleGroupArgs struct {
-	// A list of activated rules, see below
+	// List of activated rules. See `activatedRule` Block below for details.
 	ActivatedRules []RuleGroupActivatedRule `pulumi:"activatedRules"`
-	// A friendly name for the metrics from the rule group
+	// Friendly name for the metrics from the rule group.
 	MetricName string `pulumi:"metricName"`
-	// A friendly name of the rule group
+	// Friendly name of the rule group.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -174,11 +174,11 @@ type ruleGroupArgs struct {
 
 // The set of arguments for constructing a RuleGroup resource.
 type RuleGroupArgs struct {
-	// A list of activated rules, see below
+	// List of activated rules. See `activatedRule` Block below for details.
 	ActivatedRules RuleGroupActivatedRuleArrayInput
-	// A friendly name for the metrics from the rule group
+	// Friendly name for the metrics from the rule group.
 	MetricName pulumi.StringInput
-	// A friendly name of the rule group
+	// Friendly name of the rule group.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -273,22 +273,22 @@ func (o RuleGroupOutput) ToRuleGroupOutputWithContext(ctx context.Context) RuleG
 	return o
 }
 
-// A list of activated rules, see below
+// List of activated rules. See `activatedRule` Block below for details.
 func (o RuleGroupOutput) ActivatedRules() RuleGroupActivatedRuleArrayOutput {
 	return o.ApplyT(func(v *RuleGroup) RuleGroupActivatedRuleArrayOutput { return v.ActivatedRules }).(RuleGroupActivatedRuleArrayOutput)
 }
 
-// The ARN of the WAF Regional Rule Group.
+// ARN of the WAF Regional Rule Group.
 func (o RuleGroupOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// A friendly name for the metrics from the rule group
+// Friendly name for the metrics from the rule group.
 func (o RuleGroupOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// A friendly name of the rule group
+// Friendly name of the rule group.
 func (o RuleGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -303,7 +303,7 @@ func (o RuleGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o RuleGroupOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

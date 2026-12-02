@@ -25,6 +25,8 @@ __all__ = [
     'AssetContentSourceUrlArgsDict',
     'AssetContentZipArgs',
     'AssetContentZipArgsDict',
+    'AssetFileContentArgs',
+    'AssetFileContentArgsDict',
 ]
 
 class AssetContentArgsDict(TypedDict):
@@ -266,5 +268,54 @@ class AssetContentZipArgs:
     @zip_file.setter
     def zip_file(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "zip_file", value)
+
+
+class AssetFileContentArgsDict(TypedDict):
+    bytes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Base64-encoded binary file content. Use `filebase64()` to load a local file.
+    """
+    text: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Text file content.
+    """
+
+@pulumi.input_type
+class AssetFileContentArgs:
+    def __init__(__self__, *,
+                 bytes: pulumi.Input[Optional[_builtins.str]] = None,
+                 text: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bytes: Base64-encoded binary file content. Use `filebase64()` to load a local file.
+        :param pulumi.Input[_builtins.str] text: Text file content.
+        """
+        if bytes is not None:
+            pulumi.set(__self__, "bytes", bytes)
+        if text is not None:
+            pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def bytes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Base64-encoded binary file content. Use `filebase64()` to load a local file.
+        """
+        return pulumi.get(self, "bytes")
+
+    @bytes.setter
+    def bytes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bytes", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Text file content.
+        """
+        return pulumi.get(self, "text")
+
+    @text.setter
+    def text(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "text", value)
 
 

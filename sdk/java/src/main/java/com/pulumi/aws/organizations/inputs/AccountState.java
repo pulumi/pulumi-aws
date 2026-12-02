@@ -204,20 +204,22 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
     /**
      * (**Deprecated** use `state` instead) Status of the account in the organization.
      * 
-     * @deprecated status is deprecated. Use state instead.
+     * @deprecated
+     * status is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* status is deprecated. Use state instead. */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
      * @return (**Deprecated** use `state` instead) Status of the account in the organization.
      * 
-     * @deprecated status is deprecated. Use state instead.
+     * @deprecated
+     * status is deprecated. Use state instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* status is deprecated. Use state instead. */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
     }
@@ -551,10 +553,11 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated status is deprecated. Use state instead.
+         * @deprecated
+         * status is deprecated. Use state instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* status is deprecated. Use state instead. */
         public Builder status(@Nullable Output<String> status) {
             $.status = status;
             return this;
@@ -565,10 +568,11 @@ public final class AccountState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated status is deprecated. Use state instead.
+         * @deprecated
+         * status is deprecated. Use state instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* status is deprecated. Use state instead. */
         public Builder status(String status) {
             return status(Output.of(status));
         }

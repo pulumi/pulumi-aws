@@ -30,20 +30,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. This provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAccelerateConfiguration` instead.
      * 
-     * @deprecated acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
+     * @deprecated
+     * acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead. */
     @Import(name="accelerationStatus")
     private @Nullable Output<String> accelerationStatus;
 
     /**
      * @return Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. This provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAccelerateConfiguration` instead.
      * 
-     * @deprecated acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
+     * @deprecated
+     * acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead. */
     public Optional<Output<String>> accelerationStatus() {
         return Optional.ofNullable(this.accelerationStatus);
     }
@@ -51,20 +53,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `private`. Conflicts with `grant`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
      * 
-     * @deprecated acl is deprecated. Use the aws.s3.BucketAcl resource instead.
+     * @deprecated
+     * acl is deprecated. Use the aws.s3.BucketAcl resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* acl is deprecated. Use the aws.s3.BucketAcl resource instead. */
     @Import(name="acl")
     private @Nullable Output<String> acl;
 
     /**
      * @return [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `private`. Conflicts with `grant`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
      * 
-     * @deprecated acl is deprecated. Use the aws.s3.BucketAcl resource instead.
+     * @deprecated
+     * acl is deprecated. Use the aws.s3.BucketAcl resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* acl is deprecated. Use the aws.s3.BucketAcl resource instead. */
     public Optional<Output<String>> acl() {
         return Optional.ofNullable(this.acl);
     }
@@ -117,20 +121,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Rule of [Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html). See `corsRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketCorsConfiguration` instead.
      * 
-     * @deprecated cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
+     * @deprecated
+     * cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead. */
     @Import(name="corsRules")
     private @Nullable Output<List<BucketV2CorsRuleArgs>> corsRules;
 
     /**
      * @return Rule of [Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html). See `corsRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketCorsConfiguration` instead.
      * 
-     * @deprecated cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
+     * @deprecated
+     * cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead. */
     public Optional<Output<List<BucketV2CorsRuleArgs>>> corsRules() {
         return Optional.ofNullable(this.corsRules);
     }
@@ -153,20 +159,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * [ACL policy grant](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#sample-acl). See `grant` Block below for details. Conflicts with `acl`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
      * 
-     * @deprecated grant is deprecated. Use the aws.s3.BucketAcl resource instead.
+     * @deprecated
+     * grant is deprecated. Use the aws.s3.BucketAcl resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* grant is deprecated. Use the aws.s3.BucketAcl resource instead. */
     @Import(name="grants")
     private @Nullable Output<List<BucketV2GrantArgs>> grants;
 
     /**
      * @return [ACL policy grant](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#sample-acl). See `grant` Block below for details. Conflicts with `acl`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
      * 
-     * @deprecated grant is deprecated. Use the aws.s3.BucketAcl resource instead.
+     * @deprecated
+     * grant is deprecated. Use the aws.s3.BucketAcl resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* grant is deprecated. Use the aws.s3.BucketAcl resource instead. */
     public Optional<Output<List<BucketV2GrantArgs>>> grants() {
         return Optional.ofNullable(this.grants);
     }
@@ -174,20 +182,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Configuration of [object lifecycle management](http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html). See `lifecycleRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLifecycleConfiguration` instead.
      * 
-     * @deprecated lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
+     * @deprecated
+     * lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead. */
     @Import(name="lifecycleRules")
     private @Nullable Output<List<BucketV2LifecycleRuleArgs>> lifecycleRules;
 
     /**
      * @return Configuration of [object lifecycle management](http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html). See `lifecycleRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLifecycleConfiguration` instead.
      * 
-     * @deprecated lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
+     * @deprecated
+     * lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead. */
     public Optional<Output<List<BucketV2LifecycleRuleArgs>>> lifecycleRules() {
         return Optional.ofNullable(this.lifecycleRules);
     }
@@ -195,20 +205,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See `logging` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLogging` instead.
      * 
-     * @deprecated logging is deprecated. Use the aws.s3.BucketLogging resource instead.
+     * @deprecated
+     * logging is deprecated. Use the aws.s3.BucketLogging resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* logging is deprecated. Use the aws.s3.BucketLogging resource instead. */
     @Import(name="loggings")
     private @Nullable Output<List<BucketV2LoggingArgs>> loggings;
 
     /**
      * @return Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See `logging` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLogging` instead.
      * 
-     * @deprecated logging is deprecated. Use the aws.s3.BucketLogging resource instead.
+     * @deprecated
+     * logging is deprecated. Use the aws.s3.BucketLogging resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* logging is deprecated. Use the aws.s3.BucketLogging resource instead. */
     public Optional<Output<List<BucketV2LoggingArgs>>> loggings() {
         return Optional.ofNullable(this.loggings);
     }
@@ -216,20 +228,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See `objectLockConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the `objectLockEnabled` parameter and the resource `aws.s3.BucketObjectLockConfiguration` instead.
      * 
-     * @deprecated object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
+     * @deprecated
+     * object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead. */
     @Import(name="objectLockConfiguration")
     private @Nullable Output<BucketV2ObjectLockConfigurationArgs> objectLockConfiguration;
 
     /**
      * @return Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See `objectLockConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the `objectLockEnabled` parameter and the resource `aws.s3.BucketObjectLockConfiguration` instead.
      * 
-     * @deprecated object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
+     * @deprecated
+     * object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead. */
     public Optional<Output<BucketV2ObjectLockConfigurationArgs>> objectLockConfiguration() {
         return Optional.ofNullable(this.objectLockConfiguration);
     }
@@ -252,20 +266,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), this provider may view the policy as constantly changing. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with this provider, see the AWS IAM Policy Document Guide. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketPolicy` instead.
      * 
-     * @deprecated policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
+     * @deprecated
+     * policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* policy is deprecated. Use the aws.s3.BucketPolicy resource instead. */
     @Import(name="policy")
     private @Nullable Output<String> policy;
 
     /**
      * @return Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), this provider may view the policy as constantly changing. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with this provider, see the AWS IAM Policy Document Guide. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketPolicy` instead.
      * 
-     * @deprecated policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
+     * @deprecated
+     * policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* policy is deprecated. Use the aws.s3.BucketPolicy resource instead. */
     public Optional<Output<String>> policy() {
         return Optional.ofNullable(this.policy);
     }
@@ -288,20 +304,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See `replicationConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketReplicationConfig` instead.
      * 
-     * @deprecated replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
+     * @deprecated
+     * replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead. */
     @Import(name="replicationConfigurations")
     private @Nullable Output<List<BucketV2ReplicationConfigurationArgs>> replicationConfigurations;
 
     /**
      * @return Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See `replicationConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketReplicationConfig` instead.
      * 
-     * @deprecated replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
+     * @deprecated
+     * replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead. */
     public Optional<Output<List<BucketV2ReplicationConfigurationArgs>>> replicationConfigurations() {
         return Optional.ofNullable(this.replicationConfigurations);
     }
@@ -309,20 +327,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketRequestPaymentConfiguration` instead.
      * 
-     * @deprecated request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
+     * @deprecated
+     * request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead. */
     @Import(name="requestPayer")
     private @Nullable Output<String> requestPayer;
 
     /**
      * @return Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketRequestPaymentConfiguration` instead.
      * 
-     * @deprecated request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
+     * @deprecated
+     * request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead. */
     public Optional<Output<String>> requestPayer() {
         return Optional.ofNullable(this.requestPayer);
     }
@@ -330,20 +350,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See `serverSideEncryptionConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketServerSideEncryptionConfiguration` instead.
      * 
-     * @deprecated server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
+     * @deprecated
+     * server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead. */
     @Import(name="serverSideEncryptionConfigurations")
     private @Nullable Output<List<BucketV2ServerSideEncryptionConfigurationArgs>> serverSideEncryptionConfigurations;
 
     /**
      * @return Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See `serverSideEncryptionConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketServerSideEncryptionConfiguration` instead.
      * 
-     * @deprecated server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
+     * @deprecated
+     * server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead. */
     public Optional<Output<List<BucketV2ServerSideEncryptionConfigurationArgs>>> serverSideEncryptionConfigurations() {
         return Optional.ofNullable(this.serverSideEncryptionConfigurations);
     }
@@ -381,20 +403,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See `versioning` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketVersioning` instead.
      * 
-     * @deprecated versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
+     * @deprecated
+     * versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* versioning is deprecated. Use the aws.s3.BucketVersioning resource instead. */
     @Import(name="versionings")
     private @Nullable Output<List<BucketV2VersioningArgs>> versionings;
 
     /**
      * @return Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See `versioning` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketVersioning` instead.
      * 
-     * @deprecated versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
+     * @deprecated
+     * versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* versioning is deprecated. Use the aws.s3.BucketVersioning resource instead. */
     public Optional<Output<List<BucketV2VersioningArgs>>> versionings() {
         return Optional.ofNullable(this.versionings);
     }
@@ -402,20 +426,22 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See `website` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
      * 
-     * @deprecated website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
+     * @deprecated
+     * website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead. */
     @Import(name="websites")
     private @Nullable Output<List<BucketV2WebsiteArgs>> websites;
 
     /**
      * @return Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See `website` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
      * 
-     * @deprecated website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
+     * @deprecated
+     * website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead. */
     public Optional<Output<List<BucketV2WebsiteArgs>>> websites() {
         return Optional.ofNullable(this.websites);
     }
@@ -469,10 +495,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
+         * @deprecated
+         * acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead. */
         public Builder accelerationStatus(@Nullable Output<String> accelerationStatus) {
             $.accelerationStatus = accelerationStatus;
             return this;
@@ -483,10 +510,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
+         * @deprecated
+         * acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead. */
         public Builder accelerationStatus(String accelerationStatus) {
             return accelerationStatus(Output.of(accelerationStatus));
         }
@@ -496,10 +524,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated acl is deprecated. Use the aws.s3.BucketAcl resource instead.
+         * @deprecated
+         * acl is deprecated. Use the aws.s3.BucketAcl resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* acl is deprecated. Use the aws.s3.BucketAcl resource instead. */
         public Builder acl(@Nullable Output<String> acl) {
             $.acl = acl;
             return this;
@@ -510,10 +539,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated acl is deprecated. Use the aws.s3.BucketAcl resource instead.
+         * @deprecated
+         * acl is deprecated. Use the aws.s3.BucketAcl resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* acl is deprecated. Use the aws.s3.BucketAcl resource instead. */
         public Builder acl(String acl) {
             return acl(Output.of(acl));
         }
@@ -586,10 +616,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
+         * @deprecated
+         * cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead. */
         public Builder corsRules(@Nullable Output<List<BucketV2CorsRuleArgs>> corsRules) {
             $.corsRules = corsRules;
             return this;
@@ -600,10 +631,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
+         * @deprecated
+         * cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead. */
         public Builder corsRules(List<BucketV2CorsRuleArgs> corsRules) {
             return corsRules(Output.of(corsRules));
         }
@@ -613,10 +645,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
+         * @deprecated
+         * cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead. */
         public Builder corsRules(BucketV2CorsRuleArgs... corsRules) {
             return corsRules(List.of(corsRules));
         }
@@ -647,10 +680,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated grant is deprecated. Use the aws.s3.BucketAcl resource instead.
+         * @deprecated
+         * grant is deprecated. Use the aws.s3.BucketAcl resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* grant is deprecated. Use the aws.s3.BucketAcl resource instead. */
         public Builder grants(@Nullable Output<List<BucketV2GrantArgs>> grants) {
             $.grants = grants;
             return this;
@@ -661,10 +695,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated grant is deprecated. Use the aws.s3.BucketAcl resource instead.
+         * @deprecated
+         * grant is deprecated. Use the aws.s3.BucketAcl resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* grant is deprecated. Use the aws.s3.BucketAcl resource instead. */
         public Builder grants(List<BucketV2GrantArgs> grants) {
             return grants(Output.of(grants));
         }
@@ -674,10 +709,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated grant is deprecated. Use the aws.s3.BucketAcl resource instead.
+         * @deprecated
+         * grant is deprecated. Use the aws.s3.BucketAcl resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* grant is deprecated. Use the aws.s3.BucketAcl resource instead. */
         public Builder grants(BucketV2GrantArgs... grants) {
             return grants(List.of(grants));
         }
@@ -687,10 +723,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
+         * @deprecated
+         * lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead. */
         public Builder lifecycleRules(@Nullable Output<List<BucketV2LifecycleRuleArgs>> lifecycleRules) {
             $.lifecycleRules = lifecycleRules;
             return this;
@@ -701,10 +738,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
+         * @deprecated
+         * lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead. */
         public Builder lifecycleRules(List<BucketV2LifecycleRuleArgs> lifecycleRules) {
             return lifecycleRules(Output.of(lifecycleRules));
         }
@@ -714,10 +752,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
+         * @deprecated
+         * lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead. */
         public Builder lifecycleRules(BucketV2LifecycleRuleArgs... lifecycleRules) {
             return lifecycleRules(List.of(lifecycleRules));
         }
@@ -727,10 +766,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated logging is deprecated. Use the aws.s3.BucketLogging resource instead.
+         * @deprecated
+         * logging is deprecated. Use the aws.s3.BucketLogging resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* logging is deprecated. Use the aws.s3.BucketLogging resource instead. */
         public Builder loggings(@Nullable Output<List<BucketV2LoggingArgs>> loggings) {
             $.loggings = loggings;
             return this;
@@ -741,10 +781,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated logging is deprecated. Use the aws.s3.BucketLogging resource instead.
+         * @deprecated
+         * logging is deprecated. Use the aws.s3.BucketLogging resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* logging is deprecated. Use the aws.s3.BucketLogging resource instead. */
         public Builder loggings(List<BucketV2LoggingArgs> loggings) {
             return loggings(Output.of(loggings));
         }
@@ -754,10 +795,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated logging is deprecated. Use the aws.s3.BucketLogging resource instead.
+         * @deprecated
+         * logging is deprecated. Use the aws.s3.BucketLogging resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* logging is deprecated. Use the aws.s3.BucketLogging resource instead. */
         public Builder loggings(BucketV2LoggingArgs... loggings) {
             return loggings(List.of(loggings));
         }
@@ -767,10 +809,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
+         * @deprecated
+         * object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead. */
         public Builder objectLockConfiguration(@Nullable Output<BucketV2ObjectLockConfigurationArgs> objectLockConfiguration) {
             $.objectLockConfiguration = objectLockConfiguration;
             return this;
@@ -781,10 +824,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
+         * @deprecated
+         * object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* object_lock_configuration is deprecated. Use the top-level parameter objectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead. */
         public Builder objectLockConfiguration(BucketV2ObjectLockConfigurationArgs objectLockConfiguration) {
             return objectLockConfiguration(Output.of(objectLockConfiguration));
         }
@@ -815,10 +859,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
+         * @deprecated
+         * policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* policy is deprecated. Use the aws.s3.BucketPolicy resource instead. */
         public Builder policy(@Nullable Output<String> policy) {
             $.policy = policy;
             return this;
@@ -829,10 +874,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
+         * @deprecated
+         * policy is deprecated. Use the aws.s3.BucketPolicy resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* policy is deprecated. Use the aws.s3.BucketPolicy resource instead. */
         public Builder policy(String policy) {
             return policy(Output.of(policy));
         }
@@ -863,10 +909,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
+         * @deprecated
+         * replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead. */
         public Builder replicationConfigurations(@Nullable Output<List<BucketV2ReplicationConfigurationArgs>> replicationConfigurations) {
             $.replicationConfigurations = replicationConfigurations;
             return this;
@@ -877,10 +924,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
+         * @deprecated
+         * replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead. */
         public Builder replicationConfigurations(List<BucketV2ReplicationConfigurationArgs> replicationConfigurations) {
             return replicationConfigurations(Output.of(replicationConfigurations));
         }
@@ -890,10 +938,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
+         * @deprecated
+         * replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead. */
         public Builder replicationConfigurations(BucketV2ReplicationConfigurationArgs... replicationConfigurations) {
             return replicationConfigurations(List.of(replicationConfigurations));
         }
@@ -903,10 +952,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
+         * @deprecated
+         * request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead. */
         public Builder requestPayer(@Nullable Output<String> requestPayer) {
             $.requestPayer = requestPayer;
             return this;
@@ -917,10 +967,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
+         * @deprecated
+         * request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead. */
         public Builder requestPayer(String requestPayer) {
             return requestPayer(Output.of(requestPayer));
         }
@@ -930,10 +981,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
+         * @deprecated
+         * server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead. */
         public Builder serverSideEncryptionConfigurations(@Nullable Output<List<BucketV2ServerSideEncryptionConfigurationArgs>> serverSideEncryptionConfigurations) {
             $.serverSideEncryptionConfigurations = serverSideEncryptionConfigurations;
             return this;
@@ -944,10 +996,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
+         * @deprecated
+         * server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead. */
         public Builder serverSideEncryptionConfigurations(List<BucketV2ServerSideEncryptionConfigurationArgs> serverSideEncryptionConfigurations) {
             return serverSideEncryptionConfigurations(Output.of(serverSideEncryptionConfigurations));
         }
@@ -957,10 +1010,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
+         * @deprecated
+         * server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead. */
         public Builder serverSideEncryptionConfigurations(BucketV2ServerSideEncryptionConfigurationArgs... serverSideEncryptionConfigurations) {
             return serverSideEncryptionConfigurations(List.of(serverSideEncryptionConfigurations));
         }
@@ -1012,10 +1066,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
+         * @deprecated
+         * versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* versioning is deprecated. Use the aws.s3.BucketVersioning resource instead. */
         public Builder versionings(@Nullable Output<List<BucketV2VersioningArgs>> versionings) {
             $.versionings = versionings;
             return this;
@@ -1026,10 +1081,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
+         * @deprecated
+         * versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* versioning is deprecated. Use the aws.s3.BucketVersioning resource instead. */
         public Builder versionings(List<BucketV2VersioningArgs> versionings) {
             return versionings(Output.of(versionings));
         }
@@ -1039,10 +1095,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
+         * @deprecated
+         * versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* versioning is deprecated. Use the aws.s3.BucketVersioning resource instead. */
         public Builder versionings(BucketV2VersioningArgs... versionings) {
             return versionings(List.of(versionings));
         }
@@ -1052,10 +1109,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
+         * @deprecated
+         * website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead. */
         public Builder websites(@Nullable Output<List<BucketV2WebsiteArgs>> websites) {
             $.websites = websites;
             return this;
@@ -1066,10 +1124,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
+         * @deprecated
+         * website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead. */
         public Builder websites(List<BucketV2WebsiteArgs> websites) {
             return websites(Output.of(websites));
         }
@@ -1079,10 +1138,11 @@ public final class BucketV2Args extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
+         * @deprecated
+         * website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead. */
         public Builder websites(BucketV2WebsiteArgs... websites) {
             return websites(List.of(websites));
         }

@@ -8,5 +8,6 @@ import typing
 # Export this package's modules as members:
 from .agent_space import *
 from .asset import *
+from .asset_file import *
 from ._inputs import *
 from . import outputs

@@ -59,11 +59,11 @@ import (
 type IpSet struct {
 	pulumi.CustomResourceState
 
-	// The ARN of the WAF IPSet.
+	// ARN of the WAF IPSet.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
 	IpSetDescriptors IpSetIpSetDescriptorArrayOutput `pulumi:"ipSetDescriptors"`
-	// The name or description of the IPSet.
+	// Name or description of the IPSet.
 	Name pulumi.StringOutput `pulumi:"name"`
 }
 
@@ -97,20 +97,20 @@ func GetIpSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IpSet resources.
 type ipSetState struct {
-	// The ARN of the WAF IPSet.
+	// ARN of the WAF IPSet.
 	Arn *string `pulumi:"arn"`
-	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
 	IpSetDescriptors []IpSetIpSetDescriptor `pulumi:"ipSetDescriptors"`
-	// The name or description of the IPSet.
+	// Name or description of the IPSet.
 	Name *string `pulumi:"name"`
 }
 
 type IpSetState struct {
-	// The ARN of the WAF IPSet.
+	// ARN of the WAF IPSet.
 	Arn pulumi.StringPtrInput
-	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
 	IpSetDescriptors IpSetIpSetDescriptorArrayInput
-	// The name or description of the IPSet.
+	// Name or description of the IPSet.
 	Name pulumi.StringPtrInput
 }
 
@@ -125,17 +125,17 @@ func IpSetExists(ctx *pulumi.Context,
 }
 
 type ipSetArgs struct {
-	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
 	IpSetDescriptors []IpSetIpSetDescriptor `pulumi:"ipSetDescriptors"`
-	// The name or description of the IPSet.
+	// Name or description of the IPSet.
 	Name *string `pulumi:"name"`
 }
 
 // The set of arguments for constructing a IpSet resource.
 type IpSetArgs struct {
-	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+	// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
 	IpSetDescriptors IpSetIpSetDescriptorArrayInput
-	// The name or description of the IPSet.
+	// Name or description of the IPSet.
 	Name pulumi.StringPtrInput
 }
 
@@ -226,17 +226,17 @@ func (o IpSetOutput) ToIpSetOutputWithContext(ctx context.Context) IpSetOutput {
 	return o
 }
 
-// The ARN of the WAF IPSet.
+// ARN of the WAF IPSet.
 func (o IpSetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpSet) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
 func (o IpSetOutput) IpSetDescriptors() IpSetIpSetDescriptorArrayOutput {
 	return o.ApplyT(func(v *IpSet) IpSetIpSetDescriptorArrayOutput { return v.IpSetDescriptors }).(IpSetIpSetDescriptorArrayOutput)
 }
 
-// The name or description of the IPSet.
+// Name or description of the IPSet.
 func (o IpSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

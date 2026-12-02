@@ -53,7 +53,7 @@ namespace Pulumi.Aws.WafRegional
     public partial class SqlInjectionMatchSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name or description of the SizeConstraintSet.
+        /// Name or description of the SQL Injection Match Set.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -65,7 +65,7 @@ namespace Pulumi.Aws.WafRegional
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        /// Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `SqlInjectionMatchTuple` Block below for details.
         /// </summary>
         [Output("sqlInjectionMatchTuples")]
         public Output<ImmutableArray<Outputs.SqlInjectionMatchSetSqlInjectionMatchTuple>> SqlInjectionMatchTuples { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.Aws.WafRegional
     public sealed class SqlInjectionMatchSetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name or description of the SizeConstraintSet.
+        /// Name or description of the SQL Injection Match Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -132,7 +132,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<Inputs.SqlInjectionMatchSetSqlInjectionMatchTupleArgs>? _sqlInjectionMatchTuples;
 
         /// <summary>
-        /// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        /// Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `SqlInjectionMatchTuple` Block below for details.
         /// </summary>
         public InputList<Inputs.SqlInjectionMatchSetSqlInjectionMatchTupleArgs> SqlInjectionMatchTuples
         {
@@ -149,7 +149,7 @@ namespace Pulumi.Aws.WafRegional
     public sealed class SqlInjectionMatchSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name or description of the SizeConstraintSet.
+        /// Name or description of the SQL Injection Match Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -164,7 +164,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<Inputs.SqlInjectionMatchSetSqlInjectionMatchTupleGetArgs>? _sqlInjectionMatchTuples;
 
         /// <summary>
-        /// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        /// Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `SqlInjectionMatchTuple` Block below for details.
         /// </summary>
         public InputList<Inputs.SqlInjectionMatchSetSqlInjectionMatchTupleGetArgs> SqlInjectionMatchTuples
         {

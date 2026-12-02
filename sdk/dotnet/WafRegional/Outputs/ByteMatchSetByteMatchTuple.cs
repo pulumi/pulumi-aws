@@ -14,7 +14,7 @@ namespace Pulumi.Aws.WafRegional.Outputs
     public sealed class ByteMatchSetByteMatchTuple
     {
         /// <summary>
-        /// Settings for the ByteMatchTuple. FieldToMatch documented below.
+        /// Settings for the ByteMatchTuple. See `FieldToMatch` Block below for details.
         /// </summary>
         public readonly Outputs.ByteMatchSetByteMatchTupleFieldToMatch FieldToMatch;
         /// <summary>
@@ -22,13 +22,11 @@ namespace Pulumi.Aws.WafRegional.Outputs
         /// </summary>
         public readonly string PositionalConstraint;
         /// <summary>
-        /// The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+        /// Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
         /// </summary>
         public readonly string? TargetString;
         /// <summary>
-        /// The formatting way for web request.
-        /// 
-        /// FieldToMatch(field_to_match) support following:
+        /// Formatting way for web request.
         /// </summary>
         public readonly string TextTransformation;
 

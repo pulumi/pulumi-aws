@@ -6,6 +6,7 @@ package com.pulumi.aws.ec2.outputs;
 import com.pulumi.aws.ec2.outputs.GetVpcCidrBlockAssociation;
 import com.pulumi.aws.ec2.outputs.GetVpcFilter;
 import com.pulumi.aws.ec2.outputs.GetVpcIpv6CidrBlockAssociation;
+import com.pulumi.aws.ec2.outputs.GetVpcNetworkFirewallAssociation;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
@@ -59,18 +60,20 @@ public final class GetVpcResult {
     /**
      * @return (**Deprecated** use `ipv6CidrBlockAssociations` instead) Association ID for the IPv6 CIDR block.
      * 
-     * @deprecated ipv6_association_id is deprecated. Use ipv6CidrBlockAssociations instead.
+     * @deprecated
+     * ipv6_association_id is deprecated. Use ipv6CidrBlockAssociations instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* ipv6_association_id is deprecated. Use ipv6CidrBlockAssociations instead. */
     private String ipv6AssociationId;
     /**
      * @return IPv6 CIDR block for the association.
      * 
-     * @deprecated ipv6_cidr_block is deprecated. Use ipv6CidrBlockAssociations instead.
+     * @deprecated
+     * ipv6_cidr_block is deprecated. Use ipv6CidrBlockAssociations instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* ipv6_cidr_block is deprecated. Use ipv6CidrBlockAssociations instead. */
     private String ipv6CidrBlock;
     /**
      * @return Information about the IPv6 CIDR blocks associated with the VPC. See `ipv6CidrBlockAssociations` Block below.
@@ -82,6 +85,11 @@ public final class GetVpcResult {
      * 
      */
     private String mainRouteTableId;
+    /**
+     * @return Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one.
+     * 
+     */
+    private List<GetVpcNetworkFirewallAssociation> networkFirewallAssociations;
     /**
      * @return ID of the AWS account that owns the VPC.
      * 
@@ -160,20 +168,22 @@ public final class GetVpcResult {
     /**
      * @return (**Deprecated** use `ipv6CidrBlockAssociations` instead) Association ID for the IPv6 CIDR block.
      * 
-     * @deprecated ipv6_association_id is deprecated. Use ipv6CidrBlockAssociations instead.
+     * @deprecated
+     * ipv6_association_id is deprecated. Use ipv6CidrBlockAssociations instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* ipv6_association_id is deprecated. Use ipv6CidrBlockAssociations instead. */
     public String ipv6AssociationId() {
         return this.ipv6AssociationId;
     }
     /**
      * @return IPv6 CIDR block for the association.
      * 
-     * @deprecated ipv6_cidr_block is deprecated. Use ipv6CidrBlockAssociations instead.
+     * @deprecated
+     * ipv6_cidr_block is deprecated. Use ipv6CidrBlockAssociations instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* ipv6_cidr_block is deprecated. Use ipv6CidrBlockAssociations instead. */
     public String ipv6CidrBlock() {
         return this.ipv6CidrBlock;
     }
@@ -190,6 +200,13 @@ public final class GetVpcResult {
      */
     public String mainRouteTableId() {
         return this.mainRouteTableId;
+    }
+    /**
+     * @return Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one.
+     * 
+     */
+    public List<GetVpcNetworkFirewallAssociation> networkFirewallAssociations() {
+        return this.networkFirewallAssociations;
     }
     /**
      * @return ID of the AWS account that owns the VPC.
@@ -236,6 +253,7 @@ public final class GetVpcResult {
         private String ipv6CidrBlock;
         private List<GetVpcIpv6CidrBlockAssociation> ipv6CidrBlockAssociations;
         private String mainRouteTableId;
+        private List<GetVpcNetworkFirewallAssociation> networkFirewallAssociations;
         private String ownerId;
         private String region;
         private String state;
@@ -258,6 +276,7 @@ public final class GetVpcResult {
     	      this.ipv6CidrBlock = defaults.ipv6CidrBlock;
     	      this.ipv6CidrBlockAssociations = defaults.ipv6CidrBlockAssociations;
     	      this.mainRouteTableId = defaults.mainRouteTableId;
+    	      this.networkFirewallAssociations = defaults.networkFirewallAssociations;
     	      this.ownerId = defaults.ownerId;
     	      this.region = defaults.region;
     	      this.state = defaults.state;
@@ -392,6 +411,17 @@ public final class GetVpcResult {
             return this;
         }
         @CustomType.Setter
+        public Builder networkFirewallAssociations(List<GetVpcNetworkFirewallAssociation> networkFirewallAssociations) {
+            if (networkFirewallAssociations == null) {
+              throw new MissingRequiredPropertyException("GetVpcResult", "networkFirewallAssociations");
+            }
+            this.networkFirewallAssociations = networkFirewallAssociations;
+            return this;
+        }
+        public Builder networkFirewallAssociations(GetVpcNetworkFirewallAssociation... networkFirewallAssociations) {
+            return networkFirewallAssociations(List.of(networkFirewallAssociations));
+        }
+        @CustomType.Setter
         public Builder ownerId(String ownerId) {
             if (ownerId == null) {
               throw new MissingRequiredPropertyException("GetVpcResult", "ownerId");
@@ -440,6 +470,7 @@ public final class GetVpcResult {
             _resultValue.ipv6CidrBlock = ipv6CidrBlock;
             _resultValue.ipv6CidrBlockAssociations = ipv6CidrBlockAssociations;
             _resultValue.mainRouteTableId = mainRouteTableId;
+            _resultValue.networkFirewallAssociations = networkFirewallAssociations;
             _resultValue.ownerId = ownerId;
             _resultValue.region = region;
             _resultValue.state = state;

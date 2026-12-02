@@ -111,7 +111,7 @@ class VpnConnectionArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel1_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the first VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_fuzz_percentage: Percentage of the rekey window for the first VPN tunnel (determined by `tunnel1_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the first VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel1_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel1_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel1_replay_window_size: Number of packets in an IKE replay window for the first VPN tunnel. Valid value is between `64` and `2048`.
@@ -131,7 +131,7 @@ class VpnConnectionArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel2_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the second VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_fuzz_percentage: Percentage of the rekey window for the second VPN tunnel (determined by `tunnel2_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the second VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel2_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel2_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel2_replay_window_size: Number of packets in an IKE replay window for the second VPN tunnel. Valid value is between `64` and `2048`.
@@ -608,7 +608,7 @@ class VpnConnectionArgs:
     @pulumi.getter(name="tunnel1PresharedKey")
     def tunnel1_preshared_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         """
         return pulumi.get(self, "tunnel1_preshared_key")
 
@@ -848,7 +848,7 @@ class VpnConnectionArgs:
     @pulumi.getter(name="tunnel2PresharedKey")
     def tunnel2_preshared_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         """
         return pulumi.get(self, "tunnel2_preshared_key")
 
@@ -1076,7 +1076,7 @@ class _VpnConnectionState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel1_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the first VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_fuzz_percentage: Percentage of the rekey window for the first VPN tunnel (determined by `tunnel1_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the first VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel1_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel1_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel1_replay_window_size: Number of packets in an IKE replay window for the first VPN tunnel. Valid value is between `64` and `2048`.
@@ -1101,7 +1101,7 @@ class _VpnConnectionState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel2_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the second VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_fuzz_percentage: Percentage of the rekey window for the second VPN tunnel (determined by `tunnel2_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the second VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel2_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel2_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel2_replay_window_size: Number of packets in an IKE replay window for the second VPN tunnel. Valid value is between `64` and `2048`.
@@ -1753,7 +1753,7 @@ class _VpnConnectionState:
     @pulumi.getter(name="tunnel1PresharedKey")
     def tunnel1_preshared_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         """
         return pulumi.get(self, "tunnel1_preshared_key")
 
@@ -2053,7 +2053,7 @@ class _VpnConnectionState:
     @pulumi.getter(name="tunnel2PresharedKey")
     def tunnel2_preshared_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         """
         return pulumi.get(self, "tunnel2_preshared_key")
 
@@ -2380,7 +2380,7 @@ class VpnConnection(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel1_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the first VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_fuzz_percentage: Percentage of the rekey window for the first VPN tunnel (determined by `tunnel1_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the first VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel1_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel1_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel1_replay_window_size: Number of packets in an IKE replay window for the first VPN tunnel. Valid value is between `64` and `2048`.
@@ -2400,7 +2400,7 @@ class VpnConnection(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel2_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the second VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_fuzz_percentage: Percentage of the rekey window for the second VPN tunnel (determined by `tunnel2_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the second VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel2_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel2_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel2_replay_window_size: Number of packets in an IKE replay window for the second VPN tunnel. Valid value is between `64` and `2048`.
@@ -2807,7 +2807,7 @@ class VpnConnection(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel1_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the first VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel1_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the first VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel1_preshared_key: Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_fuzz_percentage: Percentage of the rekey window for the first VPN tunnel (determined by `tunnel1_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel1_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the first VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel1_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel1_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel1_replay_window_size: Number of packets in an IKE replay window for the first VPN tunnel. Valid value is between `64` and `2048`.
@@ -2832,7 +2832,7 @@ class VpnConnection(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_encryption_algorithms: List of one or more encryption algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tunnel2_phase2_integrity_algorithms: List of one or more integrity algorithms that are permitted for the second VPN tunnel for phase 2 IKE negotiations. Valid values are `SHA1 | SHA2-256 | SHA2-384 | SHA2-512`.
         :param pulumi.Input[_builtins.int] tunnel2_phase2_lifetime_seconds: Lifetime for phase 2 of the IKE negotiation for the second VPN tunnel, in seconds. Valid value is between `900` and `3600`.
-        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        :param pulumi.Input[_builtins.str] tunnel2_preshared_key: Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_fuzz_percentage: Percentage of the rekey window for the second VPN tunnel (determined by `tunnel2_rekey_margin_time_seconds`) during which the rekey time is randomly selected. Valid value is between `0` and `100`.
         :param pulumi.Input[_builtins.int] tunnel2_rekey_margin_time_seconds: Margin time, in seconds, before the phase 2 lifetime expires, during which the AWS side of the second VPN connection performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `tunnel2_rekey_fuzz_percentage`. Valid value is between `60` and half of `tunnel2_phase2_lifetime_seconds`.
         :param pulumi.Input[_builtins.int] tunnel2_replay_window_size: Number of packets in an IKE replay window for the second VPN tunnel. Valid value is between `64` and `2048`.
@@ -3412,7 +3412,7 @@ class VpnConnection(pulumi.CustomResource):
     @pulumi.getter(name="tunnel1PresharedKey")
     def tunnel1_preshared_key(self) -> pulumi.Output[_builtins.str]:
         """
-        Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         """
         return pulumi.get(self, "tunnel1_preshared_key")
 
@@ -3612,7 +3612,7 @@ class VpnConnection(pulumi.CustomResource):
     @pulumi.getter(name="tunnel2PresharedKey")
     def tunnel2_preshared_key(self) -> pulumi.Output[_builtins.str]:
         """
-        Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `preshared_key_storage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         """
         return pulumi.get(self, "tunnel2_preshared_key")
 

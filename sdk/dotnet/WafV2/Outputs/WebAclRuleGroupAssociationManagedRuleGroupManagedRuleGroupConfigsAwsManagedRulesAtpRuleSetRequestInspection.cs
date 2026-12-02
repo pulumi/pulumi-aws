@@ -13,17 +13,11 @@ namespace Pulumi.Aws.WafV2.Outputs
     [OutputType]
     public sealed class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection
     {
-        /// <summary>
-        /// Details about your login page password field. See below.
-        /// </summary>
         public readonly Outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField? PasswordField;
         /// <summary>
-        /// Payload type for your login endpoint, either JSON or form encoded.
+        /// Payload type for inspection, either JSON or FORM_ENCODED.
         /// </summary>
         public readonly string PayloadType;
-        /// <summary>
-        /// Details about your login page username field. See below.
-        /// </summary>
         public readonly Outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField? UsernameField;
 
         [OutputConstructor]

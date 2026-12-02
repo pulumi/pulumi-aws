@@ -216,16 +216,13 @@ namespace Pulumi.Aws.Workspaces
     [OutputType]
     public sealed class GetBundleResult
     {
-        /// <summary>
-        /// The ID of the bundle.
-        /// </summary>
         public readonly string? BundleId;
         /// <summary>
-        /// The compute type. See supported fields below.
+        /// Compute type. See supported fields below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBundleComputeTypeResult> ComputeTypes;
         /// <summary>
-        /// The description of the bundle.
+        /// Description of the bundle.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -236,17 +233,14 @@ namespace Pulumi.Aws.Workspaces
         /// Name of the compute type.
         /// </summary>
         public readonly string? Name;
-        /// <summary>
-        /// The owner of the bundle.
-        /// </summary>
         public readonly string? Owner;
         public readonly string Region;
         /// <summary>
-        /// The root volume. See supported fields below.
+        /// Root volume. See supported fields below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBundleRootStorageResult> RootStorages;
         /// <summary>
-        /// The user storage. See supported fields below.
+        /// User storage. See supported fields below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBundleUserStorageResult> UserStorages;
 

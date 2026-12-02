@@ -18,14 +18,14 @@ public final class XssMatchSetArgs extends com.pulumi.resources.ResourceArgs {
     public static final XssMatchSetArgs Empty = new XssMatchSetArgs();
 
     /**
-     * The name of the set
+     * Name of the set.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the set
+     * @return Name of the set.
      * 
      */
     public Optional<Output<String>> name() {
@@ -48,14 +48,14 @@ public final class XssMatchSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
      * 
      */
     @Import(name="xssMatchTuples")
     private @Nullable Output<List<XssMatchSetXssMatchTupleArgs>> xssMatchTuples;
 
     /**
-     * @return The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * @return Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
      * 
      */
     public Optional<Output<List<XssMatchSetXssMatchTupleArgs>>> xssMatchTuples() {
@@ -89,7 +89,7 @@ public final class XssMatchSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the set
+         * @param name Name of the set.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class XssMatchSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the set
+         * @param name Name of the set.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class XssMatchSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param xssMatchTuples The parts of web requests that you want to inspect for cross-site scripting attacks.
+         * @param xssMatchTuples Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class XssMatchSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param xssMatchTuples The parts of web requests that you want to inspect for cross-site scripting attacks.
+         * @param xssMatchTuples Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class XssMatchSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param xssMatchTuples The parts of web requests that you want to inspect for cross-site scripting attacks.
+         * @param xssMatchTuples Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
          * 
          * @return builder
          * 

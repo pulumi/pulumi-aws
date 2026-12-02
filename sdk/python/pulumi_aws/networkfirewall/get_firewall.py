@@ -27,7 +27,7 @@ class GetFirewallResult:
     """
     A collection of values returned by getFirewall.
     """
-    def __init__(__self__, arn=None, availability_zone_change_protection=None, availability_zone_mappings=None, delete_protection=None, description=None, enabled_analysis_types=None, encryption_configurations=None, firewall_policy_arn=None, firewall_policy_change_protection=None, firewall_statuses=None, id=None, name=None, region=None, subnet_change_protection=None, subnet_mappings=None, tags=None, transit_gateway_id=None, transit_gateway_owner_account_id=None, update_token=None, vpc_id=None):
+    def __init__(__self__, arn=None, availability_zone_change_protection=None, availability_zone_mappings=None, delete_protection=None, description=None, enabled_analysis_types=None, encryption_configurations=None, firewall_policy_arn=None, firewall_policy_change_protection=None, firewall_statuses=None, firewall_type=None, id=None, igw_firewall_configurations=None, name=None, region=None, subnet_change_protection=None, subnet_mappings=None, tags=None, transit_gateway_id=None, transit_gateway_owner_account_id=None, update_token=None, vpc_id=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -58,9 +58,15 @@ class GetFirewallResult:
         if firewall_statuses and not isinstance(firewall_statuses, list):
             raise TypeError("Expected argument 'firewall_statuses' to be a list")
         pulumi.set(__self__, "firewall_statuses", firewall_statuses)
+        if firewall_type and not isinstance(firewall_type, str):
+            raise TypeError("Expected argument 'firewall_type' to be a str")
+        pulumi.set(__self__, "firewall_type", firewall_type)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if igw_firewall_configurations and not isinstance(igw_firewall_configurations, list):
+            raise TypeError("Expected argument 'igw_firewall_configurations' to be a list")
+        pulumi.set(__self__, "igw_firewall_configurations", igw_firewall_configurations)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
@@ -170,12 +176,25 @@ class GetFirewallResult:
         return pulumi.get(self, "firewall_statuses")
 
     @_builtins.property
+    @pulumi.getter(name="firewallType")
+    def firewall_type(self) -> _builtins.str:
+        return pulumi.get(self, "firewall_type")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
         The provider-assigned unique ID for this managed resource.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="igwFirewallConfigurations")
+    def igw_firewall_configurations(self) -> Sequence['outputs.GetFirewallIgwFirewallConfigurationResult']:
+        """
+        Internet gateway firewall settings. Only set for internet gateway firewalls.
+        """
+        return pulumi.get(self, "igw_firewall_configurations")
 
     @_builtins.property
     @pulumi.getter
@@ -263,7 +282,9 @@ class AwaitableGetFirewallResult(GetFirewallResult):
             firewall_policy_arn=self.firewall_policy_arn,
             firewall_policy_change_protection=self.firewall_policy_change_protection,
             firewall_statuses=self.firewall_statuses,
+            firewall_type=self.firewall_type,
             id=self.id,
+            igw_firewall_configurations=self.igw_firewall_configurations,
             name=self.name,
             region=self.region,
             subnet_change_protection=self.subnet_change_protection,
@@ -276,6 +297,7 @@ class AwaitableGetFirewallResult(GetFirewallResult):
 
 
 def get_firewall(arn: Optional[_builtins.str] = None,
+                 firewall_type: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
                  region: Optional[_builtins.str] = None,
                  tags: Optional[Mapping[str, _builtins.str]] = None,
@@ -313,16 +335,30 @@ def get_firewall(arn: Optional[_builtins.str] = None,
         name="Test")
     ```
 
+    ### Find an internet gateway firewall by VPC
+
+    AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+
+    ```python
+    import pulumi
+    import pulumi_aws as aws
+
+    example = aws.networkfirewall.get_firewall(name=example_aws_vpc["id"],
+        firewall_type="IGW_FIREWALL")
+    ```
+
 
     :param _builtins.str arn: ARN of the firewall.
+    :param _builtins.str firewall_type: Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
     :param _builtins.str name: Descriptive name of the firewall.
            
-           One or more of these arguments is required.
+           One or more of `arn` and `name` is required.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param Mapping[str, _builtins.str] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
     """
     __args__ = dict()
     __args__['arn'] = arn
+    __args__['firewallType'] = firewall_type
     __args__['name'] = name
     __args__['region'] = region
     __args__['tags'] = tags
@@ -340,7 +376,9 @@ def get_firewall(arn: Optional[_builtins.str] = None,
         firewall_policy_arn=pulumi.get(__ret__, 'firewall_policy_arn'),
         firewall_policy_change_protection=pulumi.get(__ret__, 'firewall_policy_change_protection'),
         firewall_statuses=pulumi.get(__ret__, 'firewall_statuses'),
+        firewall_type=pulumi.get(__ret__, 'firewall_type'),
         id=pulumi.get(__ret__, 'id'),
+        igw_firewall_configurations=pulumi.get(__ret__, 'igw_firewall_configurations'),
         name=pulumi.get(__ret__, 'name'),
         region=pulumi.get(__ret__, 'region'),
         subnet_change_protection=pulumi.get(__ret__, 'subnet_change_protection'),
@@ -351,6 +389,7 @@ def get_firewall(arn: Optional[_builtins.str] = None,
         update_token=pulumi.get(__ret__, 'update_token'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
 def get_firewall_output(arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        firewall_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
@@ -388,16 +427,30 @@ def get_firewall_output(arn: pulumi.Input[Optional[Optional[_builtins.str]]] = N
         name="Test")
     ```
 
+    ### Find an internet gateway firewall by VPC
+
+    AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+
+    ```python
+    import pulumi
+    import pulumi_aws as aws
+
+    example = aws.networkfirewall.get_firewall(name=example_aws_vpc["id"],
+        firewall_type="IGW_FIREWALL")
+    ```
+
 
     :param _builtins.str arn: ARN of the firewall.
+    :param _builtins.str firewall_type: Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
     :param _builtins.str name: Descriptive name of the firewall.
            
-           One or more of these arguments is required.
+           One or more of `arn` and `name` is required.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param Mapping[str, _builtins.str] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
     """
     __args__ = dict()
     __args__['arn'] = arn
+    __args__['firewallType'] = firewall_type
     __args__['name'] = name
     __args__['region'] = region
     __args__['tags'] = tags
@@ -414,7 +467,9 @@ def get_firewall_output(arn: pulumi.Input[Optional[Optional[_builtins.str]]] = N
         firewall_policy_arn=pulumi.get(__response__, 'firewall_policy_arn'),
         firewall_policy_change_protection=pulumi.get(__response__, 'firewall_policy_change_protection'),
         firewall_statuses=pulumi.get(__response__, 'firewall_statuses'),
+        firewall_type=pulumi.get(__response__, 'firewall_type'),
         id=pulumi.get(__response__, 'id'),
+        igw_firewall_configurations=pulumi.get(__response__, 'igw_firewall_configurations'),
         name=pulumi.get(__response__, 'name'),
         region=pulumi.get(__response__, 'region'),
         subnet_change_protection=pulumi.get(__response__, 'subnet_change_protection'),

@@ -91,9 +91,50 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Default Status
+ * 
+ * Block SMS messages to every country except the United States and Canada:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.pinpoint.Smsvoicev2ProtectConfiguration;
+ * import com.pulumi.aws.pinpoint.Smsvoicev2ProtectConfigurationArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new Smsvoicev2ProtectConfiguration("example", Smsvoicev2ProtectConfigurationArgs.builder()
+ *             .smsDefaultStatus("BLOCK")
+ *             .smsCountryRules(Map.ofEntries(
+ *                 Map.entry("CA", "ALLOW"),
+ *                 Map.entry("US", "ALLOW")
+ *             ))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * &gt; **Note:** AWS doesn&#39;t allow deleting a protect configuration while it is associated with a configuration set, is the account default, or has deletion protection enabled.
+ * 
+ * &gt; **Note:** AWS doesn&#39;t store a default status. After import, the `*_default_status` arguments are unset, and every country whose status isn&#39;t `ALLOW` appears in the `*_country_rules` maps. If the configuration sets a default status, the first plan after import shows a difference. Applying it changes no country only if the configured default status and country rules describe the imported rules. Otherwise, Terraform updates the countries to match the configuration.
  * 
  * ### Identity Schema
  * 
@@ -172,32 +213,60 @@ public class Smsvoicev2ProtectConfiguration extends com.pulumi.resources.CustomR
         return this.deletionProtectionEnabled;
     }
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mmsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      * 
      */
     @Export(name="mmsCountryRules", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> mmsCountryRules;
 
     /**
-     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mmsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      * 
      */
     public Output<Optional<Map<String,String>>> mmsCountryRules() {
         return Codegen.optional(this.mmsCountryRules);
     }
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+     * Protect status for every country not listed in `mmsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     * 
+     */
+    @Export(name="mmsDefaultStatus", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> mmsDefaultStatus;
+
+    /**
+     * @return Protect status for every country not listed in `mmsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     * 
+     */
+    public Output<Optional<String>> mmsDefaultStatus() {
+        return Codegen.optional(this.mmsDefaultStatus);
+    }
+    /**
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      * 
      */
     @Export(name="rcsCountryRules", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> rcsCountryRules;
 
     /**
-     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      * 
      */
     public Output<Optional<Map<String,String>>> rcsCountryRules() {
         return Codegen.optional(this.rcsCountryRules);
+    }
+    /**
+     * Protect status for every country not listed in `rcsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     * 
+     */
+    @Export(name="rcsDefaultStatus", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> rcsDefaultStatus;
+
+    /**
+     * @return Protect status for every country not listed in `rcsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     * 
+     */
+    public Output<Optional<String>> rcsDefaultStatus() {
+        return Codegen.optional(this.rcsDefaultStatus);
     }
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -214,18 +283,32 @@ public class Smsvoicev2ProtectConfiguration extends com.pulumi.resources.CustomR
         return this.region;
     }
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `smsDefaultStatus` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
      * 
      */
     @Export(name="smsCountryRules", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> smsCountryRules;
 
     /**
-     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `smsDefaultStatus` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
      * 
      */
     public Output<Optional<Map<String,String>>> smsCountryRules() {
         return Codegen.optional(this.smsCountryRules);
+    }
+    /**
+     * Protect status for every country not listed in `smsCountryRules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+     * 
+     */
+    @Export(name="smsDefaultStatus", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> smsDefaultStatus;
+
+    /**
+     * @return Protect status for every country not listed in `smsCountryRules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+     * 
+     */
+    public Output<Optional<String>> smsDefaultStatus() {
+        return Codegen.optional(this.smsDefaultStatus);
     }
     /**
      * Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -256,26 +339,40 @@ public class Smsvoicev2ProtectConfiguration extends com.pulumi.resources.CustomR
         return this.tagsAll;
     }
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
-     * 
-     * &gt; **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
-     * 
-     * &gt; **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voiceDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      * 
      */
     @Export(name="voiceCountryRules", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> voiceCountryRules;
 
     /**
-     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
-     * 
-     * &gt; **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
-     * 
-     * &gt; **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+     * @return Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voiceDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      * 
      */
     public Output<Optional<Map<String,String>>> voiceCountryRules() {
         return Codegen.optional(this.voiceCountryRules);
+    }
+    /**
+     * Protect status for every country not listed in `voiceCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     * 
+     * &gt; **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
+     * 
+     * &gt; **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+     * 
+     */
+    @Export(name="voiceDefaultStatus", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> voiceDefaultStatus;
+
+    /**
+     * @return Protect status for every country not listed in `voiceCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     * 
+     * &gt; **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
+     * 
+     * &gt; **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+     * 
+     */
+    public Output<Optional<String>> voiceDefaultStatus() {
+        return Codegen.optional(this.voiceDefaultStatus);
     }
 
     /**

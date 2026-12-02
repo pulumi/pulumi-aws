@@ -59,16 +59,13 @@ class GetBundleResult:
     @_builtins.property
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> Optional[_builtins.str]:
-        """
-        The ID of the bundle.
-        """
         return pulumi.get(self, "bundle_id")
 
     @_builtins.property
     @pulumi.getter(name="computeTypes")
     def compute_types(self) -> Sequence['outputs.GetBundleComputeTypeResult']:
         """
-        The compute type. See supported fields below.
+        Compute type. See supported fields below.
         """
         return pulumi.get(self, "compute_types")
 
@@ -76,7 +73,7 @@ class GetBundleResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the bundle.
+        Description of the bundle.
         """
         return pulumi.get(self, "description")
 
@@ -99,9 +96,6 @@ class GetBundleResult:
     @_builtins.property
     @pulumi.getter
     def owner(self) -> Optional[_builtins.str]:
-        """
-        The owner of the bundle.
-        """
         return pulumi.get(self, "owner")
 
     @_builtins.property
@@ -113,7 +107,7 @@ class GetBundleResult:
     @pulumi.getter(name="rootStorages")
     def root_storages(self) -> Sequence['outputs.GetBundleRootStorageResult']:
         """
-        The root volume. See supported fields below.
+        Root volume. See supported fields below.
         """
         return pulumi.get(self, "root_storages")
 
@@ -121,7 +115,7 @@ class GetBundleResult:
     @pulumi.getter(name="userStorages")
     def user_storages(self) -> Sequence['outputs.GetBundleUserStorageResult']:
         """
-        The user storage. See supported fields below.
+        User storage. See supported fields below.
         """
         return pulumi.get(self, "user_storages")
 

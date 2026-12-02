@@ -307,21 +307,21 @@ public class SessionLogger extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.displayName);
     }
     /**
-     * Event filter that determines which events are logged. See Event Filter below.
+     * Event filter that determines which events are logged. See `eventFilter` Block below.
      * 
      */
     @Export(name="eventFilter", refs={SessionLoggerEventFilter.class}, tree="[0]")
     private Output<SessionLoggerEventFilter> eventFilter;
 
     /**
-     * @return Event filter that determines which events are logged. See Event Filter below.
+     * @return Event filter that determines which events are logged. See `eventFilter` Block below.
      * 
      */
     public Output<SessionLoggerEventFilter> eventFilter() {
         return this.eventFilter;
     }
     /**
-     * Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -330,7 +330,7 @@ public class SessionLogger extends com.pulumi.resources.CustomResource {
     private Output<SessionLoggerLogConfiguration> logConfiguration;
 
     /**
-     * @return Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * @return Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      * 
      * The following arguments are optional:
      * 

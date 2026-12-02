@@ -15,14 +15,14 @@ public final class WebAclRuleActionArgs extends com.pulumi.resources.ResourceArg
     public static final WebAclRuleActionArgs Empty = new WebAclRuleActionArgs();
 
     /**
-     * valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+     * valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+     * @return valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
      * 
      */
     public Output<String> type() {
@@ -54,7 +54,7 @@ public final class WebAclRuleActionArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+         * @param type valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class WebAclRuleActionArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param type valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+         * @param type valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
          * 
          * @return builder
          * 

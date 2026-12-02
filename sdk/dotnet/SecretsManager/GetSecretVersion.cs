@@ -314,9 +314,6 @@ namespace Pulumi.Aws.SecretsManager
         /// Decrypted part of the protected secret information that was originally provided as a string.
         /// </summary>
         public readonly string SecretString;
-        /// <summary>
-        /// Unique identifier of this version of the secret.
-        /// </summary>
         public readonly string VersionId;
         public readonly string? VersionStage;
         /// <summary>

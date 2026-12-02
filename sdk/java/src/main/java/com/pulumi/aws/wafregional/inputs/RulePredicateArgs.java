@@ -16,14 +16,14 @@ public final class RulePredicateArgs extends com.pulumi.resources.ResourceArgs {
     public static final RulePredicateArgs Empty = new RulePredicateArgs();
 
     /**
-     * The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+     * Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
      * 
      */
     @Import(name="dataId", required=true)
     private Output<String> dataId;
 
     /**
-     * @return The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+     * @return Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
      * 
      */
     public Output<String> dataId() {
@@ -46,14 +46,14 @@ public final class RulePredicateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+     * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+     * @return Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
      * 
      */
     public Output<String> type() {
@@ -87,7 +87,7 @@ public final class RulePredicateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataId The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+         * @param dataId Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class RulePredicateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataId The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+         * @param dataId Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class RulePredicateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+         * @param type Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class RulePredicateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+         * @param type Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          * 
          * @return builder
          * 

@@ -20,14 +20,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     public static final RuleArgs Empty = new RuleArgs();
 
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
+     * Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
      * 
      */
     @Import(name="metricName", required=true)
     private Output<String> metricName;
 
     /**
-     * @return The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
+     * @return Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
      * 
      */
     public Output<String> metricName() {
@@ -35,14 +35,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the rule.
+     * @return Name or description of the rule.
      * 
      */
     public Optional<Output<String>> name() {
@@ -50,14 +50,14 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicates` Block below for details.
      * 
      */
     @Import(name="predicates")
     private @Nullable Output<List<RulePredicateArgs>> predicates;
 
     /**
-     * @return The objects to include in a rule (documented below).
+     * @return Objects to include in a rule. See `predicates` Block below for details.
      * 
      */
     public Optional<Output<List<RulePredicateArgs>>> predicates() {
@@ -107,7 +107,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
+         * @param metricName Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
+         * @param metricName Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the rule.
+         * @param name Name or description of the rule.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the rule.
+         * @param name Name or description of the rule.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predicates The objects to include in a rule (documented below).
+         * @param predicates Objects to include in a rule. See `predicates` Block below for details.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predicates The objects to include in a rule (documented below).
+         * @param predicates Objects to include in a rule. See `predicates` Block below for details.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class RuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predicates The objects to include in a rule (documented below).
+         * @param predicates Objects to include in a rule. See `predicates` Block below for details.
          * 
          * @return builder
          * 

@@ -19765,7 +19765,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -19867,7 +19867,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadata?: pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata | undefined>;
         /**
@@ -20105,7 +20105,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -20187,7 +20187,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -20281,7 +20281,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -20363,7 +20363,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -20458,7 +20458,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -20540,7 +20540,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -20622,7 +20622,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: pulumi.Input<pulumi.Input<inputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>[]>;
         /**
@@ -28372,6 +28372,121 @@ export namespace cloudwatchomni {
         create?: pulumi.Input<string | undefined>;
     }
 
+    export interface AlertNotificationRule {
+        /**
+         * Destination for the notifications. See below.
+         */
+        target: pulumi.Input<inputs.cloudwatchomni.AlertNotificationRuleTarget>;
+        /**
+         * Alert states that trigger the notifications. See below.
+         */
+        trigger: pulumi.Input<inputs.cloudwatchomni.AlertNotificationRuleTrigger>;
+    }
+
+    export interface AlertNotificationRuleTarget {
+        /**
+         * ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+         */
+        arn: pulumi.Input<string>;
+        /**
+         * Map of additional target-specific metadata. Must contain at least one entry if set.
+         */
+        metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface AlertNotificationRuleTrigger {
+        /**
+         * Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+         */
+        stateValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface AlertRule {
+        /**
+         * Rule that evaluates a telemetry query. See below.
+         */
+        telemetryRule: pulumi.Input<inputs.cloudwatchomni.AlertRuleTelemetryRule>;
+    }
+
+    export interface AlertRuleTelemetryRule {
+        /**
+         * Condition that determines when the alert fires. See below.
+         */
+        condition: pulumi.Input<inputs.cloudwatchomni.AlertRuleTelemetryRuleCondition>;
+        /**
+         * Evaluation cadence and durations. See below.
+         */
+        evaluation: pulumi.Input<inputs.cloudwatchomni.AlertRuleTelemetryRuleEvaluation>;
+        /**
+         * How the alert behaves when the query returns no data. See below.
+         */
+        noData: pulumi.Input<inputs.cloudwatchomni.AlertRuleTelemetryRuleNoData>;
+        /**
+         * Query to evaluate. See below.
+         */
+        query: pulumi.Input<inputs.cloudwatchomni.AlertRuleTelemetryRuleQuery>;
+    }
+
+    export interface AlertRuleTelemetryRuleCondition {
+        /**
+         * Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+         */
+        comparator: pulumi.Input<string>;
+        /**
+         * Value at which the alert enters the `CRITICAL` state.
+         */
+        criticalThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Field of the query results that the thresholds are compared with.
+         */
+        thresholdField?: pulumi.Input<string | undefined>;
+        /**
+         * How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+         */
+        thresholdMode: pulumi.Input<string>;
+        /**
+         * Value at which the alert enters the `WARNING` state.
+         */
+        warningThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    export interface AlertRuleTelemetryRuleEvaluation {
+        /**
+         * Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+         */
+        intervalSeconds: pulumi.Input<number>;
+        /**
+         * How long a breach must last before the alert fires, in seconds. Must be a multiple of `intervalSeconds`.
+         */
+        pendingDurationSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * How long a recovery must last before the alert clears, in seconds. Must be a multiple of `intervalSeconds`.
+         */
+        recoveryDurationSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    export interface AlertRuleTelemetryRuleNoData {
+        /**
+         * State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+         */
+        treatAs: pulumi.Input<string>;
+    }
+
+    export interface AlertRuleTelemetryRuleQuery {
+        /**
+         * Query expression.
+         */
+        expression: pulumi.Input<string>;
+        /**
+         * Query language of the expression. Valid values: `SQL`, `PROMQL`.
+         */
+        language: pulumi.Input<string>;
+    }
+
     export interface DomainIdentityProviderConfiguration {
         /**
          * IAM Identity Center configuration. See below.
@@ -28384,6 +28499,32 @@ export namespace cloudwatchomni {
          * ARN of the IAM Identity Center instance.
          */
         identityCenterInstanceArn: pulumi.Input<string>;
+    }
+
+    export interface OrganizationAccessGrantPrincipal {
+        /**
+         * Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principalType` is `IDC_USER`. Up to 10 blocks. See below.
+         */
+        principalAttributes?: pulumi.Input<pulumi.Input<inputs.cloudwatchomni.OrganizationAccessGrantPrincipalPrincipalAttribute>[] | undefined>;
+        /**
+         * ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+         */
+        principalId?: pulumi.Input<string | undefined>;
+        /**
+         * Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+         */
+        principalType: pulumi.Input<string>;
+    }
+
+    export interface OrganizationAccessGrantPrincipalPrincipalAttribute {
+        /**
+         * Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * Attribute value. Must be 1-512 characters.
+         */
+        value: pulumi.Input<string>;
     }
 
     export interface OrganizationDomainIdentityProviderConfiguration {
@@ -35020,6 +35161,17 @@ export namespace devopsagent {
          */
         zipFile: pulumi.Input<string>;
     }
+
+    export interface AssetFileContent {
+        /**
+         * Base64-encoded binary file content. Use `filebase64()` to load a local file.
+         */
+        bytes?: pulumi.Input<string | undefined>;
+        /**
+         * Text file content.
+         */
+        text?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace devopsguru {
@@ -37815,6 +37967,12 @@ export namespace ec2 {
          * End range port (or ICMP code if protocol is `icmp`).
          */
         toPort: pulumi.Input<number>;
+    }
+
+    export interface DefaultVpcNetworkFirewallAssociation {
+        firewallArn?: pulumi.Input<string | undefined>;
+        firewallMode?: pulumi.Input<string | undefined>;
+        firewallOnboardingStatus?: pulumi.Input<string | undefined>;
     }
 
     export interface EipDomainNameTimeouts {
@@ -42309,6 +42467,17 @@ export namespace ec2 {
         allowRemoteVpcDnsResolution?: pulumi.Input<boolean | undefined>;
     }
 
+    export interface RouteIgwFirewall {
+        /**
+         * ARN of the firewall.
+         */
+        firewallArn?: pulumi.Input<string | undefined>;
+        /**
+         * Status of the firewall: `active`, `pending` or `disabling`.
+         */
+        status?: pulumi.Input<string | undefined>;
+    }
+
     export interface RouteTableRoute {
         /**
          * Identifier of a carrier gateway. This attribute can only be used when the VPC contains a subnet which is associated with a Wavelength Zone.
@@ -43515,6 +43684,21 @@ export namespace ec2 {
          * AWS Organizations entity path. Build the path for the OU(s) using AWS Organizations IDs separated by a `/`. Include all child OUs by ending the path with `/*`.
          */
         organizationsEntityPath: pulumi.Input<string>;
+    }
+
+    export interface VpcNetworkFirewallAssociation {
+        /**
+         * ARN of the firewall.
+         */
+        firewallArn?: pulumi.Input<string | undefined>;
+        /**
+         * Mode of the firewall. `enforce` applies the firewall policy to traffic. `monitor` logs traffic that the policy would act on but doesn't block it.
+         */
+        firewallMode?: pulumi.Input<string | undefined>;
+        /**
+         * Status of the firewall for the VPC. `active` means the firewall inspects traffic for the VPC, `pending` means AWS is still setting it up, and `disabling` means AWS is removing it.
+         */
+        firewallOnboardingStatus?: pulumi.Input<string | undefined>;
     }
 
     export interface VpcPeeringConnectionAccepter {
@@ -50868,9 +51052,49 @@ export namespace fsx {
         type: pulumi.Input<string>;
     }
 
+    export interface S3AccessPointAttachmentOntapConfiguration {
+        /**
+         * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+         */
+        fileSystemIdentity: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOntapConfigurationFileSystemIdentity>;
+        /**
+         * ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+         */
+        volumeId: pulumi.Input<string>;
+    }
+
+    export interface S3AccessPointAttachmentOntapConfigurationFileSystemIdentity {
+        /**
+         * FSx for OpenZFS user identity type. Valid values: `POSIX`.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * UNIX user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+         */
+        unixUser?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser | undefined>;
+        /**
+         * Windows user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+         */
+        windowsUser?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser | undefined>;
+    }
+
+    export interface S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser {
+        /**
+         * Name of the UNIX user. Up to 256 characters.
+         */
+        name: pulumi.Input<string>;
+    }
+
+    export interface S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser {
+        /**
+         * Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+         */
+        name: pulumi.Input<string>;
+    }
+
     export interface S3AccessPointAttachmentOpenzfsConfiguration {
         /**
-         * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+         * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
          */
         fileSystemIdentity: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity>;
         /**
@@ -50896,7 +51120,7 @@ export namespace fsx {
          */
         gid: pulumi.Input<number>;
         /**
-         * List of secondary GIDs for the file system user..
+         * List of secondary GIDs for the file system user.
          */
         secondaryGids?: pulumi.Input<pulumi.Input<number>[] | undefined>;
         /**
@@ -61464,6 +61688,13 @@ export namespace lambda {
          * URI for this configuration. For type `VPC_SUBNET` the value should be `subnet:subnet_id` where `subnetId` is the value you would find in an aws.ec2.Subnet resource's `id` attribute. For type `VPC_SECURITY_GROUP` the value should be `security_group:security_group_id` where `securityGroupId` is the value you would find in an aws.ec2.SecurityGroup resource's `id` attribute.
          */
         uri: pulumi.Input<string>;
+    }
+
+    export interface FunctionAcceleratorConfig {
+        /**
+         * Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+         */
+        acceleratorMemorySize: pulumi.Input<number>;
     }
 
     export interface FunctionCapacityProviderConfig {
@@ -85342,7 +85573,11 @@ export namespace networksecuritymanager {
 
     export interface PolicyConfiguration {
         /**
-         * Whether to automatically remediate noncompliant resources.
+         * Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+         */
+        igwFirewallConfig?: pulumi.Input<inputs.networksecuritymanager.PolicyConfigurationIgwFirewallConfig | undefined>;
+        /**
+         * Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
          */
         remediationEnabled: pulumi.Input<boolean>;
         /**
@@ -85353,6 +85588,28 @@ export namespace networksecuritymanager {
          * AWS WAF-specific settings. Required for `WAF` policies. See `wafConfig` below.
          */
         wafConfig?: pulumi.Input<inputs.networksecuritymanager.PolicyConfigurationWafConfig | undefined>;
+    }
+
+    export interface PolicyConfigurationIgwFirewallConfig {
+        /**
+         * Default internet connectivity for subnets in scope, unless a `subnetConnectivityOverride` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+         */
+        defaultSubnetConnectivity: pulumi.Input<string>;
+        /**
+         * Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnetConnectivityOverride` below.
+         */
+        subnetConnectivityOverrides?: pulumi.Input<pulumi.Input<inputs.networksecuritymanager.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride>[] | undefined>;
+    }
+
+    export interface PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride {
+        /**
+         * Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+         */
+        connectivityType: pulumi.Input<string>;
+        /**
+         * List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specializedScopeType` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+         */
+        scopeArns: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface PolicyConfigurationWafConfig {
@@ -85439,7 +85696,7 @@ export namespace networksecuritymanager {
          */
         includeAll?: pulumi.Input<boolean | undefined>;
         /**
-         * Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+         * Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
          */
         resourceType: pulumi.Input<string>;
     }
@@ -95177,15 +95434,34 @@ export namespace s3 {
 
     export interface BucketObjectLockConfigurationRuleDefaultRetention {
         /**
-         * Number of days that you want to specify for the default retention period.
+         * Number of days that you want to specify for the default retention period. Conflicts with `years`.
          */
         days?: pulumi.Input<number | undefined>;
+        /**
+         * Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+         */
+        defaultEventHold?: pulumi.Input<inputs.s3.BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold | undefined>;
         /**
          * Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
          */
         mode?: pulumi.Input<string | undefined>;
         /**
-         * Number of years that you want to specify for the default retention period.
+         * Number of years that you want to specify for the default retention period. Conflicts with `days`.
+         *
+         * > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
+         */
+        years?: pulumi.Input<number | undefined>;
+    }
+
+    export interface BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold {
+        /**
+         * Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+         */
+        days?: pulumi.Input<number | undefined>;
+        /**
+         * Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+         *
+         * > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
          */
         years?: pulumi.Input<number | undefined>;
     }
@@ -95199,15 +95475,34 @@ export namespace s3 {
 
     export interface BucketObjectLockConfigurationV2RuleDefaultRetention {
         /**
-         * Number of days that you want to specify for the default retention period.
+         * Number of days that you want to specify for the default retention period. Conflicts with `years`.
          */
         days?: pulumi.Input<number | undefined>;
+        /**
+         * Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+         */
+        defaultEventHold?: pulumi.Input<inputs.s3.BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold | undefined>;
         /**
          * Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
          */
         mode?: pulumi.Input<string | undefined>;
         /**
-         * Number of years that you want to specify for the default retention period.
+         * Number of years that you want to specify for the default retention period. Conflicts with `days`.
+         *
+         * > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
+         */
+        years?: pulumi.Input<number | undefined>;
+    }
+
+    export interface BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold {
+        /**
+         * Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+         */
+        days?: pulumi.Input<number | undefined>;
+        /**
+         * Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+         *
+         * > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
          */
         years?: pulumi.Input<number | undefined>;
     }
@@ -110773,57 +111068,41 @@ export namespace vpn {
 export namespace waf {
     export interface ByteMatchSetByteMatchTuple {
         /**
-         * The part of a web request that you want to search, such as a specified header or a query string.
+         * Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.waf.ByteMatchSetByteMatchTupleFieldToMatch>;
         /**
-         * Within the portion of a web request that you want to search
-         * (for example, in the query string, if any), specify where you want to search.
-         * e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint)
-         * for all supported values.
+         * Within the portion of a web request to search (for example, in the query string, if any), where to search. e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint) for all supported values.
          */
         positionalConstraint: pulumi.Input<string>;
         /**
-         * The value that you want to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html)
-         * for all supported values.
+         * Value to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html) for all supported values.
          */
         targetString?: pulumi.Input<string | undefined>;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: pulumi.Input<string>;
     }
 
     export interface ByteMatchSetByteMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: pulumi.Input<string>;
     }
 
     export interface GeoMatchSetGeoMatchConstraint {
         /**
-         * The type of geographical area you want AWS WAF to search for. Currently Country is the only valid value.
+         * Type of geographical area for AWS WAF to search for. Currently `Country` is the only valid value.
          */
         type: pulumi.Input<string>;
         /**
-         * The country that you want AWS WAF to search for.
-         * This is the two-letter country code, e.g., `US`, `CA`, `RU`, `CN`, etc.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_GeoMatchConstraint.html) for all supported values.
+         * Country for AWS WAF to search for. This is the two-letter country code, e.g., `US`, `CA`, `RU`, `CN`, etc. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_GeoMatchConstraint.html) for all supported values.
          */
         value: pulumi.Input<string>;
     }
@@ -110834,96 +111113,89 @@ export namespace waf {
          */
         type: pulumi.Input<string>;
         /**
-         * An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+         * IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
          */
         value: pulumi.Input<string>;
     }
 
     export interface RateBasedRulePredicate {
         /**
-         * A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+         * Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
          */
         dataId: pulumi.Input<string>;
         /**
-         * Set this to `false` if you want to allow, block, or count requests
-         * based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-         * For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-         * If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+         * Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
          */
         negated: pulumi.Input<boolean>;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface RegexMatchSetRegexMatchTuple {
         /**
-         * The part of a web request that you want to search, such as a specified header or a query string.
+         * Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.waf.RegexMatchSetRegexMatchTupleFieldToMatch>;
         /**
-         * The ID of a Regex Pattern Set.
+         * ID of a Regex Pattern Set.
          */
         regexPatternSetId: pulumi.Input<string>;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: pulumi.Input<string>;
     }
 
     export interface RegexMatchSetRegexMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: pulumi.Input<string>;
     }
 
     export interface RuleGroupActivatedRule {
         /**
-         * Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+         * Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
          */
         action: pulumi.Input<inputs.waf.RuleGroupActivatedRuleAction>;
         /**
-         * Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: pulumi.Input<number>;
         /**
-         * The ID of a rule
+         * ID of a rule.
          */
         ruleId: pulumi.Input<string>;
+        /**
+         * Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+         */
         type?: pulumi.Input<string | undefined>;
     }
 
     export interface RuleGroupActivatedRuleAction {
+        /**
+         * e.g., `BLOCK`, `ALLOW`, or `COUNT`.
+         */
         type: pulumi.Input<string>;
     }
 
     export interface RulePredicate {
         /**
-         * A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+         * Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
          */
         dataId: pulumi.Input<string>;
         /**
-         * Set this to `false` if you want to allow, block, or count requests
-         * based on the settings in the specified waf_byte_match_set, waf_ipset, aws_waf_size_constraint_set, aws.waf.SqlInjectionMatchSet or aws_waf_xss_match_set.
-         * For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-         * If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses except `192.0.2.44`.
+         * Set this to `false` if you want to allow, block, or count requests based on the settings in the specified waf_byte_match_set, waf_ipset, aws_waf_size_constraint_set, aws.waf.SqlInjectionMatchSet or aws_waf_xss_match_set. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses except `192.0.2.44`.
          */
         negated: pulumi.Input<boolean>;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: pulumi.Input<string>;
     }
@@ -110934,7 +111206,7 @@ export namespace waf {
          */
         comparisonOperator: pulumi.Input<string>;
         /**
-         * Parameter that specifies where in a web request to look for the size constraint.
+         * Parameter that specifies where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.waf.SizeConstraintSetSizeConstraintFieldToMatch>;
         /**
@@ -110942,8 +111214,7 @@ export namespace waf {
          */
         size: pulumi.Input<number>;
         /**
-         * Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation).
-         * **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
+         * Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation). **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
          */
         textTransformation: pulumi.Input<string>;
     }
@@ -110961,56 +111232,47 @@ export namespace waf {
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTuple {
         /**
-         * Specifies where in a web request to look for snippets of malicious SQL code.
+         * Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.waf.SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch>;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SqlInjectionMatchTuple.html#WAF-Type-SqlInjectionMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SqlInjectionMatchTuple.html#WAF-Type-SqlInjectionMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: pulumi.Input<string>;
     }
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclDefaultAction {
         /**
-         * Specifies how you want AWS WAF to respond to requests that don't match the criteria in any of the `rules`.
-         * e.g., `ALLOW` or `BLOCK`
+         * How AWS WAF responds to requests that don't match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclLoggingConfiguration {
         /**
-         * ARN of Kinesis Firehose Delivery Stream
+         * ARN of Kinesis Firehose Delivery Stream.
          */
         logDestination: pulumi.Input<string>;
         /**
-         * Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+         * Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
          */
         redactedFields?: pulumi.Input<inputs.waf.WebAclLoggingConfigurationRedactedFields | undefined>;
     }
 
     export interface WebAclLoggingConfigurationRedactedFields {
         /**
-         * Set of configuration blocks for fields to redact. Detailed below.
+         * Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
          */
         fieldToMatches: pulumi.Input<pulumi.Input<inputs.waf.WebAclLoggingConfigurationRedactedFieldsFieldToMatch>[]>;
     }
@@ -111021,23 +111283,22 @@ export namespace waf {
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * Part of the web request that you want AWS WAF to search for a specified string. E.g., `HEADER` or `METHOD`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclRule {
         /**
-         * The action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`.
+         * Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` Block below for details.
          */
         action?: pulumi.Input<inputs.waf.WebAclRuleAction | undefined>;
         /**
-         * Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`.
+         * Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `overrideAction` Block below for details.
          */
         overrideAction?: pulumi.Input<inputs.waf.WebAclRuleOverrideAction | undefined>;
         /**
-         * Specifies the order in which the rules in a WebACL are evaluated.
-         * Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: pulumi.Input<number>;
         /**
@@ -111045,51 +111306,43 @@ export namespace waf {
          */
         ruleId: pulumi.Input<string>;
         /**
-         * The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+         * Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is `REGULAR`. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
          */
         type?: pulumi.Input<string | undefined>;
     }
 
     export interface WebAclRuleAction {
         /**
-         * valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+         * valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclRuleOverrideAction {
         /**
-         * valid values are: `NONE` or `COUNT`
+         * valid values are: `NONE` or `COUNT`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface XssMatchSetXssMatchTuple {
         /**
-         * Specifies where in a web request to look for cross-site scripting attacks.
+         * Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.waf.XssMatchSetXssMatchTupleFieldToMatch>;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: pulumi.Input<string>;
     }
 
     export interface XssMatchSetXssMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: pulumi.Input<string>;
     }
@@ -111098,7 +111351,7 @@ export namespace waf {
 export namespace wafregional {
     export interface ByteMatchSetByteMatchTuple {
         /**
-         * Settings for the ByteMatchTuple. FieldToMatch documented below.
+         * Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.wafregional.ByteMatchSetByteMatchTupleFieldToMatch>;
         /**
@@ -111106,13 +111359,11 @@ export namespace wafregional {
          */
         positionalConstraint: pulumi.Input<string>;
         /**
-         * The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+         * Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
          */
         targetString?: pulumi.Input<string | undefined>;
         /**
-         * The formatting way for web request.
-         *
-         * FieldToMatch(field_to_match) support following:
+         * Formatting way for web request.
          */
         textTransformation: pulumi.Input<string>;
     }
@@ -111123,7 +111374,7 @@ export namespace wafregional {
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
+         * Part of the web request that you want AWS WAF to search for a specified string.
          */
         type: pulumi.Input<string>;
     }
@@ -111141,89 +111392,85 @@ export namespace wafregional {
 
     export interface IpSetIpSetDescriptor {
         /**
-         * The string like IPV4 or IPV6.
+         * Type of the IP address, either `IPV4` or `IPV6`.
          */
         type: pulumi.Input<string>;
         /**
-         * The CIDR notation.
+         * CIDR notation of the IP address range from which web requests originate.
          */
         value: pulumi.Input<string>;
     }
 
     export interface RateBasedRulePredicate {
         /**
-         * A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+         * Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
          */
         dataId: pulumi.Input<string>;
         /**
-         * Set this to `false` if you want to allow, block, or count requests
-         * based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-         * For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-         * If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+         * Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
          */
         negated: pulumi.Input<boolean>;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface RegexMatchSetRegexMatchTuple {
         /**
-         * The part of a web request that you want to search, such as a specified header or a query string.
+         * Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.wafregional.RegexMatchSetRegexMatchTupleFieldToMatch>;
         /**
-         * The ID of a Regex Pattern Set.
+         * ID of a Regex Pattern Set.
          */
         regexPatternSetId: pulumi.Input<string>;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: pulumi.Input<string>;
     }
 
     export interface RegexMatchSetRegexMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: pulumi.Input<string>;
     }
 
     export interface RuleGroupActivatedRule {
         /**
-         * Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+         * Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
          */
         action: pulumi.Input<inputs.wafregional.RuleGroupActivatedRuleAction>;
         /**
-         * Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: pulumi.Input<number>;
         /**
-         * The ID of a rule
+         * ID of a rule.
          */
         ruleId: pulumi.Input<string>;
+        /**
+         * Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+         */
         type?: pulumi.Input<string | undefined>;
     }
 
     export interface RuleGroupActivatedRuleAction {
+        /**
+         * Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+         */
         type: pulumi.Input<string>;
     }
 
     export interface RulePredicate {
         /**
-         * The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+         * Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
          */
         dataId: pulumi.Input<string>;
         /**
@@ -111231,104 +111478,84 @@ export namespace wafregional {
          */
         negated: pulumi.Input<boolean>;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface SizeConstraintSetSizeConstraint {
         /**
-         * The type of comparison you want to perform.
-         * e.g., `EQ`, `NE`, `LT`, `GT`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+         * Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
          */
         comparisonOperator: pulumi.Input<string>;
         /**
-         * Specifies where in a web request to look for the size constraint.
+         * Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.wafregional.SizeConstraintSetSizeConstraintFieldToMatch>;
         /**
-         * The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-         * Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+         * Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
          */
         size: pulumi.Input<number>;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-         * for all supported values.
-         * **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
          */
         textTransformation: pulumi.Input<string>;
     }
 
     export interface SizeConstraintSetSizeConstraintFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: pulumi.Input<string>;
     }
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTuple {
         /**
-         * Specifies where in a web request to look for snippets of malicious SQL code.
+         * Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.wafregional.SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch>;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: pulumi.Input<string>;
     }
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclDefaultAction {
         /**
-         * Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+         * How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclLoggingConfiguration {
         /**
-         * ARN of Kinesis Firehose Delivery Stream
+         * ARN of Kinesis Firehose Delivery Stream.
          */
         logDestination: pulumi.Input<string>;
         /**
-         * Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+         * Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
          */
         redactedFields?: pulumi.Input<inputs.wafregional.WebAclLoggingConfigurationRedactedFields | undefined>;
     }
 
     export interface WebAclLoggingConfigurationRedactedFields {
         /**
-         * Set of configuration blocks for fields to redact. Detailed below.
+         * Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
          */
         fieldToMatches: pulumi.Input<pulumi.Input<inputs.wafregional.WebAclLoggingConfigurationRedactedFieldsFieldToMatch>[]>;
     }
@@ -111339,23 +111566,22 @@ export namespace wafregional {
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclRule {
         /**
-         * Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Not used if `type` is `GROUP`. Detailed below.
+         * Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
          */
         action?: pulumi.Input<inputs.wafregional.WebAclRuleAction | undefined>;
         /**
-         * Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Only used if `type` is `GROUP`. Detailed below.
+         * Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
          */
         overrideAction?: pulumi.Input<inputs.wafregional.WebAclRuleOverrideAction | undefined>;
         /**
-         * Specifies the order in which the rules in a WebACL are evaluated.
-         * Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: pulumi.Input<number>;
         /**
@@ -111363,25 +111589,28 @@ export namespace wafregional {
          */
         ruleId: pulumi.Input<string>;
         /**
-         * The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+         * Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
          */
         type?: pulumi.Input<string | undefined>;
     }
 
     export interface WebAclRuleAction {
         /**
-         * Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+         * How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface WebAclRuleOverrideAction {
+        /**
+         * How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+         */
         type: pulumi.Input<string>;
     }
 
     export interface XssMatchSetXssMatchTuple {
         /**
-         * Specifies where in a web request to look for cross-site scripting attacks.
+         * Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: pulumi.Input<inputs.wafregional.XssMatchSetXssMatchTupleFieldToMatch>;
         /**
@@ -111396,7 +111625,7 @@ export namespace wafregional {
          */
         data?: pulumi.Input<string | undefined>;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
          */
         type: pulumi.Input<string>;
     }
@@ -111405,7 +111634,7 @@ export namespace wafregional {
 export namespace wafv2 {
     export interface RegexPatternSetRegularExpression {
         /**
-         * The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+         * String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
          */
         regexString: pulumi.Input<string>;
     }
@@ -115463,7 +115692,7 @@ export namespace wafv2 {
          */
         defaultBehavior: pulumi.Input<string>;
         /**
-         * Filter(s) that you want to apply to the logs. See Filter below for more details.
+         * Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
          */
         filters: pulumi.Input<pulumi.Input<inputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilter>[]>;
     }
@@ -115474,7 +115703,7 @@ export namespace wafv2 {
          */
         behavior: pulumi.Input<string>;
         /**
-         * Match condition(s) for the filter. See Condition below for more details.
+         * Match condition(s) for the filter. See `condition` Block below for more details.
          */
         conditions: pulumi.Input<pulumi.Input<inputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilterCondition>[]>;
         /**
@@ -115485,11 +115714,11 @@ export namespace wafv2 {
 
     export interface WebAclLoggingConfigurationLoggingFilterFilterCondition {
         /**
-         * Configuration for a single action condition. See Action Condition below for more details.
+         * Configuration for a single action condition. See `actionCondition` Block below for more details.
          */
         actionCondition?: pulumi.Input<inputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilterConditionActionCondition | undefined>;
         /**
-         * Condition for a single label name. See Label Name Condition below for more details.
+         * Condition for a single label name. See `labelNameCondition` Block below for more details.
          */
         labelNameCondition?: pulumi.Input<inputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameCondition | undefined>;
     }
@@ -115518,7 +115747,7 @@ export namespace wafv2 {
          */
         queryString?: pulumi.Input<inputs.wafv2.WebAclLoggingConfigurationRedactedFieldQueryString | undefined>;
         /**
-         * "singleHeader" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+         * "singleHeader" refers to the redaction of a single header. For more information, please see the details below under `singleHeader` Block.
          */
         singleHeader?: pulumi.Input<inputs.wafv2.WebAclLoggingConfigurationRedactedFieldSingleHeader | undefined>;
         /**
@@ -115866,7 +116095,7 @@ export namespace wafv2 {
          */
         registrationPagePath: pulumi.Input<string>;
         /**
-         * Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+         * Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
          */
         requestInspection?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection | undefined>;
         /**
@@ -115884,21 +116113,15 @@ export namespace wafv2 {
          * Name of the field in the request payload that contains your customer's email. See below.
          */
         emailField?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField | undefined>;
-        /**
-         * Details about your login page password field. See below.
-         */
         passwordField?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField | undefined>;
         /**
-         * Payload type for your login endpoint, either JSON or form encoded.
+         * Payload type for inspection, either JSON or FORM_ENCODED.
          */
         payloadType: pulumi.Input<string>;
         /**
          * Names of the fields in the request payload that contain your customer's primary phone number. See below.
          */
         phoneNumberFields?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields | undefined>;
-        /**
-         * Details about your login page username field. See below.
-         */
         usernameField?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField | undefined>;
     }
 
@@ -115984,7 +116207,7 @@ export namespace wafv2 {
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson {
         /**
-         * Strings that indicate a failed login or account creation attempt
+         * Values in the response's JSON that indicate a failed login attempt.
          */
         failureValues: pulumi.Input<pulumi.Input<string>[]>;
         /**
@@ -115992,7 +116215,7 @@ export namespace wafv2 {
          */
         identifier: pulumi.Input<string>;
         /**
-         * Strings that indicate a successful login or account creation attempt
+         * Values in the response's JSON that indicate a successful login attempt.
          */
         successValues: pulumi.Input<pulumi.Input<string>[]>;
     }
@@ -116068,17 +116291,11 @@ export namespace wafv2 {
     }
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection {
-        /**
-         * Details about your login page password field. See below.
-         */
         passwordField?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField | undefined>;
         /**
-         * Payload type for your login endpoint, either JSON or form encoded.
+         * Payload type for inspection, either JSON or FORM_ENCODED.
          */
         payloadType: pulumi.Input<string>;
-        /**
-         * Details about your login page username field. See below.
-         */
         usernameField?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField | undefined>;
     }
 
@@ -116143,7 +116360,7 @@ export namespace wafv2 {
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson {
         /**
-         * Strings that indicate a failed login or account creation attempt
+         * Values in the response's JSON that indicate a failed login attempt.
          */
         failureValues: pulumi.Input<pulumi.Input<string>[]>;
         /**
@@ -116151,7 +116368,7 @@ export namespace wafv2 {
          */
         identifier: pulumi.Input<string>;
         /**
-         * Strings that indicate a successful login or account creation attempt
+         * Values in the response's JSON that indicate a successful login attempt.
          */
         successValues: pulumi.Input<pulumi.Input<string>[]>;
     }
@@ -116296,9 +116513,6 @@ export namespace wafv2 {
     }
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge {
-        /**
-         * Custom handling for challenge requests. See below.
-         */
         customRequestHandling?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling | undefined>;
     }
 
@@ -116474,9 +116688,6 @@ export namespace wafv2 {
     }
 
     export interface WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallenge {
-        /**
-         * Custom handling for challenge requests. See below.
-         */
         customRequestHandling?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandling | undefined>;
     }
 
@@ -118934,7 +119145,7 @@ export namespace wafv2 {
 
     export interface WebAclRuleStatementRateBasedStatement {
         /**
-         * Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+         * Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
          */
         aggregateKeyType: pulumi.Input<string>;
         /**
@@ -122169,7 +122380,7 @@ export namespace workspaces {
 
     export interface DirectorySamlProperties {
         /**
-         * The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+         * Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
          */
         relayStateParameterName?: pulumi.Input<string | undefined>;
         /**
@@ -122177,7 +122388,7 @@ export namespace workspaces {
          */
         status?: pulumi.Input<string | undefined>;
         /**
-         * The SAML 2.0 identity provider (IdP) user access URL.
+         * SAML 2.0 identity provider (IdP) user access URL.
          */
         userAccessUrl?: pulumi.Input<string | undefined>;
     }
@@ -122211,35 +122422,35 @@ export namespace workspaces {
          */
         accessEndpointConfig?: pulumi.Input<inputs.workspaces.DirectoryWorkspaceAccessPropertiesAccessEndpointConfig | undefined>;
         /**
-         * Indicates whether users can use Android devices to access their WorkSpaces.
+         * Whether users can use Android devices to access their WorkSpaces.
          */
         deviceTypeAndroid?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether users can use Chromebooks to access their WorkSpaces.
+         * Whether users can use Chromebooks to access their WorkSpaces.
          */
         deviceTypeChromeos?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether users can use iOS devices to access their WorkSpaces.
+         * Whether users can use iOS devices to access their WorkSpaces.
          */
         deviceTypeIos?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether users can use Linux clients to access their WorkSpaces.
+         * Whether users can use Linux clients to access their WorkSpaces.
          */
         deviceTypeLinux?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether users can use macOS clients to access their WorkSpaces.
+         * Whether users can use macOS clients to access their WorkSpaces.
          */
         deviceTypeOsx?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether users can access their WorkSpaces through a web browser.
+         * Whether users can access their WorkSpaces through a web browser.
          */
         deviceTypeWeb?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether users can use Windows clients to access their WorkSpaces.
+         * Whether users can use Windows clients to access their WorkSpaces.
          */
         deviceTypeWindows?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether users can use zero client devices to access their WorkSpaces.
+         * Whether users can use zero client devices to access their WorkSpaces.
          */
         deviceTypeZeroclient?: pulumi.Input<string | undefined>;
     }
@@ -122268,34 +122479,34 @@ export namespace workspaces {
 
     export interface DirectoryWorkspaceCreationProperties {
         /**
-         * The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+         * Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
          */
         customSecurityGroupId?: pulumi.Input<string | undefined>;
         /**
-         * The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+         * Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
          */
         defaultOu?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether internet access is enabled for your WorkSpaces.
+         * Whether internet access is enabled for your WorkSpaces.
          */
         enableInternetAccess?: pulumi.Input<boolean | undefined>;
         /**
-         * Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          */
         enableMaintenanceMode?: pulumi.Input<boolean | undefined>;
         /**
-         * Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          */
         userEnabledAsLocalAdministrator?: pulumi.Input<boolean | undefined>;
     }
 
     export interface IpGroupRule {
         /**
-         * The description of the IP group.
+         * Description of the IP rule.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+         * IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
          */
         source: pulumi.Input<string>;
     }
@@ -122369,23 +122580,23 @@ export namespace workspaces {
 
     export interface WorkspaceWorkspaceProperties {
         /**
-         * The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+         * Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
          */
         computeTypeName?: pulumi.Input<string | undefined>;
         /**
-         * The size of the root volume.
+         * Size of the root volume.
          */
         rootVolumeSizeGib?: pulumi.Input<number | undefined>;
         /**
-         * The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+         * Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
          */
         runningMode?: pulumi.Input<string | undefined>;
         /**
-         * The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+         * Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
          */
         runningModeAutoStopTimeoutInMinutes?: pulumi.Input<number | undefined>;
         /**
-         * The size of the user storage.
+         * Size of the user storage.
          */
         userVolumeSizeGib?: pulumi.Input<number | undefined>;
     }
@@ -122394,87 +122605,87 @@ export namespace workspaces {
 export namespace workspacesweb {
     export interface DataProtectionSettingsInlineRedactionConfiguration {
         /**
-         * The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          */
         globalConfidenceLevel?: pulumi.Input<number | undefined>;
         /**
-         * The global enforced URL configuration for the inline redaction configuration.
+         * Global enforced URL configuration for the inline redaction configuration.
          */
         globalEnforcedUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The global exempt URL configuration for the inline redaction configuration.
+         * Global exempt URL configuration for the inline redaction configuration.
          */
         globalExemptUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+         * Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
          */
         inlineRedactionPatterns: pulumi.Input<pulumi.Input<inputs.workspacesweb.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern>[]>;
     }
 
     export interface DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern {
         /**
-         * The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+         * Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
          */
         builtInPatternId?: pulumi.Input<string | undefined>;
         /**
-         * The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          */
         confidenceLevel?: pulumi.Input<number | undefined>;
         /**
-         * The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+         * Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
          */
         customPattern?: pulumi.Input<inputs.workspacesweb.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern | undefined>;
         /**
-         * The enforced URL configuration for the inline redaction pattern.
+         * Enforced URL configuration for the inline redaction pattern.
          */
         enforcedUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The exempt URL configuration for the inline redaction pattern.
+         * Exempt URL configuration for the inline redaction pattern.
          */
         exemptUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The redaction placeholder that will replace the redacted text in session. Detailed below.
+         * Redaction placeholder that will replace the redacted text in session. Detailed below.
          */
         redactionPlaceHolders?: pulumi.Input<pulumi.Input<inputs.workspacesweb.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder>[] | undefined>;
     }
 
     export interface DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern {
         /**
-         * The keyword regex for the customer pattern.
+         * Keyword regex for the custom pattern.
          */
         keywordRegex?: pulumi.Input<string | undefined>;
         /**
-         * The pattern description for the customer pattern.
+         * Pattern description for the custom pattern.
          */
         patternDescription?: pulumi.Input<string | undefined>;
         /**
-         * The pattern name for the custom pattern.
+         * Pattern name for the custom pattern.
          */
         patternName: pulumi.Input<string>;
         /**
-         * The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+         * Pattern regex for the custom pattern. The format must follow JavaScript regex format.
          */
         patternRegex: pulumi.Input<string>;
     }
 
     export interface DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder {
         /**
-         * The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+         * Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
          */
         redactionPlaceHolderText?: pulumi.Input<string | undefined>;
         /**
-         * The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+         * Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
          */
         redactionPlaceHolderType: pulumi.Input<string>;
     }
 
     export interface IpAccessSettingsIpRule {
         /**
-         * The description of the IP access settings.
+         * Description of the IP rule.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * The IP range of the IP rule.
+         * IP range of the IP rule.
          */
         ipRange: pulumi.Input<string>;
     }
@@ -122510,7 +122721,7 @@ export namespace workspacesweb {
 
     export interface SessionLoggerLogConfiguration {
         /**
-         * Configuration block for S3 log delivery. See S3 Configuration below.
+         * Configuration block for S3 log delivery. See `s3` Block below.
          */
         s3?: pulumi.Input<inputs.workspacesweb.SessionLoggerLogConfigurationS3 | undefined>;
     }
@@ -122567,11 +122778,11 @@ export namespace workspacesweb {
 
     export interface UserSettingsCookieSynchronizationConfiguration {
         /**
-         * List of cookie specifications that are allowed to be synchronized to the remote browser.
+         * List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
          */
         allowlists?: pulumi.Input<pulumi.Input<inputs.workspacesweb.UserSettingsCookieSynchronizationConfigurationAllowlist>[] | undefined>;
         /**
-         * List of cookie specifications that are blocked from being synchronized to the remote browser.
+         * List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
          */
         blocklists?: pulumi.Input<pulumi.Input<inputs.workspacesweb.UserSettingsCookieSynchronizationConfigurationBlocklist>[] | undefined>;
     }

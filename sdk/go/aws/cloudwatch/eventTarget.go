@@ -27,6 +27,8 @@ import (
 //
 // ### Kinesis Usage
 //
+// EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+//
 // ```go
 // package main
 //
@@ -35,6 +37,7 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cloudwatch"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 //	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/kinesis"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
@@ -57,7 +60,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			console, err := cloudwatch.NewEventRule(ctx, "console", &cloudwatch.EventRuleArgs{
+//			exampleEventRule, err := cloudwatch.NewEventRule(ctx, "example", &cloudwatch.EventRuleArgs{
 //				Name:         pulumi.String("capture-ec2-scaling-events"),
 //				Description:  pulumi.String("Capture all EC2 scaling events"),
 //				EventPattern: pulumi.String(json0),
@@ -65,33 +68,70 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			testStream, err := kinesis.NewStream(ctx, "test_stream", &kinesis.StreamArgs{
+//			exampleStream, err := kinesis.NewStream(ctx, "example", &kinesis.StreamArgs{
 //				StreamModeDetails: &kinesis.StreamStreamModeDetailsArgs{
 //					StreamMode: pulumi.String("ON_DEMAND"),
 //				},
-//				Name: pulumi.String("pulumi-kinesis-test"),
+//				Name: pulumi.String("pulumi-kinesis-example"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = cloudwatch.NewEventTarget(ctx, "yada", &cloudwatch.EventTargetArgs{
-//				RunCommandTargets: cloudwatch.EventTargetRunCommandTargetArray{
-//					&cloudwatch.EventTargetRunCommandTargetArgs{
-//						Key: pulumi.String("tag:Name"),
-//						Values: pulumi.StringArray{
-//							pulumi.String("FooBar"),
+//			eventBusInvokeKinesisTrust, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+//				Statements: []iam.GetPolicyDocumentStatement{
+//					{
+//						Principals: []iam.GetPolicyDocumentStatementPrincipal{
+//							{
+//								Type: "Service",
+//								Identifiers: []string{
+//									"events.amazonaws.com",
+//								},
+//							},
 //						},
-//					},
-//					&cloudwatch.EventTargetRunCommandTargetArgs{
-//						Key: pulumi.String("InstanceIds"),
-//						Values: pulumi.StringArray{
-//							pulumi.String("i-162058cd308bffec2"),
+//						Effect: pulumi.StringRef("Allow"),
+//						Actions: []string{
+//							"sts:AssumeRole",
 //						},
 //					},
 //				},
-//				TargetId: pulumi.String("Yada"),
-//				Rule:     console.Name,
-//				Arn:      testStream.Arn,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			eventBusInvokeKinesisRole, err := iam.NewRole(ctx, "event_bus_invoke_kinesis", &iam.RoleArgs{
+//				Name:             pulumi.String("event-bus-invoke-kinesis"),
+//				AssumeRolePolicy: pulumi.String(eventBusInvokeKinesisTrust.Json),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cloudwatch.NewEventTarget(ctx, "example", &cloudwatch.EventTargetArgs{
+//				TargetId: pulumi.String("example-target"),
+//				Rule:     exampleEventRule.Name,
+//				Arn:      exampleStream.Arn,
+//				RoleArn:  eventBusInvokeKinesisRole.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eventBusInvokeKinesis := iam.GetPolicyDocumentOutput(ctx, iam.GetPolicyDocumentOutputArgs{
+//				Statements: iam.GetPolicyDocumentStatementArray{
+//					&iam.GetPolicyDocumentStatementArgs{
+//						Effect: pulumi.String("Allow"),
+//						Actions: pulumi.StringArray{
+//							pulumi.String("kinesis:PutRecord"),
+//							pulumi.String("kinesis:PutRecords"),
+//						},
+//						Resources: pulumi.StringArray{
+//							exampleStream.Arn,
+//						},
+//					},
+//				},
+//			}, nil)
+//			_, err = iam.NewRolePolicy(ctx, "event_bus_invoke_kinesis", &iam.RolePolicyArgs{
+//				Name:   pulumi.String("event-bus-invoke-kinesis"),
+//				Role:   eventBusInvokeKinesisRole.ID(),
+//				Policy: eventBusInvokeKinesis.Json(),
 //			})
 //			if err != nil {
 //				return err

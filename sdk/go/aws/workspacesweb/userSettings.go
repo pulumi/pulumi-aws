@@ -166,25 +166,25 @@ type UserSettings struct {
 
 	// Additional encryption context for the user settings.
 	AdditionalEncryptionContext pulumi.StringMapOutput `pulumi:"additionalEncryptionContext"`
-	// List of web portal ARNs to associate with the user settings.
+	// List of web portal ARNs associated with the user settings.
 	AssociatedPortalArns pulumi.StringArrayOutput `pulumi:"associatedPortalArns"`
 	// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
 	CookieSynchronizationConfiguration UserSettingsCookieSynchronizationConfigurationPtrOutput `pulumi:"cookieSynchronizationConfiguration"`
-	// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	CopyAllowed pulumi.StringOutput `pulumi:"copyAllowed"`
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey pulumi.StringPtrOutput `pulumi:"customerManagedKey"`
-	// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
 	DeepLinkAllowed pulumi.StringOutput `pulumi:"deepLinkAllowed"`
 	// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
 	DisconnectTimeoutInMinutes pulumi.IntPtrOutput `pulumi:"disconnectTimeoutInMinutes"`
-	// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	DownloadAllowed pulumi.StringOutput `pulumi:"downloadAllowed"`
 	// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
 	IdleDisconnectTimeoutInMinutes pulumi.IntPtrOutput `pulumi:"idleDisconnectTimeoutInMinutes"`
-	// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	PasteAllowed pulumi.StringOutput `pulumi:"pasteAllowed"`
-	// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
 	PrintAllowed pulumi.StringOutput `pulumi:"printAllowed"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -194,7 +194,7 @@ type UserSettings struct {
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 	// Configuration of the toolbar. Detailed below.
 	ToolbarConfiguration UserSettingsToolbarConfigurationPtrOutput `pulumi:"toolbarConfiguration"`
-	// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	//
 	// The following arguments are optional:
 	UploadAllowed pulumi.StringOutput `pulumi:"uploadAllowed"`
@@ -255,25 +255,25 @@ func GetUserSettings(ctx *pulumi.Context,
 type userSettingsState struct {
 	// Additional encryption context for the user settings.
 	AdditionalEncryptionContext map[string]string `pulumi:"additionalEncryptionContext"`
-	// List of web portal ARNs to associate with the user settings.
+	// List of web portal ARNs associated with the user settings.
 	AssociatedPortalArns []string `pulumi:"associatedPortalArns"`
 	// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
 	CookieSynchronizationConfiguration *UserSettingsCookieSynchronizationConfiguration `pulumi:"cookieSynchronizationConfiguration"`
-	// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	CopyAllowed *string `pulumi:"copyAllowed"`
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
-	// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
 	DeepLinkAllowed *string `pulumi:"deepLinkAllowed"`
 	// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
 	DisconnectTimeoutInMinutes *int `pulumi:"disconnectTimeoutInMinutes"`
-	// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	DownloadAllowed *string `pulumi:"downloadAllowed"`
 	// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
 	IdleDisconnectTimeoutInMinutes *int `pulumi:"idleDisconnectTimeoutInMinutes"`
-	// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	PasteAllowed *string `pulumi:"pasteAllowed"`
-	// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
 	PrintAllowed *string `pulumi:"printAllowed"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -283,7 +283,7 @@ type userSettingsState struct {
 	TagsAll map[string]string `pulumi:"tagsAll"`
 	// Configuration of the toolbar. Detailed below.
 	ToolbarConfiguration *UserSettingsToolbarConfiguration `pulumi:"toolbarConfiguration"`
-	// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	//
 	// The following arguments are optional:
 	UploadAllowed *string `pulumi:"uploadAllowed"`
@@ -294,25 +294,25 @@ type userSettingsState struct {
 type UserSettingsState struct {
 	// Additional encryption context for the user settings.
 	AdditionalEncryptionContext pulumi.StringMapInput
-	// List of web portal ARNs to associate with the user settings.
+	// List of web portal ARNs associated with the user settings.
 	AssociatedPortalArns pulumi.StringArrayInput
 	// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
 	CookieSynchronizationConfiguration UserSettingsCookieSynchronizationConfigurationPtrInput
-	// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	CopyAllowed pulumi.StringPtrInput
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey pulumi.StringPtrInput
-	// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
 	DeepLinkAllowed pulumi.StringPtrInput
 	// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
 	DisconnectTimeoutInMinutes pulumi.IntPtrInput
-	// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	DownloadAllowed pulumi.StringPtrInput
 	// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
 	IdleDisconnectTimeoutInMinutes pulumi.IntPtrInput
-	// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	PasteAllowed pulumi.StringPtrInput
-	// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
 	PrintAllowed pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -322,7 +322,7 @@ type UserSettingsState struct {
 	TagsAll pulumi.StringMapInput
 	// Configuration of the toolbar. Detailed below.
 	ToolbarConfiguration UserSettingsToolbarConfigurationPtrInput
-	// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	//
 	// The following arguments are optional:
 	UploadAllowed pulumi.StringPtrInput
@@ -345,21 +345,21 @@ type userSettingsArgs struct {
 	AdditionalEncryptionContext map[string]string `pulumi:"additionalEncryptionContext"`
 	// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
 	CookieSynchronizationConfiguration *UserSettingsCookieSynchronizationConfiguration `pulumi:"cookieSynchronizationConfiguration"`
-	// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	CopyAllowed string `pulumi:"copyAllowed"`
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
-	// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
 	DeepLinkAllowed *string `pulumi:"deepLinkAllowed"`
 	// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
 	DisconnectTimeoutInMinutes *int `pulumi:"disconnectTimeoutInMinutes"`
-	// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	DownloadAllowed string `pulumi:"downloadAllowed"`
 	// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
 	IdleDisconnectTimeoutInMinutes *int `pulumi:"idleDisconnectTimeoutInMinutes"`
-	// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	PasteAllowed string `pulumi:"pasteAllowed"`
-	// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
 	PrintAllowed string `pulumi:"printAllowed"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -367,7 +367,7 @@ type userSettingsArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// Configuration of the toolbar. Detailed below.
 	ToolbarConfiguration *UserSettingsToolbarConfiguration `pulumi:"toolbarConfiguration"`
-	// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	//
 	// The following arguments are optional:
 	UploadAllowed string `pulumi:"uploadAllowed"`
@@ -379,21 +379,21 @@ type UserSettingsArgs struct {
 	AdditionalEncryptionContext pulumi.StringMapInput
 	// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
 	CookieSynchronizationConfiguration UserSettingsCookieSynchronizationConfigurationPtrInput
-	// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	CopyAllowed pulumi.StringInput
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey pulumi.StringPtrInput
-	// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
 	DeepLinkAllowed pulumi.StringPtrInput
 	// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
 	DisconnectTimeoutInMinutes pulumi.IntPtrInput
-	// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 	DownloadAllowed pulumi.StringInput
 	// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
 	IdleDisconnectTimeoutInMinutes pulumi.IntPtrInput
-	// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	PasteAllowed pulumi.StringInput
-	// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
 	PrintAllowed pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -401,7 +401,7 @@ type UserSettingsArgs struct {
 	Tags pulumi.StringMapInput
 	// Configuration of the toolbar. Detailed below.
 	ToolbarConfiguration UserSettingsToolbarConfigurationPtrInput
-	// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+	// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 	//
 	// The following arguments are optional:
 	UploadAllowed pulumi.StringInput
@@ -499,7 +499,7 @@ func (o UserSettingsOutput) AdditionalEncryptionContext() pulumi.StringMapOutput
 	return o.ApplyT(func(v *UserSettings) pulumi.StringMapOutput { return v.AdditionalEncryptionContext }).(pulumi.StringMapOutput)
 }
 
-// List of web portal ARNs to associate with the user settings.
+// List of web portal ARNs associated with the user settings.
 func (o UserSettingsOutput) AssociatedPortalArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.StringArrayOutput { return v.AssociatedPortalArns }).(pulumi.StringArrayOutput)
 }
@@ -511,7 +511,7 @@ func (o UserSettingsOutput) CookieSynchronizationConfiguration() UserSettingsCoo
 	}).(UserSettingsCookieSynchronizationConfigurationPtrOutput)
 }
 
-// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 func (o UserSettingsOutput) CopyAllowed() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.StringOutput { return v.CopyAllowed }).(pulumi.StringOutput)
 }
@@ -521,7 +521,7 @@ func (o UserSettingsOutput) CustomerManagedKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.StringPtrOutput { return v.CustomerManagedKey }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
 func (o UserSettingsOutput) DeepLinkAllowed() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.StringOutput { return v.DeepLinkAllowed }).(pulumi.StringOutput)
 }
@@ -531,7 +531,7 @@ func (o UserSettingsOutput) DisconnectTimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.IntPtrOutput { return v.DisconnectTimeoutInMinutes }).(pulumi.IntPtrOutput)
 }
 
-// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
 func (o UserSettingsOutput) DownloadAllowed() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.StringOutput { return v.DownloadAllowed }).(pulumi.StringOutput)
 }
@@ -541,12 +541,12 @@ func (o UserSettingsOutput) IdleDisconnectTimeoutInMinutes() pulumi.IntPtrOutput
 	return o.ApplyT(func(v *UserSettings) pulumi.IntPtrOutput { return v.IdleDisconnectTimeoutInMinutes }).(pulumi.IntPtrOutput)
 }
 
-// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 func (o UserSettingsOutput) PasteAllowed() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.StringOutput { return v.PasteAllowed }).(pulumi.StringOutput)
 }
 
-// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
 func (o UserSettingsOutput) PrintAllowed() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserSettings) pulumi.StringOutput { return v.PrintAllowed }).(pulumi.StringOutput)
 }
@@ -571,7 +571,7 @@ func (o UserSettingsOutput) ToolbarConfiguration() UserSettingsToolbarConfigurat
 	return o.ApplyT(func(v *UserSettings) UserSettingsToolbarConfigurationPtrOutput { return v.ToolbarConfiguration }).(UserSettingsToolbarConfigurationPtrOutput)
 }
 
-// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 //
 // The following arguments are optional:
 func (o UserSettingsOutput) UploadAllowed() pulumi.StringOutput {

@@ -197,7 +197,7 @@ class DirectoryCertificateBasedAuthPropertiesArgs:
 class DirectorySamlPropertiesArgsDict(TypedDict):
     relay_state_parameter_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+    Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -205,7 +205,7 @@ class DirectorySamlPropertiesArgsDict(TypedDict):
     """
     user_access_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The SAML 2.0 identity provider (IdP) user access URL.
+    SAML 2.0 identity provider (IdP) user access URL.
     """
 
 @pulumi.input_type
@@ -215,9 +215,9 @@ class DirectorySamlPropertiesArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  user_access_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] relay_state_parameter_name: The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+        :param pulumi.Input[_builtins.str] relay_state_parameter_name: Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
         :param pulumi.Input[_builtins.str] status: Status of SAML 2.0 authentication. Default `DISABLED`.
-        :param pulumi.Input[_builtins.str] user_access_url: The SAML 2.0 identity provider (IdP) user access URL.
+        :param pulumi.Input[_builtins.str] user_access_url: SAML 2.0 identity provider (IdP) user access URL.
         """
         if relay_state_parameter_name is not None:
             pulumi.set(__self__, "relay_state_parameter_name", relay_state_parameter_name)
@@ -230,7 +230,7 @@ class DirectorySamlPropertiesArgs:
     @pulumi.getter(name="relayStateParameterName")
     def relay_state_parameter_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+        Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
         """
         return pulumi.get(self, "relay_state_parameter_name")
 
@@ -254,7 +254,7 @@ class DirectorySamlPropertiesArgs:
     @pulumi.getter(name="userAccessUrl")
     def user_access_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SAML 2.0 identity provider (IdP) user access URL.
+        SAML 2.0 identity provider (IdP) user access URL.
         """
         return pulumi.get(self, "user_access_url")
 
@@ -379,35 +379,35 @@ class DirectoryWorkspaceAccessPropertiesArgsDict(TypedDict):
     """
     device_type_android: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can use Android devices to access their WorkSpaces.
+    Whether users can use Android devices to access their WorkSpaces.
     """
     device_type_chromeos: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can use Chromebooks to access their WorkSpaces.
+    Whether users can use Chromebooks to access their WorkSpaces.
     """
     device_type_ios: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can use iOS devices to access their WorkSpaces.
+    Whether users can use iOS devices to access their WorkSpaces.
     """
     device_type_linux: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can use Linux clients to access their WorkSpaces.
+    Whether users can use Linux clients to access their WorkSpaces.
     """
     device_type_osx: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can use macOS clients to access their WorkSpaces.
+    Whether users can use macOS clients to access their WorkSpaces.
     """
     device_type_web: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can access their WorkSpaces through a web browser.
+    Whether users can access their WorkSpaces through a web browser.
     """
     device_type_windows: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can use Windows clients to access their WorkSpaces.
+    Whether users can use Windows clients to access their WorkSpaces.
     """
     device_type_zeroclient: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates whether users can use zero client devices to access their WorkSpaces.
+    Whether users can use zero client devices to access their WorkSpaces.
     """
 
 @pulumi.input_type
@@ -424,14 +424,14 @@ class DirectoryWorkspaceAccessPropertiesArgs:
                  device_type_zeroclient: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input['DirectoryWorkspaceAccessPropertiesAccessEndpointConfigArgs'] access_endpoint_config: Configuration for accessing WorkSpaces through VPC endpoints instead of the public internet. Defined below.
-        :param pulumi.Input[_builtins.str] device_type_android: Indicates whether users can use Android devices to access their WorkSpaces.
-        :param pulumi.Input[_builtins.str] device_type_chromeos: Indicates whether users can use Chromebooks to access their WorkSpaces.
-        :param pulumi.Input[_builtins.str] device_type_ios: Indicates whether users can use iOS devices to access their WorkSpaces.
-        :param pulumi.Input[_builtins.str] device_type_linux: Indicates whether users can use Linux clients to access their WorkSpaces.
-        :param pulumi.Input[_builtins.str] device_type_osx: Indicates whether users can use macOS clients to access their WorkSpaces.
-        :param pulumi.Input[_builtins.str] device_type_web: Indicates whether users can access their WorkSpaces through a web browser.
-        :param pulumi.Input[_builtins.str] device_type_windows: Indicates whether users can use Windows clients to access their WorkSpaces.
-        :param pulumi.Input[_builtins.str] device_type_zeroclient: Indicates whether users can use zero client devices to access their WorkSpaces.
+        :param pulumi.Input[_builtins.str] device_type_android: Whether users can use Android devices to access their WorkSpaces.
+        :param pulumi.Input[_builtins.str] device_type_chromeos: Whether users can use Chromebooks to access their WorkSpaces.
+        :param pulumi.Input[_builtins.str] device_type_ios: Whether users can use iOS devices to access their WorkSpaces.
+        :param pulumi.Input[_builtins.str] device_type_linux: Whether users can use Linux clients to access their WorkSpaces.
+        :param pulumi.Input[_builtins.str] device_type_osx: Whether users can use macOS clients to access their WorkSpaces.
+        :param pulumi.Input[_builtins.str] device_type_web: Whether users can access their WorkSpaces through a web browser.
+        :param pulumi.Input[_builtins.str] device_type_windows: Whether users can use Windows clients to access their WorkSpaces.
+        :param pulumi.Input[_builtins.str] device_type_zeroclient: Whether users can use zero client devices to access their WorkSpaces.
         """
         if access_endpoint_config is not None:
             pulumi.set(__self__, "access_endpoint_config", access_endpoint_config)
@@ -468,7 +468,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeAndroid")
     def device_type_android(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can use Android devices to access their WorkSpaces.
+        Whether users can use Android devices to access their WorkSpaces.
         """
         return pulumi.get(self, "device_type_android")
 
@@ -480,7 +480,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeChromeos")
     def device_type_chromeos(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can use Chromebooks to access their WorkSpaces.
+        Whether users can use Chromebooks to access their WorkSpaces.
         """
         return pulumi.get(self, "device_type_chromeos")
 
@@ -492,7 +492,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeIos")
     def device_type_ios(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can use iOS devices to access their WorkSpaces.
+        Whether users can use iOS devices to access their WorkSpaces.
         """
         return pulumi.get(self, "device_type_ios")
 
@@ -504,7 +504,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeLinux")
     def device_type_linux(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can use Linux clients to access their WorkSpaces.
+        Whether users can use Linux clients to access their WorkSpaces.
         """
         return pulumi.get(self, "device_type_linux")
 
@@ -516,7 +516,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeOsx")
     def device_type_osx(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can use macOS clients to access their WorkSpaces.
+        Whether users can use macOS clients to access their WorkSpaces.
         """
         return pulumi.get(self, "device_type_osx")
 
@@ -528,7 +528,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeWeb")
     def device_type_web(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can access their WorkSpaces through a web browser.
+        Whether users can access their WorkSpaces through a web browser.
         """
         return pulumi.get(self, "device_type_web")
 
@@ -540,7 +540,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeWindows")
     def device_type_windows(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can use Windows clients to access their WorkSpaces.
+        Whether users can use Windows clients to access their WorkSpaces.
         """
         return pulumi.get(self, "device_type_windows")
 
@@ -552,7 +552,7 @@ class DirectoryWorkspaceAccessPropertiesArgs:
     @pulumi.getter(name="deviceTypeZeroclient")
     def device_type_zeroclient(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether users can use zero client devices to access their WorkSpaces.
+        Whether users can use zero client devices to access their WorkSpaces.
         """
         return pulumi.get(self, "device_type_zeroclient")
 
@@ -659,23 +659,23 @@ class DirectoryWorkspaceAccessPropertiesAccessEndpointConfigAccessEndpointArgs:
 class DirectoryWorkspaceCreationPropertiesArgsDict(TypedDict):
     custom_security_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+    Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
     """
     default_ou: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+    Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
     """
     enable_internet_access: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Indicates whether internet access is enabled for your WorkSpaces.
+    Whether internet access is enabled for your WorkSpaces.
     """
     enable_maintenance_mode: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
+    Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
     """
     user_enabled_as_local_administrator: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
+    Whether users are local administrators of their WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
     """
 
 @pulumi.input_type
@@ -687,11 +687,11 @@ class DirectoryWorkspaceCreationPropertiesArgs:
                  enable_maintenance_mode: pulumi.Input[Optional[_builtins.bool]] = None,
                  user_enabled_as_local_administrator: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] custom_security_group_id: The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
-        :param pulumi.Input[_builtins.str] default_ou: The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
-        :param pulumi.Input[_builtins.bool] enable_internet_access: Indicates whether internet access is enabled for your WorkSpaces.
-        :param pulumi.Input[_builtins.bool] enable_maintenance_mode: Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
-        :param pulumi.Input[_builtins.bool] user_enabled_as_local_administrator: Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
+        :param pulumi.Input[_builtins.str] custom_security_group_id: Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+        :param pulumi.Input[_builtins.str] default_ou: Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+        :param pulumi.Input[_builtins.bool] enable_internet_access: Whether internet access is enabled for your WorkSpaces.
+        :param pulumi.Input[_builtins.bool] enable_maintenance_mode: Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
+        :param pulumi.Input[_builtins.bool] user_enabled_as_local_administrator: Whether users are local administrators of their WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
         """
         if custom_security_group_id is not None:
             pulumi.set(__self__, "custom_security_group_id", custom_security_group_id)
@@ -708,7 +708,7 @@ class DirectoryWorkspaceCreationPropertiesArgs:
     @pulumi.getter(name="customSecurityGroupId")
     def custom_security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+        Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
         """
         return pulumi.get(self, "custom_security_group_id")
 
@@ -720,7 +720,7 @@ class DirectoryWorkspaceCreationPropertiesArgs:
     @pulumi.getter(name="defaultOu")
     def default_ou(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+        Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
         """
         return pulumi.get(self, "default_ou")
 
@@ -732,7 +732,7 @@ class DirectoryWorkspaceCreationPropertiesArgs:
     @pulumi.getter(name="enableInternetAccess")
     def enable_internet_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether internet access is enabled for your WorkSpaces.
+        Whether internet access is enabled for your WorkSpaces.
         """
         return pulumi.get(self, "enable_internet_access")
 
@@ -744,7 +744,7 @@ class DirectoryWorkspaceCreationPropertiesArgs:
     @pulumi.getter(name="enableMaintenanceMode")
     def enable_maintenance_mode(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
+        Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
         """
         return pulumi.get(self, "enable_maintenance_mode")
 
@@ -756,7 +756,7 @@ class DirectoryWorkspaceCreationPropertiesArgs:
     @pulumi.getter(name="userEnabledAsLocalAdministrator")
     def user_enabled_as_local_administrator(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
+        Whether users are local administrators of their WorkSpaces. Valid only if `workspace_type` is set to `PERSONAL`.
         """
         return pulumi.get(self, "user_enabled_as_local_administrator")
 
@@ -768,11 +768,11 @@ class DirectoryWorkspaceCreationPropertiesArgs:
 class IpGroupRuleArgsDict(TypedDict):
     source: pulumi.Input[_builtins.str]
     """
-    The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+    IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
     """
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The description of the IP group.
+    Description of the IP rule.
     """
 
 @pulumi.input_type
@@ -781,8 +781,8 @@ class IpGroupRuleArgs:
                  source: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] source: The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
-        :param pulumi.Input[_builtins.str] description: The description of the IP group.
+        :param pulumi.Input[_builtins.str] source: IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
+        :param pulumi.Input[_builtins.str] description: Description of the IP rule.
         """
         pulumi.set(__self__, "source", source)
         if description is not None:
@@ -792,7 +792,7 @@ class IpGroupRuleArgs:
     @pulumi.getter
     def source(self) -> pulumi.Input[_builtins.str]:
         """
-        The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+        IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
         """
         return pulumi.get(self, "source")
 
@@ -804,7 +804,7 @@ class IpGroupRuleArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the IP group.
+        Description of the IP rule.
         """
         return pulumi.get(self, "description")
 
@@ -1111,23 +1111,23 @@ class PoolTimeoutsArgs:
 class WorkspaceWorkspacePropertiesArgsDict(TypedDict):
     compute_type_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+    Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
     """
     root_volume_size_gib: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The size of the root volume.
+    Size of the root volume.
     """
     running_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+    Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
     """
     running_mode_auto_stop_timeout_in_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+    Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
     """
     user_volume_size_gib: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The size of the user storage.
+    Size of the user storage.
     """
 
 @pulumi.input_type
@@ -1139,11 +1139,11 @@ class WorkspaceWorkspacePropertiesArgs:
                  running_mode_auto_stop_timeout_in_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  user_volume_size_gib: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] compute_type_name: The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
-        :param pulumi.Input[_builtins.int] root_volume_size_gib: The size of the root volume.
-        :param pulumi.Input[_builtins.str] running_mode: The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
-        :param pulumi.Input[_builtins.int] running_mode_auto_stop_timeout_in_minutes: The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
-        :param pulumi.Input[_builtins.int] user_volume_size_gib: The size of the user storage.
+        :param pulumi.Input[_builtins.str] compute_type_name: Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+        :param pulumi.Input[_builtins.int] root_volume_size_gib: Size of the root volume.
+        :param pulumi.Input[_builtins.str] running_mode: Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+        :param pulumi.Input[_builtins.int] running_mode_auto_stop_timeout_in_minutes: Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+        :param pulumi.Input[_builtins.int] user_volume_size_gib: Size of the user storage.
         """
         if compute_type_name is not None:
             pulumi.set(__self__, "compute_type_name", compute_type_name)
@@ -1160,7 +1160,7 @@ class WorkspaceWorkspacePropertiesArgs:
     @pulumi.getter(name="computeTypeName")
     def compute_type_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+        Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
         """
         return pulumi.get(self, "compute_type_name")
 
@@ -1172,7 +1172,7 @@ class WorkspaceWorkspacePropertiesArgs:
     @pulumi.getter(name="rootVolumeSizeGib")
     def root_volume_size_gib(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The size of the root volume.
+        Size of the root volume.
         """
         return pulumi.get(self, "root_volume_size_gib")
 
@@ -1184,7 +1184,7 @@ class WorkspaceWorkspacePropertiesArgs:
     @pulumi.getter(name="runningMode")
     def running_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+        Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
         """
         return pulumi.get(self, "running_mode")
 
@@ -1196,7 +1196,7 @@ class WorkspaceWorkspacePropertiesArgs:
     @pulumi.getter(name="runningModeAutoStopTimeoutInMinutes")
     def running_mode_auto_stop_timeout_in_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+        Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
         """
         return pulumi.get(self, "running_mode_auto_stop_timeout_in_minutes")
 
@@ -1208,7 +1208,7 @@ class WorkspaceWorkspacePropertiesArgs:
     @pulumi.getter(name="userVolumeSizeGib")
     def user_volume_size_gib(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The size of the user storage.
+        Size of the user storage.
         """
         return pulumi.get(self, "user_volume_size_gib")
 

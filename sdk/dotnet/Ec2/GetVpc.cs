@@ -343,6 +343,10 @@ namespace Pulumi.Aws.Ec2
         /// </summary>
         public readonly string MainRouteTableId;
         /// <summary>
+        /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetVpcNetworkFirewallAssociationResult> NetworkFirewallAssociations;
+        /// <summary>
         /// ID of the AWS account that owns the VPC.
         /// </summary>
         public readonly string OwnerId;
@@ -385,6 +389,8 @@ namespace Pulumi.Aws.Ec2
 
             string mainRouteTableId,
 
+            ImmutableArray<Outputs.GetVpcNetworkFirewallAssociationResult> networkFirewallAssociations,
+
             string ownerId,
 
             string region,
@@ -408,6 +414,7 @@ namespace Pulumi.Aws.Ec2
             Ipv6CidrBlock = ipv6CidrBlock;
             Ipv6CidrBlockAssociations = ipv6CidrBlockAssociations;
             MainRouteTableId = mainRouteTableId;
+            NetworkFirewallAssociations = networkFirewallAssociations;
             OwnerId = ownerId;
             Region = region;
             State = state;

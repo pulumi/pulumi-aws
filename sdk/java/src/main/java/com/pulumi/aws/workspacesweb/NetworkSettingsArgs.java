@@ -49,14 +49,14 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+     * Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
      * 
      */
     @Import(name="subnetIds", required=true)
     private Output<List<String>> subnetIds;
 
     /**
-     * @return The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+     * @return Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
      * 
      */
     public Output<List<String>> subnetIds() {
@@ -79,7 +79,7 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The VPC that streaming instances will connect to.
+     * VPC that streaming instances will connect to.
      * 
      * The following arguments are optional:
      * 
@@ -88,7 +88,7 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
     private Output<String> vpcId;
 
     /**
-     * @return The VPC that streaming instances will connect to.
+     * @return VPC that streaming instances will connect to.
      * 
      * The following arguments are optional:
      * 
@@ -178,7 +178,7 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param subnetIds The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+         * @param subnetIds Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param subnetIds The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+         * @param subnetIds Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param subnetIds The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+         * @param subnetIds Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param vpcId The VPC that streaming instances will connect to.
+         * @param vpcId VPC that streaming instances will connect to.
          * 
          * The following arguments are optional:
          * 
@@ -243,7 +243,7 @@ public final class NetworkSettingsArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param vpcId The VPC that streaming instances will connect to.
+         * @param vpcId VPC that streaming instances will connect to.
          * 
          * The following arguments are optional:
          * 

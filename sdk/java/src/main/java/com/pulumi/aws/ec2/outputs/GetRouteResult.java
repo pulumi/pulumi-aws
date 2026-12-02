@@ -3,9 +3,11 @@
 
 package com.pulumi.aws.ec2.outputs;
 
+import com.pulumi.aws.ec2.outputs.GetRouteIgwFirewall;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -22,6 +24,11 @@ public final class GetRouteResult {
      * 
      */
     private String id;
+    /**
+     * @return Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
+     * 
+     */
+    private List<GetRouteIgwFirewall> igwFirewalls;
     private String instanceId;
     private String localGatewayId;
     private String natGatewayId;
@@ -60,6 +67,13 @@ public final class GetRouteResult {
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
+     * 
+     */
+    public List<GetRouteIgwFirewall> igwFirewalls() {
+        return this.igwFirewalls;
     }
     public String instanceId() {
         return this.instanceId;
@@ -106,6 +120,7 @@ public final class GetRouteResult {
         private String egressOnlyGatewayId;
         private String gatewayId;
         private String id;
+        private List<GetRouteIgwFirewall> igwFirewalls;
         private String instanceId;
         private String localGatewayId;
         private String natGatewayId;
@@ -126,6 +141,7 @@ public final class GetRouteResult {
     	      this.egressOnlyGatewayId = defaults.egressOnlyGatewayId;
     	      this.gatewayId = defaults.gatewayId;
     	      this.id = defaults.id;
+    	      this.igwFirewalls = defaults.igwFirewalls;
     	      this.instanceId = defaults.instanceId;
     	      this.localGatewayId = defaults.localGatewayId;
     	      this.natGatewayId = defaults.natGatewayId;
@@ -200,6 +216,17 @@ public final class GetRouteResult {
             }
             this.id = id;
             return this;
+        }
+        @CustomType.Setter
+        public Builder igwFirewalls(List<GetRouteIgwFirewall> igwFirewalls) {
+            if (igwFirewalls == null) {
+              throw new MissingRequiredPropertyException("GetRouteResult", "igwFirewalls");
+            }
+            this.igwFirewalls = igwFirewalls;
+            return this;
+        }
+        public Builder igwFirewalls(GetRouteIgwFirewall... igwFirewalls) {
+            return igwFirewalls(List.of(igwFirewalls));
         }
         @CustomType.Setter
         public Builder instanceId(String instanceId) {
@@ -283,6 +310,7 @@ public final class GetRouteResult {
             _resultValue.egressOnlyGatewayId = egressOnlyGatewayId;
             _resultValue.gatewayId = gatewayId;
             _resultValue.id = id;
+            _resultValue.igwFirewalls = igwFirewalls;
             _resultValue.instanceId = instanceId;
             _resultValue.localGatewayId = localGatewayId;
             _resultValue.natGatewayId = natGatewayId;

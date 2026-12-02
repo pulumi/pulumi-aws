@@ -135,14 +135,14 @@ public class TrustStore extends com.pulumi.resources.CustomResource {
         return this.associatedPortalArns;
     }
     /**
-     * Set of certificates to include in the trust store. See Certificate below.
+     * Set of certificates to include in the trust store. See `certificate` Block below.
      * 
      */
     @Export(name="certificates", refs={List.class,TrustStoreCertificate.class}, tree="[0,1]")
     private Output</* @Nullable */ List<TrustStoreCertificate>> certificates;
 
     /**
-     * @return Set of certificates to include in the trust store. See Certificate below.
+     * @return Set of certificates to include in the trust store. See `certificate` Block below.
      * 
      */
     public Output<Optional<List<TrustStoreCertificate>>> certificates() {

@@ -15,6 +15,8 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Basic Usage
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aws from "@pulumi/aws";
@@ -23,6 +25,64 @@ import * as utilities from "../utilities";
  *     transitGatewayAttachmentId: exampleAwsEc2TransitGatewayVpcAttachment.id,
  *     tags: {
  *         Name: "Example cross-account attachment",
+ *     },
+ * });
+ * ```
+ *
+ * ### Cross-Account Usage
+ *
+ * This example creates a Transit Gateway in one AWS account (the accepter), shares it with a second AWS account (the VPC owner) using Resource Access Manager (RAM), attaches a VPC in the second account to the Transit Gateway, and accepts the attachment in the first account.
+ *
+ * > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). For accounts outside the Organization, set `allowExternalPrincipals = true` on the `aws.ram.ResourceShare`, accept the RAM invitation in the VPC owner's account with the `aws.ram.ResourceShareAccepter` resource, and add the accepter to the attachment's `dependsOn`.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const vpcOwner = aws.getCallerIdentity({});
+ * const available = aws.getAvailabilityZones({
+ *     state: "available",
+ * });
+ * // Accepter's side: create and share the Transit Gateway.
+ * const example = new aws.ec2transitgateway.TransitGateway("example", {tags: {
+ *     Name: "example",
+ * }});
+ * const exampleResourceShare = new aws.ram.ResourceShare("example", {name: "example"});
+ * const exampleResourceAssociation = new aws.ram.ResourceAssociation("example", {
+ *     resourceArn: example.arn,
+ *     resourceShareArn: exampleResourceShare.arn,
+ * });
+ * const examplePrincipalAssociation = new aws.ram.PrincipalAssociation("example", {
+ *     principal: vpcOwner.then(vpcOwner => vpcOwner.accountId),
+ *     resourceShareArn: exampleResourceShare.arn,
+ * });
+ * // VPC owner's side: create the VPC and the attachment.
+ * const exampleVpc = new aws.ec2.Vpc("example", {cidrBlock: "10.0.0.0/16"});
+ * const exampleSubnet = new aws.ec2.Subnet("example", {
+ *     availabilityZone: available.then(available => available.names?.[0]),
+ *     cidrBlock: "10.0.0.0/24",
+ *     vpcId: exampleVpc.id,
+ * });
+ * const exampleVpcAttachment = new aws.ec2transitgateway.VpcAttachment("example", {
+ *     subnetIds: [exampleSubnet.id],
+ *     transitGatewayId: example.id,
+ *     vpcId: exampleVpc.id,
+ *     tags: {
+ *         Name: "example",
+ *         Side: "Creator",
+ *     },
+ * }, {
+ *     dependsOn: [
+ *         examplePrincipalAssociation,
+ *         exampleResourceAssociation,
+ *     ],
+ * });
+ * // Accepter's side: accept the attachment.
+ * const exampleVpcAttachmentAccepter = new aws.ec2transitgateway.VpcAttachmentAccepter("example", {
+ *     transitGatewayAttachmentId: exampleVpcAttachment.id,
+ *     tags: {
+ *         Name: "example",
+ *         Side: "Accepter",
  *     },
  * });
  * ```

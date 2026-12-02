@@ -102,14 +102,14 @@ public class SizeConstraintSet extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     @Export(name="sizeConstraints", refs={List.class,SizeConstraintSetSizeConstraint.class}, tree="[0,1]")
     private Output</* @Nullable */ List<SizeConstraintSetSizeConstraint>> sizeConstraints;
 
     /**
-     * @return Parts of web requests that you want to inspect the size of.
+     * @return Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     public Output<Optional<List<SizeConstraintSetSizeConstraint>>> sizeConstraints() {

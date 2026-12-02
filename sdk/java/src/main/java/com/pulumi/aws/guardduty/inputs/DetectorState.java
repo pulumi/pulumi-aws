@@ -51,20 +51,22 @@ public final class DetectorState extends com.pulumi.resources.ResourceArgs {
     /**
      * Data sources to enable for the detector. See `datasources` below for more details. [Deprecated](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-feature-object-api-changes-march2023.html) in favor of `aws.guardduty.DetectorFeature` resources.
      * 
-     * @deprecated datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
+     * @deprecated
+     * datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead. */
     @Import(name="datasources")
     private @Nullable Output<DetectorDatasourcesArgs> datasources;
 
     /**
      * @return Data sources to enable for the detector. See `datasources` below for more details. [Deprecated](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-feature-object-api-changes-march2023.html) in favor of `aws.guardduty.DetectorFeature` resources.
      * 
-     * @deprecated datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
+     * @deprecated
+     * datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead. */
     public Optional<Output<DetectorDatasourcesArgs>> datasources() {
         return Optional.ofNullable(this.datasources);
     }
@@ -222,10 +224,11 @@ public final class DetectorState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
+         * @deprecated
+         * datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead. */
         public Builder datasources(@Nullable Output<DetectorDatasourcesArgs> datasources) {
             $.datasources = datasources;
             return this;
@@ -236,10 +239,11 @@ public final class DetectorState extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
+         * @deprecated
+         * datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* datasources is deprecated. Use aws.guardduty.DetectorFeature resources instead. */
         public Builder datasources(DetectorDatasourcesArgs datasources) {
             return datasources(Output.of(datasources));
         }

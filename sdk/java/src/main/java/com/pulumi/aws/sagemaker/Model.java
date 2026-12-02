@@ -90,6 +90,123 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Model Artifacts in Amazon S3
+ * 
+ * This example uses a custom inference image from Amazon ECR and model artifacts uploaded to Amazon S3. The inference image must be pushed to the repository before the model is created, and the execution role must be able to pull the image and read the model artifacts.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.s3.Bucket;
+ * import com.pulumi.aws.s3.BucketArgs;
+ * import com.pulumi.aws.s3.BucketObjectv2;
+ * import com.pulumi.aws.s3.BucketObjectv2Args;
+ * import com.pulumi.aws.ecr.Repository;
+ * import com.pulumi.aws.ecr.RepositoryArgs;
+ * import com.pulumi.aws.iam.IamFunctions;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+ * import com.pulumi.aws.iam.Role;
+ * import com.pulumi.aws.iam.RoleArgs;
+ * import com.pulumi.aws.iam.RolePolicy;
+ * import com.pulumi.aws.iam.RolePolicyArgs;
+ * import com.pulumi.aws.sagemaker.Model;
+ * import com.pulumi.aws.sagemaker.ModelArgs;
+ * import com.pulumi.aws.sagemaker.inputs.ModelPrimaryContainerArgs;
+ * import com.pulumi.asset.FileAsset;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleBucket = new Bucket("exampleBucket", BucketArgs.builder()
+ *             .bucket("example")
+ *             .build());
+ * 
+ *         var exampleBucketObjectv2 = new BucketObjectv2("exampleBucketObjectv2", BucketObjectv2Args.builder()
+ *             .bucket(exampleBucket.bucket())
+ *             .key("model.tar.gz")
+ *             .source(new FileAsset("model.tar.gz"))
+ *             .build());
+ * 
+ *         var exampleRepository = new Repository("exampleRepository", RepositoryArgs.builder()
+ *             .name("example")
+ *             .build());
+ * 
+ *         final var assumeRole = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+ *                     .type("Service")
+ *                     .identifiers("sagemaker.amazonaws.com")
+ *                     .build())
+ *                 .actions("sts:AssumeRole")
+ *                 .build())
+ *             .build());
+ * 
+ *         var exampleRole = new Role("exampleRole", RoleArgs.builder()
+ *             .name("example-sagemaker-model")
+ *             .assumeRolePolicy(assumeRole.json())
+ *             .build());
+ * 
+ *         final var example = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(            
+ *                 GetPolicyDocumentStatementArgs.builder()
+ *                     .actions("s3:GetObject")
+ *                     .resources(exampleBucket.arn().applyValue(_arn -> String.format("%s/*", _arn)))
+ *                     .build(),
+ *                 GetPolicyDocumentStatementArgs.builder()
+ *                     .actions("ecr:GetAuthorizationToken")
+ *                     .resources("*")
+ *                     .build(),
+ *                 GetPolicyDocumentStatementArgs.builder()
+ *                     .actions(                    
+ *                         "ecr:BatchCheckLayerAvailability",
+ *                         "ecr:BatchGetImage",
+ *                         "ecr:GetDownloadUrlForLayer")
+ *                     .resources(exampleRepository.arn())
+ *                     .build())
+ *             .build());
+ * 
+ *         var exampleRolePolicy = new RolePolicy("exampleRolePolicy", RolePolicyArgs.builder()
+ *             .name("example-sagemaker-model")
+ *             .role(exampleRole.id())
+ *             .policy(example.applyValue(_example -> _example.json()))
+ *             .build());
+ * 
+ *         var exampleModel = new Model("exampleModel", ModelArgs.builder()
+ *             .primaryContainer(ModelPrimaryContainerArgs.builder()
+ *                 .image(exampleRepository.repositoryUrl().applyValue(_repositoryUrl -> String.format("%s:latest", _repositoryUrl)))
+ *                 .modelDataUrl(Output.tuple(exampleBucketObjectv2.bucket(), exampleBucketObjectv2.key()).applyValue(values -> {
+ *                     var bucket = values.t1;
+ *                     var key = values.t2;
+ *                     return String.format("s3://%s/%s", bucket,key);
+ *                 }))
+ *                 .build())
+ *             .name("example")
+ *             .executionRoleArn(exampleRole.arn())
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(exampleRolePolicy)
+ *                 .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Using `pulumi import`, import models using the `name`. For example:

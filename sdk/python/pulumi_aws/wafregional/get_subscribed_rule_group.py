@@ -107,8 +107,6 @@ def get_subscribed_rule_group(metric_name: Optional[_builtins.str] = None,
 
 
     :param _builtins.str metric_name: Name of the WAF rule group.
-           
-           At least one of `name` or `metric_name` must be configured.
     :param _builtins.str name: Name of the WAF rule group.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     """
@@ -155,8 +153,6 @@ def get_subscribed_rule_group_output(metric_name: pulumi.Input[Optional[Optional
 
 
     :param _builtins.str metric_name: Name of the WAF rule group.
-           
-           At least one of `name` or `metric_name` must be configured.
     :param _builtins.str name: Name of the WAF rule group.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     """

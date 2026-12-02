@@ -44,13 +44,13 @@ namespace Pulumi.Aws.Workspaces
     public partial class ConnectionAlias : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+        /// Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the Amazon Web Services account that owns the connection alias.
+        /// Identifier of the Amazon Web Services account that owns the connection alias.
         /// </summary>
         [Output("ownerAccountId")]
         public Output<string> OwnerAccountId { get; private set; } = null!;
@@ -62,19 +62,19 @@ namespace Pulumi.Aws.Workspaces
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The current state of the connection alias.
+        /// Current state of the connection alias.
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.Aws.Workspaces
     public sealed class ConnectionAliasArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+        /// Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
         /// </summary>
         [Input("connectionString", required: true)]
         public Input<string> ConnectionString { get; set; } = null!;
@@ -144,7 +144,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -164,13 +164,13 @@ namespace Pulumi.Aws.Workspaces
     public sealed class ConnectionAliasState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+        /// Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
 
         /// <summary>
-        /// The identifier of the Amazon Web Services account that owns the connection alias.
+        /// Identifier of the Amazon Web Services account that owns the connection alias.
         /// </summary>
         [Input("ownerAccountId")]
         public Input<string>? OwnerAccountId { get; set; }
@@ -182,7 +182,7 @@ namespace Pulumi.Aws.Workspaces
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The current state of the connection alias.
+        /// Current state of the connection alias.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
@@ -191,7 +191,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -203,7 +203,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

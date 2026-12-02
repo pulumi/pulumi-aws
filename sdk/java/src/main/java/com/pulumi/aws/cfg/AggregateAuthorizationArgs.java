@@ -50,20 +50,22 @@ public final class AggregateAuthorizationArgs extends com.pulumi.resources.Resou
     /**
      * The region authorized to collect aggregated data. Use `authorizedAwsRegion` instead. Exactly one of `authorizedAwsRegion` or `region` is required.
      * 
-     * @deprecated region is deprecated. Use authorizedAwsRegion instead.
+     * @deprecated
+     * region is deprecated. Use authorizedAwsRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use authorizedAwsRegion instead. */
     @Import(name="region")
     private @Nullable Output<String> region;
 
     /**
      * @return The region authorized to collect aggregated data. Use `authorizedAwsRegion` instead. Exactly one of `authorizedAwsRegion` or `region` is required.
      * 
-     * @deprecated region is deprecated. Use authorizedAwsRegion instead.
+     * @deprecated
+     * region is deprecated. Use authorizedAwsRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use authorizedAwsRegion instead. */
     public Optional<Output<String>> region() {
         return Optional.ofNullable(this.region);
     }
@@ -157,10 +159,11 @@ public final class AggregateAuthorizationArgs extends com.pulumi.resources.Resou
          * 
          * @return builder
          * 
-         * @deprecated region is deprecated. Use authorizedAwsRegion instead.
+         * @deprecated
+         * region is deprecated. Use authorizedAwsRegion instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* region is deprecated. Use authorizedAwsRegion instead. */
         public Builder region(@Nullable Output<String> region) {
             $.region = region;
             return this;
@@ -171,10 +174,11 @@ public final class AggregateAuthorizationArgs extends com.pulumi.resources.Resou
          * 
          * @return builder
          * 
-         * @deprecated region is deprecated. Use authorizedAwsRegion instead.
+         * @deprecated
+         * region is deprecated. Use authorizedAwsRegion instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* region is deprecated. Use authorizedAwsRegion instead. */
         public Builder region(String region) {
             return region(Output.of(region));
         }

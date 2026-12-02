@@ -13,7 +13,7 @@ namespace Pulumi.Aws.Bedrock.Inputs
     public sealed class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// OAuth2 authorization server metadata resolved by the service. See `AuthorizationServerMetadata` Block below.
+        /// OAuth2 authorization server metadata resolved by the service. See `AuthorizationServerMetadata` Block above.
         /// </summary>
         [Input("authorizationServerMetadata")]
         public Input<Inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataGetArgs>? AuthorizationServerMetadata { get; set; }

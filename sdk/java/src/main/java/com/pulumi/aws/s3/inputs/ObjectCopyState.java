@@ -8,6 +8,7 @@ import com.pulumi.aws.s3.inputs.ObjectCopyOverrideProviderArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -546,6 +547,51 @@ public final class ObjectCopyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+     * 
+     */
+    @Import(name="objectLockEventHold")
+    private @Nullable Output<String> objectLockEventHold;
+
+    /**
+     * @return [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+     * 
+     */
+    public Optional<Output<String>> objectLockEventHold() {
+        return Optional.ofNullable(this.objectLockEventHold);
+    }
+
+    /**
+     * Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     * 
+     */
+    @Import(name="objectLockEventHoldDurationDays")
+    private @Nullable Output<Integer> objectLockEventHoldDurationDays;
+
+    /**
+     * @return Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     * 
+     */
+    public Optional<Output<Integer>> objectLockEventHoldDurationDays() {
+        return Optional.ofNullable(this.objectLockEventHoldDurationDays);
+    }
+
+    /**
+     * Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     * 
+     */
+    @Import(name="objectLockEventHoldDurationYears")
+    private @Nullable Output<Integer> objectLockEventHoldDurationYears;
+
+    /**
+     * @return Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     * 
+     */
+    public Optional<Output<Integer>> objectLockEventHoldDurationYears() {
+        return Optional.ofNullable(this.objectLockEventHoldDurationYears);
+    }
+
+    /**
      * [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
      * 
      */
@@ -814,12 +860,16 @@ public final class ObjectCopyState extends com.pulumi.resources.ResourceArgs {
     /**
      * Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
      * 
+     * &gt; **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
+     * 
      */
     @Import(name="websiteRedirect")
     private @Nullable Output<String> websiteRedirect;
 
     /**
      * @return Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+     * 
+     * &gt; **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
      * 
      */
     public Optional<Output<String>> websiteRedirect() {
@@ -864,6 +914,9 @@ public final class ObjectCopyState extends com.pulumi.resources.ResourceArgs {
         this.lastModified = $.lastModified;
         this.metadata = $.metadata;
         this.metadataDirective = $.metadataDirective;
+        this.objectLockEventHold = $.objectLockEventHold;
+        this.objectLockEventHoldDurationDays = $.objectLockEventHoldDurationDays;
+        this.objectLockEventHoldDurationYears = $.objectLockEventHoldDurationYears;
         this.objectLockLegalHoldStatus = $.objectLockLegalHoldStatus;
         this.objectLockMode = $.objectLockMode;
         this.objectLockRetainUntilDate = $.objectLockRetainUntilDate;
@@ -1649,6 +1702,69 @@ public final class ObjectCopyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param objectLockEventHold [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder objectLockEventHold(@Nullable Output<String> objectLockEventHold) {
+            $.objectLockEventHold = objectLockEventHold;
+            return this;
+        }
+
+        /**
+         * @param objectLockEventHold [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder objectLockEventHold(String objectLockEventHold) {
+            return objectLockEventHold(Output.of(objectLockEventHold));
+        }
+
+        /**
+         * @param objectLockEventHoldDurationDays Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder objectLockEventHoldDurationDays(@Nullable Output<Integer> objectLockEventHoldDurationDays) {
+            $.objectLockEventHoldDurationDays = objectLockEventHoldDurationDays;
+            return this;
+        }
+
+        /**
+         * @param objectLockEventHoldDurationDays Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder objectLockEventHoldDurationDays(Integer objectLockEventHoldDurationDays) {
+            return objectLockEventHoldDurationDays(Output.of(objectLockEventHoldDurationDays));
+        }
+
+        /**
+         * @param objectLockEventHoldDurationYears Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder objectLockEventHoldDurationYears(@Nullable Output<Integer> objectLockEventHoldDurationYears) {
+            $.objectLockEventHoldDurationYears = objectLockEventHoldDurationYears;
+            return this;
+        }
+
+        /**
+         * @param objectLockEventHoldDurationYears Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder objectLockEventHoldDurationYears(Integer objectLockEventHoldDurationYears) {
+            return objectLockEventHoldDurationYears(Output.of(objectLockEventHoldDurationYears));
+        }
+
+        /**
          * @param objectLockLegalHoldStatus [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
          * 
          * @return builder
@@ -2021,6 +2137,8 @@ public final class ObjectCopyState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param websiteRedirect Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
          * 
+         * &gt; **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
+         * 
          * @return builder
          * 
          */
@@ -2031,6 +2149,8 @@ public final class ObjectCopyState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param websiteRedirect Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+         * 
+         * &gt; **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
          * 
          * @return builder
          * 

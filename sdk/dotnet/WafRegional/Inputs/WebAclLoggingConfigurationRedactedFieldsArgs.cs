@@ -16,7 +16,7 @@ namespace Pulumi.Aws.WafRegional.Inputs
         private InputList<Inputs.WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs>? _fieldToMatches;
 
         /// <summary>
-        /// Set of configuration blocks for fields to redact. Detailed below.
+        /// Set of configuration blocks for fields to redact. See `FieldToMatch` Block below for details.
         /// </summary>
         public InputList<Inputs.WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs> FieldToMatches
         {

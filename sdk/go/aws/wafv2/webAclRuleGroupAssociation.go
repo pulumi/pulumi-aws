@@ -411,7 +411,7 @@ type WebAclRuleGroupAssociation struct {
 	// Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
 	RuleName pulumi.StringOutput                         `pulumi:"ruleName"`
 	Timeouts WebAclRuleGroupAssociationTimeoutsPtrOutput `pulumi:"timeouts"`
-	// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+	// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
 	VisibilityConfig WebAclRuleGroupAssociationVisibilityConfigPtrOutput `pulumi:"visibilityConfig"`
 	// ARN of the Web ACL to associate the Rule Group with.
 	//
@@ -471,7 +471,7 @@ type webAclRuleGroupAssociationState struct {
 	// Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
 	RuleName *string                             `pulumi:"ruleName"`
 	Timeouts *WebAclRuleGroupAssociationTimeouts `pulumi:"timeouts"`
-	// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+	// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
 	VisibilityConfig *WebAclRuleGroupAssociationVisibilityConfig `pulumi:"visibilityConfig"`
 	// ARN of the Web ACL to associate the Rule Group with.
 	//
@@ -493,7 +493,7 @@ type WebAclRuleGroupAssociationState struct {
 	// Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
 	RuleName pulumi.StringPtrInput
 	Timeouts WebAclRuleGroupAssociationTimeoutsPtrInput
-	// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+	// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
 	VisibilityConfig WebAclRuleGroupAssociationVisibilityConfigPtrInput
 	// ARN of the Web ACL to associate the Rule Group with.
 	//
@@ -525,7 +525,7 @@ type webAclRuleGroupAssociationArgs struct {
 	// Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
 	RuleName string                              `pulumi:"ruleName"`
 	Timeouts *WebAclRuleGroupAssociationTimeouts `pulumi:"timeouts"`
-	// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+	// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
 	VisibilityConfig *WebAclRuleGroupAssociationVisibilityConfig `pulumi:"visibilityConfig"`
 	// ARN of the Web ACL to associate the Rule Group with.
 	//
@@ -548,7 +548,7 @@ type WebAclRuleGroupAssociationArgs struct {
 	// Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
 	RuleName pulumi.StringInput
 	Timeouts WebAclRuleGroupAssociationTimeoutsPtrInput
-	// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+	// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
 	VisibilityConfig WebAclRuleGroupAssociationVisibilityConfigPtrInput
 	// ARN of the Web ACL to associate the Rule Group with.
 	//
@@ -681,7 +681,7 @@ func (o WebAclRuleGroupAssociationOutput) Timeouts() WebAclRuleGroupAssociationT
 	return o.ApplyT(func(v *WebAclRuleGroupAssociation) WebAclRuleGroupAssociationTimeoutsPtrOutput { return v.Timeouts }).(WebAclRuleGroupAssociationTimeoutsPtrOutput)
 }
 
-// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
 func (o WebAclRuleGroupAssociationOutput) VisibilityConfig() WebAclRuleGroupAssociationVisibilityConfigPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociation) WebAclRuleGroupAssociationVisibilityConfigPtrOutput {
 		return v.VisibilityConfig

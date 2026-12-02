@@ -229,6 +229,18 @@ export class ObjectCopy extends pulumi.CustomResource {
      */
     declare public readonly metadataDirective: pulumi.Output<string | undefined>;
     /**
+     * [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+     */
+    declare public readonly objectLockEventHold: pulumi.Output<string>;
+    /**
+     * Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     */
+    declare public readonly objectLockEventHoldDurationDays: pulumi.Output<number>;
+    /**
+     * Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     */
+    declare public readonly objectLockEventHoldDurationYears: pulumi.Output<number>;
+    /**
      * [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
      */
     declare public readonly objectLockLegalHoldStatus: pulumi.Output<string>;
@@ -301,6 +313,8 @@ export class ObjectCopy extends pulumi.CustomResource {
     declare public /*out*/ readonly versionId: pulumi.Output<string>;
     /**
      * Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+     *
+     * > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
      */
     declare public readonly websiteRedirect: pulumi.Output<string>;
 
@@ -352,6 +366,9 @@ export class ObjectCopy extends pulumi.CustomResource {
             resourceInputs["lastModified"] = state?.lastModified;
             resourceInputs["metadata"] = state?.metadata;
             resourceInputs["metadataDirective"] = state?.metadataDirective;
+            resourceInputs["objectLockEventHold"] = state?.objectLockEventHold;
+            resourceInputs["objectLockEventHoldDurationDays"] = state?.objectLockEventHoldDurationDays;
+            resourceInputs["objectLockEventHoldDurationYears"] = state?.objectLockEventHoldDurationYears;
             resourceInputs["objectLockLegalHoldStatus"] = state?.objectLockLegalHoldStatus;
             resourceInputs["objectLockMode"] = state?.objectLockMode;
             resourceInputs["objectLockRetainUntilDate"] = state?.objectLockRetainUntilDate;
@@ -408,6 +425,9 @@ export class ObjectCopy extends pulumi.CustomResource {
             resourceInputs["kmsKeyId"] = args?.kmsKeyId ? pulumi.secret(args.kmsKeyId) : undefined;
             resourceInputs["metadata"] = args?.metadata;
             resourceInputs["metadataDirective"] = args?.metadataDirective;
+            resourceInputs["objectLockEventHold"] = args?.objectLockEventHold;
+            resourceInputs["objectLockEventHoldDurationDays"] = args?.objectLockEventHoldDurationDays;
+            resourceInputs["objectLockEventHoldDurationYears"] = args?.objectLockEventHoldDurationYears;
             resourceInputs["objectLockLegalHoldStatus"] = args?.objectLockLegalHoldStatus;
             resourceInputs["objectLockMode"] = args?.objectLockMode;
             resourceInputs["objectLockRetainUntilDate"] = args?.objectLockRetainUntilDate;
@@ -589,6 +609,18 @@ export interface ObjectCopyState {
      */
     metadataDirective?: pulumi.Input<string | undefined>;
     /**
+     * [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+     */
+    objectLockEventHold?: pulumi.Input<string | undefined>;
+    /**
+     * Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     */
+    objectLockEventHoldDurationDays?: pulumi.Input<number | undefined>;
+    /**
+     * Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     */
+    objectLockEventHoldDurationYears?: pulumi.Input<number | undefined>;
+    /**
      * [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
      */
     objectLockLegalHoldStatus?: pulumi.Input<string | undefined>;
@@ -661,6 +693,8 @@ export interface ObjectCopyState {
     versionId?: pulumi.Input<string | undefined>;
     /**
      * Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+     *
+     * > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
      */
     websiteRedirect?: pulumi.Input<string | undefined>;
 }
@@ -774,6 +808,18 @@ export interface ObjectCopyArgs {
      */
     metadataDirective?: pulumi.Input<string | undefined>;
     /**
+     * [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+     */
+    objectLockEventHold?: pulumi.Input<string | undefined>;
+    /**
+     * Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     */
+    objectLockEventHoldDurationDays?: pulumi.Input<number | undefined>;
+    /**
+     * Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     */
+    objectLockEventHoldDurationYears?: pulumi.Input<number | undefined>;
+    /**
      * [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
      */
     objectLockLegalHoldStatus?: pulumi.Input<string | undefined>;
@@ -830,6 +876,8 @@ export interface ObjectCopyArgs {
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+     *
+     * > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
      */
     websiteRedirect?: pulumi.Input<string | undefined>;
 }

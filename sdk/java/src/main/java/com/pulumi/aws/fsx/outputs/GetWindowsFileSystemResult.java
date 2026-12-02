@@ -71,10 +71,6 @@ public final class GetWindowsFileSystemResult {
      * 
      */
     private String dnsName;
-    /**
-     * @return Identifier of the file system (e.g. `fs-12345678`).
-     * 
-     */
     private String id;
     /**
      * @return ARN for the KMS Key to encrypt the file system at rest.
@@ -231,10 +227,6 @@ public final class GetWindowsFileSystemResult {
     public String dnsName() {
         return this.dnsName;
     }
-    /**
-     * @return Identifier of the file system (e.g. `fs-12345678`).
-     * 
-     */
     public String id() {
         return this.id;
     }

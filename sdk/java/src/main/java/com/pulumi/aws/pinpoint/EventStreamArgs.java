@@ -19,20 +19,22 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Application ID.
      * 
-     * @deprecated application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+     * @deprecated
+     * application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
      * 
      */
-    @Deprecated
+    @Deprecated /* application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
     @Import(name="applicationId", required=true)
     private Output<String> applicationId;
 
     /**
      * @return Application ID.
      * 
-     * @deprecated application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+     * @deprecated
+     * application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
      * 
      */
-    @Deprecated
+    @Deprecated /* application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
     public Output<String> applicationId() {
         return this.applicationId;
     }
@@ -40,20 +42,22 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
      * 
-     * @deprecated destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+     * @deprecated
+     * destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
      * 
      */
-    @Deprecated
+    @Deprecated /* destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
     @Import(name="destinationStreamArn", required=true)
     private Output<String> destinationStreamArn;
 
     /**
      * @return ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
      * 
-     * @deprecated destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+     * @deprecated
+     * destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
      * 
      */
-    @Deprecated
+    @Deprecated /* destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
     public Output<String> destinationStreamArn() {
         return this.destinationStreamArn;
     }
@@ -76,20 +80,22 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
      * 
-     * @deprecated role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+     * @deprecated
+     * role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
      * 
      */
-    @Deprecated
+    @Deprecated /* role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
     @Import(name="roleArn", required=true)
     private Output<String> roleArn;
 
     /**
      * @return IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
      * 
-     * @deprecated role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+     * @deprecated
+     * role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
      * 
      */
-    @Deprecated
+    @Deprecated /* role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
     public Output<String> roleArn() {
         return this.roleArn;
     }
@@ -126,10 +132,11 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+         * @deprecated
+         * application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
          * 
          */
-        @Deprecated
+        @Deprecated /* application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
         public Builder applicationId(Output<String> applicationId) {
             $.applicationId = applicationId;
             return this;
@@ -140,10 +147,11 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+         * @deprecated
+         * application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
          * 
          */
-        @Deprecated
+        @Deprecated /* application_id is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
         public Builder applicationId(String applicationId) {
             return applicationId(Output.of(applicationId));
         }
@@ -153,10 +161,11 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+         * @deprecated
+         * destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
          * 
          */
-        @Deprecated
+        @Deprecated /* destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
         public Builder destinationStreamArn(Output<String> destinationStreamArn) {
             $.destinationStreamArn = destinationStreamArn;
             return this;
@@ -167,10 +176,11 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+         * @deprecated
+         * destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
          * 
          */
-        @Deprecated
+        @Deprecated /* destination_stream_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
         public Builder destinationStreamArn(String destinationStreamArn) {
             return destinationStreamArn(Output.of(destinationStreamArn));
         }
@@ -201,10 +211,11 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+         * @deprecated
+         * role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
          * 
          */
-        @Deprecated
+        @Deprecated /* role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
         public Builder roleArn(Output<String> roleArn) {
             $.roleArn = roleArn;
             return this;
@@ -215,10 +226,11 @@ public final class EventStreamArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * @return builder
          * 
-         * @deprecated role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
+         * @deprecated
+         * role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026.
          * 
          */
-        @Deprecated
+        @Deprecated /* role_arn is deprecated. AWS End User Messaging event streams are being discontinued on October 30, 2026. */
         public Builder roleArn(String roleArn) {
             return roleArn(Output.of(roleArn));
         }

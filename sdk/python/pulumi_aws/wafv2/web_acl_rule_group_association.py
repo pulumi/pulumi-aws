@@ -42,7 +42,7 @@ class WebAclRuleGroupAssociationArgs:
         :param pulumi.Input[_builtins.str] override_action: Override action for the rule group. Valid values are `none` and `count`. Defaults to `none`. When set to `count`, the actions defined in the rule group rules are overridden to count matches instead of blocking or allowing requests.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input['WebAclRuleGroupAssociationRuleGroupReferenceArgs'] rule_group_reference: Custom Rule Group reference configuration. One of `rule_group_reference` or `managed_rule_group` is required. Conflicts with `managed_rule_group`. See below.
-        :param pulumi.Input['WebAclRuleGroupAssociationVisibilityConfigArgs'] visibility_config: Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        :param pulumi.Input['WebAclRuleGroupAssociationVisibilityConfigArgs'] visibility_config: Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         """
         pulumi.set(__self__, "priority", priority)
         pulumi.set(__self__, "rule_name", rule_name)
@@ -159,7 +159,7 @@ class WebAclRuleGroupAssociationArgs:
     @pulumi.getter(name="visibilityConfig")
     def visibility_config(self) -> pulumi.Input[Optional['WebAclRuleGroupAssociationVisibilityConfigArgs']]:
         """
-        Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         """
         return pulumi.get(self, "visibility_config")
 
@@ -189,7 +189,7 @@ class _WebAclRuleGroupAssociationState:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input['WebAclRuleGroupAssociationRuleGroupReferenceArgs'] rule_group_reference: Custom Rule Group reference configuration. One of `rule_group_reference` or `managed_rule_group` is required. Conflicts with `managed_rule_group`. See below.
         :param pulumi.Input[_builtins.str] rule_name: Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
-        :param pulumi.Input['WebAclRuleGroupAssociationVisibilityConfigArgs'] visibility_config: Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        :param pulumi.Input['WebAclRuleGroupAssociationVisibilityConfigArgs'] visibility_config: Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         :param pulumi.Input[_builtins.str] web_acl_arn: ARN of the Web ACL to associate the Rule Group with.
                
                The following arguments are optional:
@@ -298,7 +298,7 @@ class _WebAclRuleGroupAssociationState:
     @pulumi.getter(name="visibilityConfig")
     def visibility_config(self) -> pulumi.Input[Optional['WebAclRuleGroupAssociationVisibilityConfigArgs']]:
         """
-        Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         """
         return pulumi.get(self, "visibility_config")
 
@@ -592,7 +592,7 @@ class WebAclRuleGroupAssociation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Union['WebAclRuleGroupAssociationRuleGroupReferenceArgs', 'WebAclRuleGroupAssociationRuleGroupReferenceArgsDict', 'outputs.WebAclRuleGroupAssociationRuleGroupReference']] rule_group_reference: Custom Rule Group reference configuration. One of `rule_group_reference` or `managed_rule_group` is required. Conflicts with `managed_rule_group`. See below.
         :param pulumi.Input[_builtins.str] rule_name: Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
-        :param pulumi.Input[Union['WebAclRuleGroupAssociationVisibilityConfigArgs', 'WebAclRuleGroupAssociationVisibilityConfigArgsDict', 'outputs.WebAclRuleGroupAssociationVisibilityConfig']] visibility_config: Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        :param pulumi.Input[Union['WebAclRuleGroupAssociationVisibilityConfigArgs', 'WebAclRuleGroupAssociationVisibilityConfigArgsDict', 'outputs.WebAclRuleGroupAssociationVisibilityConfig']] visibility_config: Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         :param pulumi.Input[_builtins.str] web_acl_arn: ARN of the Web ACL to associate the Rule Group with.
                
                The following arguments are optional:
@@ -930,7 +930,7 @@ class WebAclRuleGroupAssociation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Union['WebAclRuleGroupAssociationRuleGroupReferenceArgs', 'WebAclRuleGroupAssociationRuleGroupReferenceArgsDict', 'outputs.WebAclRuleGroupAssociationRuleGroupReference']] rule_group_reference: Custom Rule Group reference configuration. One of `rule_group_reference` or `managed_rule_group` is required. Conflicts with `managed_rule_group`. See below.
         :param pulumi.Input[_builtins.str] rule_name: Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
-        :param pulumi.Input[Union['WebAclRuleGroupAssociationVisibilityConfigArgs', 'WebAclRuleGroupAssociationVisibilityConfigArgsDict', 'outputs.WebAclRuleGroupAssociationVisibilityConfig']] visibility_config: Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        :param pulumi.Input[Union['WebAclRuleGroupAssociationVisibilityConfigArgs', 'WebAclRuleGroupAssociationVisibilityConfigArgsDict', 'outputs.WebAclRuleGroupAssociationVisibilityConfig']] visibility_config: Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         :param pulumi.Input[_builtins.str] web_acl_arn: ARN of the Web ACL to associate the Rule Group with.
                
                The following arguments are optional:
@@ -1031,7 +1031,7 @@ class WebAclRuleGroupAssociation(pulumi.CustomResource):
     @pulumi.getter(name="visibilityConfig")
     def visibility_config(self) -> pulumi.Output[Optional['outputs.WebAclRuleGroupAssociationVisibilityConfig']]:
         """
-        Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         """
         return pulumi.get(self, "visibility_config")
 

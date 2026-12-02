@@ -41,20 +41,20 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new Segment("example", SegmentArgs.builder()
  *             .name("example")
- *             .pattern("}{&#92;{@code "Price}&#92;{@code ":[}{&#92;{@code "numeric}&#92;{@code ":[}&#92;{@code ">}&#92;{@code ",10,}&#92;{@code "<=}&#92;{@code ",20]}}{@code ]}}{@code ")
+ *             .pattern("{\"Price\":[{\"numeric\":[\">\",10,\"<=\",20]}]}")
  *             .tags(Map.of("Key1", "example Segment"))
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -76,28 +76,28 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new Segment("example", SegmentArgs.builder()
  *             .name("example")
  *             .pattern("""
- *   }{{@code
- *     }&#92;{@code "Price}&#92;{@code ": [
- *       }{{@code
- *         }&#92;{@code "numeric}&#92;{@code ": [}&#92;{@code ">}&#92;{@code ",10,}&#92;{@code "<=}&#92;{@code ",20]
- *       }}{@code
+ *   {
+ *     \"Price\": [
+ *       {
+ *         \"numeric\": [\">\",10,\"<=\",20]
+ *       }
  *     ]
- *   }}{@code
+ *   }
  *             """)
  *             .tags(Map.of("Key1", "example Segment"))
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -119,20 +119,20 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new Segment("example", SegmentArgs.builder()
  *             .name("example")
- *             .pattern("}{&#92;{@code "Price}&#92;{@code ":[}{&#92;{@code "numeric}&#92;{@code ":[}&#92;{@code ">}&#92;{@code ",10,}&#92;{@code "<=}&#92;{@code ",20]}}{@code ]}}{@code ")
+ *             .pattern("{\"Price\":[{\"numeric\":[\">\",10,\"<=\",20]}]}")
  *             .description("example")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

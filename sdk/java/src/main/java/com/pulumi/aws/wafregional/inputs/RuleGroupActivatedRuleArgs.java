@@ -19,14 +19,14 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
     public static final RuleGroupActivatedRuleArgs Empty = new RuleGroupActivatedRuleArgs();
 
     /**
-     * Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+     * Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
      * 
      */
     @Import(name="action", required=true)
     private Output<RuleGroupActivatedRuleActionArgs> action;
 
     /**
-     * @return Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+     * @return Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
      * 
      */
     public Output<RuleGroupActivatedRuleActionArgs> action() {
@@ -34,14 +34,14 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+     * Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
      * 
      */
     @Import(name="priority", required=true)
     private Output<Integer> priority;
 
     /**
-     * @return Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+     * @return Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
      * 
      */
     public Output<Integer> priority() {
@@ -49,23 +49,31 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of a rule
+     * ID of a rule.
      * 
      */
     @Import(name="ruleId", required=true)
     private Output<String> ruleId;
 
     /**
-     * @return The ID of a rule
+     * @return ID of a rule.
      * 
      */
     public Output<String> ruleId() {
         return this.ruleId;
     }
 
+    /**
+     * Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+     * 
+     */
     @Import(name="type")
     private @Nullable Output<String> type;
 
+    /**
+     * @return Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+     * 
+     */
     public Optional<Output<String>> type() {
         return Optional.ofNullable(this.type);
     }
@@ -98,7 +106,7 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param action Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+         * @param action Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
          * 
          * @return builder
          * 
@@ -109,7 +117,7 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param action Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+         * @param action Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
          * 
          * @return builder
          * 
@@ -119,7 +127,7 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param priority Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+         * @param priority Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          * 
          * @return builder
          * 
@@ -130,7 +138,7 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param priority Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+         * @param priority Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          * 
          * @return builder
          * 
@@ -140,7 +148,7 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ruleId The ID of a rule
+         * @param ruleId ID of a rule.
          * 
          * @return builder
          * 
@@ -151,7 +159,7 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ruleId The ID of a rule
+         * @param ruleId ID of a rule.
          * 
          * @return builder
          * 
@@ -160,11 +168,23 @@ public final class RuleGroupActivatedRuleArgs extends com.pulumi.resources.Resou
             return ruleId(Output.of(ruleId));
         }
 
+        /**
+         * @param type Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder type(@Nullable Output<String> type) {
             $.type = type;
             return this;
         }
 
+        /**
+         * @param type Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder type(String type) {
             return type(Output.of(type));
         }

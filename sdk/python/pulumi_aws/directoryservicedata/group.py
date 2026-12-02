@@ -35,7 +35,7 @@ class GroupArgs:
         :param pulumi.Input[_builtins.str] group_type: Type of the AD group. Valid values are `Distribution` and `Security`. If omitted, the value is read from AWS. See [AD group types](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#how-active-directory-security-groups-work).
         :param pulumi.Input[_builtins.str] region: Region where the group is managed. Defaults to the provider region.
                
-               Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
+               > **Note:** Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
         """
         pulumi.set(__self__, "directory_id", directory_id)
         pulumi.set(__self__, "sam_account_name", sam_account_name)
@@ -102,7 +102,7 @@ class GroupArgs:
         """
         Region where the group is managed. Defaults to the provider region.
 
-        Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
+        > **Note:** Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
         """
         return pulumi.get(self, "region")
 
@@ -130,7 +130,7 @@ class _GroupState:
         :param pulumi.Input[_builtins.str] group_type: Type of the AD group. Valid values are `Distribution` and `Security`. If omitted, the value is read from AWS. See [AD group types](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#how-active-directory-security-groups-work).
         :param pulumi.Input[_builtins.str] region: Region where the group is managed. Defaults to the provider region.
                
-               Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
+               > **Note:** Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
         :param pulumi.Input[_builtins.str] sam_account_name: SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \\ , [ ] @`.
                
                The following arguments are optional:
@@ -205,7 +205,7 @@ class _GroupState:
         """
         Region where the group is managed. Defaults to the provider region.
 
-        Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
+        > **Note:** Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
         """
         return pulumi.get(self, "region")
 
@@ -300,7 +300,7 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] group_type: Type of the AD group. Valid values are `Distribution` and `Security`. If omitted, the value is read from AWS. See [AD group types](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#how-active-directory-security-groups-work).
         :param pulumi.Input[_builtins.str] region: Region where the group is managed. Defaults to the provider region.
                
-               Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
+               > **Note:** Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
         :param pulumi.Input[_builtins.str] sam_account_name: SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \\ , [ ] @`.
                
                The following arguments are optional:
@@ -422,7 +422,7 @@ class Group(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] group_type: Type of the AD group. Valid values are `Distribution` and `Security`. If omitted, the value is read from AWS. See [AD group types](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#how-active-directory-security-groups-work).
         :param pulumi.Input[_builtins.str] region: Region where the group is managed. Defaults to the provider region.
                
-               Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
+               > **Note:** Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
         :param pulumi.Input[_builtins.str] sam_account_name: SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \\ , [ ] @`.
                
                The following arguments are optional:
@@ -499,7 +499,7 @@ class Group(pulumi.CustomResource):
         """
         Region where the group is managed. Defaults to the provider region.
 
-        Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
+        > **Note:** Changes to `group_scope` and `group_type` in the same apply are sent to AWS as separate requests, with the scope updated first.
         """
         return pulumi.get(self, "region")
 

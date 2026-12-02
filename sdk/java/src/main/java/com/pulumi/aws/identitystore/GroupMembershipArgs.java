@@ -17,14 +17,14 @@ public final class GroupMembershipArgs extends com.pulumi.resources.ResourceArgs
     public static final GroupMembershipArgs Empty = new GroupMembershipArgs();
 
     /**
-     * The identifier for a group in the Identity Store.
+     * Identifier for a group in the Identity Store.
      * 
      */
     @Import(name="groupId", required=true)
     private Output<String> groupId;
 
     /**
-     * @return The identifier for a group in the Identity Store.
+     * @return Identifier for a group in the Identity Store.
      * 
      */
     public Output<String> groupId() {
@@ -47,14 +47,14 @@ public final class GroupMembershipArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The identifier for a user in the Identity Store.
+     * Identifier for a user in the Identity Store.
      * 
      */
     @Import(name="memberId", required=true)
     private Output<String> memberId;
 
     /**
-     * @return The identifier for a user in the Identity Store.
+     * @return Identifier for a user in the Identity Store.
      * 
      */
     public Output<String> memberId() {
@@ -104,7 +104,7 @@ public final class GroupMembershipArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param groupId The identifier for a group in the Identity Store.
+         * @param groupId Identifier for a group in the Identity Store.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class GroupMembershipArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param groupId The identifier for a group in the Identity Store.
+         * @param groupId Identifier for a group in the Identity Store.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class GroupMembershipArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param memberId The identifier for a user in the Identity Store.
+         * @param memberId Identifier for a user in the Identity Store.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class GroupMembershipArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param memberId The identifier for a user in the Identity Store.
+         * @param memberId Identifier for a user in the Identity Store.
          * 
          * @return builder
          * 

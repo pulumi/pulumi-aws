@@ -10,9 +10,17 @@ import java.util.Objects;
 
 @CustomType
 public final class RuleGroupActivatedRuleAction {
+    /**
+     * @return Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+     * 
+     */
     private String type;
 
     private RuleGroupActivatedRuleAction() {}
+    /**
+     * @return Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+     * 
+     */
     public String type() {
         return this.type;
     }

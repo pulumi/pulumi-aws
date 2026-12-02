@@ -93,56 +93,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:workspaces/workspace:Workspace")
 public class Workspace extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the bundle for the WorkSpace.
+     * ID of the bundle for the WorkSpace.
      * 
      */
     @Export(name="bundleId", refs={String.class}, tree="[0]")
     private Output<String> bundleId;
 
     /**
-     * @return The ID of the bundle for the WorkSpace.
+     * @return ID of the bundle for the WorkSpace.
      * 
      */
     public Output<String> bundleId() {
         return this.bundleId;
     }
     /**
-     * The name of the WorkSpace, as seen by the operating system.
+     * Name of the WorkSpace, as seen by the operating system.
      * 
      */
     @Export(name="computerName", refs={String.class}, tree="[0]")
     private Output<String> computerName;
 
     /**
-     * @return The name of the WorkSpace, as seen by the operating system.
+     * @return Name of the WorkSpace, as seen by the operating system.
      * 
      */
     public Output<String> computerName() {
         return this.computerName;
     }
     /**
-     * The ID of the directory for the WorkSpace.
+     * ID of the directory for the WorkSpace.
      * 
      */
     @Export(name="directoryId", refs={String.class}, tree="[0]")
     private Output<String> directoryId;
 
     /**
-     * @return The ID of the directory for the WorkSpace.
+     * @return ID of the directory for the WorkSpace.
      * 
      */
     public Output<String> directoryId() {
         return this.directoryId;
     }
     /**
-     * The IP address of the WorkSpace.
+     * IP address of the WorkSpace.
      * 
      */
     @Export(name="ipAddress", refs={String.class}, tree="[0]")
     private Output<String> ipAddress;
 
     /**
-     * @return The IP address of the WorkSpace.
+     * @return IP address of the WorkSpace.
      * 
      */
     public Output<String> ipAddress() {
@@ -163,112 +163,112 @@ public class Workspace extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * Indicates whether the data stored on the root volume is encrypted.
+     * Whether the data stored on the root volume is encrypted.
      * 
      */
     @Export(name="rootVolumeEncryptionEnabled", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> rootVolumeEncryptionEnabled;
 
     /**
-     * @return Indicates whether the data stored on the root volume is encrypted.
+     * @return Whether the data stored on the root volume is encrypted.
      * 
      */
     public Output<Optional<Boolean>> rootVolumeEncryptionEnabled() {
         return Codegen.optional(this.rootVolumeEncryptionEnabled);
     }
     /**
-     * The operational state of the WorkSpace.
+     * Operational state of the WorkSpace.
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return The operational state of the WorkSpace.
+     * @return Operational state of the WorkSpace.
      * 
      */
     public Output<String> state() {
         return this.state;
     }
     /**
-     * The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
         return this.tagsAll;
     }
     /**
-     * The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+     * User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
      * 
      */
     @Export(name="userName", refs={String.class}, tree="[0]")
     private Output<String> userName;
 
     /**
-     * @return The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+     * @return User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
      * 
      */
     public Output<String> userName() {
         return this.userName;
     }
     /**
-     * Indicates whether the data stored on the user volume is encrypted.
+     * Whether the data stored on the user volume is encrypted.
      * 
      */
     @Export(name="userVolumeEncryptionEnabled", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> userVolumeEncryptionEnabled;
 
     /**
-     * @return Indicates whether the data stored on the user volume is encrypted.
+     * @return Whether the data stored on the user volume is encrypted.
      * 
      */
     public Output<Optional<Boolean>> userVolumeEncryptionEnabled() {
         return Codegen.optional(this.userVolumeEncryptionEnabled);
     }
     /**
-     * The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+     * ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
      * 
      */
     @Export(name="volumeEncryptionKey", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> volumeEncryptionKey;
 
     /**
-     * @return The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+     * @return ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
      * 
      */
     public Output<Optional<String>> volumeEncryptionKey() {
         return Codegen.optional(this.volumeEncryptionKey);
     }
     /**
-     * The WorkSpace properties.
+     * WorkSpace properties. Defined below.
      * 
      */
     @Export(name="workspaceProperties", refs={WorkspaceWorkspaceProperties.class}, tree="[0]")
     private Output<WorkspaceWorkspaceProperties> workspaceProperties;
 
     /**
-     * @return The WorkSpace properties.
+     * @return WorkSpace properties. Defined below.
      * 
      */
     public Output<WorkspaceWorkspaceProperties> workspaceProperties() {

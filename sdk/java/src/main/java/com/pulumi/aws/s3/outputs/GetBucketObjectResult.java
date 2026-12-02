@@ -26,10 +26,11 @@ public final class GetBucketObjectResult {
      */
     private String body;
     /**
-     * @deprecated bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead.
+     * @deprecated
+     * bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead. */
     private String bucket;
     /**
      * @return Whether or not to use [Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html) for SSE-KMS.
@@ -134,10 +135,6 @@ public final class GetBucketObjectResult {
      * 
      */
     private Map<String,String> tags;
-    /**
-     * @return Latest version ID of the object returned.
-     * 
-     */
     private String versionId;
     /**
      * @return If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
@@ -161,10 +158,11 @@ public final class GetBucketObjectResult {
         return this.body;
     }
     /**
-     * @deprecated bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead.
+     * @deprecated
+     * bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* bucket is deprecated. Use the aws.s3.BucketObjectv2 data source instead. */
     public String bucket() {
         return this.bucket;
     }
@@ -317,10 +315,6 @@ public final class GetBucketObjectResult {
     public Map<String,String> tags() {
         return this.tags;
     }
-    /**
-     * @return Latest version ID of the object returned.
-     * 
-     */
     public String versionId() {
         return this.versionId;
     }

@@ -72,12 +72,10 @@ class ByteMatchSetByteMatchTuple(dict):
                  text_transformation: _builtins.str,
                  target_string: Optional[_builtins.str] = None):
         """
-        :param 'ByteMatchSetByteMatchTupleFieldToMatchArgs' field_to_match: Settings for the ByteMatchTuple. FieldToMatch documented below.
+        :param 'ByteMatchSetByteMatchTupleFieldToMatchArgs' field_to_match: Settings for the ByteMatchTuple. See `field_to_match` Block below for details.
         :param _builtins.str positional_constraint: Within the portion of a web request that you want to search.
-        :param _builtins.str text_transformation: The formatting way for web request.
-               
-               FieldToMatch(field_to_match) support following:
-        :param _builtins.str target_string: The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+        :param _builtins.str text_transformation: Formatting way for web request.
+        :param _builtins.str target_string: Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
         """
         pulumi.set(__self__, "field_to_match", field_to_match)
         pulumi.set(__self__, "positional_constraint", positional_constraint)
@@ -89,7 +87,7 @@ class ByteMatchSetByteMatchTuple(dict):
     @pulumi.getter(name="fieldToMatch")
     def field_to_match(self) -> 'outputs.ByteMatchSetByteMatchTupleFieldToMatch':
         """
-        Settings for the ByteMatchTuple. FieldToMatch documented below.
+        Settings for the ByteMatchTuple. See `field_to_match` Block below for details.
         """
         return pulumi.get(self, "field_to_match")
 
@@ -105,9 +103,7 @@ class ByteMatchSetByteMatchTuple(dict):
     @pulumi.getter(name="textTransformation")
     def text_transformation(self) -> _builtins.str:
         """
-        The formatting way for web request.
-
-        FieldToMatch(field_to_match) support following:
+        Formatting way for web request.
         """
         return pulumi.get(self, "text_transformation")
 
@@ -115,7 +111,7 @@ class ByteMatchSetByteMatchTuple(dict):
     @pulumi.getter(name="targetString")
     def target_string(self) -> Optional[_builtins.str]:
         """
-        The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+        Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
         """
         return pulumi.get(self, "target_string")
 
@@ -126,7 +122,7 @@ class ByteMatchSetByteMatchTupleFieldToMatch(dict):
                  type: _builtins.str,
                  data: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The part of the web request that you want AWS WAF to search for a specified string.
+        :param _builtins.str type: Part of the web request that you want AWS WAF to search for a specified string.
         :param _builtins.str data: When the value of Type is HEADER, enter the name of the header that you want AWS WAF to search, for example, User-Agent or Referer. If the value of Type is any other value, omit Data.
         """
         pulumi.set(__self__, "type", type)
@@ -137,7 +133,7 @@ class ByteMatchSetByteMatchTupleFieldToMatch(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The part of the web request that you want AWS WAF to search for a specified string.
+        Part of the web request that you want AWS WAF to search for a specified string.
         """
         return pulumi.get(self, "type")
 
@@ -185,8 +181,8 @@ class IpSetIpSetDescriptor(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str type: The string like IPV4 or IPV6.
-        :param _builtins.str value: The CIDR notation.
+        :param _builtins.str type: Type of the IP address, either `IPV4` or `IPV6`.
+        :param _builtins.str value: CIDR notation of the IP address range from which web requests originate.
         """
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -195,7 +191,7 @@ class IpSetIpSetDescriptor(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The string like IPV4 or IPV6.
+        Type of the IP address, either `IPV4` or `IPV6`.
         """
         return pulumi.get(self, "type")
 
@@ -203,7 +199,7 @@ class IpSetIpSetDescriptor(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The CIDR notation.
+        CIDR notation of the IP address range from which web requests originate.
         """
         return pulumi.get(self, "value")
 
@@ -232,12 +228,9 @@ class RateBasedRulePredicate(dict):
                  negated: _builtins.bool,
                  type: _builtins.str):
         """
-        :param _builtins.str data_id: A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
-        :param _builtins.bool negated: Set this to `false` if you want to allow, block, or count requests
-               based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-               For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-               If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
-        :param _builtins.str type: The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+        :param _builtins.str data_id: Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+        :param _builtins.bool negated: Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+        :param _builtins.str type: Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
         """
         pulumi.set(__self__, "data_id", data_id)
         pulumi.set(__self__, "negated", negated)
@@ -247,7 +240,7 @@ class RateBasedRulePredicate(dict):
     @pulumi.getter(name="dataId")
     def data_id(self) -> _builtins.str:
         """
-        A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+        Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
         """
         return pulumi.get(self, "data_id")
 
@@ -255,10 +248,7 @@ class RateBasedRulePredicate(dict):
     @pulumi.getter
     def negated(self) -> _builtins.bool:
         """
-        Set this to `false` if you want to allow, block, or count requests
-        based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-        For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-        If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+        Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
         """
         return pulumi.get(self, "negated")
 
@@ -266,7 +256,7 @@ class RateBasedRulePredicate(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+        Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
         """
         return pulumi.get(self, "type")
 
@@ -299,12 +289,9 @@ class RegexMatchSetRegexMatchTuple(dict):
                  regex_pattern_set_id: _builtins.str,
                  text_transformation: _builtins.str):
         """
-        :param 'RegexMatchSetRegexMatchTupleFieldToMatchArgs' field_to_match: The part of a web request that you want to search, such as a specified header or a query string.
-        :param _builtins.str regex_pattern_set_id: The ID of a Regex Pattern Set.
-        :param _builtins.str text_transformation: Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-               e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-               See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-               for all supported values.
+        :param 'RegexMatchSetRegexMatchTupleFieldToMatchArgs' field_to_match: Part of a web request that you want to search, such as a specified header or a query string. See `field_to_match` Block below for details.
+        :param _builtins.str regex_pattern_set_id: ID of a Regex Pattern Set.
+        :param _builtins.str text_transformation: Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
         """
         pulumi.set(__self__, "field_to_match", field_to_match)
         pulumi.set(__self__, "regex_pattern_set_id", regex_pattern_set_id)
@@ -314,7 +301,7 @@ class RegexMatchSetRegexMatchTuple(dict):
     @pulumi.getter(name="fieldToMatch")
     def field_to_match(self) -> 'outputs.RegexMatchSetRegexMatchTupleFieldToMatch':
         """
-        The part of a web request that you want to search, such as a specified header or a query string.
+        Part of a web request that you want to search, such as a specified header or a query string. See `field_to_match` Block below for details.
         """
         return pulumi.get(self, "field_to_match")
 
@@ -322,7 +309,7 @@ class RegexMatchSetRegexMatchTuple(dict):
     @pulumi.getter(name="regexPatternSetId")
     def regex_pattern_set_id(self) -> _builtins.str:
         """
-        The ID of a Regex Pattern Set.
+        ID of a Regex Pattern Set.
         """
         return pulumi.get(self, "regex_pattern_set_id")
 
@@ -330,10 +317,7 @@ class RegexMatchSetRegexMatchTuple(dict):
     @pulumi.getter(name="textTransformation")
     def text_transformation(self) -> _builtins.str:
         """
-        Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-        e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-        See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-        for all supported values.
+        Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
         """
         return pulumi.get(self, "text_transformation")
 
@@ -344,12 +328,8 @@ class RegexMatchSetRegexMatchTupleFieldToMatch(dict):
                  type: _builtins.str,
                  data: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The part of the web request that you want AWS WAF to search for a specified string.
-               e.g., `HEADER`, `METHOD` or `BODY`.
-               See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-               for all supported values.
-        :param _builtins.str data: When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-               If `type` is any other value, omit this field.
+        :param _builtins.str type: Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
+        :param _builtins.str data: When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
         """
         pulumi.set(__self__, "type", type)
         if data is not None:
@@ -359,10 +339,7 @@ class RegexMatchSetRegexMatchTupleFieldToMatch(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The part of the web request that you want AWS WAF to search for a specified string.
-        e.g., `HEADER`, `METHOD` or `BODY`.
-        See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-        for all supported values.
+        Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
         """
         return pulumi.get(self, "type")
 
@@ -370,8 +347,7 @@ class RegexMatchSetRegexMatchTupleFieldToMatch(dict):
     @pulumi.getter
     def data(self) -> Optional[_builtins.str]:
         """
-        When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-        If `type` is any other value, omit this field.
+        When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
         """
         return pulumi.get(self, "data")
 
@@ -401,9 +377,10 @@ class RuleGroupActivatedRule(dict):
                  rule_id: _builtins.str,
                  type: Optional[_builtins.str] = None):
         """
-        :param 'RuleGroupActivatedRuleActionArgs' action: Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
-        :param _builtins.int priority: Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
-        :param _builtins.str rule_id: The ID of a rule
+        :param 'RuleGroupActivatedRuleActionArgs' action: Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
+        :param _builtins.int priority: Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+        :param _builtins.str rule_id: ID of a rule.
+        :param _builtins.str type: Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "priority", priority)
@@ -415,7 +392,7 @@ class RuleGroupActivatedRule(dict):
     @pulumi.getter
     def action(self) -> 'outputs.RuleGroupActivatedRuleAction':
         """
-        Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+        Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
         """
         return pulumi.get(self, "action")
 
@@ -423,7 +400,7 @@ class RuleGroupActivatedRule(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+        Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
         """
         return pulumi.get(self, "priority")
 
@@ -431,13 +408,16 @@ class RuleGroupActivatedRule(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> _builtins.str:
         """
-        The ID of a rule
+        ID of a rule.
         """
         return pulumi.get(self, "rule_id")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
+        """
+        Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+        """
         return pulumi.get(self, "type")
 
 
@@ -445,11 +425,17 @@ class RuleGroupActivatedRule(dict):
 class RuleGroupActivatedRuleAction(dict):
     def __init__(__self__, *,
                  type: _builtins.str):
+        """
+        :param _builtins.str type: Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+        """
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+        """
         return pulumi.get(self, "type")
 
 
@@ -477,9 +463,9 @@ class RulePredicate(dict):
                  negated: _builtins.bool,
                  type: _builtins.str):
         """
-        :param _builtins.str data_id: The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+        :param _builtins.str data_id: Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
         :param _builtins.bool negated: Whether to use the settings or the negated settings that you specified in the objects.
-        :param _builtins.str type: The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+        :param _builtins.str type: Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
         """
         pulumi.set(__self__, "data_id", data_id)
         pulumi.set(__self__, "negated", negated)
@@ -489,7 +475,7 @@ class RulePredicate(dict):
     @pulumi.getter(name="dataId")
     def data_id(self) -> _builtins.str:
         """
-        The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+        Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
         """
         return pulumi.get(self, "data_id")
 
@@ -505,7 +491,7 @@ class RulePredicate(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+        Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
         """
         return pulumi.get(self, "type")
 
@@ -539,18 +525,10 @@ class SizeConstraintSetSizeConstraint(dict):
                  size: _builtins.int,
                  text_transformation: _builtins.str):
         """
-        :param _builtins.str comparison_operator: The type of comparison you want to perform.
-               e.g., `EQ`, `NE`, `LT`, `GT`.
-               See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
-        :param 'SizeConstraintSetSizeConstraintFieldToMatchArgs' field_to_match: Specifies where in a web request to look for the size constraint.
-        :param _builtins.int size: The size in bytes that you want to compare against the size of the specified `field_to_match`.
-               Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
-        :param _builtins.str text_transformation: Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-               If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match.
-               e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-               See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-               for all supported values.
-               **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+        :param _builtins.str comparison_operator: Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+        :param 'SizeConstraintSetSizeConstraintFieldToMatchArgs' field_to_match: Where in a web request to look for the size constraint. See `field_to_match` Block below for details.
+        :param _builtins.int size: Size in bytes that you want to compare against the size of the specified `field_to_match`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+        :param _builtins.str text_transformation: Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "field_to_match", field_to_match)
@@ -561,9 +539,7 @@ class SizeConstraintSetSizeConstraint(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The type of comparison you want to perform.
-        e.g., `EQ`, `NE`, `LT`, `GT`.
-        See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+        Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -571,7 +547,7 @@ class SizeConstraintSetSizeConstraint(dict):
     @pulumi.getter(name="fieldToMatch")
     def field_to_match(self) -> 'outputs.SizeConstraintSetSizeConstraintFieldToMatch':
         """
-        Specifies where in a web request to look for the size constraint.
+        Where in a web request to look for the size constraint. See `field_to_match` Block below for details.
         """
         return pulumi.get(self, "field_to_match")
 
@@ -579,8 +555,7 @@ class SizeConstraintSetSizeConstraint(dict):
     @pulumi.getter
     def size(self) -> _builtins.int:
         """
-        The size in bytes that you want to compare against the size of the specified `field_to_match`.
-        Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+        Size in bytes that you want to compare against the size of the specified `field_to_match`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
         """
         return pulumi.get(self, "size")
 
@@ -588,12 +563,7 @@ class SizeConstraintSetSizeConstraint(dict):
     @pulumi.getter(name="textTransformation")
     def text_transformation(self) -> _builtins.str:
         """
-        Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-        If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match.
-        e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-        See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-        for all supported values.
-        **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+        Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
         """
         return pulumi.get(self, "text_transformation")
 
@@ -604,12 +574,8 @@ class SizeConstraintSetSizeConstraintFieldToMatch(dict):
                  type: _builtins.str,
                  data: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The part of the web request that you want AWS WAF to search for a specified string.
-               e.g., `HEADER`, `METHOD` or `BODY`.
-               See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-               for all supported values.
-        :param _builtins.str data: When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-               If `type` is any other value, omit this field.
+        :param _builtins.str type: Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
+        :param _builtins.str data: When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
         """
         pulumi.set(__self__, "type", type)
         if data is not None:
@@ -619,10 +585,7 @@ class SizeConstraintSetSizeConstraintFieldToMatch(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The part of the web request that you want AWS WAF to search for a specified string.
-        e.g., `HEADER`, `METHOD` or `BODY`.
-        See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-        for all supported values.
+        Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
         """
         return pulumi.get(self, "type")
 
@@ -630,8 +593,7 @@ class SizeConstraintSetSizeConstraintFieldToMatch(dict):
     @pulumi.getter
     def data(self) -> Optional[_builtins.str]:
         """
-        When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-        If `type` is any other value, omit this field.
+        When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
         """
         return pulumi.get(self, "data")
 
@@ -661,12 +623,8 @@ class SqlInjectionMatchSetSqlInjectionMatchTuple(dict):
                  field_to_match: 'outputs.SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch',
                  text_transformation: _builtins.str):
         """
-        :param 'SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchArgs' field_to_match: Specifies where in a web request to look for snippets of malicious SQL code.
-        :param _builtins.str text_transformation: Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-               If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match.
-               e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-               See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-               for all supported values.
+        :param 'SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchArgs' field_to_match: Where in a web request to look for snippets of malicious SQL code. See `field_to_match` Block below for details.
+        :param _builtins.str text_transformation: Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
         """
         pulumi.set(__self__, "field_to_match", field_to_match)
         pulumi.set(__self__, "text_transformation", text_transformation)
@@ -675,7 +633,7 @@ class SqlInjectionMatchSetSqlInjectionMatchTuple(dict):
     @pulumi.getter(name="fieldToMatch")
     def field_to_match(self) -> 'outputs.SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch':
         """
-        Specifies where in a web request to look for snippets of malicious SQL code.
+        Where in a web request to look for snippets of malicious SQL code. See `field_to_match` Block below for details.
         """
         return pulumi.get(self, "field_to_match")
 
@@ -683,11 +641,7 @@ class SqlInjectionMatchSetSqlInjectionMatchTuple(dict):
     @pulumi.getter(name="textTransformation")
     def text_transformation(self) -> _builtins.str:
         """
-        Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-        If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match.
-        e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-        See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-        for all supported values.
+        Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `field_to_match` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
         """
         return pulumi.get(self, "text_transformation")
 
@@ -698,12 +652,8 @@ class SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch(dict):
                  type: _builtins.str,
                  data: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The part of the web request that you want AWS WAF to search for a specified string.
-               e.g., `HEADER`, `METHOD` or `BODY`.
-               See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-               for all supported values.
-        :param _builtins.str data: When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-               If `type` is any other value, omit this field.
+        :param _builtins.str type: Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
+        :param _builtins.str data: When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
         """
         pulumi.set(__self__, "type", type)
         if data is not None:
@@ -713,10 +663,7 @@ class SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The part of the web request that you want AWS WAF to search for a specified string.
-        e.g., `HEADER`, `METHOD` or `BODY`.
-        See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-        for all supported values.
+        Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
         """
         return pulumi.get(self, "type")
 
@@ -724,8 +671,7 @@ class SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch(dict):
     @pulumi.getter
     def data(self) -> Optional[_builtins.str]:
         """
-        When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-        If `type` is any other value, omit this field.
+        When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
         """
         return pulumi.get(self, "data")
 
@@ -735,7 +681,7 @@ class WebAclDefaultAction(dict):
     def __init__(__self__, *,
                  type: _builtins.str):
         """
-        :param _builtins.str type: Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+        :param _builtins.str type: How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
         """
         pulumi.set(__self__, "type", type)
 
@@ -743,7 +689,7 @@ class WebAclDefaultAction(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+        How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
         """
         return pulumi.get(self, "type")
 
@@ -773,8 +719,8 @@ class WebAclLoggingConfiguration(dict):
                  log_destination: _builtins.str,
                  redacted_fields: Optional['outputs.WebAclLoggingConfigurationRedactedFields'] = None):
         """
-        :param _builtins.str log_destination: ARN of Kinesis Firehose Delivery Stream
-        :param 'WebAclLoggingConfigurationRedactedFieldsArgs' redacted_fields: Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+        :param _builtins.str log_destination: ARN of Kinesis Firehose Delivery Stream.
+        :param 'WebAclLoggingConfigurationRedactedFieldsArgs' redacted_fields: Configuration block containing parts of the request that you want redacted from the logs. See `redacted_fields` Block below for details.
         """
         pulumi.set(__self__, "log_destination", log_destination)
         if redacted_fields is not None:
@@ -784,7 +730,7 @@ class WebAclLoggingConfiguration(dict):
     @pulumi.getter(name="logDestination")
     def log_destination(self) -> _builtins.str:
         """
-        ARN of Kinesis Firehose Delivery Stream
+        ARN of Kinesis Firehose Delivery Stream.
         """
         return pulumi.get(self, "log_destination")
 
@@ -792,7 +738,7 @@ class WebAclLoggingConfiguration(dict):
     @pulumi.getter(name="redactedFields")
     def redacted_fields(self) -> Optional['outputs.WebAclLoggingConfigurationRedactedFields']:
         """
-        Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+        Configuration block containing parts of the request that you want redacted from the logs. See `redacted_fields` Block below for details.
         """
         return pulumi.get(self, "redacted_fields")
 
@@ -819,7 +765,7 @@ class WebAclLoggingConfigurationRedactedFields(dict):
     def __init__(__self__, *,
                  field_to_matches: Sequence['outputs.WebAclLoggingConfigurationRedactedFieldsFieldToMatch']):
         """
-        :param Sequence['WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs'] field_to_matches: Set of configuration blocks for fields to redact. Detailed below.
+        :param Sequence['WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs'] field_to_matches: Set of configuration blocks for fields to redact. See `field_to_match` Block below for details.
         """
         pulumi.set(__self__, "field_to_matches", field_to_matches)
 
@@ -827,7 +773,7 @@ class WebAclLoggingConfigurationRedactedFields(dict):
     @pulumi.getter(name="fieldToMatches")
     def field_to_matches(self) -> Sequence['outputs.WebAclLoggingConfigurationRedactedFieldsFieldToMatch']:
         """
-        Set of configuration blocks for fields to redact. Detailed below.
+        Set of configuration blocks for fields to redact. See `field_to_match` Block below for details.
         """
         return pulumi.get(self, "field_to_matches")
 
@@ -838,7 +784,7 @@ class WebAclLoggingConfigurationRedactedFieldsFieldToMatch(dict):
                  type: _builtins.str,
                  data: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+        :param _builtins.str type: Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
         :param _builtins.str data: When the value of `type` is `HEADER`, enter the name of the header that you want the WAF to search, for example, `User-Agent` or `Referer`. If the value of `type` is any other value, omit `data`.
         """
         pulumi.set(__self__, "type", type)
@@ -849,7 +795,7 @@ class WebAclLoggingConfigurationRedactedFieldsFieldToMatch(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+        Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
         """
         return pulumi.get(self, "type")
 
@@ -890,12 +836,11 @@ class WebAclRule(dict):
                  override_action: Optional['outputs.WebAclRuleOverrideAction'] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.int priority: Specifies the order in which the rules in a WebACL are evaluated.
-               Rules with a lower value are evaluated before rules with a higher value.
+        :param _builtins.int priority: Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
         :param _builtins.str rule_id: ID of the associated WAF (Regional) rule (e.g., `wafregional.Rule`). WAF (Global) rules cannot be used.
-        :param 'WebAclRuleActionArgs' action: Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Not used if `type` is `GROUP`. Detailed below.
-        :param 'WebAclRuleOverrideActionArgs' override_action: Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Only used if `type` is `GROUP`. Detailed below.
-        :param _builtins.str type: The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+        :param 'WebAclRuleActionArgs' action: Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` and `override_action` Block below for details.
+        :param 'WebAclRuleOverrideActionArgs' override_action: Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `action` and `override_action` Block below for details.
+        :param _builtins.str type: Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
         """
         pulumi.set(__self__, "priority", priority)
         pulumi.set(__self__, "rule_id", rule_id)
@@ -910,8 +855,7 @@ class WebAclRule(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Specifies the order in which the rules in a WebACL are evaluated.
-        Rules with a lower value are evaluated before rules with a higher value.
+        Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
         """
         return pulumi.get(self, "priority")
 
@@ -927,7 +871,7 @@ class WebAclRule(dict):
     @pulumi.getter
     def action(self) -> Optional['outputs.WebAclRuleAction']:
         """
-        Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Not used if `type` is `GROUP`. Detailed below.
+        Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` and `override_action` Block below for details.
         """
         return pulumi.get(self, "action")
 
@@ -935,7 +879,7 @@ class WebAclRule(dict):
     @pulumi.getter(name="overrideAction")
     def override_action(self) -> Optional['outputs.WebAclRuleOverrideAction']:
         """
-        Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Only used if `type` is `GROUP`. Detailed below.
+        Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `action` and `override_action` Block below for details.
         """
         return pulumi.get(self, "override_action")
 
@@ -943,7 +887,7 @@ class WebAclRule(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+        Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
         """
         return pulumi.get(self, "type")
 
@@ -953,7 +897,7 @@ class WebAclRuleAction(dict):
     def __init__(__self__, *,
                  type: _builtins.str):
         """
-        :param _builtins.str type: Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `override_action` are `COUNT` and `NONE`.
+        :param _builtins.str type: How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `override_action` are `COUNT` and `NONE`.
         """
         pulumi.set(__self__, "type", type)
 
@@ -961,7 +905,7 @@ class WebAclRuleAction(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `override_action` are `COUNT` and `NONE`.
+        How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `override_action` are `COUNT` and `NONE`.
         """
         return pulumi.get(self, "type")
 
@@ -970,11 +914,17 @@ class WebAclRuleAction(dict):
 class WebAclRuleOverrideAction(dict):
     def __init__(__self__, *,
                  type: _builtins.str):
+        """
+        :param _builtins.str type: How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `override_action` are `COUNT` and `NONE`.
+        """
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `override_action` are `COUNT` and `NONE`.
+        """
         return pulumi.get(self, "type")
 
 
@@ -1003,7 +953,7 @@ class XssMatchSetXssMatchTuple(dict):
                  field_to_match: 'outputs.XssMatchSetXssMatchTupleFieldToMatch',
                  text_transformation: _builtins.str):
         """
-        :param 'XssMatchSetXssMatchTupleFieldToMatchArgs' field_to_match: Specifies where in a web request to look for cross-site scripting attacks.
+        :param 'XssMatchSetXssMatchTupleFieldToMatchArgs' field_to_match: Where in a web request to look for cross-site scripting attacks. See `field_to_match` Block below for details.
         :param _builtins.str text_transformation: Which text transformation, if any, to perform on the web request before inspecting the request for cross-site scripting attacks.
         """
         pulumi.set(__self__, "field_to_match", field_to_match)
@@ -1013,7 +963,7 @@ class XssMatchSetXssMatchTuple(dict):
     @pulumi.getter(name="fieldToMatch")
     def field_to_match(self) -> 'outputs.XssMatchSetXssMatchTupleFieldToMatch':
         """
-        Specifies where in a web request to look for cross-site scripting attacks.
+        Where in a web request to look for cross-site scripting attacks. See `field_to_match` Block below for details.
         """
         return pulumi.get(self, "field_to_match")
 
@@ -1032,7 +982,7 @@ class XssMatchSetXssMatchTupleFieldToMatch(dict):
                  type: _builtins.str,
                  data: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+        :param _builtins.str type: Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
         :param _builtins.str data: When the value of `type` is `HEADER`, enter the name of the header that you want the WAF to search, for example, `User-Agent` or `Referer`. If the value of `type` is any other value, omit `data`.
         """
         pulumi.set(__self__, "type", type)
@@ -1043,7 +993,7 @@ class XssMatchSetXssMatchTupleFieldToMatch(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+        Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
         """
         return pulumi.get(self, "type")
 

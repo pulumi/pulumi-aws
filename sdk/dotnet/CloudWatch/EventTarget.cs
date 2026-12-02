@@ -24,6 +24,8 @@ namespace Pulumi.Aws.CloudWatch
     /// 
     /// ### Kinesis Usage
     /// 
+    /// EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -33,7 +35,7 @@ namespace Pulumi.Aws.CloudWatch
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var console = new Aws.CloudWatch.EventRule("console", new()
+    ///     var exampleEventRule = new Aws.CloudWatch.EventRule("example", new()
     ///     {
     ///         Name = "capture-ec2-scaling-events",
     ///         Description = "Capture all EC2 scaling events",
@@ -53,39 +55,80 @@ namespace Pulumi.Aws.CloudWatch
     ///         }),
     ///     });
     /// 
-    ///     var testStream = new Aws.Kinesis.Stream("test_stream", new()
+    ///     var exampleStream = new Aws.Kinesis.Stream("example", new()
     ///     {
     ///         StreamModeDetails = new Aws.Kinesis.Inputs.StreamStreamModeDetailsArgs
     ///         {
     ///             StreamMode = "ON_DEMAND",
     ///         },
-    ///         Name = "pulumi-kinesis-test",
+    ///         Name = "pulumi-kinesis-example",
     ///     });
     /// 
-    ///     var yada = new Aws.CloudWatch.EventTarget("yada", new()
+    ///     var eventBusInvokeKinesisTrust = Aws.Iam.GetPolicyDocument.Invoke(new()
     ///     {
-    ///         RunCommandTargets = new[]
+    ///         Statements = new[]
     ///         {
-    ///             new Aws.CloudWatch.Inputs.EventTargetRunCommandTargetArgs
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
     ///             {
-    ///                 Key = "tag:Name",
-    ///                 Values = new[]
+    ///                 Principals = new[]
     ///                 {
-    ///                     "FooBar",
+    ///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementPrincipalInputArgs
+    ///                     {
+    ///                         Type = "Service",
+    ///                         Identifiers = new[]
+    ///                         {
+    ///                             "events.amazonaws.com",
+    ///                         },
+    ///                     },
     ///                 },
-    ///             },
-    ///             new Aws.CloudWatch.Inputs.EventTargetRunCommandTargetArgs
-    ///             {
-    ///                 Key = "InstanceIds",
-    ///                 Values = new[]
+    ///                 Effect = "Allow",
+    ///                 Actions = new[]
     ///                 {
-    ///                     "i-162058cd308bffec2",
+    ///                     "sts:AssumeRole",
     ///                 },
     ///             },
     ///         },
-    ///         TargetId = "Yada",
-    ///         Rule = console.Name,
-    ///         Arn = testStream.Arn,
+    ///     });
+    /// 
+    ///     var eventBusInvokeKinesisRole = new Aws.Iam.Role("event_bus_invoke_kinesis", new()
+    ///     {
+    ///         Name = "event-bus-invoke-kinesis",
+    ///         AssumeRolePolicy = eventBusInvokeKinesisTrust.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
+    ///     });
+    /// 
+    ///     var example = new Aws.CloudWatch.EventTarget("example", new()
+    ///     {
+    ///         TargetId = "example-target",
+    ///         Rule = exampleEventRule.Name,
+    ///         Arn = exampleStream.Arn,
+    ///         RoleArn = eventBusInvokeKinesisRole.Arn,
+    ///     });
+    /// 
+    ///     var eventBusInvokeKinesis = Aws.Iam.GetPolicyDocument.Invoke(new()
+    ///     {
+    ///         Statements = new[]
+    ///         {
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Effect = "Allow",
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "kinesis:PutRecord",
+    ///                     "kinesis:PutRecords",
+    ///                 },
+    ///                 Resources = new[]
+    ///                 {
+    ///                     exampleStream.Arn,
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var eventBusInvokeKinesisRolePolicy = new Aws.Iam.RolePolicy("event_bus_invoke_kinesis", new()
+    ///     {
+    ///         Name = "event-bus-invoke-kinesis",
+    ///         Role = eventBusInvokeKinesisRole.Id,
+    ///         Policy = eventBusInvokeKinesis.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
     ///     });
     /// 
     /// });

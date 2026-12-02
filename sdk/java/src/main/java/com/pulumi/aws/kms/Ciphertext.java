@@ -42,12 +42,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var oauthConfig = new Key("oauthConfig", KeyArgs.builder()
  *             .description("oauth config")
  *             .isEnabled(true)
@@ -56,15 +56,15 @@ import javax.annotation.Nullable;
  *         var oauth = new Ciphertext("oauth", CiphertextArgs.builder()
  *             .keyId(oauthConfig.keyId())
  *             .plaintext("""
- * }{{@code
- *   }&#92;{@code "client_id}&#92;{@code ": }&#92;{@code "e587dbae22222f55da22}&#92;{@code ",
- *   }&#92;{@code "client_secret}&#92;{@code ": }&#92;{@code "8289575d00000ace55e1815ec13673955721b8a5}&#92;{@code "
- * }}{@code
+ * {
+ *   \"client_id\": \"e587dbae22222f55da22\",
+ *   \"client_secret\": \"8289575d00000ace55e1815ec13673955721b8a5\"
+ * }
  *             """)
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

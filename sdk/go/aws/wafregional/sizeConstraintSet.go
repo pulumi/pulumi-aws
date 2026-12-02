@@ -59,12 +59,13 @@ import (
 type SizeConstraintSet struct {
 	pulumi.CustomResourceState
 
+	// ARN of the WAF Size Constraint Set.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name or description of the Size Constraint Set.
+	// Name or description of the Size Constraint Set.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// Specifies the parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints SizeConstraintSetSizeConstraintArrayOutput `pulumi:"sizeConstraints"`
 }
 
@@ -98,22 +99,24 @@ func GetSizeConstraintSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SizeConstraintSet resources.
 type sizeConstraintSetState struct {
+	// ARN of the WAF Size Constraint Set.
 	Arn *string `pulumi:"arn"`
-	// The name or description of the Size Constraint Set.
+	// Name or description of the Size Constraint Set.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Specifies the parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints []SizeConstraintSetSizeConstraint `pulumi:"sizeConstraints"`
 }
 
 type SizeConstraintSetState struct {
+	// ARN of the WAF Size Constraint Set.
 	Arn pulumi.StringPtrInput
-	// The name or description of the Size Constraint Set.
+	// Name or description of the Size Constraint Set.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Specifies the parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints SizeConstraintSetSizeConstraintArrayInput
 }
 
@@ -128,21 +131,21 @@ func SizeConstraintSetExists(ctx *pulumi.Context,
 }
 
 type sizeConstraintSetArgs struct {
-	// The name or description of the Size Constraint Set.
+	// Name or description of the Size Constraint Set.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Specifies the parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints []SizeConstraintSetSizeConstraint `pulumi:"sizeConstraints"`
 }
 
 // The set of arguments for constructing a SizeConstraintSet resource.
 type SizeConstraintSetArgs struct {
-	// The name or description of the Size Constraint Set.
+	// Name or description of the Size Constraint Set.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Specifies the parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints SizeConstraintSetSizeConstraintArrayInput
 }
 
@@ -233,11 +236,12 @@ func (o SizeConstraintSetOutput) ToSizeConstraintSetOutputWithContext(ctx contex
 	return o
 }
 
+// ARN of the WAF Size Constraint Set.
 func (o SizeConstraintSetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *SizeConstraintSet) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name or description of the Size Constraint Set.
+// Name or description of the Size Constraint Set.
 func (o SizeConstraintSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SizeConstraintSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -247,7 +251,7 @@ func (o SizeConstraintSetOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *SizeConstraintSet) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// Specifies the parts of web requests that you want to inspect the size of.
+// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 func (o SizeConstraintSetOutput) SizeConstraints() SizeConstraintSetSizeConstraintArrayOutput {
 	return o.ApplyT(func(v *SizeConstraintSet) SizeConstraintSetSizeConstraintArrayOutput { return v.SizeConstraints }).(SizeConstraintSetSizeConstraintArrayOutput)
 }

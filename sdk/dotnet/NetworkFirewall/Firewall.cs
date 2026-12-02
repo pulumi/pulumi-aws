@@ -87,7 +87,102 @@ namespace Pulumi.Aws.NetworkFirewall
     /// 
     /// ### Transit Gateway Attached Firewall (Cross Account)
     /// 
-    /// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+    /// This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+    /// 
+    /// &gt; **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var firewallOwner = Aws.GetCallerIdentity.Invoke();
+    /// 
+    ///     var available = Aws.GetAvailabilityZones.Invoke(new()
+    ///     {
+    ///         Filters = new[]
+    ///         {
+    ///             new Aws.Inputs.GetAvailabilityZonesFilterInputArgs
+    ///             {
+    ///                 Name = "opt-in-status",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "opt-in-not-required",
+    ///                 },
+    ///             },
+    ///         },
+    ///         State = "available",
+    ///     });
+    /// 
+    ///     // Accepter's side: create and share the Transit Gateway.
+    ///     var example = new Aws.Ec2TransitGateway.TransitGateway("example");
+    /// 
+    ///     var exampleResourceShare = new Aws.Ram.ResourceShare("example", new()
+    ///     {
+    ///         Name = "example",
+    ///     });
+    /// 
+    ///     var exampleResourceAssociation = new Aws.Ram.ResourceAssociation("example", new()
+    ///     {
+    ///         ResourceArn = example.Arn,
+    ///         ResourceShareArn = exampleResourceShare.Arn,
+    ///     });
+    /// 
+    ///     var examplePrincipalAssociation = new Aws.Ram.PrincipalAssociation("example", new()
+    ///     {
+    ///         Principal = firewallOwner.Apply(getCallerIdentityResult =&gt; getCallerIdentityResult.AccountId),
+    ///         ResourceShareArn = exampleResourceShare.Arn,
+    ///     });
+    /// 
+    ///     // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+    ///     var exampleFirewallPolicy = new Aws.NetworkFirewall.FirewallPolicy("example", new()
+    ///     {
+    ///         FirewallPolicyConfiguration = new Aws.NetworkFirewall.Inputs.FirewallPolicyFirewallPolicyArgs
+    ///         {
+    ///             StatelessFragmentDefaultActions = new[]
+    ///             {
+    ///                 "aws:drop",
+    ///             },
+    ///             StatelessDefaultActions = new[]
+    ///             {
+    ///                 "aws:pass",
+    ///             },
+    ///         },
+    ///         Name = "example",
+    ///     });
+    /// 
+    ///     var exampleFirewall = new Aws.NetworkFirewall.Firewall("example", new()
+    ///     {
+    ///         AvailabilityZoneMappings = new[]
+    ///         {
+    ///             new Aws.NetworkFirewall.Inputs.FirewallAvailabilityZoneMappingArgs
+    ///             {
+    ///                 AvailabilityZoneId = available.Apply(getAvailabilityZonesResult =&gt; getAvailabilityZonesResult.ZoneIds[0]),
+    ///             },
+    ///         },
+    ///         Name = "example",
+    ///         FirewallPolicyArn = exampleFirewallPolicy.Arn,
+    ///         TransitGatewayId = example.Id,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             examplePrincipalAssociation,
+    ///             exampleResourceAssociation,
+    ///         },
+    ///     });
+    /// 
+    ///     // Accepter's side: accept the attachment.
+    ///     var exampleFirewallTransitGatewayAttachmentAccepter = new Aws.NetworkFirewall.FirewallTransitGatewayAttachmentAccepter("example", new()
+    ///     {
+    ///         TransitGatewayAttachmentId = exampleFirewall.FirewallStatuses.Apply(firewallStatuses =&gt; firewallStatuses[0].TransitGatewayAttachmentSyncStates[0]?.AttachmentId),
+    ///     });
+    /// 
+    /// });
+    /// ```
     /// 
     /// ## Import
     /// 

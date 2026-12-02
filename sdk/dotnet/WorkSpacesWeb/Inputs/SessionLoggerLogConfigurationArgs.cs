@@ -13,7 +13,7 @@ namespace Pulumi.Aws.WorkSpacesWeb.Inputs
     public sealed class SessionLoggerLogConfigurationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration block for S3 log delivery. See S3 Configuration below.
+        /// Configuration block for S3 log delivery. See `S3` Block below.
         /// </summary>
         [Input("s3")]
         public Input<Inputs.SessionLoggerLogConfigurationS3Args>? S3 { get; set; }

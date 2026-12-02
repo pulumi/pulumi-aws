@@ -148,9 +148,6 @@ namespace Pulumi.Aws.Lex
         /// ARN of the bot alias.
         /// </summary>
         public readonly string Arn;
-        /// <summary>
-        /// Name of the bot.
-        /// </summary>
         public readonly string BotName;
         /// <summary>
         /// Version of the bot that the alias points to.
@@ -176,9 +173,6 @@ namespace Pulumi.Aws.Lex
         /// Date that the bot alias was updated. When you create a resource, the creation date and the last updated date are the same.
         /// </summary>
         public readonly string LastUpdatedDate;
-        /// <summary>
-        /// Name of the alias. The name is not case sensitive.
-        /// </summary>
         public readonly string Name;
         public readonly string Region;
 

@@ -26,7 +26,7 @@ class GetObjectResult:
     """
     A collection of values returned by getObject.
     """
-    def __init__(__self__, arn=None, body=None, body_base64=None, bucket=None, bucket_key_enabled=None, cache_control=None, checksum_crc32=None, checksum_crc32c=None, checksum_crc64nvme=None, checksum_mode=None, checksum_sha1=None, checksum_sha256=None, content_disposition=None, content_encoding=None, content_language=None, content_length=None, content_type=None, download_body=None, etag=None, expiration=None, expires=None, id=None, key=None, last_modified=None, metadata=None, object_lock_legal_hold_status=None, object_lock_mode=None, object_lock_retain_until_date=None, range=None, region=None, server_side_encryption=None, sse_kms_key_id=None, storage_class=None, tags=None, version_id=None, website_redirect_location=None):
+    def __init__(__self__, arn=None, body=None, body_base64=None, bucket=None, bucket_key_enabled=None, cache_control=None, checksum_crc32=None, checksum_crc32c=None, checksum_crc64nvme=None, checksum_mode=None, checksum_sha1=None, checksum_sha256=None, content_disposition=None, content_encoding=None, content_language=None, content_length=None, content_type=None, download_body=None, etag=None, expiration=None, expires=None, id=None, key=None, last_modified=None, metadata=None, object_lock_event_hold=None, object_lock_event_hold_duration_days=None, object_lock_event_hold_duration_years=None, object_lock_legal_hold_status=None, object_lock_mode=None, object_lock_retain_until_date=None, range=None, region=None, server_side_encryption=None, sse_kms_key_id=None, storage_class=None, tags=None, version_id=None, website_redirect_location=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -102,6 +102,15 @@ class GetObjectResult:
         if metadata and not isinstance(metadata, dict):
             raise TypeError("Expected argument 'metadata' to be a dict")
         pulumi.set(__self__, "metadata", metadata)
+        if object_lock_event_hold and not isinstance(object_lock_event_hold, str):
+            raise TypeError("Expected argument 'object_lock_event_hold' to be a str")
+        pulumi.set(__self__, "object_lock_event_hold", object_lock_event_hold)
+        if object_lock_event_hold_duration_days and not isinstance(object_lock_event_hold_duration_days, int):
+            raise TypeError("Expected argument 'object_lock_event_hold_duration_days' to be a int")
+        pulumi.set(__self__, "object_lock_event_hold_duration_days", object_lock_event_hold_duration_days)
+        if object_lock_event_hold_duration_years and not isinstance(object_lock_event_hold_duration_years, int):
+            raise TypeError("Expected argument 'object_lock_event_hold_duration_years' to be a int")
+        pulumi.set(__self__, "object_lock_event_hold_duration_years", object_lock_event_hold_duration_years)
         if object_lock_legal_hold_status and not isinstance(object_lock_legal_hold_status, str):
             raise TypeError("Expected argument 'object_lock_legal_hold_status' to be a str")
         pulumi.set(__self__, "object_lock_legal_hold_status", object_lock_legal_hold_status)
@@ -325,6 +334,30 @@ class GetObjectResult:
         return pulumi.get(self, "metadata")
 
     @_builtins.property
+    @pulumi.getter(name="objectLockEventHold")
+    def object_lock_event_hold(self) -> _builtins.str:
+        """
+        Whether this object has an active event hold. Valid values are `ON` and `OFF`.
+        """
+        return pulumi.get(self, "object_lock_event_hold")
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationDays")
+    def object_lock_event_hold_duration_days(self) -> _builtins.int:
+        """
+        Number of days the object remains protected after its event hold is released.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_days")
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationYears")
+    def object_lock_event_hold_duration_years(self) -> _builtins.int:
+        """
+        Number of years the object remains protected after its event hold is released.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_years")
+
+    @_builtins.property
     @pulumi.getter(name="objectLockLegalHoldStatus")
     def object_lock_legal_hold_status(self) -> _builtins.str:
         """
@@ -393,9 +426,6 @@ class GetObjectResult:
     @_builtins.property
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
-        """
-        Latest version ID of the object returned.
-        """
         return pulumi.get(self, "version_id")
 
     @_builtins.property
@@ -438,6 +468,9 @@ class AwaitableGetObjectResult(GetObjectResult):
             key=self.key,
             last_modified=self.last_modified,
             metadata=self.metadata,
+            object_lock_event_hold=self.object_lock_event_hold,
+            object_lock_event_hold_duration_days=self.object_lock_event_hold_duration_days,
+            object_lock_event_hold_duration_years=self.object_lock_event_hold_duration_years,
             object_lock_legal_hold_status=self.object_lock_legal_hold_status,
             object_lock_mode=self.object_lock_mode,
             object_lock_retain_until_date=self.object_lock_retain_until_date,
@@ -566,6 +599,9 @@ def get_object(bucket: Optional[_builtins.str] = None,
         key=pulumi.get(__ret__, 'key'),
         last_modified=pulumi.get(__ret__, 'last_modified'),
         metadata=pulumi.get(__ret__, 'metadata'),
+        object_lock_event_hold=pulumi.get(__ret__, 'object_lock_event_hold'),
+        object_lock_event_hold_duration_days=pulumi.get(__ret__, 'object_lock_event_hold_duration_days'),
+        object_lock_event_hold_duration_years=pulumi.get(__ret__, 'object_lock_event_hold_duration_years'),
         object_lock_legal_hold_status=pulumi.get(__ret__, 'object_lock_legal_hold_status'),
         object_lock_mode=pulumi.get(__ret__, 'object_lock_mode'),
         object_lock_retain_until_date=pulumi.get(__ret__, 'object_lock_retain_until_date'),
@@ -691,6 +727,9 @@ def get_object_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
         key=pulumi.get(__response__, 'key'),
         last_modified=pulumi.get(__response__, 'last_modified'),
         metadata=pulumi.get(__response__, 'metadata'),
+        object_lock_event_hold=pulumi.get(__response__, 'object_lock_event_hold'),
+        object_lock_event_hold_duration_days=pulumi.get(__response__, 'object_lock_event_hold_duration_days'),
+        object_lock_event_hold_duration_years=pulumi.get(__response__, 'object_lock_event_hold_duration_years'),
         object_lock_legal_hold_status=pulumi.get(__response__, 'object_lock_legal_hold_status'),
         object_lock_mode=pulumi.get(__response__, 'object_lock_mode'),
         object_lock_retain_until_date=pulumi.get(__response__, 'object_lock_retain_until_date'),

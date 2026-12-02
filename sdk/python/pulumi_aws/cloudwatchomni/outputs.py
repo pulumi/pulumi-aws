@@ -23,8 +23,19 @@ __all__ = [
     'AccessGrantScopedActionResourceRowScopeGroup',
     'AccessGrantScopedActionResourceRowScopeGroupRowScope',
     'AccessProfileTimeouts',
+    'AlertNotificationRule',
+    'AlertNotificationRuleTarget',
+    'AlertNotificationRuleTrigger',
+    'AlertRule',
+    'AlertRuleTelemetryRule',
+    'AlertRuleTelemetryRuleCondition',
+    'AlertRuleTelemetryRuleEvaluation',
+    'AlertRuleTelemetryRuleNoData',
+    'AlertRuleTelemetryRuleQuery',
     'DomainIdentityProviderConfiguration',
     'DomainIdentityProviderConfigurationIdentityCenterConfiguration',
+    'OrganizationAccessGrantPrincipal',
+    'OrganizationAccessGrantPrincipalPrincipalAttribute',
     'OrganizationDomainIdentityProviderConfiguration',
     'OrganizationDomainIdentityProviderConfigurationIdentityCenterConfiguration',
     'SpaceEncryptionConfiguration',
@@ -336,6 +347,430 @@ class AccessProfileTimeouts(dict):
 
 
 @pulumi.output_type
+class AlertNotificationRule(dict):
+    def __init__(__self__, *,
+                 target: 'outputs.AlertNotificationRuleTarget',
+                 trigger: 'outputs.AlertNotificationRuleTrigger'):
+        """
+        :param 'AlertNotificationRuleTargetArgs' target: Destination for the notifications. See below.
+        :param 'AlertNotificationRuleTriggerArgs' trigger: Alert states that trigger the notifications. See below.
+        """
+        pulumi.set(__self__, "target", target)
+        pulumi.set(__self__, "trigger", trigger)
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> 'outputs.AlertNotificationRuleTarget':
+        """
+        Destination for the notifications. See below.
+        """
+        return pulumi.get(self, "target")
+
+    @_builtins.property
+    @pulumi.getter
+    def trigger(self) -> 'outputs.AlertNotificationRuleTrigger':
+        """
+        Alert states that trigger the notifications. See below.
+        """
+        return pulumi.get(self, "trigger")
+
+
+@pulumi.output_type
+class AlertNotificationRuleTarget(dict):
+    def __init__(__self__, *,
+                 arn: _builtins.str,
+                 type: _builtins.str,
+                 metadata: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param _builtins.str arn: ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+        :param _builtins.str type: Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+        :param Mapping[str, _builtins.str] metadata: Map of additional target-specific metadata. Must contain at least one entry if set.
+        """
+        pulumi.set(__self__, "arn", arn)
+        pulumi.set(__self__, "type", type)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> _builtins.str:
+        """
+        ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+        """
+        return pulumi.get(self, "arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Map of additional target-specific metadata. Must contain at least one entry if set.
+        """
+        return pulumi.get(self, "metadata")
+
+
+@pulumi.output_type
+class AlertNotificationRuleTrigger(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "stateValues":
+            suggest = "state_values"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertNotificationRuleTrigger. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertNotificationRuleTrigger.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertNotificationRuleTrigger.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 state_values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] state_values: Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+        """
+        if state_values is not None:
+            pulumi.set(__self__, "state_values", state_values)
+
+    @_builtins.property
+    @pulumi.getter(name="stateValues")
+    def state_values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+        """
+        return pulumi.get(self, "state_values")
+
+
+@pulumi.output_type
+class AlertRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "telemetryRule":
+            suggest = "telemetry_rule"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 telemetry_rule: 'outputs.AlertRuleTelemetryRule'):
+        """
+        :param 'AlertRuleTelemetryRuleArgs' telemetry_rule: Rule that evaluates a telemetry query. See below.
+        """
+        pulumi.set(__self__, "telemetry_rule", telemetry_rule)
+
+    @_builtins.property
+    @pulumi.getter(name="telemetryRule")
+    def telemetry_rule(self) -> 'outputs.AlertRuleTelemetryRule':
+        """
+        Rule that evaluates a telemetry query. See below.
+        """
+        return pulumi.get(self, "telemetry_rule")
+
+
+@pulumi.output_type
+class AlertRuleTelemetryRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "noData":
+            suggest = "no_data"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleTelemetryRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleTelemetryRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleTelemetryRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 condition: 'outputs.AlertRuleTelemetryRuleCondition',
+                 evaluation: 'outputs.AlertRuleTelemetryRuleEvaluation',
+                 no_data: 'outputs.AlertRuleTelemetryRuleNoData',
+                 query: 'outputs.AlertRuleTelemetryRuleQuery'):
+        """
+        :param 'AlertRuleTelemetryRuleConditionArgs' condition: Condition that determines when the alert fires. See below.
+        :param 'AlertRuleTelemetryRuleEvaluationArgs' evaluation: Evaluation cadence and durations. See below.
+        :param 'AlertRuleTelemetryRuleNoDataArgs' no_data: How the alert behaves when the query returns no data. See below.
+        :param 'AlertRuleTelemetryRuleQueryArgs' query: Query to evaluate. See below.
+        """
+        pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "evaluation", evaluation)
+        pulumi.set(__self__, "no_data", no_data)
+        pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> 'outputs.AlertRuleTelemetryRuleCondition':
+        """
+        Condition that determines when the alert fires. See below.
+        """
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter
+    def evaluation(self) -> 'outputs.AlertRuleTelemetryRuleEvaluation':
+        """
+        Evaluation cadence and durations. See below.
+        """
+        return pulumi.get(self, "evaluation")
+
+    @_builtins.property
+    @pulumi.getter(name="noData")
+    def no_data(self) -> 'outputs.AlertRuleTelemetryRuleNoData':
+        """
+        How the alert behaves when the query returns no data. See below.
+        """
+        return pulumi.get(self, "no_data")
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> 'outputs.AlertRuleTelemetryRuleQuery':
+        """
+        Query to evaluate. See below.
+        """
+        return pulumi.get(self, "query")
+
+
+@pulumi.output_type
+class AlertRuleTelemetryRuleCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "thresholdMode":
+            suggest = "threshold_mode"
+        elif key == "criticalThreshold":
+            suggest = "critical_threshold"
+        elif key == "thresholdField":
+            suggest = "threshold_field"
+        elif key == "warningThreshold":
+            suggest = "warning_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleTelemetryRuleCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleTelemetryRuleCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleTelemetryRuleCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 comparator: _builtins.str,
+                 threshold_mode: _builtins.str,
+                 critical_threshold: Optional[_builtins.float] = None,
+                 threshold_field: Optional[_builtins.str] = None,
+                 warning_threshold: Optional[_builtins.float] = None):
+        """
+        :param _builtins.str comparator: Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+        :param _builtins.str threshold_mode: How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+        :param _builtins.float critical_threshold: Value at which the alert enters the `CRITICAL` state.
+        :param _builtins.str threshold_field: Field of the query results that the thresholds are compared with.
+        :param _builtins.float warning_threshold: Value at which the alert enters the `WARNING` state.
+        """
+        pulumi.set(__self__, "comparator", comparator)
+        pulumi.set(__self__, "threshold_mode", threshold_mode)
+        if critical_threshold is not None:
+            pulumi.set(__self__, "critical_threshold", critical_threshold)
+        if threshold_field is not None:
+            pulumi.set(__self__, "threshold_field", threshold_field)
+        if warning_threshold is not None:
+            pulumi.set(__self__, "warning_threshold", warning_threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparator(self) -> _builtins.str:
+        """
+        Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+        """
+        return pulumi.get(self, "comparator")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdMode")
+    def threshold_mode(self) -> _builtins.str:
+        """
+        How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+        """
+        return pulumi.get(self, "threshold_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="criticalThreshold")
+    def critical_threshold(self) -> Optional[_builtins.float]:
+        """
+        Value at which the alert enters the `CRITICAL` state.
+        """
+        return pulumi.get(self, "critical_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdField")
+    def threshold_field(self) -> Optional[_builtins.str]:
+        """
+        Field of the query results that the thresholds are compared with.
+        """
+        return pulumi.get(self, "threshold_field")
+
+    @_builtins.property
+    @pulumi.getter(name="warningThreshold")
+    def warning_threshold(self) -> Optional[_builtins.float]:
+        """
+        Value at which the alert enters the `WARNING` state.
+        """
+        return pulumi.get(self, "warning_threshold")
+
+
+@pulumi.output_type
+class AlertRuleTelemetryRuleEvaluation(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "intervalSeconds":
+            suggest = "interval_seconds"
+        elif key == "pendingDurationSeconds":
+            suggest = "pending_duration_seconds"
+        elif key == "recoveryDurationSeconds":
+            suggest = "recovery_duration_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleTelemetryRuleEvaluation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleTelemetryRuleEvaluation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleTelemetryRuleEvaluation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 interval_seconds: _builtins.int,
+                 pending_duration_seconds: Optional[_builtins.int] = None,
+                 recovery_duration_seconds: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int interval_seconds: Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+        :param _builtins.int pending_duration_seconds: How long a breach must last before the alert fires, in seconds. Must be a multiple of `interval_seconds`.
+        :param _builtins.int recovery_duration_seconds: How long a recovery must last before the alert clears, in seconds. Must be a multiple of `interval_seconds`.
+        """
+        pulumi.set(__self__, "interval_seconds", interval_seconds)
+        if pending_duration_seconds is not None:
+            pulumi.set(__self__, "pending_duration_seconds", pending_duration_seconds)
+        if recovery_duration_seconds is not None:
+            pulumi.set(__self__, "recovery_duration_seconds", recovery_duration_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="intervalSeconds")
+    def interval_seconds(self) -> _builtins.int:
+        """
+        Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+        """
+        return pulumi.get(self, "interval_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="pendingDurationSeconds")
+    def pending_duration_seconds(self) -> Optional[_builtins.int]:
+        """
+        How long a breach must last before the alert fires, in seconds. Must be a multiple of `interval_seconds`.
+        """
+        return pulumi.get(self, "pending_duration_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="recoveryDurationSeconds")
+    def recovery_duration_seconds(self) -> Optional[_builtins.int]:
+        """
+        How long a recovery must last before the alert clears, in seconds. Must be a multiple of `interval_seconds`.
+        """
+        return pulumi.get(self, "recovery_duration_seconds")
+
+
+@pulumi.output_type
+class AlertRuleTelemetryRuleNoData(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "treatAs":
+            suggest = "treat_as"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleTelemetryRuleNoData. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleTelemetryRuleNoData.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleTelemetryRuleNoData.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 treat_as: _builtins.str):
+        """
+        :param _builtins.str treat_as: State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+        """
+        pulumi.set(__self__, "treat_as", treat_as)
+
+    @_builtins.property
+    @pulumi.getter(name="treatAs")
+    def treat_as(self) -> _builtins.str:
+        """
+        State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+        """
+        return pulumi.get(self, "treat_as")
+
+
+@pulumi.output_type
+class AlertRuleTelemetryRuleQuery(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 language: _builtins.str):
+        """
+        :param _builtins.str expression: Query expression.
+        :param _builtins.str language: Query language of the expression. Valid values: `SQL`, `PROMQL`.
+        """
+        pulumi.set(__self__, "expression", expression)
+        pulumi.set(__self__, "language", language)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        Query expression.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def language(self) -> _builtins.str:
+        """
+        Query language of the expression. Valid values: `SQL`, `PROMQL`.
+        """
+        return pulumi.get(self, "language")
+
+
+@pulumi.output_type
 class DomainIdentityProviderConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -403,6 +838,98 @@ class DomainIdentityProviderConfigurationIdentityCenterConfiguration(dict):
         ARN of the IAM Identity Center instance.
         """
         return pulumi.get(self, "identity_center_instance_arn")
+
+
+@pulumi.output_type
+class OrganizationAccessGrantPrincipal(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "principalType":
+            suggest = "principal_type"
+        elif key == "principalAttributes":
+            suggest = "principal_attributes"
+        elif key == "principalId":
+            suggest = "principal_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OrganizationAccessGrantPrincipal. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OrganizationAccessGrantPrincipal.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OrganizationAccessGrantPrincipal.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 principal_type: _builtins.str,
+                 principal_attributes: Optional[Sequence['outputs.OrganizationAccessGrantPrincipalPrincipalAttribute']] = None,
+                 principal_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str principal_type: Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+        :param Sequence['OrganizationAccessGrantPrincipalPrincipalAttributeArgs'] principal_attributes: Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principal_type` is `IDC_USER`. Up to 10 blocks. See below.
+        :param _builtins.str principal_id: ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+        """
+        pulumi.set(__self__, "principal_type", principal_type)
+        if principal_attributes is not None:
+            pulumi.set(__self__, "principal_attributes", principal_attributes)
+        if principal_id is not None:
+            pulumi.set(__self__, "principal_id", principal_id)
+
+    @_builtins.property
+    @pulumi.getter(name="principalType")
+    def principal_type(self) -> _builtins.str:
+        """
+        Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+        """
+        return pulumi.get(self, "principal_type")
+
+    @_builtins.property
+    @pulumi.getter(name="principalAttributes")
+    def principal_attributes(self) -> Optional[Sequence['outputs.OrganizationAccessGrantPrincipalPrincipalAttribute']]:
+        """
+        Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principal_type` is `IDC_USER`. Up to 10 blocks. See below.
+        """
+        return pulumi.get(self, "principal_attributes")
+
+    @_builtins.property
+    @pulumi.getter(name="principalId")
+    def principal_id(self) -> Optional[_builtins.str]:
+        """
+        ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+        """
+        return pulumi.get(self, "principal_id")
+
+
+@pulumi.output_type
+class OrganizationAccessGrantPrincipalPrincipalAttribute(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+        :param _builtins.str value: Attribute value. Must be 1-512 characters.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Attribute value. Must be 1-512 characters.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type

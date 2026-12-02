@@ -55,19 +55,19 @@ namespace Pulumi.Aws.Waf
     public partial class GeoMatchSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ARN
+        /// ARN.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+        /// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `GeoMatchConstraint` Block below for details.
         /// </summary>
         [Output("geoMatchConstraints")]
         public Output<ImmutableArray<Outputs.GeoMatchSetGeoMatchConstraint>> GeoMatchConstraints { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description of the GeoMatchSet.
+        /// Name or description of the GeoMatchSet.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -122,7 +122,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.GeoMatchSetGeoMatchConstraintArgs>? _geoMatchConstraints;
 
         /// <summary>
-        /// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+        /// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `GeoMatchConstraint` Block below for details.
         /// </summary>
         public InputList<Inputs.GeoMatchSetGeoMatchConstraintArgs> GeoMatchConstraints
         {
@@ -131,7 +131,7 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// The name or description of the GeoMatchSet.
+        /// Name or description of the GeoMatchSet.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -145,7 +145,7 @@ namespace Pulumi.Aws.Waf
     public sealed class GeoMatchSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN
+        /// ARN.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
@@ -154,7 +154,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.GeoMatchSetGeoMatchConstraintGetArgs>? _geoMatchConstraints;
 
         /// <summary>
-        /// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+        /// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `GeoMatchConstraint` Block below for details.
         /// </summary>
         public InputList<Inputs.GeoMatchSetGeoMatchConstraintGetArgs> GeoMatchConstraints
         {
@@ -163,7 +163,7 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// The name or description of the GeoMatchSet.
+        /// Name or description of the GeoMatchSet.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

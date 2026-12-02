@@ -203,6 +203,11 @@ public final class GetInstanceResult {
      */
     private String replicateSourceDb;
     /**
+     * @return Identifier of the source Multi-AZ DB cluster that this is a replica of.
+     * 
+     */
+    private String replicateSourceDbCluster;
+    /**
      * @return RDS Resource ID of this instance.
      * 
      */
@@ -506,6 +511,13 @@ public final class GetInstanceResult {
         return this.replicateSourceDb;
     }
     /**
+     * @return Identifier of the source Multi-AZ DB cluster that this is a replica of.
+     * 
+     */
+    public String replicateSourceDbCluster() {
+        return this.replicateSourceDbCluster;
+    }
+    /**
      * @return RDS Resource ID of this instance.
      * 
      */
@@ -606,6 +618,7 @@ public final class GetInstanceResult {
         private Boolean publiclyAccessible;
         private String region;
         private String replicateSourceDb;
+        private String replicateSourceDbCluster;
         private String resourceId;
         private Boolean storageEncrypted;
         private Integer storageThroughput;
@@ -656,6 +669,7 @@ public final class GetInstanceResult {
     	      this.publiclyAccessible = defaults.publiclyAccessible;
     	      this.region = defaults.region;
     	      this.replicateSourceDb = defaults.replicateSourceDb;
+    	      this.replicateSourceDbCluster = defaults.replicateSourceDbCluster;
     	      this.resourceId = defaults.resourceId;
     	      this.storageEncrypted = defaults.storageEncrypted;
     	      this.storageThroughput = defaults.storageThroughput;
@@ -991,6 +1005,14 @@ public final class GetInstanceResult {
             return this;
         }
         @CustomType.Setter
+        public Builder replicateSourceDbCluster(String replicateSourceDbCluster) {
+            if (replicateSourceDbCluster == null) {
+              throw new MissingRequiredPropertyException("GetInstanceResult", "replicateSourceDbCluster");
+            }
+            this.replicateSourceDbCluster = replicateSourceDbCluster;
+            return this;
+        }
+        @CustomType.Setter
         public Builder resourceId(String resourceId) {
             if (resourceId == null) {
               throw new MissingRequiredPropertyException("GetInstanceResult", "resourceId");
@@ -1098,6 +1120,7 @@ public final class GetInstanceResult {
             _resultValue.publiclyAccessible = publiclyAccessible;
             _resultValue.region = region;
             _resultValue.replicateSourceDb = replicateSourceDb;
+            _resultValue.replicateSourceDbCluster = replicateSourceDbCluster;
             _resultValue.resourceId = resourceId;
             _resultValue.storageEncrypted = storageEncrypted;
             _resultValue.storageThroughput = storageThroughput;

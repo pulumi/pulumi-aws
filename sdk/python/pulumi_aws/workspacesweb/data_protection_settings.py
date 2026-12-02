@@ -31,13 +31,13 @@ class DataProtectionSettingsArgs:
         """
         The set of arguments for constructing a DataProtectionSettings resource.
 
-        :param pulumi.Input[_builtins.str] display_name: The display name of the data protection settings.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the data protection settings.
                
                The following arguments are optional:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the data protection settings.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] description: The description of the data protection settings.
-        :param pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationArgs'] inline_redaction_configuration: The inline redaction configuration of the data protection settings. Detailed below.
+        :param pulumi.Input[_builtins.str] description: Description of the data protection settings.
+        :param pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationArgs'] inline_redaction_configuration: Inline redaction configuration of the data protection settings. Detailed below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -59,7 +59,7 @@ class DataProtectionSettingsArgs:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The display name of the data protection settings.
+        Display name of the data protection settings.
 
         The following arguments are optional:
         """
@@ -97,7 +97,7 @@ class DataProtectionSettingsArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the data protection settings.
+        Description of the data protection settings.
         """
         return pulumi.get(self, "description")
 
@@ -109,7 +109,7 @@ class DataProtectionSettingsArgs:
     @pulumi.getter(name="inlineRedactionConfiguration")
     def inline_redaction_configuration(self) -> pulumi.Input[Optional['DataProtectionSettingsInlineRedactionConfigurationArgs']]:
         """
-        The inline redaction configuration of the data protection settings. Detailed below.
+        Inline redaction configuration of the data protection settings. Detailed below.
         """
         return pulumi.get(self, "inline_redaction_configuration")
 
@@ -162,11 +162,11 @@ class _DataProtectionSettingsState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs that this data protection settings resource is associated with.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
         :param pulumi.Input[_builtins.str] data_protection_settings_arn: ARN of the data protection settings resource.
-        :param pulumi.Input[_builtins.str] description: The description of the data protection settings.
-        :param pulumi.Input[_builtins.str] display_name: The display name of the data protection settings.
+        :param pulumi.Input[_builtins.str] description: Description of the data protection settings.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the data protection settings.
                
                The following arguments are optional:
-        :param pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationArgs'] inline_redaction_configuration: The inline redaction configuration of the data protection settings. Detailed below.
+        :param pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationArgs'] inline_redaction_configuration: Inline redaction configuration of the data protection settings. Detailed below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
@@ -244,7 +244,7 @@ class _DataProtectionSettingsState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the data protection settings.
+        Description of the data protection settings.
         """
         return pulumi.get(self, "description")
 
@@ -256,7 +256,7 @@ class _DataProtectionSettingsState:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The display name of the data protection settings.
+        Display name of the data protection settings.
 
         The following arguments are optional:
         """
@@ -270,7 +270,7 @@ class _DataProtectionSettingsState:
     @pulumi.getter(name="inlineRedactionConfiguration")
     def inline_redaction_configuration(self) -> pulumi.Input[Optional['DataProtectionSettingsInlineRedactionConfigurationArgs']]:
         """
-        The inline redaction configuration of the data protection settings. Detailed below.
+        Inline redaction configuration of the data protection settings. Detailed below.
         """
         return pulumi.get(self, "inline_redaction_configuration")
 
@@ -432,11 +432,11 @@ class DataProtectionSettings(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the data protection settings.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] description: The description of the data protection settings.
-        :param pulumi.Input[_builtins.str] display_name: The display name of the data protection settings.
+        :param pulumi.Input[_builtins.str] description: Description of the data protection settings.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the data protection settings.
                
                The following arguments are optional:
-        :param pulumi.Input[Union['DataProtectionSettingsInlineRedactionConfigurationArgs', 'DataProtectionSettingsInlineRedactionConfigurationArgsDict', 'outputs.DataProtectionSettingsInlineRedactionConfiguration']] inline_redaction_configuration: The inline redaction configuration of the data protection settings. Detailed below.
+        :param pulumi.Input[Union['DataProtectionSettingsInlineRedactionConfigurationArgs', 'DataProtectionSettingsInlineRedactionConfigurationArgsDict', 'outputs.DataProtectionSettingsInlineRedactionConfiguration']] inline_redaction_configuration: Inline redaction configuration of the data protection settings. Detailed below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -619,11 +619,11 @@ class DataProtectionSettings(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs that this data protection settings resource is associated with.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
         :param pulumi.Input[_builtins.str] data_protection_settings_arn: ARN of the data protection settings resource.
-        :param pulumi.Input[_builtins.str] description: The description of the data protection settings.
-        :param pulumi.Input[_builtins.str] display_name: The display name of the data protection settings.
+        :param pulumi.Input[_builtins.str] description: Description of the data protection settings.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the data protection settings.
                
                The following arguments are optional:
-        :param pulumi.Input[Union['DataProtectionSettingsInlineRedactionConfigurationArgs', 'DataProtectionSettingsInlineRedactionConfigurationArgsDict', 'outputs.DataProtectionSettingsInlineRedactionConfiguration']] inline_redaction_configuration: The inline redaction configuration of the data protection settings. Detailed below.
+        :param pulumi.Input[Union['DataProtectionSettingsInlineRedactionConfigurationArgs', 'DataProtectionSettingsInlineRedactionConfigurationArgsDict', 'outputs.DataProtectionSettingsInlineRedactionConfiguration']] inline_redaction_configuration: Inline redaction configuration of the data protection settings. Detailed below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
@@ -706,7 +706,7 @@ class DataProtectionSettings(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the data protection settings.
+        Description of the data protection settings.
         """
         return pulumi.get(self, "description")
 
@@ -714,7 +714,7 @@ class DataProtectionSettings(pulumi.CustomResource):
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The display name of the data protection settings.
+        Display name of the data protection settings.
 
         The following arguments are optional:
         """
@@ -724,7 +724,7 @@ class DataProtectionSettings(pulumi.CustomResource):
     @pulumi.getter(name="inlineRedactionConfiguration")
     def inline_redaction_configuration(self) -> pulumi.Output[Optional['outputs.DataProtectionSettingsInlineRedactionConfiguration']]:
         """
-        The inline redaction configuration of the data protection settings. Detailed below.
+        Inline redaction configuration of the data protection settings. Detailed below.
         """
         return pulumi.get(self, "inline_redaction_configuration")
 
