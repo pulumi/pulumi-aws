@@ -98,8 +98,7 @@ namespace Pulumi.Aws.Lambda
         ///         {
         ///             Variables = reference.Apply(getFunctionResult =&gt; getFunctionResult.Environment?.Variables),
         ///         },
-        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; 
-        ///         {
+        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "executionTimeout", entry.ExecutionTimeout },
@@ -287,8 +286,7 @@ namespace Pulumi.Aws.Lambda
         ///         {
         ///             Variables = reference.Apply(getFunctionResult =&gt; getFunctionResult.Environment?.Variables),
         ///         },
-        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; 
-        ///         {
+        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "executionTimeout", entry.ExecutionTimeout },
@@ -476,8 +474,7 @@ namespace Pulumi.Aws.Lambda
         ///         {
         ///             Variables = reference.Apply(getFunctionResult =&gt; getFunctionResult.Environment?.Variables),
         ///         },
-        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; 
-        ///         {
+        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "executionTimeout", entry.ExecutionTimeout },

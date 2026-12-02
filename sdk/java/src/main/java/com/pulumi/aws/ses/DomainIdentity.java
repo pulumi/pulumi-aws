@@ -84,7 +84,7 @@ import javax.annotation.Nullable;
  *         var exampleAmazonsesVerificationRecord = new Record("exampleAmazonsesVerificationRecord", RecordArgs.builder()
  *             .zoneId("ABCDEFGHIJ123")
  *             .name("_amazonses.example.com")
- *             .type("TXT")
+ *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.TXT)
  *             .ttl(600)
  *             .records(example.verificationToken())
  *             .build());

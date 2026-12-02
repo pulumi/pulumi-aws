@@ -44,6 +44,9 @@ namespace Pulumi.Aws.NetworkFirewall
     ///             { "Tag1", "Value1" },
     ///             { "Tag2", "Value2" },
     ///         },
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "40m", update: "50m", delete: "1h"),
     ///     });
     /// 
     /// });

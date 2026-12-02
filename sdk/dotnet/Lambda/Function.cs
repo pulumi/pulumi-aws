@@ -779,6 +779,9 @@ namespace Pulumi.Aws.Lambda
     ///             { "Environment", "production" },
     ///             { "Type", "durable" },
     ///         },
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(delete: "60m"),
     ///     });
     /// 
     /// });
@@ -858,6 +861,9 @@ namespace Pulumi.Aws.Lambda
     ///         Role = exampleAwsIamRole.Arn,
     ///         Handler = "index.handler",
     ///         Runtime = Aws.Lambda.Runtime.NodeJS24dX,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(delete: "60m"),
     ///     });
     /// 
     /// });

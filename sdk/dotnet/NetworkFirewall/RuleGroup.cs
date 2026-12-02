@@ -79,8 +79,7 @@ namespace Pulumi.Aws.NetworkFirewall
     ///         {
     ///             RulesSource = new Aws.NetworkFirewall.Inputs.RuleGroupRuleGroupRulesSourceArgs
     ///             {
-    ///                 StatefulRules = ips.Select(entry =&gt; 
-    ///                 {
+    ///                 StatefulRules = ips.Select(entry =&gt; {
     ///                     return new Aws.NetworkFirewall.Inputs.RuleGroupRuleGroupRulesSourceStatefulRuleArgs
     ///                     {
     ///                         Header = new Aws.NetworkFirewall.Inputs.RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs

@@ -1196,7 +1196,7 @@ public final class LambdaFunctions {
      *             .name("secure-function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .codeSigningConfigArn(securityConfig.arn())
      *             .tags(Map.ofEntries(
      *                 Map.entry("Environment", "production"),
@@ -1259,7 +1259,7 @@ public final class LambdaFunctions {
      *                 .name("conditional-function")
      *                 .role(lambdaRole.get("arn"))
      *                 .handler("index.handler")
-     *                 .runtime("python3.12")
+     *                 .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *                 .codeSigningConfigArn(example.arn())
      *                 .build());
      * 
@@ -1412,7 +1412,7 @@ public final class LambdaFunctions {
      *             .name("secure-function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .codeSigningConfigArn(securityConfig.arn())
      *             .tags(Map.ofEntries(
      *                 Map.entry("Environment", "production"),
@@ -1475,7 +1475,7 @@ public final class LambdaFunctions {
      *                 .name("conditional-function")
      *                 .role(lambdaRole.get("arn"))
      *                 .handler("index.handler")
-     *                 .runtime("python3.12")
+     *                 .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *                 .codeSigningConfigArn(example.arn())
      *                 .build());
      * 
@@ -1628,7 +1628,7 @@ public final class LambdaFunctions {
      *             .name("secure-function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .codeSigningConfigArn(securityConfig.arn())
      *             .tags(Map.ofEntries(
      *                 Map.entry("Environment", "production"),
@@ -1691,7 +1691,7 @@ public final class LambdaFunctions {
      *                 .name("conditional-function")
      *                 .role(lambdaRole.get("arn"))
      *                 .handler("index.handler")
-     *                 .runtime("python3.12")
+     *                 .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *                 .codeSigningConfigArn(example.arn())
      *                 .build());
      * 
@@ -1844,7 +1844,7 @@ public final class LambdaFunctions {
      *             .name("secure-function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .codeSigningConfigArn(securityConfig.arn())
      *             .tags(Map.ofEntries(
      *                 Map.entry("Environment", "production"),
@@ -1907,7 +1907,7 @@ public final class LambdaFunctions {
      *                 .name("conditional-function")
      *                 .role(lambdaRole.get("arn"))
      *                 .handler("index.handler")
-     *                 .runtime("python3.12")
+     *                 .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *                 .codeSigningConfigArn(example.arn())
      *                 .build());
      * 
@@ -2060,7 +2060,7 @@ public final class LambdaFunctions {
      *             .name("secure-function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .codeSigningConfigArn(securityConfig.arn())
      *             .tags(Map.ofEntries(
      *                 Map.entry("Environment", "production"),
@@ -2123,7 +2123,7 @@ public final class LambdaFunctions {
      *                 .name("conditional-function")
      *                 .role(lambdaRole.get("arn"))
      *                 .handler("index.handler")
-     *                 .runtime("python3.12")
+     *                 .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *                 .codeSigningConfigArn(example.arn())
      *                 .build());
      * 
@@ -3154,7 +3154,7 @@ public final class LambdaFunctions {
      *         var lambdaAlias = new Record("lambdaAlias", RecordArgs.builder()
      *             .zoneId(exampleAwsRoute53Zone.get("zoneId"))
      *             .name("api.example.com")
-     *             .type("CNAME")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
      *             .ttl(300)
      *             .records(StdFunctions.replace(ReplaceArgs.builder()
      *                 .text(example.functionUrl())
@@ -3286,7 +3286,7 @@ public final class LambdaFunctions {
      *         var lambdaAlias = new Record("lambdaAlias", RecordArgs.builder()
      *             .zoneId(exampleAwsRoute53Zone.get("zoneId"))
      *             .name("api.example.com")
-     *             .type("CNAME")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
      *             .ttl(300)
      *             .records(StdFunctions.replace(ReplaceArgs.builder()
      *                 .text(example.functionUrl())
@@ -3418,7 +3418,7 @@ public final class LambdaFunctions {
      *         var lambdaAlias = new Record("lambdaAlias", RecordArgs.builder()
      *             .zoneId(exampleAwsRoute53Zone.get("zoneId"))
      *             .name("api.example.com")
-     *             .type("CNAME")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
      *             .ttl(300)
      *             .records(StdFunctions.replace(ReplaceArgs.builder()
      *                 .text(example.functionUrl())
@@ -3550,7 +3550,7 @@ public final class LambdaFunctions {
      *         var lambdaAlias = new Record("lambdaAlias", RecordArgs.builder()
      *             .zoneId(exampleAwsRoute53Zone.get("zoneId"))
      *             .name("api.example.com")
-     *             .type("CNAME")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
      *             .ttl(300)
      *             .records(StdFunctions.replace(ReplaceArgs.builder()
      *                 .text(example.functionUrl())
@@ -3682,7 +3682,7 @@ public final class LambdaFunctions {
      *         var lambdaAlias = new Record("lambdaAlias", RecordArgs.builder()
      *             .zoneId(exampleAwsRoute53Zone.get("zoneId"))
      *             .name("api.example.com")
-     *             .type("CNAME")
+     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.CNAME)
      *             .ttl(300)
      *             .records(StdFunctions.replace(ReplaceArgs.builder()
      *                 .text(example.functionUrl())
@@ -5103,7 +5103,7 @@ public final class LambdaFunctions {
      *             .name("example_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(example.arn())
      *             .build());
      * 
@@ -5196,7 +5196,7 @@ public final class LambdaFunctions {
      *             .name("multi_layer_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("app.handler")
-     *             .runtime("python3.12")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *             .architectures("arm64")
      *             .layers(            
      *                 pythonLayer.arn(),
@@ -5291,7 +5291,7 @@ public final class LambdaFunctions {
      *             .name("cross_account_example")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(sharedLayer.arn())
      *             .build());
      * 
@@ -5378,7 +5378,7 @@ public final class LambdaFunctions {
      *             .name("example_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(example.arn())
      *             .build());
      * 
@@ -5471,7 +5471,7 @@ public final class LambdaFunctions {
      *             .name("multi_layer_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("app.handler")
-     *             .runtime("python3.12")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *             .architectures("arm64")
      *             .layers(            
      *                 pythonLayer.arn(),
@@ -5566,7 +5566,7 @@ public final class LambdaFunctions {
      *             .name("cross_account_example")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(sharedLayer.arn())
      *             .build());
      * 
@@ -5653,7 +5653,7 @@ public final class LambdaFunctions {
      *             .name("example_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(example.arn())
      *             .build());
      * 
@@ -5746,7 +5746,7 @@ public final class LambdaFunctions {
      *             .name("multi_layer_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("app.handler")
-     *             .runtime("python3.12")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *             .architectures("arm64")
      *             .layers(            
      *                 pythonLayer.arn(),
@@ -5841,7 +5841,7 @@ public final class LambdaFunctions {
      *             .name("cross_account_example")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(sharedLayer.arn())
      *             .build());
      * 
@@ -5928,7 +5928,7 @@ public final class LambdaFunctions {
      *             .name("example_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(example.arn())
      *             .build());
      * 
@@ -6021,7 +6021,7 @@ public final class LambdaFunctions {
      *             .name("multi_layer_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("app.handler")
-     *             .runtime("python3.12")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *             .architectures("arm64")
      *             .layers(            
      *                 pythonLayer.arn(),
@@ -6116,7 +6116,7 @@ public final class LambdaFunctions {
      *             .name("cross_account_example")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(sharedLayer.arn())
      *             .build());
      * 
@@ -6203,7 +6203,7 @@ public final class LambdaFunctions {
      *             .name("example_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(example.arn())
      *             .build());
      * 
@@ -6296,7 +6296,7 @@ public final class LambdaFunctions {
      *             .name("multi_layer_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("app.handler")
-     *             .runtime("python3.12")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *             .architectures("arm64")
      *             .layers(            
      *                 pythonLayer.arn(),
@@ -6391,7 +6391,7 @@ public final class LambdaFunctions {
      *             .name("cross_account_example")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(sharedLayer.arn())
      *             .build());
      * 
@@ -6478,7 +6478,7 @@ public final class LambdaFunctions {
      *             .name("example_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(example.arn())
      *             .build());
      * 
@@ -6571,7 +6571,7 @@ public final class LambdaFunctions {
      *             .name("multi_layer_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("app.handler")
-     *             .runtime("python3.12")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *             .architectures("arm64")
      *             .layers(            
      *                 pythonLayer.arn(),
@@ -6666,7 +6666,7 @@ public final class LambdaFunctions {
      *             .name("cross_account_example")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(sharedLayer.arn())
      *             .build());
      * 
@@ -6753,7 +6753,7 @@ public final class LambdaFunctions {
      *             .name("example_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(example.arn())
      *             .build());
      * 
@@ -6846,7 +6846,7 @@ public final class LambdaFunctions {
      *             .name("multi_layer_function")
      *             .role(lambdaRole.get("arn"))
      *             .handler("app.handler")
-     *             .runtime("python3.12")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
      *             .architectures("arm64")
      *             .layers(            
      *                 pythonLayer.arn(),
@@ -6941,7 +6941,7 @@ public final class LambdaFunctions {
      *             .name("cross_account_example")
      *             .role(lambdaRole.get("arn"))
      *             .handler("index.handler")
-     *             .runtime("nodejs24.x")
+     *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
      *             .layers(sharedLayer.arn())
      *             .build());
      * 

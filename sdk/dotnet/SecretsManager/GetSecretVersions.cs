@@ -72,7 +72,7 @@ namespace Pulumi.Aws.SecretsManager
         ///         ["example"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = exampleAwsSecretsmanagerSecretVersion.SecretString,
-        ///         }).Apply(invoke =&gt; invoke.Result?.Key1),
+        ///         }).Apply(invoke =&gt; invoke.Result["key1"]),
         ///     };
         /// });
         /// ```
@@ -141,7 +141,7 @@ namespace Pulumi.Aws.SecretsManager
         ///         ["example"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = exampleAwsSecretsmanagerSecretVersion.SecretString,
-        ///         }).Apply(invoke =&gt; invoke.Result?.Key1),
+        ///         }).Apply(invoke =&gt; invoke.Result["key1"]),
         ///     };
         /// });
         /// ```
@@ -210,7 +210,7 @@ namespace Pulumi.Aws.SecretsManager
         ///         ["example"] = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = exampleAwsSecretsmanagerSecretVersion.SecretString,
-        ///         }).Apply(invoke =&gt; invoke.Result?.Key1),
+        ///         }).Apply(invoke =&gt; invoke.Result["key1"]),
         ///     };
         /// });
         /// ```

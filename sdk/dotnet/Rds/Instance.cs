@@ -107,6 +107,9 @@ namespace Pulumi.Aws.Rds
     ///         Password = "avoid-plaintext-passwords",
     ///         Username = "test",
     ///         StorageEncrypted = true,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "3h", delete: "3h", update: "3h"),
     ///     });
     /// 
     ///     var test_replica = new Aws.Rds.Instance("test-replica", new()
@@ -122,6 +125,9 @@ namespace Pulumi.Aws.Rds
     ///         MultiAz = false,
     ///         SkipFinalSnapshot = true,
     ///         StorageEncrypted = true,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "3h", delete: "3h", update: "3h"),
     ///     });
     /// 
     /// });
@@ -195,6 +201,9 @@ namespace Pulumi.Aws.Rds
     ///         Password = "avoid-plaintext-passwords",
     ///         StorageEncrypted = true,
     ///         Username = "test",
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "3h", delete: "3h", update: "3h"),
     ///     });
     /// 
     /// });

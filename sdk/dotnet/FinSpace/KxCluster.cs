@@ -78,6 +78,9 @@ namespace Pulumi.Aws.FinSpace
     ///         ReleaseLabel = "1.0",
     ///         AzMode = "SINGLE",
     ///         AvailabilityZoneId = "use1-az2",
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "18h", update: "18h"),
     ///     });
     /// 
     /// });

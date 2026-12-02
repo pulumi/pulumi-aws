@@ -34,7 +34,7 @@ namespace Pulumi.Aws.CloudFormation
         ///     {
         ///         Ami = "ami-abb07bcb",
         ///         InstanceType = Aws.Ec2.InstanceType.T2_Micro,
-        ///         SubnetId = network.Apply(getStackResult =&gt; getStackResult.Outputs?.SubnetId),
+        ///         SubnetId = network.Apply(getStackResult =&gt; getStackResult.Outputs["SubnetId"]),
         ///         Tags = 
         ///         {
         ///             { "Name", "HelloWorld" },
@@ -70,7 +70,7 @@ namespace Pulumi.Aws.CloudFormation
         ///     {
         ///         Ami = "ami-abb07bcb",
         ///         InstanceType = Aws.Ec2.InstanceType.T2_Micro,
-        ///         SubnetId = network.Apply(getStackResult =&gt; getStackResult.Outputs?.SubnetId),
+        ///         SubnetId = network.Apply(getStackResult =&gt; getStackResult.Outputs["SubnetId"]),
         ///         Tags = 
         ///         {
         ///             { "Name", "HelloWorld" },
@@ -106,7 +106,7 @@ namespace Pulumi.Aws.CloudFormation
         ///     {
         ///         Ami = "ami-abb07bcb",
         ///         InstanceType = Aws.Ec2.InstanceType.T2_Micro,
-        ///         SubnetId = network.Apply(getStackResult =&gt; getStackResult.Outputs?.SubnetId),
+        ///         SubnetId = network.Apply(getStackResult =&gt; getStackResult.Outputs["SubnetId"]),
         ///         Tags = 
         ///         {
         ///             { "Name", "HelloWorld" },

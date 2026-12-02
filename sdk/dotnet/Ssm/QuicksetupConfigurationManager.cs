@@ -38,11 +38,9 @@ namespace Pulumi.Aws.Ssm
     /// 
     ///     // transform the output of the aws_ssm_patch_baselines function
     ///     // into the format expected by the SelectedPatchBaselines parameter
-    ///     var selectedPatchBaselines = JsonSerializer.Serialize(.ToDictionary(item =&gt; {
-    ///         var baseline = item.Value;
+    ///     var selectedPatchBaselines = JsonSerializer.Serialize(.ToDictionary(baseline =&gt; {
     ///         return baseline.OperatingSystem;
-    ///     }, item =&gt; {
-    ///         var baseline = item.Value;
+    ///     }, baseline =&gt; {
     ///         return 
     ///         {
     ///             { "value", baseline.BaselineId },

@@ -113,7 +113,7 @@ import javax.annotation.Nullable;
  *             .name("example-function")
  *             .role(lambdaRole.arn())
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
  *             .build());
  * 
  *         final var gatewayLambdaInvoke = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()

@@ -160,7 +160,7 @@ import javax.annotation.Nullable;
  * 
  *         var foo = new Instance("foo", InstanceArgs.builder()
  *             .ami("ami-5189a661")
- *             .instanceType("t2.micro")
+ *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
  *             .privateIp("10.0.0.12")
  *             .subnetId(myTestSubnet.id())
  *             .build());

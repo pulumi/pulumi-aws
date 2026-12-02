@@ -47,8 +47,9 @@ namespace Pulumi.Aws
         /// 
         ///     var exampleGroup = new Aws.AutoScaling.Group("example", new()
         ///     {
-        ///         Tags = .Select(entry =&gt; 
-        ///         {
+        ///         Tags = .Select(item =&gt; {
+        ///             var key = item.Key;
+        ///             var entry = item.Value;
         ///             return 
         ///             {
         ///                 { "key", key },
@@ -100,8 +101,9 @@ namespace Pulumi.Aws
         /// 
         ///     var exampleGroup = new Aws.AutoScaling.Group("example", new()
         ///     {
-        ///         Tags = .Select(entry =&gt; 
-        ///         {
+        ///         Tags = .Select(item =&gt; {
+        ///             var key = item.Key;
+        ///             var entry = item.Value;
         ///             return 
         ///             {
         ///                 { "key", key },
@@ -153,8 +155,9 @@ namespace Pulumi.Aws
         /// 
         ///     var exampleGroup = new Aws.AutoScaling.Group("example", new()
         ///     {
-        ///         Tags = .Select(entry =&gt; 
-        ///         {
+        ///         Tags = .Select(item =&gt; {
+        ///             var key = item.Key;
+        ///             var entry = item.Value;
         ///             return 
         ///             {
         ///                 { "key", key },
