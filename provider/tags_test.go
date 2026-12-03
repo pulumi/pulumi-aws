@@ -1,0 +1,522 @@
+// Copyright 2016-2026, Pulumi Corporation.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package provider
+
+import (
+	"context"
+	"maps"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
+	shimv2 "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim/sdk-v2"
+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
+)
+
+func TestTagsAllSchemaComputedOnly(t *testing.T) {
+	t.Parallel()
+
+	p := Provider()
+
+	sdkv2Resources := []string{
+		"aws_s3_bucket",
+		"aws_sqs_queue",
+		"aws_appconfig_application",
+		"aws_security_group",
+	}
+	for _, key := range sdkv2Resources {
+		res, ok := p.Resources[key]
+		require.True(t, ok, "missing SDKv2 resource %q", key)
+		tagsAll := res.GetFields()["tags_all"]
+		require.NotNil(t, tagsAll, "expected tags_all SchemaInfo on %q", key)
+		assertBoolPtr(t, tagsAll.MarkAsComputedOnly, true, "tags_all MarkAsComputedOnly on %q", key)
+		assertBoolPtr(t, tagsAll.MarkAsOptional, false, "tags_all MarkAsOptional on %q", key)
+	}
+
+	// Plugin Framework resources already mark tags_all Computed-only upstream,
+	// so markTagsAllComputedOnly should not add a tags_all SchemaInfo override.
+	pfRes, ok := p.Resources["aws_appconfig_environment"]
+	require.True(t, ok, "missing PF resource aws_appconfig_environment")
+	assert.Nil(t, pfRes.GetFields()["tags_all"], "PF resource should not need tags_all SchemaInfo override")
+}
+
+func TestTagsValidateResourceNoWarnings(t *testing.T) {
+	t.Parallel()
+
+	p := Provider()
+	ctx := context.Background()
+	v2p := shimv2.NewProvider(newUpstreamProvider(ctx).SDKV2Provider)
+
+	type resourceCase struct {
+		tfName     string
+		baseConfig resource.PropertyMap
+	}
+	resources := []resourceCase{
+		{
+			tfName: "aws_s3_bucket",
+			baseConfig: resource.PropertyMap{
+				"bucket": resource.NewStringProperty("test-bucket"),
+			},
+		},
+		{
+			tfName: "aws_sqs_queue",
+			baseConfig: resource.PropertyMap{
+				"name": resource.NewStringProperty("test-queue"),
+			},
+		},
+		{
+			tfName: "aws_appconfig_application",
+			baseConfig: resource.PropertyMap{
+				"name": resource.NewStringProperty("test-app"),
+			},
+		},
+		{
+			tfName: "aws_security_group",
+			baseConfig: resource.PropertyMap{
+				"name": resource.NewStringProperty("test-sg"),
+			},
+		},
+	}
+
+	type tagCase struct {
+		name        string
+		tags        map[string]string
+		defaultTags map[string]string
+		ignoreKeys  []string
+	}
+	tagCases := []tagCase{
+		{
+			name: "untagged",
+		},
+		{
+			name: "resource-tags-only",
+			tags: map[string]string{"env": "dev"},
+		},
+		{
+			name:        "default-tags-only",
+			defaultTags: map[string]string{"owner": "team"},
+		},
+		{
+			name:        "resource-and-default-tags",
+			tags:        map[string]string{"env": "dev", "owner": "override"},
+			defaultTags: map[string]string{"owner": "team", "cost": "123"},
+		},
+		{
+			name:        "ignore-tags-with-default-tags",
+			defaultTags: map[string]string{"owner": "team", "ignored": "x"},
+			ignoreKeys:  []string{"ignored"},
+		},
+	}
+
+	for _, rc := range resources {
+		resInfo := p.Resources[rc.tfName]
+		require.NotNil(t, resInfo, "missing ResourceInfo for %q", rc.tfName)
+		tfRes := p.P.ResourcesMap().Get(rc.tfName)
+		require.NotNil(t, tfRes, "missing shim resource for %q", rc.tfName)
+
+		for _, tc := range tagCases {
+			t.Run(rc.tfName+"/"+tc.name, func(t *testing.T) {
+				t.Parallel()
+
+				cfg := rc.baseConfig.Copy()
+				if tc.tags != nil {
+					cfg["tags"] = stringMapPropertyValue(tc.tags)
+				}
+
+				meta := resource.PropertyMap{
+					"region": resource.NewStringProperty("us-east-1"),
+				}
+				if tc.defaultTags != nil {
+					meta["defaultTags"] = resource.NewObjectProperty(resource.PropertyMap{
+						"tags": stringMapPropertyValue(tc.defaultTags),
+					})
+				}
+				if len(tc.ignoreKeys) > 0 {
+					vals := make([]resource.PropertyValue, len(tc.ignoreKeys))
+					for i, k := range tc.ignoreKeys {
+						vals[i] = resource.NewStringProperty(k)
+					}
+					meta["ignoreTags"] = resource.NewObjectProperty(resource.PropertyMap{
+						"keys": resource.NewArrayProperty(vals),
+					})
+				}
+
+				news := cfg
+				if resInfo.PreCheckCallback != nil {
+					var err error
+					news, err = resInfo.PreCheckCallback(ctx, news, meta)
+					require.NoError(t, err)
+				}
+				assert.NotContains(t, news, resource.PropertyKey("tagsAll"), "PreCheckCallback should not inject tagsAll for %s (%s)", rc.tfName, tc.name)
+
+				tfInputs, _, err := tfbridge.MakeTerraformInputs(
+					ctx,
+					&tfbridge.PulumiResource{
+						URN:        resource.URN("urn:pulumi:test::proj::" + string(resInfo.Tok) + "::res"),
+						Properties: news,
+					},
+					meta,
+					resource.PropertyMap{},
+					news,
+					tfRes.Schema(),
+					resInfo.GetFields(),
+				)
+				require.NoError(t, err)
+				assert.NotContains(t, tfInputs, "tags_all", "MakeTerraformInputs should not populate tags_all for %s (%s)", rc.tfName, tc.name)
+
+				tfConfig := tfbridge.MakeTerraformConfigFromInputs(ctx, v2p, tfInputs)
+				warns, errs := v2p.ValidateResource(ctx, rc.tfName, tfConfig)
+				assert.Empty(t, warns, "expected zero validation warnings for %s (%s)", rc.tfName, tc.name)
+				assert.Empty(t, errs, "expected zero validation errors for %s (%s)", rc.tfName, tc.name)
+			})
+		}
+	}
+}
+
+func TestTagsDiffMatrix(t *testing.T) {
+	setReplayAWSEnv(t)
+
+	type resourceSpec struct {
+		name      string
+		urn       string
+		id        string
+		baseProps map[string]any
+		// extraStateProps are read-only/computed outputs required in prior state.
+		extraStateProps map[string]any
+	}
+	resources := []resourceSpec{
+		{
+			name: "sdkv2-s3-bucket",
+			urn:  "urn:pulumi:test::tags-matrix::aws:s3/bucket:Bucket::testBucket",
+			id:   "test-bucket-1234567",
+			baseProps: map[string]any{
+				"bucket": "test-bucket-1234567",
+				"region": "us-east-1",
+			},
+			extraStateProps: map[string]any{
+				"forceDestroy": false,
+			},
+		},
+		{
+			name: "sdkv2-sqs-queue",
+			urn:  "urn:pulumi:test::tags-matrix::aws:sqs/queue:Queue::testQueue",
+			id:   "https://sqs.us-east-1.amazonaws.com/123456789012/test-queue-1234567",
+			baseProps: map[string]any{
+				"name":   "test-queue-1234567",
+				"region": "us-east-1",
+			},
+			extraStateProps: map[string]any{
+				"contentBasedDeduplication": false,
+				"delaySeconds":              0,
+				"fifoQueue":                 false,
+				"maxMessageSize":            262144,
+				"messageRetentionSeconds":   345600,
+				"receiveWaitTimeSeconds":    0,
+				"visibilityTimeoutSeconds":  30,
+			},
+		},
+		{
+			name: "pf-appconfig-environment",
+			urn:  "urn:pulumi:test::tags-matrix::aws:appconfig/environment:Environment::testEnv",
+			id:   "env1234:app1234",
+			baseProps: map[string]any{
+				"applicationId": "app1234",
+				"name":          "test-env",
+				"region":        "us-east-1",
+			},
+			extraStateProps: map[string]any{
+				"environmentId": "env1234",
+				"arn":           "arn:aws:appconfig:us-east-1:123456789012:application/app1234/environment/env1234",
+				"description":   "",
+				"monitors":      []any{},
+				"state":         "READY_FOR_DEPLOYMENT",
+			},
+		},
+	}
+
+	type diffCase struct {
+		name           string
+		oldDefaultTags map[string]string
+		oldTags        map[string]string
+		newDefaultTags map[string]string
+		newTags        map[string]string
+		wantChanges    pulumirpc.DiffResponse_DiffChanges
+	}
+	cases := []diffCase{
+		{
+			name:        "untagged-noop",
+			wantChanges: pulumirpc.DiffResponse_DIFF_NONE,
+		},
+		{
+			name:           "default-tags-only-noop",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			newDefaultTags: map[string]string{"env": "prod"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_NONE,
+		},
+		{
+			name:           "default-and-resource-tags-with-shadowing-noop",
+			oldDefaultTags: map[string]string{"env": "prod", "owner": "platform"},
+			oldTags:        map[string]string{"env": "override", "app": "web"},
+			newDefaultTags: map[string]string{"env": "prod", "owner": "platform"},
+			newTags:        map[string]string{"env": "override", "app": "web"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_NONE,
+		},
+		{
+			name:           "add-default-tags",
+			newDefaultTags: map[string]string{"env": "prod"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "update-default-tags-value",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			newDefaultTags: map[string]string{"env": "staging"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "add-second-default-tag",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			newDefaultTags: map[string]string{"env": "prod", "team": "core"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "remove-one-of-two-default-tags",
+			oldDefaultTags: map[string]string{"env": "prod", "team": "core"},
+			newDefaultTags: map[string]string{"team": "core"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "remove-all-default-tags-without-resource-tags",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "remove-all-default-tags-keeping-resource-tags",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			oldTags:        map[string]string{"app": "web"},
+			newTags:        map[string]string{"app": "web"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "drop-resource-tags-keeping-default-tags",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			oldTags:        map[string]string{"app": "web"},
+			newDefaultTags: map[string]string{"env": "prod"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "update-default-tag-to-empty-string",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			newDefaultTags: map[string]string{"env": ""},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "remove-all-empty-string-default-tags",
+			oldDefaultTags: map[string]string{"env": ""},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+		{
+			name:           "change-resource-tag-with-default-tags",
+			oldDefaultTags: map[string]string{"env": "prod"},
+			oldTags:        map[string]string{"app": "web"},
+			newDefaultTags: map[string]string{"env": "prod"},
+			newTags:        map[string]string{"app": "api"},
+			wantChanges:    pulumirpc.DiffResponse_DIFF_SOME,
+		},
+	}
+
+	stateShapes := []struct {
+		name               string
+		tagsAllInOldInputs bool
+	}{
+		{name: "v7x-state-with-tagsAll-input", tagsAllInOldInputs: true},
+		{name: "new-state-without-tagsAll-input", tagsAllInOldInputs: false},
+	}
+
+	ctx := context.Background()
+
+	for _, rs := range resources {
+		for _, shape := range stateShapes {
+			for _, tc := range cases {
+				t.Run(rs.name+"/"+shape.name+"/"+tc.name, func(t *testing.T) {
+					server := configureTestTagProvider(t, ctx, tc.newDefaultTags)
+
+					oldTagsAll := mergeStringMaps(tc.oldDefaultTags, tc.oldTags)
+
+					oldInputs := maps.Clone(rs.baseProps)
+					if tc.oldTags != nil {
+						oldInputs["tags"] = toAnyMap(tc.oldTags)
+					}
+					if shape.tagsAllInOldInputs {
+						oldInputs["tagsAll"] = toAnyMap(oldTagsAll)
+					}
+
+					olds := maps.Clone(rs.baseProps)
+					olds["id"] = rs.id
+					for k, v := range rs.extraStateProps {
+						olds[k] = v
+					}
+					if tc.oldTags != nil {
+						olds["tags"] = toAnyMap(tc.oldTags)
+					}
+					olds["tagsAll"] = toAnyMap(oldTagsAll)
+
+					rawNews := maps.Clone(rs.baseProps)
+					if tc.newTags != nil {
+						rawNews["tags"] = toAnyMap(tc.newTags)
+					}
+
+					checkResp, err := server.Check(ctx, &pulumirpc.CheckRequest{
+						Urn:  rs.urn,
+						Olds: mustStruct(t, oldInputs),
+						News: mustStruct(t, rawNews),
+					})
+					require.NoError(t, err)
+					require.Empty(t, checkResp.Failures, "unexpected Check failures")
+					_, hasTagsAllInput := checkResp.Inputs.GetFields()["tagsAll"]
+					assert.False(t, hasTagsAllInput, "Check should not inject tagsAll into inputs")
+
+					diffResp, err := server.Diff(ctx, &pulumirpc.DiffRequest{
+						Id:        rs.id,
+						Urn:       rs.urn,
+						Olds:      mustStruct(t, olds),
+						OldInputs: mustStruct(t, oldInputs),
+						News:      checkResp.Inputs,
+					})
+					require.NoError(t, err)
+					assert.Empty(t, diffResp.Replaces, "tag transition should not force replacement")
+					assert.Equal(t, tc.wantChanges, diffResp.Changes,
+						"unexpected diff changes (detailedDiff=%v)", diffResp.DetailedDiff)
+				})
+			}
+		}
+	}
+}
+
+func TestTagsDiffUnknownResourceTags(t *testing.T) {
+	setReplayAWSEnv(t)
+	ctx := context.Background()
+
+	const unknownSentinel = "04da6b54-80e4-46f7-96ec-b56ff0331ba9"
+
+	server := configureTestTagProvider(t, ctx, map[string]string{"env": "prod"})
+
+	oldInputs := map[string]any{
+		"bucket": "test-bucket-unknown",
+		"region": "us-east-1",
+		"tags":   map[string]any{"app": "web"},
+	}
+	olds := map[string]any{
+		"id":      "test-bucket-unknown",
+		"bucket":  "test-bucket-unknown",
+		"region":  "us-east-1",
+		"tags":    map[string]any{"app": "web"},
+		"tagsAll": map[string]any{"env": "prod", "app": "web"},
+	}
+	rawNews := map[string]any{
+		"bucket": "test-bucket-unknown",
+		"region": "us-east-1",
+		"tags":   unknownSentinel,
+	}
+
+	checkResp, err := server.Check(ctx, &pulumirpc.CheckRequest{
+		Urn:  "urn:pulumi:test::tags-unknown::aws:s3/bucket:Bucket::testBucket",
+		Olds: mustStruct(t, oldInputs),
+		News: mustStruct(t, rawNews),
+	})
+	require.NoError(t, err)
+	require.Empty(t, checkResp.Failures)
+
+	diffResp, err := server.Diff(ctx, &pulumirpc.DiffRequest{
+		Id:        "test-bucket-unknown",
+		Urn:       "urn:pulumi:test::tags-unknown::aws:s3/bucket:Bucket::testBucket",
+		Olds:      mustStruct(t, olds),
+		OldInputs: mustStruct(t, oldInputs),
+		News:      checkResp.Inputs,
+	})
+	require.NoError(t, err)
+	assert.Empty(t, diffResp.Replaces)
+	assert.Equal(t, pulumirpc.DiffResponse_DIFF_SOME, diffResp.Changes)
+}
+
+func configureTestTagProvider(
+	t *testing.T,
+	ctx context.Context,
+	defaultTags map[string]string,
+) pulumirpc.ResourceProviderServer {
+	t.Helper()
+
+	server, err := testProviderServer()
+	require.NoError(t, err)
+
+	cfgNews := map[string]any{
+		"accessKey":                 "test",
+		"region":                    "us-east-1",
+		"secretKey":                 "test",
+		"skipCredentialsValidation": "true",
+		"skipMetadataApiCheck":      "true",
+		"skipRegionValidation":      "true",
+		"skipRequestingAccountId":   "true",
+		"version":                   "7.0.0",
+	}
+	if len(defaultTags) > 0 {
+		cfgNews["defaultTags"] = map[string]any{
+			"tags": toAnyMap(defaultTags),
+		}
+	}
+
+	checkCfgResp, err := server.CheckConfig(ctx, &pulumirpc.CheckRequest{
+		Urn:  "urn:pulumi:test::tags-matrix::pulumi:providers:aws::default",
+		Olds: mustStruct(t, map[string]any{}),
+		News: mustStruct(t, cfgNews),
+	})
+	require.NoError(t, err)
+	require.Empty(t, checkCfgResp.Failures)
+
+	_, err = server.Configure(ctx, &pulumirpc.ConfigureRequest{
+		Args:            checkCfgResp.Inputs,
+		AcceptSecrets:   true,
+		AcceptResources: true,
+		SendsOldInputs:  true,
+	})
+	require.NoError(t, err)
+
+	return server
+}
+
+func stringMapPropertyValue(m map[string]string) resource.PropertyValue {
+	pm := make(resource.PropertyMap, len(m))
+	for k, v := range m {
+		pm[resource.PropertyKey(k)] = resource.NewStringProperty(v)
+	}
+	return resource.NewObjectProperty(pm)
+}
+
+func mergeStringMaps(base, override map[string]string) map[string]string {
+	merged := make(map[string]string, len(base)+len(override))
+	maps.Copy(merged, base)
+	maps.Copy(merged, override)
+	return merged
+}
+
+func toAnyMap(m map[string]string) map[string]any {
+	out := make(map[string]any, len(m))
+	for k, v := range m {
+		out[k] = v
+	}
+	return out
+}
