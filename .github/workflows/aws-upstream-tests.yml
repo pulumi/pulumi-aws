@@ -60,7 +60,7 @@ jobs:
             tests: 'TestAccCognitoIDPIdentityProvider_(defaultProviderDetails|samlDefaultProviderDetails)'
           - service: provider-sdkv2
             pkg_name: internal/provider/sdkv2
-            tests: TestAccProvider_DefaultTags_removeAllNoRefresh
+            tests: 'TestAccProvider_DefaultTags_removeAllNoRefresh|TestSetTagsAll'
           # TODO[pulumi/pulumi-aws#5388] route53resolver tests flaky
           # - service: route53resolver
           #   tests: TestAccRoute53Resolver

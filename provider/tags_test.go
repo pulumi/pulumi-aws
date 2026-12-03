@@ -21,7 +21,6 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"google.golang.org/protobuf/types/known/structpb"
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 	shimv2 "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim/sdk-v2"
@@ -49,14 +48,11 @@ func TestTagsAllSchemaComputedOnly(t *testing.T) {
 		assertBoolPtr(t, tagsAll.MarkAsOptional, false, "tags_all MarkAsOptional on %q", key)
 	}
 
-	// Plugin Framework resources already mark tags_all Computed-only upstream.
+	// Plugin Framework resources already mark tags_all Computed-only upstream,
+	// so markTagsAllComputedOnly should not add a tags_all SchemaInfo override.
 	pfRes, ok := p.Resources["aws_appconfig_environment"]
 	require.True(t, ok, "missing PF resource aws_appconfig_environment")
-	if fields := pfRes.GetFields(); fields != nil {
-		if tagsAll := fields["tags_all"]; tagsAll != nil && tagsAll.MarkAsComputedOnly != nil {
-			assert.False(t, *tagsAll.MarkAsComputedOnly, "PF resource should not need MarkAsComputedOnly override")
-		}
-	}
+	assert.Nil(t, pfRes.GetFields()["tags_all"], "PF resource should not need tags_all SchemaInfo override")
 }
 
 func TestTagsValidateResourceNoWarnings(t *testing.T) {
@@ -166,6 +162,7 @@ func TestTagsValidateResourceNoWarnings(t *testing.T) {
 					news, err = resInfo.PreCheckCallback(ctx, news, meta)
 					require.NoError(t, err)
 				}
+				assert.NotContains(t, news, resource.PropertyKey("tagsAll"), "PreCheckCallback should not inject tagsAll for %s (%s)", rc.tfName, tc.name)
 
 				tfInputs, _, err := tfbridge.MakeTerraformInputs(
 					ctx,
@@ -180,6 +177,7 @@ func TestTagsValidateResourceNoWarnings(t *testing.T) {
 					resInfo.GetFields(),
 				)
 				require.NoError(t, err)
+				assert.NotContains(t, tfInputs, "tags_all", "MakeTerraformInputs should not populate tags_all for %s (%s)", rc.tfName, tc.name)
 
 				tfConfig := tfbridge.MakeTerraformConfigFromInputs(ctx, v2p, tfInputs)
 				warns, errs := v2p.ValidateResource(ctx, rc.tfName, tfConfig)
@@ -522,6 +520,3 @@ func toAnyMap(m map[string]string) map[string]any {
 	}
 	return out
 }
-
-// Keep structpb imported cleanly if helpers evolve.
-var _ *structpb.Struct

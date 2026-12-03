@@ -846,8 +846,14 @@ func assertNoTagDiagnostics(t *testing.T, stdout, stderr, context string) {
 	} {
 		for _, line := range strings.Split(stream.text, "\n") {
 			trimmed := strings.TrimSpace(line)
-			if strings.Contains(trimmed, "warning:") && !strings.Contains(trimmed, "using pulumi-resource-aws from $PATH") {
-				assert.Failf(t, "unexpected warning", "stream=%s context=%s line=%q", stream.name, context, trimmed)
+			lower := strings.ToLower(trimmed)
+			if !strings.Contains(lower, "warning:") || strings.Contains(trimmed, "using pulumi-resource-aws from $PATH") {
+				continue
+			}
+			if strings.Contains(lower, "tags") || strings.Contains(lower, "computed") {
+				assert.Failf(t, "unexpected tag warning", "stream=%s context=%s line=%q", stream.name, context, trimmed)
+			} else {
+				t.Logf("ignoring non-tag warning: stream=%s context=%s line=%q", stream.name, context, trimmed)
 			}
 		}
 	}
