@@ -768,7 +768,7 @@ namespace Pulumi.Aws.Rds
         public Output<ImmutableArray<Outputs.ClusterMasterUserSecret>> MasterUserSecrets { get; private set; } = null!;
 
         /// <summary>
-        /// Username for the master DB user. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). This argument does not support in-place updates and cannot be changed during a restore from snapshot.
+        /// Username for the master DB user. Required unless a `SnapshotIdentifier` or `ReplicationSourceIdentifier` is provided or unless a `GlobalClusterIdentifier` is provided when the cluster is the "secondary" cluster of a global database. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). This argument does not support in-place updates and cannot be changed during a restore from snapshot.
         /// </summary>
         [Output("masterUsername")]
         public Output<string> MasterUsername { get; private set; } = null!;
@@ -1287,7 +1287,7 @@ namespace Pulumi.Aws.Rds
         public Input<string>? MasterUserSecretKmsKeyId { get; set; }
 
         /// <summary>
-        /// Username for the master DB user. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). This argument does not support in-place updates and cannot be changed during a restore from snapshot.
+        /// Username for the master DB user. Required unless a `SnapshotIdentifier` or `ReplicationSourceIdentifier` is provided or unless a `GlobalClusterIdentifier` is provided when the cluster is the "secondary" cluster of a global database. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). This argument does not support in-place updates and cannot be changed during a restore from snapshot.
         /// </summary>
         [Input("masterUsername")]
         public Input<string>? MasterUsername { get; set; }
@@ -1811,7 +1811,7 @@ namespace Pulumi.Aws.Rds
         }
 
         /// <summary>
-        /// Username for the master DB user. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). This argument does not support in-place updates and cannot be changed during a restore from snapshot.
+        /// Username for the master DB user. Required unless a `SnapshotIdentifier` or `ReplicationSourceIdentifier` is provided or unless a `GlobalClusterIdentifier` is provided when the cluster is the "secondary" cluster of a global database. Please refer to the [RDS Naming Constraints](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html#RDS_Limits.Constraints). This argument does not support in-place updates and cannot be changed during a restore from snapshot.
         /// </summary>
         [Input("masterUsername")]
         public Input<string>? MasterUsername { get; set; }

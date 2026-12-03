@@ -304,6 +304,10 @@ namespace Pulumi.Aws.Rds
         /// </summary>
         public readonly string ReplicateSourceDb;
         /// <summary>
+        /// Identifier of the source Multi-AZ DB cluster that this is a replica of.
+        /// </summary>
+        public readonly string ReplicateSourceDbCluster;
+        /// <summary>
         /// RDS Resource ID of this instance.
         /// </summary>
         public readonly string ResourceId;
@@ -413,6 +417,8 @@ namespace Pulumi.Aws.Rds
 
             string replicateSourceDb,
 
+            string replicateSourceDbCluster,
+
             string resourceId,
 
             bool storageEncrypted,
@@ -468,6 +474,7 @@ namespace Pulumi.Aws.Rds
             PubliclyAccessible = publiclyAccessible;
             Region = region;
             ReplicateSourceDb = replicateSourceDb;
+            ReplicateSourceDbCluster = replicateSourceDbCluster;
             ResourceId = resourceId;
             StorageEncrypted = storageEncrypted;
             StorageThroughput = storageThroughput;

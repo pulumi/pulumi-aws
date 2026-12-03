@@ -91,22 +91,20 @@ type GetBundleArgs struct {
 
 // A collection of values returned by getBundle.
 type GetBundleResult struct {
-	// The ID of the bundle.
 	BundleId *string `pulumi:"bundleId"`
-	// The compute type. See supported fields below.
+	// Compute type. See supported fields below.
 	ComputeTypes []GetBundleComputeType `pulumi:"computeTypes"`
-	// The description of the bundle.
+	// Description of the bundle.
 	Description string `pulumi:"description"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// Name of the compute type.
-	Name *string `pulumi:"name"`
-	// The owner of the bundle.
+	Name   *string `pulumi:"name"`
 	Owner  *string `pulumi:"owner"`
 	Region string  `pulumi:"region"`
-	// The root volume. See supported fields below.
+	// Root volume. See supported fields below.
 	RootStorages []GetBundleRootStorage `pulumi:"rootStorages"`
-	// The user storage. See supported fields below.
+	// User storage. See supported fields below.
 	UserStorages []GetBundleUserStorage `pulumi:"userStorages"`
 }
 
@@ -146,17 +144,16 @@ func (o GetBundleResultOutput) ToGetBundleResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// The ID of the bundle.
 func (o GetBundleResultOutput) BundleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBundleResult) *string { return v.BundleId }).(pulumi.StringPtrOutput)
 }
 
-// The compute type. See supported fields below.
+// Compute type. See supported fields below.
 func (o GetBundleResultOutput) ComputeTypes() GetBundleComputeTypeArrayOutput {
 	return o.ApplyT(func(v GetBundleResult) []GetBundleComputeType { return v.ComputeTypes }).(GetBundleComputeTypeArrayOutput)
 }
 
-// The description of the bundle.
+// Description of the bundle.
 func (o GetBundleResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundleResult) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -171,7 +168,6 @@ func (o GetBundleResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBundleResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The owner of the bundle.
 func (o GetBundleResultOutput) Owner() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBundleResult) *string { return v.Owner }).(pulumi.StringPtrOutput)
 }
@@ -180,12 +176,12 @@ func (o GetBundleResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBundleResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The root volume. See supported fields below.
+// Root volume. See supported fields below.
 func (o GetBundleResultOutput) RootStorages() GetBundleRootStorageArrayOutput {
 	return o.ApplyT(func(v GetBundleResult) []GetBundleRootStorage { return v.RootStorages }).(GetBundleRootStorageArrayOutput)
 }
 
-// The user storage. See supported fields below.
+// User storage. See supported fields below.
 func (o GetBundleResultOutput) UserStorages() GetBundleUserStorageArrayOutput {
 	return o.ApplyT(func(v GetBundleResult) []GetBundleUserStorage { return v.UserStorages }).(GetBundleUserStorageArrayOutput)
 }

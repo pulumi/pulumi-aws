@@ -20,14 +20,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     public static final DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs Empty = new DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs();
 
     /**
-     * The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+     * Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
      * 
      */
     @Import(name="builtInPatternId")
     private @Nullable Output<String> builtInPatternId;
 
     /**
-     * @return The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+     * @return Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
      * 
      */
     public Optional<Output<String>> builtInPatternId() {
@@ -35,14 +35,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+     * Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
      * 
      */
     @Import(name="confidenceLevel")
     private @Nullable Output<Integer> confidenceLevel;
 
     /**
-     * @return The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+     * @return Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
      * 
      */
     public Optional<Output<Integer>> confidenceLevel() {
@@ -50,14 +50,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+     * Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
      * 
      */
     @Import(name="customPattern")
     private @Nullable Output<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs> customPattern;
 
     /**
-     * @return The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+     * @return Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
      * 
      */
     public Optional<Output<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs>> customPattern() {
@@ -65,14 +65,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The enforced URL configuration for the inline redaction pattern.
+     * Enforced URL configuration for the inline redaction pattern.
      * 
      */
     @Import(name="enforcedUrls")
     private @Nullable Output<List<String>> enforcedUrls;
 
     /**
-     * @return The enforced URL configuration for the inline redaction pattern.
+     * @return Enforced URL configuration for the inline redaction pattern.
      * 
      */
     public Optional<Output<List<String>>> enforcedUrls() {
@@ -80,14 +80,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The exempt URL configuration for the inline redaction pattern.
+     * Exempt URL configuration for the inline redaction pattern.
      * 
      */
     @Import(name="exemptUrls")
     private @Nullable Output<List<String>> exemptUrls;
 
     /**
-     * @return The exempt URL configuration for the inline redaction pattern.
+     * @return Exempt URL configuration for the inline redaction pattern.
      * 
      */
     public Optional<Output<List<String>>> exemptUrls() {
@@ -95,14 +95,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The redaction placeholder that will replace the redacted text in session. Detailed below.
+     * Redaction placeholder that will replace the redacted text in session. Detailed below.
      * 
      */
     @Import(name="redactionPlaceHolders")
     private @Nullable Output<List<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs>> redactionPlaceHolders;
 
     /**
-     * @return The redaction placeholder that will replace the redacted text in session. Detailed below.
+     * @return Redaction placeholder that will replace the redacted text in session. Detailed below.
      * 
      */
     public Optional<Output<List<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs>>> redactionPlaceHolders() {
@@ -139,7 +139,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param builtInPatternId The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+         * @param builtInPatternId Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param builtInPatternId The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+         * @param builtInPatternId Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param confidenceLevel The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * @param confidenceLevel Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param confidenceLevel The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * @param confidenceLevel Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param customPattern The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+         * @param customPattern Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param customPattern The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+         * @param customPattern Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param enforcedUrls The enforced URL configuration for the inline redaction pattern.
+         * @param enforcedUrls Enforced URL configuration for the inline redaction pattern.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param enforcedUrls The enforced URL configuration for the inline redaction pattern.
+         * @param enforcedUrls Enforced URL configuration for the inline redaction pattern.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param enforcedUrls The enforced URL configuration for the inline redaction pattern.
+         * @param enforcedUrls Enforced URL configuration for the inline redaction pattern.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param exemptUrls The exempt URL configuration for the inline redaction pattern.
+         * @param exemptUrls Exempt URL configuration for the inline redaction pattern.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param exemptUrls The exempt URL configuration for the inline redaction pattern.
+         * @param exemptUrls Exempt URL configuration for the inline redaction pattern.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param exemptUrls The exempt URL configuration for the inline redaction pattern.
+         * @param exemptUrls Exempt URL configuration for the inline redaction pattern.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param redactionPlaceHolders The redaction placeholder that will replace the redacted text in session. Detailed below.
+         * @param redactionPlaceHolders Redaction placeholder that will replace the redacted text in session. Detailed below.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param redactionPlaceHolders The redaction placeholder that will replace the redacted text in session. Detailed below.
+         * @param redactionPlaceHolders Redaction placeholder that will replace the redacted text in session. Detailed below.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param redactionPlaceHolders The redaction placeholder that will replace the redacted text in session. Detailed below.
+         * @param redactionPlaceHolders Redaction placeholder that will replace the redacted text in session. Detailed below.
          * 
          * @return builder
          * 

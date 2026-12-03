@@ -886,6 +886,1246 @@ func (o AccessProfileTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type AlertNotificationRule struct {
+	// Destination for the notifications. See below.
+	Target AlertNotificationRuleTarget `pulumi:"target"`
+	// Alert states that trigger the notifications. See below.
+	Trigger AlertNotificationRuleTrigger `pulumi:"trigger"`
+}
+
+// AlertNotificationRuleInput is an input type that accepts AlertNotificationRuleArgs and AlertNotificationRuleOutput values.
+// You can construct a concrete instance of `AlertNotificationRuleInput` via:
+//
+//	AlertNotificationRuleArgs{...}
+type AlertNotificationRuleInput interface {
+	pulumi.Input
+
+	ToAlertNotificationRuleOutput() AlertNotificationRuleOutput
+	ToAlertNotificationRuleOutputWithContext(context.Context) AlertNotificationRuleOutput
+}
+
+type AlertNotificationRuleArgs struct {
+	// Destination for the notifications. See below.
+	Target AlertNotificationRuleTargetInput `pulumi:"target"`
+	// Alert states that trigger the notifications. See below.
+	Trigger AlertNotificationRuleTriggerInput `pulumi:"trigger"`
+}
+
+func (AlertNotificationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRule)(nil)).Elem()
+}
+
+func (i AlertNotificationRuleArgs) ToAlertNotificationRuleOutput() AlertNotificationRuleOutput {
+	return i.ToAlertNotificationRuleOutputWithContext(context.Background())
+}
+
+func (i AlertNotificationRuleArgs) ToAlertNotificationRuleOutputWithContext(ctx context.Context) AlertNotificationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNotificationRuleOutput)
+}
+
+// AlertNotificationRuleArrayInput is an input type that accepts AlertNotificationRuleArray and AlertNotificationRuleArrayOutput values.
+// You can construct a concrete instance of `AlertNotificationRuleArrayInput` via:
+//
+//	AlertNotificationRuleArray{ AlertNotificationRuleArgs{...} }
+type AlertNotificationRuleArrayInput interface {
+	pulumi.Input
+
+	ToAlertNotificationRuleArrayOutput() AlertNotificationRuleArrayOutput
+	ToAlertNotificationRuleArrayOutputWithContext(context.Context) AlertNotificationRuleArrayOutput
+}
+
+type AlertNotificationRuleArray []AlertNotificationRuleInput
+
+func (AlertNotificationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertNotificationRule)(nil)).Elem()
+}
+
+func (i AlertNotificationRuleArray) ToAlertNotificationRuleArrayOutput() AlertNotificationRuleArrayOutput {
+	return i.ToAlertNotificationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i AlertNotificationRuleArray) ToAlertNotificationRuleArrayOutputWithContext(ctx context.Context) AlertNotificationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNotificationRuleArrayOutput)
+}
+
+type AlertNotificationRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertNotificationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRule)(nil)).Elem()
+}
+
+func (o AlertNotificationRuleOutput) ToAlertNotificationRuleOutput() AlertNotificationRuleOutput {
+	return o
+}
+
+func (o AlertNotificationRuleOutput) ToAlertNotificationRuleOutputWithContext(ctx context.Context) AlertNotificationRuleOutput {
+	return o
+}
+
+// Destination for the notifications. See below.
+func (o AlertNotificationRuleOutput) Target() AlertNotificationRuleTargetOutput {
+	return o.ApplyT(func(v AlertNotificationRule) AlertNotificationRuleTarget { return v.Target }).(AlertNotificationRuleTargetOutput)
+}
+
+// Alert states that trigger the notifications. See below.
+func (o AlertNotificationRuleOutput) Trigger() AlertNotificationRuleTriggerOutput {
+	return o.ApplyT(func(v AlertNotificationRule) AlertNotificationRuleTrigger { return v.Trigger }).(AlertNotificationRuleTriggerOutput)
+}
+
+type AlertNotificationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertNotificationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertNotificationRule)(nil)).Elem()
+}
+
+func (o AlertNotificationRuleArrayOutput) ToAlertNotificationRuleArrayOutput() AlertNotificationRuleArrayOutput {
+	return o
+}
+
+func (o AlertNotificationRuleArrayOutput) ToAlertNotificationRuleArrayOutputWithContext(ctx context.Context) AlertNotificationRuleArrayOutput {
+	return o
+}
+
+func (o AlertNotificationRuleArrayOutput) Index(i pulumi.IntInput) AlertNotificationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertNotificationRule {
+		return vs[0].([]AlertNotificationRule)[vs[1].(int)]
+	}).(AlertNotificationRuleOutput)
+}
+
+type AlertNotificationRuleTarget struct {
+	// ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+	Arn string `pulumi:"arn"`
+	// Map of additional target-specific metadata. Must contain at least one entry if set.
+	Metadata map[string]string `pulumi:"metadata"`
+	// Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+	Type string `pulumi:"type"`
+}
+
+// AlertNotificationRuleTargetInput is an input type that accepts AlertNotificationRuleTargetArgs and AlertNotificationRuleTargetOutput values.
+// You can construct a concrete instance of `AlertNotificationRuleTargetInput` via:
+//
+//	AlertNotificationRuleTargetArgs{...}
+type AlertNotificationRuleTargetInput interface {
+	pulumi.Input
+
+	ToAlertNotificationRuleTargetOutput() AlertNotificationRuleTargetOutput
+	ToAlertNotificationRuleTargetOutputWithContext(context.Context) AlertNotificationRuleTargetOutput
+}
+
+type AlertNotificationRuleTargetArgs struct {
+	// ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+	Arn pulumi.StringInput `pulumi:"arn"`
+	// Map of additional target-specific metadata. Must contain at least one entry if set.
+	Metadata pulumi.StringMapInput `pulumi:"metadata"`
+	// Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (AlertNotificationRuleTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRuleTarget)(nil)).Elem()
+}
+
+func (i AlertNotificationRuleTargetArgs) ToAlertNotificationRuleTargetOutput() AlertNotificationRuleTargetOutput {
+	return i.ToAlertNotificationRuleTargetOutputWithContext(context.Background())
+}
+
+func (i AlertNotificationRuleTargetArgs) ToAlertNotificationRuleTargetOutputWithContext(ctx context.Context) AlertNotificationRuleTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNotificationRuleTargetOutput)
+}
+
+type AlertNotificationRuleTargetOutput struct{ *pulumi.OutputState }
+
+func (AlertNotificationRuleTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRuleTarget)(nil)).Elem()
+}
+
+func (o AlertNotificationRuleTargetOutput) ToAlertNotificationRuleTargetOutput() AlertNotificationRuleTargetOutput {
+	return o
+}
+
+func (o AlertNotificationRuleTargetOutput) ToAlertNotificationRuleTargetOutputWithContext(ctx context.Context) AlertNotificationRuleTargetOutput {
+	return o
+}
+
+// ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+func (o AlertNotificationRuleTargetOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertNotificationRuleTarget) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+// Map of additional target-specific metadata. Must contain at least one entry if set.
+func (o AlertNotificationRuleTargetOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AlertNotificationRuleTarget) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
+}
+
+// Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+func (o AlertNotificationRuleTargetOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertNotificationRuleTarget) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type AlertNotificationRuleTrigger struct {
+	// Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+	StateValues []string `pulumi:"stateValues"`
+}
+
+// AlertNotificationRuleTriggerInput is an input type that accepts AlertNotificationRuleTriggerArgs and AlertNotificationRuleTriggerOutput values.
+// You can construct a concrete instance of `AlertNotificationRuleTriggerInput` via:
+//
+//	AlertNotificationRuleTriggerArgs{...}
+type AlertNotificationRuleTriggerInput interface {
+	pulumi.Input
+
+	ToAlertNotificationRuleTriggerOutput() AlertNotificationRuleTriggerOutput
+	ToAlertNotificationRuleTriggerOutputWithContext(context.Context) AlertNotificationRuleTriggerOutput
+}
+
+type AlertNotificationRuleTriggerArgs struct {
+	// Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+	StateValues pulumi.StringArrayInput `pulumi:"stateValues"`
+}
+
+func (AlertNotificationRuleTriggerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRuleTrigger)(nil)).Elem()
+}
+
+func (i AlertNotificationRuleTriggerArgs) ToAlertNotificationRuleTriggerOutput() AlertNotificationRuleTriggerOutput {
+	return i.ToAlertNotificationRuleTriggerOutputWithContext(context.Background())
+}
+
+func (i AlertNotificationRuleTriggerArgs) ToAlertNotificationRuleTriggerOutputWithContext(ctx context.Context) AlertNotificationRuleTriggerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNotificationRuleTriggerOutput)
+}
+
+type AlertNotificationRuleTriggerOutput struct{ *pulumi.OutputState }
+
+func (AlertNotificationRuleTriggerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRuleTrigger)(nil)).Elem()
+}
+
+func (o AlertNotificationRuleTriggerOutput) ToAlertNotificationRuleTriggerOutput() AlertNotificationRuleTriggerOutput {
+	return o
+}
+
+func (o AlertNotificationRuleTriggerOutput) ToAlertNotificationRuleTriggerOutputWithContext(ctx context.Context) AlertNotificationRuleTriggerOutput {
+	return o
+}
+
+// Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+func (o AlertNotificationRuleTriggerOutput) StateValues() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AlertNotificationRuleTrigger) []string { return v.StateValues }).(pulumi.StringArrayOutput)
+}
+
+type AlertRule struct {
+	// Rule that evaluates a telemetry query. See below.
+	TelemetryRule AlertRuleTelemetryRule `pulumi:"telemetryRule"`
+}
+
+// AlertRuleInput is an input type that accepts AlertRuleArgs and AlertRuleOutput values.
+// You can construct a concrete instance of `AlertRuleInput` via:
+//
+//	AlertRuleArgs{...}
+type AlertRuleInput interface {
+	pulumi.Input
+
+	ToAlertRuleOutput() AlertRuleOutput
+	ToAlertRuleOutputWithContext(context.Context) AlertRuleOutput
+}
+
+type AlertRuleArgs struct {
+	// Rule that evaluates a telemetry query. See below.
+	TelemetryRule AlertRuleTelemetryRuleInput `pulumi:"telemetryRule"`
+}
+
+func (AlertRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRule)(nil)).Elem()
+}
+
+func (i AlertRuleArgs) ToAlertRuleOutput() AlertRuleOutput {
+	return i.ToAlertRuleOutputWithContext(context.Background())
+}
+
+func (i AlertRuleArgs) ToAlertRuleOutputWithContext(ctx context.Context) AlertRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleOutput)
+}
+
+func (i AlertRuleArgs) ToAlertRulePtrOutput() AlertRulePtrOutput {
+	return i.ToAlertRulePtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleArgs) ToAlertRulePtrOutputWithContext(ctx context.Context) AlertRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleOutput).ToAlertRulePtrOutputWithContext(ctx)
+}
+
+// AlertRulePtrInput is an input type that accepts AlertRuleArgs, AlertRulePtr and AlertRulePtrOutput values.
+// You can construct a concrete instance of `AlertRulePtrInput` via:
+//
+//	        AlertRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRulePtrInput interface {
+	pulumi.Input
+
+	ToAlertRulePtrOutput() AlertRulePtrOutput
+	ToAlertRulePtrOutputWithContext(context.Context) AlertRulePtrOutput
+}
+
+type alertRulePtrType AlertRuleArgs
+
+func AlertRulePtr(v *AlertRuleArgs) AlertRulePtrInput {
+	return (*alertRulePtrType)(v)
+}
+
+func (*alertRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRule)(nil)).Elem()
+}
+
+func (i *alertRulePtrType) ToAlertRulePtrOutput() AlertRulePtrOutput {
+	return i.ToAlertRulePtrOutputWithContext(context.Background())
+}
+
+func (i *alertRulePtrType) ToAlertRulePtrOutputWithContext(ctx context.Context) AlertRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRulePtrOutput)
+}
+
+type AlertRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRule)(nil)).Elem()
+}
+
+func (o AlertRuleOutput) ToAlertRuleOutput() AlertRuleOutput {
+	return o
+}
+
+func (o AlertRuleOutput) ToAlertRuleOutputWithContext(ctx context.Context) AlertRuleOutput {
+	return o
+}
+
+func (o AlertRuleOutput) ToAlertRulePtrOutput() AlertRulePtrOutput {
+	return o.ToAlertRulePtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleOutput) ToAlertRulePtrOutputWithContext(ctx context.Context) AlertRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRule) *AlertRule {
+		return &v
+	}).(AlertRulePtrOutput)
+}
+
+// Rule that evaluates a telemetry query. See below.
+func (o AlertRuleOutput) TelemetryRule() AlertRuleTelemetryRuleOutput {
+	return o.ApplyT(func(v AlertRule) AlertRuleTelemetryRule { return v.TelemetryRule }).(AlertRuleTelemetryRuleOutput)
+}
+
+type AlertRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRule)(nil)).Elem()
+}
+
+func (o AlertRulePtrOutput) ToAlertRulePtrOutput() AlertRulePtrOutput {
+	return o
+}
+
+func (o AlertRulePtrOutput) ToAlertRulePtrOutputWithContext(ctx context.Context) AlertRulePtrOutput {
+	return o
+}
+
+func (o AlertRulePtrOutput) Elem() AlertRuleOutput {
+	return o.ApplyT(func(v *AlertRule) AlertRule {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRule
+		return ret
+	}).(AlertRuleOutput)
+}
+
+// Rule that evaluates a telemetry query. See below.
+func (o AlertRulePtrOutput) TelemetryRule() AlertRuleTelemetryRulePtrOutput {
+	return o.ApplyT(func(v *AlertRule) *AlertRuleTelemetryRule {
+		if v == nil {
+			return nil
+		}
+		return &v.TelemetryRule
+	}).(AlertRuleTelemetryRulePtrOutput)
+}
+
+type AlertRuleTelemetryRule struct {
+	// Condition that determines when the alert fires. See below.
+	Condition AlertRuleTelemetryRuleCondition `pulumi:"condition"`
+	// Evaluation cadence and durations. See below.
+	Evaluation AlertRuleTelemetryRuleEvaluation `pulumi:"evaluation"`
+	// How the alert behaves when the query returns no data. See below.
+	NoData AlertRuleTelemetryRuleNoData `pulumi:"noData"`
+	// Query to evaluate. See below.
+	Query AlertRuleTelemetryRuleQuery `pulumi:"query"`
+}
+
+// AlertRuleTelemetryRuleInput is an input type that accepts AlertRuleTelemetryRuleArgs and AlertRuleTelemetryRuleOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleInput` via:
+//
+//	AlertRuleTelemetryRuleArgs{...}
+type AlertRuleTelemetryRuleInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleOutput() AlertRuleTelemetryRuleOutput
+	ToAlertRuleTelemetryRuleOutputWithContext(context.Context) AlertRuleTelemetryRuleOutput
+}
+
+type AlertRuleTelemetryRuleArgs struct {
+	// Condition that determines when the alert fires. See below.
+	Condition AlertRuleTelemetryRuleConditionInput `pulumi:"condition"`
+	// Evaluation cadence and durations. See below.
+	Evaluation AlertRuleTelemetryRuleEvaluationInput `pulumi:"evaluation"`
+	// How the alert behaves when the query returns no data. See below.
+	NoData AlertRuleTelemetryRuleNoDataInput `pulumi:"noData"`
+	// Query to evaluate. See below.
+	Query AlertRuleTelemetryRuleQueryInput `pulumi:"query"`
+}
+
+func (AlertRuleTelemetryRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRule)(nil)).Elem()
+}
+
+func (i AlertRuleTelemetryRuleArgs) ToAlertRuleTelemetryRuleOutput() AlertRuleTelemetryRuleOutput {
+	return i.ToAlertRuleTelemetryRuleOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleArgs) ToAlertRuleTelemetryRuleOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleOutput)
+}
+
+func (i AlertRuleTelemetryRuleArgs) ToAlertRuleTelemetryRulePtrOutput() AlertRuleTelemetryRulePtrOutput {
+	return i.ToAlertRuleTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleArgs) ToAlertRuleTelemetryRulePtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleOutput).ToAlertRuleTelemetryRulePtrOutputWithContext(ctx)
+}
+
+// AlertRuleTelemetryRulePtrInput is an input type that accepts AlertRuleTelemetryRuleArgs, AlertRuleTelemetryRulePtr and AlertRuleTelemetryRulePtrOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRulePtrInput` via:
+//
+//	        AlertRuleTelemetryRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleTelemetryRulePtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRulePtrOutput() AlertRuleTelemetryRulePtrOutput
+	ToAlertRuleTelemetryRulePtrOutputWithContext(context.Context) AlertRuleTelemetryRulePtrOutput
+}
+
+type alertRuleTelemetryRulePtrType AlertRuleTelemetryRuleArgs
+
+func AlertRuleTelemetryRulePtr(v *AlertRuleTelemetryRuleArgs) AlertRuleTelemetryRulePtrInput {
+	return (*alertRuleTelemetryRulePtrType)(v)
+}
+
+func (*alertRuleTelemetryRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRule)(nil)).Elem()
+}
+
+func (i *alertRuleTelemetryRulePtrType) ToAlertRuleTelemetryRulePtrOutput() AlertRuleTelemetryRulePtrOutput {
+	return i.ToAlertRuleTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleTelemetryRulePtrType) ToAlertRuleTelemetryRulePtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRulePtrOutput)
+}
+
+type AlertRuleTelemetryRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRule)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleOutput) ToAlertRuleTelemetryRuleOutput() AlertRuleTelemetryRuleOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleOutput) ToAlertRuleTelemetryRuleOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleOutput) ToAlertRuleTelemetryRulePtrOutput() AlertRuleTelemetryRulePtrOutput {
+	return o.ToAlertRuleTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleTelemetryRuleOutput) ToAlertRuleTelemetryRulePtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleTelemetryRule) *AlertRuleTelemetryRule {
+		return &v
+	}).(AlertRuleTelemetryRulePtrOutput)
+}
+
+// Condition that determines when the alert fires. See below.
+func (o AlertRuleTelemetryRuleOutput) Condition() AlertRuleTelemetryRuleConditionOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRule) AlertRuleTelemetryRuleCondition { return v.Condition }).(AlertRuleTelemetryRuleConditionOutput)
+}
+
+// Evaluation cadence and durations. See below.
+func (o AlertRuleTelemetryRuleOutput) Evaluation() AlertRuleTelemetryRuleEvaluationOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRule) AlertRuleTelemetryRuleEvaluation { return v.Evaluation }).(AlertRuleTelemetryRuleEvaluationOutput)
+}
+
+// How the alert behaves when the query returns no data. See below.
+func (o AlertRuleTelemetryRuleOutput) NoData() AlertRuleTelemetryRuleNoDataOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRule) AlertRuleTelemetryRuleNoData { return v.NoData }).(AlertRuleTelemetryRuleNoDataOutput)
+}
+
+// Query to evaluate. See below.
+func (o AlertRuleTelemetryRuleOutput) Query() AlertRuleTelemetryRuleQueryOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRule) AlertRuleTelemetryRuleQuery { return v.Query }).(AlertRuleTelemetryRuleQueryOutput)
+}
+
+type AlertRuleTelemetryRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRule)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRulePtrOutput) ToAlertRuleTelemetryRulePtrOutput() AlertRuleTelemetryRulePtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRulePtrOutput) ToAlertRuleTelemetryRulePtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRulePtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRulePtrOutput) Elem() AlertRuleTelemetryRuleOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRule) AlertRuleTelemetryRule {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleTelemetryRule
+		return ret
+	}).(AlertRuleTelemetryRuleOutput)
+}
+
+// Condition that determines when the alert fires. See below.
+func (o AlertRuleTelemetryRulePtrOutput) Condition() AlertRuleTelemetryRuleConditionPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRule) *AlertRuleTelemetryRuleCondition {
+		if v == nil {
+			return nil
+		}
+		return &v.Condition
+	}).(AlertRuleTelemetryRuleConditionPtrOutput)
+}
+
+// Evaluation cadence and durations. See below.
+func (o AlertRuleTelemetryRulePtrOutput) Evaluation() AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRule) *AlertRuleTelemetryRuleEvaluation {
+		if v == nil {
+			return nil
+		}
+		return &v.Evaluation
+	}).(AlertRuleTelemetryRuleEvaluationPtrOutput)
+}
+
+// How the alert behaves when the query returns no data. See below.
+func (o AlertRuleTelemetryRulePtrOutput) NoData() AlertRuleTelemetryRuleNoDataPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRule) *AlertRuleTelemetryRuleNoData {
+		if v == nil {
+			return nil
+		}
+		return &v.NoData
+	}).(AlertRuleTelemetryRuleNoDataPtrOutput)
+}
+
+// Query to evaluate. See below.
+func (o AlertRuleTelemetryRulePtrOutput) Query() AlertRuleTelemetryRuleQueryPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRule) *AlertRuleTelemetryRuleQuery {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(AlertRuleTelemetryRuleQueryPtrOutput)
+}
+
+type AlertRuleTelemetryRuleCondition struct {
+	// Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+	Comparator string `pulumi:"comparator"`
+	// Value at which the alert enters the `CRITICAL` state.
+	CriticalThreshold *float64 `pulumi:"criticalThreshold"`
+	// Field of the query results that the thresholds are compared with.
+	ThresholdField *string `pulumi:"thresholdField"`
+	// How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+	ThresholdMode string `pulumi:"thresholdMode"`
+	// Value at which the alert enters the `WARNING` state.
+	WarningThreshold *float64 `pulumi:"warningThreshold"`
+}
+
+// AlertRuleTelemetryRuleConditionInput is an input type that accepts AlertRuleTelemetryRuleConditionArgs and AlertRuleTelemetryRuleConditionOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleConditionInput` via:
+//
+//	AlertRuleTelemetryRuleConditionArgs{...}
+type AlertRuleTelemetryRuleConditionInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleConditionOutput() AlertRuleTelemetryRuleConditionOutput
+	ToAlertRuleTelemetryRuleConditionOutputWithContext(context.Context) AlertRuleTelemetryRuleConditionOutput
+}
+
+type AlertRuleTelemetryRuleConditionArgs struct {
+	// Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+	Comparator pulumi.StringInput `pulumi:"comparator"`
+	// Value at which the alert enters the `CRITICAL` state.
+	CriticalThreshold pulumi.Float64PtrInput `pulumi:"criticalThreshold"`
+	// Field of the query results that the thresholds are compared with.
+	ThresholdField pulumi.StringPtrInput `pulumi:"thresholdField"`
+	// How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+	ThresholdMode pulumi.StringInput `pulumi:"thresholdMode"`
+	// Value at which the alert enters the `WARNING` state.
+	WarningThreshold pulumi.Float64PtrInput `pulumi:"warningThreshold"`
+}
+
+func (AlertRuleTelemetryRuleConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleCondition)(nil)).Elem()
+}
+
+func (i AlertRuleTelemetryRuleConditionArgs) ToAlertRuleTelemetryRuleConditionOutput() AlertRuleTelemetryRuleConditionOutput {
+	return i.ToAlertRuleTelemetryRuleConditionOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleConditionArgs) ToAlertRuleTelemetryRuleConditionOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleConditionOutput)
+}
+
+func (i AlertRuleTelemetryRuleConditionArgs) ToAlertRuleTelemetryRuleConditionPtrOutput() AlertRuleTelemetryRuleConditionPtrOutput {
+	return i.ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleConditionArgs) ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleConditionOutput).ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(ctx)
+}
+
+// AlertRuleTelemetryRuleConditionPtrInput is an input type that accepts AlertRuleTelemetryRuleConditionArgs, AlertRuleTelemetryRuleConditionPtr and AlertRuleTelemetryRuleConditionPtrOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleConditionPtrInput` via:
+//
+//	        AlertRuleTelemetryRuleConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleTelemetryRuleConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleConditionPtrOutput() AlertRuleTelemetryRuleConditionPtrOutput
+	ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(context.Context) AlertRuleTelemetryRuleConditionPtrOutput
+}
+
+type alertRuleTelemetryRuleConditionPtrType AlertRuleTelemetryRuleConditionArgs
+
+func AlertRuleTelemetryRuleConditionPtr(v *AlertRuleTelemetryRuleConditionArgs) AlertRuleTelemetryRuleConditionPtrInput {
+	return (*alertRuleTelemetryRuleConditionPtrType)(v)
+}
+
+func (*alertRuleTelemetryRuleConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleCondition)(nil)).Elem()
+}
+
+func (i *alertRuleTelemetryRuleConditionPtrType) ToAlertRuleTelemetryRuleConditionPtrOutput() AlertRuleTelemetryRuleConditionPtrOutput {
+	return i.ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleTelemetryRuleConditionPtrType) ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleConditionPtrOutput)
+}
+
+type AlertRuleTelemetryRuleConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleCondition)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleConditionOutput) ToAlertRuleTelemetryRuleConditionOutput() AlertRuleTelemetryRuleConditionOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleConditionOutput) ToAlertRuleTelemetryRuleConditionOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleConditionOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleConditionOutput) ToAlertRuleTelemetryRuleConditionPtrOutput() AlertRuleTelemetryRuleConditionPtrOutput {
+	return o.ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleTelemetryRuleConditionOutput) ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleTelemetryRuleCondition) *AlertRuleTelemetryRuleCondition {
+		return &v
+	}).(AlertRuleTelemetryRuleConditionPtrOutput)
+}
+
+// Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+func (o AlertRuleTelemetryRuleConditionOutput) Comparator() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleCondition) string { return v.Comparator }).(pulumi.StringOutput)
+}
+
+// Value at which the alert enters the `CRITICAL` state.
+func (o AlertRuleTelemetryRuleConditionOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleCondition) *float64 { return v.CriticalThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// Field of the query results that the thresholds are compared with.
+func (o AlertRuleTelemetryRuleConditionOutput) ThresholdField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleCondition) *string { return v.ThresholdField }).(pulumi.StringPtrOutput)
+}
+
+// How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+func (o AlertRuleTelemetryRuleConditionOutput) ThresholdMode() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleCondition) string { return v.ThresholdMode }).(pulumi.StringOutput)
+}
+
+// Value at which the alert enters the `WARNING` state.
+func (o AlertRuleTelemetryRuleConditionOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleCondition) *float64 { return v.WarningThreshold }).(pulumi.Float64PtrOutput)
+}
+
+type AlertRuleTelemetryRuleConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleCondition)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleConditionPtrOutput) ToAlertRuleTelemetryRuleConditionPtrOutput() AlertRuleTelemetryRuleConditionPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleConditionPtrOutput) ToAlertRuleTelemetryRuleConditionPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleConditionPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleConditionPtrOutput) Elem() AlertRuleTelemetryRuleConditionOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleCondition) AlertRuleTelemetryRuleCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleTelemetryRuleCondition
+		return ret
+	}).(AlertRuleTelemetryRuleConditionOutput)
+}
+
+// Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+func (o AlertRuleTelemetryRuleConditionPtrOutput) Comparator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleCondition) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Comparator
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value at which the alert enters the `CRITICAL` state.
+func (o AlertRuleTelemetryRuleConditionPtrOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CriticalThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Field of the query results that the thresholds are compared with.
+func (o AlertRuleTelemetryRuleConditionPtrOutput) ThresholdField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleCondition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ThresholdField
+	}).(pulumi.StringPtrOutput)
+}
+
+// How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+func (o AlertRuleTelemetryRuleConditionPtrOutput) ThresholdMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleCondition) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ThresholdMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value at which the alert enters the `WARNING` state.
+func (o AlertRuleTelemetryRuleConditionPtrOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.WarningThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type AlertRuleTelemetryRuleEvaluation struct {
+	// Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+	IntervalSeconds int `pulumi:"intervalSeconds"`
+	// How long a breach must last before the alert fires, in seconds. Must be a multiple of `intervalSeconds`.
+	PendingDurationSeconds *int `pulumi:"pendingDurationSeconds"`
+	// How long a recovery must last before the alert clears, in seconds. Must be a multiple of `intervalSeconds`.
+	RecoveryDurationSeconds *int `pulumi:"recoveryDurationSeconds"`
+}
+
+// AlertRuleTelemetryRuleEvaluationInput is an input type that accepts AlertRuleTelemetryRuleEvaluationArgs and AlertRuleTelemetryRuleEvaluationOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleEvaluationInput` via:
+//
+//	AlertRuleTelemetryRuleEvaluationArgs{...}
+type AlertRuleTelemetryRuleEvaluationInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleEvaluationOutput() AlertRuleTelemetryRuleEvaluationOutput
+	ToAlertRuleTelemetryRuleEvaluationOutputWithContext(context.Context) AlertRuleTelemetryRuleEvaluationOutput
+}
+
+type AlertRuleTelemetryRuleEvaluationArgs struct {
+	// Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+	IntervalSeconds pulumi.IntInput `pulumi:"intervalSeconds"`
+	// How long a breach must last before the alert fires, in seconds. Must be a multiple of `intervalSeconds`.
+	PendingDurationSeconds pulumi.IntPtrInput `pulumi:"pendingDurationSeconds"`
+	// How long a recovery must last before the alert clears, in seconds. Must be a multiple of `intervalSeconds`.
+	RecoveryDurationSeconds pulumi.IntPtrInput `pulumi:"recoveryDurationSeconds"`
+}
+
+func (AlertRuleTelemetryRuleEvaluationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleEvaluation)(nil)).Elem()
+}
+
+func (i AlertRuleTelemetryRuleEvaluationArgs) ToAlertRuleTelemetryRuleEvaluationOutput() AlertRuleTelemetryRuleEvaluationOutput {
+	return i.ToAlertRuleTelemetryRuleEvaluationOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleEvaluationArgs) ToAlertRuleTelemetryRuleEvaluationOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleEvaluationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleEvaluationOutput)
+}
+
+func (i AlertRuleTelemetryRuleEvaluationArgs) ToAlertRuleTelemetryRuleEvaluationPtrOutput() AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return i.ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleEvaluationArgs) ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleEvaluationOutput).ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(ctx)
+}
+
+// AlertRuleTelemetryRuleEvaluationPtrInput is an input type that accepts AlertRuleTelemetryRuleEvaluationArgs, AlertRuleTelemetryRuleEvaluationPtr and AlertRuleTelemetryRuleEvaluationPtrOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleEvaluationPtrInput` via:
+//
+//	        AlertRuleTelemetryRuleEvaluationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleTelemetryRuleEvaluationPtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleEvaluationPtrOutput() AlertRuleTelemetryRuleEvaluationPtrOutput
+	ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(context.Context) AlertRuleTelemetryRuleEvaluationPtrOutput
+}
+
+type alertRuleTelemetryRuleEvaluationPtrType AlertRuleTelemetryRuleEvaluationArgs
+
+func AlertRuleTelemetryRuleEvaluationPtr(v *AlertRuleTelemetryRuleEvaluationArgs) AlertRuleTelemetryRuleEvaluationPtrInput {
+	return (*alertRuleTelemetryRuleEvaluationPtrType)(v)
+}
+
+func (*alertRuleTelemetryRuleEvaluationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleEvaluation)(nil)).Elem()
+}
+
+func (i *alertRuleTelemetryRuleEvaluationPtrType) ToAlertRuleTelemetryRuleEvaluationPtrOutput() AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return i.ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleTelemetryRuleEvaluationPtrType) ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleEvaluationPtrOutput)
+}
+
+type AlertRuleTelemetryRuleEvaluationOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleEvaluationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleEvaluation)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleEvaluationOutput) ToAlertRuleTelemetryRuleEvaluationOutput() AlertRuleTelemetryRuleEvaluationOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleEvaluationOutput) ToAlertRuleTelemetryRuleEvaluationOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleEvaluationOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleEvaluationOutput) ToAlertRuleTelemetryRuleEvaluationPtrOutput() AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return o.ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleTelemetryRuleEvaluationOutput) ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleTelemetryRuleEvaluation) *AlertRuleTelemetryRuleEvaluation {
+		return &v
+	}).(AlertRuleTelemetryRuleEvaluationPtrOutput)
+}
+
+// Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+func (o AlertRuleTelemetryRuleEvaluationOutput) IntervalSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleEvaluation) int { return v.IntervalSeconds }).(pulumi.IntOutput)
+}
+
+// How long a breach must last before the alert fires, in seconds. Must be a multiple of `intervalSeconds`.
+func (o AlertRuleTelemetryRuleEvaluationOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleEvaluation) *int { return v.PendingDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+// How long a recovery must last before the alert clears, in seconds. Must be a multiple of `intervalSeconds`.
+func (o AlertRuleTelemetryRuleEvaluationOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleEvaluation) *int { return v.RecoveryDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AlertRuleTelemetryRuleEvaluationPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleEvaluationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleEvaluation)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleEvaluationPtrOutput) ToAlertRuleTelemetryRuleEvaluationPtrOutput() AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleEvaluationPtrOutput) ToAlertRuleTelemetryRuleEvaluationPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleEvaluationPtrOutput) Elem() AlertRuleTelemetryRuleEvaluationOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleEvaluation) AlertRuleTelemetryRuleEvaluation {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleTelemetryRuleEvaluation
+		return ret
+	}).(AlertRuleTelemetryRuleEvaluationOutput)
+}
+
+// Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+func (o AlertRuleTelemetryRuleEvaluationPtrOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.IntervalSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long a breach must last before the alert fires, in seconds. Must be a multiple of `intervalSeconds`.
+func (o AlertRuleTelemetryRuleEvaluationPtrOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PendingDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long a recovery must last before the alert clears, in seconds. Must be a multiple of `intervalSeconds`.
+func (o AlertRuleTelemetryRuleEvaluationPtrOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RecoveryDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+type AlertRuleTelemetryRuleNoData struct {
+	// State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+	TreatAs string `pulumi:"treatAs"`
+}
+
+// AlertRuleTelemetryRuleNoDataInput is an input type that accepts AlertRuleTelemetryRuleNoDataArgs and AlertRuleTelemetryRuleNoDataOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleNoDataInput` via:
+//
+//	AlertRuleTelemetryRuleNoDataArgs{...}
+type AlertRuleTelemetryRuleNoDataInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleNoDataOutput() AlertRuleTelemetryRuleNoDataOutput
+	ToAlertRuleTelemetryRuleNoDataOutputWithContext(context.Context) AlertRuleTelemetryRuleNoDataOutput
+}
+
+type AlertRuleTelemetryRuleNoDataArgs struct {
+	// State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+	TreatAs pulumi.StringInput `pulumi:"treatAs"`
+}
+
+func (AlertRuleTelemetryRuleNoDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleNoData)(nil)).Elem()
+}
+
+func (i AlertRuleTelemetryRuleNoDataArgs) ToAlertRuleTelemetryRuleNoDataOutput() AlertRuleTelemetryRuleNoDataOutput {
+	return i.ToAlertRuleTelemetryRuleNoDataOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleNoDataArgs) ToAlertRuleTelemetryRuleNoDataOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleNoDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleNoDataOutput)
+}
+
+func (i AlertRuleTelemetryRuleNoDataArgs) ToAlertRuleTelemetryRuleNoDataPtrOutput() AlertRuleTelemetryRuleNoDataPtrOutput {
+	return i.ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleNoDataArgs) ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleNoDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleNoDataOutput).ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(ctx)
+}
+
+// AlertRuleTelemetryRuleNoDataPtrInput is an input type that accepts AlertRuleTelemetryRuleNoDataArgs, AlertRuleTelemetryRuleNoDataPtr and AlertRuleTelemetryRuleNoDataPtrOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleNoDataPtrInput` via:
+//
+//	        AlertRuleTelemetryRuleNoDataArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleTelemetryRuleNoDataPtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleNoDataPtrOutput() AlertRuleTelemetryRuleNoDataPtrOutput
+	ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(context.Context) AlertRuleTelemetryRuleNoDataPtrOutput
+}
+
+type alertRuleTelemetryRuleNoDataPtrType AlertRuleTelemetryRuleNoDataArgs
+
+func AlertRuleTelemetryRuleNoDataPtr(v *AlertRuleTelemetryRuleNoDataArgs) AlertRuleTelemetryRuleNoDataPtrInput {
+	return (*alertRuleTelemetryRuleNoDataPtrType)(v)
+}
+
+func (*alertRuleTelemetryRuleNoDataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleNoData)(nil)).Elem()
+}
+
+func (i *alertRuleTelemetryRuleNoDataPtrType) ToAlertRuleTelemetryRuleNoDataPtrOutput() AlertRuleTelemetryRuleNoDataPtrOutput {
+	return i.ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleTelemetryRuleNoDataPtrType) ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleNoDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleNoDataPtrOutput)
+}
+
+type AlertRuleTelemetryRuleNoDataOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleNoDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleNoData)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleNoDataOutput) ToAlertRuleTelemetryRuleNoDataOutput() AlertRuleTelemetryRuleNoDataOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleNoDataOutput) ToAlertRuleTelemetryRuleNoDataOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleNoDataOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleNoDataOutput) ToAlertRuleTelemetryRuleNoDataPtrOutput() AlertRuleTelemetryRuleNoDataPtrOutput {
+	return o.ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleTelemetryRuleNoDataOutput) ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleNoDataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleTelemetryRuleNoData) *AlertRuleTelemetryRuleNoData {
+		return &v
+	}).(AlertRuleTelemetryRuleNoDataPtrOutput)
+}
+
+// State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+func (o AlertRuleTelemetryRuleNoDataOutput) TreatAs() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleNoData) string { return v.TreatAs }).(pulumi.StringOutput)
+}
+
+type AlertRuleTelemetryRuleNoDataPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleNoDataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleNoData)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleNoDataPtrOutput) ToAlertRuleTelemetryRuleNoDataPtrOutput() AlertRuleTelemetryRuleNoDataPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleNoDataPtrOutput) ToAlertRuleTelemetryRuleNoDataPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleNoDataPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleNoDataPtrOutput) Elem() AlertRuleTelemetryRuleNoDataOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleNoData) AlertRuleTelemetryRuleNoData {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleTelemetryRuleNoData
+		return ret
+	}).(AlertRuleTelemetryRuleNoDataOutput)
+}
+
+// State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+func (o AlertRuleTelemetryRuleNoDataPtrOutput) TreatAs() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleNoData) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TreatAs
+	}).(pulumi.StringPtrOutput)
+}
+
+type AlertRuleTelemetryRuleQuery struct {
+	// Query expression.
+	Expression string `pulumi:"expression"`
+	// Query language of the expression. Valid values: `SQL`, `PROMQL`.
+	Language string `pulumi:"language"`
+}
+
+// AlertRuleTelemetryRuleQueryInput is an input type that accepts AlertRuleTelemetryRuleQueryArgs and AlertRuleTelemetryRuleQueryOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleQueryInput` via:
+//
+//	AlertRuleTelemetryRuleQueryArgs{...}
+type AlertRuleTelemetryRuleQueryInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleQueryOutput() AlertRuleTelemetryRuleQueryOutput
+	ToAlertRuleTelemetryRuleQueryOutputWithContext(context.Context) AlertRuleTelemetryRuleQueryOutput
+}
+
+type AlertRuleTelemetryRuleQueryArgs struct {
+	// Query expression.
+	Expression pulumi.StringInput `pulumi:"expression"`
+	// Query language of the expression. Valid values: `SQL`, `PROMQL`.
+	Language pulumi.StringInput `pulumi:"language"`
+}
+
+func (AlertRuleTelemetryRuleQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleQuery)(nil)).Elem()
+}
+
+func (i AlertRuleTelemetryRuleQueryArgs) ToAlertRuleTelemetryRuleQueryOutput() AlertRuleTelemetryRuleQueryOutput {
+	return i.ToAlertRuleTelemetryRuleQueryOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleQueryArgs) ToAlertRuleTelemetryRuleQueryOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleQueryOutput)
+}
+
+func (i AlertRuleTelemetryRuleQueryArgs) ToAlertRuleTelemetryRuleQueryPtrOutput() AlertRuleTelemetryRuleQueryPtrOutput {
+	return i.ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleTelemetryRuleQueryArgs) ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleQueryOutput).ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(ctx)
+}
+
+// AlertRuleTelemetryRuleQueryPtrInput is an input type that accepts AlertRuleTelemetryRuleQueryArgs, AlertRuleTelemetryRuleQueryPtr and AlertRuleTelemetryRuleQueryPtrOutput values.
+// You can construct a concrete instance of `AlertRuleTelemetryRuleQueryPtrInput` via:
+//
+//	        AlertRuleTelemetryRuleQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleTelemetryRuleQueryPtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleTelemetryRuleQueryPtrOutput() AlertRuleTelemetryRuleQueryPtrOutput
+	ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(context.Context) AlertRuleTelemetryRuleQueryPtrOutput
+}
+
+type alertRuleTelemetryRuleQueryPtrType AlertRuleTelemetryRuleQueryArgs
+
+func AlertRuleTelemetryRuleQueryPtr(v *AlertRuleTelemetryRuleQueryArgs) AlertRuleTelemetryRuleQueryPtrInput {
+	return (*alertRuleTelemetryRuleQueryPtrType)(v)
+}
+
+func (*alertRuleTelemetryRuleQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleQuery)(nil)).Elem()
+}
+
+func (i *alertRuleTelemetryRuleQueryPtrType) ToAlertRuleTelemetryRuleQueryPtrOutput() AlertRuleTelemetryRuleQueryPtrOutput {
+	return i.ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleTelemetryRuleQueryPtrType) ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleTelemetryRuleQueryPtrOutput)
+}
+
+type AlertRuleTelemetryRuleQueryOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleTelemetryRuleQuery)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleQueryOutput) ToAlertRuleTelemetryRuleQueryOutput() AlertRuleTelemetryRuleQueryOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleQueryOutput) ToAlertRuleTelemetryRuleQueryOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleQueryOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleQueryOutput) ToAlertRuleTelemetryRuleQueryPtrOutput() AlertRuleTelemetryRuleQueryPtrOutput {
+	return o.ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleTelemetryRuleQueryOutput) ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleTelemetryRuleQuery) *AlertRuleTelemetryRuleQuery {
+		return &v
+	}).(AlertRuleTelemetryRuleQueryPtrOutput)
+}
+
+// Query expression.
+func (o AlertRuleTelemetryRuleQueryOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleQuery) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+// Query language of the expression. Valid values: `SQL`, `PROMQL`.
+func (o AlertRuleTelemetryRuleQueryOutput) Language() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertRuleTelemetryRuleQuery) string { return v.Language }).(pulumi.StringOutput)
+}
+
+type AlertRuleTelemetryRuleQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleTelemetryRuleQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleTelemetryRuleQuery)(nil)).Elem()
+}
+
+func (o AlertRuleTelemetryRuleQueryPtrOutput) ToAlertRuleTelemetryRuleQueryPtrOutput() AlertRuleTelemetryRuleQueryPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleQueryPtrOutput) ToAlertRuleTelemetryRuleQueryPtrOutputWithContext(ctx context.Context) AlertRuleTelemetryRuleQueryPtrOutput {
+	return o
+}
+
+func (o AlertRuleTelemetryRuleQueryPtrOutput) Elem() AlertRuleTelemetryRuleQueryOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleQuery) AlertRuleTelemetryRuleQuery {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleTelemetryRuleQuery
+		return ret
+	}).(AlertRuleTelemetryRuleQueryOutput)
+}
+
+// Query expression.
+func (o AlertRuleTelemetryRuleQueryPtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query language of the expression. Valid values: `SQL`, `PROMQL`.
+func (o AlertRuleTelemetryRuleQueryPtrOutput) Language() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleTelemetryRuleQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Language
+	}).(pulumi.StringPtrOutput)
+}
+
 type DomainIdentityProviderConfiguration struct {
 	// IAM Identity Center configuration. See below.
 	IdentityCenterConfiguration DomainIdentityProviderConfigurationIdentityCenterConfiguration `pulumi:"identityCenterConfiguration"`
@@ -1162,6 +2402,289 @@ func (o DomainIdentityProviderConfigurationIdentityCenterConfigurationPtrOutput)
 		}
 		return &v.IdentityCenterInstanceArn
 	}).(pulumi.StringPtrOutput)
+}
+
+type OrganizationAccessGrantPrincipal struct {
+	// Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principalType` is `IDC_USER`. Up to 10 blocks. See below.
+	PrincipalAttributes []OrganizationAccessGrantPrincipalPrincipalAttribute `pulumi:"principalAttributes"`
+	// ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+	PrincipalId *string `pulumi:"principalId"`
+	// Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+	PrincipalType string `pulumi:"principalType"`
+}
+
+// OrganizationAccessGrantPrincipalInput is an input type that accepts OrganizationAccessGrantPrincipalArgs and OrganizationAccessGrantPrincipalOutput values.
+// You can construct a concrete instance of `OrganizationAccessGrantPrincipalInput` via:
+//
+//	OrganizationAccessGrantPrincipalArgs{...}
+type OrganizationAccessGrantPrincipalInput interface {
+	pulumi.Input
+
+	ToOrganizationAccessGrantPrincipalOutput() OrganizationAccessGrantPrincipalOutput
+	ToOrganizationAccessGrantPrincipalOutputWithContext(context.Context) OrganizationAccessGrantPrincipalOutput
+}
+
+type OrganizationAccessGrantPrincipalArgs struct {
+	// Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principalType` is `IDC_USER`. Up to 10 blocks. See below.
+	PrincipalAttributes OrganizationAccessGrantPrincipalPrincipalAttributeArrayInput `pulumi:"principalAttributes"`
+	// ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+	PrincipalId pulumi.StringPtrInput `pulumi:"principalId"`
+	// Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+	PrincipalType pulumi.StringInput `pulumi:"principalType"`
+}
+
+func (OrganizationAccessGrantPrincipalArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAccessGrantPrincipal)(nil)).Elem()
+}
+
+func (i OrganizationAccessGrantPrincipalArgs) ToOrganizationAccessGrantPrincipalOutput() OrganizationAccessGrantPrincipalOutput {
+	return i.ToOrganizationAccessGrantPrincipalOutputWithContext(context.Background())
+}
+
+func (i OrganizationAccessGrantPrincipalArgs) ToOrganizationAccessGrantPrincipalOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAccessGrantPrincipalOutput)
+}
+
+func (i OrganizationAccessGrantPrincipalArgs) ToOrganizationAccessGrantPrincipalPtrOutput() OrganizationAccessGrantPrincipalPtrOutput {
+	return i.ToOrganizationAccessGrantPrincipalPtrOutputWithContext(context.Background())
+}
+
+func (i OrganizationAccessGrantPrincipalArgs) ToOrganizationAccessGrantPrincipalPtrOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAccessGrantPrincipalOutput).ToOrganizationAccessGrantPrincipalPtrOutputWithContext(ctx)
+}
+
+// OrganizationAccessGrantPrincipalPtrInput is an input type that accepts OrganizationAccessGrantPrincipalArgs, OrganizationAccessGrantPrincipalPtr and OrganizationAccessGrantPrincipalPtrOutput values.
+// You can construct a concrete instance of `OrganizationAccessGrantPrincipalPtrInput` via:
+//
+//	        OrganizationAccessGrantPrincipalArgs{...}
+//
+//	or:
+//
+//	        nil
+type OrganizationAccessGrantPrincipalPtrInput interface {
+	pulumi.Input
+
+	ToOrganizationAccessGrantPrincipalPtrOutput() OrganizationAccessGrantPrincipalPtrOutput
+	ToOrganizationAccessGrantPrincipalPtrOutputWithContext(context.Context) OrganizationAccessGrantPrincipalPtrOutput
+}
+
+type organizationAccessGrantPrincipalPtrType OrganizationAccessGrantPrincipalArgs
+
+func OrganizationAccessGrantPrincipalPtr(v *OrganizationAccessGrantPrincipalArgs) OrganizationAccessGrantPrincipalPtrInput {
+	return (*organizationAccessGrantPrincipalPtrType)(v)
+}
+
+func (*organizationAccessGrantPrincipalPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationAccessGrantPrincipal)(nil)).Elem()
+}
+
+func (i *organizationAccessGrantPrincipalPtrType) ToOrganizationAccessGrantPrincipalPtrOutput() OrganizationAccessGrantPrincipalPtrOutput {
+	return i.ToOrganizationAccessGrantPrincipalPtrOutputWithContext(context.Background())
+}
+
+func (i *organizationAccessGrantPrincipalPtrType) ToOrganizationAccessGrantPrincipalPtrOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAccessGrantPrincipalPtrOutput)
+}
+
+type OrganizationAccessGrantPrincipalOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAccessGrantPrincipalOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAccessGrantPrincipal)(nil)).Elem()
+}
+
+func (o OrganizationAccessGrantPrincipalOutput) ToOrganizationAccessGrantPrincipalOutput() OrganizationAccessGrantPrincipalOutput {
+	return o
+}
+
+func (o OrganizationAccessGrantPrincipalOutput) ToOrganizationAccessGrantPrincipalOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalOutput {
+	return o
+}
+
+func (o OrganizationAccessGrantPrincipalOutput) ToOrganizationAccessGrantPrincipalPtrOutput() OrganizationAccessGrantPrincipalPtrOutput {
+	return o.ToOrganizationAccessGrantPrincipalPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationAccessGrantPrincipalOutput) ToOrganizationAccessGrantPrincipalPtrOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OrganizationAccessGrantPrincipal) *OrganizationAccessGrantPrincipal {
+		return &v
+	}).(OrganizationAccessGrantPrincipalPtrOutput)
+}
+
+// Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principalType` is `IDC_USER`. Up to 10 blocks. See below.
+func (o OrganizationAccessGrantPrincipalOutput) PrincipalAttributes() OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput {
+	return o.ApplyT(func(v OrganizationAccessGrantPrincipal) []OrganizationAccessGrantPrincipalPrincipalAttribute {
+		return v.PrincipalAttributes
+	}).(OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput)
+}
+
+// ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+func (o OrganizationAccessGrantPrincipalOutput) PrincipalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OrganizationAccessGrantPrincipal) *string { return v.PrincipalId }).(pulumi.StringPtrOutput)
+}
+
+// Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+func (o OrganizationAccessGrantPrincipalOutput) PrincipalType() pulumi.StringOutput {
+	return o.ApplyT(func(v OrganizationAccessGrantPrincipal) string { return v.PrincipalType }).(pulumi.StringOutput)
+}
+
+type OrganizationAccessGrantPrincipalPtrOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAccessGrantPrincipalPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationAccessGrantPrincipal)(nil)).Elem()
+}
+
+func (o OrganizationAccessGrantPrincipalPtrOutput) ToOrganizationAccessGrantPrincipalPtrOutput() OrganizationAccessGrantPrincipalPtrOutput {
+	return o
+}
+
+func (o OrganizationAccessGrantPrincipalPtrOutput) ToOrganizationAccessGrantPrincipalPtrOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPtrOutput {
+	return o
+}
+
+func (o OrganizationAccessGrantPrincipalPtrOutput) Elem() OrganizationAccessGrantPrincipalOutput {
+	return o.ApplyT(func(v *OrganizationAccessGrantPrincipal) OrganizationAccessGrantPrincipal {
+		if v != nil {
+			return *v
+		}
+		var ret OrganizationAccessGrantPrincipal
+		return ret
+	}).(OrganizationAccessGrantPrincipalOutput)
+}
+
+// Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principalType` is `IDC_USER`. Up to 10 blocks. See below.
+func (o OrganizationAccessGrantPrincipalPtrOutput) PrincipalAttributes() OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput {
+	return o.ApplyT(func(v *OrganizationAccessGrantPrincipal) []OrganizationAccessGrantPrincipalPrincipalAttribute {
+		if v == nil {
+			return nil
+		}
+		return v.PrincipalAttributes
+	}).(OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput)
+}
+
+// ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+func (o OrganizationAccessGrantPrincipalPtrOutput) PrincipalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OrganizationAccessGrantPrincipal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrincipalId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+func (o OrganizationAccessGrantPrincipalPtrOutput) PrincipalType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OrganizationAccessGrantPrincipal) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.PrincipalType
+	}).(pulumi.StringPtrOutput)
+}
+
+type OrganizationAccessGrantPrincipalPrincipalAttribute struct {
+	// Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+	Key string `pulumi:"key"`
+	// Attribute value. Must be 1-512 characters.
+	Value string `pulumi:"value"`
+}
+
+// OrganizationAccessGrantPrincipalPrincipalAttributeInput is an input type that accepts OrganizationAccessGrantPrincipalPrincipalAttributeArgs and OrganizationAccessGrantPrincipalPrincipalAttributeOutput values.
+// You can construct a concrete instance of `OrganizationAccessGrantPrincipalPrincipalAttributeInput` via:
+//
+//	OrganizationAccessGrantPrincipalPrincipalAttributeArgs{...}
+type OrganizationAccessGrantPrincipalPrincipalAttributeInput interface {
+	pulumi.Input
+
+	ToOrganizationAccessGrantPrincipalPrincipalAttributeOutput() OrganizationAccessGrantPrincipalPrincipalAttributeOutput
+	ToOrganizationAccessGrantPrincipalPrincipalAttributeOutputWithContext(context.Context) OrganizationAccessGrantPrincipalPrincipalAttributeOutput
+}
+
+type OrganizationAccessGrantPrincipalPrincipalAttributeArgs struct {
+	// Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Attribute value. Must be 1-512 characters.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (OrganizationAccessGrantPrincipalPrincipalAttributeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAccessGrantPrincipalPrincipalAttribute)(nil)).Elem()
+}
+
+func (i OrganizationAccessGrantPrincipalPrincipalAttributeArgs) ToOrganizationAccessGrantPrincipalPrincipalAttributeOutput() OrganizationAccessGrantPrincipalPrincipalAttributeOutput {
+	return i.ToOrganizationAccessGrantPrincipalPrincipalAttributeOutputWithContext(context.Background())
+}
+
+func (i OrganizationAccessGrantPrincipalPrincipalAttributeArgs) ToOrganizationAccessGrantPrincipalPrincipalAttributeOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPrincipalAttributeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAccessGrantPrincipalPrincipalAttributeOutput)
+}
+
+// OrganizationAccessGrantPrincipalPrincipalAttributeArrayInput is an input type that accepts OrganizationAccessGrantPrincipalPrincipalAttributeArray and OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput values.
+// You can construct a concrete instance of `OrganizationAccessGrantPrincipalPrincipalAttributeArrayInput` via:
+//
+//	OrganizationAccessGrantPrincipalPrincipalAttributeArray{ OrganizationAccessGrantPrincipalPrincipalAttributeArgs{...} }
+type OrganizationAccessGrantPrincipalPrincipalAttributeArrayInput interface {
+	pulumi.Input
+
+	ToOrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput() OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput
+	ToOrganizationAccessGrantPrincipalPrincipalAttributeArrayOutputWithContext(context.Context) OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput
+}
+
+type OrganizationAccessGrantPrincipalPrincipalAttributeArray []OrganizationAccessGrantPrincipalPrincipalAttributeInput
+
+func (OrganizationAccessGrantPrincipalPrincipalAttributeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OrganizationAccessGrantPrincipalPrincipalAttribute)(nil)).Elem()
+}
+
+func (i OrganizationAccessGrantPrincipalPrincipalAttributeArray) ToOrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput() OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput {
+	return i.ToOrganizationAccessGrantPrincipalPrincipalAttributeArrayOutputWithContext(context.Background())
+}
+
+func (i OrganizationAccessGrantPrincipalPrincipalAttributeArray) ToOrganizationAccessGrantPrincipalPrincipalAttributeArrayOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput)
+}
+
+type OrganizationAccessGrantPrincipalPrincipalAttributeOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAccessGrantPrincipalPrincipalAttributeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAccessGrantPrincipalPrincipalAttribute)(nil)).Elem()
+}
+
+func (o OrganizationAccessGrantPrincipalPrincipalAttributeOutput) ToOrganizationAccessGrantPrincipalPrincipalAttributeOutput() OrganizationAccessGrantPrincipalPrincipalAttributeOutput {
+	return o
+}
+
+func (o OrganizationAccessGrantPrincipalPrincipalAttributeOutput) ToOrganizationAccessGrantPrincipalPrincipalAttributeOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPrincipalAttributeOutput {
+	return o
+}
+
+// Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+func (o OrganizationAccessGrantPrincipalPrincipalAttributeOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v OrganizationAccessGrantPrincipalPrincipalAttribute) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Attribute value. Must be 1-512 characters.
+func (o OrganizationAccessGrantPrincipalPrincipalAttributeOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v OrganizationAccessGrantPrincipalPrincipalAttribute) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OrganizationAccessGrantPrincipalPrincipalAttribute)(nil)).Elem()
+}
+
+func (o OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput) ToOrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput() OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput {
+	return o
+}
+
+func (o OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput) ToOrganizationAccessGrantPrincipalPrincipalAttributeArrayOutputWithContext(ctx context.Context) OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput {
+	return o
+}
+
+func (o OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput) Index(i pulumi.IntInput) OrganizationAccessGrantPrincipalPrincipalAttributeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OrganizationAccessGrantPrincipalPrincipalAttribute {
+		return vs[0].([]OrganizationAccessGrantPrincipalPrincipalAttribute)[vs[1].(int)]
+	}).(OrganizationAccessGrantPrincipalPrincipalAttributeOutput)
 }
 
 type OrganizationDomainIdentityProviderConfiguration struct {
@@ -1613,10 +3136,30 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessGrantScopedActionResourceRowScopeGroupRowScopeArrayInput)(nil)).Elem(), AccessGrantScopedActionResourceRowScopeGroupRowScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessProfileTimeoutsInput)(nil)).Elem(), AccessProfileTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessProfileTimeoutsPtrInput)(nil)).Elem(), AccessProfileTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleInput)(nil)).Elem(), AlertNotificationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleArrayInput)(nil)).Elem(), AlertNotificationRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleTargetInput)(nil)).Elem(), AlertNotificationRuleTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleTriggerInput)(nil)).Elem(), AlertNotificationRuleTriggerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleInput)(nil)).Elem(), AlertRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRulePtrInput)(nil)).Elem(), AlertRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleInput)(nil)).Elem(), AlertRuleTelemetryRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRulePtrInput)(nil)).Elem(), AlertRuleTelemetryRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleConditionInput)(nil)).Elem(), AlertRuleTelemetryRuleConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleConditionPtrInput)(nil)).Elem(), AlertRuleTelemetryRuleConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleEvaluationInput)(nil)).Elem(), AlertRuleTelemetryRuleEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleEvaluationPtrInput)(nil)).Elem(), AlertRuleTelemetryRuleEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleNoDataInput)(nil)).Elem(), AlertRuleTelemetryRuleNoDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleNoDataPtrInput)(nil)).Elem(), AlertRuleTelemetryRuleNoDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleQueryInput)(nil)).Elem(), AlertRuleTelemetryRuleQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleTelemetryRuleQueryPtrInput)(nil)).Elem(), AlertRuleTelemetryRuleQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationInput)(nil)).Elem(), DomainIdentityProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationPtrInput)(nil)).Elem(), DomainIdentityProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationIdentityCenterConfigurationInput)(nil)).Elem(), DomainIdentityProviderConfigurationIdentityCenterConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationIdentityCenterConfigurationPtrInput)(nil)).Elem(), DomainIdentityProviderConfigurationIdentityCenterConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAccessGrantPrincipalInput)(nil)).Elem(), OrganizationAccessGrantPrincipalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAccessGrantPrincipalPtrInput)(nil)).Elem(), OrganizationAccessGrantPrincipalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAccessGrantPrincipalPrincipalAttributeInput)(nil)).Elem(), OrganizationAccessGrantPrincipalPrincipalAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAccessGrantPrincipalPrincipalAttributeArrayInput)(nil)).Elem(), OrganizationAccessGrantPrincipalPrincipalAttributeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationDomainIdentityProviderConfigurationInput)(nil)).Elem(), OrganizationDomainIdentityProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationDomainIdentityProviderConfigurationPtrInput)(nil)).Elem(), OrganizationDomainIdentityProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationDomainIdentityProviderConfigurationIdentityCenterConfigurationInput)(nil)).Elem(), OrganizationDomainIdentityProviderConfigurationIdentityCenterConfigurationArgs{})
@@ -1637,10 +3180,30 @@ func init() {
 	pulumi.RegisterOutputType(AccessGrantScopedActionResourceRowScopeGroupRowScopeArrayOutput{})
 	pulumi.RegisterOutputType(AccessProfileTimeoutsOutput{})
 	pulumi.RegisterOutputType(AccessProfileTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(AlertNotificationRuleOutput{})
+	pulumi.RegisterOutputType(AlertNotificationRuleArrayOutput{})
+	pulumi.RegisterOutputType(AlertNotificationRuleTargetOutput{})
+	pulumi.RegisterOutputType(AlertNotificationRuleTriggerOutput{})
+	pulumi.RegisterOutputType(AlertRuleOutput{})
+	pulumi.RegisterOutputType(AlertRulePtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRulePtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleConditionOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleEvaluationOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleEvaluationPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleNoDataOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleNoDataPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleQueryOutput{})
+	pulumi.RegisterOutputType(AlertRuleTelemetryRuleQueryPtrOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationIdentityCenterConfigurationOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationIdentityCenterConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationAccessGrantPrincipalOutput{})
+	pulumi.RegisterOutputType(OrganizationAccessGrantPrincipalPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationAccessGrantPrincipalPrincipalAttributeOutput{})
+	pulumi.RegisterOutputType(OrganizationAccessGrantPrincipalPrincipalAttributeArrayOutput{})
 	pulumi.RegisterOutputType(OrganizationDomainIdentityProviderConfigurationOutput{})
 	pulumi.RegisterOutputType(OrganizationDomainIdentityProviderConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationDomainIdentityProviderConfigurationIdentityCenterConfigurationOutput{})

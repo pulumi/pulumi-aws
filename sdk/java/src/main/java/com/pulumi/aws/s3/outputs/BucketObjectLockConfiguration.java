@@ -15,38 +15,42 @@ public final class BucketObjectLockConfiguration {
     /**
      * @return Whether this bucket has an Object Lock configuration enabled. Valid value is `Enabled`. Use the top-level argument `objectLockEnabled` instead.
      * 
-     * @deprecated object_lock_enabled is deprecated. Use the top-level parameter objectLockEnabled instead.
+     * @deprecated
+     * object_lock_enabled is deprecated. Use the top-level parameter objectLockEnabled instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* object_lock_enabled is deprecated. Use the top-level parameter objectLockEnabled instead. */
     private @Nullable String objectLockEnabled;
     /**
      * @return Object Lock rule in place for this bucket. See `object_lock_configuration.rule` Block below for details.
      * 
-     * @deprecated rule is deprecated. Use the aws.s3.BucketObjectLockConfiguration resource instead.
+     * @deprecated
+     * rule is deprecated. Use the aws.s3.BucketObjectLockConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* rule is deprecated. Use the aws.s3.BucketObjectLockConfiguration resource instead. */
     private @Nullable BucketObjectLockConfigurationRule rule;
 
     private BucketObjectLockConfiguration() {}
     /**
      * @return Whether this bucket has an Object Lock configuration enabled. Valid value is `Enabled`. Use the top-level argument `objectLockEnabled` instead.
      * 
-     * @deprecated object_lock_enabled is deprecated. Use the top-level parameter objectLockEnabled instead.
+     * @deprecated
+     * object_lock_enabled is deprecated. Use the top-level parameter objectLockEnabled instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* object_lock_enabled is deprecated. Use the top-level parameter objectLockEnabled instead. */
     public Optional<String> objectLockEnabled() {
         return Optional.ofNullable(this.objectLockEnabled);
     }
     /**
      * @return Object Lock rule in place for this bucket. See `object_lock_configuration.rule` Block below for details.
      * 
-     * @deprecated rule is deprecated. Use the aws.s3.BucketObjectLockConfiguration resource instead.
+     * @deprecated
+     * rule is deprecated. Use the aws.s3.BucketObjectLockConfiguration resource instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* rule is deprecated. Use the aws.s3.BucketObjectLockConfiguration resource instead. */
     public Optional<BucketObjectLockConfigurationRule> rule() {
         return Optional.ofNullable(this.rule);
     }

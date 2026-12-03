@@ -50,12 +50,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         final var current = AwsFunctions.getRegion(GetRegionArgs.builder()
  *             .build());
  * 
@@ -77,19 +77,19 @@ import javax.annotation.Nullable;
  *         var example = new Pipeline("example", PipelineArgs.builder()
  *             .pipelineName("example")
  *             .pipelineConfigurationBody(exampleRole.arn().applyValue(_arn -> """
- * version: }&#92;{@code "2}&#92;{@code "
+ * version: \"2\"
  * example-pipeline:
  *   source:
  *     http:
- *       path: }&#92;{@code "/example}&#92;{@code "
+ *       path: \"/example\"
  *   sink:
  *     - s3:
  *         aws:
- *           sts_role_arn: }&#92;{@code "%s}&#92;{@code "
- *           region: }&#92;{@code "%s}&#92;{@code "
- *         bucket: }&#92;{@code "example}&#92;{@code "
+ *           sts_role_arn: \"%s\"
+ *           region: \"%s\"
+ *         bucket: \"example\"
  *         threshold:
- *           event_collect_timeout: }&#92;{@code "60s}&#92;{@code "
+ *           event_collect_timeout: \"60s\"
  *         codec:
  *           ndjson:
  * ", _arn,current.region())))
@@ -97,8 +97,8 @@ import javax.annotation.Nullable;
  *             .minUnits(1)
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -263,14 +263,14 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return this.pipelineArn;
     }
     /**
-     * The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+     * The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
      * 
      */
     @Export(name="pipelineConfigurationBody", refs={String.class}, tree="[0]")
     private Output<String> pipelineConfigurationBody;
 
     /**
-     * @return The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+     * @return The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
      * 
      */
     public Output<String> pipelineConfigurationBody() {

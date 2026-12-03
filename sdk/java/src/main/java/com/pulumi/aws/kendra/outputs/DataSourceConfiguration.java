@@ -16,10 +16,11 @@ public final class DataSourceConfiguration {
     /**
      * @return Configuration information to connect to an Amazon S3 bucket as your data source. Required when `type` is set to `S3`. Detailed below.
      * 
-     * @deprecated s3_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * s3_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* s3_configuration is deprecated. Use templateConfiguration instead. */
     private @Nullable DataSourceConfigurationS3Configuration s3Configuration;
     /**
      * @return Configuration information required for Amazon Kendra Web Crawler. Required when `type` is set to `TEMPLATE`. Detailed below.
@@ -29,20 +30,22 @@ public final class DataSourceConfiguration {
     /**
      * @return Configuration information required for Amazon Kendra Web Crawler. Required when `type` is set to `WEBCRAWLER`. Detailed below.
      * 
-     * @deprecated web_crawler_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * web_crawler_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* web_crawler_configuration is deprecated. Use templateConfiguration instead. */
     private @Nullable DataSourceConfigurationWebCrawlerConfiguration webCrawlerConfiguration;
 
     private DataSourceConfiguration() {}
     /**
      * @return Configuration information to connect to an Amazon S3 bucket as your data source. Required when `type` is set to `S3`. Detailed below.
      * 
-     * @deprecated s3_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * s3_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* s3_configuration is deprecated. Use templateConfiguration instead. */
     public Optional<DataSourceConfigurationS3Configuration> s3Configuration() {
         return Optional.ofNullable(this.s3Configuration);
     }
@@ -56,10 +59,11 @@ public final class DataSourceConfiguration {
     /**
      * @return Configuration information required for Amazon Kendra Web Crawler. Required when `type` is set to `WEBCRAWLER`. Detailed below.
      * 
-     * @deprecated web_crawler_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * web_crawler_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* web_crawler_configuration is deprecated. Use templateConfiguration instead. */
     public Optional<DataSourceConfigurationWebCrawlerConfiguration> webCrawlerConfiguration() {
         return Optional.ofNullable(this.webCrawlerConfiguration);
     }

@@ -97,9 +97,8 @@ type LookupClusterSnapshotResult struct {
 	// Allocated storage size in gigabytes (GB).
 	AllocatedStorage int `pulumi:"allocatedStorage"`
 	// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
-	AvailabilityZones []string `pulumi:"availabilityZones"`
-	// DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
-	DbClusterIdentifier *string `pulumi:"dbClusterIdentifier"`
+	AvailabilityZones   []string `pulumi:"availabilityZones"`
+	DbClusterIdentifier *string  `pulumi:"dbClusterIdentifier"`
 	// ARN for the DB Cluster Snapshot.
 	DbClusterSnapshotArn        string  `pulumi:"dbClusterSnapshotArn"`
 	DbClusterSnapshotIdentifier *string `pulumi:"dbClusterSnapshotIdentifier"`
@@ -127,9 +126,8 @@ type LookupClusterSnapshotResult struct {
 	// Status of this DB Cluster Snapshot.
 	Status string `pulumi:"status"`
 	// Whether the DB cluster snapshot is encrypted.
-	StorageEncrypted bool `pulumi:"storageEncrypted"`
-	// Map of tags for the resource.
-	Tags map[string]string `pulumi:"tags"`
+	StorageEncrypted bool              `pulumi:"storageEncrypted"`
+	Tags             map[string]string `pulumi:"tags"`
 	// VPC ID associated with the DB cluster snapshot.
 	VpcId string `pulumi:"vpcId"`
 }
@@ -188,7 +186,6 @@ func (o LookupClusterSnapshotResultOutput) AvailabilityZones() pulumi.StringArra
 	return o.ApplyT(func(v LookupClusterSnapshotResult) []string { return v.AvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
-// DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
 func (o LookupClusterSnapshotResultOutput) DbClusterIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupClusterSnapshotResult) *string { return v.DbClusterIdentifier }).(pulumi.StringPtrOutput)
 }
@@ -272,7 +269,6 @@ func (o LookupClusterSnapshotResultOutput) StorageEncrypted() pulumi.BoolOutput 
 	return o.ApplyT(func(v LookupClusterSnapshotResult) bool { return v.StorageEncrypted }).(pulumi.BoolOutput)
 }
 
-// Map of tags for the resource.
 func (o LookupClusterSnapshotResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupClusterSnapshotResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

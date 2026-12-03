@@ -26,7 +26,7 @@ namespace Pulumi.Aws.NetworkSecurityManager.Outputs
         /// </summary>
         public readonly bool? IncludeAll;
         /// <summary>
-        /// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+        /// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
         /// </summary>
         public readonly string ResourceType;
 

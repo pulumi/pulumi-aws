@@ -43,6 +43,8 @@ import javax.annotation.Nullable;
  * 
  * ### Kinesis Usage
  * 
+ * EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -55,9 +57,16 @@ import javax.annotation.Nullable;
  * import com.pulumi.aws.kinesis.Stream;
  * import com.pulumi.aws.kinesis.StreamArgs;
  * import com.pulumi.aws.kinesis.inputs.StreamStreamModeDetailsArgs;
+ * import com.pulumi.aws.iam.IamFunctions;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+ * import com.pulumi.aws.iam.Role;
+ * import com.pulumi.aws.iam.RoleArgs;
  * import com.pulumi.aws.cloudwatch.EventTarget;
  * import com.pulumi.aws.cloudwatch.EventTargetArgs;
- * import com.pulumi.aws.cloudwatch.inputs.EventTargetRunCommandTargetArgs;
+ * import com.pulumi.aws.iam.RolePolicy;
+ * import com.pulumi.aws.iam.RolePolicyArgs;
  * import static com.pulumi.codegen.internal.Serialization.*;
  * import java.util.ArrayList;
  * import java.util.Arrays;
@@ -72,7 +81,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var console = new EventRule("console", EventRuleArgs.builder()
+ *         var exampleEventRule = new EventRule("exampleEventRule", EventRuleArgs.builder()
  *             .name("capture-ec2-scaling-events")
  *             .description("Capture all EC2 scaling events")
  *             .eventPattern(serializeJson(
@@ -87,26 +96,50 @@ import javax.annotation.Nullable;
  *                 )))
  *             .build());
  * 
- *         var testStream = new Stream("testStream", StreamArgs.builder()
+ *         var exampleStream = new Stream("exampleStream", StreamArgs.builder()
  *             .streamModeDetails(StreamStreamModeDetailsArgs.builder()
  *                 .streamMode("ON_DEMAND")
  *                 .build())
- *             .name("pulumi-kinesis-test")
+ *             .name("pulumi-kinesis-example")
  *             .build());
  * 
- *         var yada = new EventTarget("yada", EventTargetArgs.builder()
- *             .runCommandTargets(            
- *                 EventTargetRunCommandTargetArgs.builder()
- *                     .key("tag:Name")
- *                     .values("FooBar")
- *                     .build(),
- *                 EventTargetRunCommandTargetArgs.builder()
- *                     .key("InstanceIds")
- *                     .values("i-162058cd308bffec2")
+ *         final var eventBusInvokeKinesisTrust = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+ *                     .type("Service")
+ *                     .identifiers("events.amazonaws.com")
  *                     .build())
- *             .targetId("Yada")
- *             .rule(console.name())
- *             .arn(testStream.arn())
+ *                 .effect("Allow")
+ *                 .actions("sts:AssumeRole")
+ *                 .build())
+ *             .build());
+ * 
+ *         var eventBusInvokeKinesisRole = new Role("eventBusInvokeKinesisRole", RoleArgs.builder()
+ *             .name("event-bus-invoke-kinesis")
+ *             .assumeRolePolicy(eventBusInvokeKinesisTrust.json())
+ *             .build());
+ * 
+ *         var example = new EventTarget("example", EventTargetArgs.builder()
+ *             .targetId("example-target")
+ *             .rule(exampleEventRule.name())
+ *             .arn(exampleStream.arn())
+ *             .roleArn(eventBusInvokeKinesisRole.arn())
+ *             .build());
+ * 
+ *         final var eventBusInvokeKinesis = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .effect("Allow")
+ *                 .actions(                
+ *                     "kinesis:PutRecord",
+ *                     "kinesis:PutRecords")
+ *                 .resources(exampleStream.arn())
+ *                 .build())
+ *             .build());
+ * 
+ *         var eventBusInvokeKinesisRolePolicy = new RolePolicy("eventBusInvokeKinesisRolePolicy", RolePolicyArgs.builder()
+ *             .name("event-bus-invoke-kinesis")
+ *             .role(eventBusInvokeKinesisRole.id())
+ *             .policy(eventBusInvokeKinesis.applyValue(_eventBusInvokeKinesis -> _eventBusInvokeKinesis.json()))
  *             .build());
  * 
  *     }
@@ -263,12 +296,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var stopInstances = new EventRule("stopInstances", EventRuleArgs.builder()
  *             .name("StopInstance")
  *             .description("Stop instances nightly")
@@ -282,13 +315,13 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .targetId("StopInstance")
  *             .arn(String.format("arn:aws:ssm:%s::document/AWS-RunShellScript", awsRegion))
- *             .input("}{&#92;{@code "commands}&#92;{@code ":[}&#92;{@code "halt}&#92;{@code "]}}{@code ")
+ *             .input("{\"commands\":[\"halt\"]}")
  *             .rule(stopInstances.name())
  *             .roleArn(ssmLifecycle.get("arn"))
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -322,12 +355,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         final var assumeRole = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
  *             .statements(GetPolicyDocumentStatementArgs.builder()
  *                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
@@ -356,7 +389,7 @@ import javax.annotation.Nullable;
  *                     .actions("ecs:RunTask")
  *                     .resources(StdFunctions.replace(ReplaceArgs.builder()
  *                         .text(taskName.get("arn"))
- *                         .search("/:}&#92;&#92;{@code d+$/")
+ *                         .search("/:\\d+$/")
  *                         .replace(":*")
  *                         .build()).result())
  *                     .build())
@@ -389,8 +422,8 @@ import javax.annotation.Nullable;
  *                 )))
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -557,12 +590,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var exampleEventRule = new EventRule("exampleEventRule");
  * 
  *         var example = new EventTarget("example", EventTargetArgs.builder()
@@ -572,18 +605,18 @@ import javax.annotation.Nullable;
  *                     Map.entry("status", "$.detail.status")
  *                 ))
  *                 .inputTemplate("""
- * }{{@code
- *   }&#92;{@code "instance_id}&#92;{@code ": <instance>,
- *   }&#92;{@code "instance_status}&#92;{@code ": <status>
- * }}{@code
+ * {
+ *   \"instance_id\": <instance>,
+ *   \"instance_status\": <status>
+ * }
  *                 """)
  *                 .build())
  *             .arn(exampleAwsLambdaFunction.get("arn"))
  *             .rule(exampleEventRule.name())
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -607,12 +640,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var exampleEventRule = new EventRule("exampleEventRule");
  * 
  *         var example = new EventTarget("example", EventTargetArgs.builder()
@@ -621,14 +654,14 @@ import javax.annotation.Nullable;
  *                     Map.entry("instance", "$.detail.instance"),
  *                     Map.entry("status", "$.detail.status")
  *                 ))
- *                 .inputTemplate("}&#92;{@code "<instance> is in state <status>}&#92;{@code "")
+ *                 .inputTemplate("\"<instance> is in state <status>\"")
  *                 .build())
  *             .arn(exampleAwsLambdaFunction.get("arn"))
  *             .rule(exampleEventRule.name())
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -765,12 +798,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var invokeAppsyncMutation = new EventRule("invokeAppsyncMutation", EventRuleArgs.builder()
  *             .name("invoke-appsync-mutation")
  *             .description("schedule_batch_test")
@@ -796,26 +829,26 @@ import javax.annotation.Nullable;
  *             .name("api")
  *             .authenticationType("AWS_IAM")
  *             .schema("""
- *     schema }{{@code
+ *     schema {
  *       mutation: Mutation
  *       query: Query
- *     }}{@code
+ *     }
  * 
- *     type Query }{{@code
+ *     type Query {
  *       testQuery: String
- *     }}{@code
+ *     }
  * 
- *     type Mutation }{{@code
+ *     type Mutation {
  *       testMutation(input: MutationInput!): TestMutationResult
- *     }}{@code
+ *     }
  * 
- *     type TestMutationResult }{{@code
+ *     type TestMutationResult {
  *       test: String
- *     }}{@code
+ *     }
  * 
- *     input MutationInput }{{@code
+ *     input MutationInput {
  *       testInput: String
- *     }}{@code
+ *     }
  *             """)
  *             .build());
  * 
@@ -823,13 +856,13 @@ import javax.annotation.Nullable;
  *             .inputTransformer(EventTargetInputTransformerArgs.builder()
  *                 .inputPaths(Map.of("input", "$.detail.input"))
  *                 .inputTemplate("""
- *       }{{@code
- *         }&#92;{@code "input}&#92;{@code ": <input>
- *       }}{@code
+ *       {
+ *         \"input\": <input>
+ *       }
  *                 """)
  *                 .build())
  *             .appsyncTarget(EventTargetAppsyncTargetArgs.builder()
- *                 .graphqlOperation("mutation TestMutation($input:MutationInput!)}{{@code testMutation(input: $input) }{{@code test}}}{@code ")
+ *                 .graphqlOperation("mutation TestMutation($input:MutationInput!){testMutation(input: $input) {test}}")
  *                 .build())
  *             .arn(StdFunctions.replace(ReplaceArgs.builder()
  *                 .text(graphql_api.arn())
@@ -858,8 +891,8 @@ import javax.annotation.Nullable;
  *             .role(appsyncMutationRole.name())
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

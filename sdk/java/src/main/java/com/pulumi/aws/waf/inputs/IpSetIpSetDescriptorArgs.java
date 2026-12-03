@@ -30,14 +30,14 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+     * IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+     * @return IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
      * 
      */
     public Output<String> value() {
@@ -91,7 +91,7 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param value An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+         * @param value IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param value An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+         * @param value IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
          * 
          * @return builder
          * 

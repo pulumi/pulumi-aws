@@ -84,8 +84,7 @@ type LookupWindowsFileSystemResult struct {
 	DiskIopsConfigurations []GetWindowsFileSystemDiskIopsConfiguration `pulumi:"diskIopsConfigurations"`
 	// DNS name for the file system (e.g. `fs-12345678.corp.example.com`).
 	DnsName string `pulumi:"dnsName"`
-	// Identifier of the file system (e.g. `fs-12345678`).
-	Id string `pulumi:"id"`
+	Id      string `pulumi:"id"`
 	// ARN for the KMS Key to encrypt the file system at rest.
 	KmsKeyId string `pulumi:"kmsKeyId"`
 	// Set of network interface identifiers for the file system.
@@ -212,7 +211,6 @@ func (o LookupWindowsFileSystemResultOutput) DnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWindowsFileSystemResult) string { return v.DnsName }).(pulumi.StringOutput)
 }
 
-// Identifier of the file system (e.g. `fs-12345678`).
 func (o LookupWindowsFileSystemResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWindowsFileSystemResult) string { return v.Id }).(pulumi.StringOutput)
 }

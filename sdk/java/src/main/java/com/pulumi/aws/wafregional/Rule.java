@@ -83,56 +83,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafregional/rule:Rule")
 public class Rule extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the WAF Regional Rule.
+     * ARN of the WAF Regional Rule.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the WAF Regional Rule.
+     * @return ARN of the WAF Regional Rule.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      * 
      */
     @Export(name="metricName", refs={String.class}, tree="[0]")
     private Output<String> metricName;
 
     /**
-     * @return The name or description for the Amazon CloudWatch metric of this rule.
+     * @return Name or description for the Amazon CloudWatch metric of this rule.
      * 
      */
     public Output<String> metricName() {
         return this.metricName;
     }
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the rule.
+     * @return Name or description of the rule.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicate` Block below for details.
      * 
      */
     @Export(name="predicates", refs={List.class,RulePredicate.class}, tree="[0,1]")
     private Output</* @Nullable */ List<RulePredicate>> predicates;
 
     /**
-     * @return The objects to include in a rule (documented below).
+     * @return Objects to include in a rule. See `predicate` Block below for details.
      * 
      */
     public Output<Optional<List<RulePredicate>>> predicates() {
@@ -167,14 +167,14 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

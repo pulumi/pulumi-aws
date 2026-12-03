@@ -32854,7 +32854,7 @@ func (o WebAclRuleStatementOrStatementPtrOutput) Statements() WebAclRuleStatemen
 }
 
 type WebAclRuleStatementRateBasedStatement struct {
-	// Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+	// Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
 	AggregateKeyType string `pulumi:"aggregateKeyType"`
 	// Aggregate the request counts using one or more web request components as the aggregate keys. See Custom Keys below.
 	CustomKeys []WebAclRuleStatementRateBasedStatementCustomKey `pulumi:"customKeys"`
@@ -32880,7 +32880,7 @@ type WebAclRuleStatementRateBasedStatementInput interface {
 }
 
 type WebAclRuleStatementRateBasedStatementArgs struct {
-	// Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+	// Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
 	AggregateKeyType pulumi.StringInput `pulumi:"aggregateKeyType"`
 	// Aggregate the request counts using one or more web request components as the aggregate keys. See Custom Keys below.
 	CustomKeys WebAclRuleStatementRateBasedStatementCustomKeyArrayInput `pulumi:"customKeys"`
@@ -32971,7 +32971,7 @@ func (o WebAclRuleStatementRateBasedStatementOutput) ToWebAclRuleStatementRateBa
 	}).(WebAclRuleStatementRateBasedStatementPtrOutput)
 }
 
-// Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+// Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
 func (o WebAclRuleStatementRateBasedStatementOutput) AggregateKeyType() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclRuleStatementRateBasedStatement) string { return v.AggregateKeyType }).(pulumi.StringOutput)
 }
@@ -33031,7 +33031,7 @@ func (o WebAclRuleStatementRateBasedStatementPtrOutput) Elem() WebAclRuleStateme
 	}).(WebAclRuleStatementRateBasedStatementOutput)
 }
 
-// Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+// Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
 func (o WebAclRuleStatementRateBasedStatementPtrOutput) AggregateKeyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleStatementRateBasedStatement) *string {
 		if v == nil {

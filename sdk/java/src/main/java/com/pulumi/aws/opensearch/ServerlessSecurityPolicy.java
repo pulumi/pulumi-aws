@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
  * 
  * ### Encryption Security Policy
  * 
- * ### Applies to a single collection
+ * ### Single Collection
  * 
  * <pre>
  * {@code
@@ -65,7 +65,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Applies to multiple collections
+ * ### Multiple Collections
  * 
  * <pre>
  * {@code
@@ -84,16 +84,16 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new ServerlessSecurityPolicy("example", ServerlessSecurityPolicyArgs.builder()
  *             .name("example")
  *             .type("encryption")
- *             .description("encryption security policy for collections that begin with }&#92;{@code "example}&#92;{@code "")
+ *             .description("encryption security policy for collections that begin with \"example\"")
  *             .policy(serializeJson(
  *                 jsonObject(
  *                     jsonProperty("Rules", jsonArray(jsonObject(
@@ -104,12 +104,12 @@ import javax.annotation.Nullable;
  *                 )))
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
- * ### Using a customer managed key
+ * ### Customer Managed Key
  * 
  * <pre>
  * {@code
@@ -156,7 +156,7 @@ import javax.annotation.Nullable;
  * 
  * ### Network Security Policy
  * 
- * ### Allow public access to the collection endpoint and the Dashboards endpoint
+ * ### Public Access
  * 
  * <pre>
  * {@code
@@ -207,7 +207,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Allow VPC access to the collection endpoint and the Dashboards endpoint
+ * ### VPC Access
  * 
  * <pre>
  * {@code
@@ -259,7 +259,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ### Mixed access for different collections
+ * ### Mixed Access by Collection
  * 
  * <pre>
  * {@code
@@ -314,6 +314,73 @@ import javax.annotation.Nullable;
  *                         jsonProperty("AllowFromPublic", true)
  *                     )
  *                 )))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### VPC Collection with Public Dashboards
+ * 
+ * This example creates an OpenSearch Serverless VPC endpoint and references it in the policy, so the collection endpoint is reachable only from the VPC while the Dashboards endpoint remains public.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.opensearch.ServerlessVpcEndpoint;
+ * import com.pulumi.aws.opensearch.ServerlessVpcEndpointArgs;
+ * import com.pulumi.aws.opensearch.ServerlessSecurityPolicy;
+ * import com.pulumi.aws.opensearch.ServerlessSecurityPolicyArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new ServerlessVpcEndpoint("example", ServerlessVpcEndpointArgs.builder()
+ *             .name("example")
+ *             .vpcId(exampleAwsVpc.get("id"))
+ *             .subnetIds(exampleAwsSubnet.get("id"))
+ *             .securityGroupIds(exampleAwsSecurityGroup.get("id"))
+ *             .build());
+ * 
+ *         var exampleServerlessSecurityPolicy = new ServerlessSecurityPolicy("exampleServerlessSecurityPolicy", ServerlessSecurityPolicyArgs.builder()
+ *             .name("example")
+ *             .type("network")
+ *             .description("VPC access for collection endpoint, public access for Dashboards")
+ *             .policy(example.id().applyValue(_id -> serializeJson(
+ *                 jsonArray(
+ *                     jsonObject(
+ *                         jsonProperty("Description", "VPC access for collection endpoint"),
+ *                         jsonProperty("Rules", jsonArray(jsonObject(
+ *                             jsonProperty("ResourceType", "collection"),
+ *                             jsonProperty("Resource", jsonArray("collection/example-collection"))
+ *                         ))),
+ *                         jsonProperty("AllowFromPublic", false),
+ *                         jsonProperty("SourceVPCEs", jsonArray(_id))
+ *                     ), 
+ *                     jsonObject(
+ *                         jsonProperty("Description", "Public access for Dashboards"),
+ *                         jsonProperty("Rules", jsonArray(jsonObject(
+ *                             jsonProperty("ResourceType", "dashboard"),
+ *                             jsonProperty("Resource", jsonArray("collection/example-collection"))
+ *                         ))),
+ *                         jsonProperty("AllowFromPublic", true)
+ *                     )
+ *                 ))))
  *             .build());
  * 
  *     }

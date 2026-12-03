@@ -54,6 +54,61 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### With Recording Configuration
+ * 
+ * This example records broadcasts from the channel to an S3 bucket. To start streaming, configure streaming software with the channel&#39;s `ingestEndpoint` and the stream key from the `aws.ivs.getStreamKey` data source.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.s3.Bucket;
+ * import com.pulumi.aws.s3.BucketArgs;
+ * import com.pulumi.aws.ivs.RecordingConfiguration;
+ * import com.pulumi.aws.ivs.RecordingConfigurationArgs;
+ * import com.pulumi.aws.ivs.inputs.RecordingConfigurationDestinationConfigurationArgs;
+ * import com.pulumi.aws.ivs.inputs.RecordingConfigurationDestinationConfigurationS3Args;
+ * import com.pulumi.aws.ivs.Channel;
+ * import com.pulumi.aws.ivs.ChannelArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new Bucket("example", BucketArgs.builder()
+ *             .bucketPrefix("example-ivs-recordings-")
+ *             .build());
+ * 
+ *         var exampleRecordingConfiguration = new RecordingConfiguration("exampleRecordingConfiguration", RecordingConfigurationArgs.builder()
+ *             .destinationConfiguration(RecordingConfigurationDestinationConfigurationArgs.builder()
+ *                 .s3(RecordingConfigurationDestinationConfigurationS3Args.builder()
+ *                     .bucketName(example.id())
+ *                     .build())
+ *                 .build())
+ *             .name("example")
+ *             .build());
+ * 
+ *         var exampleChannel = new Channel("exampleChannel", ChannelArgs.builder()
+ *             .name("example")
+ *             .recordingConfigurationArn(exampleRecordingConfiguration.arn())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * ### Identity Schema

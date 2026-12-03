@@ -406,7 +406,7 @@ namespace Pulumi.Aws.Ec2
         public Output<int?> Tunnel1Phase2LifetimeSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        /// Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `PresharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         /// </summary>
         [Output("tunnel1PresharedKey")]
         public Output<string> Tunnel1PresharedKey { get; private set; } = null!;
@@ -556,7 +556,7 @@ namespace Pulumi.Aws.Ec2
         public Output<int?> Tunnel2Phase2LifetimeSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        /// Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `PresharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         /// </summary>
         [Output("tunnel2PresharedKey")]
         public Output<string> Tunnel2PresharedKey { get; private set; } = null!;
@@ -899,7 +899,7 @@ namespace Pulumi.Aws.Ec2
         private Input<string>? _tunnel1PresharedKey;
 
         /// <summary>
-        /// Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        /// Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `PresharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         /// </summary>
         public Input<string>? Tunnel1PresharedKey
         {
@@ -1071,7 +1071,7 @@ namespace Pulumi.Aws.Ec2
         private Input<string>? _tunnel2PresharedKey;
 
         /// <summary>
-        /// Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        /// Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `PresharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         /// </summary>
         public Input<string>? Tunnel2PresharedKey
         {
@@ -1459,7 +1459,7 @@ namespace Pulumi.Aws.Ec2
         private Input<string>? _tunnel1PresharedKey;
 
         /// <summary>
-        /// Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        /// Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `PresharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         /// </summary>
         public Input<string>? Tunnel1PresharedKey
         {
@@ -1661,7 +1661,7 @@ namespace Pulumi.Aws.Ec2
         private Input<string>? _tunnel2PresharedKey;
 
         /// <summary>
-        /// Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+        /// Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `PresharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
         /// </summary>
         public Input<string>? Tunnel2PresharedKey
         {

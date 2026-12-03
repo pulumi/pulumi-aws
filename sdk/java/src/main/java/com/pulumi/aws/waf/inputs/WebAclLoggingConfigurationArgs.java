@@ -18,14 +18,14 @@ public final class WebAclLoggingConfigurationArgs extends com.pulumi.resources.R
     public static final WebAclLoggingConfigurationArgs Empty = new WebAclLoggingConfigurationArgs();
 
     /**
-     * ARN of Kinesis Firehose Delivery Stream
+     * ARN of Kinesis Firehose Delivery Stream.
      * 
      */
     @Import(name="logDestination", required=true)
     private Output<String> logDestination;
 
     /**
-     * @return ARN of Kinesis Firehose Delivery Stream
+     * @return ARN of Kinesis Firehose Delivery Stream.
      * 
      */
     public Output<String> logDestination() {
@@ -33,14 +33,14 @@ public final class WebAclLoggingConfigurationArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+     * Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
      * 
      */
     @Import(name="redactedFields")
     private @Nullable Output<WebAclLoggingConfigurationRedactedFieldsArgs> redactedFields;
 
     /**
-     * @return Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+     * @return Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
      * 
      */
     public Optional<Output<WebAclLoggingConfigurationRedactedFieldsArgs>> redactedFields() {
@@ -73,7 +73,7 @@ public final class WebAclLoggingConfigurationArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param logDestination ARN of Kinesis Firehose Delivery Stream
+         * @param logDestination ARN of Kinesis Firehose Delivery Stream.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class WebAclLoggingConfigurationArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param logDestination ARN of Kinesis Firehose Delivery Stream
+         * @param logDestination ARN of Kinesis Firehose Delivery Stream.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class WebAclLoggingConfigurationArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param redactedFields Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+         * @param redactedFields Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class WebAclLoggingConfigurationArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param redactedFields Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+         * @param redactedFields Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
          * 
          * @return builder
          * 

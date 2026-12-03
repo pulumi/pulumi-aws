@@ -65,6 +65,11 @@ export type SmsChannel = import("./smsChannel").SmsChannel;
 export const SmsChannel: typeof import("./smsChannel").SmsChannel = null as any;
 utilities.lazyLoad(exports, ["SmsChannel"], () => require("./smsChannel"));
 
+export { Smsvoicev2AccountDefaultProtectConfigurationArgs, Smsvoicev2AccountDefaultProtectConfigurationState } from "./smsvoicev2AccountDefaultProtectConfiguration";
+export type Smsvoicev2AccountDefaultProtectConfiguration = import("./smsvoicev2AccountDefaultProtectConfiguration").Smsvoicev2AccountDefaultProtectConfiguration;
+export const Smsvoicev2AccountDefaultProtectConfiguration: typeof import("./smsvoicev2AccountDefaultProtectConfiguration").Smsvoicev2AccountDefaultProtectConfiguration = null as any;
+utilities.lazyLoad(exports, ["Smsvoicev2AccountDefaultProtectConfiguration"], () => require("./smsvoicev2AccountDefaultProtectConfiguration"));
+
 export { Smsvoicev2ConfigurationSetArgs, Smsvoicev2ConfigurationSetState } from "./smsvoicev2ConfigurationSet";
 export type Smsvoicev2ConfigurationSet = import("./smsvoicev2ConfigurationSet").Smsvoicev2ConfigurationSet;
 export const Smsvoicev2ConfigurationSet: typeof import("./smsvoicev2ConfigurationSet").Smsvoicev2ConfigurationSet = null as any;
@@ -99,6 +104,11 @@ export { Smsvoicev2ProtectConfigurationArgs, Smsvoicev2ProtectConfigurationState
 export type Smsvoicev2ProtectConfiguration = import("./smsvoicev2ProtectConfiguration").Smsvoicev2ProtectConfiguration;
 export const Smsvoicev2ProtectConfiguration: typeof import("./smsvoicev2ProtectConfiguration").Smsvoicev2ProtectConfiguration = null as any;
 utilities.lazyLoad(exports, ["Smsvoicev2ProtectConfiguration"], () => require("./smsvoicev2ProtectConfiguration"));
+
+export { Smsvoicev2ProtectConfigurationAssociationArgs, Smsvoicev2ProtectConfigurationAssociationState } from "./smsvoicev2ProtectConfigurationAssociation";
+export type Smsvoicev2ProtectConfigurationAssociation = import("./smsvoicev2ProtectConfigurationAssociation").Smsvoicev2ProtectConfigurationAssociation;
+export const Smsvoicev2ProtectConfigurationAssociation: typeof import("./smsvoicev2ProtectConfigurationAssociation").Smsvoicev2ProtectConfigurationAssociation = null as any;
+utilities.lazyLoad(exports, ["Smsvoicev2ProtectConfigurationAssociation"], () => require("./smsvoicev2ProtectConfigurationAssociation"));
 
 export { Smsvoicev2ResourcePolicyArgs, Smsvoicev2ResourcePolicyState } from "./smsvoicev2ResourcePolicy";
 export type Smsvoicev2ResourcePolicy = import("./smsvoicev2ResourcePolicy").Smsvoicev2ResourcePolicy;
@@ -139,6 +149,8 @@ const _module = {
                 return new GcmChannel(name, <any>undefined, { urn })
             case "aws:pinpoint/smsChannel:SmsChannel":
                 return new SmsChannel(name, <any>undefined, { urn })
+            case "aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration":
+                return new Smsvoicev2AccountDefaultProtectConfiguration(name, <any>undefined, { urn })
             case "aws:pinpoint/smsvoicev2ConfigurationSet:Smsvoicev2ConfigurationSet":
                 return new Smsvoicev2ConfigurationSet(name, <any>undefined, { urn })
             case "aws:pinpoint/smsvoicev2EventDestination:Smsvoicev2EventDestination":
@@ -153,6 +165,8 @@ const _module = {
                 return new Smsvoicev2Pool(name, <any>undefined, { urn })
             case "aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration":
                 return new Smsvoicev2ProtectConfiguration(name, <any>undefined, { urn })
+            case "aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation":
+                return new Smsvoicev2ProtectConfigurationAssociation(name, <any>undefined, { urn })
             case "aws:pinpoint/smsvoicev2ResourcePolicy:Smsvoicev2ResourcePolicy":
                 return new Smsvoicev2ResourcePolicy(name, <any>undefined, { urn })
             case "aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId":
@@ -174,6 +188,7 @@ pulumi.runtime.registerResourceModule("aws", "pinpoint/emailTemplate", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/eventStream", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/gcmChannel", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsChannel", _module)
+pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2AccountDefaultProtectConfiguration", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2ConfigurationSet", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2EventDestination", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2Keyword", _module)
@@ -181,5 +196,6 @@ pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2OptOutList", _m
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2PhoneNumber", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2Pool", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2ProtectConfiguration", _module)
+pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2ProtectConfigurationAssociation", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2ResourcePolicy", _module)
 pulumi.runtime.registerResourceModule("aws", "pinpoint/smsvoicev2SenderId", _module)

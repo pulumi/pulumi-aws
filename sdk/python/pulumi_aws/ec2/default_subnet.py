@@ -232,6 +232,7 @@ class _DefaultSubnetState:
                  ipv6_native: pulumi.Input[Optional[_builtins.bool]] = None,
                  map_customer_owned_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
                  map_public_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
+                 network_firewall_connectivity_type: pulumi.Input[Optional[_builtins.str]] = None,
                  outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  owner_id: pulumi.Input[Optional[_builtins.str]] = None,
                  private_dns_hostname_type_on_launch: pulumi.Input[Optional[_builtins.str]] = None,
@@ -250,6 +251,7 @@ class _DefaultSubnetState:
         :param pulumi.Input[_builtins.str] availability_zone_id: The AZ ID of the subnet
         :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block assigned to the subnet
         :param pulumi.Input[_builtins.bool] force_destroy: Whether destroying the resource deletes the default subnet. Default: `false`
+        :param pulumi.Input[_builtins.str] network_firewall_connectivity_type: Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC the subnet is in
         """
@@ -287,6 +289,8 @@ class _DefaultSubnetState:
             pulumi.set(__self__, "map_customer_owned_ip_on_launch", map_customer_owned_ip_on_launch)
         if map_public_ip_on_launch is not None:
             pulumi.set(__self__, "map_public_ip_on_launch", map_public_ip_on_launch)
+        if network_firewall_connectivity_type is not None:
+            pulumi.set(__self__, "network_firewall_connectivity_type", network_firewall_connectivity_type)
         if outpost_arn is not None:
             pulumi.set(__self__, "outpost_arn", outpost_arn)
         if owner_id is not None:
@@ -470,6 +474,18 @@ class _DefaultSubnetState:
     @map_public_ip_on_launch.setter
     def map_public_ip_on_launch(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "map_public_ip_on_launch", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkFirewallConnectivityType")
+    def network_firewall_connectivity_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+        """
+        return pulumi.get(self, "network_firewall_connectivity_type")
+
+    @network_firewall_connectivity_type.setter
+    def network_firewall_connectivity_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_firewall_connectivity_type", value)
 
     @_builtins.property
     @pulumi.getter(name="outpostArn")
@@ -702,6 +718,7 @@ class DefaultSubnet(pulumi.CustomResource):
             __props__.__dict__["enable_lni_at_device_index"] = None
             __props__.__dict__["existing_default_subnet"] = None
             __props__.__dict__["ipv6_cidr_block_association_id"] = None
+            __props__.__dict__["network_firewall_connectivity_type"] = None
             __props__.__dict__["outpost_arn"] = None
             __props__.__dict__["owner_id"] = None
             __props__.__dict__["tags_all"] = None
@@ -733,6 +750,7 @@ class DefaultSubnet(pulumi.CustomResource):
             ipv6_native: pulumi.Input[Optional[_builtins.bool]] = None,
             map_customer_owned_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
             map_public_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
+            network_firewall_connectivity_type: pulumi.Input[Optional[_builtins.str]] = None,
             outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             private_dns_hostname_type_on_launch: pulumi.Input[Optional[_builtins.str]] = None,
@@ -755,6 +773,7 @@ class DefaultSubnet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] availability_zone_id: The AZ ID of the subnet
         :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block assigned to the subnet
         :param pulumi.Input[_builtins.bool] force_destroy: Whether destroying the resource deletes the default subnet. Default: `false`
+        :param pulumi.Input[_builtins.str] network_firewall_connectivity_type: Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC the subnet is in
         """
@@ -779,6 +798,7 @@ class DefaultSubnet(pulumi.CustomResource):
         __props__.__dict__["ipv6_native"] = ipv6_native
         __props__.__dict__["map_customer_owned_ip_on_launch"] = map_customer_owned_ip_on_launch
         __props__.__dict__["map_public_ip_on_launch"] = map_public_ip_on_launch
+        __props__.__dict__["network_firewall_connectivity_type"] = network_firewall_connectivity_type
         __props__.__dict__["outpost_arn"] = outpost_arn
         __props__.__dict__["owner_id"] = owner_id
         __props__.__dict__["private_dns_hostname_type_on_launch"] = private_dns_hostname_type_on_launch
@@ -808,6 +828,7 @@ class DefaultSubnet(pulumi.CustomResource):
             ipv6_native: pulumi.Input[Optional[_builtins.bool]] = None,
             map_customer_owned_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
             map_public_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
+            network_firewall_connectivity_type: pulumi.Input[Optional[_builtins.str]] = None,
             outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             private_dns_hostname_type_on_launch: pulumi.Input[Optional[_builtins.str]] = None,
@@ -833,6 +854,7 @@ class DefaultSubnet(pulumi.CustomResource):
         __props__["ipv6Native"] = ipv6_native
         __props__["mapCustomerOwnedIpOnLaunch"] = map_customer_owned_ip_on_launch
         __props__["mapPublicIpOnLaunch"] = map_public_ip_on_launch
+        __props__["networkFirewallConnectivityType"] = network_firewall_connectivity_type
         __props__["outpostArn"] = outpost_arn
         __props__["ownerId"] = owner_id
         __props__["privateDnsHostnameTypeOnLaunch"] = private_dns_hostname_type_on_launch
@@ -942,6 +964,14 @@ class DefaultSubnet(pulumi.CustomResource):
     @pulumi.getter(name="mapPublicIpOnLaunch")
     def map_public_ip_on_launch(self) -> pulumi.Output[Optional[_builtins.bool]]:
         return pulumi.get(self, "map_public_ip_on_launch")
+
+    @_builtins.property
+    @pulumi.getter(name="networkFirewallConnectivityType")
+    def network_firewall_connectivity_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+        """
+        return pulumi.get(self, "network_firewall_connectivity_type")
 
     @_builtins.property
     @pulumi.getter(name="outpostArn")

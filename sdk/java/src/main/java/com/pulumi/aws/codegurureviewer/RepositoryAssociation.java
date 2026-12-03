@@ -47,18 +47,18 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new Key("example");
  * 
  *         var exampleRepository = new Repository("exampleRepository", RepositoryArgs.builder()
  *             .repositoryName("example-repo")
  *             .build(), CustomResourceOptions.builder()
- *                 .ignoreChanges("tags[}&#92;{@code "codeguru-reviewer}&#92;{@code "]")
+ *                 .ignoreChanges("tags[\"codeguru-reviewer\"]")
  *                 .build());
  * 
  *         var exampleRepositoryAssociation = new RepositoryAssociation("exampleRepositoryAssociation", RepositoryAssociationArgs.builder()
@@ -73,8 +73,8 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

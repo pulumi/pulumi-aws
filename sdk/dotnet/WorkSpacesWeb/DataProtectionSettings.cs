@@ -200,13 +200,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<string> DataProtectionSettingsArn { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the data protection settings.
+        /// Description of the data protection settings.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The display name of the data protection settings.
+        /// Display name of the data protection settings.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -214,7 +214,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<string> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// The inline redaction configuration of the data protection settings. Detailed below.
+        /// Inline redaction configuration of the data protection settings. Detailed below.
         /// </summary>
         [Output("inlineRedactionConfiguration")]
         public Output<Outputs.DataProtectionSettingsInlineRedactionConfiguration?> InlineRedactionConfiguration { get; private set; } = null!;
@@ -302,13 +302,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? CustomerManagedKey { get; set; }
 
         /// <summary>
-        /// The description of the data protection settings.
+        /// Description of the data protection settings.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The display name of the data protection settings.
+        /// Display name of the data protection settings.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -316,7 +316,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string> DisplayName { get; set; } = null!;
 
         /// <summary>
-        /// The inline redaction configuration of the data protection settings. Detailed below.
+        /// Inline redaction configuration of the data protection settings. Detailed below.
         /// </summary>
         [Input("inlineRedactionConfiguration")]
         public Input<Inputs.DataProtectionSettingsInlineRedactionConfigurationArgs>? InlineRedactionConfiguration { get; set; }
@@ -384,13 +384,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? DataProtectionSettingsArn { get; set; }
 
         /// <summary>
-        /// The description of the data protection settings.
+        /// Description of the data protection settings.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The display name of the data protection settings.
+        /// Display name of the data protection settings.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -398,7 +398,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// The inline redaction configuration of the data protection settings. Detailed below.
+        /// Inline redaction configuration of the data protection settings. Detailed below.
         /// </summary>
         [Input("inlineRedactionConfiguration")]
         public Input<Inputs.DataProtectionSettingsInlineRedactionConfigurationGetArgs>? InlineRedactionConfiguration { get; set; }

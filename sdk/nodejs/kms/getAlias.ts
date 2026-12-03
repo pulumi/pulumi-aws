@@ -54,9 +54,6 @@ export interface GetAliasResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
-    /**
-     * Name of the alias
-     */
     readonly name: string;
     readonly region: string;
     /**

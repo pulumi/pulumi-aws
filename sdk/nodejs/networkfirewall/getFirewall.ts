@@ -45,12 +45,27 @@ import * as utilities from "../utilities";
  *     name: "Test",
  * });
  * ```
+ *
+ * ### Find an internet gateway firewall by VPC
+ *
+ * AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = aws.networkfirewall.getFirewall({
+ *     name: exampleAwsVpc.id,
+ *     firewallType: "IGW_FIREWALL",
+ * });
+ * ```
  */
 export function getFirewall(args?: GetFirewallArgs, opts?: pulumi.InvokeOptions): Promise<GetFirewallResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("aws:networkfirewall/getFirewall:getFirewall", {
         "arn": args.arn,
+        "firewallType": args.firewallType,
         "name": args.name,
         "region": args.region,
         "tags": args.tags,
@@ -66,9 +81,13 @@ export interface GetFirewallArgs {
      */
     arn?: string;
     /**
+     * Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+     */
+    firewallType?: string;
+    /**
      * Descriptive name of the firewall.
      *
-     * One or more of these arguments is required.
+     * One or more of `arn` and `name` is required.
      */
     name?: string;
     /**
@@ -125,10 +144,15 @@ export interface GetFirewallResult {
      * Nested list of information about the current status of the firewall.
      */
     readonly firewallStatuses: outputs.networkfirewall.GetFirewallFirewallStatus[];
+    readonly firewallType: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * Internet gateway firewall settings. Only set for internet gateway firewalls.
+     */
+    readonly igwFirewallConfigurations: outputs.networkfirewall.GetFirewallIgwFirewallConfiguration[];
     /**
      * Descriptive name of the firewall.
      */
@@ -201,12 +225,27 @@ export interface GetFirewallResult {
  *     name: "Test",
  * });
  * ```
+ *
+ * ### Find an internet gateway firewall by VPC
+ *
+ * AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = aws.networkfirewall.getFirewall({
+ *     name: exampleAwsVpc.id,
+ *     firewallType: "IGW_FIREWALL",
+ * });
+ * ```
  */
 export function getFirewallOutput(args?: GetFirewallOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetFirewallResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("aws:networkfirewall/getFirewall:getFirewall", {
         "arn": args.arn,
+        "firewallType": args.firewallType,
         "name": args.name,
         "region": args.region,
         "tags": args.tags,
@@ -222,9 +261,13 @@ export interface GetFirewallOutputArgs {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
+     * Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+     */
+    firewallType?: pulumi.Input<string | undefined>;
+    /**
      * Descriptive name of the firewall.
      *
-     * One or more of these arguments is required.
+     * One or more of `arn` and `name` is required.
      */
     name?: pulumi.Input<string | undefined>;
     /**

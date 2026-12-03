@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Workspaces.Outputs
     public sealed class DirectorySamlProperties
     {
         /// <summary>
-        /// The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+        /// Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
         /// </summary>
         public readonly string? RelayStateParameterName;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.Aws.Workspaces.Outputs
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The SAML 2.0 identity provider (IdP) user access URL.
+        /// SAML 2.0 identity provider (IdP) user access URL.
         /// </summary>
         public readonly string? UserAccessUrl;
 

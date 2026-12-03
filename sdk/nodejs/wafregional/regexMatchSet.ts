@@ -84,11 +84,11 @@ export class RegexMatchSet extends pulumi.CustomResource {
     }
 
     /**
-     * The name or description of the Regex Match Set.
+     * Name or description of the Regex Match Set.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
      */
     declare public readonly regexMatchTuples: pulumi.Output<outputs.wafregional.RegexMatchSetRegexMatchTuple[] | undefined>;
     /**
@@ -128,11 +128,11 @@ export class RegexMatchSet extends pulumi.CustomResource {
  */
 export interface RegexMatchSetState {
     /**
-     * The name or description of the Regex Match Set.
+     * Name or description of the Regex Match Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
      */
     regexMatchTuples?: pulumi.Input<pulumi.Input<inputs.wafregional.RegexMatchSetRegexMatchTuple>[] | undefined>;
     /**
@@ -146,11 +146,11 @@ export interface RegexMatchSetState {
  */
 export interface RegexMatchSetArgs {
     /**
-     * The name or description of the Regex Match Set.
+     * Name or description of the Regex Match Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
      */
     regexMatchTuples?: pulumi.Input<pulumi.Input<inputs.wafregional.RegexMatchSetRegexMatchTuple>[] | undefined>;
     /**

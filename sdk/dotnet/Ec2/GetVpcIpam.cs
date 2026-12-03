@@ -155,9 +155,6 @@ namespace Pulumi.Aws.Ec2
         /// If private GUA is enabled.
         /// </summary>
         public readonly bool EnablePrivateGua;
-        /// <summary>
-        /// ID of the IPAM resource.
-        /// </summary>
         public readonly string Id;
         /// <summary>
         /// Region that the IPAM exists in.

@@ -308,7 +308,7 @@ export class VpnConnection extends pulumi.CustomResource {
      */
     declare public readonly tunnel1Phase2LifetimeSeconds: pulumi.Output<number | undefined>;
     /**
-     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      */
     declare public readonly tunnel1PresharedKey: pulumi.Output<string>;
     /**
@@ -408,7 +408,7 @@ export class VpnConnection extends pulumi.CustomResource {
      */
     declare public readonly tunnel2Phase2LifetimeSeconds: pulumi.Output<number | undefined>;
     /**
-     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      */
     declare public readonly tunnel2PresharedKey: pulumi.Output<string>;
     /**
@@ -804,7 +804,7 @@ export interface VpnConnectionState {
      */
     tunnel1Phase2LifetimeSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      */
     tunnel1PresharedKey?: pulumi.Input<string | undefined>;
     /**
@@ -904,7 +904,7 @@ export interface VpnConnectionState {
      */
     tunnel2Phase2LifetimeSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      */
     tunnel2PresharedKey?: pulumi.Input<string | undefined>;
     /**
@@ -1070,7 +1070,7 @@ export interface VpnConnectionArgs {
      */
     tunnel1Phase2LifetimeSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      */
     tunnel1PresharedKey?: pulumi.Input<string | undefined>;
     /**
@@ -1150,7 +1150,7 @@ export interface VpnConnectionArgs {
      */
     tunnel2Phase2LifetimeSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      */
     tunnel2PresharedKey?: pulumi.Input<string | undefined>;
     /**

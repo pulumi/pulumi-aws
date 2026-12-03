@@ -78,17 +78,15 @@ export class ByteMatchSet extends pulumi.CustomResource {
     }
 
     /**
-     * ARN of the byte match set.
+     * ARN of the Byte Match Set.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      */
     declare public readonly byteMatchTuples: pulumi.Output<outputs.waf.ByteMatchSetByteMatchTuple[] | undefined>;
     /**
-     * The name or description of the Byte Match Set.
+     * Name or description of the Byte Match Set.
      */
     declare public readonly name: pulumi.Output<string>;
 
@@ -124,17 +122,15 @@ export class ByteMatchSet extends pulumi.CustomResource {
  */
 export interface ByteMatchSetState {
     /**
-     * ARN of the byte match set.
+     * ARN of the Byte Match Set.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      */
     byteMatchTuples?: pulumi.Input<pulumi.Input<inputs.waf.ByteMatchSetByteMatchTuple>[] | undefined>;
     /**
-     * The name or description of the Byte Match Set.
+     * Name or description of the Byte Match Set.
      */
     name?: pulumi.Input<string | undefined>;
 }
@@ -144,13 +140,11 @@ export interface ByteMatchSetState {
  */
 export interface ByteMatchSetArgs {
     /**
-     * Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      */
     byteMatchTuples?: pulumi.Input<pulumi.Input<inputs.waf.ByteMatchSetByteMatchTuple>[] | undefined>;
     /**
-     * The name or description of the Byte Match Set.
+     * Name or description of the Byte Match Set.
      */
     name?: pulumi.Input<string | undefined>;
 }

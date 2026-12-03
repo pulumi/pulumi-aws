@@ -16,8 +16,6 @@ import {RestApi} from "./index";
  *
  * ## Example Usage
  *
- * ### End-to-end
- *
  * ### Off
  *
  * ```typescript

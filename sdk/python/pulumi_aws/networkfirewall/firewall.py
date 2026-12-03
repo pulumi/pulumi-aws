@@ -667,7 +667,50 @@ class Firewall(pulumi.CustomResource):
 
         ### Transit Gateway Attached Firewall (Cross Account)
 
-        A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `networkfirewall.Firewall` and `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+        This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+
+        > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        firewall_owner = aws.get_caller_identity()
+        available = aws.get_availability_zones(filters=[{
+                "name": "opt-in-status",
+                "values": ["opt-in-not-required"],
+            }],
+            state="available")
+        # Accepter's side: create and share the Transit Gateway.
+        example = aws.ec2transitgateway.TransitGateway("example")
+        example_resource_share = aws.ram.ResourceShare("example", name="example")
+        example_resource_association = aws.ram.ResourceAssociation("example",
+            resource_arn=example.arn,
+            resource_share_arn=example_resource_share.arn)
+        example_principal_association = aws.ram.PrincipalAssociation("example",
+            principal=firewall_owner.account_id,
+            resource_share_arn=example_resource_share.arn)
+        # Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+        example_firewall_policy = aws.networkfirewall.FirewallPolicy("example",
+            firewall_policy={
+                "stateless_fragment_default_actions": ["aws:drop"],
+                "stateless_default_actions": ["aws:pass"],
+            },
+            name="example")
+        example_firewall = aws.networkfirewall.Firewall("example",
+            availability_zone_mappings=[{
+                "availability_zone_id": available.zone_ids[0],
+            }],
+            name="example",
+            firewall_policy_arn=example_firewall_policy.arn,
+            transit_gateway_id=example.id,
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_principal_association,
+                    example_resource_association,
+                ]))
+        # Accepter's side: accept the attachment.
+        example_firewall_transit_gateway_attachment_accepter = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_firewall.firewall_statuses[0].transit_gateway_attachment_sync_states[0].attachment_id)
+        ```
 
         ## Import
 
@@ -752,7 +795,50 @@ class Firewall(pulumi.CustomResource):
 
         ### Transit Gateway Attached Firewall (Cross Account)
 
-        A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `networkfirewall.Firewall` and `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+        This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+
+        > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        firewall_owner = aws.get_caller_identity()
+        available = aws.get_availability_zones(filters=[{
+                "name": "opt-in-status",
+                "values": ["opt-in-not-required"],
+            }],
+            state="available")
+        # Accepter's side: create and share the Transit Gateway.
+        example = aws.ec2transitgateway.TransitGateway("example")
+        example_resource_share = aws.ram.ResourceShare("example", name="example")
+        example_resource_association = aws.ram.ResourceAssociation("example",
+            resource_arn=example.arn,
+            resource_share_arn=example_resource_share.arn)
+        example_principal_association = aws.ram.PrincipalAssociation("example",
+            principal=firewall_owner.account_id,
+            resource_share_arn=example_resource_share.arn)
+        # Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+        example_firewall_policy = aws.networkfirewall.FirewallPolicy("example",
+            firewall_policy={
+                "stateless_fragment_default_actions": ["aws:drop"],
+                "stateless_default_actions": ["aws:pass"],
+            },
+            name="example")
+        example_firewall = aws.networkfirewall.Firewall("example",
+            availability_zone_mappings=[{
+                "availability_zone_id": available.zone_ids[0],
+            }],
+            name="example",
+            firewall_policy_arn=example_firewall_policy.arn,
+            transit_gateway_id=example.id,
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_principal_association,
+                    example_resource_association,
+                ]))
+        # Accepter's side: accept the attachment.
+        example_firewall_transit_gateway_attachment_accepter = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_firewall.firewall_statuses[0].transit_gateway_attachment_sync_states[0].attachment_id)
+        ```
 
         ## Import
 

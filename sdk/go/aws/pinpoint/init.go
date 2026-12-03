@@ -45,6 +45,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GcmChannel{}
 	case "aws:pinpoint/smsChannel:SmsChannel":
 		r = &SmsChannel{}
+	case "aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration":
+		r = &Smsvoicev2AccountDefaultProtectConfiguration{}
 	case "aws:pinpoint/smsvoicev2ConfigurationSet:Smsvoicev2ConfigurationSet":
 		r = &Smsvoicev2ConfigurationSet{}
 	case "aws:pinpoint/smsvoicev2EventDestination:Smsvoicev2EventDestination":
@@ -59,6 +61,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Smsvoicev2Pool{}
 	case "aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration":
 		r = &Smsvoicev2ProtectConfiguration{}
+	case "aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation":
+		r = &Smsvoicev2ProtectConfigurationAssociation{}
 	case "aws:pinpoint/smsvoicev2ResourcePolicy:Smsvoicev2ResourcePolicy":
 		r = &Smsvoicev2ResourcePolicy{}
 	case "aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId":
@@ -138,6 +142,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"aws",
+		"pinpoint/smsvoicev2AccountDefaultProtectConfiguration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"aws",
 		"pinpoint/smsvoicev2ConfigurationSet",
 		&module{version},
 	)
@@ -169,6 +178,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"aws",
 		"pinpoint/smsvoicev2ProtectConfiguration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"aws",
+		"pinpoint/smsvoicev2ProtectConfigurationAssociation",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -21,7 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced.
+ * Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF, AWS Shield Advanced or the Internet Gateway Firewall.
  * 
  * Changes to a policy are published unless `isPublished` is `false`.
  * 
@@ -116,6 +116,96 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Internet Gateway Firewall Policy
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.networksecuritymanager.Scope;
+ * import com.pulumi.aws.networksecuritymanager.ScopeArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.ScopeScopeConfigurationArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.ScopeScopeConfigurationResourceScopeArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.ScopeScopeConfigurationResourceScopeIncludeArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.ScopeScopeConfigurationResourceScopeIncludeExpressionArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.ScopeScopeConfigurationResourceScopeIncludeExpressionCriteriaArgs;
+ * import com.pulumi.aws.networksecuritymanager.Rule;
+ * import com.pulumi.aws.networksecuritymanager.RuleArgs;
+ * import com.pulumi.aws.networksecuritymanager.Policy;
+ * import com.pulumi.aws.networksecuritymanager.PolicyArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs;
+ * import com.pulumi.aws.networksecuritymanager.inputs.PolicyTemplateOrRuleArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var publicSubnets = new Scope("publicSubnets", ScopeArgs.builder()
+ *             .scopeConfiguration(ScopeScopeConfigurationArgs.builder()
+ *                 .resourceScopes(ScopeScopeConfigurationResourceScopeArgs.builder()
+ *                     .include(ScopeScopeConfigurationResourceScopeIncludeArgs.builder()
+ *                         .expression(ScopeScopeConfigurationResourceScopeIncludeExpressionArgs.builder()
+ *                             .criteria(ScopeScopeConfigurationResourceScopeIncludeExpressionCriteriaArgs.builder()
+ *                                 .tags(Map.of("Tier", "public"))
+ *                                 .build())
+ *                             .build())
+ *                         .build())
+ *                     .resourceType("AWS::EC2::Subnet")
+ *                     .build())
+ *                 .build())
+ *             .name("public-subnets")
+ *             .specializedScopeType("IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE")
+ *             .build());
+ * 
+ *         var defaultAction = new Rule("defaultAction", RuleArgs.builder()
+ *             .name("igw-default-action")
+ *             .firewallType("IGW_FIREWALL")
+ *             .type("INSPECTION")
+ *             .configuration(serializeJson(
+ *                 jsonObject(
+ *                     jsonProperty("FirewallDefaultAction", "DROP")
+ *                 )))
+ *             .build());
+ * 
+ *         var example = new Policy("example", PolicyArgs.builder()
+ *             .configuration(PolicyConfigurationArgs.builder()
+ *                 .igwFirewallConfig(PolicyConfigurationIgwFirewallConfigArgs.builder()
+ *                     .subnetConnectivityOverrides(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs.builder()
+ *                         .connectivityType("bidirectional")
+ *                         .scopeArns(publicSubnets.arn())
+ *                         .build())
+ *                     .defaultSubnetConnectivity("outbound-only")
+ *                     .build())
+ *                 .remediationEnabled(true)
+ *                 .resourcesCleanUp(true)
+ *                 .build())
+ *             .templateOrRules(PolicyTemplateOrRuleArgs.builder()
+ *                 .ruleIdentifier(defaultAction.arn())
+ *                 .build())
+ *             .name("baseline-igw-firewall")
+ *             .firewallType("IGW_FIREWALL")
+ *             .priority(3)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * ### Identity Schema
@@ -176,14 +266,14 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
      * 
      */
     @Export(name="firewallType", refs={String.class}, tree="[0]")
     private Output<String> firewallType;
 
     /**
-     * @return Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+     * @return Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
      * 
      */
     public Output<String> firewallType() {
@@ -278,7 +368,7 @@ public class Policy extends com.pulumi.resources.CustomResource {
         return this.tagsAll;
     }
     /**
-     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
      * 
      * &gt; **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
      * 
@@ -287,7 +377,7 @@ public class Policy extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ List<PolicyTemplateOrRule>> templateOrRules;
 
     /**
-     * @return Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+     * @return Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
      * 
      * &gt; **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
      * 

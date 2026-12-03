@@ -61,7 +61,7 @@ namespace Pulumi.Aws.WafRegional
     public partial class XssMatchSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the set
+        /// Name of the set.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -73,7 +73,7 @@ namespace Pulumi.Aws.WafRegional
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The parts of web requests that you want to inspect for cross-site scripting attacks.
+        /// Parts of web requests that you want to inspect for cross-site scripting attacks. See `XssMatchTuple` Block below for details.
         /// </summary>
         [Output("xssMatchTuples")]
         public Output<ImmutableArray<Outputs.XssMatchSetXssMatchTuple>> XssMatchTuples { get; private set; } = null!;
@@ -125,7 +125,7 @@ namespace Pulumi.Aws.WafRegional
     public sealed class XssMatchSetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the set
+        /// Name of the set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -140,7 +140,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<Inputs.XssMatchSetXssMatchTupleArgs>? _xssMatchTuples;
 
         /// <summary>
-        /// The parts of web requests that you want to inspect for cross-site scripting attacks.
+        /// Parts of web requests that you want to inspect for cross-site scripting attacks. See `XssMatchTuple` Block below for details.
         /// </summary>
         public InputList<Inputs.XssMatchSetXssMatchTupleArgs> XssMatchTuples
         {
@@ -157,7 +157,7 @@ namespace Pulumi.Aws.WafRegional
     public sealed class XssMatchSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the set
+        /// Name of the set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -172,7 +172,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<Inputs.XssMatchSetXssMatchTupleGetArgs>? _xssMatchTuples;
 
         /// <summary>
-        /// The parts of web requests that you want to inspect for cross-site scripting attacks.
+        /// Parts of web requests that you want to inspect for cross-site scripting attacks. See `XssMatchTuple` Block below for details.
         /// </summary>
         public InputList<Inputs.XssMatchSetXssMatchTupleGetArgs> XssMatchTuples
         {

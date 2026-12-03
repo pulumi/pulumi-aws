@@ -31,13 +31,13 @@ class IpAccessSettingsArgs:
         """
         The set of arguments for constructing a IpAccessSettings resource.
 
-        :param pulumi.Input[_builtins.str] display_name: The display name of the IP access settings.
-        :param pulumi.Input[Sequence[pulumi.Input['IpAccessSettingsIpRuleArgs']]] ip_rules: The IP rules of the IP access settings. See IP Rule below.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the IP access settings.
+        :param pulumi.Input[Sequence[pulumi.Input['IpAccessSettingsIpRuleArgs']]] ip_rules: IP rules of the IP access settings. See `ip_rule` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the IP access settings.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] description: The description of the IP access settings.
+        :param pulumi.Input[_builtins.str] description: Description of the IP access settings.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -58,7 +58,7 @@ class IpAccessSettingsArgs:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The display name of the IP access settings.
+        Display name of the IP access settings.
         """
         return pulumi.get(self, "display_name")
 
@@ -70,7 +70,7 @@ class IpAccessSettingsArgs:
     @pulumi.getter(name="ipRules")
     def ip_rules(self) -> pulumi.Input[Sequence[pulumi.Input['IpAccessSettingsIpRuleArgs']]]:
         """
-        The IP rules of the IP access settings. See IP Rule below.
+        IP rules of the IP access settings. See `ip_rule` Block below.
 
         The following arguments are optional:
         """
@@ -108,7 +108,7 @@ class IpAccessSettingsArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the IP access settings.
+        Description of the IP access settings.
         """
         return pulumi.get(self, "description")
 
@@ -160,10 +160,10 @@ class _IpAccessSettingsState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the IP access settings.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs that this IP access settings resource is associated with.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] description: The description of the IP access settings.
-        :param pulumi.Input[_builtins.str] display_name: The display name of the IP access settings.
+        :param pulumi.Input[_builtins.str] description: Description of the IP access settings.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the IP access settings.
         :param pulumi.Input[_builtins.str] ip_access_settings_arn: ARN of the IP access settings resource.
-        :param pulumi.Input[Sequence[pulumi.Input['IpAccessSettingsIpRuleArgs']]] ip_rules: The IP rules of the IP access settings. See IP Rule below.
+        :param pulumi.Input[Sequence[pulumi.Input['IpAccessSettingsIpRuleArgs']]] ip_rules: IP rules of the IP access settings. See `ip_rule` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -231,7 +231,7 @@ class _IpAccessSettingsState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the IP access settings.
+        Description of the IP access settings.
         """
         return pulumi.get(self, "description")
 
@@ -243,7 +243,7 @@ class _IpAccessSettingsState:
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The display name of the IP access settings.
+        Display name of the IP access settings.
         """
         return pulumi.get(self, "display_name")
 
@@ -267,7 +267,7 @@ class _IpAccessSettingsState:
     @pulumi.getter(name="ipRules")
     def ip_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IpAccessSettingsIpRuleArgs']]]]:
         """
-        The IP rules of the IP access settings. See IP Rule below.
+        IP rules of the IP access settings. See `ip_rule` Block below.
 
         The following arguments are optional:
         """
@@ -411,9 +411,9 @@ class IpAccessSettings(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the IP access settings.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] description: The description of the IP access settings.
-        :param pulumi.Input[_builtins.str] display_name: The display name of the IP access settings.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IpAccessSettingsIpRuleArgs', 'IpAccessSettingsIpRuleArgsDict', 'outputs.IpAccessSettingsIpRule']]]] ip_rules: The IP rules of the IP access settings. See IP Rule below.
+        :param pulumi.Input[_builtins.str] description: Description of the IP access settings.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the IP access settings.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IpAccessSettingsIpRuleArgs', 'IpAccessSettingsIpRuleArgsDict', 'outputs.IpAccessSettingsIpRule']]]] ip_rules: IP rules of the IP access settings. See `ip_rule` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -579,10 +579,10 @@ class IpAccessSettings(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the IP access settings.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs that this IP access settings resource is associated with.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] description: The description of the IP access settings.
-        :param pulumi.Input[_builtins.str] display_name: The display name of the IP access settings.
+        :param pulumi.Input[_builtins.str] description: Description of the IP access settings.
+        :param pulumi.Input[_builtins.str] display_name: Display name of the IP access settings.
         :param pulumi.Input[_builtins.str] ip_access_settings_arn: ARN of the IP access settings resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IpAccessSettingsIpRuleArgs', 'IpAccessSettingsIpRuleArgsDict', 'outputs.IpAccessSettingsIpRule']]]] ip_rules: The IP rules of the IP access settings. See IP Rule below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IpAccessSettingsIpRuleArgs', 'IpAccessSettingsIpRuleArgsDict', 'outputs.IpAccessSettingsIpRule']]]] ip_rules: IP rules of the IP access settings. See `ip_rule` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -659,7 +659,7 @@ class IpAccessSettings(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the IP access settings.
+        Description of the IP access settings.
         """
         return pulumi.get(self, "description")
 
@@ -667,7 +667,7 @@ class IpAccessSettings(pulumi.CustomResource):
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The display name of the IP access settings.
+        Display name of the IP access settings.
         """
         return pulumi.get(self, "display_name")
 
@@ -683,7 +683,7 @@ class IpAccessSettings(pulumi.CustomResource):
     @pulumi.getter(name="ipRules")
     def ip_rules(self) -> pulumi.Output[Sequence['outputs.IpAccessSettingsIpRule']]:
         """
-        The IP rules of the IP access settings. See IP Rule below.
+        IP rules of the IP access settings. See `ip_rule` Block below.
 
         The following arguments are optional:
         """

@@ -148,13 +148,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<string?> CustomerManagedKey { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the IP access settings.
+        /// Description of the IP access settings.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The display name of the IP access settings.
+        /// Display name of the IP access settings.
         /// </summary>
         [Output("displayName")]
         public Output<string> DisplayName { get; private set; } = null!;
@@ -166,7 +166,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<string> IpAccessSettingsArn { get; private set; } = null!;
 
         /// <summary>
-        /// The IP rules of the IP access settings. See IP Rule below.
+        /// IP rules of the IP access settings. See `IpRule` Block below.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -256,13 +256,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? CustomerManagedKey { get; set; }
 
         /// <summary>
-        /// The description of the IP access settings.
+        /// Description of the IP access settings.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The display name of the IP access settings.
+        /// Display name of the IP access settings.
         /// </summary>
         [Input("displayName", required: true)]
         public Input<string> DisplayName { get; set; } = null!;
@@ -271,7 +271,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         private InputList<Inputs.IpAccessSettingsIpRuleArgs>? _ipRules;
 
         /// <summary>
-        /// The IP rules of the IP access settings. See IP Rule below.
+        /// IP rules of the IP access settings. See `IpRule` Block below.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -338,13 +338,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? CustomerManagedKey { get; set; }
 
         /// <summary>
-        /// The description of the IP access settings.
+        /// Description of the IP access settings.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The display name of the IP access settings.
+        /// Display name of the IP access settings.
         /// </summary>
         [Input("displayName")]
         public Input<string>? DisplayName { get; set; }
@@ -359,7 +359,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         private InputList<Inputs.IpAccessSettingsIpRuleGetArgs>? _ipRules;
 
         /// <summary>
-        /// The IP rules of the IP access settings. See IP Rule below.
+        /// IP rules of the IP access settings. See `IpRule` Block below.
         /// 
         /// The following arguments are optional:
         /// </summary>

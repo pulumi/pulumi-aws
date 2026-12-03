@@ -152,13 +152,13 @@ type IpAccessSettings struct {
 	AssociatedPortalArns pulumi.StringArrayOutput `pulumi:"associatedPortalArns"`
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey pulumi.StringPtrOutput `pulumi:"customerManagedKey"`
-	// The description of the IP access settings.
+	// Description of the IP access settings.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The display name of the IP access settings.
+	// Display name of the IP access settings.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// ARN of the IP access settings resource.
 	IpAccessSettingsArn pulumi.StringOutput `pulumi:"ipAccessSettingsArn"`
-	// The IP rules of the IP access settings. See IP Rule below.
+	// IP rules of the IP access settings. See `ipRule` Block below.
 	//
 	// The following arguments are optional:
 	IpRules IpAccessSettingsIpRuleArrayOutput `pulumi:"ipRules"`
@@ -212,13 +212,13 @@ type ipAccessSettingsState struct {
 	AssociatedPortalArns []string `pulumi:"associatedPortalArns"`
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
-	// The description of the IP access settings.
+	// Description of the IP access settings.
 	Description *string `pulumi:"description"`
-	// The display name of the IP access settings.
+	// Display name of the IP access settings.
 	DisplayName *string `pulumi:"displayName"`
 	// ARN of the IP access settings resource.
 	IpAccessSettingsArn *string `pulumi:"ipAccessSettingsArn"`
-	// The IP rules of the IP access settings. See IP Rule below.
+	// IP rules of the IP access settings. See `ipRule` Block below.
 	//
 	// The following arguments are optional:
 	IpRules []IpAccessSettingsIpRule `pulumi:"ipRules"`
@@ -237,13 +237,13 @@ type IpAccessSettingsState struct {
 	AssociatedPortalArns pulumi.StringArrayInput
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey pulumi.StringPtrInput
-	// The description of the IP access settings.
+	// Description of the IP access settings.
 	Description pulumi.StringPtrInput
-	// The display name of the IP access settings.
+	// Display name of the IP access settings.
 	DisplayName pulumi.StringPtrInput
 	// ARN of the IP access settings resource.
 	IpAccessSettingsArn pulumi.StringPtrInput
-	// The IP rules of the IP access settings. See IP Rule below.
+	// IP rules of the IP access settings. See `ipRule` Block below.
 	//
 	// The following arguments are optional:
 	IpRules IpAccessSettingsIpRuleArrayInput
@@ -270,11 +270,11 @@ type ipAccessSettingsArgs struct {
 	AdditionalEncryptionContext map[string]string `pulumi:"additionalEncryptionContext"`
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
-	// The description of the IP access settings.
+	// Description of the IP access settings.
 	Description *string `pulumi:"description"`
-	// The display name of the IP access settings.
+	// Display name of the IP access settings.
 	DisplayName string `pulumi:"displayName"`
-	// The IP rules of the IP access settings. See IP Rule below.
+	// IP rules of the IP access settings. See `ipRule` Block below.
 	//
 	// The following arguments are optional:
 	IpRules []IpAccessSettingsIpRule `pulumi:"ipRules"`
@@ -290,11 +290,11 @@ type IpAccessSettingsArgs struct {
 	AdditionalEncryptionContext pulumi.StringMapInput
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey pulumi.StringPtrInput
-	// The description of the IP access settings.
+	// Description of the IP access settings.
 	Description pulumi.StringPtrInput
-	// The display name of the IP access settings.
+	// Display name of the IP access settings.
 	DisplayName pulumi.StringInput
-	// The IP rules of the IP access settings. See IP Rule below.
+	// IP rules of the IP access settings. See `ipRule` Block below.
 	//
 	// The following arguments are optional:
 	IpRules IpAccessSettingsIpRuleArrayInput
@@ -406,12 +406,12 @@ func (o IpAccessSettingsOutput) CustomerManagedKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpAccessSettings) pulumi.StringPtrOutput { return v.CustomerManagedKey }).(pulumi.StringPtrOutput)
 }
 
-// The description of the IP access settings.
+// Description of the IP access settings.
 func (o IpAccessSettingsOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpAccessSettings) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The display name of the IP access settings.
+// Display name of the IP access settings.
 func (o IpAccessSettingsOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpAccessSettings) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
@@ -421,7 +421,7 @@ func (o IpAccessSettingsOutput) IpAccessSettingsArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *IpAccessSettings) pulumi.StringOutput { return v.IpAccessSettingsArn }).(pulumi.StringOutput)
 }
 
-// The IP rules of the IP access settings. See IP Rule below.
+// IP rules of the IP access settings. See `ipRule` Block below.
 //
 // The following arguments are optional:
 func (o IpAccessSettingsOutput) IpRules() IpAccessSettingsIpRuleArrayOutput {

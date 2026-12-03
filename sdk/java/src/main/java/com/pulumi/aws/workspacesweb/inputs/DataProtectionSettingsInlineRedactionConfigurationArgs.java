@@ -20,14 +20,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
     public static final DataProtectionSettingsInlineRedactionConfigurationArgs Empty = new DataProtectionSettingsInlineRedactionConfigurationArgs();
 
     /**
-     * The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+     * Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
      * 
      */
     @Import(name="globalConfidenceLevel")
     private @Nullable Output<Integer> globalConfidenceLevel;
 
     /**
-     * @return The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+     * @return Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
      * 
      */
     public Optional<Output<Integer>> globalConfidenceLevel() {
@@ -35,14 +35,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
     }
 
     /**
-     * The global enforced URL configuration for the inline redaction configuration.
+     * Global enforced URL configuration for the inline redaction configuration.
      * 
      */
     @Import(name="globalEnforcedUrls")
     private @Nullable Output<List<String>> globalEnforcedUrls;
 
     /**
-     * @return The global enforced URL configuration for the inline redaction configuration.
+     * @return Global enforced URL configuration for the inline redaction configuration.
      * 
      */
     public Optional<Output<List<String>>> globalEnforcedUrls() {
@@ -50,14 +50,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
     }
 
     /**
-     * The global exempt URL configuration for the inline redaction configuration.
+     * Global exempt URL configuration for the inline redaction configuration.
      * 
      */
     @Import(name="globalExemptUrls")
     private @Nullable Output<List<String>> globalExemptUrls;
 
     /**
-     * @return The global exempt URL configuration for the inline redaction configuration.
+     * @return Global exempt URL configuration for the inline redaction configuration.
      * 
      */
     public Optional<Output<List<String>>> globalExemptUrls() {
@@ -65,14 +65,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
     }
 
     /**
-     * The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+     * Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
      * 
      */
     @Import(name="inlineRedactionPatterns", required=true)
     private Output<List<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs>> inlineRedactionPatterns;
 
     /**
-     * @return The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+     * @return Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
      * 
      */
     public Output<List<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs>> inlineRedactionPatterns() {
@@ -107,7 +107,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalConfidenceLevel The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * @param globalConfidenceLevel Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalConfidenceLevel The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * @param globalConfidenceLevel Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalEnforcedUrls The global enforced URL configuration for the inline redaction configuration.
+         * @param globalEnforcedUrls Global enforced URL configuration for the inline redaction configuration.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalEnforcedUrls The global enforced URL configuration for the inline redaction configuration.
+         * @param globalEnforcedUrls Global enforced URL configuration for the inline redaction configuration.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalEnforcedUrls The global enforced URL configuration for the inline redaction configuration.
+         * @param globalEnforcedUrls Global enforced URL configuration for the inline redaction configuration.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalExemptUrls The global exempt URL configuration for the inline redaction configuration.
+         * @param globalExemptUrls Global exempt URL configuration for the inline redaction configuration.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalExemptUrls The global exempt URL configuration for the inline redaction configuration.
+         * @param globalExemptUrls Global exempt URL configuration for the inline redaction configuration.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param globalExemptUrls The global exempt URL configuration for the inline redaction configuration.
+         * @param globalExemptUrls Global exempt URL configuration for the inline redaction configuration.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param inlineRedactionPatterns The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+         * @param inlineRedactionPatterns Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param inlineRedactionPatterns The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+         * @param inlineRedactionPatterns Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationArgs extend
         }
 
         /**
-         * @param inlineRedactionPatterns The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+         * @param inlineRedactionPatterns Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
          * 
          * @return builder
          * 

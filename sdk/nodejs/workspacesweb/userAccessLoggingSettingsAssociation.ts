@@ -70,8 +70,6 @@ export class UserAccessLoggingSettingsAssociation extends pulumi.CustomResource 
 
     /**
      * ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     declare public readonly portalArn: pulumi.Output<string>;
     /**
@@ -80,6 +78,8 @@ export class UserAccessLoggingSettingsAssociation extends pulumi.CustomResource 
     declare public readonly region: pulumi.Output<string>;
     /**
      * ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     declare public readonly userAccessLoggingSettingsArn: pulumi.Output<string>;
 
@@ -122,8 +122,6 @@ export class UserAccessLoggingSettingsAssociation extends pulumi.CustomResource 
 export interface UserAccessLoggingSettingsAssociationState {
     /**
      * ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     portalArn?: pulumi.Input<string | undefined>;
     /**
@@ -132,6 +130,8 @@ export interface UserAccessLoggingSettingsAssociationState {
     region?: pulumi.Input<string | undefined>;
     /**
      * ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     userAccessLoggingSettingsArn?: pulumi.Input<string | undefined>;
 }
@@ -142,8 +142,6 @@ export interface UserAccessLoggingSettingsAssociationState {
 export interface UserAccessLoggingSettingsAssociationArgs {
     /**
      * ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     portalArn: pulumi.Input<string>;
     /**
@@ -152,6 +150,8 @@ export interface UserAccessLoggingSettingsAssociationArgs {
     region?: pulumi.Input<string | undefined>;
     /**
      * ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     userAccessLoggingSettingsArn: pulumi.Input<string>;
 }

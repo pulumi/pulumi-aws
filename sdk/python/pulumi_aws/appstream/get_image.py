@@ -106,7 +106,7 @@ class GetImageResult:
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        ARN of the image.
+        ARN of the application.
         """
         return pulumi.get(self, "arn")
 

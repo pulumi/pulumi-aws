@@ -19,10 +19,6 @@ public final class GetVpcDhcpOptionsResult {
      * 
      */
     private String arn;
-    /**
-     * @return EC2 DHCP Options ID
-     * 
-     */
     private String dhcpOptionsId;
     /**
      * @return Suffix domain name to used when resolving non Fully Qualified Domain NamesE.g., the `search` value in the `/etc/resolv.conf` file.
@@ -80,10 +76,6 @@ public final class GetVpcDhcpOptionsResult {
     public String arn() {
         return this.arn;
     }
-    /**
-     * @return EC2 DHCP Options ID
-     * 
-     */
     public String dhcpOptionsId() {
         return this.dhcpOptionsId;
     }

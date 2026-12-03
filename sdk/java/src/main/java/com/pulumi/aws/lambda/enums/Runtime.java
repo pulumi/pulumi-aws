@@ -39,106 +39,106 @@ import java.util.StringJoiner;
         Ruby3d3("ruby3.3"),
         Ruby3d4("ruby3.4"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Dotnet5d0("dotnet5.0"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Dotnet7("dotnet7"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         DotnetCore2d1("dotnetcore2.1"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         DotnetCore3d1("dotnetcore3.1"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Go1dx("go1.x"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Java8("java8"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         NodeJS10dX("nodejs10.x"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         NodeJS12dX("nodejs12.x"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         NodeJS14dX("nodejs14.x"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         NodeJS16dX("nodejs16.x"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Custom("provided"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Python2d7("python2.7"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Python3d6("python3.6"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Python3d7("python3.7"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Python3d8("python3.8"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Ruby2d5("ruby2.5"),
         /**
-         * @deprecated This runtime is now deprecated
-         * 
+         * @deprecated
+         * This runtime is now deprecated
          */
-        @Deprecated
+        @Deprecated /* This runtime is now deprecated */
         Ruby2d7("ruby2.7");
 
         private final String value;

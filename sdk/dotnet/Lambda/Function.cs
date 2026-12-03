@@ -219,6 +219,15 @@ namespace Pulumi.Aws.Lambda
     ///         FileSystemId = example.Id,
     ///     });
     /// 
+    ///     var current = Aws.GetPartition.Invoke();
+    /// 
+    ///     // Execution role permissions for VPC networking and EFS access
+    ///     var vpcAccess = new Aws.Iam.RolePolicyAttachment("vpc_access", new()
+    ///     {
+    ///         Role = exampleAwsIamRole.Name,
+    ///         PolicyArn = $"arn:{current.Apply(getPartitionResult =&gt; getPartitionResult.Partition)}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole",
+    ///     });
+    /// 
     ///     // Lambda function with EFS
     ///     var exampleFunction = new Aws.Lambda.Function("example", new()
     ///     {
@@ -245,7 +254,14 @@ namespace Pulumi.Aws.Lambda
     ///         DependsOn =
     ///         {
     ///             exampleMountTarget,
+    ///             vpcAccess,
     ///         },
+    ///     });
+    /// 
+    ///     var efsAccess = new Aws.Iam.RolePolicyAttachment("efs_access", new()
+    ///     {
+    ///         Role = exampleAwsIamRole.Name,
+    ///         PolicyArn = $"arn:{current.Apply(getPartitionResult =&gt; getPartitionResult.Partition)}:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess",
     ///     });
     /// 
     /// });
@@ -934,6 +950,12 @@ namespace Pulumi.Aws.Lambda
     public partial class Function : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Configuration block for accelerator (GPU) resource requirements. Requires a `CapacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `AcceleratorConfig` forces a new function; modifying `AcceleratorMemorySize` on an existing function is updated in place. See below.
+        /// </summary>
+        [Output("acceleratorConfig")]
+        public Output<Outputs.FunctionAcceleratorConfig?> AcceleratorConfig { get; private set; } = null!;
+
+        /// <summary>
         /// Instruction set architecture for your Lambda function. Valid values are `["X8664"]` and `["arm64"]`. Default is `["X8664"]`. Removing this attribute, function's architecture stays the same.
         /// </summary>
         [Output("architectures")]
@@ -1030,7 +1052,7 @@ namespace Pulumi.Aws.Lambda
         public Output<string> InvokeArn { get; private set; } = null!;
 
         /// <summary>
-        /// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        /// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         /// </summary>
         [Output("kmsKeyArn")]
         public Output<string?> KmsKeyArn { get; private set; } = null!;
@@ -1230,7 +1252,7 @@ namespace Pulumi.Aws.Lambda
         public Output<Outputs.FunctionTracingConfig> TracingConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `True`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `True`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         /// </summary>
         [Output("useResourceTimeoutForPropagation")]
         public Output<bool?> UseResourceTimeoutForPropagation { get; private set; } = null!;
@@ -1293,6 +1315,12 @@ namespace Pulumi.Aws.Lambda
 
     public sealed class FunctionArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Configuration block for accelerator (GPU) resource requirements. Requires a `CapacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `AcceleratorConfig` forces a new function; modifying `AcceleratorMemorySize` on an existing function is updated in place. See below.
+        /// </summary>
+        [Input("acceleratorConfig")]
+        public Input<Inputs.FunctionAcceleratorConfigArgs>? AcceleratorConfig { get; set; }
+
         [Input("architectures")]
         private InputList<string>? _architectures;
 
@@ -1384,7 +1412,7 @@ namespace Pulumi.Aws.Lambda
         public Input<string>? ImageUri { get; set; }
 
         /// <summary>
-        /// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        /// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         /// </summary>
         [Input("kmsKeyArn")]
         public Input<string>? KmsKeyArn { get; set; }
@@ -1554,7 +1582,7 @@ namespace Pulumi.Aws.Lambda
         public Input<Inputs.FunctionTracingConfigArgs>? TracingConfig { get; set; }
 
         /// <summary>
-        /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `True`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `True`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         /// </summary>
         [Input("useResourceTimeoutForPropagation")]
         public Input<bool>? UseResourceTimeoutForPropagation { get; set; }
@@ -1573,6 +1601,12 @@ namespace Pulumi.Aws.Lambda
 
     public sealed class FunctionState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Configuration block for accelerator (GPU) resource requirements. Requires a `CapacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `AcceleratorConfig` forces a new function; modifying `AcceleratorMemorySize` on an existing function is updated in place. See below.
+        /// </summary>
+        [Input("acceleratorConfig")]
+        public Input<Inputs.FunctionAcceleratorConfigGetArgs>? AcceleratorConfig { get; set; }
+
         [Input("architectures")]
         private InputList<string>? _architectures;
 
@@ -1676,7 +1710,7 @@ namespace Pulumi.Aws.Lambda
         public Input<string>? InvokeArn { get; set; }
 
         /// <summary>
-        /// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        /// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         /// </summary>
         [Input("kmsKeyArn")]
         public Input<string>? KmsKeyArn { get; set; }
@@ -1900,7 +1934,7 @@ namespace Pulumi.Aws.Lambda
         public Input<Inputs.FunctionTracingConfigGetArgs>? TracingConfig { get; set; }
 
         /// <summary>
-        /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `True`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `True`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         /// </summary>
         [Input("useResourceTimeoutForPropagation")]
         public Input<bool>? UseResourceTimeoutForPropagation { get; set; }

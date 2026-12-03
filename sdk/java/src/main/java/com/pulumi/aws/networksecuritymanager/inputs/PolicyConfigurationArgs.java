@@ -3,6 +3,7 @@
 
 package com.pulumi.aws.networksecuritymanager.inputs;
 
+import com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationIgwFirewallConfigArgs;
 import com.pulumi.aws.networksecuritymanager.inputs.PolicyConfigurationWafConfigArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -18,14 +19,29 @@ public final class PolicyConfigurationArgs extends com.pulumi.resources.Resource
     public static final PolicyConfigurationArgs Empty = new PolicyConfigurationArgs();
 
     /**
-     * Whether to automatically remediate noncompliant resources.
+     * Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+     * 
+     */
+    @Import(name="igwFirewallConfig")
+    private @Nullable Output<PolicyConfigurationIgwFirewallConfigArgs> igwFirewallConfig;
+
+    /**
+     * @return Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+     * 
+     */
+    public Optional<Output<PolicyConfigurationIgwFirewallConfigArgs>> igwFirewallConfig() {
+        return Optional.ofNullable(this.igwFirewallConfig);
+    }
+
+    /**
+     * Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
      * 
      */
     @Import(name="remediationEnabled", required=true)
     private Output<Boolean> remediationEnabled;
 
     /**
-     * @return Whether to automatically remediate noncompliant resources.
+     * @return Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
      * 
      */
     public Output<Boolean> remediationEnabled() {
@@ -65,6 +81,7 @@ public final class PolicyConfigurationArgs extends com.pulumi.resources.Resource
     private PolicyConfigurationArgs() {}
 
     private PolicyConfigurationArgs(PolicyConfigurationArgs $) {
+        this.igwFirewallConfig = $.igwFirewallConfig;
         this.remediationEnabled = $.remediationEnabled;
         this.resourcesCleanUp = $.resourcesCleanUp;
         this.wafConfig = $.wafConfig;
@@ -89,7 +106,28 @@ public final class PolicyConfigurationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param remediationEnabled Whether to automatically remediate noncompliant resources.
+         * @param igwFirewallConfig Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder igwFirewallConfig(@Nullable Output<PolicyConfigurationIgwFirewallConfigArgs> igwFirewallConfig) {
+            $.igwFirewallConfig = igwFirewallConfig;
+            return this;
+        }
+
+        /**
+         * @param igwFirewallConfig Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder igwFirewallConfig(PolicyConfigurationIgwFirewallConfigArgs igwFirewallConfig) {
+            return igwFirewallConfig(Output.of(igwFirewallConfig));
+        }
+
+        /**
+         * @param remediationEnabled Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
          * 
          * @return builder
          * 
@@ -100,7 +138,7 @@ public final class PolicyConfigurationArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param remediationEnabled Whether to automatically remediate noncompliant resources.
+         * @param remediationEnabled Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
          * 
          * @return builder
          * 

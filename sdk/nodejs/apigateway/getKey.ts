@@ -70,9 +70,6 @@ export interface GetKeyResult {
      * Whether the API Key is enabled.
      */
     readonly enabled: boolean;
-    /**
-     * Set to the ID of the API Key.
-     */
     readonly id: string;
     /**
      * Date and time when the API Key was last updated.

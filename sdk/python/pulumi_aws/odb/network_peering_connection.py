@@ -38,7 +38,7 @@ class NetworkPeeringConnectionArgs:
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] odb_network_arn: ARN of the ODB network that initiates the peering connection. Changing this will force Terraform to create a new resource. Either odb_network_id or odb_network_arn should be used.
         :param pulumi.Input[_builtins.str] odb_network_id: Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -111,7 +111,7 @@ class NetworkPeeringConnectionArgs:
     @pulumi.getter(name="peerNetworkCidrs")
     def peer_network_cidrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         """
         return pulumi.get(self, "peer_network_cidrs")
 
@@ -182,7 +182,7 @@ class _NetworkPeeringConnectionState:
         :param pulumi.Input[_builtins.str] odb_network_id: Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
         :param pulumi.Input[_builtins.str] odb_peering_connection_type: Type of the ODB peering connection.
         :param pulumi.Input[_builtins.str] peer_network_arn: ARN of the peer network peering connection.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         :param pulumi.Input[_builtins.str] peer_network_id: Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odb_network_id or odb_network_arn should be used.
                
                The following arguments are optional:
@@ -314,7 +314,7 @@ class _NetworkPeeringConnectionState:
     @pulumi.getter(name="peerNetworkCidrs")
     def peer_network_cidrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         """
         return pulumi.get(self, "peer_network_cidrs")
 
@@ -469,7 +469,7 @@ class NetworkPeeringConnection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: Display name of the ODB network peering connection. Changing this will force Terraform to create a new resource.
         :param pulumi.Input[_builtins.str] odb_network_arn: ARN of the ODB network that initiates the peering connection. Changing this will force Terraform to create a new resource. Either odb_network_id or odb_network_arn should be used.
         :param pulumi.Input[_builtins.str] odb_network_id: Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         :param pulumi.Input[_builtins.str] peer_network_id: Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odb_network_id or odb_network_arn should be used.
                
                The following arguments are optional:
@@ -605,7 +605,7 @@ class NetworkPeeringConnection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] odb_network_id: Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
         :param pulumi.Input[_builtins.str] odb_peering_connection_type: Type of the ODB peering connection.
         :param pulumi.Input[_builtins.str] peer_network_arn: ARN of the peer network peering connection.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] peer_network_cidrs: Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         :param pulumi.Input[_builtins.str] peer_network_id: Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odb_network_id or odb_network_arn should be used.
                
                The following arguments are optional:
@@ -736,7 +736,7 @@ class NetworkPeeringConnection(pulumi.CustomResource):
     @pulumi.getter(name="peerNetworkCidrs")
     def peer_network_cidrs(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         """
         return pulumi.get(self, "peer_network_cidrs")
 

@@ -3,6 +3,7 @@
 
 package com.pulumi.aws.lambda.outputs;
 
+import com.pulumi.aws.lambda.outputs.GetFunctionAcceleratorConfig;
 import com.pulumi.aws.lambda.outputs.GetFunctionCapacityProviderConfig;
 import com.pulumi.aws.lambda.outputs.GetFunctionDeadLetterConfig;
 import com.pulumi.aws.lambda.outputs.GetFunctionDurableConfig;
@@ -25,6 +26,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFunctionResult {
+    /**
+     * @return Accelerator (GPU) resource requirements for the Lambda function. See `acceleratorConfig` below.
+     * 
+     */
+    private List<GetFunctionAcceleratorConfig> acceleratorConfigs;
     /**
      * @return Instruction set architecture for the Lambda function.
      * 
@@ -171,10 +177,11 @@ public final class GetFunctionResult {
     /**
      * @return (**Deprecated** use `codeSha256` instead) Base64-encoded representation of raw SHA-256 sum of the zip file.
      * 
-     * @deprecated source_code_hash is deprecated. Use codeSha256 instead.
+     * @deprecated
+     * source_code_hash is deprecated. Use codeSha256 instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* source_code_hash is deprecated. Use codeSha256 instead. */
     private String sourceCodeHash;
     /**
      * @return Size in bytes of the function .zip file.
@@ -218,6 +225,13 @@ public final class GetFunctionResult {
     private GetFunctionVpcConfig vpcConfig;
 
     private GetFunctionResult() {}
+    /**
+     * @return Accelerator (GPU) resource requirements for the Lambda function. See `acceleratorConfig` below.
+     * 
+     */
+    public List<GetFunctionAcceleratorConfig> acceleratorConfigs() {
+        return this.acceleratorConfigs;
+    }
     /**
      * @return Instruction set architecture for the Lambda function.
      * 
@@ -426,10 +440,11 @@ public final class GetFunctionResult {
     /**
      * @return (**Deprecated** use `codeSha256` instead) Base64-encoded representation of raw SHA-256 sum of the zip file.
      * 
-     * @deprecated source_code_hash is deprecated. Use codeSha256 instead.
+     * @deprecated
+     * source_code_hash is deprecated. Use codeSha256 instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* source_code_hash is deprecated. Use codeSha256 instead. */
     public String sourceCodeHash() {
         return this.sourceCodeHash;
     }
@@ -499,6 +514,7 @@ public final class GetFunctionResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetFunctionAcceleratorConfig> acceleratorConfigs;
         private List<String> architectures;
         private String arn;
         private List<GetFunctionCapacityProviderConfig> capacityProviderConfigs;
@@ -542,6 +558,7 @@ public final class GetFunctionResult {
         public Builder() {}
         public Builder(GetFunctionResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.acceleratorConfigs = defaults.acceleratorConfigs;
     	      this.architectures = defaults.architectures;
     	      this.arn = defaults.arn;
     	      this.capacityProviderConfigs = defaults.capacityProviderConfigs;
@@ -584,6 +601,17 @@ public final class GetFunctionResult {
     	      this.vpcConfig = defaults.vpcConfig;
         }
 
+        @CustomType.Setter
+        public Builder acceleratorConfigs(List<GetFunctionAcceleratorConfig> acceleratorConfigs) {
+            if (acceleratorConfigs == null) {
+              throw new MissingRequiredPropertyException("GetFunctionResult", "acceleratorConfigs");
+            }
+            this.acceleratorConfigs = acceleratorConfigs;
+            return this;
+        }
+        public Builder acceleratorConfigs(GetFunctionAcceleratorConfig... acceleratorConfigs) {
+            return acceleratorConfigs(List.of(acceleratorConfigs));
+        }
         @CustomType.Setter
         public Builder architectures(List<String> architectures) {
             if (architectures == null) {
@@ -928,6 +956,7 @@ public final class GetFunctionResult {
         }
         public GetFunctionResult build() {
             final var _resultValue = new GetFunctionResult();
+            _resultValue.acceleratorConfigs = acceleratorConfigs;
             _resultValue.architectures = architectures;
             _resultValue.arn = arn;
             _resultValue.capacityProviderConfigs = capacityProviderConfigs;

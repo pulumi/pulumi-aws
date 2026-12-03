@@ -28,9 +28,9 @@ class RuleArgs:
         """
         The set of arguments for constructing a Rule resource.
 
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input['RulePredicateArgs']]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input['RulePredicateArgs']]] predicates: Objects to include in a rule. See `predicates` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "metric_name", metric_name)
@@ -45,7 +45,7 @@ class RuleArgs:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+        Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
         """
         return pulumi.get(self, "metric_name")
 
@@ -57,7 +57,7 @@ class RuleArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the rule.
+        Name or description of the rule.
         """
         return pulumi.get(self, "name")
 
@@ -69,7 +69,7 @@ class RuleArgs:
     @pulumi.getter
     def predicates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RulePredicateArgs']]]]:
         """
-        The objects to include in a rule (documented below).
+        Objects to include in a rule. See `predicates` Block below for details.
         """
         return pulumi.get(self, "predicates")
 
@@ -102,12 +102,12 @@ class _RuleState:
         """
         Input properties used for looking up and filtering Rule resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF rule.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input['RulePredicateArgs']]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF rule.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input['RulePredicateArgs']]] predicates: Objects to include in a rule. See `predicates` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -126,7 +126,7 @@ class _RuleState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the WAF rule.
+        ARN of the WAF rule.
         """
         return pulumi.get(self, "arn")
 
@@ -138,7 +138,7 @@ class _RuleState:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+        Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
         """
         return pulumi.get(self, "metric_name")
 
@@ -150,7 +150,7 @@ class _RuleState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the rule.
+        Name or description of the rule.
         """
         return pulumi.get(self, "name")
 
@@ -162,7 +162,7 @@ class _RuleState:
     @pulumi.getter
     def predicates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RulePredicateArgs']]]]:
         """
-        The objects to include in a rule (documented below).
+        Objects to include in a rule. See `predicates` Block below for details.
         """
         return pulumi.get(self, "predicates")
 
@@ -186,7 +186,7 @@ class _RuleState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -243,9 +243,9 @@ class Rule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RulePredicateArgs', 'RulePredicateArgsDict', 'outputs.RulePredicate']]]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RulePredicateArgs', 'RulePredicateArgsDict', 'outputs.RulePredicate']]]] predicates: Objects to include in a rule. See `predicates` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
@@ -348,12 +348,12 @@ class Rule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF rule.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RulePredicateArgs', 'RulePredicateArgsDict', 'outputs.RulePredicate']]]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF rule.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RulePredicateArgs', 'RulePredicateArgsDict', 'outputs.RulePredicate']]]] predicates: Objects to include in a rule. See `predicates` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -389,7 +389,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the WAF rule.
+        ARN of the WAF rule.
         """
         return pulumi.get(self, "arn")
 
@@ -397,7 +397,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+        Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
         """
         return pulumi.get(self, "metric_name")
 
@@ -405,7 +405,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the rule.
+        Name or description of the rule.
         """
         return pulumi.get(self, "name")
 
@@ -413,7 +413,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter
     def predicates(self) -> pulumi.Output[Optional[Sequence['outputs.RulePredicate']]]:
         """
-        The objects to include in a rule (documented below).
+        Objects to include in a rule. See `predicates` Block below for details.
         """
         return pulumi.get(self, "predicates")
 
@@ -429,7 +429,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

@@ -33,15 +33,15 @@ class WorkspaceArgs:
         """
         The set of arguments for constructing a Workspace resource.
 
-        :param pulumi.Input[_builtins.str] bundle_id: The ID of the bundle for the WorkSpace.
-        :param pulumi.Input[_builtins.str] directory_id: The ID of the directory for the WorkSpace.
-        :param pulumi.Input[_builtins.str] user_name: The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.str] bundle_id: ID of the bundle for the WorkSpace.
+        :param pulumi.Input[_builtins.str] directory_id: ID of the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.str] user_name: User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Indicates whether the data stored on the root volume is encrypted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Indicates whether the data stored on the user volume is encrypted.
-        :param pulumi.Input[_builtins.str] volume_encryption_key: The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
-        :param pulumi.Input['WorkspaceWorkspacePropertiesArgs'] workspace_properties: The WorkSpace properties.
+        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Whether the data stored on the root volume is encrypted.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Whether the data stored on the user volume is encrypted.
+        :param pulumi.Input[_builtins.str] volume_encryption_key: ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        :param pulumi.Input['WorkspaceWorkspacePropertiesArgs'] workspace_properties: WorkSpace properties. Defined below.
         """
         pulumi.set(__self__, "bundle_id", bundle_id)
         pulumi.set(__self__, "directory_id", directory_id)
@@ -63,7 +63,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the bundle for the WorkSpace.
+        ID of the bundle for the WorkSpace.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -75,7 +75,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the directory for the WorkSpace.
+        ID of the directory for the WorkSpace.
         """
         return pulumi.get(self, "directory_id")
 
@@ -87,7 +87,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="userName")
     def user_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
         """
         return pulumi.get(self, "user_name")
 
@@ -111,7 +111,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="rootVolumeEncryptionEnabled")
     def root_volume_encryption_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the data stored on the root volume is encrypted.
+        Whether the data stored on the root volume is encrypted.
         """
         return pulumi.get(self, "root_volume_encryption_enabled")
 
@@ -123,7 +123,7 @@ class WorkspaceArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -135,7 +135,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="userVolumeEncryptionEnabled")
     def user_volume_encryption_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the data stored on the user volume is encrypted.
+        Whether the data stored on the user volume is encrypted.
         """
         return pulumi.get(self, "user_volume_encryption_enabled")
 
@@ -147,7 +147,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="volumeEncryptionKey")
     def volume_encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
         """
         return pulumi.get(self, "volume_encryption_key")
 
@@ -159,7 +159,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="workspaceProperties")
     def workspace_properties(self) -> pulumi.Input[Optional['WorkspaceWorkspacePropertiesArgs']]:
         """
-        The WorkSpace properties.
+        WorkSpace properties. Defined below.
         """
         return pulumi.get(self, "workspace_properties")
 
@@ -187,19 +187,19 @@ class _WorkspaceState:
         """
         Input properties used for looking up and filtering Workspace resources.
 
-        :param pulumi.Input[_builtins.str] bundle_id: The ID of the bundle for the WorkSpace.
-        :param pulumi.Input[_builtins.str] computer_name: The name of the WorkSpace, as seen by the operating system.
-        :param pulumi.Input[_builtins.str] directory_id: The ID of the directory for the WorkSpace.
-        :param pulumi.Input[_builtins.str] ip_address: The IP address of the WorkSpace.
+        :param pulumi.Input[_builtins.str] bundle_id: ID of the bundle for the WorkSpace.
+        :param pulumi.Input[_builtins.str] computer_name: Name of the WorkSpace, as seen by the operating system.
+        :param pulumi.Input[_builtins.str] directory_id: ID of the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.str] ip_address: IP address of the WorkSpace.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Indicates whether the data stored on the root volume is encrypted.
-        :param pulumi.Input[_builtins.str] state: The operational state of the WorkSpace.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] user_name: The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
-        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Indicates whether the data stored on the user volume is encrypted.
-        :param pulumi.Input[_builtins.str] volume_encryption_key: The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
-        :param pulumi.Input['WorkspaceWorkspacePropertiesArgs'] workspace_properties: The WorkSpace properties.
+        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Whether the data stored on the root volume is encrypted.
+        :param pulumi.Input[_builtins.str] state: Operational state of the WorkSpace.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] user_name: User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Whether the data stored on the user volume is encrypted.
+        :param pulumi.Input[_builtins.str] volume_encryption_key: ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        :param pulumi.Input['WorkspaceWorkspacePropertiesArgs'] workspace_properties: WorkSpace properties. Defined below.
         """
         if bundle_id is not None:
             pulumi.set(__self__, "bundle_id", bundle_id)
@@ -232,7 +232,7 @@ class _WorkspaceState:
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the bundle for the WorkSpace.
+        ID of the bundle for the WorkSpace.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -244,7 +244,7 @@ class _WorkspaceState:
     @pulumi.getter(name="computerName")
     def computer_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the WorkSpace, as seen by the operating system.
+        Name of the WorkSpace, as seen by the operating system.
         """
         return pulumi.get(self, "computer_name")
 
@@ -256,7 +256,7 @@ class _WorkspaceState:
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the directory for the WorkSpace.
+        ID of the directory for the WorkSpace.
         """
         return pulumi.get(self, "directory_id")
 
@@ -268,7 +268,7 @@ class _WorkspaceState:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address of the WorkSpace.
+        IP address of the WorkSpace.
         """
         return pulumi.get(self, "ip_address")
 
@@ -292,7 +292,7 @@ class _WorkspaceState:
     @pulumi.getter(name="rootVolumeEncryptionEnabled")
     def root_volume_encryption_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the data stored on the root volume is encrypted.
+        Whether the data stored on the root volume is encrypted.
         """
         return pulumi.get(self, "root_volume_encryption_enabled")
 
@@ -304,7 +304,7 @@ class _WorkspaceState:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operational state of the WorkSpace.
+        Operational state of the WorkSpace.
         """
         return pulumi.get(self, "state")
 
@@ -316,7 +316,7 @@ class _WorkspaceState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -328,7 +328,7 @@ class _WorkspaceState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -340,7 +340,7 @@ class _WorkspaceState:
     @pulumi.getter(name="userName")
     def user_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
         """
         return pulumi.get(self, "user_name")
 
@@ -352,7 +352,7 @@ class _WorkspaceState:
     @pulumi.getter(name="userVolumeEncryptionEnabled")
     def user_volume_encryption_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the data stored on the user volume is encrypted.
+        Whether the data stored on the user volume is encrypted.
         """
         return pulumi.get(self, "user_volume_encryption_enabled")
 
@@ -364,7 +364,7 @@ class _WorkspaceState:
     @pulumi.getter(name="volumeEncryptionKey")
     def volume_encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
         """
         return pulumi.get(self, "volume_encryption_key")
 
@@ -376,7 +376,7 @@ class _WorkspaceState:
     @pulumi.getter(name="workspaceProperties")
     def workspace_properties(self) -> pulumi.Input[Optional['WorkspaceWorkspacePropertiesArgs']]:
         """
-        The WorkSpace properties.
+        WorkSpace properties. Defined below.
         """
         return pulumi.get(self, "workspace_properties")
 
@@ -444,15 +444,15 @@ class Workspace(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] bundle_id: The ID of the bundle for the WorkSpace.
-        :param pulumi.Input[_builtins.str] directory_id: The ID of the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.str] bundle_id: ID of the bundle for the WorkSpace.
+        :param pulumi.Input[_builtins.str] directory_id: ID of the directory for the WorkSpace.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Indicates whether the data stored on the root volume is encrypted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[_builtins.str] user_name: The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
-        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Indicates whether the data stored on the user volume is encrypted.
-        :param pulumi.Input[_builtins.str] volume_encryption_key: The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
-        :param pulumi.Input[Union['WorkspaceWorkspacePropertiesArgs', 'WorkspaceWorkspacePropertiesArgsDict', 'outputs.WorkspaceWorkspaceProperties']] workspace_properties: The WorkSpace properties.
+        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Whether the data stored on the root volume is encrypted.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[_builtins.str] user_name: User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Whether the data stored on the user volume is encrypted.
+        :param pulumi.Input[_builtins.str] volume_encryption_key: ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        :param pulumi.Input[Union['WorkspaceWorkspacePropertiesArgs', 'WorkspaceWorkspacePropertiesArgsDict', 'outputs.WorkspaceWorkspaceProperties']] workspace_properties: WorkSpace properties. Defined below.
         """
         ...
     @overload
@@ -583,19 +583,19 @@ class Workspace(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] bundle_id: The ID of the bundle for the WorkSpace.
-        :param pulumi.Input[_builtins.str] computer_name: The name of the WorkSpace, as seen by the operating system.
-        :param pulumi.Input[_builtins.str] directory_id: The ID of the directory for the WorkSpace.
-        :param pulumi.Input[_builtins.str] ip_address: The IP address of the WorkSpace.
+        :param pulumi.Input[_builtins.str] bundle_id: ID of the bundle for the WorkSpace.
+        :param pulumi.Input[_builtins.str] computer_name: Name of the WorkSpace, as seen by the operating system.
+        :param pulumi.Input[_builtins.str] directory_id: ID of the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.str] ip_address: IP address of the WorkSpace.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Indicates whether the data stored on the root volume is encrypted.
-        :param pulumi.Input[_builtins.str] state: The operational state of the WorkSpace.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] user_name: The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
-        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Indicates whether the data stored on the user volume is encrypted.
-        :param pulumi.Input[_builtins.str] volume_encryption_key: The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
-        :param pulumi.Input[Union['WorkspaceWorkspacePropertiesArgs', 'WorkspaceWorkspacePropertiesArgsDict', 'outputs.WorkspaceWorkspaceProperties']] workspace_properties: The WorkSpace properties.
+        :param pulumi.Input[_builtins.bool] root_volume_encryption_enabled: Whether the data stored on the root volume is encrypted.
+        :param pulumi.Input[_builtins.str] state: Operational state of the WorkSpace.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] user_name: User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        :param pulumi.Input[_builtins.bool] user_volume_encryption_enabled: Whether the data stored on the user volume is encrypted.
+        :param pulumi.Input[_builtins.str] volume_encryption_key: ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        :param pulumi.Input[Union['WorkspaceWorkspacePropertiesArgs', 'WorkspaceWorkspacePropertiesArgsDict', 'outputs.WorkspaceWorkspaceProperties']] workspace_properties: WorkSpace properties. Defined below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -652,7 +652,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="bundleId")
     def bundle_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the bundle for the WorkSpace.
+        ID of the bundle for the WorkSpace.
         """
         return pulumi.get(self, "bundle_id")
 
@@ -660,7 +660,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="computerName")
     def computer_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the WorkSpace, as seen by the operating system.
+        Name of the WorkSpace, as seen by the operating system.
         """
         return pulumi.get(self, "computer_name")
 
@@ -668,7 +668,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the directory for the WorkSpace.
+        ID of the directory for the WorkSpace.
         """
         return pulumi.get(self, "directory_id")
 
@@ -676,7 +676,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP address of the WorkSpace.
+        IP address of the WorkSpace.
         """
         return pulumi.get(self, "ip_address")
 
@@ -692,7 +692,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="rootVolumeEncryptionEnabled")
     def root_volume_encryption_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether the data stored on the root volume is encrypted.
+        Whether the data stored on the root volume is encrypted.
         """
         return pulumi.get(self, "root_volume_encryption_enabled")
 
@@ -700,7 +700,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        The operational state of the WorkSpace.
+        Operational state of the WorkSpace.
         """
         return pulumi.get(self, "state")
 
@@ -708,7 +708,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        The tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Tags for the WorkSpace. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -716,7 +716,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -724,7 +724,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="userName")
     def user_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
         """
         return pulumi.get(self, "user_name")
 
@@ -732,7 +732,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="userVolumeEncryptionEnabled")
     def user_volume_encryption_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether the data stored on the user volume is encrypted.
+        Whether the data stored on the user volume is encrypted.
         """
         return pulumi.get(self, "user_volume_encryption_enabled")
 
@@ -740,7 +740,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="volumeEncryptionKey")
     def volume_encryption_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
         """
         return pulumi.get(self, "volume_encryption_key")
 
@@ -748,7 +748,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="workspaceProperties")
     def workspace_properties(self) -> pulumi.Output['outputs.WorkspaceWorkspaceProperties']:
         """
-        The WorkSpace properties.
+        WorkSpace properties. Defined below.
         """
         return pulumi.get(self, "workspace_properties")
 

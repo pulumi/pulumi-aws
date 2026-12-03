@@ -32,14 +32,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can use Android devices to access their WorkSpaces.
+     * Whether users can use Android devices to access their WorkSpaces.
      * 
      */
     @Import(name="deviceTypeAndroid")
     private @Nullable Output<String> deviceTypeAndroid;
 
     /**
-     * @return Indicates whether users can use Android devices to access their WorkSpaces.
+     * @return Whether users can use Android devices to access their WorkSpaces.
      * 
      */
     public Optional<Output<String>> deviceTypeAndroid() {
@@ -47,14 +47,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can use Chromebooks to access their WorkSpaces.
+     * Whether users can use Chromebooks to access their WorkSpaces.
      * 
      */
     @Import(name="deviceTypeChromeos")
     private @Nullable Output<String> deviceTypeChromeos;
 
     /**
-     * @return Indicates whether users can use Chromebooks to access their WorkSpaces.
+     * @return Whether users can use Chromebooks to access their WorkSpaces.
      * 
      */
     public Optional<Output<String>> deviceTypeChromeos() {
@@ -62,14 +62,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can use iOS devices to access their WorkSpaces.
+     * Whether users can use iOS devices to access their WorkSpaces.
      * 
      */
     @Import(name="deviceTypeIos")
     private @Nullable Output<String> deviceTypeIos;
 
     /**
-     * @return Indicates whether users can use iOS devices to access their WorkSpaces.
+     * @return Whether users can use iOS devices to access their WorkSpaces.
      * 
      */
     public Optional<Output<String>> deviceTypeIos() {
@@ -77,14 +77,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can use Linux clients to access their WorkSpaces.
+     * Whether users can use Linux clients to access their WorkSpaces.
      * 
      */
     @Import(name="deviceTypeLinux")
     private @Nullable Output<String> deviceTypeLinux;
 
     /**
-     * @return Indicates whether users can use Linux clients to access their WorkSpaces.
+     * @return Whether users can use Linux clients to access their WorkSpaces.
      * 
      */
     public Optional<Output<String>> deviceTypeLinux() {
@@ -92,14 +92,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can use macOS clients to access their WorkSpaces.
+     * Whether users can use macOS clients to access their WorkSpaces.
      * 
      */
     @Import(name="deviceTypeOsx")
     private @Nullable Output<String> deviceTypeOsx;
 
     /**
-     * @return Indicates whether users can use macOS clients to access their WorkSpaces.
+     * @return Whether users can use macOS clients to access their WorkSpaces.
      * 
      */
     public Optional<Output<String>> deviceTypeOsx() {
@@ -107,14 +107,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can access their WorkSpaces through a web browser.
+     * Whether users can access their WorkSpaces through a web browser.
      * 
      */
     @Import(name="deviceTypeWeb")
     private @Nullable Output<String> deviceTypeWeb;
 
     /**
-     * @return Indicates whether users can access their WorkSpaces through a web browser.
+     * @return Whether users can access their WorkSpaces through a web browser.
      * 
      */
     public Optional<Output<String>> deviceTypeWeb() {
@@ -122,14 +122,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can use Windows clients to access their WorkSpaces.
+     * Whether users can use Windows clients to access their WorkSpaces.
      * 
      */
     @Import(name="deviceTypeWindows")
     private @Nullable Output<String> deviceTypeWindows;
 
     /**
-     * @return Indicates whether users can use Windows clients to access their WorkSpaces.
+     * @return Whether users can use Windows clients to access their WorkSpaces.
      * 
      */
     public Optional<Output<String>> deviceTypeWindows() {
@@ -137,14 +137,14 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
     }
 
     /**
-     * Indicates whether users can use zero client devices to access their WorkSpaces.
+     * Whether users can use zero client devices to access their WorkSpaces.
      * 
      */
     @Import(name="deviceTypeZeroclient")
     private @Nullable Output<String> deviceTypeZeroclient;
 
     /**
-     * @return Indicates whether users can use zero client devices to access their WorkSpaces.
+     * @return Whether users can use zero client devices to access their WorkSpaces.
      * 
      */
     public Optional<Output<String>> deviceTypeZeroclient() {
@@ -205,7 +205,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeAndroid Indicates whether users can use Android devices to access their WorkSpaces.
+         * @param deviceTypeAndroid Whether users can use Android devices to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeAndroid Indicates whether users can use Android devices to access their WorkSpaces.
+         * @param deviceTypeAndroid Whether users can use Android devices to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeChromeos Indicates whether users can use Chromebooks to access their WorkSpaces.
+         * @param deviceTypeChromeos Whether users can use Chromebooks to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeChromeos Indicates whether users can use Chromebooks to access their WorkSpaces.
+         * @param deviceTypeChromeos Whether users can use Chromebooks to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeIos Indicates whether users can use iOS devices to access their WorkSpaces.
+         * @param deviceTypeIos Whether users can use iOS devices to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeIos Indicates whether users can use iOS devices to access their WorkSpaces.
+         * @param deviceTypeIos Whether users can use iOS devices to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeLinux Indicates whether users can use Linux clients to access their WorkSpaces.
+         * @param deviceTypeLinux Whether users can use Linux clients to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeLinux Indicates whether users can use Linux clients to access their WorkSpaces.
+         * @param deviceTypeLinux Whether users can use Linux clients to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeOsx Indicates whether users can use macOS clients to access their WorkSpaces.
+         * @param deviceTypeOsx Whether users can use macOS clients to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeOsx Indicates whether users can use macOS clients to access their WorkSpaces.
+         * @param deviceTypeOsx Whether users can use macOS clients to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeWeb Indicates whether users can access their WorkSpaces through a web browser.
+         * @param deviceTypeWeb Whether users can access their WorkSpaces through a web browser.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeWeb Indicates whether users can access their WorkSpaces through a web browser.
+         * @param deviceTypeWeb Whether users can access their WorkSpaces through a web browser.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeWindows Indicates whether users can use Windows clients to access their WorkSpaces.
+         * @param deviceTypeWindows Whether users can use Windows clients to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeWindows Indicates whether users can use Windows clients to access their WorkSpaces.
+         * @param deviceTypeWindows Whether users can use Windows clients to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeZeroclient Indicates whether users can use zero client devices to access their WorkSpaces.
+         * @param deviceTypeZeroclient Whether users can use zero client devices to access their WorkSpaces.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class DirectoryWorkspaceAccessPropertiesArgs extends com.pulumi.res
         }
 
         /**
-         * @param deviceTypeZeroclient Indicates whether users can use zero client devices to access their WorkSpaces.
+         * @param deviceTypeZeroclient Whether users can use zero client devices to access their WorkSpaces.
          * 
          * @return builder
          * 

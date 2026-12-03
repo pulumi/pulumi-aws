@@ -31,18 +31,20 @@ public final class GetServiceArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * @deprecated Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
+     * @deprecated
+     * Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
      * 
      */
-    @Deprecated
+    @Deprecated /* Use 'reverse_dns_name' instead. This attribute will be removed in a future version of the provider. */
     @Import(name="id")
     private @Nullable Output<String> id;
 
     /**
-     * @deprecated Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
+     * @deprecated
+     * Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
      * 
      */
-    @Deprecated
+    @Deprecated /* Use 'reverse_dns_name' instead. This attribute will be removed in a future version of the provider. */
     public Optional<Output<String>> id() {
         return Optional.ofNullable(this.id);
     }
@@ -160,10 +162,11 @@ public final class GetServiceArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
+         * @deprecated
+         * Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
          * 
          */
-        @Deprecated
+        @Deprecated /* Use 'reverse_dns_name' instead. This attribute will be removed in a future version of the provider. */
         public Builder id(@Nullable Output<String> id) {
             $.id = id;
             return this;
@@ -172,10 +175,11 @@ public final class GetServiceArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @return builder
          * 
-         * @deprecated Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
+         * @deprecated
+         * Use &#39;reverse_dns_name&#39; instead. This attribute will be removed in a future version of the provider.
          * 
          */
-        @Deprecated
+        @Deprecated /* Use 'reverse_dns_name' instead. This attribute will be removed in a future version of the provider. */
         public Builder id(String id) {
             return id(Output.of(id));
         }

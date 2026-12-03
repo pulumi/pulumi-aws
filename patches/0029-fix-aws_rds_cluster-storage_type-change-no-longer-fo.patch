@@ -20,7 +20,7 @@ index 000000000000..48d992326af3
 +resource/aws_rds_cluster: Fix `storage_type` changes incorrectly forcing resource replacement for non-Aurora clusters
 +```
 diff --git a/internal/service/rds/cluster.go b/internal/service/rds/cluster.go
-index ea82b08603c9..d21b1bba4ca3 100644
+index 819255be2bc6..1e26f42679f0 100644
 --- a/internal/service/rds/cluster.go
 +++ b/internal/service/rds/cluster.go
 @@ -20,7 +20,6 @@ import (
@@ -31,8 +31,8 @@ index ea82b08603c9..d21b1bba4ca3 100644
  	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
  	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
  	"github.com/hashicorp/terraform-provider-aws/internal/conns"
-@@ -729,27 +728,19 @@ func resourceCluster() *schema.Resource {
- 			}
+@@ -736,27 +735,19 @@ func resourceCluster() *schema.Resource {
+ 			sdkv2.WarnShouldBeComputedOnlyRawConfig("cluster_members"),
  		},
  
 -		CustomizeDiff: customdiff.Sequence(
@@ -71,7 +71,7 @@ index ea82b08603c9..d21b1bba4ca3 100644
  	}
  }
  
-@@ -1761,7 +1752,20 @@ func resourceClusterUpdate(ctx context.Context, d *schema.ResourceData, meta any
+@@ -1768,7 +1759,20 @@ func resourceClusterUpdate(ctx context.Context, d *schema.ResourceData, meta any
  		}
  
  		if d.HasChange(names.AttrStorageType) {

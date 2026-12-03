@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type RegexPatternSetRegularExpression struct {
-	// The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+	// String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
 	RegexString string `pulumi:"regexString"`
 }
 
@@ -30,7 +30,7 @@ type RegexPatternSetRegularExpressionInput interface {
 }
 
 type RegexPatternSetRegularExpressionArgs struct {
-	// The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+	// String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
 	RegexString pulumi.StringInput `pulumi:"regexString"`
 }
 
@@ -85,7 +85,7 @@ func (o RegexPatternSetRegularExpressionOutput) ToRegexPatternSetRegularExpressi
 	return o
 }
 
-// The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+// String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
 func (o RegexPatternSetRegularExpressionOutput) RegexString() pulumi.StringOutput {
 	return o.ApplyT(func(v RegexPatternSetRegularExpression) string { return v.RegexString }).(pulumi.StringOutput)
 }
@@ -54285,7 +54285,7 @@ func (o WebAclDefaultActionBlockCustomResponseResponseHeaderArrayOutput) Index(i
 type WebAclLoggingConfigurationLoggingFilter struct {
 	// Default handling for logs that don't match any of the specified filtering conditions. Valid values for `defaultBehavior` are `KEEP` or `DROP`.
 	DefaultBehavior string `pulumi:"defaultBehavior"`
-	// Filter(s) that you want to apply to the logs. See Filter below for more details.
+	// Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
 	Filters []WebAclLoggingConfigurationLoggingFilterFilter `pulumi:"filters"`
 }
 
@@ -54303,7 +54303,7 @@ type WebAclLoggingConfigurationLoggingFilterInput interface {
 type WebAclLoggingConfigurationLoggingFilterArgs struct {
 	// Default handling for logs that don't match any of the specified filtering conditions. Valid values for `defaultBehavior` are `KEEP` or `DROP`.
 	DefaultBehavior pulumi.StringInput `pulumi:"defaultBehavior"`
-	// Filter(s) that you want to apply to the logs. See Filter below for more details.
+	// Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
 	Filters WebAclLoggingConfigurationLoggingFilterFilterArrayInput `pulumi:"filters"`
 }
 
@@ -54389,7 +54389,7 @@ func (o WebAclLoggingConfigurationLoggingFilterOutput) DefaultBehavior() pulumi.
 	return o.ApplyT(func(v WebAclLoggingConfigurationLoggingFilter) string { return v.DefaultBehavior }).(pulumi.StringOutput)
 }
 
-// Filter(s) that you want to apply to the logs. See Filter below for more details.
+// Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
 func (o WebAclLoggingConfigurationLoggingFilterOutput) Filters() WebAclLoggingConfigurationLoggingFilterFilterArrayOutput {
 	return o.ApplyT(func(v WebAclLoggingConfigurationLoggingFilter) []WebAclLoggingConfigurationLoggingFilterFilter {
 		return v.Filters
@@ -54430,7 +54430,7 @@ func (o WebAclLoggingConfigurationLoggingFilterPtrOutput) DefaultBehavior() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Filter(s) that you want to apply to the logs. See Filter below for more details.
+// Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
 func (o WebAclLoggingConfigurationLoggingFilterPtrOutput) Filters() WebAclLoggingConfigurationLoggingFilterFilterArrayOutput {
 	return o.ApplyT(func(v *WebAclLoggingConfigurationLoggingFilter) []WebAclLoggingConfigurationLoggingFilterFilter {
 		if v == nil {
@@ -54443,7 +54443,7 @@ func (o WebAclLoggingConfigurationLoggingFilterPtrOutput) Filters() WebAclLoggin
 type WebAclLoggingConfigurationLoggingFilterFilter struct {
 	// Parameter that determines how to handle logs that meet the conditions and requirements of the filter. The valid values for `behavior` are `KEEP` or `DROP`.
 	Behavior string `pulumi:"behavior"`
-	// Match condition(s) for the filter. See Condition below for more details.
+	// Match condition(s) for the filter. See `condition` Block below for more details.
 	Conditions []WebAclLoggingConfigurationLoggingFilterFilterCondition `pulumi:"conditions"`
 	// Logic to apply to the filtering conditions. You can specify that a log must match all conditions or at least one condition in order to satisfy the filter. Valid values for `requirement` are `MEETS_ALL` or `MEETS_ANY`.
 	Requirement string `pulumi:"requirement"`
@@ -54463,7 +54463,7 @@ type WebAclLoggingConfigurationLoggingFilterFilterInput interface {
 type WebAclLoggingConfigurationLoggingFilterFilterArgs struct {
 	// Parameter that determines how to handle logs that meet the conditions and requirements of the filter. The valid values for `behavior` are `KEEP` or `DROP`.
 	Behavior pulumi.StringInput `pulumi:"behavior"`
-	// Match condition(s) for the filter. See Condition below for more details.
+	// Match condition(s) for the filter. See `condition` Block below for more details.
 	Conditions WebAclLoggingConfigurationLoggingFilterFilterConditionArrayInput `pulumi:"conditions"`
 	// Logic to apply to the filtering conditions. You can specify that a log must match all conditions or at least one condition in order to satisfy the filter. Valid values for `requirement` are `MEETS_ALL` or `MEETS_ANY`.
 	Requirement pulumi.StringInput `pulumi:"requirement"`
@@ -54525,7 +54525,7 @@ func (o WebAclLoggingConfigurationLoggingFilterFilterOutput) Behavior() pulumi.S
 	return o.ApplyT(func(v WebAclLoggingConfigurationLoggingFilterFilter) string { return v.Behavior }).(pulumi.StringOutput)
 }
 
-// Match condition(s) for the filter. See Condition below for more details.
+// Match condition(s) for the filter. See `condition` Block below for more details.
 func (o WebAclLoggingConfigurationLoggingFilterFilterOutput) Conditions() WebAclLoggingConfigurationLoggingFilterFilterConditionArrayOutput {
 	return o.ApplyT(func(v WebAclLoggingConfigurationLoggingFilterFilter) []WebAclLoggingConfigurationLoggingFilterFilterCondition {
 		return v.Conditions
@@ -54558,9 +54558,9 @@ func (o WebAclLoggingConfigurationLoggingFilterFilterArrayOutput) Index(i pulumi
 }
 
 type WebAclLoggingConfigurationLoggingFilterFilterCondition struct {
-	// Configuration for a single action condition. See Action Condition below for more details.
+	// Configuration for a single action condition. See `actionCondition` Block below for more details.
 	ActionCondition *WebAclLoggingConfigurationLoggingFilterFilterConditionActionCondition `pulumi:"actionCondition"`
-	// Condition for a single label name. See Label Name Condition below for more details.
+	// Condition for a single label name. See `labelNameCondition` Block below for more details.
 	LabelNameCondition *WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameCondition `pulumi:"labelNameCondition"`
 }
 
@@ -54576,9 +54576,9 @@ type WebAclLoggingConfigurationLoggingFilterFilterConditionInput interface {
 }
 
 type WebAclLoggingConfigurationLoggingFilterFilterConditionArgs struct {
-	// Configuration for a single action condition. See Action Condition below for more details.
+	// Configuration for a single action condition. See `actionCondition` Block below for more details.
 	ActionCondition WebAclLoggingConfigurationLoggingFilterFilterConditionActionConditionPtrInput `pulumi:"actionCondition"`
-	// Condition for a single label name. See Label Name Condition below for more details.
+	// Condition for a single label name. See `labelNameCondition` Block below for more details.
 	LabelNameCondition WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameConditionPtrInput `pulumi:"labelNameCondition"`
 }
 
@@ -54633,14 +54633,14 @@ func (o WebAclLoggingConfigurationLoggingFilterFilterConditionOutput) ToWebAclLo
 	return o
 }
 
-// Configuration for a single action condition. See Action Condition below for more details.
+// Configuration for a single action condition. See `actionCondition` Block below for more details.
 func (o WebAclLoggingConfigurationLoggingFilterFilterConditionOutput) ActionCondition() WebAclLoggingConfigurationLoggingFilterFilterConditionActionConditionPtrOutput {
 	return o.ApplyT(func(v WebAclLoggingConfigurationLoggingFilterFilterCondition) *WebAclLoggingConfigurationLoggingFilterFilterConditionActionCondition {
 		return v.ActionCondition
 	}).(WebAclLoggingConfigurationLoggingFilterFilterConditionActionConditionPtrOutput)
 }
 
-// Condition for a single label name. See Label Name Condition below for more details.
+// Condition for a single label name. See `labelNameCondition` Block below for more details.
 func (o WebAclLoggingConfigurationLoggingFilterFilterConditionOutput) LabelNameCondition() WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameConditionPtrOutput {
 	return o.ApplyT(func(v WebAclLoggingConfigurationLoggingFilterFilterCondition) *WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameCondition {
 		return v.LabelNameCondition
@@ -54948,7 +54948,7 @@ type WebAclLoggingConfigurationRedactedField struct {
 	Method *WebAclLoggingConfigurationRedactedFieldMethod `pulumi:"method"`
 	// Whether to redact the query string. It must be specified as an empty configuration block `{}`. The query string is the part of a URL that appears after a `?` character, if any.
 	QueryString *WebAclLoggingConfigurationRedactedFieldQueryString `pulumi:"queryString"`
-	// "singleHeader" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+	// "singleHeader" refers to the redaction of a single header. For more information, please see the details below under `singleHeader` Block.
 	SingleHeader *WebAclLoggingConfigurationRedactedFieldSingleHeader `pulumi:"singleHeader"`
 	// Configuration block that redacts the request URI path. It should be specified as an empty configuration block `{}`. The URI path is the part of a web request that identifies a resource, such as `/images/daily-ad.jpg`.
 	UriPath *WebAclLoggingConfigurationRedactedFieldUriPath `pulumi:"uriPath"`
@@ -54970,7 +54970,7 @@ type WebAclLoggingConfigurationRedactedFieldArgs struct {
 	Method WebAclLoggingConfigurationRedactedFieldMethodPtrInput `pulumi:"method"`
 	// Whether to redact the query string. It must be specified as an empty configuration block `{}`. The query string is the part of a URL that appears after a `?` character, if any.
 	QueryString WebAclLoggingConfigurationRedactedFieldQueryStringPtrInput `pulumi:"queryString"`
-	// "singleHeader" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+	// "singleHeader" refers to the redaction of a single header. For more information, please see the details below under `singleHeader` Block.
 	SingleHeader WebAclLoggingConfigurationRedactedFieldSingleHeaderPtrInput `pulumi:"singleHeader"`
 	// Configuration block that redacts the request URI path. It should be specified as an empty configuration block `{}`. The URI path is the part of a web request that identifies a resource, such as `/images/daily-ad.jpg`.
 	UriPath WebAclLoggingConfigurationRedactedFieldUriPathPtrInput `pulumi:"uriPath"`
@@ -55041,7 +55041,7 @@ func (o WebAclLoggingConfigurationRedactedFieldOutput) QueryString() WebAclLoggi
 	}).(WebAclLoggingConfigurationRedactedFieldQueryStringPtrOutput)
 }
 
-// "singleHeader" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+// "singleHeader" refers to the redaction of a single header. For more information, please see the details below under `singleHeader` Block.
 func (o WebAclLoggingConfigurationRedactedFieldOutput) SingleHeader() WebAclLoggingConfigurationRedactedFieldSingleHeaderPtrOutput {
 	return o.ApplyT(func(v WebAclLoggingConfigurationRedactedField) *WebAclLoggingConfigurationRedactedFieldSingleHeader {
 		return v.SingleHeader
@@ -59407,7 +59407,7 @@ type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManaged
 	EnableRegexInPath *bool `pulumi:"enableRegexInPath"`
 	// Path of the account registration endpoint for your application. This is the page on your website that presents the registration form to new users. This page must accept GET text/html requests.
 	RegistrationPagePath string `pulumi:"registrationPagePath"`
-	// Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+	// Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
 	RequestInspection *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection `pulumi:"requestInspection"`
 	// Criteria for inspecting responses to login requests, used by the ATP rule group to track login failure rates. Note that Response Inspection is available only on web ACLs that protect CloudFront distributions. See below.
 	ResponseInspection *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspection `pulumi:"responseInspection"`
@@ -59431,7 +59431,7 @@ type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManaged
 	EnableRegexInPath pulumi.BoolPtrInput `pulumi:"enableRegexInPath"`
 	// Path of the account registration endpoint for your application. This is the page on your website that presents the registration form to new users. This page must accept GET text/html requests.
 	RegistrationPagePath pulumi.StringInput `pulumi:"registrationPagePath"`
-	// Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+	// Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
 	RequestInspection WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPtrInput `pulumi:"requestInspection"`
 	// Criteria for inspecting responses to login requests, used by the ATP rule group to track login failure rates. Note that Response Inspection is available only on web ACLs that protect CloudFront distributions. See below.
 	ResponseInspection WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionPtrInput `pulumi:"responseInspection"`
@@ -59535,7 +59535,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(pulumi.StringOutput)
 }
 
-// Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+// Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetOutput) RequestInspection() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPtrOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSet) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection {
 		return v.RequestInspection
@@ -59603,7 +59603,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(pulumi.StringPtrOutput)
 }
 
-// Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+// Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetPtrOutput) RequestInspection() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSet) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection {
 		if v == nil {
@@ -59627,15 +59627,13 @@ type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManaged
 	// Names of the fields in the request payload that contain your customer's primary physical address. See below.
 	AddressFields *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionAddressFields `pulumi:"addressFields"`
 	// Name of the field in the request payload that contains your customer's email. See below.
-	EmailField *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField `pulumi:"emailField"`
-	// Details about your login page password field. See below.
+	EmailField    *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField    `pulumi:"emailField"`
 	PasswordField *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField `pulumi:"passwordField"`
-	// Payload type for your login endpoint, either JSON or form encoded.
+	// Payload type for inspection, either JSON or FORM_ENCODED.
 	PayloadType string `pulumi:"payloadType"`
 	// Names of the fields in the request payload that contain your customer's primary phone number. See below.
 	PhoneNumberFields *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields `pulumi:"phoneNumberFields"`
-	// Details about your login page username field. See below.
-	UsernameField *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField `pulumi:"usernameField"`
+	UsernameField     *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField     `pulumi:"usernameField"`
 }
 
 // WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionInput is an input type that accepts WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs and WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionOutput values.
@@ -59653,15 +59651,13 @@ type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManaged
 	// Names of the fields in the request payload that contain your customer's primary physical address. See below.
 	AddressFields WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionAddressFieldsPtrInput `pulumi:"addressFields"`
 	// Name of the field in the request payload that contains your customer's email. See below.
-	EmailField WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailFieldPtrInput `pulumi:"emailField"`
-	// Details about your login page password field. See below.
+	EmailField    WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailFieldPtrInput    `pulumi:"emailField"`
 	PasswordField WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldPtrInput `pulumi:"passwordField"`
-	// Payload type for your login endpoint, either JSON or form encoded.
+	// Payload type for inspection, either JSON or FORM_ENCODED.
 	PayloadType pulumi.StringInput `pulumi:"payloadType"`
 	// Names of the fields in the request payload that contain your customer's primary phone number. See below.
 	PhoneNumberFields WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFieldsPtrInput `pulumi:"phoneNumberFields"`
-	// Details about your login page username field. See below.
-	UsernameField WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldPtrInput `pulumi:"usernameField"`
+	UsernameField     WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldPtrInput     `pulumi:"usernameField"`
 }
 
 func (WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs) ElementType() reflect.Type {
@@ -59755,14 +59751,13 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailFieldPtrOutput)
 }
 
-// Details about your login page password field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionOutput) PasswordField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldPtrOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField {
 		return v.PasswordField
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldPtrOutput)
 }
 
-// Payload type for your login endpoint, either JSON or form encoded.
+// Payload type for inspection, either JSON or FORM_ENCODED.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionOutput) PayloadType() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection) string {
 		return v.PayloadType
@@ -59776,7 +59771,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFieldsPtrOutput)
 }
 
-// Details about your login page username field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionOutput) UsernameField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldPtrOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField {
 		return v.UsernameField
@@ -59827,7 +59821,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailFieldPtrOutput)
 }
 
-// Details about your login page password field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPtrOutput) PasswordField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField {
 		if v == nil {
@@ -59837,7 +59830,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordFieldPtrOutput)
 }
 
-// Payload type for your login endpoint, either JSON or form encoded.
+// Payload type for inspection, either JSON or FORM_ENCODED.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPtrOutput) PayloadType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection) *string {
 		if v == nil {
@@ -59857,7 +59850,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFieldsPtrOutput)
 }
 
-// Details about your login page username field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPtrOutput) UsernameField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameFieldPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField {
 		if v == nil {
@@ -61106,11 +61098,11 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson struct {
-	// Strings that indicate a failed login or account creation attempt
+	// Values in the response's JSON that indicate a failed login attempt.
 	FailureValues []string `pulumi:"failureValues"`
 	// Identifier for the value to match against in the JSON.
 	Identifier string `pulumi:"identifier"`
-	// Strings that indicate a successful login or account creation attempt
+	// Values in the response's JSON that indicate a successful login attempt.
 	SuccessValues []string `pulumi:"successValues"`
 }
 
@@ -61126,11 +61118,11 @@ type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManaged
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonArgs struct {
-	// Strings that indicate a failed login or account creation attempt
+	// Values in the response's JSON that indicate a failed login attempt.
 	FailureValues pulumi.StringArrayInput `pulumi:"failureValues"`
 	// Identifier for the value to match against in the JSON.
 	Identifier pulumi.StringInput `pulumi:"identifier"`
-	// Strings that indicate a successful login or account creation attempt
+	// Values in the response's JSON that indicate a successful login attempt.
 	SuccessValues pulumi.StringArrayInput `pulumi:"successValues"`
 }
 
@@ -61211,7 +61203,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonPtrOutput)
 }
 
-// Strings that indicate a failed login or account creation attempt
+// Values in the response's JSON that indicate a failed login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonOutput) FailureValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson) []string {
 		return v.FailureValues
@@ -61225,7 +61217,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(pulumi.StringOutput)
 }
 
-// Strings that indicate a successful login or account creation attempt
+// Values in the response's JSON that indicate a successful login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonOutput) SuccessValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson) []string {
 		return v.SuccessValues
@@ -61256,7 +61248,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonOutput)
 }
 
-// Strings that indicate a failed login or account creation attempt
+// Values in the response's JSON that indicate a failed login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonPtrOutput) FailureValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson) []string {
 		if v == nil {
@@ -61276,7 +61268,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(pulumi.StringPtrOutput)
 }
 
-// Strings that indicate a successful login or account creation attempt
+// Values in the response's JSON that indicate a successful login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonPtrOutput) SuccessValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson) []string {
 		if v == nil {
@@ -62228,11 +62220,9 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection struct {
-	// Details about your login page password field. See below.
 	PasswordField *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField `pulumi:"passwordField"`
-	// Payload type for your login endpoint, either JSON or form encoded.
-	PayloadType string `pulumi:"payloadType"`
-	// Details about your login page username field. See below.
+	// Payload type for inspection, either JSON or FORM_ENCODED.
+	PayloadType   string                                                                                                                    `pulumi:"payloadType"`
 	UsernameField *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField `pulumi:"usernameField"`
 }
 
@@ -62248,11 +62238,9 @@ type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManaged
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionArgs struct {
-	// Details about your login page password field. See below.
 	PasswordField WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldPtrInput `pulumi:"passwordField"`
-	// Payload type for your login endpoint, either JSON or form encoded.
-	PayloadType pulumi.StringInput `pulumi:"payloadType"`
-	// Details about your login page username field. See below.
+	// Payload type for inspection, either JSON or FORM_ENCODED.
+	PayloadType   pulumi.StringInput                                                                                                               `pulumi:"payloadType"`
 	UsernameField WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldPtrInput `pulumi:"usernameField"`
 }
 
@@ -62333,21 +62321,19 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPtrOutput)
 }
 
-// Details about your login page password field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionOutput) PasswordField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldPtrOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField {
 		return v.PasswordField
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldPtrOutput)
 }
 
-// Payload type for your login endpoint, either JSON or form encoded.
+// Payload type for inspection, either JSON or FORM_ENCODED.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionOutput) PayloadType() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection) string {
 		return v.PayloadType
 	}).(pulumi.StringOutput)
 }
 
-// Details about your login page username field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionOutput) UsernameField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldPtrOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField {
 		return v.UsernameField
@@ -62378,7 +62364,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionOutput)
 }
 
-// Details about your login page password field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPtrOutput) PasswordField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField {
 		if v == nil {
@@ -62388,7 +62373,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldPtrOutput)
 }
 
-// Payload type for your login endpoint, either JSON or form encoded.
+// Payload type for inspection, either JSON or FORM_ENCODED.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPtrOutput) PayloadType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection) *string {
 		if v == nil {
@@ -62398,7 +62383,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(pulumi.StringPtrOutput)
 }
 
-// Details about your login page username field. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPtrOutput) UsernameField() WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection) *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField {
 		if v == nil {
@@ -63230,11 +63214,11 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson struct {
-	// Strings that indicate a failed login or account creation attempt
+	// Values in the response's JSON that indicate a failed login attempt.
 	FailureValues []string `pulumi:"failureValues"`
 	// Identifier for the value to match against in the JSON.
 	Identifier string `pulumi:"identifier"`
-	// Strings that indicate a successful login or account creation attempt
+	// Values in the response's JSON that indicate a successful login attempt.
 	SuccessValues []string `pulumi:"successValues"`
 }
 
@@ -63250,11 +63234,11 @@ type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManaged
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJsonArgs struct {
-	// Strings that indicate a failed login or account creation attempt
+	// Values in the response's JSON that indicate a failed login attempt.
 	FailureValues pulumi.StringArrayInput `pulumi:"failureValues"`
 	// Identifier for the value to match against in the JSON.
 	Identifier pulumi.StringInput `pulumi:"identifier"`
-	// Strings that indicate a successful login or account creation attempt
+	// Values in the response's JSON that indicate a successful login attempt.
 	SuccessValues pulumi.StringArrayInput `pulumi:"successValues"`
 }
 
@@ -63335,7 +63319,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJsonPtrOutput)
 }
 
-// Strings that indicate a failed login or account creation attempt
+// Values in the response's JSON that indicate a failed login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJsonOutput) FailureValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson) []string {
 		return v.FailureValues
@@ -63349,7 +63333,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(pulumi.StringOutput)
 }
 
-// Strings that indicate a successful login or account creation attempt
+// Values in the response's JSON that indicate a successful login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJsonOutput) SuccessValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson) []string {
 		return v.SuccessValues
@@ -63380,7 +63364,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJsonOutput)
 }
 
-// Strings that indicate a failed login or account creation attempt
+// Values in the response's JSON that indicate a failed login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJsonPtrOutput) FailureValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson) []string {
 		if v == nil {
@@ -63400,7 +63384,7 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsMana
 	}).(pulumi.StringPtrOutput)
 }
 
-// Strings that indicate a successful login or account creation attempt
+// Values in the response's JSON that indicate a successful login attempt.
 func (o WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJsonPtrOutput) SuccessValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson) []string {
 		if v == nil {
@@ -65268,7 +65252,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseC
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge struct {
-	// Custom handling for challenge requests. See below.
 	CustomRequestHandling *WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling `pulumi:"customRequestHandling"`
 }
 
@@ -65284,7 +65267,6 @@ type WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChal
 }
 
 type WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeArgs struct {
-	// Custom handling for challenge requests. See below.
 	CustomRequestHandling WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandlingPtrInput `pulumi:"customRequestHandling"`
 }
 
@@ -65365,7 +65347,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseC
 	}).(WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengePtrOutput)
 }
 
-// Custom handling for challenge requests. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeOutput) CustomRequestHandling() WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandlingPtrOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge) *WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling {
 		return v.CustomRequestHandling
@@ -65396,7 +65377,6 @@ func (o WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseC
 	}).(WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeOutput)
 }
 
-// Custom handling for challenge requests. See below.
 func (o WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengePtrOutput) CustomRequestHandling() WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandlingPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge) *WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling {
 		if v == nil {
@@ -67739,7 +67719,6 @@ func (o WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUs
 }
 
 type WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallenge struct {
-	// Custom handling for challenge requests. See below.
 	CustomRequestHandling *WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandling `pulumi:"customRequestHandling"`
 }
 
@@ -67755,7 +67734,6 @@ type WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseCh
 }
 
 type WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeArgs struct {
-	// Custom handling for challenge requests. See below.
 	CustomRequestHandling WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandlingPtrInput `pulumi:"customRequestHandling"`
 }
 
@@ -67836,7 +67814,6 @@ func (o WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUs
 	}).(WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengePtrOutput)
 }
 
-// Custom handling for challenge requests. See below.
 func (o WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeOutput) CustomRequestHandling() WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandlingPtrOutput {
 	return o.ApplyT(func(v WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallenge) *WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandling {
 		return v.CustomRequestHandling
@@ -67867,7 +67844,6 @@ func (o WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUs
 	}).(WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeOutput)
 }
 
-// Custom handling for challenge requests. See below.
 func (o WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengePtrOutput) CustomRequestHandling() WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandlingPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallenge) *WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandling {
 		if v == nil {

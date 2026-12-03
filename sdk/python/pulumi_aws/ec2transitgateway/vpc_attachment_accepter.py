@@ -360,6 +360,8 @@ class VpcAttachmentAccepter(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         ```python
         import pulumi
         import pulumi_aws as aws
@@ -368,6 +370,56 @@ class VpcAttachmentAccepter(pulumi.CustomResource):
             transit_gateway_attachment_id=example_aws_ec2_transit_gateway_vpc_attachment["id"],
             tags={
                 "Name": "Example cross-account attachment",
+            })
+        ```
+
+        ### Cross-Account Usage
+
+        This example creates a Transit Gateway in one AWS account (the accepter), shares it with a second AWS account (the VPC owner) using Resource Access Manager (RAM), attaches a VPC in the second account to the Transit Gateway, and accepts the attachment in the first account.
+
+        > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). For accounts outside the Organization, set `allow_external_principals = true` on the `ram.ResourceShare`, accept the RAM invitation in the VPC owner's account with the `ram.ResourceShareAccepter` resource, and add the accepter to the attachment's `depends_on`.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        vpc_owner = aws.get_caller_identity()
+        available = aws.get_availability_zones(state="available")
+        # Accepter's side: create and share the Transit Gateway.
+        example = aws.ec2transitgateway.TransitGateway("example", tags={
+            "Name": "example",
+        })
+        example_resource_share = aws.ram.ResourceShare("example", name="example")
+        example_resource_association = aws.ram.ResourceAssociation("example",
+            resource_arn=example.arn,
+            resource_share_arn=example_resource_share.arn)
+        example_principal_association = aws.ram.PrincipalAssociation("example",
+            principal=vpc_owner.account_id,
+            resource_share_arn=example_resource_share.arn)
+        # VPC owner's side: create the VPC and the attachment.
+        example_vpc = aws.ec2.Vpc("example", cidr_block="10.0.0.0/16")
+        example_subnet = aws.ec2.Subnet("example",
+            availability_zone=available.names[0],
+            cidr_block="10.0.0.0/24",
+            vpc_id=example_vpc.id)
+        example_vpc_attachment = aws.ec2transitgateway.VpcAttachment("example",
+            subnet_ids=[example_subnet.id],
+            transit_gateway_id=example.id,
+            vpc_id=example_vpc.id,
+            tags={
+                "Name": "example",
+                "Side": "Creator",
+            },
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_principal_association,
+                    example_resource_association,
+                ]))
+        # Accepter's side: accept the attachment.
+        example_vpc_attachment_accepter = aws.ec2transitgateway.VpcAttachmentAccepter("example",
+            transit_gateway_attachment_id=example_vpc_attachment.id,
+            tags={
+                "Name": "example",
+                "Side": "Accepter",
             })
         ```
 
@@ -405,6 +457,8 @@ class VpcAttachmentAccepter(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         ```python
         import pulumi
         import pulumi_aws as aws
@@ -413,6 +467,56 @@ class VpcAttachmentAccepter(pulumi.CustomResource):
             transit_gateway_attachment_id=example_aws_ec2_transit_gateway_vpc_attachment["id"],
             tags={
                 "Name": "Example cross-account attachment",
+            })
+        ```
+
+        ### Cross-Account Usage
+
+        This example creates a Transit Gateway in one AWS account (the accepter), shares it with a second AWS account (the VPC owner) using Resource Access Manager (RAM), attaches a VPC in the second account to the Transit Gateway, and accepts the attachment in the first account.
+
+        > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). For accounts outside the Organization, set `allow_external_principals = true` on the `ram.ResourceShare`, accept the RAM invitation in the VPC owner's account with the `ram.ResourceShareAccepter` resource, and add the accepter to the attachment's `depends_on`.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        vpc_owner = aws.get_caller_identity()
+        available = aws.get_availability_zones(state="available")
+        # Accepter's side: create and share the Transit Gateway.
+        example = aws.ec2transitgateway.TransitGateway("example", tags={
+            "Name": "example",
+        })
+        example_resource_share = aws.ram.ResourceShare("example", name="example")
+        example_resource_association = aws.ram.ResourceAssociation("example",
+            resource_arn=example.arn,
+            resource_share_arn=example_resource_share.arn)
+        example_principal_association = aws.ram.PrincipalAssociation("example",
+            principal=vpc_owner.account_id,
+            resource_share_arn=example_resource_share.arn)
+        # VPC owner's side: create the VPC and the attachment.
+        example_vpc = aws.ec2.Vpc("example", cidr_block="10.0.0.0/16")
+        example_subnet = aws.ec2.Subnet("example",
+            availability_zone=available.names[0],
+            cidr_block="10.0.0.0/24",
+            vpc_id=example_vpc.id)
+        example_vpc_attachment = aws.ec2transitgateway.VpcAttachment("example",
+            subnet_ids=[example_subnet.id],
+            transit_gateway_id=example.id,
+            vpc_id=example_vpc.id,
+            tags={
+                "Name": "example",
+                "Side": "Creator",
+            },
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_principal_association,
+                    example_resource_association,
+                ]))
+        # Accepter's side: accept the attachment.
+        example_vpc_attachment_accepter = aws.ec2transitgateway.VpcAttachmentAccepter("example",
+            transit_gateway_attachment_id=example_vpc_attachment.id,
+            tags={
+                "Name": "example",
+                "Side": "Accepter",
             })
         ```
 

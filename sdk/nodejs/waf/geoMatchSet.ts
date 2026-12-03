@@ -79,15 +79,15 @@ export class GeoMatchSet extends pulumi.CustomResource {
     }
 
     /**
-     * ARN
+     * ARN.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      */
     declare public readonly geoMatchConstraints: pulumi.Output<outputs.waf.GeoMatchSetGeoMatchConstraint[] | undefined>;
     /**
-     * The name or description of the GeoMatchSet.
+     * Name or description of the GeoMatchSet.
      */
     declare public readonly name: pulumi.Output<string>;
 
@@ -123,15 +123,15 @@ export class GeoMatchSet extends pulumi.CustomResource {
  */
 export interface GeoMatchSetState {
     /**
-     * ARN
+     * ARN.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      */
     geoMatchConstraints?: pulumi.Input<pulumi.Input<inputs.waf.GeoMatchSetGeoMatchConstraint>[] | undefined>;
     /**
-     * The name or description of the GeoMatchSet.
+     * Name or description of the GeoMatchSet.
      */
     name?: pulumi.Input<string | undefined>;
 }
@@ -141,11 +141,11 @@ export interface GeoMatchSetState {
  */
 export interface GeoMatchSetArgs {
     /**
-     * The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      */
     geoMatchConstraints?: pulumi.Input<pulumi.Input<inputs.waf.GeoMatchSetGeoMatchConstraint>[] | undefined>;
     /**
-     * The name or description of the GeoMatchSet.
+     * Name or description of the GeoMatchSet.
      */
     name?: pulumi.Input<string | undefined>;
 }

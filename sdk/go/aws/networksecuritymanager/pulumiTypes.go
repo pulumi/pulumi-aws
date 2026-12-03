@@ -1129,7 +1129,9 @@ func (o DeploymentConfigurationPtrOutput) EnableCrossAccountVisibility() pulumi.
 }
 
 type PolicyConfiguration struct {
-	// Whether to automatically remediate noncompliant resources.
+	// Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+	IgwFirewallConfig *PolicyConfigurationIgwFirewallConfig `pulumi:"igwFirewallConfig"`
+	// Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
 	RemediationEnabled bool `pulumi:"remediationEnabled"`
 	// Whether to automatically remove the resources the service created when they are no longer needed. The service currently only accepts `true`.
 	ResourcesCleanUp bool `pulumi:"resourcesCleanUp"`
@@ -1149,7 +1151,9 @@ type PolicyConfigurationInput interface {
 }
 
 type PolicyConfigurationArgs struct {
-	// Whether to automatically remediate noncompliant resources.
+	// Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+	IgwFirewallConfig PolicyConfigurationIgwFirewallConfigPtrInput `pulumi:"igwFirewallConfig"`
+	// Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
 	RemediationEnabled pulumi.BoolInput `pulumi:"remediationEnabled"`
 	// Whether to automatically remove the resources the service created when they are no longer needed. The service currently only accepts `true`.
 	ResourcesCleanUp pulumi.BoolInput `pulumi:"resourcesCleanUp"`
@@ -1234,7 +1238,12 @@ func (o PolicyConfigurationOutput) ToPolicyConfigurationPtrOutputWithContext(ctx
 	}).(PolicyConfigurationPtrOutput)
 }
 
-// Whether to automatically remediate noncompliant resources.
+// Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+func (o PolicyConfigurationOutput) IgwFirewallConfig() PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return o.ApplyT(func(v PolicyConfiguration) *PolicyConfigurationIgwFirewallConfig { return v.IgwFirewallConfig }).(PolicyConfigurationIgwFirewallConfigPtrOutput)
+}
+
+// Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
 func (o PolicyConfigurationOutput) RemediationEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v PolicyConfiguration) bool { return v.RemediationEnabled }).(pulumi.BoolOutput)
 }
@@ -1273,7 +1282,17 @@ func (o PolicyConfigurationPtrOutput) Elem() PolicyConfigurationOutput {
 	}).(PolicyConfigurationOutput)
 }
 
-// Whether to automatically remediate noncompliant resources.
+// Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+func (o PolicyConfigurationPtrOutput) IgwFirewallConfig() PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return o.ApplyT(func(v *PolicyConfiguration) *PolicyConfigurationIgwFirewallConfig {
+		if v == nil {
+			return nil
+		}
+		return v.IgwFirewallConfig
+	}).(PolicyConfigurationIgwFirewallConfigPtrOutput)
+}
+
+// Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
 func (o PolicyConfigurationPtrOutput) RemediationEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PolicyConfiguration) *bool {
 		if v == nil {
@@ -1301,6 +1320,272 @@ func (o PolicyConfigurationPtrOutput) WafConfig() PolicyConfigurationWafConfigPt
 		}
 		return v.WafConfig
 	}).(PolicyConfigurationWafConfigPtrOutput)
+}
+
+type PolicyConfigurationIgwFirewallConfig struct {
+	// Default internet connectivity for subnets in scope, unless a `subnetConnectivityOverride` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+	DefaultSubnetConnectivity string `pulumi:"defaultSubnetConnectivity"`
+	// Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnetConnectivityOverride` below.
+	SubnetConnectivityOverrides []PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride `pulumi:"subnetConnectivityOverrides"`
+}
+
+// PolicyConfigurationIgwFirewallConfigInput is an input type that accepts PolicyConfigurationIgwFirewallConfigArgs and PolicyConfigurationIgwFirewallConfigOutput values.
+// You can construct a concrete instance of `PolicyConfigurationIgwFirewallConfigInput` via:
+//
+//	PolicyConfigurationIgwFirewallConfigArgs{...}
+type PolicyConfigurationIgwFirewallConfigInput interface {
+	pulumi.Input
+
+	ToPolicyConfigurationIgwFirewallConfigOutput() PolicyConfigurationIgwFirewallConfigOutput
+	ToPolicyConfigurationIgwFirewallConfigOutputWithContext(context.Context) PolicyConfigurationIgwFirewallConfigOutput
+}
+
+type PolicyConfigurationIgwFirewallConfigArgs struct {
+	// Default internet connectivity for subnets in scope, unless a `subnetConnectivityOverride` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+	DefaultSubnetConnectivity pulumi.StringInput `pulumi:"defaultSubnetConnectivity"`
+	// Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnetConnectivityOverride` below.
+	SubnetConnectivityOverrides PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayInput `pulumi:"subnetConnectivityOverrides"`
+}
+
+func (PolicyConfigurationIgwFirewallConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyConfigurationIgwFirewallConfig)(nil)).Elem()
+}
+
+func (i PolicyConfigurationIgwFirewallConfigArgs) ToPolicyConfigurationIgwFirewallConfigOutput() PolicyConfigurationIgwFirewallConfigOutput {
+	return i.ToPolicyConfigurationIgwFirewallConfigOutputWithContext(context.Background())
+}
+
+func (i PolicyConfigurationIgwFirewallConfigArgs) ToPolicyConfigurationIgwFirewallConfigOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyConfigurationIgwFirewallConfigOutput)
+}
+
+func (i PolicyConfigurationIgwFirewallConfigArgs) ToPolicyConfigurationIgwFirewallConfigPtrOutput() PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return i.ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(context.Background())
+}
+
+func (i PolicyConfigurationIgwFirewallConfigArgs) ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyConfigurationIgwFirewallConfigOutput).ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(ctx)
+}
+
+// PolicyConfigurationIgwFirewallConfigPtrInput is an input type that accepts PolicyConfigurationIgwFirewallConfigArgs, PolicyConfigurationIgwFirewallConfigPtr and PolicyConfigurationIgwFirewallConfigPtrOutput values.
+// You can construct a concrete instance of `PolicyConfigurationIgwFirewallConfigPtrInput` via:
+//
+//	        PolicyConfigurationIgwFirewallConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type PolicyConfigurationIgwFirewallConfigPtrInput interface {
+	pulumi.Input
+
+	ToPolicyConfigurationIgwFirewallConfigPtrOutput() PolicyConfigurationIgwFirewallConfigPtrOutput
+	ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(context.Context) PolicyConfigurationIgwFirewallConfigPtrOutput
+}
+
+type policyConfigurationIgwFirewallConfigPtrType PolicyConfigurationIgwFirewallConfigArgs
+
+func PolicyConfigurationIgwFirewallConfigPtr(v *PolicyConfigurationIgwFirewallConfigArgs) PolicyConfigurationIgwFirewallConfigPtrInput {
+	return (*policyConfigurationIgwFirewallConfigPtrType)(v)
+}
+
+func (*policyConfigurationIgwFirewallConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyConfigurationIgwFirewallConfig)(nil)).Elem()
+}
+
+func (i *policyConfigurationIgwFirewallConfigPtrType) ToPolicyConfigurationIgwFirewallConfigPtrOutput() PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return i.ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *policyConfigurationIgwFirewallConfigPtrType) ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyConfigurationIgwFirewallConfigPtrOutput)
+}
+
+type PolicyConfigurationIgwFirewallConfigOutput struct{ *pulumi.OutputState }
+
+func (PolicyConfigurationIgwFirewallConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyConfigurationIgwFirewallConfig)(nil)).Elem()
+}
+
+func (o PolicyConfigurationIgwFirewallConfigOutput) ToPolicyConfigurationIgwFirewallConfigOutput() PolicyConfigurationIgwFirewallConfigOutput {
+	return o
+}
+
+func (o PolicyConfigurationIgwFirewallConfigOutput) ToPolicyConfigurationIgwFirewallConfigOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigOutput {
+	return o
+}
+
+func (o PolicyConfigurationIgwFirewallConfigOutput) ToPolicyConfigurationIgwFirewallConfigPtrOutput() PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return o.ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(context.Background())
+}
+
+func (o PolicyConfigurationIgwFirewallConfigOutput) ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PolicyConfigurationIgwFirewallConfig) *PolicyConfigurationIgwFirewallConfig {
+		return &v
+	}).(PolicyConfigurationIgwFirewallConfigPtrOutput)
+}
+
+// Default internet connectivity for subnets in scope, unless a `subnetConnectivityOverride` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+func (o PolicyConfigurationIgwFirewallConfigOutput) DefaultSubnetConnectivity() pulumi.StringOutput {
+	return o.ApplyT(func(v PolicyConfigurationIgwFirewallConfig) string { return v.DefaultSubnetConnectivity }).(pulumi.StringOutput)
+}
+
+// Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnetConnectivityOverride` below.
+func (o PolicyConfigurationIgwFirewallConfigOutput) SubnetConnectivityOverrides() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput {
+	return o.ApplyT(func(v PolicyConfigurationIgwFirewallConfig) []PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride {
+		return v.SubnetConnectivityOverrides
+	}).(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput)
+}
+
+type PolicyConfigurationIgwFirewallConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (PolicyConfigurationIgwFirewallConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyConfigurationIgwFirewallConfig)(nil)).Elem()
+}
+
+func (o PolicyConfigurationIgwFirewallConfigPtrOutput) ToPolicyConfigurationIgwFirewallConfigPtrOutput() PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return o
+}
+
+func (o PolicyConfigurationIgwFirewallConfigPtrOutput) ToPolicyConfigurationIgwFirewallConfigPtrOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigPtrOutput {
+	return o
+}
+
+func (o PolicyConfigurationIgwFirewallConfigPtrOutput) Elem() PolicyConfigurationIgwFirewallConfigOutput {
+	return o.ApplyT(func(v *PolicyConfigurationIgwFirewallConfig) PolicyConfigurationIgwFirewallConfig {
+		if v != nil {
+			return *v
+		}
+		var ret PolicyConfigurationIgwFirewallConfig
+		return ret
+	}).(PolicyConfigurationIgwFirewallConfigOutput)
+}
+
+// Default internet connectivity for subnets in scope, unless a `subnetConnectivityOverride` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+func (o PolicyConfigurationIgwFirewallConfigPtrOutput) DefaultSubnetConnectivity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyConfigurationIgwFirewallConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DefaultSubnetConnectivity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnetConnectivityOverride` below.
+func (o PolicyConfigurationIgwFirewallConfigPtrOutput) SubnetConnectivityOverrides() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput {
+	return o.ApplyT(func(v *PolicyConfigurationIgwFirewallConfig) []PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetConnectivityOverrides
+	}).(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput)
+}
+
+type PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride struct {
+	// Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+	ConnectivityType string `pulumi:"connectivityType"`
+	// List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specializedScopeType` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+	ScopeArns []string `pulumi:"scopeArns"`
+}
+
+// PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideInput is an input type that accepts PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs and PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput values.
+// You can construct a concrete instance of `PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideInput` via:
+//
+//	PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs{...}
+type PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideInput interface {
+	pulumi.Input
+
+	ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput
+	ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutputWithContext(context.Context) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput
+}
+
+type PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs struct {
+	// Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+	ConnectivityType pulumi.StringInput `pulumi:"connectivityType"`
+	// List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specializedScopeType` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+	ScopeArns pulumi.StringArrayInput `pulumi:"scopeArns"`
+}
+
+func (PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride)(nil)).Elem()
+}
+
+func (i PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput {
+	return i.ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutputWithContext(context.Background())
+}
+
+func (i PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput)
+}
+
+// PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayInput is an input type that accepts PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray and PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput values.
+// You can construct a concrete instance of `PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayInput` via:
+//
+//	PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray{ PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs{...} }
+type PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayInput interface {
+	pulumi.Input
+
+	ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput
+	ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutputWithContext(context.Context) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput
+}
+
+type PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray []PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideInput
+
+func (PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride)(nil)).Elem()
+}
+
+func (i PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput {
+	return i.ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutputWithContext(context.Background())
+}
+
+func (i PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput)
+}
+
+type PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput struct{ *pulumi.OutputState }
+
+func (PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride)(nil)).Elem()
+}
+
+func (o PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput {
+	return o
+}
+
+func (o PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput {
+	return o
+}
+
+// Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+func (o PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput) ConnectivityType() pulumi.StringOutput {
+	return o.ApplyT(func(v PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride) string {
+		return v.ConnectivityType
+	}).(pulumi.StringOutput)
+}
+
+// List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specializedScopeType` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+func (o PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput) ScopeArns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride) []string { return v.ScopeArns }).(pulumi.StringArrayOutput)
+}
+
+type PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput struct{ *pulumi.OutputState }
+
+func (PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride)(nil)).Elem()
+}
+
+func (o PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput() PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput {
+	return o
+}
+
+func (o PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput) ToPolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutputWithContext(ctx context.Context) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput {
+	return o
+}
+
+func (o PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput) Index(i pulumi.IntInput) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride {
+		return vs[0].([]PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride)[vs[1].(int)]
+	}).(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput)
 }
 
 type PolicyConfigurationWafConfig struct {
@@ -2219,7 +2504,7 @@ type ScopeScopeConfigurationResourceScope struct {
 	Include *ScopeScopeConfigurationResourceScopeInclude `pulumi:"include"`
 	// Set to `true` to include all resources of the type.
 	IncludeAll *bool `pulumi:"includeAll"`
-	// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+	// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
 	ResourceType string `pulumi:"resourceType"`
 }
 
@@ -2241,7 +2526,7 @@ type ScopeScopeConfigurationResourceScopeArgs struct {
 	Include ScopeScopeConfigurationResourceScopeIncludePtrInput `pulumi:"include"`
 	// Set to `true` to include all resources of the type.
 	IncludeAll pulumi.BoolPtrInput `pulumi:"includeAll"`
-	// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+	// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
 }
 
@@ -2315,7 +2600,7 @@ func (o ScopeScopeConfigurationResourceScopeOutput) IncludeAll() pulumi.BoolPtrO
 	return o.ApplyT(func(v ScopeScopeConfigurationResourceScope) *bool { return v.IncludeAll }).(pulumi.BoolPtrOutput)
 }
 
-// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+// Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
 func (o ScopeScopeConfigurationResourceScopeOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v ScopeScopeConfigurationResourceScope) string { return v.ResourceType }).(pulumi.StringOutput)
 }
@@ -5409,6 +5694,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentConfigurationPtrInput)(nil)).Elem(), DeploymentConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationInput)(nil)).Elem(), PolicyConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationPtrInput)(nil)).Elem(), PolicyConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationIgwFirewallConfigInput)(nil)).Elem(), PolicyConfigurationIgwFirewallConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationIgwFirewallConfigPtrInput)(nil)).Elem(), PolicyConfigurationIgwFirewallConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideInput)(nil)).Elem(), PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayInput)(nil)).Elem(), PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationWafConfigInput)(nil)).Elem(), PolicyConfigurationWafConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyConfigurationWafConfigPtrInput)(nil)).Elem(), PolicyConfigurationWafConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyTemplateOrRuleInput)(nil)).Elem(), PolicyTemplateOrRuleArgs{})
@@ -5479,6 +5768,10 @@ func init() {
 	pulumi.RegisterOutputType(DeploymentConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(PolicyConfigurationOutput{})
 	pulumi.RegisterOutputType(PolicyConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(PolicyConfigurationIgwFirewallConfigOutput{})
+	pulumi.RegisterOutputType(PolicyConfigurationIgwFirewallConfigPtrOutput{})
+	pulumi.RegisterOutputType(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideOutput{})
+	pulumi.RegisterOutputType(PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArrayOutput{})
 	pulumi.RegisterOutputType(PolicyConfigurationWafConfigOutput{})
 	pulumi.RegisterOutputType(PolicyConfigurationWafConfigPtrOutput{})
 	pulumi.RegisterOutputType(PolicyTemplateOrRuleOutput{})

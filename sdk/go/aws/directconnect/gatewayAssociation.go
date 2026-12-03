@@ -161,6 +161,71 @@ import (
 //
 // ```
 //
+// ### Cross-Account VPN Gateway Association
+//
+// This example creates a VPN Gateway in one AWS account (the proposer), creates a Direct Connect Gateway in a second AWS account (the accepter), proposes the association from the first account with an `directconnect.GatewayAssociationProposal` resource, and accepts the proposal in the second account.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/directconnect"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			proposer, err := aws.GetCallerIdentity(ctx, &aws.GetCallerIdentityArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Proposer's side: create the VPN Gateway and propose the association.
+//			example, err := ec2.NewVpc(ctx, "example", &ec2.VpcArgs{
+//				CidrBlock: pulumi.String("10.255.255.0/28"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleVpnGateway, err := ec2.NewVpnGateway(ctx, "example", &ec2.VpnGatewayArgs{
+//				VpcId: example.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: create the Direct Connect Gateway and accept the proposal.
+//			exampleGateway, err := directconnect.NewGateway(ctx, "example", &directconnect.GatewayArgs{
+//				Name:          pulumi.String("example"),
+//				AmazonSideAsn: pulumi.String("64512"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleGatewayAssociationProposal, err := directconnect.NewGatewayAssociationProposal(ctx, "example", &directconnect.GatewayAssociationProposalArgs{
+//				DxGatewayId:             exampleGateway.ID(),
+//				DxGatewayOwnerAccountId: exampleGateway.OwnerAccountId,
+//				AssociatedGatewayId:     exampleVpnGateway.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = directconnect.NewGatewayAssociation(ctx, "example", &directconnect.GatewayAssociationArgs{
+//				ProposalId:                      exampleGatewayAssociationProposal.ID(),
+//				DxGatewayId:                     exampleGateway.ID(),
+//				AssociatedGatewayOwnerAccountId: pulumi.String(proposer.AccountId),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Using `pulumi import`, import Direct Connect gateway associations using `dxGatewayId` together with `associatedGatewayId`. For example:

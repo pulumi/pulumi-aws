@@ -40,12 +40,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new Workflow("example", WorkflowArgs.builder()
  *             .name("example")
  *             .version("1.0.0")
@@ -64,24 +64,24 @@ import javax.annotation.Nullable;
  *     action: LaunchInstance
  *     onFailure: Abort
  *     inputs:
- *       waitFor: }&#92;{@code "ssmAgent}&#92;{@code "
+ *       waitFor: \"ssmAgent\"
  * 
  *   - name: TerminateTestInstance
  *     action: TerminateInstance
  *     onFailure: Continue
  *     inputs:
- *       instanceId.$: }&#92;{@code "$.stepOutputs.LaunchTestInstance.instanceId}&#92;{@code "
+ *       instanceId.$: \"$.stepOutputs.LaunchTestInstance.instanceId\"
  * 
  *   - name: WaitForActionAtEnd
  *     action: WaitForAction
  *     if:
  *       booleanEquals: true
- *       value: }&#92;{@code "$.parameters.waitForActionAtEnd}&#92;{@code "
+ *       value: \"$.parameters.waitForActionAtEnd\"
  *             """)
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery {
     /**
-     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     private @Nullable AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata authorizationServerMetadata;
@@ -25,7 +25,7 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOa
 
     private AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery() {}
     /**
-     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     public Optional<AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata> authorizationServerMetadata() {

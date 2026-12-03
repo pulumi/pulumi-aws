@@ -41,6 +41,53 @@ import (
 //
 // ```
 //
+// ### With Recording Configuration
+//
+// This example records broadcasts from the channel to an S3 bucket. To start streaming, configure streaming software with the channel's `ingestEndpoint` and the stream key from the `ivs.getStreamKey` data source.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ivs"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/s3"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := s3.NewBucket(ctx, "example", &s3.BucketArgs{
+//				BucketPrefix: pulumi.String("example-ivs-recordings-"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleRecordingConfiguration, err := ivs.NewRecordingConfiguration(ctx, "example", &ivs.RecordingConfigurationArgs{
+//				DestinationConfiguration: &ivs.RecordingConfigurationDestinationConfigurationArgs{
+//					S3: &ivs.RecordingConfigurationDestinationConfigurationS3Args{
+//						BucketName: example.ID(),
+//					},
+//				},
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ivs.NewChannel(ctx, "example", &ivs.ChannelArgs{
+//				Name:                      pulumi.String("example"),
+//				RecordingConfigurationArn: exampleRecordingConfiguration.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // ### Identity Schema

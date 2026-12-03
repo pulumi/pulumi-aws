@@ -87,7 +87,7 @@ namespace Pulumi.Aws.DirectoryServiceData
         /// <summary>
         /// Region where the group is managed. Defaults to the provider region.
         /// 
-        /// Changes to `GroupScope` and `GroupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+        /// &gt; **Note:** Changes to `GroupScope` and `GroupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
         /// </summary>
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.Aws.DirectoryServiceData
         /// <summary>
         /// Region where the group is managed. Defaults to the provider region.
         /// 
-        /// Changes to `GroupScope` and `GroupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+        /// &gt; **Note:** Changes to `GroupScope` and `GroupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
@@ -221,7 +221,7 @@ namespace Pulumi.Aws.DirectoryServiceData
         /// <summary>
         /// Region where the group is managed. Defaults to the provider region.
         /// 
-        /// Changes to `GroupScope` and `GroupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+        /// &gt; **Note:** Changes to `GroupScope` and `GroupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }

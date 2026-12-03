@@ -48,14 +48,14 @@ public final class GetDirectoryArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A map of tags assigned to the WorkSpaces directory.
+     * Map of tags assigned to the WorkSpaces directory.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags assigned to the WorkSpaces directory.
+     * @return Map of tags assigned to the WorkSpaces directory.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -131,7 +131,7 @@ public final class GetDirectoryArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces directory.
+         * @param tags Map of tags assigned to the WorkSpaces directory.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class GetDirectoryArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces directory.
+         * @param tags Map of tags assigned to the WorkSpaces directory.
          * 
          * @return builder
          * 

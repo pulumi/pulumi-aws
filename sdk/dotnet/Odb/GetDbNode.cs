@@ -180,9 +180,6 @@ namespace Pulumi.Aws.Odb
         /// OCID of the backup VNIC.
         /// </summary>
         public readonly string BackupVnicId;
-        /// <summary>
-        /// ID of the cloud VM cluster.
-        /// </summary>
         public readonly string CloudVmClusterId;
         /// <summary>
         /// Number of CPU cores enabled on the DB node.

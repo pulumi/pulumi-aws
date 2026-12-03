@@ -28,7 +28,7 @@ class GetVpcResult:
     """
     A collection of values returned by getVpc.
     """
-    def __init__(__self__, arn=None, cidr_block=None, cidr_block_associations=None, default=None, dhcp_options_id=None, enable_dns_hostnames=None, enable_dns_support=None, enable_network_address_usage_metrics=None, filters=None, id=None, instance_tenancy=None, ipv6_association_id=None, ipv6_cidr_block=None, ipv6_cidr_block_associations=None, main_route_table_id=None, owner_id=None, region=None, state=None, tags=None):
+    def __init__(__self__, arn=None, cidr_block=None, cidr_block_associations=None, default=None, dhcp_options_id=None, enable_dns_hostnames=None, enable_dns_support=None, enable_network_address_usage_metrics=None, filters=None, id=None, instance_tenancy=None, ipv6_association_id=None, ipv6_cidr_block=None, ipv6_cidr_block_associations=None, main_route_table_id=None, network_firewall_associations=None, owner_id=None, region=None, state=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -74,6 +74,9 @@ class GetVpcResult:
         if main_route_table_id and not isinstance(main_route_table_id, str):
             raise TypeError("Expected argument 'main_route_table_id' to be a str")
         pulumi.set(__self__, "main_route_table_id", main_route_table_id)
+        if network_firewall_associations and not isinstance(network_firewall_associations, list):
+            raise TypeError("Expected argument 'network_firewall_associations' to be a list")
+        pulumi.set(__self__, "network_firewall_associations", network_firewall_associations)
         if owner_id and not isinstance(owner_id, str):
             raise TypeError("Expected argument 'owner_id' to be a str")
         pulumi.set(__self__, "owner_id", owner_id)
@@ -198,6 +201,14 @@ class GetVpcResult:
         return pulumi.get(self, "main_route_table_id")
 
     @_builtins.property
+    @pulumi.getter(name="networkFirewallAssociations")
+    def network_firewall_associations(self) -> Sequence['outputs.GetVpcNetworkFirewallAssociationResult']:
+        """
+        Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
+        """
+        return pulumi.get(self, "network_firewall_associations")
+
+    @_builtins.property
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
         """
@@ -245,6 +256,7 @@ class AwaitableGetVpcResult(GetVpcResult):
             ipv6_cidr_block=self.ipv6_cidr_block,
             ipv6_cidr_block_associations=self.ipv6_cidr_block_associations,
             main_route_table_id=self.main_route_table_id,
+            network_firewall_associations=self.network_firewall_associations,
             owner_id=self.owner_id,
             region=self.region,
             state=self.state,
@@ -327,6 +339,7 @@ def get_vpc(cidr_block: Optional[_builtins.str] = None,
         ipv6_cidr_block=pulumi.get(__ret__, 'ipv6_cidr_block'),
         ipv6_cidr_block_associations=pulumi.get(__ret__, 'ipv6_cidr_block_associations'),
         main_route_table_id=pulumi.get(__ret__, 'main_route_table_id'),
+        network_firewall_associations=pulumi.get(__ret__, 'network_firewall_associations'),
         owner_id=pulumi.get(__ret__, 'owner_id'),
         region=pulumi.get(__ret__, 'region'),
         state=pulumi.get(__ret__, 'state'),
@@ -406,6 +419,7 @@ def get_vpc_output(cidr_block: pulumi.Input[Optional[Optional[_builtins.str]]] =
         ipv6_cidr_block=pulumi.get(__response__, 'ipv6_cidr_block'),
         ipv6_cidr_block_associations=pulumi.get(__response__, 'ipv6_cidr_block_associations'),
         main_route_table_id=pulumi.get(__response__, 'main_route_table_id'),
+        network_firewall_associations=pulumi.get(__response__, 'network_firewall_associations'),
         owner_id=pulumi.get(__response__, 'owner_id'),
         region=pulumi.get(__response__, 'region'),
         state=pulumi.get(__response__, 'state'),

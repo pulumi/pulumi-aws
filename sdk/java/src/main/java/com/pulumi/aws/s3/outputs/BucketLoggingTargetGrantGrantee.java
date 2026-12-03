@@ -13,10 +13,11 @@ import javax.annotation.Nullable;
 @CustomType
 public final class BucketLoggingTargetGrantGrantee {
     /**
-     * @deprecated display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.
+     * @deprecated
+     * display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.
      * 
      */
-    @Deprecated
+    @Deprecated /* display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version. */
     private @Nullable String displayName;
     /**
      * @return Email address of the grantee. See [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region) for supported AWS regions where this argument can be specified.
@@ -41,10 +42,11 @@ public final class BucketLoggingTargetGrantGrantee {
 
     private BucketLoggingTargetGrantGrantee() {}
     /**
-     * @deprecated display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.
+     * @deprecated
+     * display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.
      * 
      */
-    @Deprecated
+    @Deprecated /* display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version. */
     public Optional<String> displayName() {
         return Optional.ofNullable(this.displayName);
     }

@@ -313,19 +313,19 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
+ *     public static void stack(Context ctx) {
  *         var example = new MetricAlarm("example", MetricAlarmArgs.builder()
  *             .metricQueries(MetricAlarmMetricQueryArgs.builder()
  *                 .id("q1")
  *                 .expression("""
  * SELECT
  *   MAX(DBLoadRelativeToNumVCPUs)
- * FROM SCHEMA(}&#92;{@code "AWS/RDS}&#92;{@code ", DBInstanceIdentifier)
+ * FROM SCHEMA(\"AWS/RDS\", DBInstanceIdentifier)
  * WHERE DBInstanceIdentifier != 'example-rds-instance'
  * GROUP BY DBInstanceIdentifier
  * ORDER BY MIN() ASC
@@ -343,8 +343,8 @@ import javax.annotation.Nullable;
  *             .treatMissingData("notBreaching")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 

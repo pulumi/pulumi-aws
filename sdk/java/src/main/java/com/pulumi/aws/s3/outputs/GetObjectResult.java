@@ -125,6 +125,21 @@ public final class GetObjectResult {
      */
     private Map<String,String> metadata;
     /**
+     * @return Whether this object has an active event hold. Valid values are `ON` and `OFF`.
+     * 
+     */
+    private String objectLockEventHold;
+    /**
+     * @return Number of days the object remains protected after its event hold is released.
+     * 
+     */
+    private Integer objectLockEventHoldDurationDays;
+    /**
+     * @return Number of years the object remains protected after its event hold is released.
+     * 
+     */
+    private Integer objectLockEventHoldDurationYears;
+    /**
      * @return Whether this object has an active [legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds). This field is only returned if you have permission to view an object&#39;s legal hold status.
      * 
      */
@@ -161,10 +176,6 @@ public final class GetObjectResult {
      * 
      */
     private Map<String,String> tags;
-    /**
-     * @return Latest version ID of the object returned.
-     * 
-     */
     private String versionId;
     /**
      * @return If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
@@ -333,6 +344,27 @@ public final class GetObjectResult {
         return this.metadata;
     }
     /**
+     * @return Whether this object has an active event hold. Valid values are `ON` and `OFF`.
+     * 
+     */
+    public String objectLockEventHold() {
+        return this.objectLockEventHold;
+    }
+    /**
+     * @return Number of days the object remains protected after its event hold is released.
+     * 
+     */
+    public Integer objectLockEventHoldDurationDays() {
+        return this.objectLockEventHoldDurationDays;
+    }
+    /**
+     * @return Number of years the object remains protected after its event hold is released.
+     * 
+     */
+    public Integer objectLockEventHoldDurationYears() {
+        return this.objectLockEventHoldDurationYears;
+    }
+    /**
      * @return Whether this object has an active [legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds). This field is only returned if you have permission to view an object&#39;s legal hold status.
      * 
      */
@@ -387,10 +419,6 @@ public final class GetObjectResult {
     public Map<String,String> tags() {
         return this.tags;
     }
-    /**
-     * @return Latest version ID of the object returned.
-     * 
-     */
     public String versionId() {
         return this.versionId;
     }
@@ -436,6 +464,9 @@ public final class GetObjectResult {
         private String key;
         private String lastModified;
         private Map<String,String> metadata;
+        private String objectLockEventHold;
+        private Integer objectLockEventHoldDurationDays;
+        private Integer objectLockEventHoldDurationYears;
         private String objectLockLegalHoldStatus;
         private String objectLockMode;
         private String objectLockRetainUntilDate;
@@ -475,6 +506,9 @@ public final class GetObjectResult {
     	      this.key = defaults.key;
     	      this.lastModified = defaults.lastModified;
     	      this.metadata = defaults.metadata;
+    	      this.objectLockEventHold = defaults.objectLockEventHold;
+    	      this.objectLockEventHoldDurationDays = defaults.objectLockEventHoldDurationDays;
+    	      this.objectLockEventHoldDurationYears = defaults.objectLockEventHoldDurationYears;
     	      this.objectLockLegalHoldStatus = defaults.objectLockLegalHoldStatus;
     	      this.objectLockMode = defaults.objectLockMode;
     	      this.objectLockRetainUntilDate = defaults.objectLockRetainUntilDate;
@@ -685,6 +719,30 @@ public final class GetObjectResult {
             return this;
         }
         @CustomType.Setter
+        public Builder objectLockEventHold(String objectLockEventHold) {
+            if (objectLockEventHold == null) {
+              throw new MissingRequiredPropertyException("GetObjectResult", "objectLockEventHold");
+            }
+            this.objectLockEventHold = objectLockEventHold;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder objectLockEventHoldDurationDays(Integer objectLockEventHoldDurationDays) {
+            if (objectLockEventHoldDurationDays == null) {
+              throw new MissingRequiredPropertyException("GetObjectResult", "objectLockEventHoldDurationDays");
+            }
+            this.objectLockEventHoldDurationDays = objectLockEventHoldDurationDays;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder objectLockEventHoldDurationYears(Integer objectLockEventHoldDurationYears) {
+            if (objectLockEventHoldDurationYears == null) {
+              throw new MissingRequiredPropertyException("GetObjectResult", "objectLockEventHoldDurationYears");
+            }
+            this.objectLockEventHoldDurationYears = objectLockEventHoldDurationYears;
+            return this;
+        }
+        @CustomType.Setter
         public Builder objectLockLegalHoldStatus(String objectLockLegalHoldStatus) {
             if (objectLockLegalHoldStatus == null) {
               throw new MissingRequiredPropertyException("GetObjectResult", "objectLockLegalHoldStatus");
@@ -797,6 +855,9 @@ public final class GetObjectResult {
             _resultValue.key = key;
             _resultValue.lastModified = lastModified;
             _resultValue.metadata = metadata;
+            _resultValue.objectLockEventHold = objectLockEventHold;
+            _resultValue.objectLockEventHoldDurationDays = objectLockEventHoldDurationDays;
+            _resultValue.objectLockEventHoldDurationYears = objectLockEventHoldDurationYears;
             _resultValue.objectLockLegalHoldStatus = objectLockLegalHoldStatus;
             _resultValue.objectLockMode = objectLockMode;
             _resultValue.objectLockRetainUntilDate = objectLockRetainUntilDate;

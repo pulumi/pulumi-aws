@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class XssMatchSetXssMatchTuple {
     /**
-     * @return Specifies where in a web request to look for cross-site scripting attacks.
+     * @return Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
      * 
      */
     private XssMatchSetXssMatchTupleFieldToMatch fieldToMatch;
@@ -24,7 +24,7 @@ public final class XssMatchSetXssMatchTuple {
 
     private XssMatchSetXssMatchTuple() {}
     /**
-     * @return Specifies where in a web request to look for cross-site scripting attacks.
+     * @return Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
      * 
      */
     public XssMatchSetXssMatchTupleFieldToMatch fieldToMatch() {

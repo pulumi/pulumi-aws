@@ -20,14 +20,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     public static final WorkspaceArgs Empty = new WorkspaceArgs();
 
     /**
-     * The ID of the bundle for the WorkSpace.
+     * ID of the bundle for the WorkSpace.
      * 
      */
     @Import(name="bundleId", required=true)
     private Output<String> bundleId;
 
     /**
-     * @return The ID of the bundle for the WorkSpace.
+     * @return ID of the bundle for the WorkSpace.
      * 
      */
     public Output<String> bundleId() {
@@ -35,14 +35,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the directory for the WorkSpace.
+     * ID of the directory for the WorkSpace.
      * 
      */
     @Import(name="directoryId", required=true)
     private Output<String> directoryId;
 
     /**
-     * @return The ID of the directory for the WorkSpace.
+     * @return ID of the directory for the WorkSpace.
      * 
      */
     public Output<String> directoryId() {
@@ -65,14 +65,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether the data stored on the root volume is encrypted.
+     * Whether the data stored on the root volume is encrypted.
      * 
      */
     @Import(name="rootVolumeEncryptionEnabled")
     private @Nullable Output<Boolean> rootVolumeEncryptionEnabled;
 
     /**
-     * @return Indicates whether the data stored on the root volume is encrypted.
+     * @return Whether the data stored on the root volume is encrypted.
      * 
      */
     public Optional<Output<Boolean>> rootVolumeEncryptionEnabled() {
@@ -80,14 +80,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -95,14 +95,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+     * User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
      * 
      */
     @Import(name="userName", required=true)
     private Output<String> userName;
 
     /**
-     * @return The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+     * @return User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
      * 
      */
     public Output<String> userName() {
@@ -110,14 +110,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether the data stored on the user volume is encrypted.
+     * Whether the data stored on the user volume is encrypted.
      * 
      */
     @Import(name="userVolumeEncryptionEnabled")
     private @Nullable Output<Boolean> userVolumeEncryptionEnabled;
 
     /**
-     * @return Indicates whether the data stored on the user volume is encrypted.
+     * @return Whether the data stored on the user volume is encrypted.
      * 
      */
     public Optional<Output<Boolean>> userVolumeEncryptionEnabled() {
@@ -125,14 +125,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+     * ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
      * 
      */
     @Import(name="volumeEncryptionKey")
     private @Nullable Output<String> volumeEncryptionKey;
 
     /**
-     * @return The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+     * @return ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
      * 
      */
     public Optional<Output<String>> volumeEncryptionKey() {
@@ -140,14 +140,14 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The WorkSpace properties.
+     * WorkSpace properties. Defined below.
      * 
      */
     @Import(name="workspaceProperties")
     private @Nullable Output<WorkspaceWorkspacePropertiesArgs> workspaceProperties;
 
     /**
-     * @return The WorkSpace properties.
+     * @return WorkSpace properties. Defined below.
      * 
      */
     public Optional<Output<WorkspaceWorkspacePropertiesArgs>> workspaceProperties() {
@@ -187,7 +187,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bundleId The ID of the bundle for the WorkSpace.
+         * @param bundleId ID of the bundle for the WorkSpace.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bundleId The ID of the bundle for the WorkSpace.
+         * @param bundleId ID of the bundle for the WorkSpace.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryId The ID of the directory for the WorkSpace.
+         * @param directoryId ID of the directory for the WorkSpace.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryId The ID of the directory for the WorkSpace.
+         * @param directoryId ID of the directory for the WorkSpace.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rootVolumeEncryptionEnabled Indicates whether the data stored on the root volume is encrypted.
+         * @param rootVolumeEncryptionEnabled Whether the data stored on the root volume is encrypted.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rootVolumeEncryptionEnabled Indicates whether the data stored on the root volume is encrypted.
+         * @param rootVolumeEncryptionEnabled Whether the data stored on the root volume is encrypted.
          * 
          * @return builder
          * 
@@ -271,7 +271,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userName The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+         * @param userName User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
          * 
          * @return builder
          * 
@@ -303,7 +303,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userName The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+         * @param userName User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userVolumeEncryptionEnabled Indicates whether the data stored on the user volume is encrypted.
+         * @param userVolumeEncryptionEnabled Whether the data stored on the user volume is encrypted.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userVolumeEncryptionEnabled Indicates whether the data stored on the user volume is encrypted.
+         * @param userVolumeEncryptionEnabled Whether the data stored on the user volume is encrypted.
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumeEncryptionKey The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+         * @param volumeEncryptionKey ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumeEncryptionKey The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+         * @param volumeEncryptionKey ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceProperties The WorkSpace properties.
+         * @param workspaceProperties WorkSpace properties. Defined below.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceProperties The WorkSpace properties.
+         * @param workspaceProperties WorkSpace properties. Defined below.
          * 
          * @return builder
          * 

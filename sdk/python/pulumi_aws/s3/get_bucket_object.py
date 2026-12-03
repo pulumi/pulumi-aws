@@ -312,9 +312,6 @@ class GetBucketObjectResult:
     @_builtins.property
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
-        """
-        Latest version ID of the object returned.
-        """
         return pulumi.get(self, "version_id")
 
     @_builtins.property

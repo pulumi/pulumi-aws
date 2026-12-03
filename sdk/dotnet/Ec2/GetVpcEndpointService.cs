@@ -467,9 +467,6 @@ namespace Pulumi.Aws.Ec2
         /// Supported IP address types.
         /// </summary>
         public readonly ImmutableArray<string> SupportedIpAddressTypes;
-        /// <summary>
-        /// Map of tags assigned to the resource.
-        /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
         /// Whether or not the service supports endpoint policies - `True` or `False`.

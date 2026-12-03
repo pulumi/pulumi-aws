@@ -20,14 +20,14 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
     public static final RuleGroupArgs Empty = new RuleGroupArgs();
 
     /**
-     * A list of activated rules, see below
+     * Set of activated rules. See `activatedRule` Block below for details.
      * 
      */
     @Import(name="activatedRules")
     private @Nullable Output<List<RuleGroupActivatedRuleArgs>> activatedRules;
 
     /**
-     * @return A list of activated rules, see below
+     * @return Set of activated rules. See `activatedRule` Block below for details.
      * 
      */
     public Optional<Output<List<RuleGroupActivatedRuleArgs>>> activatedRules() {
@@ -35,14 +35,14 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A friendly name for the metrics from the rule group
+     * Friendly name for the metrics from the rule group.
      * 
      */
     @Import(name="metricName", required=true)
     private Output<String> metricName;
 
     /**
-     * @return A friendly name for the metrics from the rule group
+     * @return Friendly name for the metrics from the rule group.
      * 
      */
     public Output<String> metricName() {
@@ -50,14 +50,14 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * Name of the rule group.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * @return Name of the rule group.
      * 
      */
     public Optional<Output<String>> name() {
@@ -107,7 +107,7 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activatedRules A list of activated rules, see below
+         * @param activatedRules Set of activated rules. See `activatedRule` Block below for details.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activatedRules A list of activated rules, see below
+         * @param activatedRules Set of activated rules. See `activatedRule` Block below for details.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activatedRules A list of activated rules, see below
+         * @param activatedRules Set of activated rules. See `activatedRule` Block below for details.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName A friendly name for the metrics from the rule group
+         * @param metricName Friendly name for the metrics from the rule group.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName A friendly name for the metrics from the rule group
+         * @param metricName Friendly name for the metrics from the rule group.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+         * @param name Name of the rule group.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class RuleGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+         * @param name Name of the rule group.
          * 
          * @return builder
          * 

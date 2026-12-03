@@ -34,20 +34,22 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
     /**
      * The preferred edge to use.
      * 
-     * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
+     * @deprecated
+     * use_edge is deprecated. Use useEdgeLocation instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* use_edge is deprecated. Use useEdgeLocation instead. */
     @Import(name="useEdge")
     private @Nullable Output<String> useEdge;
 
     /**
      * @return The preferred edge to use.
      * 
-     * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
+     * @deprecated
+     * use_edge is deprecated. Use useEdgeLocation instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* use_edge is deprecated. Use useEdgeLocation instead. */
     public Optional<Output<String>> useEdge() {
         return Optional.ofNullable(this.useEdge);
     }
@@ -129,10 +131,11 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
          * 
          * @return builder
          * 
-         * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
+         * @deprecated
+         * use_edge is deprecated. Use useEdgeLocation instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* use_edge is deprecated. Use useEdgeLocation instead. */
         public Builder useEdge(@Nullable Output<String> useEdge) {
             $.useEdge = useEdge;
             return this;
@@ -143,10 +146,11 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
          * 
          * @return builder
          * 
-         * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
+         * @deprecated
+         * use_edge is deprecated. Use useEdgeLocation instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* use_edge is deprecated. Use useEdgeLocation instead. */
         public Builder useEdge(String useEdge) {
             return useEdge(Output.of(useEdge));
         }

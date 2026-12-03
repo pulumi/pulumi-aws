@@ -83,28 +83,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafregional/regexMatchSet:RegexMatchSet")
 public class RegexMatchSet extends com.pulumi.resources.CustomResource {
     /**
-     * The name or description of the Regex Match Set.
+     * Name or description of the Regex Match Set.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the Regex Match Set.
+     * @return Name or description of the Regex Match Set.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
      * 
      */
     @Export(name="regexMatchTuples", refs={List.class,RegexMatchSetRegexMatchTuple.class}, tree="[0,1]")
     private Output</* @Nullable */ List<RegexMatchSetRegexMatchTuple>> regexMatchTuples;
 
     /**
-     * @return The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * @return Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
      * 
      */
     public Output<Optional<List<RegexMatchSetRegexMatchTuple>>> regexMatchTuples() {

@@ -56,6 +56,8 @@ namespace Pulumi.Aws.Ec2TransitGateway
     /// });
     /// ```
     /// 
+    /// The peering attachment must be accepted in the account and Region of the peer Transit Gateway, even when both Transit Gateways are in the same account. For an example of how to request a peering attachment from one AWS account and accept it in a second AWS account, see the `aws.ec2transitgateway.PeeringAttachmentAccepter` resource.
+    /// 
     /// ## Import
     /// 
     /// Using `pulumi import`, import `aws.ec2transitgateway.PeeringAttachment` using the EC2 Transit Gateway Attachment identifier. For example:

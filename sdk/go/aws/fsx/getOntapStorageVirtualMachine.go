@@ -110,8 +110,7 @@ type LookupOntapStorageVirtualMachineResult struct {
 	// Identifier of the file system (e.g. `fs-12345678`).
 	FileSystemId string                                `pulumi:"fileSystemId"`
 	Filters      []GetOntapStorageVirtualMachineFilter `pulumi:"filters"`
-	// SVM's system generated unique ID.
-	Id string `pulumi:"id"`
+	Id           string                                `pulumi:"id"`
 	// SVM's lifecycle status.
 	LifecycleStatus string `pulumi:"lifecycleStatus"`
 	// Reason why the SVM lifecycle state changed. See `lifecycleTransitionReason` Block below.
@@ -196,7 +195,6 @@ func (o LookupOntapStorageVirtualMachineResultOutput) Filters() GetOntapStorageV
 	return o.ApplyT(func(v LookupOntapStorageVirtualMachineResult) []GetOntapStorageVirtualMachineFilter { return v.Filters }).(GetOntapStorageVirtualMachineFilterArrayOutput)
 }
 
-// SVM's system generated unique ID.
 func (o LookupOntapStorageVirtualMachineResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOntapStorageVirtualMachineResult) string { return v.Id }).(pulumi.StringOutput)
 }

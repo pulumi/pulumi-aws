@@ -47,9 +47,17 @@ public final class GetAttachmentsPlainArgs extends com.pulumi.resources.InvokeAr
         return Optional.ofNullable(this.region);
     }
 
+    /**
+     * Map of tags, each pair of which must exactly match a pair on the desired transit gateway attachments.
+     * 
+     */
     @Import(name="tags")
     private @Nullable Map<String,String> tags;
 
+    /**
+     * @return Map of tags, each pair of which must exactly match a pair on the desired transit gateway attachments.
+     * 
+     */
     public Optional<Map<String,String>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -112,6 +120,12 @@ public final class GetAttachmentsPlainArgs extends com.pulumi.resources.InvokeAr
             return this;
         }
 
+        /**
+         * @param tags Map of tags, each pair of which must exactly match a pair on the desired transit gateway attachments.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Map<String,String> tags) {
             $.tags = tags;
             return this;

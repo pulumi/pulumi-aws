@@ -23,6 +23,7 @@ __all__ = ['FunctionArgs', 'Function']
 class FunctionArgs:
     def __init__(__self__, *,
                  role: pulumi.Input[_builtins.str],
+                 accelerator_config: pulumi.Input[Optional['FunctionAcceleratorConfigArgs']] = None,
                  architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  capacity_provider_config: pulumi.Input[Optional['FunctionCapacityProviderConfigArgs']] = None,
                  code: pulumi.Input[Optional[pulumi.Archive]] = None,
@@ -69,6 +70,7 @@ class FunctionArgs:
         :param pulumi.Input[_builtins.str] role: ARN of the function's execution role. The role provides the function's identity and access to AWS services and resources.
                
                The following arguments are optional:
+        :param pulumi.Input['FunctionAcceleratorConfigArgs'] accelerator_config: Configuration block for accelerator (GPU) resource requirements. Requires a `capacity_provider_config` that points to an accelerator (GPU) Capacity Provider. Adding or removing `accelerator_config` forces a new function; modifying `accelerator_memory_size` on an existing function is updated in place. See below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] architectures: Instruction set architecture for your Lambda function. Valid values are `["x86_64"]` and `["arm64"]`. Default is `["x86_64"]`. Removing this attribute, function's architecture stays the same.
         :param pulumi.Input['FunctionCapacityProviderConfigArgs'] capacity_provider_config: Configuration block for Lambda Capacity Provider. See below.
         :param pulumi.Input[pulumi.Archive] code: Path to the function's deployment package within the local filesystem. Conflicts with `image_uri` and `s3_bucket`. One of `filename`, `image_uri`, or `s3_bucket` must be specified.
@@ -83,7 +85,7 @@ class FunctionArgs:
         :param pulumi.Input[_builtins.str] handler: Function entry point in your code. Required if `package_type` is `Zip`.
         :param pulumi.Input['FunctionImageConfigArgs'] image_config: Container image configuration values. See below.
         :param pulumi.Input[_builtins.str] image_uri: ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3_bucket`. One of `filename`, `image_uri`, or `s3_bucket` must be specified.
-        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
         :param pulumi.Input['FunctionLoggingConfigArgs'] logging_config: Configuration block for advanced logging settings. See below.
         :param pulumi.Input[_builtins.int] memory_size: Amount of memory in MB your Lambda Function can use at runtime. Valid value between 128 MB to 32,768 MB (32 GB), in 1 MB increments. Defaults to 128.
@@ -107,10 +109,12 @@ class FunctionArgs:
         :param pulumi.Input['FunctionTenancyConfigArgs'] tenancy_config: Configuration block for Tenancy. See below.
         :param pulumi.Input[_builtins.int] timeout: Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
         :param pulumi.Input['FunctionTracingConfigArgs'] tracing_config: Configuration block for X-Ray tracing. See below.
-        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         :param pulumi.Input['FunctionVpcConfigArgs'] vpc_config: Configuration block for VPC. See below.
         """
         pulumi.set(__self__, "role", role)
+        if accelerator_config is not None:
+            pulumi.set(__self__, "accelerator_config", accelerator_config)
         if architectures is not None:
             pulumi.set(__self__, "architectures", architectures)
         if capacity_provider_config is not None:
@@ -205,6 +209,18 @@ class FunctionArgs:
     @role.setter
     def role(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorConfig")
+    def accelerator_config(self) -> pulumi.Input[Optional['FunctionAcceleratorConfigArgs']]:
+        """
+        Configuration block for accelerator (GPU) resource requirements. Requires a `capacity_provider_config` that points to an accelerator (GPU) Capacity Provider. Adding or removing `accelerator_config` forces a new function; modifying `accelerator_memory_size` on an existing function is updated in place. See below.
+        """
+        return pulumi.get(self, "accelerator_config")
+
+    @accelerator_config.setter
+    def accelerator_config(self, value: pulumi.Input[Optional['FunctionAcceleratorConfigArgs']]):
+        pulumi.set(self, "accelerator_config", value)
 
     @_builtins.property
     @pulumi.getter
@@ -378,7 +394,7 @@ class FunctionArgs:
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         """
         return pulumi.get(self, "kms_key_arn")
 
@@ -666,7 +682,7 @@ class FunctionArgs:
     @pulumi.getter(name="useResourceTimeoutForPropagation")
     def use_resource_timeout_for_propagation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         """
         return pulumi.get(self, "use_resource_timeout_for_propagation")
 
@@ -690,6 +706,7 @@ class FunctionArgs:
 @pulumi.input_type
 class _FunctionState:
     def __init__(__self__, *,
+                 accelerator_config: pulumi.Input[Optional['FunctionAcceleratorConfigArgs']] = None,
                  architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  arn: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity_provider_config: pulumi.Input[Optional['FunctionCapacityProviderConfigArgs']] = None,
@@ -745,6 +762,7 @@ class _FunctionState:
         """
         Input properties used for looking up and filtering Function resources.
 
+        :param pulumi.Input['FunctionAcceleratorConfigArgs'] accelerator_config: Configuration block for accelerator (GPU) resource requirements. Requires a `capacity_provider_config` that points to an accelerator (GPU) Capacity Provider. Adding or removing `accelerator_config` forces a new function; modifying `accelerator_memory_size` on an existing function is updated in place. See below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] architectures: Instruction set architecture for your Lambda function. Valid values are `["x86_64"]` and `["arm64"]`. Default is `["x86_64"]`. Removing this attribute, function's architecture stays the same.
         :param pulumi.Input[_builtins.str] arn: ARN identifying your Lambda Function.
         :param pulumi.Input['FunctionCapacityProviderConfigArgs'] capacity_provider_config: Configuration block for Lambda Capacity Provider. See below.
@@ -761,7 +779,7 @@ class _FunctionState:
         :param pulumi.Input['FunctionImageConfigArgs'] image_config: Container image configuration values. See below.
         :param pulumi.Input[_builtins.str] image_uri: ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3_bucket`. One of `filename`, `image_uri`, or `s3_bucket` must be specified.
         :param pulumi.Input[_builtins.str] invoke_arn: ARN to be used for invoking Lambda Function from API Gateway - to be used in `apigateway.Integration`'s `uri`.
-        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         :param pulumi.Input[_builtins.str] last_modified: Date this resource was last modified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
         :param pulumi.Input['FunctionLoggingConfigArgs'] logging_config: Configuration block for advanced logging settings. See below.
@@ -796,10 +814,12 @@ class _FunctionState:
         :param pulumi.Input['FunctionTenancyConfigArgs'] tenancy_config: Configuration block for Tenancy. See below.
         :param pulumi.Input[_builtins.int] timeout: Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
         :param pulumi.Input['FunctionTracingConfigArgs'] tracing_config: Configuration block for X-Ray tracing. See below.
-        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         :param pulumi.Input[_builtins.str] version: Latest published version of your Lambda Function.
         :param pulumi.Input['FunctionVpcConfigArgs'] vpc_config: Configuration block for VPC. See below.
         """
+        if accelerator_config is not None:
+            pulumi.set(__self__, "accelerator_config", accelerator_config)
         if architectures is not None:
             pulumi.set(__self__, "architectures", architectures)
         if arn is not None:
@@ -904,6 +924,18 @@ class _FunctionState:
             pulumi.set(__self__, "version", version)
         if vpc_config is not None:
             pulumi.set(__self__, "vpc_config", vpc_config)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorConfig")
+    def accelerator_config(self) -> pulumi.Input[Optional['FunctionAcceleratorConfigArgs']]:
+        """
+        Configuration block for accelerator (GPU) resource requirements. Requires a `capacity_provider_config` that points to an accelerator (GPU) Capacity Provider. Adding or removing `accelerator_config` forces a new function; modifying `accelerator_memory_size` on an existing function is updated in place. See below.
+        """
+        return pulumi.get(self, "accelerator_config")
+
+    @accelerator_config.setter
+    def accelerator_config(self, value: pulumi.Input[Optional['FunctionAcceleratorConfigArgs']]):
+        pulumi.set(self, "accelerator_config", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1101,7 +1133,7 @@ class _FunctionState:
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         """
         return pulumi.get(self, "kms_key_arn")
 
@@ -1499,7 +1531,7 @@ class _FunctionState:
     @pulumi.getter(name="useResourceTimeoutForPropagation")
     def use_resource_timeout_for_propagation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         """
         return pulumi.get(self, "use_resource_timeout_for_propagation")
 
@@ -1538,6 +1570,7 @@ class Function(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 accelerator_config: pulumi.Input[Optional[Union['FunctionAcceleratorConfigArgs', 'FunctionAcceleratorConfigArgsDict', 'outputs.FunctionAcceleratorConfig']]] = None,
                  architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  capacity_provider_config: pulumi.Input[Optional[Union['FunctionCapacityProviderConfigArgs', 'FunctionCapacityProviderConfigArgsDict', 'outputs.FunctionCapacityProviderConfig']]] = None,
                  code: pulumi.Input[Optional[pulumi.Archive]] = None,
@@ -1720,6 +1753,11 @@ class Function(pulumi.CustomResource):
                 "uid": 1000,
             },
             file_system_id=example.id)
+        current = aws.get_partition()
+        # Execution role permissions for VPC networking and EFS access
+        vpc_access = aws.iam.RolePolicyAttachment("vpc_access",
+            role=example_aws_iam_role["name"],
+            policy_arn=f"arn:{current.partition}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole")
         # Lambda function with EFS
         example_function = aws.lambda_.Function("example",
             vpc_config={
@@ -1735,7 +1773,13 @@ class Function(pulumi.CustomResource):
             role=example_aws_iam_role["arn"],
             handler="index.handler",
             runtime=aws.lambda_.Runtime.NODE_JS24D_X,
-            opts = pulumi.ResourceOptions(depends_on=[example_mount_target]))
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_mount_target,
+                    vpc_access,
+                ]))
+        efs_access = aws.iam.RolePolicyAttachment("efs_access",
+            role=example_aws_iam_role["name"],
+            policy_arn=f"arn:{current.partition}:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess")
         ```
 
         ### Function with S3 Files File System
@@ -2153,6 +2197,7 @@ class Function(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['FunctionAcceleratorConfigArgs', 'FunctionAcceleratorConfigArgsDict', 'outputs.FunctionAcceleratorConfig']] accelerator_config: Configuration block for accelerator (GPU) resource requirements. Requires a `capacity_provider_config` that points to an accelerator (GPU) Capacity Provider. Adding or removing `accelerator_config` forces a new function; modifying `accelerator_memory_size` on an existing function is updated in place. See below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] architectures: Instruction set architecture for your Lambda function. Valid values are `["x86_64"]` and `["arm64"]`. Default is `["x86_64"]`. Removing this attribute, function's architecture stays the same.
         :param pulumi.Input[Union['FunctionCapacityProviderConfigArgs', 'FunctionCapacityProviderConfigArgsDict', 'outputs.FunctionCapacityProviderConfig']] capacity_provider_config: Configuration block for Lambda Capacity Provider. See below.
         :param pulumi.Input[pulumi.Archive] code: Path to the function's deployment package within the local filesystem. Conflicts with `image_uri` and `s3_bucket`. One of `filename`, `image_uri`, or `s3_bucket` must be specified.
@@ -2167,7 +2212,7 @@ class Function(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] handler: Function entry point in your code. Required if `package_type` is `Zip`.
         :param pulumi.Input[Union['FunctionImageConfigArgs', 'FunctionImageConfigArgsDict', 'outputs.FunctionImageConfig']] image_config: Container image configuration values. See below.
         :param pulumi.Input[_builtins.str] image_uri: ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3_bucket`. One of `filename`, `image_uri`, or `s3_bucket` must be specified.
-        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
         :param pulumi.Input[Union['FunctionLoggingConfigArgs', 'FunctionLoggingConfigArgsDict', 'outputs.FunctionLoggingConfig']] logging_config: Configuration block for advanced logging settings. See below.
         :param pulumi.Input[_builtins.int] memory_size: Amount of memory in MB your Lambda Function can use at runtime. Valid value between 128 MB to 32,768 MB (32 GB), in 1 MB increments. Defaults to 128.
@@ -2194,7 +2239,7 @@ class Function(pulumi.CustomResource):
         :param pulumi.Input[Union['FunctionTenancyConfigArgs', 'FunctionTenancyConfigArgsDict', 'outputs.FunctionTenancyConfig']] tenancy_config: Configuration block for Tenancy. See below.
         :param pulumi.Input[_builtins.int] timeout: Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
         :param pulumi.Input[Union['FunctionTracingConfigArgs', 'FunctionTracingConfigArgsDict', 'outputs.FunctionTracingConfig']] tracing_config: Configuration block for X-Ray tracing. See below.
-        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         :param pulumi.Input[Union['FunctionVpcConfigArgs', 'FunctionVpcConfigArgsDict', 'outputs.FunctionVpcConfig']] vpc_config: Configuration block for VPC. See below.
         """
         ...
@@ -2343,6 +2388,11 @@ class Function(pulumi.CustomResource):
                 "uid": 1000,
             },
             file_system_id=example.id)
+        current = aws.get_partition()
+        # Execution role permissions for VPC networking and EFS access
+        vpc_access = aws.iam.RolePolicyAttachment("vpc_access",
+            role=example_aws_iam_role["name"],
+            policy_arn=f"arn:{current.partition}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole")
         # Lambda function with EFS
         example_function = aws.lambda_.Function("example",
             vpc_config={
@@ -2358,7 +2408,13 @@ class Function(pulumi.CustomResource):
             role=example_aws_iam_role["arn"],
             handler="index.handler",
             runtime=aws.lambda_.Runtime.NODE_JS24D_X,
-            opts = pulumi.ResourceOptions(depends_on=[example_mount_target]))
+            opts = pulumi.ResourceOptions(depends_on=[
+                    example_mount_target,
+                    vpc_access,
+                ]))
+        efs_access = aws.iam.RolePolicyAttachment("efs_access",
+            role=example_aws_iam_role["name"],
+            policy_arn=f"arn:{current.partition}:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess")
         ```
 
         ### Function with S3 Files File System
@@ -2789,6 +2845,7 @@ class Function(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 accelerator_config: pulumi.Input[Optional[Union['FunctionAcceleratorConfigArgs', 'FunctionAcceleratorConfigArgsDict', 'outputs.FunctionAcceleratorConfig']]] = None,
                  architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  capacity_provider_config: pulumi.Input[Optional[Union['FunctionCapacityProviderConfigArgs', 'FunctionCapacityProviderConfigArgsDict', 'outputs.FunctionCapacityProviderConfig']]] = None,
                  code: pulumi.Input[Optional[pulumi.Archive]] = None,
@@ -2839,6 +2896,7 @@ class Function(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = FunctionArgs.__new__(FunctionArgs)
 
+            __props__.__dict__["accelerator_config"] = accelerator_config
             __props__.__dict__["architectures"] = architectures
             __props__.__dict__["capacity_provider_config"] = capacity_provider_config
             __props__.__dict__["code"] = code
@@ -2903,6 +2961,7 @@ class Function(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            accelerator_config: pulumi.Input[Optional[Union['FunctionAcceleratorConfigArgs', 'FunctionAcceleratorConfigArgsDict', 'outputs.FunctionAcceleratorConfig']]] = None,
             architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             arn: pulumi.Input[Optional[_builtins.str]] = None,
             capacity_provider_config: pulumi.Input[Optional[Union['FunctionCapacityProviderConfigArgs', 'FunctionCapacityProviderConfigArgsDict', 'outputs.FunctionCapacityProviderConfig']]] = None,
@@ -2962,6 +3021,7 @@ class Function(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['FunctionAcceleratorConfigArgs', 'FunctionAcceleratorConfigArgsDict', 'outputs.FunctionAcceleratorConfig']] accelerator_config: Configuration block for accelerator (GPU) resource requirements. Requires a `capacity_provider_config` that points to an accelerator (GPU) Capacity Provider. Adding or removing `accelerator_config` forces a new function; modifying `accelerator_memory_size` on an existing function is updated in place. See below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] architectures: Instruction set architecture for your Lambda function. Valid values are `["x86_64"]` and `["arm64"]`. Default is `["x86_64"]`. Removing this attribute, function's architecture stays the same.
         :param pulumi.Input[_builtins.str] arn: ARN identifying your Lambda Function.
         :param pulumi.Input[Union['FunctionCapacityProviderConfigArgs', 'FunctionCapacityProviderConfigArgsDict', 'outputs.FunctionCapacityProviderConfig']] capacity_provider_config: Configuration block for Lambda Capacity Provider. See below.
@@ -2978,7 +3038,7 @@ class Function(pulumi.CustomResource):
         :param pulumi.Input[Union['FunctionImageConfigArgs', 'FunctionImageConfigArgsDict', 'outputs.FunctionImageConfig']] image_config: Container image configuration values. See below.
         :param pulumi.Input[_builtins.str] image_uri: ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3_bucket`. One of `filename`, `image_uri`, or `s3_bucket` must be specified.
         :param pulumi.Input[_builtins.str] invoke_arn: ARN to be used for invoking Lambda Function from API Gateway - to be used in `apigateway.Integration`'s `uri`.
-        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         :param pulumi.Input[_builtins.str] last_modified: Date this resource was last modified.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] layers: List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
         :param pulumi.Input[Union['FunctionLoggingConfigArgs', 'FunctionLoggingConfigArgsDict', 'outputs.FunctionLoggingConfig']] logging_config: Configuration block for advanced logging settings. See below.
@@ -3013,7 +3073,7 @@ class Function(pulumi.CustomResource):
         :param pulumi.Input[Union['FunctionTenancyConfigArgs', 'FunctionTenancyConfigArgsDict', 'outputs.FunctionTenancyConfig']] tenancy_config: Configuration block for Tenancy. See below.
         :param pulumi.Input[_builtins.int] timeout: Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
         :param pulumi.Input[Union['FunctionTracingConfigArgs', 'FunctionTracingConfigArgsDict', 'outputs.FunctionTracingConfig']] tracing_config: Configuration block for X-Ray tracing. See below.
-        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        :param pulumi.Input[_builtins.bool] use_resource_timeout_for_propagation: Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         :param pulumi.Input[_builtins.str] version: Latest published version of your Lambda Function.
         :param pulumi.Input[Union['FunctionVpcConfigArgs', 'FunctionVpcConfigArgsDict', 'outputs.FunctionVpcConfig']] vpc_config: Configuration block for VPC. See below.
         """
@@ -3021,6 +3081,7 @@ class Function(pulumi.CustomResource):
 
         __props__ = _FunctionState.__new__(_FunctionState)
 
+        __props__.__dict__["accelerator_config"] = accelerator_config
         __props__.__dict__["architectures"] = architectures
         __props__.__dict__["arn"] = arn
         __props__.__dict__["capacity_provider_config"] = capacity_provider_config
@@ -3078,6 +3139,7 @@ class Function(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            accelerator_config: pulumi.Input[Optional[Union['FunctionAcceleratorConfigArgs', 'FunctionAcceleratorConfigArgsDict', 'outputs.FunctionAcceleratorConfig']]] = None,
             architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             arn: pulumi.Input[Optional[_builtins.str]] = None,
             capacity_provider_config: pulumi.Input[Optional[Union['FunctionCapacityProviderConfigArgs', 'FunctionCapacityProviderConfigArgsDict', 'outputs.FunctionCapacityProviderConfig']]] = None,
@@ -3131,6 +3193,7 @@ class Function(pulumi.CustomResource):
             version: pulumi.Input[Optional[_builtins.str]] = None,
             vpc_config: pulumi.Input[Optional[Union['FunctionVpcConfigArgs', 'FunctionVpcConfigArgsDict', 'outputs.FunctionVpcConfig']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["acceleratorConfig"] = accelerator_config
         __props__["architectures"] = architectures
         __props__["arn"] = arn
         __props__["capacityProviderConfig"] = capacity_provider_config
@@ -3184,6 +3247,14 @@ class Function(pulumi.CustomResource):
         __props__["version"] = version
         __props__["vpcConfig"] = vpc_config
         return pulumi.runtime.exists_resource(None, 'aws:lambda/function:Function', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorConfig")
+    def accelerator_config(self) -> pulumi.Output[Optional['outputs.FunctionAcceleratorConfig']]:
+        """
+        Configuration block for accelerator (GPU) resource requirements. Requires a `capacity_provider_config` that points to an accelerator (GPU) Capacity Provider. Adding or removing `accelerator_config` forces a new function; modifying `accelerator_memory_size` on an existing function is updated in place. See below.
+        """
+        return pulumi.get(self, "accelerator_config")
 
     @_builtins.property
     @pulumi.getter
@@ -3317,7 +3388,7 @@ class Function(pulumi.CustomResource):
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+        ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
         """
         return pulumi.get(self, "kms_key_arn")
 
@@ -3583,7 +3654,7 @@ class Function(pulumi.CustomResource):
     @pulumi.getter(name="useResourceTimeoutForPropagation")
     def use_resource_timeout_for_propagation(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+        Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
         """
         return pulumi.get(self, "use_resource_timeout_for_propagation")
 

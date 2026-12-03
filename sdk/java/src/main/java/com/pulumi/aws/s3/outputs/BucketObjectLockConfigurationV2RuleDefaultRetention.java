@@ -3,6 +3,7 @@
 
 package com.pulumi.aws.s3.outputs;
 
+import com.pulumi.aws.s3.outputs.BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
 import java.lang.String;
@@ -13,28 +14,42 @@ import javax.annotation.Nullable;
 @CustomType
 public final class BucketObjectLockConfigurationV2RuleDefaultRetention {
     /**
-     * @return Number of days that you want to specify for the default retention period.
+     * @return Number of days that you want to specify for the default retention period. Conflicts with `years`.
      * 
      */
     private @Nullable Integer days;
+    /**
+     * @return Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+     * 
+     */
+    private @Nullable BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold defaultEventHold;
     /**
      * @return Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
      * 
      */
     private @Nullable String mode;
     /**
-     * @return Number of years that you want to specify for the default retention period.
+     * @return Number of years that you want to specify for the default retention period. Conflicts with `days`.
+     * 
+     * &gt; **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
      * 
      */
     private @Nullable Integer years;
 
     private BucketObjectLockConfigurationV2RuleDefaultRetention() {}
     /**
-     * @return Number of days that you want to specify for the default retention period.
+     * @return Number of days that you want to specify for the default retention period. Conflicts with `years`.
      * 
      */
     public Optional<Integer> days() {
         return Optional.ofNullable(this.days);
+    }
+    /**
+     * @return Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+     * 
+     */
+    public Optional<BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold> defaultEventHold() {
+        return Optional.ofNullable(this.defaultEventHold);
     }
     /**
      * @return Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
@@ -44,7 +59,9 @@ public final class BucketObjectLockConfigurationV2RuleDefaultRetention {
         return Optional.ofNullable(this.mode);
     }
     /**
-     * @return Number of years that you want to specify for the default retention period.
+     * @return Number of years that you want to specify for the default retention period. Conflicts with `days`.
+     * 
+     * &gt; **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
      * 
      */
     public Optional<Integer> years() {
@@ -61,12 +78,14 @@ public final class BucketObjectLockConfigurationV2RuleDefaultRetention {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Integer days;
+        private @Nullable BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold defaultEventHold;
         private @Nullable String mode;
         private @Nullable Integer years;
         public Builder() {}
         public Builder(BucketObjectLockConfigurationV2RuleDefaultRetention defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.days = defaults.days;
+    	      this.defaultEventHold = defaults.defaultEventHold;
     	      this.mode = defaults.mode;
     	      this.years = defaults.years;
         }
@@ -75,6 +94,12 @@ public final class BucketObjectLockConfigurationV2RuleDefaultRetention {
         public Builder days(@Nullable Integer days) {
 
             this.days = days;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder defaultEventHold(@Nullable BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold defaultEventHold) {
+
+            this.defaultEventHold = defaultEventHold;
             return this;
         }
         @CustomType.Setter
@@ -92,6 +117,7 @@ public final class BucketObjectLockConfigurationV2RuleDefaultRetention {
         public BucketObjectLockConfigurationV2RuleDefaultRetention build() {
             final var _resultValue = new BucketObjectLockConfigurationV2RuleDefaultRetention();
             _resultValue.days = days;
+            _resultValue.defaultEventHold = defaultEventHold;
             _resultValue.mode = mode;
             _resultValue.years = years;
             return _resultValue;

@@ -76,9 +76,6 @@ export interface GetDbNodeResult {
      * OCID of the backup VNIC.
      */
     readonly backupVnicId: string;
-    /**
-     * ID of the cloud VM cluster.
-     */
     readonly cloudVmClusterId: string;
     /**
      * Number of CPU cores enabled on the DB node.

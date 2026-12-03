@@ -20,20 +20,22 @@ public final class DataSourceConfigurationArgs extends com.pulumi.resources.Reso
     /**
      * Configuration information to connect to an Amazon S3 bucket as your data source. Required when `type` is set to `S3`. Detailed below.
      * 
-     * @deprecated s3_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * s3_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* s3_configuration is deprecated. Use templateConfiguration instead. */
     @Import(name="s3Configuration")
     private @Nullable Output<DataSourceConfigurationS3ConfigurationArgs> s3Configuration;
 
     /**
      * @return Configuration information to connect to an Amazon S3 bucket as your data source. Required when `type` is set to `S3`. Detailed below.
      * 
-     * @deprecated s3_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * s3_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* s3_configuration is deprecated. Use templateConfiguration instead. */
     public Optional<Output<DataSourceConfigurationS3ConfigurationArgs>> s3Configuration() {
         return Optional.ofNullable(this.s3Configuration);
     }
@@ -56,20 +58,22 @@ public final class DataSourceConfigurationArgs extends com.pulumi.resources.Reso
     /**
      * Configuration information required for Amazon Kendra Web Crawler. Required when `type` is set to `WEBCRAWLER`. Detailed below.
      * 
-     * @deprecated web_crawler_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * web_crawler_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* web_crawler_configuration is deprecated. Use templateConfiguration instead. */
     @Import(name="webCrawlerConfiguration")
     private @Nullable Output<DataSourceConfigurationWebCrawlerConfigurationArgs> webCrawlerConfiguration;
 
     /**
      * @return Configuration information required for Amazon Kendra Web Crawler. Required when `type` is set to `WEBCRAWLER`. Detailed below.
      * 
-     * @deprecated web_crawler_configuration is deprecated. Use templateConfiguration instead.
+     * @deprecated
+     * web_crawler_configuration is deprecated. Use templateConfiguration instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* web_crawler_configuration is deprecated. Use templateConfiguration instead. */
     public Optional<Output<DataSourceConfigurationWebCrawlerConfigurationArgs>> webCrawlerConfiguration() {
         return Optional.ofNullable(this.webCrawlerConfiguration);
     }
@@ -105,10 +109,11 @@ public final class DataSourceConfigurationArgs extends com.pulumi.resources.Reso
          * 
          * @return builder
          * 
-         * @deprecated s3_configuration is deprecated. Use templateConfiguration instead.
+         * @deprecated
+         * s3_configuration is deprecated. Use templateConfiguration instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* s3_configuration is deprecated. Use templateConfiguration instead. */
         public Builder s3Configuration(@Nullable Output<DataSourceConfigurationS3ConfigurationArgs> s3Configuration) {
             $.s3Configuration = s3Configuration;
             return this;
@@ -119,10 +124,11 @@ public final class DataSourceConfigurationArgs extends com.pulumi.resources.Reso
          * 
          * @return builder
          * 
-         * @deprecated s3_configuration is deprecated. Use templateConfiguration instead.
+         * @deprecated
+         * s3_configuration is deprecated. Use templateConfiguration instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* s3_configuration is deprecated. Use templateConfiguration instead. */
         public Builder s3Configuration(DataSourceConfigurationS3ConfigurationArgs s3Configuration) {
             return s3Configuration(Output.of(s3Configuration));
         }
@@ -153,10 +159,11 @@ public final class DataSourceConfigurationArgs extends com.pulumi.resources.Reso
          * 
          * @return builder
          * 
-         * @deprecated web_crawler_configuration is deprecated. Use templateConfiguration instead.
+         * @deprecated
+         * web_crawler_configuration is deprecated. Use templateConfiguration instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* web_crawler_configuration is deprecated. Use templateConfiguration instead. */
         public Builder webCrawlerConfiguration(@Nullable Output<DataSourceConfigurationWebCrawlerConfigurationArgs> webCrawlerConfiguration) {
             $.webCrawlerConfiguration = webCrawlerConfiguration;
             return this;
@@ -167,10 +174,11 @@ public final class DataSourceConfigurationArgs extends com.pulumi.resources.Reso
          * 
          * @return builder
          * 
-         * @deprecated web_crawler_configuration is deprecated. Use templateConfiguration instead.
+         * @deprecated
+         * web_crawler_configuration is deprecated. Use templateConfiguration instead.
          * 
          */
-        @Deprecated
+        @Deprecated /* web_crawler_configuration is deprecated. Use templateConfiguration instead. */
         public Builder webCrawlerConfiguration(DataSourceConfigurationWebCrawlerConfigurationArgs webCrawlerConfiguration) {
             return webCrawlerConfiguration(Output.of(webCrawlerConfiguration));
         }

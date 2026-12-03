@@ -18,7 +18,7 @@ namespace Pulumi.Aws.Fsx.Outputs
         /// </summary>
         public readonly int Gid;
         /// <summary>
-        /// List of secondary GIDs for the file system user..
+        /// List of secondary GIDs for the file system user.
         /// </summary>
         public readonly ImmutableArray<int> SecondaryGids;
         /// <summary>

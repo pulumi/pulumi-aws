@@ -60,13 +60,11 @@ import (
 type ByteMatchSet struct {
 	pulumi.CustomResourceState
 
-	// ARN of the byte match set.
+	// ARN of the Byte Match Set.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Specifies the bytes (typically a string that corresponds
-	// with ASCII characters) that you want to search for in web requests,
-	// the location in requests that you want to search, and other settings.
+	// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
 	ByteMatchTuples ByteMatchSetByteMatchTupleArrayOutput `pulumi:"byteMatchTuples"`
-	// The name or description of the Byte Match Set.
+	// Name or description of the Byte Match Set.
 	Name pulumi.StringOutput `pulumi:"name"`
 }
 
@@ -100,24 +98,20 @@ func GetByteMatchSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ByteMatchSet resources.
 type byteMatchSetState struct {
-	// ARN of the byte match set.
+	// ARN of the Byte Match Set.
 	Arn *string `pulumi:"arn"`
-	// Specifies the bytes (typically a string that corresponds
-	// with ASCII characters) that you want to search for in web requests,
-	// the location in requests that you want to search, and other settings.
+	// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
 	ByteMatchTuples []ByteMatchSetByteMatchTuple `pulumi:"byteMatchTuples"`
-	// The name or description of the Byte Match Set.
+	// Name or description of the Byte Match Set.
 	Name *string `pulumi:"name"`
 }
 
 type ByteMatchSetState struct {
-	// ARN of the byte match set.
+	// ARN of the Byte Match Set.
 	Arn pulumi.StringPtrInput
-	// Specifies the bytes (typically a string that corresponds
-	// with ASCII characters) that you want to search for in web requests,
-	// the location in requests that you want to search, and other settings.
+	// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
 	ByteMatchTuples ByteMatchSetByteMatchTupleArrayInput
-	// The name or description of the Byte Match Set.
+	// Name or description of the Byte Match Set.
 	Name pulumi.StringPtrInput
 }
 
@@ -132,21 +126,17 @@ func ByteMatchSetExists(ctx *pulumi.Context,
 }
 
 type byteMatchSetArgs struct {
-	// Specifies the bytes (typically a string that corresponds
-	// with ASCII characters) that you want to search for in web requests,
-	// the location in requests that you want to search, and other settings.
+	// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
 	ByteMatchTuples []ByteMatchSetByteMatchTuple `pulumi:"byteMatchTuples"`
-	// The name or description of the Byte Match Set.
+	// Name or description of the Byte Match Set.
 	Name *string `pulumi:"name"`
 }
 
 // The set of arguments for constructing a ByteMatchSet resource.
 type ByteMatchSetArgs struct {
-	// Specifies the bytes (typically a string that corresponds
-	// with ASCII characters) that you want to search for in web requests,
-	// the location in requests that you want to search, and other settings.
+	// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
 	ByteMatchTuples ByteMatchSetByteMatchTupleArrayInput
-	// The name or description of the Byte Match Set.
+	// Name or description of the Byte Match Set.
 	Name pulumi.StringPtrInput
 }
 
@@ -237,19 +227,17 @@ func (o ByteMatchSetOutput) ToByteMatchSetOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ARN of the byte match set.
+// ARN of the Byte Match Set.
 func (o ByteMatchSetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ByteMatchSet) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Specifies the bytes (typically a string that corresponds
-// with ASCII characters) that you want to search for in web requests,
-// the location in requests that you want to search, and other settings.
+// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
 func (o ByteMatchSetOutput) ByteMatchTuples() ByteMatchSetByteMatchTupleArrayOutput {
 	return o.ApplyT(func(v *ByteMatchSet) ByteMatchSetByteMatchTupleArrayOutput { return v.ByteMatchTuples }).(ByteMatchSetByteMatchTupleArrayOutput)
 }
 
-// The name or description of the Byte Match Set.
+// Name or description of the Byte Match Set.
 func (o ByteMatchSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ByteMatchSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

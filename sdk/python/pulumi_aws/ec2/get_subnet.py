@@ -28,7 +28,7 @@ class GetSubnetResult:
     """
     A collection of values returned by getSubnet.
     """
-    def __init__(__self__, arn=None, assign_ipv6_address_on_creation=None, availability_zone=None, availability_zone_id=None, available_ip_address_count=None, cidr_block=None, customer_owned_ipv4_pool=None, default_for_az=None, enable_dns64=None, enable_lni_at_device_index=None, enable_resource_name_dns_a_record_on_launch=None, enable_resource_name_dns_aaaa_record_on_launch=None, filters=None, id=None, ipv6_cidr_block=None, ipv6_cidr_block_association_id=None, ipv6_native=None, map_customer_owned_ip_on_launch=None, map_public_ip_on_launch=None, outpost_arn=None, owner_id=None, private_dns_hostname_type_on_launch=None, region=None, state=None, tags=None, vpc_id=None):
+    def __init__(__self__, arn=None, assign_ipv6_address_on_creation=None, availability_zone=None, availability_zone_id=None, available_ip_address_count=None, cidr_block=None, customer_owned_ipv4_pool=None, default_for_az=None, enable_dns64=None, enable_lni_at_device_index=None, enable_resource_name_dns_a_record_on_launch=None, enable_resource_name_dns_aaaa_record_on_launch=None, filters=None, id=None, ipv6_cidr_block=None, ipv6_cidr_block_association_id=None, ipv6_native=None, map_customer_owned_ip_on_launch=None, map_public_ip_on_launch=None, network_firewall_connectivity_type=None, outpost_arn=None, owner_id=None, private_dns_hostname_type_on_launch=None, region=None, state=None, tags=None, vpc_id=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -86,6 +86,9 @@ class GetSubnetResult:
         if map_public_ip_on_launch and not isinstance(map_public_ip_on_launch, bool):
             raise TypeError("Expected argument 'map_public_ip_on_launch' to be a bool")
         pulumi.set(__self__, "map_public_ip_on_launch", map_public_ip_on_launch)
+        if network_firewall_connectivity_type and not isinstance(network_firewall_connectivity_type, str):
+            raise TypeError("Expected argument 'network_firewall_connectivity_type' to be a str")
+        pulumi.set(__self__, "network_firewall_connectivity_type", network_firewall_connectivity_type)
         if outpost_arn and not isinstance(outpost_arn, str):
             raise TypeError("Expected argument 'outpost_arn' to be a str")
         pulumi.set(__self__, "outpost_arn", outpost_arn)
@@ -240,6 +243,14 @@ class GetSubnetResult:
         return pulumi.get(self, "map_public_ip_on_launch")
 
     @_builtins.property
+    @pulumi.getter(name="networkFirewallConnectivityType")
+    def network_firewall_connectivity_type(self) -> _builtins.str:
+        """
+        Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+        """
+        return pulumi.get(self, "network_firewall_connectivity_type")
+
+    @_builtins.property
     @pulumi.getter(name="outpostArn")
     def outpost_arn(self) -> _builtins.str:
         """
@@ -309,6 +320,7 @@ class AwaitableGetSubnetResult(GetSubnetResult):
             ipv6_native=self.ipv6_native,
             map_customer_owned_ip_on_launch=self.map_customer_owned_ip_on_launch,
             map_public_ip_on_launch=self.map_public_ip_on_launch,
+            network_firewall_connectivity_type=self.network_firewall_connectivity_type,
             outpost_arn=self.outpost_arn,
             owner_id=self.owner_id,
             private_dns_hostname_type_on_launch=self.private_dns_hostname_type_on_launch,
@@ -418,6 +430,7 @@ def get_subnet(availability_zone: Optional[_builtins.str] = None,
         ipv6_native=pulumi.get(__ret__, 'ipv6_native'),
         map_customer_owned_ip_on_launch=pulumi.get(__ret__, 'map_customer_owned_ip_on_launch'),
         map_public_ip_on_launch=pulumi.get(__ret__, 'map_public_ip_on_launch'),
+        network_firewall_connectivity_type=pulumi.get(__ret__, 'network_firewall_connectivity_type'),
         outpost_arn=pulumi.get(__ret__, 'outpost_arn'),
         owner_id=pulumi.get(__ret__, 'owner_id'),
         private_dns_hostname_type_on_launch=pulumi.get(__ret__, 'private_dns_hostname_type_on_launch'),
@@ -524,6 +537,7 @@ def get_subnet_output(availability_zone: pulumi.Input[Optional[Optional[_builtin
         ipv6_native=pulumi.get(__response__, 'ipv6_native'),
         map_customer_owned_ip_on_launch=pulumi.get(__response__, 'map_customer_owned_ip_on_launch'),
         map_public_ip_on_launch=pulumi.get(__response__, 'map_public_ip_on_launch'),
+        network_firewall_connectivity_type=pulumi.get(__response__, 'network_firewall_connectivity_type'),
         outpost_arn=pulumi.get(__response__, 'outpost_arn'),
         owner_id=pulumi.get(__response__, 'owner_id'),
         private_dns_hostname_type_on_launch=pulumi.get(__response__, 'private_dns_hostname_type_on_launch'),

@@ -100,6 +100,7 @@ __all__ = [
     'GetFirewallFirewallStatusSyncStateResult',
     'GetFirewallFirewallStatusSyncStateAttachmentResult',
     'GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateResult',
+    'GetFirewallIgwFirewallConfigurationResult',
     'GetFirewallPolicyFirewallPolicyResult',
     'GetFirewallPolicyFirewallPolicyPolicyVariableResult',
     'GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableResult',
@@ -3982,6 +3983,24 @@ class GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateResult(dict):
         The current status of the transit gateway attachment.
         """
         return pulumi.get(self, "transit_gateway_attachment_status")
+
+
+@pulumi.output_type
+class GetFirewallIgwFirewallConfigurationResult(dict):
+    def __init__(__self__, *,
+                 enforcement_mode: _builtins.str):
+        """
+        :param _builtins.str enforcement_mode: How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
+        """
+        pulumi.set(__self__, "enforcement_mode", enforcement_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="enforcementMode")
+    def enforcement_mode(self) -> _builtins.str:
+        """
+        How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
+        """
+        return pulumi.get(self, "enforcement_mode")
 
 
 @pulumi.output_type

@@ -18,7 +18,7 @@ namespace Pulumi.Aws.WafV2.Outputs
         /// </summary>
         public readonly string Behavior;
         /// <summary>
-        /// Match condition(s) for the filter. See Condition below for more details.
+        /// Match condition(s) for the filter. See `Condition` Block below for more details.
         /// </summary>
         public readonly ImmutableArray<Outputs.WebAclLoggingConfigurationLoggingFilterFilterCondition> Conditions;
         /// <summary>

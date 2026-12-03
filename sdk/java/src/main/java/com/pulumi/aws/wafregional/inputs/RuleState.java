@@ -19,14 +19,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     public static final RuleState Empty = new RuleState();
 
     /**
-     * The ARN of the WAF Regional Rule.
+     * ARN of the WAF Regional Rule.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The ARN of the WAF Regional Rule.
+     * @return ARN of the WAF Regional Rule.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -34,14 +34,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      * 
      */
     @Import(name="metricName")
     private @Nullable Output<String> metricName;
 
     /**
-     * @return The name or description for the Amazon CloudWatch metric of this rule.
+     * @return Name or description for the Amazon CloudWatch metric of this rule.
      * 
      */
     public Optional<Output<String>> metricName() {
@@ -49,14 +49,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the rule.
+     * @return Name or description of the rule.
      * 
      */
     public Optional<Output<String>> name() {
@@ -64,14 +64,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicate` Block below for details.
      * 
      */
     @Import(name="predicates")
     private @Nullable Output<List<RulePredicateArgs>> predicates;
 
     /**
-     * @return The objects to include in a rule (documented below).
+     * @return Objects to include in a rule. See `predicate` Block below for details.
      * 
      */
     public Optional<Output<List<RulePredicateArgs>>> predicates() {
@@ -109,14 +109,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -154,7 +154,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the WAF Regional Rule.
+         * @param arn ARN of the WAF Regional Rule.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the WAF Regional Rule.
+         * @param arn ARN of the WAF Regional Rule.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName The name or description for the Amazon CloudWatch metric of this rule.
+         * @param metricName Name or description for the Amazon CloudWatch metric of this rule.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName The name or description for the Amazon CloudWatch metric of this rule.
+         * @param metricName Name or description for the Amazon CloudWatch metric of this rule.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the rule.
+         * @param name Name or description of the rule.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the rule.
+         * @param name Name or description of the rule.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predicates The objects to include in a rule (documented below).
+         * @param predicates Objects to include in a rule. See `predicate` Block below for details.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predicates The objects to include in a rule (documented below).
+         * @param predicates Objects to include in a rule. See `predicate` Block below for details.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param predicates The objects to include in a rule (documented below).
+         * @param predicates Objects to include in a rule. See `predicate` Block below for details.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

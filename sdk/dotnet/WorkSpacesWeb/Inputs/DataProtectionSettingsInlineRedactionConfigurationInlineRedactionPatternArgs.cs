@@ -13,19 +13,19 @@ namespace Pulumi.Aws.WorkSpacesWeb.Inputs
     public sealed class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The built-in pattern from the list of preconfigured patterns. Either a `CustomPattern` or `BuiltInPatternId` is required.
+        /// Built-in pattern from the list of preconfigured patterns. Either a `CustomPattern` or `BuiltInPatternId` is required.
         /// </summary>
         [Input("builtInPatternId")]
         public Input<string>? BuiltInPatternId { get; set; }
 
         /// <summary>
-        /// The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+        /// Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
         /// </summary>
         [Input("confidenceLevel")]
         public Input<int>? ConfidenceLevel { get; set; }
 
         /// <summary>
-        /// The configuration for a custom pattern. Either a `CustomPattern` or `BuiltInPatternId` is required. Detailed below.
+        /// Configuration for a custom pattern. Either a `CustomPattern` or `BuiltInPatternId` is required. Detailed below.
         /// </summary>
         [Input("customPattern")]
         public Input<Inputs.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs>? CustomPattern { get; set; }
@@ -34,7 +34,7 @@ namespace Pulumi.Aws.WorkSpacesWeb.Inputs
         private InputList<string>? _enforcedUrls;
 
         /// <summary>
-        /// The enforced URL configuration for the inline redaction pattern.
+        /// Enforced URL configuration for the inline redaction pattern.
         /// </summary>
         public InputList<string> EnforcedUrls
         {
@@ -46,7 +46,7 @@ namespace Pulumi.Aws.WorkSpacesWeb.Inputs
         private InputList<string>? _exemptUrls;
 
         /// <summary>
-        /// The exempt URL configuration for the inline redaction pattern.
+        /// Exempt URL configuration for the inline redaction pattern.
         /// </summary>
         public InputList<string> ExemptUrls
         {
@@ -58,7 +58,7 @@ namespace Pulumi.Aws.WorkSpacesWeb.Inputs
         private InputList<Inputs.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs>? _redactionPlaceHolders;
 
         /// <summary>
-        /// The redaction placeholder that will replace the redacted text in session. Detailed below.
+        /// Redaction placeholder that will replace the redacted text in session. Detailed below.
         /// </summary>
         public InputList<Inputs.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs> RedactionPlaceHolders
         {

@@ -37,10 +37,11 @@ public final class GetSavingsPlanResult {
     /**
      * @return The ID of the offering.
      * 
-     * @deprecated offering_id is deprecated. Use savingsPlanOfferingId instead.
+     * @deprecated
+     * offering_id is deprecated. Use savingsPlanOfferingId instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* offering_id is deprecated. Use savingsPlanOfferingId instead. */
     private String offeringId;
     /**
      * @return The payment option for the Savings Plan.
@@ -133,10 +134,11 @@ public final class GetSavingsPlanResult {
     /**
      * @return The ID of the offering.
      * 
-     * @deprecated offering_id is deprecated. Use savingsPlanOfferingId instead.
+     * @deprecated
+     * offering_id is deprecated. Use savingsPlanOfferingId instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* offering_id is deprecated. Use savingsPlanOfferingId instead. */
     public String offeringId() {
         return this.offeringId;
     }

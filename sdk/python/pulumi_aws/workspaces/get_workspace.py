@@ -117,7 +117,7 @@ class GetWorkspaceResult:
     @pulumi.getter(name="rootVolumeEncryptionEnabled")
     def root_volume_encryption_enabled(self) -> _builtins.bool:
         """
-        Indicates whether the data stored on the root volume is encrypted.
+        Whether the data stored on the root volume is encrypted.
         """
         return pulumi.get(self, "root_volume_encryption_enabled")
 
@@ -146,8 +146,7 @@ class GetWorkspaceResult:
     @pulumi.getter(name="userVolumeEncryptionEnabled")
     def user_volume_encryption_enabled(self) -> _builtins.bool:
         """
-        Indicates whether the data stored on the user volume
-        is encrypted.
+        Whether the data stored on the user volume is encrypted.
         """
         return pulumi.get(self, "user_volume_encryption_enabled")
 

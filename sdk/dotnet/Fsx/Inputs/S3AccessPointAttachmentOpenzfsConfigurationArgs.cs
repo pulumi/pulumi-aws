@@ -13,7 +13,7 @@ namespace Pulumi.Aws.Fsx.Inputs
     public sealed class S3AccessPointAttachmentOpenzfsConfigurationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `FileSystemIdentity` Block for details.
+        /// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
         /// </summary>
         [Input("fileSystemIdentity", required: true)]
         public Input<Inputs.S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs> FileSystemIdentity { get; set; } = null!;

@@ -69,9 +69,8 @@ type LookupVpcIpamResult struct {
 	// Description for the IPAM.
 	Description string `pulumi:"description"`
 	// If private GUA is enabled.
-	EnablePrivateGua bool `pulumi:"enablePrivateGua"`
-	// ID of the IPAM resource.
-	Id string `pulumi:"id"`
+	EnablePrivateGua bool   `pulumi:"enablePrivateGua"`
+	Id               string `pulumi:"id"`
 	// Region that the IPAM exists in.
 	IpamRegion string `pulumi:"ipamRegion"`
 	// AWS account that is charged for active IP addresses managed in IPAM.
@@ -156,7 +155,6 @@ func (o LookupVpcIpamResultOutput) EnablePrivateGua() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupVpcIpamResult) bool { return v.EnablePrivateGua }).(pulumi.BoolOutput)
 }
 
-// ID of the IPAM resource.
 func (o LookupVpcIpamResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVpcIpamResult) string { return v.Id }).(pulumi.StringOutput)
 }

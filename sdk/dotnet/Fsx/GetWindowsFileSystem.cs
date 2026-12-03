@@ -203,9 +203,6 @@ namespace Pulumi.Aws.Fsx
         /// DNS name for the file system (e.g. `fs-12345678.corp.example.com`).
         /// </summary>
         public readonly string DnsName;
-        /// <summary>
-        /// Identifier of the file system (e.g. `fs-12345678`).
-        /// </summary>
         public readonly string Id;
         /// <summary>
         /// ARN for the KMS Key to encrypt the file system at rest.

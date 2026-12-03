@@ -152,6 +152,12 @@ import * as utilities from "../utilities";
  *     },
  *     fileSystemId: example.id,
  * });
+ * const current = aws.getPartition({});
+ * // Execution role permissions for VPC networking and EFS access
+ * const vpcAccess = new aws.iam.RolePolicyAttachment("vpc_access", {
+ *     role: exampleAwsIamRole.name,
+ *     policyArn: current.then(current => `arn:${current.partition}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole`),
+ * });
  * // Lambda function with EFS
  * const exampleFunction = new aws.lambda.Function("example", {
  *     vpcConfig: {
@@ -168,7 +174,14 @@ import * as utilities from "../utilities";
  *     handler: "index.handler",
  *     runtime: aws.lambda.Runtime.NodeJS24dX,
  * }, {
- *     dependsOn: [exampleMountTarget],
+ *     dependsOn: [
+ *         exampleMountTarget,
+ *         vpcAccess,
+ *     ],
+ * });
+ * const efsAccess = new aws.iam.RolePolicyAttachment("efs_access", {
+ *     role: exampleAwsIamRole.name,
+ *     policyArn: current.then(current => `arn:${current.partition}:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess`),
  * });
  * ```
  *
@@ -663,6 +676,10 @@ export class Function extends pulumi.CustomResource {
     }
 
     /**
+     * Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     */
+    declare public readonly acceleratorConfig: pulumi.Output<outputs.lambda.FunctionAcceleratorConfig | undefined>;
+    /**
      * Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
      */
     declare public readonly architectures: pulumi.Output<string[]>;
@@ -727,7 +744,7 @@ export class Function extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly invokeArn: pulumi.Output<string>;
     /**
-     * ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+     * ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
      */
     declare public readonly kmsKeyArn: pulumi.Output<string | undefined>;
     /**
@@ -861,7 +878,7 @@ export class Function extends pulumi.CustomResource {
      */
     declare public readonly tracingConfig: pulumi.Output<outputs.lambda.FunctionTracingConfig>;
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      */
     declare public readonly useResourceTimeoutForPropagation: pulumi.Output<boolean | undefined>;
     /**
@@ -886,6 +903,7 @@ export class Function extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as FunctionState | undefined;
+            resourceInputs["acceleratorConfig"] = state?.acceleratorConfig;
             resourceInputs["architectures"] = state?.architectures;
             resourceInputs["arn"] = state?.arn;
             resourceInputs["capacityProviderConfig"] = state?.capacityProviderConfig;
@@ -943,6 +961,7 @@ export class Function extends pulumi.CustomResource {
             if (args?.role === undefined && !opts.urn) {
                 throw new Error("Missing required property 'role'");
             }
+            resourceInputs["acceleratorConfig"] = args?.acceleratorConfig;
             resourceInputs["architectures"] = args?.architectures;
             resourceInputs["capacityProviderConfig"] = args?.capacityProviderConfig;
             resourceInputs["code"] = args?.code;
@@ -1005,6 +1024,10 @@ export class Function extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Function resources.
  */
 export interface FunctionState {
+    /**
+     * Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     */
+    acceleratorConfig?: pulumi.Input<inputs.lambda.FunctionAcceleratorConfig | undefined>;
     /**
      * Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
      */
@@ -1070,7 +1093,7 @@ export interface FunctionState {
      */
     invokeArn?: pulumi.Input<string | undefined>;
     /**
-     * ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+     * ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
      */
     kmsKeyArn?: pulumi.Input<string | undefined>;
     /**
@@ -1204,7 +1227,7 @@ export interface FunctionState {
      */
     tracingConfig?: pulumi.Input<inputs.lambda.FunctionTracingConfig | undefined>;
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      */
     useResourceTimeoutForPropagation?: pulumi.Input<boolean | undefined>;
     /**
@@ -1221,6 +1244,10 @@ export interface FunctionState {
  * The set of arguments for constructing a Function resource.
  */
 export interface FunctionArgs {
+    /**
+     * Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     */
+    acceleratorConfig?: pulumi.Input<inputs.lambda.FunctionAcceleratorConfig | undefined>;
     /**
      * Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
      */
@@ -1278,7 +1305,7 @@ export interface FunctionArgs {
      */
     imageUri?: pulumi.Input<string | undefined>;
     /**
-     * ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+     * ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
      */
     kmsKeyArn?: pulumi.Input<string | undefined>;
     /**
@@ -1380,7 +1407,7 @@ export interface FunctionArgs {
      */
     tracingConfig?: pulumi.Input<inputs.lambda.FunctionTracingConfig | undefined>;
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      */
     useResourceTimeoutForPropagation?: pulumi.Input<boolean | undefined>;
     /**

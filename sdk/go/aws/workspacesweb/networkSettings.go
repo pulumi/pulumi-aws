@@ -109,13 +109,13 @@ type NetworkSettings struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// One or more security groups used to control access from streaming instances to your VPC.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
-	// The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+	// Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
 	SubnetIds pulumi.StringArrayOutput `pulumi:"subnetIds"`
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
-	// The VPC that streaming instances will connect to.
+	// VPC that streaming instances will connect to.
 	//
 	// The following arguments are optional:
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -174,13 +174,13 @@ type networkSettingsState struct {
 	Region *string `pulumi:"region"`
 	// One or more security groups used to control access from streaming instances to your VPC.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+	// Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
 	SubnetIds []string `pulumi:"subnetIds"`
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
-	// The VPC that streaming instances will connect to.
+	// VPC that streaming instances will connect to.
 	//
 	// The following arguments are optional:
 	VpcId *string `pulumi:"vpcId"`
@@ -195,13 +195,13 @@ type NetworkSettingsState struct {
 	Region pulumi.StringPtrInput
 	// One or more security groups used to control access from streaming instances to your VPC.
 	SecurityGroupIds pulumi.StringArrayInput
-	// The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+	// Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
 	SubnetIds pulumi.StringArrayInput
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
-	// The VPC that streaming instances will connect to.
+	// VPC that streaming instances will connect to.
 	//
 	// The following arguments are optional:
 	VpcId pulumi.StringPtrInput
@@ -222,11 +222,11 @@ type networkSettingsArgs struct {
 	Region *string `pulumi:"region"`
 	// One or more security groups used to control access from streaming instances to your VPC.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+	// Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
 	SubnetIds []string `pulumi:"subnetIds"`
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// The VPC that streaming instances will connect to.
+	// VPC that streaming instances will connect to.
 	//
 	// The following arguments are optional:
 	VpcId string `pulumi:"vpcId"`
@@ -238,11 +238,11 @@ type NetworkSettingsArgs struct {
 	Region pulumi.StringPtrInput
 	// One or more security groups used to control access from streaming instances to your VPC.
 	SecurityGroupIds pulumi.StringArrayInput
-	// The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+	// Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
 	SubnetIds pulumi.StringArrayInput
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// The VPC that streaming instances will connect to.
+	// VPC that streaming instances will connect to.
 	//
 	// The following arguments are optional:
 	VpcId pulumi.StringInput
@@ -355,7 +355,7 @@ func (o NetworkSettingsOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NetworkSettings) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+// Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
 func (o NetworkSettingsOutput) SubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NetworkSettings) pulumi.StringArrayOutput { return v.SubnetIds }).(pulumi.StringArrayOutput)
 }
@@ -370,7 +370,7 @@ func (o NetworkSettingsOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *NetworkSettings) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
 
-// The VPC that streaming instances will connect to.
+// VPC that streaming instances will connect to.
 //
 // The following arguments are optional:
 func (o NetworkSettingsOutput) VpcId() pulumi.StringOutput {

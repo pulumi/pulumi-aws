@@ -119,10 +119,11 @@ public class SubscriberNotification extends com.pulumi.resources.CustomResource 
     /**
      * (**Deprecated**) The subscriber endpoint to which exception messages are posted.
      * 
-     * @deprecated Use subscriberEndpoint instead
+     * @deprecated
+     * Use subscriberEndpoint instead
      * 
      */
-    @Deprecated
+    @Deprecated /* Use subscriberEndpoint instead */
     @Export(name="endpointId", refs={String.class}, tree="[0]")
     private Output<String> endpointId;
 

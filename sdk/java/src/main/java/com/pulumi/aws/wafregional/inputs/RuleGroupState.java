@@ -19,14 +19,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     public static final RuleGroupState Empty = new RuleGroupState();
 
     /**
-     * A list of activated rules, see below
+     * List of activated rules. See `activatedRule` Block below for details.
      * 
      */
     @Import(name="activatedRules")
     private @Nullable Output<List<RuleGroupActivatedRuleArgs>> activatedRules;
 
     /**
-     * @return A list of activated rules, see below
+     * @return List of activated rules. See `activatedRule` Block below for details.
      * 
      */
     public Optional<Output<List<RuleGroupActivatedRuleArgs>>> activatedRules() {
@@ -34,14 +34,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of the WAF Regional Rule Group.
+     * ARN of the WAF Regional Rule Group.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The ARN of the WAF Regional Rule Group.
+     * @return ARN of the WAF Regional Rule Group.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -49,14 +49,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A friendly name for the metrics from the rule group
+     * Friendly name for the metrics from the rule group.
      * 
      */
     @Import(name="metricName")
     private @Nullable Output<String> metricName;
 
     /**
-     * @return A friendly name for the metrics from the rule group
+     * @return Friendly name for the metrics from the rule group.
      * 
      */
     public Optional<Output<String>> metricName() {
@@ -64,14 +64,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A friendly name of the rule group
+     * Friendly name of the rule group.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return A friendly name of the rule group
+     * @return Friendly name of the rule group.
      * 
      */
     public Optional<Output<String>> name() {
@@ -109,14 +109,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -154,7 +154,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activatedRules A list of activated rules, see below
+         * @param activatedRules List of activated rules. See `activatedRule` Block below for details.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activatedRules A list of activated rules, see below
+         * @param activatedRules List of activated rules. See `activatedRule` Block below for details.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activatedRules A list of activated rules, see below
+         * @param activatedRules List of activated rules. See `activatedRule` Block below for details.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the WAF Regional Rule Group.
+         * @param arn ARN of the WAF Regional Rule Group.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the WAF Regional Rule Group.
+         * @param arn ARN of the WAF Regional Rule Group.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName A friendly name for the metrics from the rule group
+         * @param metricName Friendly name for the metrics from the rule group.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName A friendly name for the metrics from the rule group
+         * @param metricName Friendly name for the metrics from the rule group.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name A friendly name of the rule group
+         * @param name Friendly name of the rule group.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name A friendly name of the rule group
+         * @param name Friendly name of the rule group.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

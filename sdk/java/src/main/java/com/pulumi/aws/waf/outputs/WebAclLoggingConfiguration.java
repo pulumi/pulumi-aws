@@ -14,26 +14,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class WebAclLoggingConfiguration {
     /**
-     * @return ARN of Kinesis Firehose Delivery Stream
+     * @return ARN of Kinesis Firehose Delivery Stream.
      * 
      */
     private String logDestination;
     /**
-     * @return Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+     * @return Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
      * 
      */
     private @Nullable WebAclLoggingConfigurationRedactedFields redactedFields;
 
     private WebAclLoggingConfiguration() {}
     /**
-     * @return ARN of Kinesis Firehose Delivery Stream
+     * @return ARN of Kinesis Firehose Delivery Stream.
      * 
      */
     public String logDestination() {
         return this.logDestination;
     }
     /**
-     * @return Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+     * @return Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
      * 
      */
     public Optional<WebAclLoggingConfigurationRedactedFields> redactedFields() {

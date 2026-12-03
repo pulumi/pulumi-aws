@@ -70,9 +70,8 @@ type GetKeyResult struct {
 	// Description of the API Key.
 	Description string `pulumi:"description"`
 	// Whether the API Key is enabled.
-	Enabled bool `pulumi:"enabled"`
-	// Set to the ID of the API Key.
-	Id string `pulumi:"id"`
+	Enabled bool   `pulumi:"enabled"`
+	Id      string `pulumi:"id"`
 	// Date and time when the API Key was last updated.
 	LastUpdatedDate string `pulumi:"lastUpdatedDate"`
 	// Set to the name of the API Key.
@@ -143,7 +142,6 @@ func (o GetKeyResultOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetKeyResult) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Set to the ID of the API Key.
 func (o GetKeyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKeyResult) string { return v.Id }).(pulumi.StringOutput)
 }

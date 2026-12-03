@@ -16,14 +16,14 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
     public static final XssMatchSetXssMatchTupleArgs Empty = new XssMatchSetXssMatchTupleArgs();
 
     /**
-     * Specifies where in a web request to look for cross-site scripting attacks.
+     * Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatch", required=true)
     private Output<XssMatchSetXssMatchTupleFieldToMatchArgs> fieldToMatch;
 
     /**
-     * @return Specifies where in a web request to look for cross-site scripting attacks.
+     * @return Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<XssMatchSetXssMatchTupleFieldToMatchArgs> fieldToMatch() {
@@ -31,22 +31,14 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation)
-     * for all supported values.
+     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation) for all supported values.
      * 
      */
     @Import(name="textTransformation", required=true)
     private Output<String> textTransformation;
 
     /**
-     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation)
-     * for all supported values.
+     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation) for all supported values.
      * 
      */
     public Output<String> textTransformation() {
@@ -79,7 +71,7 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for cross-site scripting attacks.
+         * @param fieldToMatch Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -90,7 +82,7 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for cross-site scripting attacks.
+         * @param fieldToMatch Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -100,11 +92,7 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 
@@ -115,11 +103,7 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 

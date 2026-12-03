@@ -69,9 +69,6 @@ export interface GetVpcIpamResult {
      * If private GUA is enabled.
      */
     readonly enablePrivateGua: boolean;
-    /**
-     * ID of the IPAM resource.
-     */
     readonly id: string;
     /**
      * Region that the IPAM exists in.

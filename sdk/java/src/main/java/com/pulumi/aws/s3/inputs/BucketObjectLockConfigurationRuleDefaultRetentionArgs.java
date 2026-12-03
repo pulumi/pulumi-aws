@@ -3,6 +3,7 @@
 
 package com.pulumi.aws.s3.inputs;
 
+import com.pulumi.aws.s3.inputs.BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
@@ -17,18 +18,33 @@ public final class BucketObjectLockConfigurationRuleDefaultRetentionArgs extends
     public static final BucketObjectLockConfigurationRuleDefaultRetentionArgs Empty = new BucketObjectLockConfigurationRuleDefaultRetentionArgs();
 
     /**
-     * Number of days that you want to specify for the default retention period.
+     * Number of days that you want to specify for the default retention period. Conflicts with `years`.
      * 
      */
     @Import(name="days")
     private @Nullable Output<Integer> days;
 
     /**
-     * @return Number of days that you want to specify for the default retention period.
+     * @return Number of days that you want to specify for the default retention period. Conflicts with `years`.
      * 
      */
     public Optional<Output<Integer>> days() {
         return Optional.ofNullable(this.days);
+    }
+
+    /**
+     * Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+     * 
+     */
+    @Import(name="defaultEventHold")
+    private @Nullable Output<BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs> defaultEventHold;
+
+    /**
+     * @return Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+     * 
+     */
+    public Optional<Output<BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs>> defaultEventHold() {
+        return Optional.ofNullable(this.defaultEventHold);
     }
 
     /**
@@ -47,14 +63,18 @@ public final class BucketObjectLockConfigurationRuleDefaultRetentionArgs extends
     }
 
     /**
-     * Number of years that you want to specify for the default retention period.
+     * Number of years that you want to specify for the default retention period. Conflicts with `days`.
+     * 
+     * &gt; **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
      * 
      */
     @Import(name="years")
     private @Nullable Output<Integer> years;
 
     /**
-     * @return Number of years that you want to specify for the default retention period.
+     * @return Number of years that you want to specify for the default retention period. Conflicts with `days`.
+     * 
+     * &gt; **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
      * 
      */
     public Optional<Output<Integer>> years() {
@@ -65,6 +85,7 @@ public final class BucketObjectLockConfigurationRuleDefaultRetentionArgs extends
 
     private BucketObjectLockConfigurationRuleDefaultRetentionArgs(BucketObjectLockConfigurationRuleDefaultRetentionArgs $) {
         this.days = $.days;
+        this.defaultEventHold = $.defaultEventHold;
         this.mode = $.mode;
         this.years = $.years;
     }
@@ -88,7 +109,7 @@ public final class BucketObjectLockConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param days Number of days that you want to specify for the default retention period.
+         * @param days Number of days that you want to specify for the default retention period. Conflicts with `years`.
          * 
          * @return builder
          * 
@@ -99,13 +120,34 @@ public final class BucketObjectLockConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param days Number of days that you want to specify for the default retention period.
+         * @param days Number of days that you want to specify for the default retention period. Conflicts with `years`.
          * 
          * @return builder
          * 
          */
         public Builder days(Integer days) {
             return days(Output.of(days));
+        }
+
+        /**
+         * @param defaultEventHold Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder defaultEventHold(@Nullable Output<BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs> defaultEventHold) {
+            $.defaultEventHold = defaultEventHold;
+            return this;
+        }
+
+        /**
+         * @param defaultEventHold Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder defaultEventHold(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs defaultEventHold) {
+            return defaultEventHold(Output.of(defaultEventHold));
         }
 
         /**
@@ -130,7 +172,9 @@ public final class BucketObjectLockConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param years Number of years that you want to specify for the default retention period.
+         * @param years Number of years that you want to specify for the default retention period. Conflicts with `days`.
+         * 
+         * &gt; **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
          * 
          * @return builder
          * 
@@ -141,7 +185,9 @@ public final class BucketObjectLockConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param years Number of years that you want to specify for the default retention period.
+         * @param years Number of years that you want to specify for the default retention period. Conflicts with `days`.
+         * 
+         * &gt; **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
          * 
          * @return builder
          * 

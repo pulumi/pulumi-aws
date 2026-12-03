@@ -93,6 +93,35 @@ import (
 //	}
 //
 // ```
+//
+// ### Find an internet gateway firewall by VPC
+//
+// AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/networkfirewall"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := networkfirewall.LookupFirewall(ctx, &networkfirewall.LookupFirewallArgs{
+//				Name:         pulumi.StringRef(exampleAwsVpc.Id),
+//				FirewallType: pulumi.StringRef("IGW_FIREWALL"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupFirewall(ctx *pulumi.Context, args *LookupFirewallArgs, opts ...pulumi.InvokeOption) (*LookupFirewallResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupFirewallResult
@@ -107,9 +136,11 @@ func LookupFirewall(ctx *pulumi.Context, args *LookupFirewallArgs, opts ...pulum
 type LookupFirewallArgs struct {
 	// ARN of the firewall.
 	Arn *string `pulumi:"arn"`
+	// Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+	FirewallType *string `pulumi:"firewallType"`
 	// Descriptive name of the firewall.
 	//
-	// One or more of these arguments is required.
+	// One or more of `arn` and `name` is required.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -139,8 +170,11 @@ type LookupFirewallResult struct {
 	FirewallPolicyChangeProtection bool `pulumi:"firewallPolicyChangeProtection"`
 	// Nested list of information about the current status of the firewall.
 	FirewallStatuses []GetFirewallFirewallStatus `pulumi:"firewallStatuses"`
+	FirewallType     string                      `pulumi:"firewallType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
+	// Internet gateway firewall settings. Only set for internet gateway firewalls.
+	IgwFirewallConfigurations []GetFirewallIgwFirewallConfiguration `pulumi:"igwFirewallConfigurations"`
 	// Descriptive name of the firewall.
 	Name   string `pulumi:"name"`
 	Region string `pulumi:"region"`
@@ -169,9 +203,11 @@ func LookupFirewallOutput(ctx *pulumi.Context, args LookupFirewallOutputArgs, op
 type LookupFirewallOutputArgs struct {
 	// ARN of the firewall.
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
+	// Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+	FirewallType pulumi.StringPtrInput `pulumi:"firewallType"`
 	// Descriptive name of the firewall.
 	//
-	// One or more of these arguments is required.
+	// One or more of `arn` and `name` is required.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
@@ -248,9 +284,18 @@ func (o LookupFirewallResultOutput) FirewallStatuses() GetFirewallFirewallStatus
 	return o.ApplyT(func(v LookupFirewallResult) []GetFirewallFirewallStatus { return v.FirewallStatuses }).(GetFirewallFirewallStatusArrayOutput)
 }
 
+func (o LookupFirewallResultOutput) FirewallType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupFirewallResult) string { return v.FirewallType }).(pulumi.StringOutput)
+}
+
 // The provider-assigned unique ID for this managed resource.
 func (o LookupFirewallResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Internet gateway firewall settings. Only set for internet gateway firewalls.
+func (o LookupFirewallResultOutput) IgwFirewallConfigurations() GetFirewallIgwFirewallConfigurationArrayOutput {
+	return o.ApplyT(func(v LookupFirewallResult) []GetFirewallIgwFirewallConfiguration { return v.IgwFirewallConfigurations }).(GetFirewallIgwFirewallConfigurationArrayOutput)
 }
 
 // Descriptive name of the firewall.

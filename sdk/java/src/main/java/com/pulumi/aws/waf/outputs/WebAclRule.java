@@ -16,18 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class WebAclRule {
     /**
-     * @return The action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`.
+     * @return Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` Block below for details.
      * 
      */
     private @Nullable WebAclRuleAction action;
     /**
-     * @return Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`.
+     * @return Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `overrideAction` Block below for details.
      * 
      */
     private @Nullable WebAclRuleOverrideAction overrideAction;
     /**
-     * @return Specifies the order in which the rules in a WebACL are evaluated.
-     * Rules with a lower value are evaluated before rules with a higher value.
+     * @return Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
      * 
      */
     private Integer priority;
@@ -37,29 +36,28 @@ public final class WebAclRule {
      */
     private String ruleId;
     /**
-     * @return The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+     * @return Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is `REGULAR`. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
      * 
      */
     private @Nullable String type;
 
     private WebAclRule() {}
     /**
-     * @return The action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`.
+     * @return Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` Block below for details.
      * 
      */
     public Optional<WebAclRuleAction> action() {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`.
+     * @return Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `overrideAction` Block below for details.
      * 
      */
     public Optional<WebAclRuleOverrideAction> overrideAction() {
         return Optional.ofNullable(this.overrideAction);
     }
     /**
-     * @return Specifies the order in which the rules in a WebACL are evaluated.
-     * Rules with a lower value are evaluated before rules with a higher value.
+     * @return Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
      * 
      */
     public Integer priority() {
@@ -73,7 +71,7 @@ public final class WebAclRule {
         return this.ruleId;
     }
     /**
-     * @return The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+     * @return Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is `REGULAR`. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
      * 
      */
     public Optional<String> type() {

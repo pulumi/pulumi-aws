@@ -82,9 +82,6 @@ export interface GetAmiIdsResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
-    /**
-     * List of the Auto Scaling groups in the current region.
-     */
     readonly names: string[];
     readonly region: string;
 }

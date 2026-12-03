@@ -17,18 +17,14 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
     public static final SizeConstraintSetSizeConstraintArgs Empty = new SizeConstraintSetSizeConstraintArgs();
 
     /**
-     * The type of comparison you want to perform.
-     * e.g., `EQ`, `NE`, `LT`, `GT`.
-     * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+     * Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
      * 
      */
     @Import(name="comparisonOperator", required=true)
     private Output<String> comparisonOperator;
 
     /**
-     * @return The type of comparison you want to perform.
-     * e.g., `EQ`, `NE`, `LT`, `GT`.
-     * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+     * @return Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
      * 
      */
     public Output<String> comparisonOperator() {
@@ -36,14 +32,14 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
     }
 
     /**
-     * Specifies where in a web request to look for the size constraint.
+     * Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatch", required=true)
     private Output<SizeConstraintSetSizeConstraintFieldToMatchArgs> fieldToMatch;
 
     /**
-     * @return Specifies where in a web request to look for the size constraint.
+     * @return Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<SizeConstraintSetSizeConstraintFieldToMatchArgs> fieldToMatch() {
@@ -51,16 +47,14 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
     }
 
     /**
-     * The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-     * Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+     * Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
      * 
      */
     @Import(name="size", required=true)
     private Output<Integer> size;
 
     /**
-     * @return The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-     * Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+     * @return Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
      * 
      */
     public Output<Integer> size() {
@@ -68,24 +62,14 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
     }
 
     /**
-     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-     * for all supported values.
-     * **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
      * 
      */
     @Import(name="textTransformation", required=true)
     private Output<String> textTransformation;
 
     /**
-     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-     * for all supported values.
-     * **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
      * 
      */
     public Output<String> textTransformation() {
@@ -120,9 +104,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param comparisonOperator The type of comparison you want to perform.
-         * e.g., `EQ`, `NE`, `LT`, `GT`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+         * @param comparisonOperator Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
          * 
          * @return builder
          * 
@@ -133,9 +115,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param comparisonOperator The type of comparison you want to perform.
-         * e.g., `EQ`, `NE`, `LT`, `GT`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+         * @param comparisonOperator Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
          * 
          * @return builder
          * 
@@ -145,7 +125,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for the size constraint.
+         * @param fieldToMatch Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -156,7 +136,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for the size constraint.
+         * @param fieldToMatch Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -166,8 +146,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param size The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-         * Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+         * @param size Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
          * 
          * @return builder
          * 
@@ -178,8 +157,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param size The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-         * Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+         * @param size Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
          * 
          * @return builder
          * 
@@ -189,12 +167,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-         * for all supported values.
-         * **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
          * 
          * @return builder
          * 
@@ -205,12 +178,7 @@ public final class SizeConstraintSetSizeConstraintArgs extends com.pulumi.resour
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-         * for all supported values.
-         * **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
          * 
          * @return builder
          * 

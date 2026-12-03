@@ -83,15 +83,15 @@ export class XssMatchSet extends pulumi.CustomResource {
     }
 
     /**
-     * ARN
+     * ARN.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name or description of the SizeConstraintSet.
+     * Name or description of the XssMatchSet.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
      */
     declare public readonly xssMatchTuples: pulumi.Output<outputs.waf.XssMatchSetXssMatchTuple[] | undefined>;
 
@@ -127,15 +127,15 @@ export class XssMatchSet extends pulumi.CustomResource {
  */
 export interface XssMatchSetState {
     /**
-     * ARN
+     * ARN.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name or description of the SizeConstraintSet.
+     * Name or description of the XssMatchSet.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
      */
     xssMatchTuples?: pulumi.Input<pulumi.Input<inputs.waf.XssMatchSetXssMatchTuple>[] | undefined>;
 }
@@ -145,11 +145,11 @@ export interface XssMatchSetState {
  */
 export interface XssMatchSetArgs {
     /**
-     * The name or description of the SizeConstraintSet.
+     * Name or description of the XssMatchSet.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
      */
     xssMatchTuples?: pulumi.Input<pulumi.Input<inputs.waf.XssMatchSetXssMatchTuple>[] | undefined>;
 }

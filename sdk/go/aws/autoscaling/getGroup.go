@@ -92,7 +92,7 @@ type LookupGroupResult struct {
 	MinSize int `pulumi:"minSize"`
 	// List of mixed instances policy objects for the group.
 	MixedInstancesPolicies []GetGroupMixedInstancesPolicy `pulumi:"mixedInstancesPolicies"`
-	// Name of the Auto Scaling group.
+	// Name of the launch template.
 	Name string `pulumi:"name"`
 	// Whether newly launched instances are protected from termination by Amazon EC2 Auto Scaling when scaling in.
 	NewInstancesProtectedFromScaleIn bool `pulumi:"newInstancesProtectedFromScaleIn"`
@@ -240,7 +240,7 @@ func (o LookupGroupResultOutput) MixedInstancesPolicies() GetGroupMixedInstances
 	return o.ApplyT(func(v LookupGroupResult) []GetGroupMixedInstancesPolicy { return v.MixedInstancesPolicies }).(GetGroupMixedInstancesPolicyArrayOutput)
 }
 
-// Name of the Auto Scaling group.
+// Name of the launch template.
 func (o LookupGroupResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGroupResult) string { return v.Name }).(pulumi.StringOutput)
 }

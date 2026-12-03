@@ -103,7 +103,7 @@ namespace Pulumi.Aws.Workspaces
         private Dictionary<string, string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory.
+        /// Map of tags assigned to the WorkSpaces directory.
         /// </summary>
         public Dictionary<string, string> Tags
         {
@@ -135,7 +135,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory.
+        /// Map of tags assigned to the WorkSpaces directory.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -161,6 +161,9 @@ namespace Pulumi.Aws.Workspaces
         /// Directory alias.
         /// </summary>
         public readonly string Alias;
+        /// <summary>
+        /// Configuration of certificate-based authentication (CBA) integration.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDirectoryCertificateBasedAuthPropertyResult> CertificateBasedAuthProperties;
         /// <summary>
         /// User name for the service account.
@@ -196,9 +199,12 @@ namespace Pulumi.Aws.Workspaces
         /// Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
         /// </summary>
         public readonly string RegistrationCode;
+        /// <summary>
+        /// Configuration of SAML authentication integration.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDirectorySamlPropertyResult> SamlProperties;
         /// <summary>
-        /// The permissions to enable or disable self-service capabilities.
+        /// Permissions to enable or disable self-service capabilities.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDirectorySelfServicePermissionResult> SelfServicePermissions;
         /// <summary>
@@ -206,7 +212,7 @@ namespace Pulumi.Aws.Workspaces
         /// </summary>
         public readonly ImmutableArray<string> SubnetIds;
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory.
+        /// Map of tags assigned to the WorkSpaces directory.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
@@ -214,31 +220,31 @@ namespace Pulumi.Aws.Workspaces
         /// </summary>
         public readonly string Tenancy;
         /// <summary>
-        /// The user identity type for the WorkSpaces directory.
+        /// User identity type for the WorkSpaces directory.
         /// </summary>
         public readonly string UserIdentityType;
         /// <summary>
-        /// Specifies which devices and operating systems users can use to access their WorkSpaces.
+        /// Devices and operating systems that users can use to access their WorkSpaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDirectoryWorkspaceAccessPropertyResult> WorkspaceAccessProperties;
         /// <summary>
-        /// The default properties that are used for creating WorkSpaces.
+        /// Default properties that are used for creating WorkSpaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDirectoryWorkspaceCreationPropertyResult> WorkspaceCreationProperties;
         /// <summary>
-        /// The description of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Description of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         public readonly string WorkspaceDirectoryDescription;
         /// <summary>
-        /// The name of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Name of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         public readonly string WorkspaceDirectoryName;
         /// <summary>
-        /// The identifier of the security group that is assigned to new WorkSpaces.
+        /// Identifier of the security group that is assigned to new WorkSpaces.
         /// </summary>
         public readonly string WorkspaceSecurityGroupId;
         /// <summary>
-        /// The type of WorkSpaces directory.
+        /// Type of WorkSpaces directory.
         /// </summary>
         public readonly string WorkspaceType;
 

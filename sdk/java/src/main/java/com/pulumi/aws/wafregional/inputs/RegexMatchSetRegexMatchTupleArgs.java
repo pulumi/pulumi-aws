@@ -16,14 +16,14 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
     public static final RegexMatchSetRegexMatchTupleArgs Empty = new RegexMatchSetRegexMatchTupleArgs();
 
     /**
-     * The part of a web request that you want to search, such as a specified header or a query string.
+     * Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatch", required=true)
     private Output<RegexMatchSetRegexMatchTupleFieldToMatchArgs> fieldToMatch;
 
     /**
-     * @return The part of a web request that you want to search, such as a specified header or a query string.
+     * @return Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<RegexMatchSetRegexMatchTupleFieldToMatchArgs> fieldToMatch() {
@@ -31,14 +31,14 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
     }
 
     /**
-     * The ID of a Regex Pattern Set.
+     * ID of a Regex Pattern Set.
      * 
      */
     @Import(name="regexPatternSetId", required=true)
     private Output<String> regexPatternSetId;
 
     /**
-     * @return The ID of a Regex Pattern Set.
+     * @return ID of a Regex Pattern Set.
      * 
      */
     public Output<String> regexPatternSetId() {
@@ -46,20 +46,14 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
     }
 
     /**
-     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-     * for all supported values.
+     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
      * 
      */
     @Import(name="textTransformation", required=true)
     private Output<String> textTransformation;
 
     /**
-     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-     * for all supported values.
+     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
      * 
      */
     public Output<String> textTransformation() {
@@ -93,7 +87,7 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param fieldToMatch The part of a web request that you want to search, such as a specified header or a query string.
+         * @param fieldToMatch Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -104,7 +98,7 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param fieldToMatch The part of a web request that you want to search, such as a specified header or a query string.
+         * @param fieldToMatch Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -114,7 +108,7 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param regexPatternSetId The ID of a Regex Pattern Set.
+         * @param regexPatternSetId ID of a Regex Pattern Set.
          * 
          * @return builder
          * 
@@ -125,7 +119,7 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param regexPatternSetId The ID of a Regex Pattern Set.
+         * @param regexPatternSetId ID of a Regex Pattern Set.
          * 
          * @return builder
          * 
@@ -135,10 +129,7 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 
@@ -149,10 +140,7 @@ public final class RegexMatchSetRegexMatchTupleArgs extends com.pulumi.resources
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 

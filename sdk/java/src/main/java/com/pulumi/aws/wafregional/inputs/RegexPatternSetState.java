@@ -17,14 +17,14 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     public static final RegexPatternSetState Empty = new RegexPatternSetState();
 
     /**
-     * The name or description of the Regex Pattern Set.
+     * Name or description of the Regex Pattern Set.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the Regex Pattern Set.
+     * @return Name or description of the Regex Pattern Set.
      * 
      */
     public Optional<Output<String>> name() {
@@ -32,14 +32,14 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
+     * List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
      * 
      */
     @Import(name="regexPatternStrings")
     private @Nullable Output<List<String>> regexPatternStrings;
 
     /**
-     * @return A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
+     * @return List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
      * 
      */
     public Optional<Output<List<String>>> regexPatternStrings() {
@@ -88,7 +88,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The name or description of the Regex Pattern Set.
+         * @param name Name or description of the Regex Pattern Set.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name The name or description of the Regex Pattern Set.
+         * @param name Name or description of the Regex Pattern Set.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regexPatternStrings A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
+         * @param regexPatternStrings List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regexPatternStrings A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
+         * @param regexPatternStrings List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regexPatternStrings A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
+         * @param regexPatternStrings List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`.
          * 
          * @return builder
          * 

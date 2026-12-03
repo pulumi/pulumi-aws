@@ -16,8 +16,6 @@ namespace Pulumi.Aws.ApiGateway
     /// 
     /// ## Example Usage
     /// 
-    /// ### End-to-end
-    /// 
     /// ### Off
     /// 
     /// ```csharp

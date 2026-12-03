@@ -75,28 +75,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafregional/byteMatchSet:ByteMatchSet")
 public class ByteMatchSet extends com.pulumi.resources.CustomResource {
     /**
-     * Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+     * Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
      * 
      */
     @Export(name="byteMatchTuples", refs={List.class,ByteMatchSetByteMatchTuple.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ByteMatchSetByteMatchTuple>> byteMatchTuples;
 
     /**
-     * @return Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+     * @return Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
      * 
      */
     public Output<Optional<List<ByteMatchSetByteMatchTuple>>> byteMatchTuples() {
         return Codegen.optional(this.byteMatchTuples);
     }
     /**
-     * The name or description of the ByteMatchSet.
+     * Name or description of the ByteMatchSet.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the ByteMatchSet.
+     * @return Name or description of the ByteMatchSet.
      * 
      */
     public Output<String> name() {

@@ -18,7 +18,7 @@ public final class WebAclLoggingConfigurationRedactedFieldsFieldToMatch {
      */
     private @Nullable String data;
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+     * @return Part of the web request that you want AWS WAF to search for a specified string. E.g., `HEADER` or `METHOD`.
      * 
      */
     private String type;
@@ -32,7 +32,7 @@ public final class WebAclLoggingConfigurationRedactedFieldsFieldToMatch {
         return Optional.ofNullable(this.data);
     }
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+     * @return Part of the web request that you want AWS WAF to search for a specified string. E.g., `HEADER` or `METHOD`.
      * 
      */
     public String type() {

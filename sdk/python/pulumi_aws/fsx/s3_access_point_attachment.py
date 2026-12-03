@@ -21,27 +21,32 @@ __all__ = ['S3AccessPointAttachmentArgs', 'S3AccessPointAttachment']
 @pulumi.input_type
 class S3AccessPointAttachmentArgs:
     def __init__(__self__, *,
-                 openzfs_configuration: pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationArgs'],
                  type: pulumi.Input[_builtins.str],
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 ontap_configuration: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationArgs']] = None,
+                 openzfs_configuration: pulumi.Input[Optional['S3AccessPointAttachmentOpenzfsConfigurationArgs']] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  s3_access_point: pulumi.Input[Optional['S3AccessPointAttachmentS3AccessPointArgs']] = None,
                  timeouts: pulumi.Input[Optional['S3AccessPointAttachmentTimeoutsArgs']] = None):
         """
         The set of arguments for constructing a S3AccessPointAttachment resource.
 
-        :param pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationArgs'] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfs_configuration` Block for details.
-        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `OpenZFS`.
+        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] name: Name of the S3 access point.
+        :param pulumi.Input['S3AccessPointAttachmentOntapConfigurationArgs'] ontap_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `ontap_configuration` Block for details.
+        :param pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationArgs'] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `openzfs_configuration` Block for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input['S3AccessPointAttachmentS3AccessPointArgs'] s3_access_point: S3 access point configuration. See `s3_access_point` Block for details.
         """
-        pulumi.set(__self__, "openzfs_configuration", openzfs_configuration)
         pulumi.set(__self__, "type", type)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if ontap_configuration is not None:
+            pulumi.set(__self__, "ontap_configuration", ontap_configuration)
+        if openzfs_configuration is not None:
+            pulumi.set(__self__, "openzfs_configuration", openzfs_configuration)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if s3_access_point is not None:
@@ -50,22 +55,10 @@ class S3AccessPointAttachmentArgs:
             pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
-    @pulumi.getter(name="openzfsConfiguration")
-    def openzfs_configuration(self) -> pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationArgs']:
-        """
-        Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfs_configuration` Block for details.
-        """
-        return pulumi.get(self, "openzfs_configuration")
-
-    @openzfs_configuration.setter
-    def openzfs_configuration(self, value: pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationArgs']):
-        pulumi.set(self, "openzfs_configuration", value)
-
-    @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of S3 access point. Valid values: `OpenZFS`.
+        Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
 
         The following arguments are optional:
         """
@@ -86,6 +79,30 @@ class S3AccessPointAttachmentArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ontapConfiguration")
+    def ontap_configuration(self) -> pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationArgs']]:
+        """
+        Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `ontap_configuration` Block for details.
+        """
+        return pulumi.get(self, "ontap_configuration")
+
+    @ontap_configuration.setter
+    def ontap_configuration(self, value: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationArgs']]):
+        pulumi.set(self, "ontap_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="openzfsConfiguration")
+    def openzfs_configuration(self) -> pulumi.Input[Optional['S3AccessPointAttachmentOpenzfsConfigurationArgs']]:
+        """
+        Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `openzfs_configuration` Block for details.
+        """
+        return pulumi.get(self, "openzfs_configuration")
+
+    @openzfs_configuration.setter
+    def openzfs_configuration(self, value: pulumi.Input[Optional['S3AccessPointAttachmentOpenzfsConfigurationArgs']]):
+        pulumi.set(self, "openzfs_configuration", value)
 
     @_builtins.property
     @pulumi.getter
@@ -125,6 +142,7 @@ class S3AccessPointAttachmentArgs:
 class _S3AccessPointAttachmentState:
     def __init__(__self__, *,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 ontap_configuration: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationArgs']] = None,
                  openzfs_configuration: pulumi.Input[Optional['S3AccessPointAttachmentOpenzfsConfigurationArgs']] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  s3_access_point: pulumi.Input[Optional['S3AccessPointAttachmentS3AccessPointArgs']] = None,
@@ -136,17 +154,20 @@ class _S3AccessPointAttachmentState:
         Input properties used for looking up and filtering S3AccessPointAttachment resources.
 
         :param pulumi.Input[_builtins.str] name: Name of the S3 access point.
-        :param pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationArgs'] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfs_configuration` Block for details.
+        :param pulumi.Input['S3AccessPointAttachmentOntapConfigurationArgs'] ontap_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `ontap_configuration` Block for details.
+        :param pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationArgs'] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `openzfs_configuration` Block for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input['S3AccessPointAttachmentS3AccessPointArgs'] s3_access_point: S3 access point configuration. See `s3_access_point` Block for details.
         :param pulumi.Input[_builtins.str] s3_access_point_alias: S3 access point's alias.
         :param pulumi.Input[_builtins.str] s3_access_point_arn: S3 access point's ARN.
-        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `OpenZFS`.
+        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
                
                The following arguments are optional:
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if ontap_configuration is not None:
+            pulumi.set(__self__, "ontap_configuration", ontap_configuration)
         if openzfs_configuration is not None:
             pulumi.set(__self__, "openzfs_configuration", openzfs_configuration)
         if region is not None:
@@ -175,10 +196,22 @@ class _S3AccessPointAttachmentState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="ontapConfiguration")
+    def ontap_configuration(self) -> pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationArgs']]:
+        """
+        Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `ontap_configuration` Block for details.
+        """
+        return pulumi.get(self, "ontap_configuration")
+
+    @ontap_configuration.setter
+    def ontap_configuration(self, value: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationArgs']]):
+        pulumi.set(self, "ontap_configuration", value)
+
+    @_builtins.property
     @pulumi.getter(name="openzfsConfiguration")
     def openzfs_configuration(self) -> pulumi.Input[Optional['S3AccessPointAttachmentOpenzfsConfigurationArgs']]:
         """
-        Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfs_configuration` Block for details.
+        Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `openzfs_configuration` Block for details.
         """
         return pulumi.get(self, "openzfs_configuration")
 
@@ -247,7 +280,7 @@ class _S3AccessPointAttachmentState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of S3 access point. Valid values: `OpenZFS`.
+        Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
 
         The following arguments are optional:
         """
@@ -265,6 +298,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 ontap_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOntapConfigurationArgs', 'S3AccessPointAttachmentOntapConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOntapConfiguration']]] = None,
                  openzfs_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  s3_access_point: pulumi.Input[Optional[Union['S3AccessPointAttachmentS3AccessPointArgs', 'S3AccessPointAttachmentS3AccessPointArgsDict', 'outputs.S3AccessPointAttachmentS3AccessPoint']]] = None,
@@ -275,6 +309,8 @@ class S3AccessPointAttachment(pulumi.CustomResource):
         Manages an Amazon FSx S3 Access Point attachment.
 
         ## Example Usage
+
+        ### FSx for OpenZFS
 
         ```python
         import pulumi
@@ -293,6 +329,26 @@ class S3AccessPointAttachment(pulumi.CustomResource):
             },
             name="example-attachment",
             type="OPENZFS")
+        ```
+
+        ### FSx for NetApp ONTAP
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.fsx.S3AccessPointAttachment("example",
+            ontap_configuration={
+                "file_system_identity": {
+                    "unix_user": {
+                        "name": "root",
+                    },
+                    "type": "UNIX",
+                },
+                "volume_id": example_aws_fsx_ontap_volume["id"],
+            },
+            name="example-attachment",
+            type="ONTAP")
         ```
 
         ## Import
@@ -307,10 +363,11 @@ class S3AccessPointAttachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Name of the S3 access point.
-        :param pulumi.Input[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfs_configuration` Block for details.
+        :param pulumi.Input[Union['S3AccessPointAttachmentOntapConfigurationArgs', 'S3AccessPointAttachmentOntapConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOntapConfiguration']] ontap_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `ontap_configuration` Block for details.
+        :param pulumi.Input[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `openzfs_configuration` Block for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Union['S3AccessPointAttachmentS3AccessPointArgs', 'S3AccessPointAttachmentS3AccessPointArgsDict', 'outputs.S3AccessPointAttachmentS3AccessPoint']] s3_access_point: S3 access point configuration. See `s3_access_point` Block for details.
-        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `OpenZFS`.
+        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
                
                The following arguments are optional:
         """
@@ -324,6 +381,8 @@ class S3AccessPointAttachment(pulumi.CustomResource):
         Manages an Amazon FSx S3 Access Point attachment.
 
         ## Example Usage
+
+        ### FSx for OpenZFS
 
         ```python
         import pulumi
@@ -342,6 +401,26 @@ class S3AccessPointAttachment(pulumi.CustomResource):
             },
             name="example-attachment",
             type="OPENZFS")
+        ```
+
+        ### FSx for NetApp ONTAP
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.fsx.S3AccessPointAttachment("example",
+            ontap_configuration={
+                "file_system_identity": {
+                    "unix_user": {
+                        "name": "root",
+                    },
+                    "type": "UNIX",
+                },
+                "volume_id": example_aws_fsx_ontap_volume["id"],
+            },
+            name="example-attachment",
+            type="ONTAP")
         ```
 
         ## Import
@@ -369,6 +448,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 ontap_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOntapConfigurationArgs', 'S3AccessPointAttachmentOntapConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOntapConfiguration']]] = None,
                  openzfs_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  s3_access_point: pulumi.Input[Optional[Union['S3AccessPointAttachmentS3AccessPointArgs', 'S3AccessPointAttachmentS3AccessPointArgsDict', 'outputs.S3AccessPointAttachmentS3AccessPoint']]] = None,
@@ -384,8 +464,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
             __props__ = S3AccessPointAttachmentArgs.__new__(S3AccessPointAttachmentArgs)
 
             __props__.__dict__["name"] = name
-            if openzfs_configuration is None and not opts.urn:
-                raise TypeError("Missing required property 'openzfs_configuration'")
+            __props__.__dict__["ontap_configuration"] = ontap_configuration
             __props__.__dict__["openzfs_configuration"] = openzfs_configuration
             __props__.__dict__["region"] = region
             __props__.__dict__["s3_access_point"] = s3_access_point
@@ -406,6 +485,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            ontap_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOntapConfigurationArgs', 'S3AccessPointAttachmentOntapConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOntapConfiguration']]] = None,
             openzfs_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             s3_access_point: pulumi.Input[Optional[Union['S3AccessPointAttachmentS3AccessPointArgs', 'S3AccessPointAttachmentS3AccessPointArgsDict', 'outputs.S3AccessPointAttachmentS3AccessPoint']]] = None,
@@ -421,12 +501,13 @@ class S3AccessPointAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Name of the S3 access point.
-        :param pulumi.Input[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfs_configuration` Block for details.
+        :param pulumi.Input[Union['S3AccessPointAttachmentOntapConfigurationArgs', 'S3AccessPointAttachmentOntapConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOntapConfiguration']] ontap_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `ontap_configuration` Block for details.
+        :param pulumi.Input[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']] openzfs_configuration: Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `openzfs_configuration` Block for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Union['S3AccessPointAttachmentS3AccessPointArgs', 'S3AccessPointAttachmentS3AccessPointArgsDict', 'outputs.S3AccessPointAttachmentS3AccessPoint']] s3_access_point: S3 access point configuration. See `s3_access_point` Block for details.
         :param pulumi.Input[_builtins.str] s3_access_point_alias: S3 access point's alias.
         :param pulumi.Input[_builtins.str] s3_access_point_arn: S3 access point's ARN.
-        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `OpenZFS`.
+        :param pulumi.Input[_builtins.str] type: Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
                
                The following arguments are optional:
         """
@@ -435,6 +516,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
         __props__ = _S3AccessPointAttachmentState.__new__(_S3AccessPointAttachmentState)
 
         __props__.__dict__["name"] = name
+        __props__.__dict__["ontap_configuration"] = ontap_configuration
         __props__.__dict__["openzfs_configuration"] = openzfs_configuration
         __props__.__dict__["region"] = region
         __props__.__dict__["s3_access_point"] = s3_access_point
@@ -448,6 +530,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            ontap_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOntapConfigurationArgs', 'S3AccessPointAttachmentOntapConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOntapConfiguration']]] = None,
             openzfs_configuration: pulumi.Input[Optional[Union['S3AccessPointAttachmentOpenzfsConfigurationArgs', 'S3AccessPointAttachmentOpenzfsConfigurationArgsDict', 'outputs.S3AccessPointAttachmentOpenzfsConfiguration']]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             s3_access_point: pulumi.Input[Optional[Union['S3AccessPointAttachmentS3AccessPointArgs', 'S3AccessPointAttachmentS3AccessPointArgsDict', 'outputs.S3AccessPointAttachmentS3AccessPoint']]] = None,
@@ -457,6 +540,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
             type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["name"] = name
+        __props__["ontapConfiguration"] = ontap_configuration
         __props__["openzfsConfiguration"] = openzfs_configuration
         __props__["region"] = region
         __props__["s3AccessPoint"] = s3_access_point
@@ -475,10 +559,18 @@ class S3AccessPointAttachment(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @_builtins.property
-    @pulumi.getter(name="openzfsConfiguration")
-    def openzfs_configuration(self) -> pulumi.Output['outputs.S3AccessPointAttachmentOpenzfsConfiguration']:
+    @pulumi.getter(name="ontapConfiguration")
+    def ontap_configuration(self) -> pulumi.Output[Optional['outputs.S3AccessPointAttachmentOntapConfiguration']]:
         """
-        Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfs_configuration` Block for details.
+        Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `ontap_configuration` Block for details.
+        """
+        return pulumi.get(self, "ontap_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="openzfsConfiguration")
+    def openzfs_configuration(self) -> pulumi.Output[Optional['outputs.S3AccessPointAttachmentOpenzfsConfiguration']]:
+        """
+        Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontap_configuration` or `openzfs_configuration` must be specified. See `openzfs_configuration` Block for details.
         """
         return pulumi.get(self, "openzfs_configuration")
 
@@ -523,7 +615,7 @@ class S3AccessPointAttachment(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of S3 access point. Valid values: `OpenZFS`.
+        Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
 
         The following arguments are optional:
         """

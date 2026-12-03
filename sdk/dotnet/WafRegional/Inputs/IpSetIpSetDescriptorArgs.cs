@@ -13,13 +13,13 @@ namespace Pulumi.Aws.WafRegional.Inputs
     public sealed class IpSetIpSetDescriptorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The string like IPV4 or IPV6.
+        /// Type of the IP address, either `IPV4` or `IPV6`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// The CIDR notation.
+        /// CIDR notation of the IP address range from which web requests originate.
         /// </summary>
         [Input("value", required: true)]
         public Input<string> Value { get; set; } = null!;

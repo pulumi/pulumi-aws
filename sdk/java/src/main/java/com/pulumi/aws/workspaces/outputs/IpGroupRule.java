@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class IpGroupRule {
     /**
-     * @return The description of the IP group.
+     * @return Description of the IP rule.
      * 
      */
     private @Nullable String description;
     /**
-     * @return The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+     * @return IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
      * 
      */
     private String source;
 
     private IpGroupRule() {}
     /**
-     * @return The description of the IP group.
+     * @return Description of the IP rule.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+     * @return IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
      * 
      */
     public String source() {

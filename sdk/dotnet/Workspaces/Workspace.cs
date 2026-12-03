@@ -71,25 +71,25 @@ namespace Pulumi.Aws.Workspaces
     public partial class Workspace : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the bundle for the WorkSpace.
+        /// ID of the bundle for the WorkSpace.
         /// </summary>
         [Output("bundleId")]
         public Output<string> BundleId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the WorkSpace, as seen by the operating system.
+        /// Name of the WorkSpace, as seen by the operating system.
         /// </summary>
         [Output("computerName")]
         public Output<string> ComputerName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the directory for the WorkSpace.
+        /// ID of the directory for the WorkSpace.
         /// </summary>
         [Output("directoryId")]
         public Output<string> DirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// The IP address of the WorkSpace.
+        /// IP address of the WorkSpace.
         /// </summary>
         [Output("ipAddress")]
         public Output<string> IpAddress { get; private set; } = null!;
@@ -101,49 +101,49 @@ namespace Pulumi.Aws.Workspaces
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the data stored on the root volume is encrypted.
+        /// Whether the data stored on the root volume is encrypted.
         /// </summary>
         [Output("rootVolumeEncryptionEnabled")]
         public Output<bool?> RootVolumeEncryptionEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The operational state of the WorkSpace.
+        /// Operational state of the WorkSpace.
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
 
         /// <summary>
-        /// The tags for the WorkSpace. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Tags for the WorkSpace. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
 
         /// <summary>
-        /// The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        /// User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
         /// </summary>
         [Output("userName")]
         public Output<string> UserName { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the data stored on the user volume is encrypted.
+        /// Whether the data stored on the user volume is encrypted.
         /// </summary>
         [Output("userVolumeEncryptionEnabled")]
         public Output<bool?> UserVolumeEncryptionEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        /// ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
         /// </summary>
         [Output("volumeEncryptionKey")]
         public Output<string?> VolumeEncryptionKey { get; private set; } = null!;
 
         /// <summary>
-        /// The WorkSpace properties.
+        /// WorkSpace properties. Defined below.
         /// </summary>
         [Output("workspaceProperties")]
         public Output<Outputs.WorkspaceWorkspaceProperties> WorkspaceProperties { get; private set; } = null!;
@@ -195,13 +195,13 @@ namespace Pulumi.Aws.Workspaces
     public sealed class WorkspaceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the bundle for the WorkSpace.
+        /// ID of the bundle for the WorkSpace.
         /// </summary>
         [Input("bundleId", required: true)]
         public Input<string> BundleId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the directory for the WorkSpace.
+        /// ID of the directory for the WorkSpace.
         /// </summary>
         [Input("directoryId", required: true)]
         public Input<string> DirectoryId { get; set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.Aws.Workspaces
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Indicates whether the data stored on the root volume is encrypted.
+        /// Whether the data stored on the root volume is encrypted.
         /// </summary>
         [Input("rootVolumeEncryptionEnabled")]
         public Input<bool>? RootVolumeEncryptionEnabled { get; set; }
@@ -222,7 +222,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// The tags for the WorkSpace. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Tags for the WorkSpace. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -231,25 +231,25 @@ namespace Pulumi.Aws.Workspaces
         }
 
         /// <summary>
-        /// The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        /// User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
         /// </summary>
         [Input("userName", required: true)]
         public Input<string> UserName { get; set; } = null!;
 
         /// <summary>
-        /// Indicates whether the data stored on the user volume is encrypted.
+        /// Whether the data stored on the user volume is encrypted.
         /// </summary>
         [Input("userVolumeEncryptionEnabled")]
         public Input<bool>? UserVolumeEncryptionEnabled { get; set; }
 
         /// <summary>
-        /// The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        /// ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
         /// </summary>
         [Input("volumeEncryptionKey")]
         public Input<string>? VolumeEncryptionKey { get; set; }
 
         /// <summary>
-        /// The WorkSpace properties.
+        /// WorkSpace properties. Defined below.
         /// </summary>
         [Input("workspaceProperties")]
         public Input<Inputs.WorkspaceWorkspacePropertiesArgs>? WorkspaceProperties { get; set; }
@@ -263,25 +263,25 @@ namespace Pulumi.Aws.Workspaces
     public sealed class WorkspaceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the bundle for the WorkSpace.
+        /// ID of the bundle for the WorkSpace.
         /// </summary>
         [Input("bundleId")]
         public Input<string>? BundleId { get; set; }
 
         /// <summary>
-        /// The name of the WorkSpace, as seen by the operating system.
+        /// Name of the WorkSpace, as seen by the operating system.
         /// </summary>
         [Input("computerName")]
         public Input<string>? ComputerName { get; set; }
 
         /// <summary>
-        /// The ID of the directory for the WorkSpace.
+        /// ID of the directory for the WorkSpace.
         /// </summary>
         [Input("directoryId")]
         public Input<string>? DirectoryId { get; set; }
 
         /// <summary>
-        /// The IP address of the WorkSpace.
+        /// IP address of the WorkSpace.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
@@ -293,13 +293,13 @@ namespace Pulumi.Aws.Workspaces
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Indicates whether the data stored on the root volume is encrypted.
+        /// Whether the data stored on the root volume is encrypted.
         /// </summary>
         [Input("rootVolumeEncryptionEnabled")]
         public Input<bool>? RootVolumeEncryptionEnabled { get; set; }
 
         /// <summary>
-        /// The operational state of the WorkSpace.
+        /// Operational state of the WorkSpace.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
@@ -308,7 +308,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// The tags for the WorkSpace. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Tags for the WorkSpace. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -320,7 +320,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -329,25 +329,25 @@ namespace Pulumi.Aws.Workspaces
         }
 
         /// <summary>
-        /// The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+        /// User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
         /// </summary>
         [Input("userName")]
         public Input<string>? UserName { get; set; }
 
         /// <summary>
-        /// Indicates whether the data stored on the user volume is encrypted.
+        /// Whether the data stored on the user volume is encrypted.
         /// </summary>
         [Input("userVolumeEncryptionEnabled")]
         public Input<bool>? UserVolumeEncryptionEnabled { get; set; }
 
         /// <summary>
-        /// The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+        /// ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
         /// </summary>
         [Input("volumeEncryptionKey")]
         public Input<string>? VolumeEncryptionKey { get; set; }
 
         /// <summary>
-        /// The WorkSpace properties.
+        /// WorkSpace properties. Defined below.
         /// </summary>
         [Input("workspaceProperties")]
         public Input<Inputs.WorkspaceWorkspacePropertiesGetArgs>? WorkspaceProperties { get; set; }

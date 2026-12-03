@@ -129,7 +129,109 @@ import javax.annotation.Nullable;
  * 
  * ### Transit Gateway Attached Firewall (Cross Account)
  * 
- * A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+ * This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+ * 
+ * &gt; **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.AwsFunctions;
+ * import com.pulumi.aws.inputs.GetCallerIdentityArgs;
+ * import com.pulumi.aws.inputs.GetAvailabilityZonesArgs;
+ * import com.pulumi.aws.inputs.GetAvailabilityZonesFilterArgs;
+ * import com.pulumi.aws.ec2transitgateway.TransitGateway;
+ * import com.pulumi.aws.ram.ResourceShare;
+ * import com.pulumi.aws.ram.ResourceShareArgs;
+ * import com.pulumi.aws.ram.ResourceAssociation;
+ * import com.pulumi.aws.ram.ResourceAssociationArgs;
+ * import com.pulumi.aws.ram.PrincipalAssociation;
+ * import com.pulumi.aws.ram.PrincipalAssociationArgs;
+ * import com.pulumi.aws.networkfirewall.FirewallPolicy;
+ * import com.pulumi.aws.networkfirewall.FirewallPolicyArgs;
+ * import com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyArgs;
+ * import com.pulumi.aws.networkfirewall.Firewall;
+ * import com.pulumi.aws.networkfirewall.FirewallArgs;
+ * import com.pulumi.aws.networkfirewall.inputs.FirewallAvailabilityZoneMappingArgs;
+ * import com.pulumi.aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter;
+ * import com.pulumi.aws.networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var firewallOwner = AwsFunctions.getCallerIdentity(GetCallerIdentityArgs.builder()
+ *             .build());
+ * 
+ *         final var available = AwsFunctions.getAvailabilityZones(GetAvailabilityZonesArgs.builder()
+ *             .filters(GetAvailabilityZonesFilterArgs.builder()
+ *                 .name("opt-in-status")
+ *                 .values("opt-in-not-required")
+ *                 .build())
+ *             .state("available")
+ *             .build());
+ * 
+ *         // Accepter's side: create and share the Transit Gateway.
+ *         var example = new TransitGateway("example");
+ * 
+ *         var exampleResourceShare = new ResourceShare("exampleResourceShare", ResourceShareArgs.builder()
+ *             .name("example")
+ *             .build());
+ * 
+ *         var exampleResourceAssociation = new ResourceAssociation("exampleResourceAssociation", ResourceAssociationArgs.builder()
+ *             .resourceArn(example.arn())
+ *             .resourceShareArn(exampleResourceShare.arn())
+ *             .build());
+ * 
+ *         var examplePrincipalAssociation = new PrincipalAssociation("examplePrincipalAssociation", PrincipalAssociationArgs.builder()
+ *             .principal(firewallOwner.accountId())
+ *             .resourceShareArn(exampleResourceShare.arn())
+ *             .build());
+ * 
+ *         // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+ *         var exampleFirewallPolicy = new FirewallPolicy("exampleFirewallPolicy", FirewallPolicyArgs.builder()
+ *             .firewallPolicy(FirewallPolicyFirewallPolicyArgs.builder()
+ *                 .statelessFragmentDefaultActions("aws:drop")
+ *                 .statelessDefaultActions("aws:pass")
+ *                 .build())
+ *             .name("example")
+ *             .build());
+ * 
+ *         var exampleFirewall = new Firewall("exampleFirewall", FirewallArgs.builder()
+ *             .availabilityZoneMappings(FirewallAvailabilityZoneMappingArgs.builder()
+ *                 .availabilityZoneId(available.zoneIds()[0])
+ *                 .build())
+ *             .name("example")
+ *             .firewallPolicyArn(exampleFirewallPolicy.arn())
+ *             .transitGatewayId(example.id())
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(                
+ *                     examplePrincipalAssociation,
+ *                     exampleResourceAssociation)
+ *                 .build());
+ * 
+ *         // Accepter's side: accept the attachment.
+ *         var exampleFirewallTransitGatewayAttachmentAccepter = new FirewallTransitGatewayAttachmentAccepter("exampleFirewallTransitGatewayAttachmentAccepter", FirewallTransitGatewayAttachmentAccepterArgs.builder()
+ *             .transitGatewayAttachmentId(exampleFirewall.firewallStatuses().applyValue(_firewallStatuses -> _firewallStatuses.get(0).transitGatewayAttachmentSyncStates().get(0).attachmentId()))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
  * 
  * ## Import
  * 

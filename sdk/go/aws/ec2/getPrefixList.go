@@ -132,8 +132,7 @@ type GetPrefixListResult struct {
 	CidrBlocks []string              `pulumi:"cidrBlocks"`
 	Filters    []GetPrefixListFilter `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
-	// Name of the selected prefix list.
+	Id           string  `pulumi:"id"`
 	Name         string  `pulumi:"name"`
 	PrefixListId *string `pulumi:"prefixListId"`
 	Region       string  `pulumi:"region"`
@@ -189,7 +188,6 @@ func (o GetPrefixListResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the selected prefix list.
 func (o GetPrefixListResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListResult) string { return v.Name }).(pulumi.StringOutput)
 }

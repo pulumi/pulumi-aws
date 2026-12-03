@@ -31,8 +31,8 @@ class SessionLoggerArgs:
         """
         The set of arguments for constructing a SessionLogger resource.
 
-        :param pulumi.Input['SessionLoggerEventFilterArgs'] event_filter: Event filter that determines which events are logged. See Event Filter below.
-        :param pulumi.Input['SessionLoggerLogConfigurationArgs'] log_configuration: Configuration block for specifying where logs are delivered. See Log Configuration below.
+        :param pulumi.Input['SessionLoggerEventFilterArgs'] event_filter: Event filter that determines which events are logged. See `event_filter` Block below.
+        :param pulumi.Input['SessionLoggerLogConfigurationArgs'] log_configuration: Configuration block for specifying where logs are delivered. See `log_configuration` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Map of additional encryption context key-value pairs.
@@ -58,7 +58,7 @@ class SessionLoggerArgs:
     @pulumi.getter(name="eventFilter")
     def event_filter(self) -> pulumi.Input['SessionLoggerEventFilterArgs']:
         """
-        Event filter that determines which events are logged. See Event Filter below.
+        Event filter that determines which events are logged. See `event_filter` Block below.
         """
         return pulumi.get(self, "event_filter")
 
@@ -70,7 +70,7 @@ class SessionLoggerArgs:
     @pulumi.getter(name="logConfiguration")
     def log_configuration(self) -> pulumi.Input['SessionLoggerLogConfigurationArgs']:
         """
-        Configuration block for specifying where logs are delivered. See Log Configuration below.
+        Configuration block for specifying where logs are delivered. See `log_configuration` Block below.
 
         The following arguments are optional:
         """
@@ -161,8 +161,8 @@ class _SessionLoggerState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of ARNs of the web portals associated with the session logger.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key used to encrypt sensitive information.
         :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the session logger resource. Forces replacement if changed.
-        :param pulumi.Input['SessionLoggerEventFilterArgs'] event_filter: Event filter that determines which events are logged. See Event Filter below.
-        :param pulumi.Input['SessionLoggerLogConfigurationArgs'] log_configuration: Configuration block for specifying where logs are delivered. See Log Configuration below.
+        :param pulumi.Input['SessionLoggerEventFilterArgs'] event_filter: Event filter that determines which events are logged. See `event_filter` Block below.
+        :param pulumi.Input['SessionLoggerLogConfigurationArgs'] log_configuration: Configuration block for specifying where logs are delivered. See `log_configuration` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -243,7 +243,7 @@ class _SessionLoggerState:
     @pulumi.getter(name="eventFilter")
     def event_filter(self) -> pulumi.Input[Optional['SessionLoggerEventFilterArgs']]:
         """
-        Event filter that determines which events are logged. See Event Filter below.
+        Event filter that determines which events are logged. See `event_filter` Block below.
         """
         return pulumi.get(self, "event_filter")
 
@@ -255,7 +255,7 @@ class _SessionLoggerState:
     @pulumi.getter(name="logConfiguration")
     def log_configuration(self) -> pulumi.Input[Optional['SessionLoggerLogConfigurationArgs']]:
         """
-        Configuration block for specifying where logs are delivered. See Log Configuration below.
+        Configuration block for specifying where logs are delivered. See `log_configuration` Block below.
 
         The following arguments are optional:
         """
@@ -465,8 +465,8 @@ class SessionLogger(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Map of additional encryption context key-value pairs.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key used to encrypt sensitive information.
         :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the session logger resource. Forces replacement if changed.
-        :param pulumi.Input[Union['SessionLoggerEventFilterArgs', 'SessionLoggerEventFilterArgsDict', 'outputs.SessionLoggerEventFilter']] event_filter: Event filter that determines which events are logged. See Event Filter below.
-        :param pulumi.Input[Union['SessionLoggerLogConfigurationArgs', 'SessionLoggerLogConfigurationArgsDict', 'outputs.SessionLoggerLogConfiguration']] log_configuration: Configuration block for specifying where logs are delivered. See Log Configuration below.
+        :param pulumi.Input[Union['SessionLoggerEventFilterArgs', 'SessionLoggerEventFilterArgsDict', 'outputs.SessionLoggerEventFilter']] event_filter: Event filter that determines which events are logged. See `event_filter` Block below.
+        :param pulumi.Input[Union['SessionLoggerLogConfigurationArgs', 'SessionLoggerLogConfigurationArgsDict', 'outputs.SessionLoggerLogConfiguration']] log_configuration: Configuration block for specifying where logs are delivered. See `log_configuration` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -686,8 +686,8 @@ class SessionLogger(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of ARNs of the web portals associated with the session logger.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key used to encrypt sensitive information.
         :param pulumi.Input[_builtins.str] display_name: Human-readable display name for the session logger resource. Forces replacement if changed.
-        :param pulumi.Input[Union['SessionLoggerEventFilterArgs', 'SessionLoggerEventFilterArgsDict', 'outputs.SessionLoggerEventFilter']] event_filter: Event filter that determines which events are logged. See Event Filter below.
-        :param pulumi.Input[Union['SessionLoggerLogConfigurationArgs', 'SessionLoggerLogConfigurationArgsDict', 'outputs.SessionLoggerLogConfiguration']] log_configuration: Configuration block for specifying where logs are delivered. See Log Configuration below.
+        :param pulumi.Input[Union['SessionLoggerEventFilterArgs', 'SessionLoggerEventFilterArgsDict', 'outputs.SessionLoggerEventFilter']] event_filter: Event filter that determines which events are logged. See `event_filter` Block below.
+        :param pulumi.Input[Union['SessionLoggerLogConfigurationArgs', 'SessionLoggerLogConfigurationArgsDict', 'outputs.SessionLoggerLogConfiguration']] log_configuration: Configuration block for specifying where logs are delivered. See `log_configuration` Block below.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -773,7 +773,7 @@ class SessionLogger(pulumi.CustomResource):
     @pulumi.getter(name="eventFilter")
     def event_filter(self) -> pulumi.Output['outputs.SessionLoggerEventFilter']:
         """
-        Event filter that determines which events are logged. See Event Filter below.
+        Event filter that determines which events are logged. See `event_filter` Block below.
         """
         return pulumi.get(self, "event_filter")
 
@@ -781,7 +781,7 @@ class SessionLogger(pulumi.CustomResource):
     @pulumi.getter(name="logConfiguration")
     def log_configuration(self) -> pulumi.Output['outputs.SessionLoggerLogConfiguration']:
         """
-        Configuration block for specifying where logs are delivered. See Log Configuration below.
+        Configuration block for specifying where logs are delivered. See `log_configuration` Block below.
 
         The following arguments are optional:
         """

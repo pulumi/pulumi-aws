@@ -65,10 +65,11 @@ public final class GetVpcEndpointServiceResult {
     /**
      * @return (**Deprecated**) Region of the endpoint service. Use `serviceRegion` instead.
      * 
-     * @deprecated region is deprecated. Use serviceRegion instead.
+     * @deprecated
+     * region is deprecated. Use serviceRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use serviceRegion instead. */
     private String region;
     private @Nullable String service;
     /**
@@ -89,10 +90,6 @@ public final class GetVpcEndpointServiceResult {
      * 
      */
     private List<String> supportedIpAddressTypes;
-    /**
-     * @return Map of tags assigned to the resource.
-     * 
-     */
     private Map<String,String> tags;
     /**
      * @return Whether or not the service supports endpoint policies - `true` or `false`.
@@ -170,10 +167,11 @@ public final class GetVpcEndpointServiceResult {
     /**
      * @return (**Deprecated**) Region of the endpoint service. Use `serviceRegion` instead.
      * 
-     * @deprecated region is deprecated. Use serviceRegion instead.
+     * @deprecated
+     * region is deprecated. Use serviceRegion instead.
      * 
      */
-    @Deprecated
+    @Deprecated /* region is deprecated. Use serviceRegion instead. */
     public String region() {
         return this.region;
     }
@@ -210,10 +208,6 @@ public final class GetVpcEndpointServiceResult {
     public List<String> supportedIpAddressTypes() {
         return this.supportedIpAddressTypes;
     }
-    /**
-     * @return Map of tags assigned to the resource.
-     * 
-     */
     public Map<String,String> tags() {
         return this.tags;
     }

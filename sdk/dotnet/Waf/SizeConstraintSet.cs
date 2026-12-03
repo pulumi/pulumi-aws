@@ -67,7 +67,7 @@ namespace Pulumi.Aws.Waf
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Parts of web requests that you want to inspect the size of.
+        /// Parts of web requests that you want to inspect the size of. See `SizeConstraints` Block below for details.
         /// </summary>
         [Output("sizeConstraints")]
         public Output<ImmutableArray<Outputs.SizeConstraintSetSizeConstraint>> SizeConstraints { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.SizeConstraintSetSizeConstraintArgs>? _sizeConstraints;
 
         /// <summary>
-        /// Parts of web requests that you want to inspect the size of.
+        /// Parts of web requests that you want to inspect the size of. See `SizeConstraints` Block below for details.
         /// </summary>
         public InputList<Inputs.SizeConstraintSetSizeConstraintArgs> SizeConstraints
         {
@@ -160,7 +160,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.SizeConstraintSetSizeConstraintGetArgs>? _sizeConstraints;
 
         /// <summary>
-        /// Parts of web requests that you want to inspect the size of.
+        /// Parts of web requests that you want to inspect the size of. See `SizeConstraints` Block below for details.
         /// </summary>
         public InputList<Inputs.SizeConstraintSetSizeConstraintGetArgs> SizeConstraints
         {

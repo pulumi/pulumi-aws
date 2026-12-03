@@ -58,18 +58,19 @@ type GetImageArgs struct {
 
 // A collection of values returned by getImage.
 type GetImageResult struct {
-	// The description of the image.
+	// Description of the image.
 	Description string `pulumi:"description"`
 	// The provider-assigned unique ID for this managed resource.
 	Id      string `pulumi:"id"`
 	ImageId string `pulumi:"imageId"`
-	// The name of the image.
-	Name                string `pulumi:"name"`
+	// Name of the image.
+	Name string `pulumi:"name"`
+	// Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
 	OperatingSystemType string `pulumi:"operatingSystemType"`
 	Region              string `pulumi:"region"`
-	// Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+	// Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
 	RequiredTenancy string `pulumi:"requiredTenancy"`
-	// The status of the image.
+	// Status of the image.
 	State string `pulumi:"state"`
 }
 
@@ -105,7 +106,7 @@ func (o GetImageResultOutput) ToGetImageResultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The description of the image.
+// Description of the image.
 func (o GetImageResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -119,11 +120,12 @@ func (o GetImageResultOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The name of the image.
+// Name of the image.
 func (o GetImageResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
 func (o GetImageResultOutput) OperatingSystemType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.OperatingSystemType }).(pulumi.StringOutput)
 }
@@ -132,12 +134,12 @@ func (o GetImageResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+// Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
 func (o GetImageResultOutput) RequiredTenancy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.RequiredTenancy }).(pulumi.StringOutput)
 }
 
-// The status of the image.
+// Status of the image.
 func (o GetImageResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.State }).(pulumi.StringOutput)
 }

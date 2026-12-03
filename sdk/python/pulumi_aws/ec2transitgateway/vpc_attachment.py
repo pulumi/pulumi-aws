@@ -464,6 +464,8 @@ class VpcAttachment(pulumi.CustomResource):
             vpc_id=example_aws_vpc["id"])
         ```
 
+        For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and attach a VPC in the second account to the Transit Gateway, see the `ec2transitgateway.VpcAttachmentAccepter` resource.
+
         ## Import
 
         Using `pulumi import`, import `ec2transitgateway.VpcAttachment` using the EC2 Transit Gateway Attachment identifier. For example:
@@ -507,6 +509,8 @@ class VpcAttachment(pulumi.CustomResource):
             transit_gateway_id=example_aws_ec2_transit_gateway["id"],
             vpc_id=example_aws_vpc["id"])
         ```
+
+        For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and attach a VPC in the second account to the Transit Gateway, see the `ec2transitgateway.VpcAttachmentAccepter` resource.
 
         ## Import
 

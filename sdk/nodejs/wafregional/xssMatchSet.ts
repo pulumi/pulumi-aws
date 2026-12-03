@@ -83,7 +83,7 @@ export class XssMatchSet extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the set
+     * Name of the set.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -91,7 +91,7 @@ export class XssMatchSet extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
      */
     declare public readonly xssMatchTuples: pulumi.Output<outputs.wafregional.XssMatchSetXssMatchTuple[] | undefined>;
 
@@ -127,7 +127,7 @@ export class XssMatchSet extends pulumi.CustomResource {
  */
 export interface XssMatchSetState {
     /**
-     * The name of the set
+     * Name of the set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -135,7 +135,7 @@ export interface XssMatchSetState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
      */
     xssMatchTuples?: pulumi.Input<pulumi.Input<inputs.wafregional.XssMatchSetXssMatchTuple>[] | undefined>;
 }
@@ -145,7 +145,7 @@ export interface XssMatchSetState {
  */
 export interface XssMatchSetArgs {
     /**
-     * The name of the set
+     * Name of the set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -153,7 +153,7 @@ export interface XssMatchSetArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
      */
     xssMatchTuples?: pulumi.Input<pulumi.Input<inputs.wafregional.XssMatchSetXssMatchTuple>[] | undefined>;
 }

@@ -104,7 +104,7 @@ export class TrustStore extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly associatedPortalArns: pulumi.Output<string[]>;
     /**
-     * Set of certificates to include in the trust store. See Certificate below.
+     * Set of certificates to include in the trust store. See `certificate` Block below.
      */
     declare public readonly certificates: pulumi.Output<outputs.workspacesweb.TrustStoreCertificate[] | undefined>;
     /**
@@ -166,7 +166,7 @@ export interface TrustStoreState {
      */
     associatedPortalArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Set of certificates to include in the trust store. See Certificate below.
+     * Set of certificates to include in the trust store. See `certificate` Block below.
      */
     certificates?: pulumi.Input<pulumi.Input<inputs.workspacesweb.TrustStoreCertificate>[] | undefined>;
     /**
@@ -192,7 +192,7 @@ export interface TrustStoreState {
  */
 export interface TrustStoreArgs {
     /**
-     * Set of certificates to include in the trust store. See Certificate below.
+     * Set of certificates to include in the trust store. See `certificate` Block below.
      */
     certificates?: pulumi.Input<pulumi.Input<inputs.workspacesweb.TrustStoreCertificate>[] | undefined>;
     /**

@@ -55,6 +55,8 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and attach a VPC in the second account to the Transit Gateway, see the `aws.ec2transitgateway.VpcAttachmentAccepter` resource.
+ * 
  * ## Import
  * 
  * Using `pulumi import`, import `aws.ec2transitgateway.VpcAttachment` using the EC2 Transit Gateway Attachment identifier. For example:

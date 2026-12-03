@@ -5,6 +5,7 @@ package com.pulumi.aws.lambda;
 
 import com.pulumi.asset.Archive;
 import com.pulumi.aws.lambda.enums.Runtime;
+import com.pulumi.aws.lambda.inputs.FunctionAcceleratorConfigArgs;
 import com.pulumi.aws.lambda.inputs.FunctionCapacityProviderConfigArgs;
 import com.pulumi.aws.lambda.inputs.FunctionDeadLetterConfigArgs;
 import com.pulumi.aws.lambda.inputs.FunctionDurableConfigArgs;
@@ -34,6 +35,21 @@ import javax.annotation.Nullable;
 public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final FunctionArgs Empty = new FunctionArgs();
+
+    /**
+     * Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     * 
+     */
+    @Import(name="acceleratorConfig")
+    private @Nullable Output<FunctionAcceleratorConfigArgs> acceleratorConfig;
+
+    /**
+     * @return Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     * 
+     */
+    public Optional<Output<FunctionAcceleratorConfigArgs>> acceleratorConfig() {
+        return Optional.ofNullable(this.acceleratorConfig);
+    }
 
     /**
      * Instruction set architecture for your Lambda function. Valid values are `[&#34;x8664&#34;]` and `[&#34;arm64&#34;]`. Default is `[&#34;x8664&#34;]`. Removing this attribute, function&#39;s architecture stays the same.
@@ -246,14 +262,14 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+     * ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
      * 
      */
     @Import(name="kmsKeyArn")
     private @Nullable Output<String> kmsKeyArn;
 
     /**
-     * @return ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+     * @return ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
      * 
      */
     public Optional<Output<String>> kmsKeyArn() {
@@ -625,14 +641,14 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      * 
      */
     @Import(name="useResourceTimeoutForPropagation")
     private @Nullable Output<Boolean> useResourceTimeoutForPropagation;
 
     /**
-     * @return Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * @return Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      * 
      */
     public Optional<Output<Boolean>> useResourceTimeoutForPropagation() {
@@ -657,6 +673,7 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
     private FunctionArgs() {}
 
     private FunctionArgs(FunctionArgs $) {
+        this.acceleratorConfig = $.acceleratorConfig;
         this.architectures = $.architectures;
         this.capacityProviderConfig = $.capacityProviderConfig;
         this.code = $.code;
@@ -716,6 +733,27 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder(FunctionArgs defaults) {
             $ = new FunctionArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param acceleratorConfig Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder acceleratorConfig(@Nullable Output<FunctionAcceleratorConfigArgs> acceleratorConfig) {
+            $.acceleratorConfig = acceleratorConfig;
+            return this;
+        }
+
+        /**
+         * @param acceleratorConfig Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder acceleratorConfig(FunctionAcceleratorConfigArgs acceleratorConfig) {
+            return acceleratorConfig(Output.of(acceleratorConfig));
         }
 
         /**
@@ -1023,7 +1061,7 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsKeyArn ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+         * @param kmsKeyArn ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
          * 
          * @return builder
          * 
@@ -1034,7 +1072,7 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsKeyArn ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+         * @param kmsKeyArn ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
          * 
          * @return builder
          * 
@@ -1592,7 +1630,7 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param useResourceTimeoutForPropagation Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+         * @param useResourceTimeoutForPropagation Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
          * 
          * @return builder
          * 
@@ -1603,7 +1641,7 @@ public final class FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param useResourceTimeoutForPropagation Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+         * @param useResourceTimeoutForPropagation Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
          * 
          * @return builder
          * 

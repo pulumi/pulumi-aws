@@ -179,9 +179,8 @@ type LookupVpcEndpointServiceResult struct {
 	ServiceRegions []string `pulumi:"serviceRegions"`
 	ServiceType    string   `pulumi:"serviceType"`
 	// Supported IP address types.
-	SupportedIpAddressTypes []string `pulumi:"supportedIpAddressTypes"`
-	// Map of tags assigned to the resource.
-	Tags map[string]string `pulumi:"tags"`
+	SupportedIpAddressTypes []string          `pulumi:"supportedIpAddressTypes"`
+	Tags                    map[string]string `pulumi:"tags"`
 	// Whether or not the service supports endpoint policies - `true` or `false`.
 	VpcEndpointPolicySupported bool `pulumi:"vpcEndpointPolicySupported"`
 }
@@ -315,7 +314,6 @@ func (o LookupVpcEndpointServiceResultOutput) SupportedIpAddressTypes() pulumi.S
 	return o.ApplyT(func(v LookupVpcEndpointServiceResult) []string { return v.SupportedIpAddressTypes }).(pulumi.StringArrayOutput)
 }
 
-// Map of tags assigned to the resource.
 func (o LookupVpcEndpointServiceResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupVpcEndpointServiceResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

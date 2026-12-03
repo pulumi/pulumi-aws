@@ -15,14 +15,14 @@ public final class WebAclRuleOverrideActionArgs extends com.pulumi.resources.Res
     public static final WebAclRuleOverrideActionArgs Empty = new WebAclRuleOverrideActionArgs();
 
     /**
-     * valid values are: `NONE` or `COUNT`
+     * valid values are: `NONE` or `COUNT`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return valid values are: `NONE` or `COUNT`
+     * @return valid values are: `NONE` or `COUNT`.
      * 
      */
     public Output<String> type() {
@@ -54,7 +54,7 @@ public final class WebAclRuleOverrideActionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param type valid values are: `NONE` or `COUNT`
+         * @param type valid values are: `NONE` or `COUNT`.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class WebAclRuleOverrideActionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param type valid values are: `NONE` or `COUNT`
+         * @param type valid values are: `NONE` or `COUNT`.
          * 
          * @return builder
          * 

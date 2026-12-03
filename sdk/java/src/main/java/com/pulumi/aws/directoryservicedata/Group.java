@@ -138,7 +138,7 @@ public class Group extends com.pulumi.resources.CustomResource {
     /**
      * Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     @Export(name="region", refs={String.class}, tree="[0]")
@@ -147,14 +147,14 @@ public class Group extends com.pulumi.resources.CustomResource {
     /**
      * @return Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     public Output<String> region() {
         return this.region;
     }
     /**
-     * SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / &#92; , [ ] {@literal @}`.
+     * SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / \ , [ ] {@literal @}`.
      * 
      * The following arguments are optional:
      * 
@@ -163,7 +163,7 @@ public class Group extends com.pulumi.resources.CustomResource {
     private Output<String> samAccountName;
 
     /**
-     * @return SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / &#92; , [ ] {@literal @}`.
+     * @return SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + &#34; * ? &lt; &gt; / \ , [ ] {@literal @}`.
      * 
      * The following arguments are optional:
      * 

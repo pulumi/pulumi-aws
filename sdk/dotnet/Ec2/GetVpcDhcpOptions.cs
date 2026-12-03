@@ -295,9 +295,6 @@ namespace Pulumi.Aws.Ec2
         /// ARN of the DHCP Options Set.
         /// </summary>
         public readonly string Arn;
-        /// <summary>
-        /// EC2 DHCP Options ID
-        /// </summary>
         public readonly string DhcpOptionsId;
         /// <summary>
         /// Suffix domain name to used when resolving non Fully Qualified Domain NamesE.g., the `Search` value in the `/etc/resolv.conf` file.

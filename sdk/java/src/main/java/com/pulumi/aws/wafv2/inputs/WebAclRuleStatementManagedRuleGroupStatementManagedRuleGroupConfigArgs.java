@@ -50,69 +50,77 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
     }
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet login_path
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet login_path
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet login_path */
     @Import(name="loginPath")
     private @Nullable Output<String> loginPath;
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet login_path
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet login_path
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet login_path */
     public Optional<Output<String>> loginPath() {
         return Optional.ofNullable(this.loginPath);
     }
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet request_inspection password_field
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet request_inspection password_field
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection password_field */
     @Import(name="passwordField")
     private @Nullable Output<WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigPasswordFieldArgs> passwordField;
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet request_inspection password_field
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet request_inspection password_field
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection password_field */
     public Optional<Output<WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigPasswordFieldArgs>> passwordField() {
         return Optional.ofNullable(this.passwordField);
     }
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet request_inspection payload_type
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet request_inspection payload_type
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection payload_type */
     @Import(name="payloadType")
     private @Nullable Output<String> payloadType;
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet request_inspection payload_type
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet request_inspection payload_type
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection payload_type */
     public Optional<Output<String>> payloadType() {
         return Optional.ofNullable(this.payloadType);
     }
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet request_inspection username_field
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet request_inspection username_field
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection username_field */
     @Import(name="usernameField")
     private @Nullable Output<WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigUsernameFieldArgs> usernameField;
 
     /**
-     * @deprecated Use awsManagedRulesAtpRuleSet request_inspection username_field
+     * @deprecated
+     * Use awsManagedRulesAtpRuleSet request_inspection username_field
      * 
      */
-    @Deprecated
+    @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection username_field */
     public Optional<Output<WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigUsernameFieldArgs>> usernameField() {
         return Optional.ofNullable(this.usernameField);
     }
@@ -187,10 +195,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet login_path
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet login_path
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet login_path */
         public Builder loginPath(@Nullable Output<String> loginPath) {
             $.loginPath = loginPath;
             return this;
@@ -199,10 +208,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet login_path
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet login_path
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet login_path */
         public Builder loginPath(String loginPath) {
             return loginPath(Output.of(loginPath));
         }
@@ -210,10 +220,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet request_inspection password_field
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet request_inspection password_field
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection password_field */
         public Builder passwordField(@Nullable Output<WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigPasswordFieldArgs> passwordField) {
             $.passwordField = passwordField;
             return this;
@@ -222,10 +233,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet request_inspection password_field
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet request_inspection password_field
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection password_field */
         public Builder passwordField(WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigPasswordFieldArgs passwordField) {
             return passwordField(Output.of(passwordField));
         }
@@ -233,10 +245,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet request_inspection payload_type
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet request_inspection payload_type
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection payload_type */
         public Builder payloadType(@Nullable Output<String> payloadType) {
             $.payloadType = payloadType;
             return this;
@@ -245,10 +258,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet request_inspection payload_type
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet request_inspection payload_type
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection payload_type */
         public Builder payloadType(String payloadType) {
             return payloadType(Output.of(payloadType));
         }
@@ -256,10 +270,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet request_inspection username_field
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet request_inspection username_field
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection username_field */
         public Builder usernameField(@Nullable Output<WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigUsernameFieldArgs> usernameField) {
             $.usernameField = usernameField;
             return this;
@@ -268,10 +283,11 @@ public final class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupC
         /**
          * @return builder
          * 
-         * @deprecated Use awsManagedRulesAtpRuleSet request_inspection username_field
+         * @deprecated
+         * Use awsManagedRulesAtpRuleSet request_inspection username_field
          * 
          */
-        @Deprecated
+        @Deprecated /* Use awsManagedRulesAtpRuleSet request_inspection username_field */
         public Builder usernameField(WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigUsernameFieldArgs usernameField) {
             return usernameField(Output.of(usernameField));
         }

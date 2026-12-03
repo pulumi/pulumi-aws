@@ -15,6 +15,11 @@ export type Asset = import("./asset").Asset;
 export const Asset: typeof import("./asset").Asset = null as any;
 utilities.lazyLoad(exports, ["Asset"], () => require("./asset"));
 
+export { AssetFileArgs, AssetFileState } from "./assetFile";
+export type AssetFile = import("./assetFile").AssetFile;
+export const AssetFile: typeof import("./assetFile").AssetFile = null as any;
+utilities.lazyLoad(exports, ["AssetFile"], () => require("./assetFile"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -24,6 +29,8 @@ const _module = {
                 return new AgentSpace(name, <any>undefined, { urn })
             case "aws:devopsagent/asset:Asset":
                 return new Asset(name, <any>undefined, { urn })
+            case "aws:devopsagent/assetFile:AssetFile":
+                return new AssetFile(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -31,3 +38,4 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("aws", "devopsagent/agentSpace", _module)
 pulumi.runtime.registerResourceModule("aws", "devopsagent/asset", _module)
+pulumi.runtime.registerResourceModule("aws", "devopsagent/assetFile", _module)

@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Waf.Outputs
     public sealed class WebAclRuleAction
     {
         /// <summary>
-        /// valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+        /// valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
         /// </summary>
         public readonly string Type;
 
