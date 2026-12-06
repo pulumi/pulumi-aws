@@ -1,0 +1,295 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: corymhall <43035978+corymhall@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 12:38:14 -0500
+Subject: [PATCH] provider/sdkv2: clear tags_all when all default_tags are
+ removed without refresh
+
+Backport of https://github.com/hashicorp/terraform-provider-aws/pull/51560.
+
+When all provider default_tags are removed on an SDKv2 resource with no
+resource-level tags, planning or applying with -refresh=false left
+tags_all unchanged because the !d.HasChange("tags") branch in setTagsAll
+only called d.SetNew("tags_all", ...) when len(allTags) > 0.
+
+diff --git a/internal/provider/sdkv2/provider_acc_test.go b/internal/provider/sdkv2/provider_acc_test.go
+index e7d882ea9e83..eea6318641c7 100644
+--- a/internal/provider/sdkv2/provider_acc_test.go
++++ b/internal/provider/sdkv2/provider_acc_test.go
+@@ -7,6 +7,7 @@ import (
+ 	"context"
+ 	"errors"
+ 	"fmt"
++	"os"
+ 	"reflect"
+ 	"slices"
+ 	"testing"
+@@ -20,7 +21,11 @@ import (
+ 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+ 	sdkacctest "github.com/hashicorp/terraform-plugin-testing/helper/acctest"
+ 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
++	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
++	"github.com/hashicorp/terraform-plugin-testing/plancheck"
++	"github.com/hashicorp/terraform-plugin-testing/statecheck"
+ 	"github.com/hashicorp/terraform-plugin-testing/terraform"
++	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
+ 	"github.com/hashicorp/terraform-provider-aws/internal/acctest"
+ 	"github.com/hashicorp/terraform-provider-aws/internal/conns"
+ 	"github.com/hashicorp/terraform-provider-aws/internal/provider"
+@@ -137,6 +142,56 @@ func TestAccProvider_DefaultTagsTags_envVars(t *testing.T) {
+ 	})
+ }
+ 
++func TestAccProvider_DefaultTags_removeAllNoRefresh(t *testing.T) {
++	ctx := acctest.Context(t)
++	rName := sdkacctest.RandomWithPrefix(acctest.ResourcePrefix)
++	resourceName := "aws_sqs_queue.test"
++
++	resource.Test(t, resource.TestCase{
++		PreCheck:                 func() { acctest.PreCheck(ctx, t) },
++		ErrorCheck:               acctest.ErrorCheck(t),
++		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories,
++		CheckDestroy:             nil,
++		Steps: []resource.TestStep{
++			{
++				Config: testAccProviderConfig_defaultTagsSQSQueue(rName, acctest.CtKey1, acctest.CtValue1),
++				ConfigStateChecks: []statecheck.StateCheck{
++					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(names.AttrTags), knownvalue.Null()),
++					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(names.AttrTagsAll), knownvalue.MapExact(map[string]knownvalue.Check{
++						acctest.CtKey1: knownvalue.StringExact(acctest.CtValue1),
++					})),
++				},
++			},
++			{
++				PreConfig: func() {
++					t.Setenv("TF_CLI_ARGS_plan", "-refresh=false")
++					t.Setenv("TF_CLI_ARGS_apply", "-refresh=false")
++				},
++				Config: testAccProviderConfig_noDefaultTagsSQSQueue(rName),
++				ConfigPlanChecks: resource.ConfigPlanChecks{
++					PreApply: []plancheck.PlanCheck{
++						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
++						plancheck.ExpectKnownValue(resourceName, tfjsonpath.New(names.AttrTags), knownvalue.MapExact(map[string]knownvalue.Check{})),
++						plancheck.ExpectKnownValue(resourceName, tfjsonpath.New(names.AttrTagsAll), knownvalue.MapExact(map[string]knownvalue.Check{})),
++					},
++				},
++				ConfigStateChecks: []statecheck.StateCheck{
++					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(names.AttrTags), knownvalue.MapExact(map[string]knownvalue.Check{})),
++					statecheck.ExpectKnownValue(resourceName, tfjsonpath.New(names.AttrTagsAll), knownvalue.MapExact(map[string]knownvalue.Check{})),
++				},
++			},
++			{
++				PreConfig: func() {
++					os.Unsetenv("TF_CLI_ARGS_plan")
++					os.Unsetenv("TF_CLI_ARGS_apply")
++				},
++				Config:   testAccProviderConfig_noDefaultTagsSQSQueue(rName),
++				PlanOnly: true,
++			},
++		},
++	})
++}
++
+ func TestAccProvider_DefaultAndIgnoreTags_emptyBlocks(t *testing.T) {
+ 	ctx := acctest.Context(t)
+ 	var provider *schema.Provider
+@@ -1206,6 +1261,34 @@ provider "aws" {
+ `)
+ }
+ 
++func testAccProviderConfig_defaultTagsSQSQueue(rName, tagKey, tagValue string) string {
++	//lintignore:AT004
++	return fmt.Sprintf(`
++provider "aws" {
++  default_tags {
++    tags = {
++      %[2]q = %[3]q
++    }
++  }
++}
++
++resource "aws_sqs_queue" "test" {
++  name = %[1]q
++}
++`, rName, tagKey, tagValue)
++}
++
++func testAccProviderConfig_noDefaultTagsSQSQueue(rName string) string {
++	//lintignore:AT004
++	return fmt.Sprintf(`
++provider "aws" {}
++
++resource "aws_sqs_queue" "test" {
++  name = %[1]q
++}
++`, rName)
++}
++
+ func testAccProviderConfig_defaultAndIgnoreTagsEmptyConfigurationBlock() string {
+ 	//lintignore:AT004
+ 	return acctest.ConfigCompose(testAccProviderConfig_base, `
+diff --git a/internal/provider/sdkv2/tags_interceptor.go b/internal/provider/sdkv2/tags_interceptor.go
+index ad5b2e1b4810..9fecca0f38f4 100644
+--- a/internal/provider/sdkv2/tags_interceptor.go
++++ b/internal/provider/sdkv2/tags_interceptor.go
+@@ -320,6 +320,12 @@ func setTagsAll() customizeDiffInterceptor {
+ 						}
+ 						return nil
+ 					}
++					if len(allTags) == 0 && len(newTagsAll) > 0 {
++						if err := d.SetNew(names.AttrTagsAll, allTags.Map()); err != nil {
++							return fmt.Errorf("setting new tags_all diff: %w", err)
++						}
++						return nil
++					}
+ 				}
+ 			}
+ 		}
+diff --git a/internal/provider/sdkv2/tags_interceptor_test.go b/internal/provider/sdkv2/tags_interceptor_test.go
+index 6baf1c37ab27..bbc5585dff57 100644
+--- a/internal/provider/sdkv2/tags_interceptor_test.go
++++ b/internal/provider/sdkv2/tags_interceptor_test.go
+@@ -9,11 +9,14 @@ import (
+ 	"testing"
+ 
+ 	"github.com/hashicorp/go-cty/cty"
++	"github.com/hashicorp/go-cty/cty/msgpack"
++	"github.com/hashicorp/terraform-plugin-go/tfprotov5"
+ 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+ 	"github.com/hashicorp/terraform-provider-aws/internal/conns"
+ 	tftags "github.com/hashicorp/terraform-provider-aws/internal/tags"
+ 	inttypes "github.com/hashicorp/terraform-provider-aws/internal/types"
+ 	"github.com/hashicorp/terraform-provider-aws/internal/types/option"
++	"github.com/hashicorp/terraform-provider-aws/names"
+ )
+ 
+ type mockService struct{}
+@@ -167,3 +170,129 @@ func (d *resourceData) HasChanges(keys ...string) bool {
+ func (d *resourceData) Identity() (*schema.IdentityData, error) {
+ 	return nil, nil
+ }
++
++func TestSetTagsAll(t *testing.T) {
++	t.Parallel()
++
++	testCases := []struct {
++		name           string
++		priorTagsAll   map[string]string
++		newDefaultTags map[string]any
++		wantTagsAll    cty.Value
++	}{
++		{
++			name:           "remove all default tags clears tags_all without refresh",
++			priorTagsAll:   map[string]string{"env": "prod"},
++			newDefaultTags: nil,
++			wantTagsAll:    cty.MapValEmpty(cty.String),
++		},
++		{
++			name:           "remove all empty-string default tags clears tags_all without refresh",
++			priorTagsAll:   map[string]string{"env": ""},
++			newDefaultTags: nil,
++			wantTagsAll:    cty.MapValEmpty(cty.String),
++		},
++		{
++			name:           "update default tags replaces tags_all without refresh",
++			priorTagsAll:   map[string]string{"env": "prod"},
++			newDefaultTags: map[string]any{"env": "staging"},
++			wantTagsAll:    cty.MapVal(map[string]cty.Value{"env": cty.StringVal("staging")}),
++		},
++		{
++			name:           "untagged resource stays no-op without spurious diff",
++			priorTagsAll:   map[string]string{},
++			newDefaultTags: nil,
++			wantTagsAll:    cty.MapValEmpty(cty.String),
++		},
++	}
++
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++
++			ctx := t.Context()
++			conn := &conns.AWSClient{}
++			if tc.newDefaultTags != nil {
++				conns.SetDefaultTagsConfig(conn, expandDefaultTags(ctx, map[string]any{names.AttrTags: tc.newDefaultTags}))
++			}
++
++			r := &schema.Resource{
++				Schema: map[string]*schema.Schema{
++					names.AttrTags:    tftags.TagsSchema(),
++					names.AttrTagsAll: tftags.TagsSchemaComputed(),
++				},
++				CustomizeDiff: func(ctx context.Context, d *schema.ResourceDiff, meta any) error {
++					return setTagsAll().run(ctx, customizeDiffInterceptorOptions{
++						c:    meta.(*conns.AWSClient),
++						d:    d,
++						when: Before,
++						why:  CustomizeDiff,
++					})
++				},
++			}
++			p := &schema.Provider{
++				ResourcesMap: map[string]*schema.Resource{
++					"aws_test_tags": r,
++				},
++			}
++			p.SetMeta(conn)
++
++			impliedType := r.CoreConfigSchema().ImpliedType()
++
++			priorTagsAllVal := cty.MapValEmpty(cty.String)
++			if len(tc.priorTagsAll) > 0 {
++				elems := make(map[string]cty.Value, len(tc.priorTagsAll))
++				for k, v := range tc.priorTagsAll {
++					elems[k] = cty.StringVal(v)
++				}
++				priorTagsAllVal = cty.MapVal(elems)
++			}
++
++			priorStateVal := cty.ObjectVal(map[string]cty.Value{
++				"id":              cty.StringVal("test-id"),
++				names.AttrTags:    cty.NullVal(cty.Map(cty.String)),
++				names.AttrTagsAll: priorTagsAllVal,
++			})
++			proposedVal := cty.ObjectVal(map[string]cty.Value{
++				"id":              cty.StringVal("test-id"),
++				names.AttrTags:    cty.NullVal(cty.Map(cty.String)),
++				names.AttrTagsAll: priorTagsAllVal,
++			})
++			configVal := cty.ObjectVal(map[string]cty.Value{
++				"id":              cty.NullVal(cty.String),
++				names.AttrTags:    cty.NullVal(cty.Map(cty.String)),
++				names.AttrTagsAll: cty.NullVal(cty.Map(cty.String)),
++			})
++
++			marshal := func(v cty.Value) *tfprotov5.DynamicValue {
++				b, err := msgpack.Marshal(v, impliedType)
++				if err != nil {
++					t.Fatalf("marshaling cty value: %s", err)
++				}
++				return &tfprotov5.DynamicValue{MsgPack: b}
++			}
++
++			resp, err := p.GRPCProvider().PlanResourceChange(ctx, &tfprotov5.PlanResourceChangeRequest{
++				TypeName:         "aws_test_tags",
++				PriorState:       marshal(priorStateVal),
++				ProposedNewState: marshal(proposedVal),
++				Config:           marshal(configVal),
++			})
++			if err != nil {
++				t.Fatalf("PlanResourceChange error: %s", err)
++			}
++			if len(resp.Diagnostics) > 0 {
++				t.Fatalf("unexpected diagnostics: %+v", resp.Diagnostics)
++			}
++
++			planned, err := msgpack.Unmarshal(resp.PlannedState.MsgPack, impliedType)
++			if err != nil {
++				t.Fatalf("unmarshaling PlannedState: %s", err)
++			}
++			gotTagsAll := planned.GetAttr(names.AttrTagsAll)
++			if !gotTagsAll.RawEquals(tc.wantTagsAll) {
++				t.Fatalf("got planned tags_all = %#v, want %#v", gotTagsAll, tc.wantTagsAll)
++			}
++		})
++	}
++}
