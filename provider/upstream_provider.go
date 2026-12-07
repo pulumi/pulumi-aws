@@ -43,5 +43,6 @@ func newUpstreamProvider(ctx context.Context) awsShim.UpstreamProvider {
 	contract.AssertNoErrorf(err, "NewUpstreamProvider failed to initialize")
 	rds.ReconfigureResources(upstreamProvider.SDKV2Provider)
 	iam.ReconfigureResources(upstreamProvider.SDKV2Provider)
+	stripTagsAllValidateDiagFunc(upstreamProvider.SDKV2Provider)
 	return upstreamProvider
 }
