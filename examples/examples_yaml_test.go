@@ -1293,11 +1293,14 @@ func TestAccCloudFormationStackDeleteFailsWithTerminationProtection(t *testing.T
 
 	require.NoError(t, setTerminationProtection(true))
 	// Registered after NewPulumiTest, so it runs before the automatic stack
-	// destroy and lets that destroy succeed if an assertion below fails.
+	// destroy and lets that destroy succeed if an assertion below fails. The
+	// explicit delete covers a regression where the failed destroy already
+	// dropped the stack from Pulumi state.
 	t.Cleanup(func() {
 		if err := setTerminationProtection(false); err != nil {
 			t.Logf("disabling termination protection on %s: %v", stackID, err)
 		}
+		_, _ = conn.DeleteStack(ctx, &cloudformation.DeleteStackInput{StackName: aws.String(stackID)})
 	})
 
 	_, err = test.DestroyErr(t)

@@ -27,7 +27,7 @@ index 8770b9dcd88b..e1968b6dbaea 100644
  	}
  
 diff --git a/internal/service/cloudformation/stack_test.go b/internal/service/cloudformation/stack_test.go
-index 68d6644a52cd..26ae50ed4548 100644
+index 68d6644a52cd..7fe31c4fe06e 100644
 --- a/internal/service/cloudformation/stack_test.go
 +++ b/internal/service/cloudformation/stack_test.go
 @@ -9,6 +9,8 @@ import (
@@ -39,7 +39,7 @@ index 68d6644a52cd..26ae50ed4548 100644
  	awstypes "github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
  	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
  	"github.com/hashicorp/terraform-plugin-testing/plancheck"
-@@ -185,6 +187,62 @@ func TestAccCloudFormationStack_disappears(t *testing.T) {
+@@ -185,6 +187,80 @@ func TestAccCloudFormationStack_disappears(t *testing.T) {
  	})
  }
  
@@ -60,6 +60,24 @@ index 68d6644a52cd..26ae50ed4548 100644
 +			t.Fatalf("setting termination protection to %t on CloudFormation Stack (%s): %s", enabled, rName, err)
 +		}
 +	}
++
++	// If a step fails before protection is turned off, the stack would be left
++	// behind with termination protection enabled.
++	t.Cleanup(func() {
++		if stack.StackId == nil {
++			return
++		}
++
++		ctx := context.WithoutCancel(ctx)
++		conn := acctest.ProviderMeta(ctx, t).CloudFormationClient(ctx)
++		_, _ = conn.UpdateTerminationProtection(ctx, &cloudformation.UpdateTerminationProtectionInput{
++			EnableTerminationProtection: aws.Bool(false),
++			StackName:                   stack.StackId,
++		})
++		_, _ = conn.DeleteStack(ctx, &cloudformation.DeleteStackInput{
++			StackName: stack.StackId,
++		})
++	})
 +
 +	acctest.ParallelTest(ctx, t, resource.TestCase{
 +		PreCheck:                 func() { acctest.PreCheck(ctx, t) },
@@ -102,7 +120,7 @@ index 68d6644a52cd..26ae50ed4548 100644
  func TestAccCloudFormationStack_yaml(t *testing.T) {
  	ctx := acctest.Context(t)
  	var stack awstypes.Stack
-@@ -664,6 +722,24 @@ STACK
+@@ -664,6 +740,24 @@ STACK
  `, rName)
  }
  
