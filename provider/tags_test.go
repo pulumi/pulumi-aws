@@ -21,9 +21,13 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 	shimv2 "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim/sdk-v2"
+	"github.com/pulumi/pulumi/pkg/v3/engine"
+	"github.com/pulumi/pulumi/pkg/v3/resource/deploy"
+	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 )
@@ -192,18 +196,20 @@ func TestTagsDiffMatrix(t *testing.T) {
 	setReplayAWSEnv(t)
 
 	type resourceSpec struct {
-		name      string
-		urn       string
-		id        string
-		baseProps map[string]any
+		name               string
+		urn                string
+		id                 string
+		v7xHasTagsAllInput bool
+		baseProps          map[string]any
 		// extraStateProps are read-only/computed outputs required in prior state.
 		extraStateProps map[string]any
 	}
 	resources := []resourceSpec{
 		{
-			name: "sdkv2-s3-bucket",
-			urn:  "urn:pulumi:test::tags-matrix::aws:s3/bucket:Bucket::testBucket",
-			id:   "test-bucket-1234567",
+			name:               "sdkv2-s3-bucket",
+			urn:                "urn:pulumi:test::tags-matrix::aws:s3/bucket:Bucket::testBucket",
+			id:                 "test-bucket-1234567",
+			v7xHasTagsAllInput: true,
 			baseProps: map[string]any{
 				"bucket": "test-bucket-1234567",
 				"region": "us-east-1",
@@ -213,9 +219,10 @@ func TestTagsDiffMatrix(t *testing.T) {
 			},
 		},
 		{
-			name: "sdkv2-sqs-queue",
-			urn:  "urn:pulumi:test::tags-matrix::aws:sqs/queue:Queue::testQueue",
-			id:   "https://sqs.us-east-1.amazonaws.com/123456789012/test-queue-1234567",
+			name:               "sdkv2-sqs-queue",
+			urn:                "urn:pulumi:test::tags-matrix::aws:sqs/queue:Queue::testQueue",
+			id:                 "https://sqs.us-east-1.amazonaws.com/123456789012/test-queue-1234567",
+			v7xHasTagsAllInput: true,
 			baseProps: map[string]any{
 				"name":   "test-queue-1234567",
 				"region": "us-east-1",
@@ -351,6 +358,9 @@ func TestTagsDiffMatrix(t *testing.T) {
 
 	for _, rs := range resources {
 		for _, shape := range stateShapes {
+			if shape.tagsAllInOldInputs && !rs.v7xHasTagsAllInput {
+				continue
+			}
 			for _, tc := range cases {
 				t.Run(rs.name+"/"+shape.name+"/"+tc.name, func(t *testing.T) {
 					server := configureTestTagProvider(t, ctx, tc.newDefaultTags)
@@ -401,6 +411,12 @@ func TestTagsDiffMatrix(t *testing.T) {
 					assert.Empty(t, diffResp.Replaces, "tag transition should not force replacement")
 					assert.Equal(t, tc.wantChanges, diffResp.Changes,
 						"unexpected diff changes (detailedDiff=%v)", diffResp.DetailedDiff)
+
+					if tc.wantChanges == pulumirpc.DiffResponse_DIFF_SOME && diffResp.Changes == pulumirpc.DiffResponse_DIFF_SOME {
+						newTagsAll := mergeStringMaps(tc.newDefaultTags, tc.newTags)
+						displayed := computeDisplayedUpdateDiff(t, rs.urn, oldInputs, olds, checkResp.Inputs, diffResp)
+						assertDisplayedTagDiffValid(t, displayed, tc.oldTags, tc.newTags, oldTagsAll, newTagsAll)
+					}
 				})
 			}
 		}
@@ -519,4 +535,157 @@ func toAnyMap(m map[string]string) map[string]any {
 		out[k] = v
 	}
 	return out
+}
+
+// computeDisplayedUpdateDiff computes the exact structured ObjectDiff that
+// `pulumi preview --diff` renders for an update step (matching
+// pkg/backend/display/diff.go:renderDiff).
+func computeDisplayedUpdateDiff(
+	t *testing.T,
+	urn string,
+	oldInputs map[string]any,
+	oldOutputs map[string]any,
+	newInputs *structpb.Struct,
+	diffResp *pulumirpc.DiffResponse,
+) *resource.ObjectDiff {
+	t.Helper()
+
+	newInputProps, err := plugin.UnmarshalProperties(newInputs, plugin.MarshalOptions{
+		KeepUnknowns: true,
+		KeepSecrets:  true,
+	})
+	require.NoError(t, err)
+
+	var detailedDiff map[string]plugin.PropertyDiff
+	if diffResp.HasDetailedDiff {
+		detailedDiff = make(map[string]plugin.PropertyDiff, len(diffResp.DetailedDiff))
+		for k, v := range diffResp.DetailedDiff {
+			detailedDiff[k] = plugin.PropertyDiff{
+				Kind:      rpcDiffKindToPlugin(v.GetKind()),
+				InputDiff: v.GetInputDiff(),
+			}
+		}
+	}
+
+	step := engine.StepEventMetadata{
+		Op:  deploy.OpUpdate,
+		URN: resource.URN(urn),
+		Old: &engine.StepEventStateMetadata{
+			Inputs:  resource.NewPropertyMapFromMap(oldInputs),
+			Outputs: resource.NewPropertyMapFromMap(oldOutputs),
+		},
+		New: &engine.StepEventStateMetadata{
+			Inputs: newInputProps,
+		},
+		DetailedDiff: detailedDiff,
+	}
+
+	if step.DetailedDiff != nil {
+		diff, _ := engine.TranslateDetailedDiff(&step, false /* refresh */)
+		return diff
+	}
+	return step.Old.Inputs.Diff(step.New.Inputs)
+}
+
+func rpcDiffKindToPlugin(k pulumirpc.PropertyDiff_Kind) plugin.DiffKind {
+	switch k {
+	case pulumirpc.PropertyDiff_ADD:
+		return plugin.DiffAdd
+	case pulumirpc.PropertyDiff_ADD_REPLACE:
+		return plugin.DiffAddReplace
+	case pulumirpc.PropertyDiff_DELETE:
+		return plugin.DiffDelete
+	case pulumirpc.PropertyDiff_DELETE_REPLACE:
+		return plugin.DiffDeleteReplace
+	case pulumirpc.PropertyDiff_UPDATE:
+		return plugin.DiffUpdate
+	case pulumirpc.PropertyDiff_UPDATE_REPLACE:
+		return plugin.DiffUpdateReplace
+	default:
+		return plugin.DiffUpdate
+	}
+}
+
+// assertDisplayedTagDiffValid verifies that the user-facing ObjectDiff rendered
+// by `pulumi preview --diff` does not misrepresent tag changes (for example,
+// showing `- tagsAll: { ... }` deleting kept tags when only a defaultTag
+// changed or was added).
+func assertDisplayedTagDiffValid(
+	t *testing.T,
+	diff *resource.ObjectDiff,
+	oldTags, newTags, oldTagsAll, newTagsAll map[string]string,
+) {
+	t.Helper()
+
+	if diff == nil {
+		return
+	}
+
+	if deletedTagsAll, hasDel := diff.Deletes[resource.PropertyKey("tagsAll")]; hasDel {
+		assert.Emptyf(t, newTagsAll,
+			"displayed diff shows full `- tagsAll` deletion (%v), but expected tagsAll is non-empty (%v)",
+			deletedTagsAll, newTagsAll)
+		if deletedTagsAll.IsObject() {
+			for k, v := range deletedTagsAll.ObjectValue() {
+				key := string(k)
+				oldVal, existed := oldTagsAll[key]
+				assert.Truef(t, existed, "displayed `- tagsAll` deletes key %q that was not in oldTagsAll", key)
+				if existed && v.IsString() {
+					assert.Equalf(t, oldVal, v.StringValue(), "displayed `- tagsAll.%s` had unexpected value", key)
+				}
+			}
+		}
+	}
+
+	if addedTagsAll, hasAdd := diff.Adds[resource.PropertyKey("tagsAll")]; hasAdd {
+		assert.Emptyf(t, oldTagsAll,
+			"displayed diff shows full `+ tagsAll` addition (%v), but oldTagsAll was non-empty (%v)",
+			addedTagsAll, oldTagsAll)
+	}
+
+	if updatedTagsAll, hasUpd := diff.Updates[resource.PropertyKey("tagsAll")]; hasUpd {
+		if updatedTagsAll.Object != nil {
+			for k, v := range updatedTagsAll.Object.Adds {
+				key := string(k)
+				wantVal, ok := newTagsAll[key]
+				assert.Truef(t, ok, "displayed `~ tagsAll` adds unexpected key %q", key)
+				_, wasOld := oldTagsAll[key]
+				assert.Falsef(t, wasOld, "displayed `~ tagsAll` marks existing key %q as added", key)
+				if ok && v.IsString() {
+					assert.Equalf(t, wantVal, v.StringValue(), "displayed `+ tagsAll.%s` mismatch", key)
+				}
+			}
+			for k, v := range updatedTagsAll.Object.Deletes {
+				key := string(k)
+				oldVal, wasOld := oldTagsAll[key]
+				assert.Truef(t, wasOld, "displayed `~ tagsAll` deletes key %q not in oldTagsAll", key)
+				_, stillNew := newTagsAll[key]
+				assert.Falsef(t, stillNew, "displayed `~ tagsAll` deletes key %q that is still present in newTagsAll", key)
+				if wasOld && v.IsString() {
+					assert.Equalf(t, oldVal, v.StringValue(), "displayed `- tagsAll.%s` mismatch", key)
+				}
+			}
+			for k, vd := range updatedTagsAll.Object.Updates {
+				key := string(k)
+				oldVal, wasOld := oldTagsAll[key]
+				newVal, stillNew := newTagsAll[key]
+				assert.Truef(t, wasOld && stillNew, "displayed `~ tagsAll.%s` update must exist in both old and new", key)
+				if wasOld && vd.Old.IsString() {
+					assert.Equalf(t, oldVal, vd.Old.StringValue(), "displayed `~ tagsAll.%s` old value mismatch", key)
+				}
+				if stillNew && vd.New.IsString() {
+					assert.Equalf(t, newVal, vd.New.StringValue(), "displayed `~ tagsAll.%s` new value mismatch", key)
+				}
+			}
+		} else if len(newTagsAll) > 0 {
+			assert.Falsef(t, updatedTagsAll.New.IsNull(),
+				"displayed `~ tagsAll` has null new value when newTagsAll is non-empty (%v)", newTagsAll)
+		}
+	}
+
+	if deletedTags, hasDel := diff.Deletes[resource.PropertyKey("tags")]; hasDel {
+		assert.Emptyf(t, newTags,
+			"displayed diff shows full `- tags` deletion (%v), but expected resource tags is non-empty (%v)",
+			deletedTags, newTags)
+	}
 }

@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -20,9 +21,14 @@ import (
 	"github.com/pulumi/providertest/pulumitest"
 	"github.com/pulumi/providertest/pulumitest/optnewstack"
 	"github.com/pulumi/providertest/pulumitest/opttest"
+	backenddisplay "github.com/pulumi/pulumi/pkg/v3/backend/display"
+	"github.com/pulumi/pulumi/pkg/v3/engine"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto"
+	"github.com/pulumi/pulumi/sdk/v3/go/auto/events"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optpreview"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optup"
+	"github.com/pulumi/pulumi/sdk/v3/go/common/apitype"
+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -168,16 +174,26 @@ func TestTagsMatrix(t *testing.T) {
 				assertNoTagDiagnostics(t, res.StdOut, res.StdErr, steps[0].purpose)
 				assertTagsMatrixOutputsAndAWS(t, region, res.Outputs, steps[0].state.expectedTags(), steps[0].purpose)
 
+				prevState := steps[0].state
 				for i, step := range steps[1:] {
 					stepLabel := fmt.Sprintf("step %d (%s): %s", i+1, mode.name, step.purpose)
 					writeTagsMatrixProgram(t, pt.WorkingDir(), "tags-lifecycle-"+mode.name, step.state)
 
-					prev := pt.Preview(t, mode.previewOpts(optpreview.Diff())...)
+					prev, displayedDiffs := previewWithDisplayedDiffs(t, pt, mode.previewOpts(optpreview.Diff())...)
 					assertNoTagDiagnostics(t, prev.StdOut, prev.StdErr, stepLabel+" preview")
+					for _, resName := range []string{"bucket", "app", "env"} {
+						if d, ok := displayedDiffs[resName]; ok {
+							assertDisplayedTagDiffValid(t, resName, d,
+								prevState.ResourceTags, step.state.ResourceTags,
+								prevState.expectedTags(), step.state.expectedTags(),
+								stepLabel+" preview")
+						}
+					}
 
 					res = pt.Up(t, mode.upOpts()...)
 					assertNoTagDiagnostics(t, res.StdOut, res.StdErr, stepLabel+" up")
 					assertTagsMatrixOutputsAndAWS(t, region, res.Outputs, step.state.expectedTags(), stepLabel)
+					prevState = step.state
 				}
 
 				// Steady-state no-op check under the same refresh mode.
@@ -434,6 +450,25 @@ func TestTagsProviderUpgrade(t *testing.T) {
 					BothBucketTags: map[string]string{"app": "web"},
 				}
 				writeTagsUpgradeProgram(t, pt.WorkingDir(), "tags-upg-noop-"+mode.name, updatedState)
+
+				prev, displayedDiffs := previewWithDisplayedDiffs(t, pt, mode.previewOpts(optpreview.Diff())...)
+				assertNoTagDiagnostics(t, prev.StdOut, prev.StdErr, mode.name+" update-default-tags preview")
+				for _, resName := range []string{"default-only-bucket", "app", "env"} {
+					if d, ok := displayedDiffs[resName]; ok {
+						assertDisplayedTagDiffValid(t, resName, d,
+							nil, nil,
+							initialState.DefaultTags, updatedState.DefaultTags,
+							mode.name+" update-default-tags preview")
+					}
+				}
+				if d, ok := displayedDiffs["both-tags-bucket"]; ok {
+					assertDisplayedTagDiffValid(t, "both-tags-bucket", d,
+						initialState.BothBucketTags, updatedState.BothBucketTags,
+						mergeTagsMap(initialState.DefaultTags, initialState.BothBucketTags),
+						mergeTagsMap(updatedState.DefaultTags, updatedState.BothBucketTags),
+						mode.name+" update-default-tags preview")
+				}
+
 				up = pt.Up(t, mode.upOpts()...)
 				assertNoTagDiagnostics(t, up.StdOut, up.StdErr, mode.name+" update-default-tags")
 				assertNoReplacements(t, up)
@@ -473,8 +508,19 @@ func TestTagsProviderUpgrade(t *testing.T) {
 				}
 				writeTagsUpgradeProgram(t, pt.WorkingDir(), "tags-upg-rm-"+mode.name, removedState)
 
-				prev := pt.Preview(t, mode.previewOpts(optpreview.Diff())...)
+				prev, displayedDiffs := previewWithDisplayedDiffs(t, pt, mode.previewOpts(optpreview.Diff())...)
 				assertNoTagDiagnostics(t, prev.StdOut, prev.StdErr, mode.name+" upgrade-and-remove preview")
+				for _, resName := range []string{"default-only-bucket", "app", "env"} {
+					if d, ok := displayedDiffs[resName]; ok {
+						assertDisplayedTagDiffValid(t, resName, d, nil, nil, initialState.DefaultTags, nil, mode.name+" upgrade-and-remove preview")
+					}
+				}
+				if d, ok := displayedDiffs["both-tags-bucket"]; ok {
+					assertDisplayedTagDiffValid(t, "both-tags-bucket", d,
+						initialState.BothBucketTags, removedState.BothBucketTags,
+						mergeTagsMap(initialState.DefaultTags, initialState.BothBucketTags), removedState.BothBucketTags,
+						mode.name+" upgrade-and-remove preview")
+				}
 
 				up := pt.Up(t, mode.upOpts()...)
 				assertNoTagDiagnostics(t, up.StdOut, up.StdErr, mode.name+" upgrade-and-remove up")
@@ -555,9 +601,30 @@ func TestTagsProviderUpgradeFromV6(t *testing.T) {
 				)
 
 				// 1. v6 -> local v7 with no tag changes.
-				prev := pt.Preview(t, mode.previewOpts(optpreview.Diff())...)
+				prev, displayedDiffs := previewWithDisplayedDiffs(t, pt, mode.previewOpts(optpreview.Diff())...)
 				t.Logf("[%s v6->v7 noop preview]\n%s", mode.name, prev.StdOut)
 				assertNoTagDiagnostics(t, prev.StdOut, prev.StdErr, mode.name+" v6->v7 noop preview")
+				for _, resName := range []string{"default-only-bucket", "app"} {
+					if d, ok := displayedDiffs[resName]; ok {
+						assertDisplayedTagDiffValid(t, resName, d,
+							mergeTagsMap(initialState.DefaultTags, nil), nil,
+							initialState.DefaultTags, initialState.DefaultTags,
+							mode.name+" v6->v7 noop preview")
+					}
+				}
+				if d, ok := displayedDiffs["both-tags-bucket"]; ok {
+					bothExpected := mergeTagsMap(initialState.DefaultTags, initialState.BothBucketTags)
+					assertDisplayedTagDiffValid(t, "both-tags-bucket", d,
+						bothExpected, initialState.BothBucketTags,
+						bothExpected, bothExpected,
+						mode.name+" v6->v7 noop preview")
+				}
+				if d, ok := displayedDiffs["env"]; ok {
+					assertDisplayedTagDiffValid(t, "env", d,
+						nil, nil,
+						initialState.DefaultTags, initialState.DefaultTags,
+						mode.name+" v6->v7 noop preview")
+				}
 
 				up := pt.Up(t, mode.upOpts()...)
 				t.Logf("[%s v6->v7 noop up]\n%s", mode.name, up.StdOut)
@@ -607,9 +674,29 @@ func TestTagsProviderUpgradeFromV6(t *testing.T) {
 				}
 				writeTagsUpgradeProgram(t, pt.WorkingDir(), "tags-v6-rm-"+mode.name, removedState)
 
-				prev := pt.Preview(t, mode.previewOpts(optpreview.Diff())...)
+				prev, displayedDiffs := previewWithDisplayedDiffs(t, pt, mode.previewOpts(optpreview.Diff())...)
 				t.Logf("[%s v6->v7 remove-default-tags preview]\n%s", mode.name, prev.StdOut)
 				assertNoTagDiagnostics(t, prev.StdOut, prev.StdErr, mode.name+" v6->v7 remove-default-tags preview")
+				for _, resName := range []string{"default-only-bucket", "app"} {
+					if d, ok := displayedDiffs[resName]; ok {
+						assertDisplayedTagDiffValid(t, resName, d,
+							mergeTagsMap(initialState.DefaultTags, nil), nil,
+							initialState.DefaultTags, nil,
+							mode.name+" v6->v7 remove-default-tags preview")
+					}
+				}
+				if d, ok := displayedDiffs["both-tags-bucket"]; ok {
+					assertDisplayedTagDiffValid(t, "both-tags-bucket", d,
+						mergeTagsMap(initialState.DefaultTags, initialState.BothBucketTags), removedState.BothBucketTags,
+						mergeTagsMap(initialState.DefaultTags, initialState.BothBucketTags), removedState.BothBucketTags,
+						mode.name+" v6->v7 remove-default-tags preview")
+				}
+				if d, ok := displayedDiffs["env"]; ok {
+					assertDisplayedTagDiffValid(t, "env", d,
+						nil, nil,
+						initialState.DefaultTags, nil,
+						mode.name+" v6->v7 remove-default-tags preview")
+				}
 
 				up := pt.Up(t, mode.upOpts()...)
 				t.Logf("[%s v6->v7 remove-default-tags up]\n%s", mode.name, up.StdOut)
@@ -867,6 +954,143 @@ func assertNoReplacements(t *testing.T, up auto.UpResult) {
 	changes := *up.Summary.ResourceChanges
 	assert.Zero(t, changes["replace"], "expected no replacements, got changes: %v", changes)
 	assert.Zero(t, changes["delete"], "expected no deletes, got changes: %v", changes)
+}
+
+func mergeTagsMap(base, override map[string]string) map[string]string {
+	merged := make(map[string]string, len(base)+len(override))
+	maps.Copy(merged, base)
+	maps.Copy(merged, override)
+	return merged
+}
+
+// previewWithDisplayedDiffs runs Preview with an EventStream attached and computes
+// the structured ObjectDiff rendered by `pulumi preview --diff` for each updated resource.
+func previewWithDisplayedDiffs(
+	t *testing.T,
+	pt *pulumitest.PulumiTest,
+	opts ...optpreview.Option,
+) (auto.PreviewResult, map[string]*resource.ObjectDiff) {
+	t.Helper()
+
+	eventCh := make(chan events.EngineEvent, 256)
+	diffs := make(map[string]*resource.ObjectDiff)
+	var convErrs []error
+
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		for ev := range eventCh {
+			if ev.ResourcePreEvent == nil || ev.ResourcePreEvent.Metadata.Op != apitype.OpUpdate {
+				continue
+			}
+			engineEv, err := backenddisplay.ConvertJSONEvent(ev.EngineEvent)
+			if err != nil {
+				convErrs = append(convErrs, err)
+				continue
+			}
+			payload, ok := engineEv.Payload().(engine.ResourcePreEventPayload)
+			if !ok {
+				continue
+			}
+			md := payload.Metadata
+			var objDiff *resource.ObjectDiff
+			if md.DetailedDiff != nil {
+				objDiff, _ = engine.TranslateDetailedDiff(&md, false /* refresh */)
+			} else if md.Old != nil && md.New != nil {
+				objDiff = md.Old.Inputs.Diff(md.New.Inputs)
+			}
+			diffs[md.URN.Name()] = objDiff
+		}
+	}()
+
+	res := pt.Preview(t, append(opts, optpreview.EventStreams(eventCh))...)
+	wg.Wait()
+	require.Empty(t, convErrs, "failed to convert engine preview events")
+
+	return res, diffs
+}
+
+func assertDisplayedTagDiffValid(
+	t *testing.T,
+	resourceName string,
+	diff *resource.ObjectDiff,
+	oldTags, newTags, oldTagsAll, newTagsAll map[string]string,
+	context string,
+) {
+	t.Helper()
+
+	if diff == nil {
+		return
+	}
+
+	if deletedTagsAll, hasDel := diff.Deletes[resource.PropertyKey("tagsAll")]; hasDel {
+		assert.Emptyf(t, newTagsAll,
+			"%s (%s): displayed diff shows full `- tagsAll` deletion (%v), but expected tagsAll is non-empty (%v)",
+			resourceName, context, deletedTagsAll, newTagsAll)
+		if deletedTagsAll.IsObject() {
+			for k, v := range deletedTagsAll.ObjectValue() {
+				key := string(k)
+				oldVal, existed := oldTagsAll[key]
+				assert.Truef(t, existed, "%s (%s): displayed `- tagsAll` deletes key %q that was not in oldTagsAll", resourceName, context, key)
+				if existed && v.IsString() {
+					assert.Equalf(t, oldVal, v.StringValue(), "%s (%s): displayed `- tagsAll.%s` had unexpected value", resourceName, context, key)
+				}
+			}
+		}
+	}
+
+	if addedTagsAll, hasAdd := diff.Adds[resource.PropertyKey("tagsAll")]; hasAdd {
+		assert.Emptyf(t, oldTagsAll,
+			"%s (%s): displayed diff shows full `+ tagsAll` addition (%v), but oldTagsAll was non-empty (%v)",
+			resourceName, context, addedTagsAll, oldTagsAll)
+	}
+
+	if updatedTagsAll, hasUpd := diff.Updates[resource.PropertyKey("tagsAll")]; hasUpd {
+		if updatedTagsAll.Object != nil {
+			for k, v := range updatedTagsAll.Object.Adds {
+				key := string(k)
+				wantVal, ok := newTagsAll[key]
+				assert.Truef(t, ok, "%s (%s): displayed `~ tagsAll` adds unexpected key %q", resourceName, context, key)
+				_, wasOld := oldTagsAll[key]
+				assert.Falsef(t, wasOld, "%s (%s): displayed `~ tagsAll` marks existing key %q as added", resourceName, context, key)
+				if ok && v.IsString() {
+					assert.Equalf(t, wantVal, v.StringValue(), "%s (%s): displayed `+ tagsAll.%s` mismatch", resourceName, context, key)
+				}
+			}
+			for k, v := range updatedTagsAll.Object.Deletes {
+				key := string(k)
+				oldVal, wasOld := oldTagsAll[key]
+				assert.Truef(t, wasOld, "%s (%s): displayed `~ tagsAll` deletes key %q not in oldTagsAll", resourceName, context, key)
+				_, stillNew := newTagsAll[key]
+				assert.Falsef(t, stillNew, "%s (%s): displayed `~ tagsAll` deletes key %q that is still present in newTagsAll", resourceName, context, key)
+				if wasOld && v.IsString() {
+					assert.Equalf(t, oldVal, v.StringValue(), "%s (%s): displayed `- tagsAll.%s` mismatch", resourceName, context, key)
+				}
+			}
+			for k, vd := range updatedTagsAll.Object.Updates {
+				key := string(k)
+				oldVal, wasOld := oldTagsAll[key]
+				newVal, stillNew := newTagsAll[key]
+				assert.Truef(t, wasOld && stillNew, "%s (%s): displayed `~ tagsAll.%s` update must exist in both old and new", resourceName, context, key)
+				if wasOld && vd.Old.IsString() {
+					assert.Equalf(t, oldVal, vd.Old.StringValue(), "%s (%s): displayed `~ tagsAll.%s` old value mismatch", resourceName, context, key)
+				}
+				if stillNew && vd.New.IsString() {
+					assert.Equalf(t, newVal, vd.New.StringValue(), "%s (%s): displayed `~ tagsAll.%s` new value mismatch", resourceName, context, key)
+				}
+			}
+		} else if len(newTagsAll) > 0 {
+			assert.Falsef(t, updatedTagsAll.New.IsNull(),
+				"%s (%s): displayed `~ tagsAll` has null new value when newTagsAll is non-empty (%v)", resourceName, context, newTagsAll)
+		}
+	}
+
+	if deletedTags, hasDel := diff.Deletes[resource.PropertyKey("tags")]; hasDel {
+		assert.Emptyf(t, newTags,
+			"%s (%s): displayed diff shows full `- tags` deletion (%v), but expected resource tags is non-empty (%v)",
+			resourceName, context, deletedTags, newTags)
+	}
 }
 
 func assertTagsMatrixOutputsAndAWS(
