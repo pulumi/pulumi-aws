@@ -1,0 +1,129 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Josh Kodroff <josh@pulumi.com>
+Date: Sat, 5 Dec 2026 21:15:56 -0500
+Subject: [PATCH] Fail aws_cloudformation_stack delete on non-not-found
+ ValidationError
+
+DeleteStack returns ValidationError for failures such as termination
+protection being enabled. Treating every ValidationError as
+already-deleted removed the stack from state while it still existed.
+Only treat a "does not exist" ValidationError as already deleted.
+
+Upstream issue: hashicorp/terraform-provider-aws#48411
+
+diff --git a/internal/service/cloudformation/stack.go b/internal/service/cloudformation/stack.go
+index 8770b9dcd88b..e1968b6dbaea 100644
+--- a/internal/service/cloudformation/stack.go
++++ b/internal/service/cloudformation/stack.go
+@@ -360,7 +360,9 @@ func resourceStackDelete(ctx context.Context, d *schema.ResourceData, meta any)
+ 	}
+ 	_, err := conn.DeleteStack(ctx, &input)
+ 
+-	if tfawserr.ErrCodeEquals(err, errCodeValidationError) {
++	// DeleteStack returns ValidationError for many failures, such as termination
++	// protection being enabled, so only treat a missing stack as already deleted.
++	if tfawserr.ErrMessageContains(err, errCodeValidationError, "does not exist") {
+ 		return diags
+ 	}
+ 
+diff --git a/internal/service/cloudformation/stack_test.go b/internal/service/cloudformation/stack_test.go
+index 68d6644a52cd..26ae50ed4548 100644
+--- a/internal/service/cloudformation/stack_test.go
++++ b/internal/service/cloudformation/stack_test.go
+@@ -9,6 +9,8 @@ import (
+ 	"testing"
+ 
+ 	"github.com/YakDriver/regexache"
++	"github.com/aws/aws-sdk-go-v2/aws"
++	"github.com/aws/aws-sdk-go-v2/service/cloudformation"
+ 	awstypes "github.com/aws/aws-sdk-go-v2/service/cloudformation/types"
+ 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+ 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+@@ -185,6 +187,62 @@ func TestAccCloudFormationStack_disappears(t *testing.T) {
+ 	})
+ }
+ 
++func TestAccCloudFormationStack_deleteFailsWithTerminationProtection(t *testing.T) {
++	ctx := acctest.Context(t)
++	var stack awstypes.Stack
++	rName := acctest.RandomWithPrefix(t, acctest.ResourcePrefix)
++	resourceName := "aws_cloudformation_stack.test"
++
++	setTerminationProtection := func(enabled bool) {
++		conn := acctest.ProviderMeta(ctx, t).CloudFormationClient(ctx)
++		input := cloudformation.UpdateTerminationProtectionInput{
++			EnableTerminationProtection: aws.Bool(enabled),
++			StackName:                   stack.StackId,
++		}
++
++		if _, err := conn.UpdateTerminationProtection(ctx, &input); err != nil {
++			t.Fatalf("setting termination protection to %t on CloudFormation Stack (%s): %s", enabled, rName, err)
++		}
++	}
++
++	acctest.ParallelTest(ctx, t, resource.TestCase{
++		PreCheck:                 func() { acctest.PreCheck(ctx, t) },
++		ErrorCheck:               acctest.ErrorCheck(t, names.CloudFormationServiceID),
++		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories,
++		CheckDestroy:             testAccCheckStackDestroy(ctx, t),
++		Steps: []resource.TestStep{
++			{
++				Config: testAccStackConfig_waitConditionHandle(rName),
++				Check: resource.ComposeAggregateTestCheckFunc(
++					testAccCheckStackExists(ctx, t, resourceName, &stack),
++				),
++			},
++			{
++				PreConfig:   func() { setTerminationProtection(true) },
++				Config:      testAccStackConfig_waitConditionHandle(rName),
++				Destroy:     true,
++				ExpectError: regexache.MustCompile(`TerminationProtection is enabled`),
++			},
++			{
++				Config: testAccStackConfig_waitConditionHandle(rName),
++				Check: resource.ComposeAggregateTestCheckFunc(
++					testAccCheckStackExists(ctx, t, resourceName, &stack),
++				),
++				ConfigPlanChecks: resource.ConfigPlanChecks{
++					PreApply: []plancheck.PlanCheck{
++						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionNoop),
++					},
++				},
++			},
++			{
++				PreConfig: func() { setTerminationProtection(false) },
++				Config:    testAccStackConfig_waitConditionHandle(rName),
++				Destroy:   true,
++			},
++		},
++	})
++}
++
+ func TestAccCloudFormationStack_yaml(t *testing.T) {
+ 	ctx := acctest.Context(t)
+ 	var stack awstypes.Stack
+@@ -664,6 +722,24 @@ STACK
+ `, rName)
+ }
+ 
++func testAccStackConfig_waitConditionHandle(rName string) string {
++	return fmt.Sprintf(`
++resource "aws_cloudformation_stack" "test" {
++  name = %[1]q
++
++  template_body = <<STACK
++{
++  "Resources" : {
++    "WaitHandle" : {
++      "Type" : "AWS::CloudFormation::WaitConditionHandle"
++    }
++  }
++}
++STACK
++}
++`, rName)
++}
++
+ func testAccStackConfig_creationFailure(rName, onFailure string) string {
+ 	return fmt.Sprintf(`
+ resource "aws_cloudformation_stack" "test" {
