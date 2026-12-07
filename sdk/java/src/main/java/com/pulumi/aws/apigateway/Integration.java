@@ -45,12 +45,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
+ *     public static void stack(Context ctx) }{{@code
  *         var myDemoAPI = new RestApi("myDemoAPI", RestApiArgs.builder()
  *             .name("MyDemoAPI")
  *             .description("This is my API for demonstration purposes")
@@ -79,14 +79,14 @@ import javax.annotation.Nullable;
  *             .timeoutMilliseconds(29000)
  *             .requestParameters(Map.of("integration.request.header.X-Authorization", "'static'"))
  *             .requestTemplates(Map.of("application/xml", """
- * {
- *    \"body\" : $input.json('$')
- * }
+ * }{{@code
+ *    }&#92;{@code "body}&#92;{@code " : $input.json('$')
+ * }}{@code
  *             """))
  *             .build());
  * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 
@@ -502,12 +502,12 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
+ *     public static void stack(Context ctx) }{{@code
  *         final var current = AwsFunctions.getPartition(GetPartitionArgs.builder()
  *             .build());
  * 
@@ -555,7 +555,7 @@ import javax.annotation.Nullable;
  *         var exampleResource = new Resource("exampleResource", ResourceArgs.builder()
  *             .restApi(exampleRestApi.id())
  *             .parentId(exampleRestApi.rootResourceId())
- *             .pathPart("{key}")
+ *             .pathPart("}{{@code key}}{@code ")
  *             .build());
  * 
  *         var exampleMethod = new Method("exampleMethod", MethodArgs.builder()
@@ -572,7 +572,7 @@ import javax.annotation.Nullable;
  *             .httpMethod(exampleMethod.httpMethod())
  *             .type("AWS")
  *             .integrationHttpMethod("GET")
- *             .uri(example.bucket().applyValue(_bucket -> String.format("arn:%s:apigateway:%s:s3:path/%s/{{key}}", current.partition(),currentGetRegion.region(),_bucket)))
+ *             .uri(example.bucket().applyValue(_bucket -> String.format("arn:%s:apigateway:%s:s3:path/%s/}{{{@code key}}}{@code ", current.partition(),currentGetRegion.region(),_bucket)))
  *             .credentials(exampleRole.arn())
  *             .requestParameters(Map.of("integration.request.path.key", "method.request.path.key"))
  *             .build());
@@ -607,13 +607,13 @@ import javax.annotation.Nullable;
  *             .resourceId(exampleResource.id())
  *             .httpMethod(exampleMethod.httpMethod())
  *             .statusCode(clientError.statusCode())
- *             .selectionPattern("4\\d{2}")
+ *             .selectionPattern("4}&#92;&#92;{@code d}{{@code 2}}{@code ")
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(exampleIntegration)
  *                 .build());
  * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 
@@ -712,14 +712,14 @@ public class Integration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.contentHandling);
     }
     /**
-     * Credentials required for the integration. For `AWS` integrations, 2 options are available. To specify an IAM Role for Amazon API Gateway to assume, use the role&#39;s ARN. To require that the caller&#39;s identity be passed through from the request, specify the string `arn:aws:iam::\*:user/\*`.
+     * Credentials required for the integration. For `AWS` integrations, 2 options are available. To specify an IAM Role for Amazon API Gateway to assume, use the role&#39;s ARN. To require that the caller&#39;s identity be passed through from the request, specify the string `arn:aws:iam::&#92;*:user/&#92;*`.
      * 
      */
     @Export(name="credentials", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> credentials;
 
     /**
-     * @return Credentials required for the integration. For `AWS` integrations, 2 options are available. To specify an IAM Role for Amazon API Gateway to assume, use the role&#39;s ARN. To require that the caller&#39;s identity be passed through from the request, specify the string `arn:aws:iam::\*:user/\*`.
+     * @return Credentials required for the integration. For `AWS` integrations, 2 options are available. To specify an IAM Role for Amazon API Gateway to assume, use the role&#39;s ARN. To require that the caller&#39;s identity be passed through from the request, specify the string `arn:aws:iam::&#92;*:user/&#92;*`.
      * 
      */
     public Output<Optional<String>> credentials() {
