@@ -27,9 +27,9 @@ class XssMatchSetArgs:
         """
         The set of arguments for constructing a XssMatchSet resource.
 
-        :param pulumi.Input[_builtins.str] name: The name of the set
+        :param pulumi.Input[_builtins.str] name: Name of the set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['XssMatchSetXssMatchTupleArgs']]] xss_match_tuples: The parts of web requests that you want to inspect for cross-site scripting attacks.
+        :param pulumi.Input[Sequence[pulumi.Input['XssMatchSetXssMatchTupleArgs']]] xss_match_tuples: Parts of web requests that you want to inspect for cross-site scripting attacks. See `xss_match_tuple` Block below for details.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -42,7 +42,7 @@ class XssMatchSetArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the set
+        Name of the set.
         """
         return pulumi.get(self, "name")
 
@@ -66,7 +66,7 @@ class XssMatchSetArgs:
     @pulumi.getter(name="xssMatchTuples")
     def xss_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['XssMatchSetXssMatchTupleArgs']]]]:
         """
-        The parts of web requests that you want to inspect for cross-site scripting attacks.
+        Parts of web requests that you want to inspect for cross-site scripting attacks. See `xss_match_tuple` Block below for details.
         """
         return pulumi.get(self, "xss_match_tuples")
 
@@ -84,9 +84,9 @@ class _XssMatchSetState:
         """
         Input properties used for looking up and filtering XssMatchSet resources.
 
-        :param pulumi.Input[_builtins.str] name: The name of the set
+        :param pulumi.Input[_builtins.str] name: Name of the set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['XssMatchSetXssMatchTupleArgs']]] xss_match_tuples: The parts of web requests that you want to inspect for cross-site scripting attacks.
+        :param pulumi.Input[Sequence[pulumi.Input['XssMatchSetXssMatchTupleArgs']]] xss_match_tuples: Parts of web requests that you want to inspect for cross-site scripting attacks. See `xss_match_tuple` Block below for details.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -99,7 +99,7 @@ class _XssMatchSetState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the set
+        Name of the set.
         """
         return pulumi.get(self, "name")
 
@@ -123,7 +123,7 @@ class _XssMatchSetState:
     @pulumi.getter(name="xssMatchTuples")
     def xss_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['XssMatchSetXssMatchTupleArgs']]]]:
         """
-        The parts of web requests that you want to inspect for cross-site scripting attacks.
+        Parts of web requests that you want to inspect for cross-site scripting attacks. See `xss_match_tuple` Block below for details.
         """
         return pulumi.get(self, "xss_match_tuples")
 
@@ -180,9 +180,9 @@ class XssMatchSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name of the set
+        :param pulumi.Input[_builtins.str] name: Name of the set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['XssMatchSetXssMatchTupleArgs', 'XssMatchSetXssMatchTupleArgsDict', 'outputs.XssMatchSetXssMatchTuple']]]] xss_match_tuples: The parts of web requests that you want to inspect for cross-site scripting attacks.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['XssMatchSetXssMatchTupleArgs', 'XssMatchSetXssMatchTupleArgsDict', 'outputs.XssMatchSetXssMatchTuple']]]] xss_match_tuples: Parts of web requests that you want to inspect for cross-site scripting attacks. See `xss_match_tuple` Block below for details.
         """
         ...
     @overload
@@ -276,9 +276,9 @@ class XssMatchSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name of the set
+        :param pulumi.Input[_builtins.str] name: Name of the set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['XssMatchSetXssMatchTupleArgs', 'XssMatchSetXssMatchTupleArgsDict', 'outputs.XssMatchSetXssMatchTuple']]]] xss_match_tuples: The parts of web requests that you want to inspect for cross-site scripting attacks.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['XssMatchSetXssMatchTupleArgs', 'XssMatchSetXssMatchTupleArgsDict', 'outputs.XssMatchSetXssMatchTuple']]]] xss_match_tuples: Parts of web requests that you want to inspect for cross-site scripting attacks. See `xss_match_tuple` Block below for details.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -305,7 +305,7 @@ class XssMatchSet(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the set
+        Name of the set.
         """
         return pulumi.get(self, "name")
 
@@ -321,7 +321,7 @@ class XssMatchSet(pulumi.CustomResource):
     @pulumi.getter(name="xssMatchTuples")
     def xss_match_tuples(self) -> pulumi.Output[Optional[Sequence['outputs.XssMatchSetXssMatchTuple']]]:
         """
-        The parts of web requests that you want to inspect for cross-site scripting attacks.
+        Parts of web requests that you want to inspect for cross-site scripting attacks. See `xss_match_tuple` Block below for details.
         """
         return pulumi.get(self, "xss_match_tuples")
 

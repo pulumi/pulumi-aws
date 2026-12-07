@@ -28,7 +28,7 @@ public final class GetImageResult {
      */
     private String appstreamAgentVersion;
     /**
-     * @return ARN of the image.
+     * @return ARN of the application.
      * 
      */
     private String arn;
@@ -113,7 +113,7 @@ public final class GetImageResult {
         return this.appstreamAgentVersion;
     }
     /**
-     * @return ARN of the image.
+     * @return ARN of the application.
      * 
      */
     public String arn() {

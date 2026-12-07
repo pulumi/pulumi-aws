@@ -31,13 +31,13 @@ namespace Pulumi.Aws.NetworkFirewall
     /// {
     ///     var example = new Aws.NetworkFirewall.FirewallTransitGatewayAttachmentAccepter("example", new()
     ///     {
-    ///         TransitGatewayAttachmentId = exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncState[0].AttachmentId,
+    ///         TransitGatewayAttachmentId = exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncStates[0].AttachmentId,
     ///     });
     /// 
     /// });
     /// ```
     /// 
-    /// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+    /// For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `aws.networkfirewall.Firewall` resource.
     /// 
     /// ## Import
     /// 

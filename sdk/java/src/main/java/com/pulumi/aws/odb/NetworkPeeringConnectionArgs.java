@@ -65,14 +65,14 @@ public final class NetworkPeeringConnectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+     * Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
      * 
      */
     @Import(name="peerNetworkCidrs")
     private @Nullable Output<List<String>> peerNetworkCidrs;
 
     /**
-     * @return Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+     * @return Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
      * 
      */
     public Optional<Output<List<String>>> peerNetworkCidrs() {
@@ -230,7 +230,7 @@ public final class NetworkPeeringConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param peerNetworkCidrs Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+         * @param peerNetworkCidrs Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class NetworkPeeringConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param peerNetworkCidrs Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+         * @param peerNetworkCidrs Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class NetworkPeeringConnectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param peerNetworkCidrs Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+         * @param peerNetworkCidrs Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
          * 
          * @return builder
          * 

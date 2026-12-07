@@ -16,6 +16,8 @@ import (
 //
 // ## Example Usage
 //
+// ### Basic Usage
+//
 // ```go
 // package main
 //
@@ -69,6 +71,18 @@ import (
 //
 // ## Import
 //
+// ### Identity Schema
+//
+// #### Required
+//
+// * `identityStoreId` (String) ID of the Identity Store.
+// * `membershipId` (String) ID of the group membership.
+//
+// #### Optional
+//
+// * `accountId` (String) AWS Account where this resource is managed.
+// * `region` (String) Region where this resource is managed.
+//
 // Using `pulumi import`, import `identitystore.GroupMembership` using the `identity_store_id/membership_id`. For example:
 //
 // ```sh
@@ -77,13 +91,13 @@ import (
 type GroupMembership struct {
 	pulumi.CustomResourceState
 
-	// The identifier for a group in the Identity Store.
+	// Identifier for a group in the Identity Store.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
 	// Identity Store ID associated with the Single Sign-On Instance.
 	IdentityStoreId pulumi.StringOutput `pulumi:"identityStoreId"`
-	// The identifier for a user in the Identity Store.
+	// Identifier for a user in the Identity Store.
 	MemberId pulumi.StringOutput `pulumi:"memberId"`
-	// The identifier of the newly created group membership in the Identity Store.
+	// Identifier of the newly created group membership in the Identity Store.
 	MembershipId pulumi.StringOutput `pulumi:"membershipId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -128,26 +142,26 @@ func GetGroupMembership(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GroupMembership resources.
 type groupMembershipState struct {
-	// The identifier for a group in the Identity Store.
+	// Identifier for a group in the Identity Store.
 	GroupId *string `pulumi:"groupId"`
 	// Identity Store ID associated with the Single Sign-On Instance.
 	IdentityStoreId *string `pulumi:"identityStoreId"`
-	// The identifier for a user in the Identity Store.
+	// Identifier for a user in the Identity Store.
 	MemberId *string `pulumi:"memberId"`
-	// The identifier of the newly created group membership in the Identity Store.
+	// Identifier of the newly created group membership in the Identity Store.
 	MembershipId *string `pulumi:"membershipId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 }
 
 type GroupMembershipState struct {
-	// The identifier for a group in the Identity Store.
+	// Identifier for a group in the Identity Store.
 	GroupId pulumi.StringPtrInput
 	// Identity Store ID associated with the Single Sign-On Instance.
 	IdentityStoreId pulumi.StringPtrInput
-	// The identifier for a user in the Identity Store.
+	// Identifier for a user in the Identity Store.
 	MemberId pulumi.StringPtrInput
-	// The identifier of the newly created group membership in the Identity Store.
+	// Identifier of the newly created group membership in the Identity Store.
 	MembershipId pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -164,11 +178,11 @@ func GroupMembershipExists(ctx *pulumi.Context,
 }
 
 type groupMembershipArgs struct {
-	// The identifier for a group in the Identity Store.
+	// Identifier for a group in the Identity Store.
 	GroupId string `pulumi:"groupId"`
 	// Identity Store ID associated with the Single Sign-On Instance.
 	IdentityStoreId string `pulumi:"identityStoreId"`
-	// The identifier for a user in the Identity Store.
+	// Identifier for a user in the Identity Store.
 	MemberId string `pulumi:"memberId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -176,11 +190,11 @@ type groupMembershipArgs struct {
 
 // The set of arguments for constructing a GroupMembership resource.
 type GroupMembershipArgs struct {
-	// The identifier for a group in the Identity Store.
+	// Identifier for a group in the Identity Store.
 	GroupId pulumi.StringInput
 	// Identity Store ID associated with the Single Sign-On Instance.
 	IdentityStoreId pulumi.StringInput
-	// The identifier for a user in the Identity Store.
+	// Identifier for a user in the Identity Store.
 	MemberId pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -273,7 +287,7 @@ func (o GroupMembershipOutput) ToGroupMembershipOutputWithContext(ctx context.Co
 	return o
 }
 
-// The identifier for a group in the Identity Store.
+// Identifier for a group in the Identity Store.
 func (o GroupMembershipOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMembership) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }
@@ -283,12 +297,12 @@ func (o GroupMembershipOutput) IdentityStoreId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMembership) pulumi.StringOutput { return v.IdentityStoreId }).(pulumi.StringOutput)
 }
 
-// The identifier for a user in the Identity Store.
+// Identifier for a user in the Identity Store.
 func (o GroupMembershipOutput) MemberId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMembership) pulumi.StringOutput { return v.MemberId }).(pulumi.StringOutput)
 }
 
-// The identifier of the newly created group membership in the Identity Store.
+// Identifier of the newly created group membership in the Identity Store.
 func (o GroupMembershipOutput) MembershipId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupMembership) pulumi.StringOutput { return v.MembershipId }).(pulumi.StringOutput)
 }

@@ -19,7 +19,7 @@ namespace Pulumi.Aws.Waf.Inputs
         public Input<string> ComparisonOperator { get; set; } = null!;
 
         /// <summary>
-        /// Parameter that specifies where in a web request to look for the size constraint.
+        /// Parameter that specifies where in a web request to look for the size constraint. See `FieldToMatch` Block below for details.
         /// </summary>
         [Input("fieldToMatch", required: true)]
         public Input<Inputs.SizeConstraintSetSizeConstraintFieldToMatchArgs> FieldToMatch { get; set; } = null!;
@@ -31,8 +31,7 @@ namespace Pulumi.Aws.Waf.Inputs
         public Input<int> Size { get; set; } = null!;
 
         /// <summary>
-        /// Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `FieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation).
-        /// **Note:** If you choose `BODY` as the `Type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
+        /// Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `FieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation). **Note:** If you choose `BODY` as the `Type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
         /// </summary>
         [Input("textTransformation", required: true)]
         public Input<string> TextTransformation { get; set; } = null!;

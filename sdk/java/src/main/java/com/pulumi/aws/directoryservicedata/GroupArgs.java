@@ -64,7 +64,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     @Import(name="region")
@@ -73,7 +73,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     public Optional<Output<String>> region() {
@@ -193,7 +193,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param region Region where the group is managed. Defaults to the provider region.
          * 
-         * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+         * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class GroupArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param region Region where the group is managed. Defaults to the provider region.
          * 
-         * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+         * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
          * 
          * @return builder
          * 

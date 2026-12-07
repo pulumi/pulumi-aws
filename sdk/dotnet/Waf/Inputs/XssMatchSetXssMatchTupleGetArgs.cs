@@ -13,17 +13,13 @@ namespace Pulumi.Aws.Waf.Inputs
     public sealed class XssMatchSetXssMatchTupleGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies where in a web request to look for cross-site scripting attacks.
+        /// Where in a web request to look for cross-site scripting attacks. See `FieldToMatch` Block below for details.
         /// </summary>
         [Input("fieldToMatch", required: true)]
         public Input<Inputs.XssMatchSetXssMatchTupleFieldToMatchGetArgs> FieldToMatch { get; set; } = null!;
 
         /// <summary>
-        /// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-        /// If you specify a transformation, AWS WAF performs the transformation on `TargetString` before inspecting a request for a match.
-        /// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-        /// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation)
-        /// for all supported values.
+        /// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `FieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation) for all supported values.
         /// </summary>
         [Input("textTransformation", required: true)]
         public Input<string> TextTransformation { get; set; } = null!;

@@ -16,6 +16,8 @@ import (
 //
 // ## Example Usage
 //
+// ### Basic Usage
+//
 // The following example below creates an HSM module in CloudHSM cluster.
 //
 // ```go
@@ -43,6 +45,52 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Cluster Certificate Signing Request
+//
+// A cluster's certificate signing request (CSR) is only available after the first HSM is added to the cluster. This example creates a cluster and its first HSM, then reads the CSR with the `cloudhsmv2.Cluster` data source. Sign the CSR and initialize the cluster outside of Terraform.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cloudhsmv2"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			exampleCluster, err := cloudhsmv2.NewCluster(ctx, "example", &cloudhsmv2.ClusterArgs{
+//				HsmType: pulumi.String("hsm2m.medium"),
+//				Mode:    pulumi.String("FIPS"),
+//				SubnetIds: pulumi.StringArray{
+//					example1.Id,
+//					example2.Id,
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cloudhsmv2.NewHsm(ctx, "example", &cloudhsmv2.HsmArgs{
+//				ClusterId: exampleCluster.ClusterId,
+//				SubnetId:  pulumi.Any(example1.Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example := cloudhsmv2.LookupClusterOutput(ctx, cloudhsmv2.GetClusterOutputArgs{
+//				ClusterId: exampleCluster.ClusterId,
+//			}, nil)
+//			ctx.Export("clusterCsr", example.ApplyT(func(example cloudhsmv2.GetClusterResult) (*string, error) {
+//				return example.ClusterCertificates[0].ClusterCsr, nil
+//			}).(pulumi.StringPtrOutput))
 //			return nil
 //		})
 //	}

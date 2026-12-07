@@ -59,9 +59,9 @@ type SqlInjectionMatchSet struct {
 
 	// ARN of the SQL injection match set.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name or description of the SQL Injection Match Set.
+	// Name or description of the SQL Injection Match Set.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+	// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
 	SqlInjectionMatchTuples SqlInjectionMatchSetSqlInjectionMatchTupleArrayOutput `pulumi:"sqlInjectionMatchTuples"`
 }
 
@@ -97,18 +97,18 @@ func GetSqlInjectionMatchSet(ctx *pulumi.Context,
 type sqlInjectionMatchSetState struct {
 	// ARN of the SQL injection match set.
 	Arn *string `pulumi:"arn"`
-	// The name or description of the SQL Injection Match Set.
+	// Name or description of the SQL Injection Match Set.
 	Name *string `pulumi:"name"`
-	// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+	// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
 	SqlInjectionMatchTuples []SqlInjectionMatchSetSqlInjectionMatchTuple `pulumi:"sqlInjectionMatchTuples"`
 }
 
 type SqlInjectionMatchSetState struct {
 	// ARN of the SQL injection match set.
 	Arn pulumi.StringPtrInput
-	// The name or description of the SQL Injection Match Set.
+	// Name or description of the SQL Injection Match Set.
 	Name pulumi.StringPtrInput
-	// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+	// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
 	SqlInjectionMatchTuples SqlInjectionMatchSetSqlInjectionMatchTupleArrayInput
 }
 
@@ -123,17 +123,17 @@ func SqlInjectionMatchSetExists(ctx *pulumi.Context,
 }
 
 type sqlInjectionMatchSetArgs struct {
-	// The name or description of the SQL Injection Match Set.
+	// Name or description of the SQL Injection Match Set.
 	Name *string `pulumi:"name"`
-	// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+	// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
 	SqlInjectionMatchTuples []SqlInjectionMatchSetSqlInjectionMatchTuple `pulumi:"sqlInjectionMatchTuples"`
 }
 
 // The set of arguments for constructing a SqlInjectionMatchSet resource.
 type SqlInjectionMatchSetArgs struct {
-	// The name or description of the SQL Injection Match Set.
+	// Name or description of the SQL Injection Match Set.
 	Name pulumi.StringPtrInput
-	// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+	// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
 	SqlInjectionMatchTuples SqlInjectionMatchSetSqlInjectionMatchTupleArrayInput
 }
 
@@ -229,12 +229,12 @@ func (o SqlInjectionMatchSetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *SqlInjectionMatchSet) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name or description of the SQL Injection Match Set.
+// Name or description of the SQL Injection Match Set.
 func (o SqlInjectionMatchSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SqlInjectionMatchSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
 func (o SqlInjectionMatchSetOutput) SqlInjectionMatchTuples() SqlInjectionMatchSetSqlInjectionMatchTupleArrayOutput {
 	return o.ApplyT(func(v *SqlInjectionMatchSet) SqlInjectionMatchSetSqlInjectionMatchTupleArrayOutput {
 		return v.SqlInjectionMatchTuples

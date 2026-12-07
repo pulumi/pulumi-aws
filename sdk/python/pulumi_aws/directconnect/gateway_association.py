@@ -394,6 +394,32 @@ class GatewayAssociation(pulumi.CustomResource):
             ])
         ```
 
+        ### Cross-Account VPN Gateway Association
+
+        This example creates a VPN Gateway in one AWS account (the proposer), creates a Direct Connect Gateway in a second AWS account (the accepter), proposes the association from the first account with an `directconnect.GatewayAssociationProposal` resource, and accepts the proposal in the second account.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        proposer = aws.get_caller_identity()
+        # Proposer's side: create the VPN Gateway and propose the association.
+        example = aws.ec2.Vpc("example", cidr_block="10.255.255.0/28")
+        example_vpn_gateway = aws.ec2.VpnGateway("example", vpc_id=example.id)
+        # Accepter's side: create the Direct Connect Gateway and accept the proposal.
+        example_gateway = aws.directconnect.Gateway("example",
+            name="example",
+            amazon_side_asn="64512")
+        example_gateway_association_proposal = aws.directconnect.GatewayAssociationProposal("example",
+            dx_gateway_id=example_gateway.id,
+            dx_gateway_owner_account_id=example_gateway.owner_account_id,
+            associated_gateway_id=example_vpn_gateway.id)
+        example_gateway_association = aws.directconnect.GatewayAssociation("example",
+            proposal_id=example_gateway_association_proposal.id,
+            dx_gateway_id=example_gateway.id,
+            associated_gateway_owner_account_id=proposer.account_id)
+        ```
+
         ## Import
 
         Using `pulumi import`, import Direct Connect gateway associations using `dx_gateway_id` together with `associated_gateway_id`. For example:
@@ -487,6 +513,32 @@ class GatewayAssociation(pulumi.CustomResource):
                 "210.52.109.0/24",
                 "175.45.176.0/22",
             ])
+        ```
+
+        ### Cross-Account VPN Gateway Association
+
+        This example creates a VPN Gateway in one AWS account (the proposer), creates a Direct Connect Gateway in a second AWS account (the accepter), proposes the association from the first account with an `directconnect.GatewayAssociationProposal` resource, and accepts the proposal in the second account.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        proposer = aws.get_caller_identity()
+        # Proposer's side: create the VPN Gateway and propose the association.
+        example = aws.ec2.Vpc("example", cidr_block="10.255.255.0/28")
+        example_vpn_gateway = aws.ec2.VpnGateway("example", vpc_id=example.id)
+        # Accepter's side: create the Direct Connect Gateway and accept the proposal.
+        example_gateway = aws.directconnect.Gateway("example",
+            name="example",
+            amazon_side_asn="64512")
+        example_gateway_association_proposal = aws.directconnect.GatewayAssociationProposal("example",
+            dx_gateway_id=example_gateway.id,
+            dx_gateway_owner_account_id=example_gateway.owner_account_id,
+            associated_gateway_id=example_vpn_gateway.id)
+        example_gateway_association = aws.directconnect.GatewayAssociation("example",
+            proposal_id=example_gateway_association_proposal.id,
+            dx_gateway_id=example_gateway.id,
+            associated_gateway_owner_account_id=proposer.account_id)
         ```
 
         ## Import

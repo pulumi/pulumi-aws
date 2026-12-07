@@ -48,10 +48,6 @@ public final class GetSecretVersionResult {
      * 
      */
     private String secretString;
-    /**
-     * @return Unique identifier of this version of the secret.
-     * 
-     */
     private String versionId;
     private @Nullable String versionStage;
     /**
@@ -112,10 +108,6 @@ public final class GetSecretVersionResult {
     public String secretString() {
         return this.secretString;
     }
-    /**
-     * @return Unique identifier of this version of the secret.
-     * 
-     */
     public String versionId() {
         return this.versionId;
     }

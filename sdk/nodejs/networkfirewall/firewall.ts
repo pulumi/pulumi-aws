@@ -66,7 +66,57 @@ import * as utilities from "../utilities";
  *
  * ### Transit Gateway Attached Firewall (Cross Account)
  *
- * A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+ * This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+ *
+ * > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const firewallOwner = aws.getCallerIdentity({});
+ * const available = aws.getAvailabilityZones({
+ *     filters: [{
+ *         name: "opt-in-status",
+ *         values: ["opt-in-not-required"],
+ *     }],
+ *     state: "available",
+ * });
+ * // Accepter's side: create and share the Transit Gateway.
+ * const example = new aws.ec2transitgateway.TransitGateway("example", {});
+ * const exampleResourceShare = new aws.ram.ResourceShare("example", {name: "example"});
+ * const exampleResourceAssociation = new aws.ram.ResourceAssociation("example", {
+ *     resourceArn: example.arn,
+ *     resourceShareArn: exampleResourceShare.arn,
+ * });
+ * const examplePrincipalAssociation = new aws.ram.PrincipalAssociation("example", {
+ *     principal: firewallOwner.then(firewallOwner => firewallOwner.accountId),
+ *     resourceShareArn: exampleResourceShare.arn,
+ * });
+ * // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+ * const exampleFirewallPolicy = new aws.networkfirewall.FirewallPolicy("example", {
+ *     firewallPolicy: {
+ *         statelessFragmentDefaultActions: ["aws:drop"],
+ *         statelessDefaultActions: ["aws:pass"],
+ *     },
+ *     name: "example",
+ * });
+ * const exampleFirewall = new aws.networkfirewall.Firewall("example", {
+ *     availabilityZoneMappings: [{
+ *         availabilityZoneId: available.then(available => available.zoneIds?.[0]),
+ *     }],
+ *     name: "example",
+ *     firewallPolicyArn: exampleFirewallPolicy.arn,
+ *     transitGatewayId: example.id,
+ * }, {
+ *     dependsOn: [
+ *         examplePrincipalAssociation,
+ *         exampleResourceAssociation,
+ *     ],
+ * });
+ * // Accepter's side: accept the attachment.
+ * const exampleFirewallTransitGatewayAttachmentAccepter = new aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", {transitGatewayAttachmentId: exampleFirewall.firewallStatuses.apply(firewallStatuses => firewallStatuses[0].transitGatewayAttachmentSyncStates?.[0]?.attachmentId)});
+ * ```
  *
  * ## Import
  *

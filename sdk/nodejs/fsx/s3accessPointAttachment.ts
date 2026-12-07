@@ -12,6 +12,8 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### FSx for OpenZFS
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aws from "@pulumi/aws";
@@ -29,6 +31,27 @@ import * as utilities from "../utilities";
  *     },
  *     name: "example-attachment",
  *     type: "OPENZFS",
+ * });
+ * ```
+ *
+ * ### FSx for NetApp ONTAP
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = new aws.fsx.S3AccessPointAttachment("example", {
+ *     ontapConfiguration: {
+ *         fileSystemIdentity: {
+ *             unixUser: {
+ *                 name: "root",
+ *             },
+ *             type: "UNIX",
+ *         },
+ *         volumeId: exampleAwsFsxOntapVolume.id,
+ *     },
+ *     name: "example-attachment",
+ *     type: "ONTAP",
  * });
  * ```
  *
@@ -84,9 +107,13 @@ export class S3AccessPointAttachment extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
      */
-    declare public readonly openzfsConfiguration: pulumi.Output<outputs.fsx.S3AccessPointAttachmentOpenzfsConfiguration>;
+    declare public readonly ontapConfiguration: pulumi.Output<outputs.fsx.S3AccessPointAttachmentOntapConfiguration | undefined>;
+    /**
+     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
+     */
+    declare public readonly openzfsConfiguration: pulumi.Output<outputs.fsx.S3AccessPointAttachmentOpenzfsConfiguration | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
@@ -105,7 +132,7 @@ export class S3AccessPointAttachment extends pulumi.CustomResource {
     declare public /*out*/ readonly s3AccessPointArn: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.fsx.S3AccessPointAttachmentTimeouts | undefined>;
     /**
-     * Type of S3 access point. Valid values: `OpenZFS`.
+     * Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
      *
      * The following arguments are optional:
      */
@@ -125,6 +152,7 @@ export class S3AccessPointAttachment extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as S3AccessPointAttachmentState | undefined;
             resourceInputs["name"] = state?.name;
+            resourceInputs["ontapConfiguration"] = state?.ontapConfiguration;
             resourceInputs["openzfsConfiguration"] = state?.openzfsConfiguration;
             resourceInputs["region"] = state?.region;
             resourceInputs["s3AccessPoint"] = state?.s3AccessPoint;
@@ -134,13 +162,11 @@ export class S3AccessPointAttachment extends pulumi.CustomResource {
             resourceInputs["type"] = state?.type;
         } else {
             const args = argsOrState as S3AccessPointAttachmentArgs | undefined;
-            if (args?.openzfsConfiguration === undefined && !opts.urn) {
-                throw new Error("Missing required property 'openzfsConfiguration'");
-            }
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
             resourceInputs["name"] = args?.name;
+            resourceInputs["ontapConfiguration"] = args?.ontapConfiguration;
             resourceInputs["openzfsConfiguration"] = args?.openzfsConfiguration;
             resourceInputs["region"] = args?.region;
             resourceInputs["s3AccessPoint"] = args?.s3AccessPoint;
@@ -163,7 +189,11 @@ export interface S3AccessPointAttachmentState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
+     */
+    ontapConfiguration?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOntapConfiguration | undefined>;
+    /**
+     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
      */
     openzfsConfiguration?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOpenzfsConfiguration | undefined>;
     /**
@@ -184,7 +214,7 @@ export interface S3AccessPointAttachmentState {
     s3AccessPointArn?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentTimeouts | undefined>;
     /**
-     * Type of S3 access point. Valid values: `OpenZFS`.
+     * Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
      *
      * The following arguments are optional:
      */
@@ -200,9 +230,13 @@ export interface S3AccessPointAttachmentArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
      */
-    openzfsConfiguration: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOpenzfsConfiguration>;
+    ontapConfiguration?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOntapConfiguration | undefined>;
+    /**
+     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
+     */
+    openzfsConfiguration?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentOpenzfsConfiguration | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
@@ -213,7 +247,7 @@ export interface S3AccessPointAttachmentArgs {
     s3AccessPoint?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentS3AccessPoint | undefined>;
     timeouts?: pulumi.Input<inputs.fsx.S3AccessPointAttachmentTimeouts | undefined>;
     /**
-     * Type of S3 access point. Valid values: `OpenZFS`.
+     * Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
      *
      * The following arguments are optional:
      */

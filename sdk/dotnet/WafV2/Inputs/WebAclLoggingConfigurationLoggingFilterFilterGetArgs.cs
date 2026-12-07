@@ -22,7 +22,7 @@ namespace Pulumi.Aws.WafV2.Inputs
         private InputList<Inputs.WebAclLoggingConfigurationLoggingFilterFilterConditionGetArgs>? _conditions;
 
         /// <summary>
-        /// Match condition(s) for the filter. See Condition below for more details.
+        /// Match condition(s) for the filter. See `Condition` Block below for more details.
         /// </summary>
         public InputList<Inputs.WebAclLoggingConfigurationLoggingFilterFilterConditionGetArgs> Conditions
         {

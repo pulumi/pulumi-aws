@@ -16,14 +16,14 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
     public static final XssMatchSetXssMatchTupleArgs Empty = new XssMatchSetXssMatchTupleArgs();
 
     /**
-     * Specifies where in a web request to look for cross-site scripting attacks.
+     * Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatch", required=true)
     private Output<XssMatchSetXssMatchTupleFieldToMatchArgs> fieldToMatch;
 
     /**
-     * @return Specifies where in a web request to look for cross-site scripting attacks.
+     * @return Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<XssMatchSetXssMatchTupleFieldToMatchArgs> fieldToMatch() {
@@ -71,7 +71,7 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for cross-site scripting attacks.
+         * @param fieldToMatch Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class XssMatchSetXssMatchTupleArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for cross-site scripting attacks.
+         * @param fieldToMatch Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 

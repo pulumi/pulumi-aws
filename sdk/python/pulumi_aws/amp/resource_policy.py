@@ -34,7 +34,7 @@ class ResourcePolicyArgs:
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the current resource-based policy.
+        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         """
         pulumi.set(__self__, "policy_document", policy_document)
         pulumi.set(__self__, "workspace_id", workspace_id)
@@ -87,7 +87,7 @@ class ResourcePolicyArgs:
     @pulumi.getter(name="revisionId")
     def revision_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Revision ID of the current resource-based policy.
+        Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         """
         return pulumi.get(self, "revision_id")
 
@@ -118,7 +118,7 @@ class _ResourcePolicyState:
 
         :param pulumi.Input[_builtins.str] policy_document: JSON policy document to use as the resource-based policy. This policy defines the permissions that other AWS accounts or services have to access your workspace.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the current resource-based policy.
+        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace to attach the resource-based policy to.
                
                The following arguments are optional:
@@ -162,7 +162,7 @@ class _ResourcePolicyState:
     @pulumi.getter(name="revisionId")
     def revision_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Revision ID of the current resource-based policy.
+        Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         """
         return pulumi.get(self, "revision_id")
 
@@ -308,7 +308,7 @@ class ResourcePolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] policy_document: JSON policy document to use as the resource-based policy. This policy defines the permissions that other AWS accounts or services have to access your workspace.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the current resource-based policy.
+        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace to attach the resource-based policy to.
                
                The following arguments are optional:
@@ -479,7 +479,7 @@ class ResourcePolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] policy_document: JSON policy document to use as the resource-based policy. This policy defines the permissions that other AWS accounts or services have to access your workspace.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the current resource-based policy.
+        :param pulumi.Input[_builtins.str] revision_id: Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace to attach the resource-based policy to.
                
                The following arguments are optional:
@@ -531,7 +531,7 @@ class ResourcePolicy(pulumi.CustomResource):
     @pulumi.getter(name="revisionId")
     def revision_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Revision ID of the current resource-based policy.
+        Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         """
         return pulumi.get(self, "revision_id")
 

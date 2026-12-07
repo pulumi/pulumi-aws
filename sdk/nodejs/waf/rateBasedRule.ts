@@ -86,19 +86,19 @@ export class RateBasedRule extends pulumi.CustomResource {
     }
 
     /**
-     * ARN
+     * ARN.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      */
     declare public readonly metricName: pulumi.Output<string>;
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicates` Block below for details.
      */
     declare public readonly predicates: pulumi.Output<outputs.waf.RateBasedRulePredicate[] | undefined>;
     /**
@@ -106,7 +106,7 @@ export class RateBasedRule extends pulumi.CustomResource {
      */
     declare public readonly rateKey: pulumi.Output<string>;
     /**
-     * The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+     * Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
      */
     declare public readonly rateLimit: pulumi.Output<number>;
     /**
@@ -114,7 +114,7 @@ export class RateBasedRule extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -169,19 +169,19 @@ export class RateBasedRule extends pulumi.CustomResource {
  */
 export interface RateBasedRuleState {
     /**
-     * ARN
+     * ARN.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      */
     metricName?: pulumi.Input<string | undefined>;
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicates` Block below for details.
      */
     predicates?: pulumi.Input<pulumi.Input<inputs.waf.RateBasedRulePredicate>[] | undefined>;
     /**
@@ -189,7 +189,7 @@ export interface RateBasedRuleState {
      */
     rateKey?: pulumi.Input<string | undefined>;
     /**
-     * The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+     * Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
      */
     rateLimit?: pulumi.Input<number | undefined>;
     /**
@@ -197,7 +197,7 @@ export interface RateBasedRuleState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -207,15 +207,15 @@ export interface RateBasedRuleState {
  */
 export interface RateBasedRuleArgs {
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      */
     metricName: pulumi.Input<string>;
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicates` Block below for details.
      */
     predicates?: pulumi.Input<pulumi.Input<inputs.waf.RateBasedRulePredicate>[] | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface RateBasedRuleArgs {
      */
     rateKey: pulumi.Input<string>;
     /**
-     * The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+     * Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
      */
     rateLimit: pulumi.Input<number>;
     /**

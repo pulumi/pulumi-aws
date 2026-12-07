@@ -19,14 +19,14 @@ public final class ConnectionAliasArgs extends com.pulumi.resources.ResourceArgs
     public static final ConnectionAliasArgs Empty = new ConnectionAliasArgs();
 
     /**
-     * The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      * 
      */
     @Import(name="connectionString", required=true)
     private Output<String> connectionString;
 
     /**
-     * @return The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * @return Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      * 
      */
     public Output<String> connectionString() {
@@ -49,14 +49,14 @@ public final class ConnectionAliasArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -98,7 +98,7 @@ public final class ConnectionAliasArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param connectionString The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+         * @param connectionString Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class ConnectionAliasArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param connectionString The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+         * @param connectionString Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ConnectionAliasArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class ConnectionAliasArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 

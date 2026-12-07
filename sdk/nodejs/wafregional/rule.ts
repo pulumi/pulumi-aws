@@ -82,19 +82,19 @@ export class Rule extends pulumi.CustomResource {
     }
 
     /**
-     * The ARN of the WAF Regional Rule.
+     * ARN of the WAF Regional Rule.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      */
     declare public readonly metricName: pulumi.Output<string>;
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicate` Block below for details.
      */
     declare public readonly predicates: pulumi.Output<outputs.wafregional.RulePredicate[] | undefined>;
     /**
@@ -106,7 +106,7 @@ export class Rule extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -153,19 +153,19 @@ export class Rule extends pulumi.CustomResource {
  */
 export interface RuleState {
     /**
-     * The ARN of the WAF Regional Rule.
+     * ARN of the WAF Regional Rule.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      */
     metricName?: pulumi.Input<string | undefined>;
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicate` Block below for details.
      */
     predicates?: pulumi.Input<pulumi.Input<inputs.wafregional.RulePredicate>[] | undefined>;
     /**
@@ -177,7 +177,7 @@ export interface RuleState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -187,15 +187,15 @@ export interface RuleState {
  */
 export interface RuleArgs {
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule.
+     * Name or description for the Amazon CloudWatch metric of this rule.
      */
     metricName: pulumi.Input<string>;
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicate` Block below for details.
      */
     predicates?: pulumi.Input<pulumi.Input<inputs.wafregional.RulePredicate>[] | undefined>;
     /**

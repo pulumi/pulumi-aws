@@ -17,14 +17,14 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
     public static final DirectoryWorkspaceCreationPropertiesArgs Empty = new DirectoryWorkspaceCreationPropertiesArgs();
 
     /**
-     * The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+     * Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
      * 
      */
     @Import(name="customSecurityGroupId")
     private @Nullable Output<String> customSecurityGroupId;
 
     /**
-     * @return The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+     * @return Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
      * 
      */
     public Optional<Output<String>> customSecurityGroupId() {
@@ -32,14 +32,14 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
     }
 
     /**
-     * The default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
+     * Default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
      * 
      */
     @Import(name="defaultOu")
     private @Nullable Output<String> defaultOu;
 
     /**
-     * @return The default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
+     * @return Default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
      * 
      */
     public Optional<Output<String>> defaultOu() {
@@ -47,14 +47,14 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
     }
 
     /**
-     * Indicates whether internet access is enabled for your WorkSpaces.
+     * Whether internet access is enabled for your WorkSpaces.
      * 
      */
     @Import(name="enableInternetAccess")
     private @Nullable Output<Boolean> enableInternetAccess;
 
     /**
-     * @return Indicates whether internet access is enabled for your WorkSpaces.
+     * @return Whether internet access is enabled for your WorkSpaces.
      * 
      */
     public Optional<Output<Boolean>> enableInternetAccess() {
@@ -62,14 +62,14 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
     }
 
     /**
-     * Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+     * Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
      * 
      */
     @Import(name="enableMaintenanceMode")
     private @Nullable Output<Boolean> enableMaintenanceMode;
 
     /**
-     * @return Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+     * @return Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
      * 
      */
     public Optional<Output<Boolean>> enableMaintenanceMode() {
@@ -77,14 +77,14 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
     }
 
     /**
-     * Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+     * Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
      * 
      */
     @Import(name="userEnabledAsLocalAdministrator")
     private @Nullable Output<Boolean> userEnabledAsLocalAdministrator;
 
     /**
-     * @return Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+     * @return Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
      * 
      */
     public Optional<Output<Boolean>> userEnabledAsLocalAdministrator() {
@@ -120,7 +120,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param customSecurityGroupId The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+         * @param customSecurityGroupId Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param customSecurityGroupId The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+         * @param customSecurityGroupId Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param defaultOu The default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
+         * @param defaultOu Default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param defaultOu The default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
+         * @param defaultOu Default organizational unit (OU) for your WorkSpace directories. Should conform `&#34;OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;&#34;` pattern.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param enableInternetAccess Indicates whether internet access is enabled for your WorkSpaces.
+         * @param enableInternetAccess Whether internet access is enabled for your WorkSpaces.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param enableInternetAccess Indicates whether internet access is enabled for your WorkSpaces.
+         * @param enableInternetAccess Whether internet access is enabled for your WorkSpaces.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param enableMaintenanceMode Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * @param enableMaintenanceMode Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param enableMaintenanceMode Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * @param enableMaintenanceMode Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param userEnabledAsLocalAdministrator Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * @param userEnabledAsLocalAdministrator Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class DirectoryWorkspaceCreationPropertiesArgs extends com.pulumi.r
         }
 
         /**
-         * @param userEnabledAsLocalAdministrator Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * @param userEnabledAsLocalAdministrator Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          * 
          * @return builder
          * 

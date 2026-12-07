@@ -14,6 +14,7 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -618,14 +619,14 @@ public class BucketObjectv2 extends com.pulumi.resources.CustomResource {
         return this.contentType;
     }
     /**
-     * Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kmsKeyId` or `serverSideEncryption = &#34;aws:kms&#34;`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `sourceHash` instead).
+     * Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kmsKeyId` or `serverSideEncryption = &#34;aws:kms&#34;`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `sourceHash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
      * 
      */
     @Export(name="etag", refs={String.class}, tree="[0]")
     private Output<String> etag;
 
     /**
-     * @return Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kmsKeyId` or `serverSideEncryption = &#34;aws:kms&#34;`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `sourceHash` instead).
+     * @return Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kmsKeyId` or `serverSideEncryption = &#34;aws:kms&#34;`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `sourceHash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
      * 
      */
     public Output<String> etag() {
@@ -692,6 +693,48 @@ public class BucketObjectv2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.metadata);
     }
     /**
+     * Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`.
+     * 
+     */
+    @Export(name="objectLockEventHold", refs={String.class}, tree="[0]")
+    private Output<String> objectLockEventHold;
+
+    /**
+     * @return Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`.
+     * 
+     */
+    public Output<String> objectLockEventHold() {
+        return this.objectLockEventHold;
+    }
+    /**
+     * Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     * 
+     */
+    @Export(name="objectLockEventHoldDurationDays", refs={Integer.class}, tree="[0]")
+    private Output<Integer> objectLockEventHoldDurationDays;
+
+    /**
+     * @return Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     * 
+     */
+    public Output<Integer> objectLockEventHoldDurationDays() {
+        return this.objectLockEventHoldDurationDays;
+    }
+    /**
+     * Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     * 
+     */
+    @Export(name="objectLockEventHoldDurationYears", refs={Integer.class}, tree="[0]")
+    private Output<Integer> objectLockEventHoldDurationYears;
+
+    /**
+     * @return Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     * 
+     */
+    public Output<Integer> objectLockEventHoldDurationYears() {
+        return this.objectLockEventHoldDurationYears;
+    }
+    /**
      * [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status that you want to apply to the specified object. Valid values are `ON` and `OFF`.
      * 
      */
@@ -724,14 +767,14 @@ public class BucketObjectv2 extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="objectLockRetainUntilDate", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> objectLockRetainUntilDate;
+    private Output<String> objectLockRetainUntilDate;
 
     /**
      * @return Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object&#39;s object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
      * 
      */
-    public Output<Optional<String>> objectLockRetainUntilDate() {
-        return Codegen.optional(this.objectLockRetainUntilDate);
+    public Output<String> objectLockRetainUntilDate() {
+        return this.objectLockRetainUntilDate;
     }
     /**
      * Override provider-level configuration options. See `overrideProvider` Block below for more details.
@@ -862,6 +905,8 @@ public class BucketObjectv2 extends com.pulumi.resources.CustomResource {
     /**
      * Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
      * 
+     * &gt; **NOTE:** While an event hold is active, S3 reports `objectLockRetainUntilDate` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `objectLockEventHold` to `OFF`. Objects created in a bucket with a `defaultEventHold` inherit an active event hold even when these arguments are not configured.
+     * 
      * &gt; **Note:** If no content is provided through `source`, `content` or `contentBase64`, then the object will be empty.
      * 
      * &gt; **Note:** If you specify `contentEncoding` you are responsible for encoding the body appropriately. `source`, `content`, and `contentBase64` all expect already encoded/compressed bytes.
@@ -874,6 +919,8 @@ public class BucketObjectv2 extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+     * 
+     * &gt; **NOTE:** While an event hold is active, S3 reports `objectLockRetainUntilDate` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `objectLockEventHold` to `OFF`. Objects created in a bucket with a `defaultEventHold` inherit an active event hold even when these arguments are not configured.
      * 
      * &gt; **Note:** If no content is provided through `source`, `content` or `contentBase64`, then the object will be empty.
      * 

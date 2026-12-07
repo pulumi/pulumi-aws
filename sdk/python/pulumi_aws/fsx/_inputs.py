@@ -97,6 +97,14 @@ __all__ = [
     'OpenZfsVolumeOriginSnapshotArgsDict',
     'OpenZfsVolumeUserAndGroupQuotaArgs',
     'OpenZfsVolumeUserAndGroupQuotaArgsDict',
+    'S3AccessPointAttachmentOntapConfigurationArgs',
+    'S3AccessPointAttachmentOntapConfigurationArgsDict',
+    'S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs',
+    'S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgsDict',
+    'S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs',
+    'S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgsDict',
+    'S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs',
+    'S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgsDict',
     'S3AccessPointAttachmentOpenzfsConfigurationArgs',
     'S3AccessPointAttachmentOpenzfsConfigurationArgsDict',
     'S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs',
@@ -2631,10 +2639,181 @@ class OpenZfsVolumeUserAndGroupQuotaArgs:
         pulumi.set(self, "type", value)
 
 
+class S3AccessPointAttachmentOntapConfigurationArgsDict(TypedDict):
+    file_system_identity: pulumi.Input['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgsDict']
+    """
+    File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+    """
+    volume_id: pulumi.Input[_builtins.str]
+    """
+    ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+    """
+
+@pulumi.input_type
+class S3AccessPointAttachmentOntapConfigurationArgs:
+    def __init__(__self__, *,
+                 file_system_identity: pulumi.Input['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs'],
+                 volume_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs'] file_system_identity: File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+        :param pulumi.Input[_builtins.str] volume_id: ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+        """
+        pulumi.set(__self__, "file_system_identity", file_system_identity)
+        pulumi.set(__self__, "volume_id", volume_id)
+
+    @_builtins.property
+    @pulumi.getter(name="fileSystemIdentity")
+    def file_system_identity(self) -> pulumi.Input['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs']:
+        """
+        File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+        """
+        return pulumi.get(self, "file_system_identity")
+
+    @file_system_identity.setter
+    def file_system_identity(self, value: pulumi.Input['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs']):
+        pulumi.set(self, "file_system_identity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="volumeId")
+    def volume_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+        """
+        return pulumi.get(self, "volume_id")
+
+    @volume_id.setter
+    def volume_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "volume_id", value)
+
+
+class S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgsDict(TypedDict):
+    type: pulumi.Input[_builtins.str]
+    """
+    FSx for OpenZFS user identity type. Valid values: `POSIX`.
+    """
+    unix_user: NotRequired[pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgsDict']]]
+    """
+    UNIX user identity for file system operations. Exactly one of `unix_user` or `windows_user` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+    """
+    windows_user: NotRequired[pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgsDict']]]
+    """
+    Windows user identity for file system operations. Exactly one of `unix_user` or `windows_user` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+    """
+
+@pulumi.input_type
+class S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[_builtins.str],
+                 unix_user: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs']] = None,
+                 windows_user: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: FSx for OpenZFS user identity type. Valid values: `POSIX`.
+        :param pulumi.Input['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs'] unix_user: UNIX user identity for file system operations. Exactly one of `unix_user` or `windows_user` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+        :param pulumi.Input['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs'] windows_user: Windows user identity for file system operations. Exactly one of `unix_user` or `windows_user` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+        """
+        pulumi.set(__self__, "type", type)
+        if unix_user is not None:
+            pulumi.set(__self__, "unix_user", unix_user)
+        if windows_user is not None:
+            pulumi.set(__self__, "windows_user", windows_user)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        FSx for OpenZFS user identity type. Valid values: `POSIX`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unixUser")
+    def unix_user(self) -> pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs']]:
+        """
+        UNIX user identity for file system operations. Exactly one of `unix_user` or `windows_user` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+        """
+        return pulumi.get(self, "unix_user")
+
+    @unix_user.setter
+    def unix_user(self, value: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs']]):
+        pulumi.set(self, "unix_user", value)
+
+    @_builtins.property
+    @pulumi.getter(name="windowsUser")
+    def windows_user(self) -> pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs']]:
+        """
+        Windows user identity for file system operations. Exactly one of `unix_user` or `windows_user` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+        """
+        return pulumi.get(self, "windows_user")
+
+    @windows_user.setter
+    def windows_user(self, value: pulumi.Input[Optional['S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs']]):
+        pulumi.set(self, "windows_user", value)
+
+
+class S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the UNIX user. Up to 256 characters.
+    """
+
+@pulumi.input_type
+class S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: Name of the UNIX user. Up to 256 characters.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the UNIX user. Up to 256 characters.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+    """
+
+@pulumi.input_type
+class S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
 class S3AccessPointAttachmentOpenzfsConfigurationArgsDict(TypedDict):
     file_system_identity: pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgsDict']
     """
-    File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `file_system_identity` Block for details.
+    File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
     """
     volume_id: pulumi.Input[_builtins.str]
     """
@@ -2647,7 +2826,7 @@ class S3AccessPointAttachmentOpenzfsConfigurationArgs:
                  file_system_identity: pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs'],
                  volume_id: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs'] file_system_identity: File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `file_system_identity` Block for details.
+        :param pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs'] file_system_identity: File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
         :param pulumi.Input[_builtins.str] volume_id: ID of the FSx for OpenZFS volume to which the S3 access point is attached.
         """
         pulumi.set(__self__, "file_system_identity", file_system_identity)
@@ -2657,7 +2836,7 @@ class S3AccessPointAttachmentOpenzfsConfigurationArgs:
     @pulumi.getter(name="fileSystemIdentity")
     def file_system_identity(self) -> pulumi.Input['S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs']:
         """
-        File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `file_system_identity` Block for details.
+        File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
         """
         return pulumi.get(self, "file_system_identity")
 
@@ -2737,7 +2916,7 @@ class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserArgs
     """
     secondary_gids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
-    List of secondary GIDs for the file system user..
+    List of secondary GIDs for the file system user.
     """
 
 @pulumi.input_type
@@ -2749,7 +2928,7 @@ class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserArgs
         """
         :param pulumi.Input[_builtins.int] gid: GID of the file system user.
         :param pulumi.Input[_builtins.int] uid: UID of the file system user.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] secondary_gids: List of secondary GIDs for the file system user..
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] secondary_gids: List of secondary GIDs for the file system user.
         """
         pulumi.set(__self__, "gid", gid)
         pulumi.set(__self__, "uid", uid)
@@ -2784,7 +2963,7 @@ class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserArgs
     @pulumi.getter(name="secondaryGids")
     def secondary_gids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        List of secondary GIDs for the file system user..
+        List of secondary GIDs for the file system user.
         """
         return pulumi.get(self, "secondary_gids")
 

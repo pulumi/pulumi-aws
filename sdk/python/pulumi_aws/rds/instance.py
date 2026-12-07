@@ -83,6 +83,7 @@ class InstanceArgs:
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  replica_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  replicate_source_db: pulumi.Input[Optional[_builtins.str]] = None,
+                 replicate_source_db_cluster: pulumi.Input[Optional[_builtins.str]] = None,
                  restore_to_point_in_time: pulumi.Input[Optional['InstanceRestoreToPointInTimeArgs']] = None,
                  s3_import: pulumi.Input[Optional['InstanceS3ImportArgs']] = None,
                  skip_final_snapshot: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -100,7 +101,7 @@ class InstanceArgs:
         The set of arguments for constructing a Instance resource.
 
         :param pulumi.Input[Union[_builtins.str, 'InstanceType']] instance_class: Instance type of the RDS instance.
-        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` is set, the value is ignored during the creation of the instance.
+        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` or `replicate_source_db_cluster` is set, the value is ignored during the creation of the instance.
         :param pulumi.Input[_builtins.bool] allow_major_version_upgrade: Whether major version upgrades are allowed. Changing this parameter does not result in an outage and the change is asynchronously applied as soon as possible.
         :param pulumi.Input[_builtins.bool] apply_immediately: Whether any database modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon RDS Documentation for more information.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
         :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Whether minor engine upgrades will be applied automatically to the DB instance during the maintenance window. Defaults to true.
@@ -110,7 +111,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] backup_window: Daily time range (in UTC) during which automated backups are created if they are enabled. Example: "09:46-10:16". Must not overlap with `maintenance_window`.
         :param pulumi.Input['InstanceBlueGreenUpdateArgs'] blue_green_update: Enables low-downtime updates using [RDS Blue/Green deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html). See `blue_green_update` Block below.
         :param pulumi.Input[_builtins.str] ca_cert_identifier: Identifier of the CA certificate for the DB instance.
-        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
+        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `replicate_source_db_cluster`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
         :param pulumi.Input[_builtins.bool] copy_tags_to_snapshot: Copy all Instance `tags` to snapshots. Default is `false`.
         :param pulumi.Input[_builtins.str] custom_iam_instance_profile: Instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance.
         :param pulumi.Input[_builtins.bool] customer_owned_ip_enabled: Whether to enable a customer-owned IP address (CoIP) for an RDS on Outposts DB instance. See [CoIP for RDS on Outposts](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html#rds-on-outposts.coip) for more information.
@@ -127,7 +128,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] domain_iam_role_name: Name of the IAM role to be used when making API calls to the Directory Service. Conflicts with `domain_fqdn`, `domain_ou`, `domain_auth_secret_arn` and a `domain_dns_ips`.
         :param pulumi.Input[_builtins.str] domain_ou: Self managed Active Directory organizational unit for your DB instance to join. Conflicts with `domain` and `domain_iam_role_name`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_cloudwatch_logs_exports: Set of log types to enable for exporting to CloudWatch logs. If omitted, no logs will be exported. For supported values, see the EnableCloudwatchLogsExports.member.N parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
-        :param pulumi.Input[_builtins.str] engine: Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        :param pulumi.Input[_builtins.str] engine: Database engine to use. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         :param pulumi.Input[_builtins.str] engine_lifecycle_support: Life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
         :param pulumi.Input[_builtins.str] engine_version: Engine version to use. If `auto_minor_version_upgrade` is enabled, you can provide a prefix of the version such as `8.0` (for `8.0.36`). The actual engine version used is returned in the attribute `engine_version_actual`, see Attribute Reference below. For supported values, see the EngineVersion parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine version must match the DB cluster's engine version'.
         :param pulumi.Input[_builtins.str] final_snapshot_identifier: Name of your final DB snapshot when this DB instance is deleted. Must be provided if `skip_final_snapshot` is set to `false`. The value must begin with a letter, only contain alphanumeric characters and hyphens, and not end with a hyphen or contain two consecutive hyphens. Must not be provided when deleting a read replica.
@@ -161,6 +162,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] replica_mode: Whether the replica is in either `mounted` or `open-read-only` mode. This attribute is only supported by Oracle instances. Oracle replicas operate in `open-read-only` mode unless otherwise specified. See [Working with Oracle Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html) for more information.
         :param pulumi.Input[_builtins.str] replicate_source_db: Set this to specify that this resource is a Replica database, and to use this value as the source database. If replicating an Amazon RDS Database Instance in the same region, use the `identifier` of the source DB, unless also specifying the `db_subnet_group_name`. If specifying the `db_subnet_group_name` in the same region, use the `arn` of the source DB. If replicating an Instance in a different region, use the `arn` of the source DB. Note that if you are creating a cross-region replica of an encrypted database you will also need to specify a `kms_key_id`. See [DB Instance Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Replication.html) and [Working with PostgreSQL and MySQL Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) for more information on using Replication.
+        :param pulumi.Input[_builtins.str] replicate_source_db_cluster: Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `cluster_identifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backup_retention_period` greater than `0`. Conflicts with `replicate_source_db`. The replica inherits encryption from the source cluster, so set `storage_encrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
         :param pulumi.Input['InstanceRestoreToPointInTimeArgs'] restore_to_point_in_time: Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `identifier` argument to be set with the name of the new DB instance to be created. See `restore_to_point_in_time` Block below for details.
         :param pulumi.Input['InstanceS3ImportArgs'] s3_import: Restore from a Percona XtraBackup in S3. See [Importing Data into an Amazon RDS MySQL DB Instance](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html). See `s3_import` Block below.
         :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final DB snapshot is created before the DB instance is deleted. If true is specified, no DBSnapshot is created. If false is specified, a DB snapshot is created before the DB instance is deleted, using the value from `final_snapshot_identifier`. Default is `false`.
@@ -171,7 +173,7 @@ class InstanceArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] timezone: Time zone of the DB instance. `timezone` is currently only supported by Microsoft SQL Server. The `timezone` can only be set on creation. See [MSSQL User Guide](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone) for more information.
         :param pulumi.Input[_builtins.bool] upgrade_storage_config: Whether to upgrade the storage file system configuration on the read replica. Can only be set with `replicate_source_db`.
-        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Cannot be specified for a replica.
+        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. Cannot be specified for a replica.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security groups to associate.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] warning_event_categories: Set of RDS event categories (for example `failure`, `maintenance`) to check for after create and update operations. If set, the provider describes RDS events reported for this instance during the operation and surfaces a warning diagnostic, with the RDS event message, for each one found in these categories. Has no effect if unset; see [DescribeEvents](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEvents.html) and the `rds_get_events` data source for the source of these events. Requires the `rds:DescribeEvents` IAM permission when set.
         """
@@ -296,6 +298,8 @@ class InstanceArgs:
             pulumi.set(__self__, "replica_mode", replica_mode)
         if replicate_source_db is not None:
             pulumi.set(__self__, "replicate_source_db", replicate_source_db)
+        if replicate_source_db_cluster is not None:
+            pulumi.set(__self__, "replicate_source_db_cluster", replicate_source_db_cluster)
         if restore_to_point_in_time is not None:
             pulumi.set(__self__, "restore_to_point_in_time", restore_to_point_in_time)
         if s3_import is not None:
@@ -339,7 +343,7 @@ class InstanceArgs:
     @pulumi.getter(name="allocatedStorage")
     def allocated_storage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Allocated storage in gibibytes. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` is set, the value is ignored during the creation of the instance.
+        Allocated storage in gibibytes. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` or `replicate_source_db_cluster` is set, the value is ignored during the creation of the instance.
         """
         return pulumi.get(self, "allocated_storage")
 
@@ -459,7 +463,7 @@ class InstanceArgs:
     @pulumi.getter(name="characterSetName")
     def character_set_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
+        Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `replicate_source_db_cluster`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
         """
         return pulumi.get(self, "character_set_name")
 
@@ -663,7 +667,7 @@ class InstanceArgs:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        Database engine to use. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         """
         return pulumi.get(self, "engine")
 
@@ -1057,6 +1061,18 @@ class InstanceArgs:
         pulumi.set(self, "replicate_source_db", value)
 
     @_builtins.property
+    @pulumi.getter(name="replicateSourceDbCluster")
+    def replicate_source_db_cluster(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `cluster_identifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backup_retention_period` greater than `0`. Conflicts with `replicate_source_db`. The replica inherits encryption from the source cluster, so set `storage_encrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+        """
+        return pulumi.get(self, "replicate_source_db_cluster")
+
+    @replicate_source_db_cluster.setter
+    def replicate_source_db_cluster(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "replicate_source_db_cluster", value)
+
+    @_builtins.property
     @pulumi.getter(name="restoreToPointInTime")
     def restore_to_point_in_time(self) -> pulumi.Input[Optional['InstanceRestoreToPointInTimeArgs']]:
         """
@@ -1180,7 +1196,7 @@ class InstanceArgs:
     @pulumi.getter
     def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Username for the master DB user. Cannot be specified for a replica.
+        Username for the master DB user. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. Cannot be specified for a replica.
         """
         return pulumi.get(self, "username")
 
@@ -1286,6 +1302,7 @@ class _InstanceState:
                  replica_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  replicas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  replicate_source_db: pulumi.Input[Optional[_builtins.str]] = None,
+                 replicate_source_db_cluster: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                  restore_to_point_in_time: pulumi.Input[Optional['InstanceRestoreToPointInTimeArgs']] = None,
                  s3_import: pulumi.Input[Optional['InstanceS3ImportArgs']] = None,
@@ -1307,7 +1324,7 @@ class _InstanceState:
         Input properties used for looking up and filtering Instance resources.
 
         :param pulumi.Input[_builtins.str] address: DNS address of the DB instance.
-        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` is set, the value is ignored during the creation of the instance.
+        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` or `replicate_source_db_cluster` is set, the value is ignored during the creation of the instance.
         :param pulumi.Input[_builtins.bool] allow_major_version_upgrade: Whether major version upgrades are allowed. Changing this parameter does not result in an outage and the change is asynchronously applied as soon as possible.
         :param pulumi.Input[_builtins.bool] apply_immediately: Whether any database modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon RDS Documentation for more information.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
         :param pulumi.Input[_builtins.str] arn: ARN of the RDS instance.
@@ -1318,7 +1335,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] backup_window: Daily time range (in UTC) during which automated backups are created if they are enabled. Example: "09:46-10:16". Must not overlap with `maintenance_window`.
         :param pulumi.Input['InstanceBlueGreenUpdateArgs'] blue_green_update: Enables low-downtime updates using [RDS Blue/Green deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html). See `blue_green_update` Block below.
         :param pulumi.Input[_builtins.str] ca_cert_identifier: Identifier of the CA certificate for the DB instance.
-        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
+        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `replicate_source_db_cluster`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
         :param pulumi.Input[_builtins.bool] copy_tags_to_snapshot: Copy all Instance `tags` to snapshots. Default is `false`.
         :param pulumi.Input[_builtins.str] custom_iam_instance_profile: Instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance.
         :param pulumi.Input[_builtins.bool] customer_owned_ip_enabled: Whether to enable a customer-owned IP address (CoIP) for an RDS on Outposts DB instance. See [CoIP for RDS on Outposts](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html#rds-on-outposts.coip) for more information.
@@ -1336,7 +1353,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] domain_ou: Self managed Active Directory organizational unit for your DB instance to join. Conflicts with `domain` and `domain_iam_role_name`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_cloudwatch_logs_exports: Set of log types to enable for exporting to CloudWatch logs. If omitted, no logs will be exported. For supported values, see the EnableCloudwatchLogsExports.member.N parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
         :param pulumi.Input[_builtins.str] endpoint: Connection endpoint in `address:port` format.
-        :param pulumi.Input[_builtins.str] engine: Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        :param pulumi.Input[_builtins.str] engine: Database engine to use. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         :param pulumi.Input[_builtins.str] engine_lifecycle_support: Life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
         :param pulumi.Input[_builtins.str] engine_version: Engine version to use. If `auto_minor_version_upgrade` is enabled, you can provide a prefix of the version such as `8.0` (for `8.0.36`). The actual engine version used is returned in the attribute `engine_version_actual`, see Attribute Reference below. For supported values, see the EngineVersion parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine version must match the DB cluster's engine version'.
         :param pulumi.Input[_builtins.str] engine_version_actual: Running version of the database.
@@ -1377,6 +1394,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] replica_mode: Whether the replica is in either `mounted` or `open-read-only` mode. This attribute is only supported by Oracle instances. Oracle replicas operate in `open-read-only` mode unless otherwise specified. See [Working with Oracle Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html) for more information.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] replicas: List of read replica identifiers associated with this instance.
         :param pulumi.Input[_builtins.str] replicate_source_db: Set this to specify that this resource is a Replica database, and to use this value as the source database. If replicating an Amazon RDS Database Instance in the same region, use the `identifier` of the source DB, unless also specifying the `db_subnet_group_name`. If specifying the `db_subnet_group_name` in the same region, use the `arn` of the source DB. If replicating an Instance in a different region, use the `arn` of the source DB. Note that if you are creating a cross-region replica of an encrypted database you will also need to specify a `kms_key_id`. See [DB Instance Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Replication.html) and [Working with PostgreSQL and MySQL Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) for more information on using Replication.
+        :param pulumi.Input[_builtins.str] replicate_source_db_cluster: Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `cluster_identifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backup_retention_period` greater than `0`. Conflicts with `replicate_source_db`. The replica inherits encryption from the source cluster, so set `storage_encrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
         :param pulumi.Input[_builtins.str] resource_id: RDS Resource ID of this instance.
         :param pulumi.Input['InstanceRestoreToPointInTimeArgs'] restore_to_point_in_time: Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `identifier` argument to be set with the name of the new DB instance to be created. See `restore_to_point_in_time` Block below for details.
         :param pulumi.Input['InstanceS3ImportArgs'] s3_import: Restore from a Percona XtraBackup in S3. See [Importing Data into an Amazon RDS MySQL DB Instance](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html). See `s3_import` Block below.
@@ -1391,7 +1409,7 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] timezone: Time zone of the DB instance. `timezone` is currently only supported by Microsoft SQL Server. The `timezone` can only be set on creation. See [MSSQL User Guide](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone) for more information.
         :param pulumi.Input[_builtins.str] upgrade_rollout_order: Order in which the instances are upgraded (`first`, `second`, `last`). See [the AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Maintenance.AMVU.UpgradeRollout.html) for details.
         :param pulumi.Input[_builtins.bool] upgrade_storage_config: Whether to upgrade the storage file system configuration on the read replica. Can only be set with `replicate_source_db`.
-        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Cannot be specified for a replica.
+        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. Cannot be specified for a replica.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security groups to associate.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] warning_event_categories: Set of RDS event categories (for example `failure`, `maintenance`) to check for after create and update operations. If set, the provider describes RDS events reported for this instance during the operation and surfaces a warning diagnostic, with the RDS event message, for each one found in these categories. Has no effect if unset; see [DescribeEvents](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEvents.html) and the `rds_get_events` data source for the source of these events. Requires the `rds:DescribeEvents` IAM permission when set.
         """
@@ -1535,6 +1553,8 @@ class _InstanceState:
             pulumi.set(__self__, "replicas", replicas)
         if replicate_source_db is not None:
             pulumi.set(__self__, "replicate_source_db", replicate_source_db)
+        if replicate_source_db_cluster is not None:
+            pulumi.set(__self__, "replicate_source_db_cluster", replicate_source_db_cluster)
         if resource_id is not None:
             pulumi.set(__self__, "resource_id", resource_id)
         if restore_to_point_in_time is not None:
@@ -1586,7 +1606,7 @@ class _InstanceState:
     @pulumi.getter(name="allocatedStorage")
     def allocated_storage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Allocated storage in gibibytes. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` is set, the value is ignored during the creation of the instance.
+        Allocated storage in gibibytes. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` or `replicate_source_db_cluster` is set, the value is ignored during the creation of the instance.
         """
         return pulumi.get(self, "allocated_storage")
 
@@ -1718,7 +1738,7 @@ class _InstanceState:
     @pulumi.getter(name="characterSetName")
     def character_set_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
+        Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `replicate_source_db_cluster`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
         """
         return pulumi.get(self, "character_set_name")
 
@@ -1934,7 +1954,7 @@ class _InstanceState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        Database engine to use. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         """
         return pulumi.get(self, "engine")
 
@@ -2412,6 +2432,18 @@ class _InstanceState:
         pulumi.set(self, "replicate_source_db", value)
 
     @_builtins.property
+    @pulumi.getter(name="replicateSourceDbCluster")
+    def replicate_source_db_cluster(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `cluster_identifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backup_retention_period` greater than `0`. Conflicts with `replicate_source_db`. The replica inherits encryption from the source cluster, so set `storage_encrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+        """
+        return pulumi.get(self, "replicate_source_db_cluster")
+
+    @replicate_source_db_cluster.setter
+    def replicate_source_db_cluster(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "replicate_source_db_cluster", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -2583,7 +2615,7 @@ class _InstanceState:
     @pulumi.getter
     def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Username for the master DB user. Cannot be specified for a replica.
+        Username for the master DB user. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. Cannot be specified for a replica.
         """
         return pulumi.get(self, "username")
 
@@ -2683,6 +2715,7 @@ class Instance(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  replica_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  replicate_source_db: pulumi.Input[Optional[_builtins.str]] = None,
+                 replicate_source_db_cluster: pulumi.Input[Optional[_builtins.str]] = None,
                  restore_to_point_in_time: pulumi.Input[Optional[Union['InstanceRestoreToPointInTimeArgs', 'InstanceRestoreToPointInTimeArgsDict', 'outputs.InstanceRestoreToPointInTime']]] = None,
                  s3_import: pulumi.Input[Optional[Union['InstanceS3ImportArgs', 'InstanceS3ImportArgsDict', 'outputs.InstanceS3Import']]] = None,
                  skip_final_snapshot: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2787,6 +2820,20 @@ class Instance(pulumi.CustomResource):
             skip_final_snapshot=True,
             storage_encrypted=True,
             opts = pulumi.ResourceOptions(custom_timeouts=pulumi.CustomTimeouts(create="3h", delete="3h", update="3h")))
+        ```
+
+        ### Read Replica of a Multi-AZ DB Cluster
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        replica = aws.rds.Instance("replica",
+            identifier="example-replica",
+            instance_class=example["dbClusterInstanceClass"],
+            replicate_source_db_cluster=example["clusterIdentifier"],
+            skip_final_snapshot=True,
+            storage_encrypted=example["storageEncrypted"])
         ```
 
         ### RDS Custom for SQL Server
@@ -2970,7 +3017,7 @@ class Instance(pulumi.CustomResource):
         })
         ```
 
-        > **NOTE:** Removing the `replicate_source_db` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
+        > **NOTE:** Removing the `replicate_source_db` or `replicate_source_db_cluster` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
 
         For more detailed documentation about each argument, refer to the [AWS official documentation](http://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
 
@@ -2996,7 +3043,7 @@ class Instance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` is set, the value is ignored during the creation of the instance.
+        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` or `replicate_source_db_cluster` is set, the value is ignored during the creation of the instance.
         :param pulumi.Input[_builtins.bool] allow_major_version_upgrade: Whether major version upgrades are allowed. Changing this parameter does not result in an outage and the change is asynchronously applied as soon as possible.
         :param pulumi.Input[_builtins.bool] apply_immediately: Whether any database modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon RDS Documentation for more information.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
         :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Whether minor engine upgrades will be applied automatically to the DB instance during the maintenance window. Defaults to true.
@@ -3006,7 +3053,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] backup_window: Daily time range (in UTC) during which automated backups are created if they are enabled. Example: "09:46-10:16". Must not overlap with `maintenance_window`.
         :param pulumi.Input[Union['InstanceBlueGreenUpdateArgs', 'InstanceBlueGreenUpdateArgsDict', 'outputs.InstanceBlueGreenUpdate']] blue_green_update: Enables low-downtime updates using [RDS Blue/Green deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html). See `blue_green_update` Block below.
         :param pulumi.Input[_builtins.str] ca_cert_identifier: Identifier of the CA certificate for the DB instance.
-        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
+        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `replicate_source_db_cluster`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
         :param pulumi.Input[_builtins.bool] copy_tags_to_snapshot: Copy all Instance `tags` to snapshots. Default is `false`.
         :param pulumi.Input[_builtins.str] custom_iam_instance_profile: Instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance.
         :param pulumi.Input[_builtins.bool] customer_owned_ip_enabled: Whether to enable a customer-owned IP address (CoIP) for an RDS on Outposts DB instance. See [CoIP for RDS on Outposts](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html#rds-on-outposts.coip) for more information.
@@ -3023,7 +3070,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] domain_iam_role_name: Name of the IAM role to be used when making API calls to the Directory Service. Conflicts with `domain_fqdn`, `domain_ou`, `domain_auth_secret_arn` and a `domain_dns_ips`.
         :param pulumi.Input[_builtins.str] domain_ou: Self managed Active Directory organizational unit for your DB instance to join. Conflicts with `domain` and `domain_iam_role_name`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_cloudwatch_logs_exports: Set of log types to enable for exporting to CloudWatch logs. If omitted, no logs will be exported. For supported values, see the EnableCloudwatchLogsExports.member.N parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
-        :param pulumi.Input[_builtins.str] engine: Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        :param pulumi.Input[_builtins.str] engine: Database engine to use. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         :param pulumi.Input[_builtins.str] engine_lifecycle_support: Life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
         :param pulumi.Input[_builtins.str] engine_version: Engine version to use. If `auto_minor_version_upgrade` is enabled, you can provide a prefix of the version such as `8.0` (for `8.0.36`). The actual engine version used is returned in the attribute `engine_version_actual`, see Attribute Reference below. For supported values, see the EngineVersion parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine version must match the DB cluster's engine version'.
         :param pulumi.Input[_builtins.str] final_snapshot_identifier: Name of your final DB snapshot when this DB instance is deleted. Must be provided if `skip_final_snapshot` is set to `false`. The value must begin with a letter, only contain alphanumeric characters and hyphens, and not end with a hyphen or contain two consecutive hyphens. Must not be provided when deleting a read replica.
@@ -3058,6 +3105,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] replica_mode: Whether the replica is in either `mounted` or `open-read-only` mode. This attribute is only supported by Oracle instances. Oracle replicas operate in `open-read-only` mode unless otherwise specified. See [Working with Oracle Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html) for more information.
         :param pulumi.Input[_builtins.str] replicate_source_db: Set this to specify that this resource is a Replica database, and to use this value as the source database. If replicating an Amazon RDS Database Instance in the same region, use the `identifier` of the source DB, unless also specifying the `db_subnet_group_name`. If specifying the `db_subnet_group_name` in the same region, use the `arn` of the source DB. If replicating an Instance in a different region, use the `arn` of the source DB. Note that if you are creating a cross-region replica of an encrypted database you will also need to specify a `kms_key_id`. See [DB Instance Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Replication.html) and [Working with PostgreSQL and MySQL Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) for more information on using Replication.
+        :param pulumi.Input[_builtins.str] replicate_source_db_cluster: Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `cluster_identifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backup_retention_period` greater than `0`. Conflicts with `replicate_source_db`. The replica inherits encryption from the source cluster, so set `storage_encrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
         :param pulumi.Input[Union['InstanceRestoreToPointInTimeArgs', 'InstanceRestoreToPointInTimeArgsDict', 'outputs.InstanceRestoreToPointInTime']] restore_to_point_in_time: Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `identifier` argument to be set with the name of the new DB instance to be created. See `restore_to_point_in_time` Block below for details.
         :param pulumi.Input[Union['InstanceS3ImportArgs', 'InstanceS3ImportArgsDict', 'outputs.InstanceS3Import']] s3_import: Restore from a Percona XtraBackup in S3. See [Importing Data into an Amazon RDS MySQL DB Instance](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html). See `s3_import` Block below.
         :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final DB snapshot is created before the DB instance is deleted. If true is specified, no DBSnapshot is created. If false is specified, a DB snapshot is created before the DB instance is deleted, using the value from `final_snapshot_identifier`. Default is `false`.
@@ -3068,7 +3116,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] timezone: Time zone of the DB instance. `timezone` is currently only supported by Microsoft SQL Server. The `timezone` can only be set on creation. See [MSSQL User Guide](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone) for more information.
         :param pulumi.Input[_builtins.bool] upgrade_storage_config: Whether to upgrade the storage file system configuration on the read replica. Can only be set with `replicate_source_db`.
-        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Cannot be specified for a replica.
+        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. Cannot be specified for a replica.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security groups to associate.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] warning_event_categories: Set of RDS event categories (for example `failure`, `maintenance`) to check for after create and update operations. If set, the provider describes RDS events reported for this instance during the operation and surfaces a warning diagnostic, with the RDS event message, for each one found in these categories. Has no effect if unset; see [DescribeEvents](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEvents.html) and the `rds_get_events` data source for the source of these events. Requires the `rds:DescribeEvents` IAM permission when set.
         """
@@ -3170,6 +3218,20 @@ class Instance(pulumi.CustomResource):
             opts = pulumi.ResourceOptions(custom_timeouts=pulumi.CustomTimeouts(create="3h", delete="3h", update="3h")))
         ```
 
+        ### Read Replica of a Multi-AZ DB Cluster
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        replica = aws.rds.Instance("replica",
+            identifier="example-replica",
+            instance_class=example["dbClusterInstanceClass"],
+            replicate_source_db_cluster=example["clusterIdentifier"],
+            skip_final_snapshot=True,
+            storage_encrypted=example["storageEncrypted"])
+        ```
+
         ### RDS Custom for SQL Server
 
         ```python
@@ -3351,7 +3413,7 @@ class Instance(pulumi.CustomResource):
         })
         ```
 
-        > **NOTE:** Removing the `replicate_source_db` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
+        > **NOTE:** Removing the `replicate_source_db` or `replicate_source_db_cluster` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
 
         For more detailed documentation about each argument, refer to the [AWS official documentation](http://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
 
@@ -3451,6 +3513,7 @@ class Instance(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  replica_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  replicate_source_db: pulumi.Input[Optional[_builtins.str]] = None,
+                 replicate_source_db_cluster: pulumi.Input[Optional[_builtins.str]] = None,
                  restore_to_point_in_time: pulumi.Input[Optional[Union['InstanceRestoreToPointInTimeArgs', 'InstanceRestoreToPointInTimeArgsDict', 'outputs.InstanceRestoreToPointInTime']]] = None,
                  s3_import: pulumi.Input[Optional[Union['InstanceS3ImportArgs', 'InstanceS3ImportArgsDict', 'outputs.InstanceS3Import']]] = None,
                  skip_final_snapshot: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3536,6 +3599,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["region"] = region
             __props__.__dict__["replica_mode"] = replica_mode
             __props__.__dict__["replicate_source_db"] = replicate_source_db
+            __props__.__dict__["replicate_source_db_cluster"] = replicate_source_db_cluster
             __props__.__dict__["restore_to_point_in_time"] = restore_to_point_in_time
             __props__.__dict__["s3_import"] = s3_import
             __props__.__dict__["skip_final_snapshot"] = skip_final_snapshot
@@ -3644,6 +3708,7 @@ class Instance(pulumi.CustomResource):
             replica_mode: pulumi.Input[Optional[_builtins.str]] = None,
             replicas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             replicate_source_db: pulumi.Input[Optional[_builtins.str]] = None,
+            replicate_source_db_cluster: pulumi.Input[Optional[_builtins.str]] = None,
             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             restore_to_point_in_time: pulumi.Input[Optional[Union['InstanceRestoreToPointInTimeArgs', 'InstanceRestoreToPointInTimeArgsDict', 'outputs.InstanceRestoreToPointInTime']]] = None,
             s3_import: pulumi.Input[Optional[Union['InstanceS3ImportArgs', 'InstanceS3ImportArgsDict', 'outputs.InstanceS3Import']]] = None,
@@ -3669,7 +3734,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] address: DNS address of the DB instance.
-        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` is set, the value is ignored during the creation of the instance.
+        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage in gibibytes. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` or `replicate_source_db_cluster` is set, the value is ignored during the creation of the instance.
         :param pulumi.Input[_builtins.bool] allow_major_version_upgrade: Whether major version upgrades are allowed. Changing this parameter does not result in an outage and the change is asynchronously applied as soon as possible.
         :param pulumi.Input[_builtins.bool] apply_immediately: Whether any database modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon RDS Documentation for more information.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
         :param pulumi.Input[_builtins.str] arn: ARN of the RDS instance.
@@ -3680,7 +3745,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] backup_window: Daily time range (in UTC) during which automated backups are created if they are enabled. Example: "09:46-10:16". Must not overlap with `maintenance_window`.
         :param pulumi.Input[Union['InstanceBlueGreenUpdateArgs', 'InstanceBlueGreenUpdateArgsDict', 'outputs.InstanceBlueGreenUpdate']] blue_green_update: Enables low-downtime updates using [RDS Blue/Green deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html). See `blue_green_update` Block below.
         :param pulumi.Input[_builtins.str] ca_cert_identifier: Identifier of the CA certificate for the DB instance.
-        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
+        :param pulumi.Input[_builtins.str] character_set_name: Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `replicate_source_db_cluster`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
         :param pulumi.Input[_builtins.bool] copy_tags_to_snapshot: Copy all Instance `tags` to snapshots. Default is `false`.
         :param pulumi.Input[_builtins.str] custom_iam_instance_profile: Instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance.
         :param pulumi.Input[_builtins.bool] customer_owned_ip_enabled: Whether to enable a customer-owned IP address (CoIP) for an RDS on Outposts DB instance. See [CoIP for RDS on Outposts](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html#rds-on-outposts.coip) for more information.
@@ -3698,7 +3763,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] domain_ou: Self managed Active Directory organizational unit for your DB instance to join. Conflicts with `domain` and `domain_iam_role_name`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enabled_cloudwatch_logs_exports: Set of log types to enable for exporting to CloudWatch logs. If omitted, no logs will be exported. For supported values, see the EnableCloudwatchLogsExports.member.N parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
         :param pulumi.Input[_builtins.str] endpoint: Connection endpoint in `address:port` format.
-        :param pulumi.Input[_builtins.str] engine: Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        :param pulumi.Input[_builtins.str] engine: Database engine to use. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         :param pulumi.Input[_builtins.str] engine_lifecycle_support: Life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
         :param pulumi.Input[_builtins.str] engine_version: Engine version to use. If `auto_minor_version_upgrade` is enabled, you can provide a prefix of the version such as `8.0` (for `8.0.36`). The actual engine version used is returned in the attribute `engine_version_actual`, see Attribute Reference below. For supported values, see the EngineVersion parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine version must match the DB cluster's engine version'.
         :param pulumi.Input[_builtins.str] engine_version_actual: Running version of the database.
@@ -3739,6 +3804,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] replica_mode: Whether the replica is in either `mounted` or `open-read-only` mode. This attribute is only supported by Oracle instances. Oracle replicas operate in `open-read-only` mode unless otherwise specified. See [Working with Oracle Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html) for more information.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] replicas: List of read replica identifiers associated with this instance.
         :param pulumi.Input[_builtins.str] replicate_source_db: Set this to specify that this resource is a Replica database, and to use this value as the source database. If replicating an Amazon RDS Database Instance in the same region, use the `identifier` of the source DB, unless also specifying the `db_subnet_group_name`. If specifying the `db_subnet_group_name` in the same region, use the `arn` of the source DB. If replicating an Instance in a different region, use the `arn` of the source DB. Note that if you are creating a cross-region replica of an encrypted database you will also need to specify a `kms_key_id`. See [DB Instance Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Replication.html) and [Working with PostgreSQL and MySQL Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) for more information on using Replication.
+        :param pulumi.Input[_builtins.str] replicate_source_db_cluster: Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `cluster_identifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backup_retention_period` greater than `0`. Conflicts with `replicate_source_db`. The replica inherits encryption from the source cluster, so set `storage_encrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
         :param pulumi.Input[_builtins.str] resource_id: RDS Resource ID of this instance.
         :param pulumi.Input[Union['InstanceRestoreToPointInTimeArgs', 'InstanceRestoreToPointInTimeArgsDict', 'outputs.InstanceRestoreToPointInTime']] restore_to_point_in_time: Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `identifier` argument to be set with the name of the new DB instance to be created. See `restore_to_point_in_time` Block below for details.
         :param pulumi.Input[Union['InstanceS3ImportArgs', 'InstanceS3ImportArgsDict', 'outputs.InstanceS3Import']] s3_import: Restore from a Percona XtraBackup in S3. See [Importing Data into an Amazon RDS MySQL DB Instance](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html). See `s3_import` Block below.
@@ -3753,7 +3819,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] timezone: Time zone of the DB instance. `timezone` is currently only supported by Microsoft SQL Server. The `timezone` can only be set on creation. See [MSSQL User Guide](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone) for more information.
         :param pulumi.Input[_builtins.str] upgrade_rollout_order: Order in which the instances are upgraded (`first`, `second`, `last`). See [the AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Maintenance.AMVU.UpgradeRollout.html) for details.
         :param pulumi.Input[_builtins.bool] upgrade_storage_config: Whether to upgrade the storage file system configuration on the read replica. Can only be set with `replicate_source_db`.
-        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Cannot be specified for a replica.
+        :param pulumi.Input[_builtins.str] username: Username for the master DB user. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. Cannot be specified for a replica.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security groups to associate.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] warning_event_categories: Set of RDS event categories (for example `failure`, `maintenance`) to check for after create and update operations. If set, the provider describes RDS events reported for this instance during the operation and surfaces a warning diagnostic, with the RDS event message, for each one found in these categories. Has no effect if unset; see [DescribeEvents](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEvents.html) and the `rds_get_events` data source for the source of these events. Requires the `rds:DescribeEvents` IAM permission when set.
         """
@@ -3831,6 +3897,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["replica_mode"] = replica_mode
         __props__.__dict__["replicas"] = replicas
         __props__.__dict__["replicate_source_db"] = replicate_source_db
+        __props__.__dict__["replicate_source_db_cluster"] = replicate_source_db_cluster
         __props__.__dict__["resource_id"] = resource_id
         __props__.__dict__["restore_to_point_in_time"] = restore_to_point_in_time
         __props__.__dict__["s3_import"] = s3_import
@@ -3923,6 +3990,7 @@ class Instance(pulumi.CustomResource):
             replica_mode: pulumi.Input[Optional[_builtins.str]] = None,
             replicas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             replicate_source_db: pulumi.Input[Optional[_builtins.str]] = None,
+            replicate_source_db_cluster: pulumi.Input[Optional[_builtins.str]] = None,
             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             restore_to_point_in_time: pulumi.Input[Optional[Union['InstanceRestoreToPointInTimeArgs', 'InstanceRestoreToPointInTimeArgsDict', 'outputs.InstanceRestoreToPointInTime']]] = None,
             s3_import: pulumi.Input[Optional[Union['InstanceS3ImportArgs', 'InstanceS3ImportArgsDict', 'outputs.InstanceS3Import']]] = None,
@@ -4011,6 +4079,7 @@ class Instance(pulumi.CustomResource):
         __props__["replicaMode"] = replica_mode
         __props__["replicas"] = replicas
         __props__["replicateSourceDb"] = replicate_source_db
+        __props__["replicateSourceDbCluster"] = replicate_source_db_cluster
         __props__["resourceId"] = resource_id
         __props__["restoreToPointInTime"] = restore_to_point_in_time
         __props__["s3Import"] = s3_import
@@ -4042,7 +4111,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="allocatedStorage")
     def allocated_storage(self) -> pulumi.Output[_builtins.int]:
         """
-        Allocated storage in gibibytes. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` is set, the value is ignored during the creation of the instance.
+        Allocated storage in gibibytes. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. If `max_allocated_storage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicate_source_db` or `replicate_source_db_cluster` is set, the value is ignored during the creation of the instance.
         """
         return pulumi.get(self, "allocated_storage")
 
@@ -4130,7 +4199,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="characterSetName")
     def character_set_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
+        Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicate_source_db`, `replicate_source_db_cluster`, `restore_to_point_in_time`, `s3_import`, or `snapshot_identifier`.
         """
         return pulumi.get(self, "character_set_name")
 
@@ -4274,7 +4343,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        Database engine to use. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         """
         return pulumi.get(self, "engine")
 
@@ -4592,6 +4661,14 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "replicate_source_db")
 
     @_builtins.property
+    @pulumi.getter(name="replicateSourceDbCluster")
+    def replicate_source_db_cluster(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `cluster_identifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backup_retention_period` greater than `0`. Conflicts with `replicate_source_db`. The replica inherits encryption from the source cluster, so set `storage_encrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+        """
+        return pulumi.get(self, "replicate_source_db_cluster")
+
+    @_builtins.property
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> pulumi.Output[_builtins.str]:
         """
@@ -4707,7 +4784,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def username(self) -> pulumi.Output[_builtins.str]:
         """
-        Username for the master DB user. Cannot be specified for a replica.
+        Username for the master DB user. Required unless a `snapshot_identifier`, `replicate_source_db`, or `replicate_source_db_cluster` is provided. Cannot be specified for a replica.
         """
         return pulumi.get(self, "username")
 

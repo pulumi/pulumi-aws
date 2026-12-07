@@ -458,6 +458,165 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### AWS Service Integration (S3 Proxy)
+ * 
+ * This example proxies `GET /{key}` requests to `GetObject` on an S3 bucket. An integration of type `AWS` calls an AWS service API directly using the IAM role in `credentials`. The `Content-Type` header is passed through from S3, and S3 `4xx` errors are mapped to a `400` response with `selectionPattern`.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.AwsFunctions;
+ * import com.pulumi.aws.inputs.GetPartitionArgs;
+ * import com.pulumi.aws.inputs.GetRegionArgs;
+ * import com.pulumi.aws.s3.Bucket;
+ * import com.pulumi.aws.s3.BucketArgs;
+ * import com.pulumi.aws.iam.IamFunctions;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+ * import com.pulumi.aws.iam.Role;
+ * import com.pulumi.aws.iam.RoleArgs;
+ * import com.pulumi.aws.iam.RolePolicy;
+ * import com.pulumi.aws.iam.RolePolicyArgs;
+ * import com.pulumi.aws.apigateway.RestApi;
+ * import com.pulumi.aws.apigateway.RestApiArgs;
+ * import com.pulumi.aws.apigateway.Resource;
+ * import com.pulumi.aws.apigateway.ResourceArgs;
+ * import com.pulumi.aws.apigateway.Method;
+ * import com.pulumi.aws.apigateway.MethodArgs;
+ * import com.pulumi.aws.apigateway.Integration;
+ * import com.pulumi.aws.apigateway.IntegrationArgs;
+ * import com.pulumi.aws.apigateway.MethodResponse;
+ * import com.pulumi.aws.apigateway.MethodResponseArgs;
+ * import com.pulumi.aws.apigateway.IntegrationResponse;
+ * import com.pulumi.aws.apigateway.IntegrationResponseArgs;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
+ *         Pulumi.run(App::stack);
+ *     }}{@code
+ * 
+ *     public static void stack(Context ctx) }{{@code
+ *         final var current = AwsFunctions.getPartition(GetPartitionArgs.builder()
+ *             .build());
+ * 
+ *         final var currentGetRegion = AwsFunctions.getRegion(GetRegionArgs.builder()
+ *             .build());
+ * 
+ *         var example = new Bucket("example", BucketArgs.builder()
+ *             .bucket("example")
+ *             .build());
+ * 
+ *         final var assumeRole = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+ *                     .type("Service")
+ *                     .identifiers("apigateway.amazonaws.com")
+ *                     .build())
+ *                 .effect("Allow")
+ *                 .actions("sts:AssumeRole")
+ *                 .build())
+ *             .build());
+ * 
+ *         var exampleRole = new Role("exampleRole", RoleArgs.builder()
+ *             .name("example-api-gateway-s3")
+ *             .assumeRolePolicy(assumeRole.json())
+ *             .build());
+ * 
+ *         final var s3Read = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .effect("Allow")
+ *                 .actions("s3:GetObject")
+ *                 .resources(example.arn().applyValue(_arn -> String.format("%s/*", _arn)))
+ *                 .build())
+ *             .build());
+ * 
+ *         var exampleRolePolicy = new RolePolicy("exampleRolePolicy", RolePolicyArgs.builder()
+ *             .name("s3-read")
+ *             .role(exampleRole.id())
+ *             .policy(s3Read.applyValue(_s3Read -> _s3Read.json()))
+ *             .build());
+ * 
+ *         var exampleRestApi = new RestApi("exampleRestApi", RestApiArgs.builder()
+ *             .name("example")
+ *             .build());
+ * 
+ *         var exampleResource = new Resource("exampleResource", ResourceArgs.builder()
+ *             .restApi(exampleRestApi.id())
+ *             .parentId(exampleRestApi.rootResourceId())
+ *             .pathPart("}{{@code key}}{@code ")
+ *             .build());
+ * 
+ *         var exampleMethod = new Method("exampleMethod", MethodArgs.builder()
+ *             .restApi(exampleRestApi.id())
+ *             .resourceId(exampleResource.id())
+ *             .httpMethod("GET")
+ *             .authorization("AWS_IAM")
+ *             .requestParameters(Map.of("method.request.path.key", true))
+ *             .build());
+ * 
+ *         var exampleIntegration = new Integration("exampleIntegration", IntegrationArgs.builder()
+ *             .restApi(exampleRestApi.id())
+ *             .resourceId(exampleResource.id())
+ *             .httpMethod(exampleMethod.httpMethod())
+ *             .type("AWS")
+ *             .integrationHttpMethod("GET")
+ *             .uri(example.bucket().applyValue(_bucket -> String.format("arn:%s:apigateway:%s:s3:path/%s/}{{{@code key}}}{@code ", current.partition(),currentGetRegion.region(),_bucket)))
+ *             .credentials(exampleRole.arn())
+ *             .requestParameters(Map.of("integration.request.path.key", "method.request.path.key"))
+ *             .build());
+ * 
+ *         var ok = new MethodResponse("ok", MethodResponseArgs.builder()
+ *             .restApi(exampleRestApi.id())
+ *             .resourceId(exampleResource.id())
+ *             .httpMethod(exampleMethod.httpMethod())
+ *             .statusCode("200")
+ *             .responseParameters(Map.of("method.response.header.Content-Type", true))
+ *             .build());
+ * 
+ *         var clientError = new MethodResponse("clientError", MethodResponseArgs.builder()
+ *             .restApi(exampleRestApi.id())
+ *             .resourceId(exampleResource.id())
+ *             .httpMethod(exampleMethod.httpMethod())
+ *             .statusCode("400")
+ *             .build());
+ * 
+ *         var okIntegrationResponse = new IntegrationResponse("okIntegrationResponse", IntegrationResponseArgs.builder()
+ *             .restApi(exampleRestApi.id())
+ *             .resourceId(exampleResource.id())
+ *             .httpMethod(exampleMethod.httpMethod())
+ *             .statusCode(ok.statusCode())
+ *             .responseParameters(Map.of("method.response.header.Content-Type", "integration.response.header.Content-Type"))
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(exampleIntegration)
+ *                 .build());
+ * 
+ *         var clientErrorIntegrationResponse = new IntegrationResponse("clientErrorIntegrationResponse", IntegrationResponseArgs.builder()
+ *             .restApi(exampleRestApi.id())
+ *             .resourceId(exampleResource.id())
+ *             .httpMethod(exampleMethod.httpMethod())
+ *             .statusCode(clientError.statusCode())
+ *             .selectionPattern("4}&#92;&#92;{@code d}{{@code 2}}{@code ")
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(exampleIntegration)
+ *                 .build());
+ * 
+ *     }}{@code
+ * }}{@code
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * ### Identity Schema

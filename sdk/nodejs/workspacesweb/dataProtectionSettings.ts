@@ -164,17 +164,17 @@ export class DataProtectionSettings extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly dataProtectionSettingsArn: pulumi.Output<string>;
     /**
-     * The description of the data protection settings.
+     * Description of the data protection settings.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The display name of the data protection settings.
+     * Display name of the data protection settings.
      *
      * The following arguments are optional:
      */
     declare public readonly displayName: pulumi.Output<string>;
     /**
-     * The inline redaction configuration of the data protection settings. Detailed below.
+     * Inline redaction configuration of the data protection settings. Detailed below.
      */
     declare public readonly inlineRedactionConfiguration: pulumi.Output<outputs.workspacesweb.DataProtectionSettingsInlineRedactionConfiguration | undefined>;
     /**
@@ -255,17 +255,17 @@ export interface DataProtectionSettingsState {
      */
     dataProtectionSettingsArn?: pulumi.Input<string | undefined>;
     /**
-     * The description of the data protection settings.
+     * Description of the data protection settings.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The display name of the data protection settings.
+     * Display name of the data protection settings.
      *
      * The following arguments are optional:
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * The inline redaction configuration of the data protection settings. Detailed below.
+     * Inline redaction configuration of the data protection settings. Detailed below.
      */
     inlineRedactionConfiguration?: pulumi.Input<inputs.workspacesweb.DataProtectionSettingsInlineRedactionConfiguration | undefined>;
     /**
@@ -295,17 +295,17 @@ export interface DataProtectionSettingsArgs {
      */
     customerManagedKey?: pulumi.Input<string | undefined>;
     /**
-     * The description of the data protection settings.
+     * Description of the data protection settings.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The display name of the data protection settings.
+     * Display name of the data protection settings.
      *
      * The following arguments are optional:
      */
     displayName: pulumi.Input<string>;
     /**
-     * The inline redaction configuration of the data protection settings. Detailed below.
+     * Inline redaction configuration of the data protection settings. Detailed below.
      */
     inlineRedactionConfiguration?: pulumi.Input<inputs.workspacesweb.DataProtectionSettingsInlineRedactionConfiguration | undefined>;
     /**

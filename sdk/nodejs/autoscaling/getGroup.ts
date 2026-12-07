@@ -116,7 +116,7 @@ export interface GetGroupResult {
      */
     readonly mixedInstancesPolicies: outputs.autoscaling.GetGroupMixedInstancesPolicy[];
     /**
-     * Name of the Auto Scaling group.
+     * Name of the launch template.
      */
     readonly name: string;
     /**

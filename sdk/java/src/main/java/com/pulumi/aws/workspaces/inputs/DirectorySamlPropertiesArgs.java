@@ -16,14 +16,14 @@ public final class DirectorySamlPropertiesArgs extends com.pulumi.resources.Reso
     public static final DirectorySamlPropertiesArgs Empty = new DirectorySamlPropertiesArgs();
 
     /**
-     * The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+     * Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
      * 
      */
     @Import(name="relayStateParameterName")
     private @Nullable Output<String> relayStateParameterName;
 
     /**
-     * @return The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+     * @return Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
      * 
      */
     public Optional<Output<String>> relayStateParameterName() {
@@ -46,14 +46,14 @@ public final class DirectorySamlPropertiesArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The SAML 2.0 identity provider (IdP) user access URL.
+     * SAML 2.0 identity provider (IdP) user access URL.
      * 
      */
     @Import(name="userAccessUrl")
     private @Nullable Output<String> userAccessUrl;
 
     /**
-     * @return The SAML 2.0 identity provider (IdP) user access URL.
+     * @return SAML 2.0 identity provider (IdP) user access URL.
      * 
      */
     public Optional<Output<String>> userAccessUrl() {
@@ -87,7 +87,7 @@ public final class DirectorySamlPropertiesArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param relayStateParameterName The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+         * @param relayStateParameterName Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class DirectorySamlPropertiesArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param relayStateParameterName The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+         * @param relayStateParameterName Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class DirectorySamlPropertiesArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param userAccessUrl The SAML 2.0 identity provider (IdP) user access URL.
+         * @param userAccessUrl SAML 2.0 identity provider (IdP) user access URL.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class DirectorySamlPropertiesArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param userAccessUrl The SAML 2.0 identity provider (IdP) user access URL.
+         * @param userAccessUrl SAML 2.0 identity provider (IdP) user access URL.
          * 
          * @return builder
          * 

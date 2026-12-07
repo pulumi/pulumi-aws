@@ -18,7 +18,7 @@ public final class WebAclLoggingConfigurationLoggingFilter {
      */
     private String defaultBehavior;
     /**
-     * @return Filter(s) that you want to apply to the logs. See Filter below for more details.
+     * @return Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
      * 
      */
     private List<WebAclLoggingConfigurationLoggingFilterFilter> filters;
@@ -32,7 +32,7 @@ public final class WebAclLoggingConfigurationLoggingFilter {
         return this.defaultBehavior;
     }
     /**
-     * @return Filter(s) that you want to apply to the logs. See Filter below for more details.
+     * @return Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
      * 
      */
     public List<WebAclLoggingConfigurationLoggingFilterFilter> filters() {

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class IpSetIpSetDescriptor {
     /**
-     * @return The string like IPV4 or IPV6.
+     * @return Type of the IP address, either `IPV4` or `IPV6`.
      * 
      */
     private String type;
     /**
-     * @return The CIDR notation.
+     * @return CIDR notation of the IP address range from which web requests originate.
      * 
      */
     private String value;
 
     private IpSetIpSetDescriptor() {}
     /**
-     * @return The string like IPV4 or IPV6.
+     * @return Type of the IP address, either `IPV4` or `IPV6`.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The CIDR notation.
+     * @return CIDR notation of the IP address range from which web requests originate.
      * 
      */
     public String value() {

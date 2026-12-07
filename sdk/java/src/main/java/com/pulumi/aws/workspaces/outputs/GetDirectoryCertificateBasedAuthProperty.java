@@ -10,13 +10,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDirectoryCertificateBasedAuthProperty {
+    /**
+     * @return ARN of the certificate manager private certificate authority (ACM-PCA) that is used for certificate-based authentication.
+     * 
+     */
     private String certificateAuthorityArn;
+    /**
+     * @return Status of SAML 2.0 authentication.
+     * 
+     */
     private String status;
 
     private GetDirectoryCertificateBasedAuthProperty() {}
+    /**
+     * @return ARN of the certificate manager private certificate authority (ACM-PCA) that is used for certificate-based authentication.
+     * 
+     */
     public String certificateAuthorityArn() {
         return this.certificateAuthorityArn;
     }
+    /**
+     * @return Status of SAML 2.0 authentication.
+     * 
+     */
     public String status() {
         return this.status;
     }

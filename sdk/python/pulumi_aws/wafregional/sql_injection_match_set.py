@@ -27,9 +27,9 @@ class SqlInjectionMatchSetArgs:
         """
         The set of arguments for constructing a SqlInjectionMatchSet resource.
 
-        :param pulumi.Input[_builtins.str] name: The name or description of the SizeConstraintSet.
+        :param pulumi.Input[_builtins.str] name: Name or description of the SQL Injection Match Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['SqlInjectionMatchSetSqlInjectionMatchTupleArgs']]] sql_injection_match_tuples: The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        :param pulumi.Input[Sequence[pulumi.Input['SqlInjectionMatchSetSqlInjectionMatchTupleArgs']]] sql_injection_match_tuples: Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sql_injection_match_tuple` Block below for details.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -42,7 +42,7 @@ class SqlInjectionMatchSetArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the SizeConstraintSet.
+        Name or description of the SQL Injection Match Set.
         """
         return pulumi.get(self, "name")
 
@@ -66,7 +66,7 @@ class SqlInjectionMatchSetArgs:
     @pulumi.getter(name="sqlInjectionMatchTuples")
     def sql_injection_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SqlInjectionMatchSetSqlInjectionMatchTupleArgs']]]]:
         """
-        The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sql_injection_match_tuple` Block below for details.
         """
         return pulumi.get(self, "sql_injection_match_tuples")
 
@@ -84,9 +84,9 @@ class _SqlInjectionMatchSetState:
         """
         Input properties used for looking up and filtering SqlInjectionMatchSet resources.
 
-        :param pulumi.Input[_builtins.str] name: The name or description of the SizeConstraintSet.
+        :param pulumi.Input[_builtins.str] name: Name or description of the SQL Injection Match Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['SqlInjectionMatchSetSqlInjectionMatchTupleArgs']]] sql_injection_match_tuples: The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        :param pulumi.Input[Sequence[pulumi.Input['SqlInjectionMatchSetSqlInjectionMatchTupleArgs']]] sql_injection_match_tuples: Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sql_injection_match_tuple` Block below for details.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -99,7 +99,7 @@ class _SqlInjectionMatchSetState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the SizeConstraintSet.
+        Name or description of the SQL Injection Match Set.
         """
         return pulumi.get(self, "name")
 
@@ -123,7 +123,7 @@ class _SqlInjectionMatchSetState:
     @pulumi.getter(name="sqlInjectionMatchTuples")
     def sql_injection_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SqlInjectionMatchSetSqlInjectionMatchTupleArgs']]]]:
         """
-        The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sql_injection_match_tuple` Block below for details.
         """
         return pulumi.get(self, "sql_injection_match_tuples")
 
@@ -172,9 +172,9 @@ class SqlInjectionMatchSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name or description of the SizeConstraintSet.
+        :param pulumi.Input[_builtins.str] name: Name or description of the SQL Injection Match Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SqlInjectionMatchSetSqlInjectionMatchTupleArgs', 'SqlInjectionMatchSetSqlInjectionMatchTupleArgsDict', 'outputs.SqlInjectionMatchSetSqlInjectionMatchTuple']]]] sql_injection_match_tuples: The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SqlInjectionMatchSetSqlInjectionMatchTupleArgs', 'SqlInjectionMatchSetSqlInjectionMatchTupleArgsDict', 'outputs.SqlInjectionMatchSetSqlInjectionMatchTuple']]]] sql_injection_match_tuples: Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sql_injection_match_tuple` Block below for details.
         """
         ...
     @overload
@@ -260,9 +260,9 @@ class SqlInjectionMatchSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name or description of the SizeConstraintSet.
+        :param pulumi.Input[_builtins.str] name: Name or description of the SQL Injection Match Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SqlInjectionMatchSetSqlInjectionMatchTupleArgs', 'SqlInjectionMatchSetSqlInjectionMatchTupleArgsDict', 'outputs.SqlInjectionMatchSetSqlInjectionMatchTuple']]]] sql_injection_match_tuples: The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SqlInjectionMatchSetSqlInjectionMatchTupleArgs', 'SqlInjectionMatchSetSqlInjectionMatchTupleArgsDict', 'outputs.SqlInjectionMatchSetSqlInjectionMatchTuple']]]] sql_injection_match_tuples: Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sql_injection_match_tuple` Block below for details.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -289,7 +289,7 @@ class SqlInjectionMatchSet(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the SizeConstraintSet.
+        Name or description of the SQL Injection Match Set.
         """
         return pulumi.get(self, "name")
 
@@ -305,7 +305,7 @@ class SqlInjectionMatchSet(pulumi.CustomResource):
     @pulumi.getter(name="sqlInjectionMatchTuples")
     def sql_injection_match_tuples(self) -> pulumi.Output[Optional[Sequence['outputs.SqlInjectionMatchSetSqlInjectionMatchTuple']]]:
         """
-        The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+        Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sql_injection_match_tuple` Block below for details.
         """
         return pulumi.get(self, "sql_injection_match_tuples")
 

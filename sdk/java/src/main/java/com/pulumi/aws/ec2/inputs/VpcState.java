@@ -3,11 +3,13 @@
 
 package com.pulumi.aws.ec2.inputs;
 
+import com.pulumi.aws.ec2.inputs.VpcNetworkFirewallAssociationArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -304,6 +306,21 @@ public final class VpcState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+     * 
+     */
+    @Import(name="networkFirewallAssociations")
+    private @Nullable Output<List<VpcNetworkFirewallAssociationArgs>> networkFirewallAssociations;
+
+    /**
+     * @return Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+     * 
+     */
+    public Optional<Output<List<VpcNetworkFirewallAssociationArgs>>> networkFirewallAssociations() {
+        return Optional.ofNullable(this.networkFirewallAssociations);
+    }
+
+    /**
      * ID of the AWS account that owns the VPC.
      * 
      */
@@ -385,6 +402,7 @@ public final class VpcState extends com.pulumi.resources.ResourceArgs {
         this.ipv6IpamPoolId = $.ipv6IpamPoolId;
         this.ipv6NetmaskLength = $.ipv6NetmaskLength;
         this.mainRouteTableId = $.mainRouteTableId;
+        this.networkFirewallAssociations = $.networkFirewallAssociations;
         this.ownerId = $.ownerId;
         this.region = $.region;
         this.tags = $.tags;
@@ -806,6 +824,37 @@ public final class VpcState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder mainRouteTableId(String mainRouteTableId) {
             return mainRouteTableId(Output.of(mainRouteTableId));
+        }
+
+        /**
+         * @param networkFirewallAssociations Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallAssociations(@Nullable Output<List<VpcNetworkFirewallAssociationArgs>> networkFirewallAssociations) {
+            $.networkFirewallAssociations = networkFirewallAssociations;
+            return this;
+        }
+
+        /**
+         * @param networkFirewallAssociations Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallAssociations(List<VpcNetworkFirewallAssociationArgs> networkFirewallAssociations) {
+            return networkFirewallAssociations(Output.of(networkFirewallAssociations));
+        }
+
+        /**
+         * @param networkFirewallAssociations Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallAssociations(VpcNetworkFirewallAssociationArgs... networkFirewallAssociations) {
+            return networkFirewallAssociations(List.of(networkFirewallAssociations));
         }
 
         /**

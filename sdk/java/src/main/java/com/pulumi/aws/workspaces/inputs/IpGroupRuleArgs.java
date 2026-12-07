@@ -17,14 +17,14 @@ public final class IpGroupRuleArgs extends com.pulumi.resources.ResourceArgs {
     public static final IpGroupRuleArgs Empty = new IpGroupRuleArgs();
 
     /**
-     * The description of the IP group.
+     * Description of the IP rule.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the IP group.
+     * @return Description of the IP rule.
      * 
      */
     public Optional<Output<String>> description() {
@@ -32,14 +32,14 @@ public final class IpGroupRuleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+     * IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
      * 
      */
     @Import(name="source", required=true)
     private Output<String> source;
 
     /**
-     * @return The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+     * @return IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
      * 
      */
     public Output<String> source() {
@@ -72,7 +72,7 @@ public final class IpGroupRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the IP group.
+         * @param description Description of the IP rule.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class IpGroupRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the IP group.
+         * @param description Description of the IP rule.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class IpGroupRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param source The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+         * @param source IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class IpGroupRuleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param source The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+         * @param source IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
          * 
          * @return builder
          * 

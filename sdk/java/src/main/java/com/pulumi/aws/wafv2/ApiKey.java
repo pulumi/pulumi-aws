@@ -63,14 +63,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafv2/apiKey:ApiKey")
 public class ApiKey extends com.pulumi.resources.CustomResource {
     /**
-     * The generated API key. This value is sensitive.
+     * Generated API key. This value is sensitive.
      * 
      */
     @Export(name="apiKey", refs={String.class}, tree="[0]")
     private Output<String> apiKey;
 
     /**
-     * @return The generated API key. This value is sensitive.
+     * @return Generated API key. This value is sensitive.
      * 
      */
     public Output<String> apiKey() {
@@ -91,28 +91,28 @@ public class ApiKey extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
      * 
      */
     @Export(name="scope", refs={String.class}, tree="[0]")
     private Output<String> scope;
 
     /**
-     * @return Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+     * @return Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
      * 
      */
     public Output<String> scope() {
         return this.scope;
     }
     /**
-     * The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+     * Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
      * 
      */
     @Export(name="tokenDomains", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> tokenDomains;
 
     /**
-     * @return The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+     * @return Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
      * 
      */
     public Output<List<String>> tokenDomains() {

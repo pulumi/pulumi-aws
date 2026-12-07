@@ -79,6 +79,139 @@ import (
 //
 // ```
 //
+// ### Model Artifacts in Amazon S3
+//
+// This example uses a custom inference image from Amazon ECR and model artifacts uploaded to Amazon S3. The inference image must be pushed to the repository before the model is created, and the execution role must be able to pull the image and read the model artifacts.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"fmt"
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ecr"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/s3"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/sagemaker"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			exampleBucket, err := s3.NewBucket(ctx, "example", &s3.BucketArgs{
+//				Bucket: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleBucketObjectv2, err := s3.NewBucketObjectv2(ctx, "example", &s3.BucketObjectv2Args{
+//				Bucket: exampleBucket.Bucket,
+//				Key:    pulumi.String("model.tar.gz"),
+//				Source: pulumi.NewFileAsset("model.tar.gz"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleRepository, err := ecr.NewRepository(ctx, "example", &ecr.RepositoryArgs{
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			assumeRole, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+//				Statements: []iam.GetPolicyDocumentStatement{
+//					{
+//						Principals: []iam.GetPolicyDocumentStatementPrincipal{
+//							{
+//								Type: "Service",
+//								Identifiers: []string{
+//									"sagemaker.amazonaws.com",
+//								},
+//							},
+//						},
+//						Actions: []string{
+//							"sts:AssumeRole",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleRole, err := iam.NewRole(ctx, "example", &iam.RoleArgs{
+//				Name:             pulumi.String("example-sagemaker-model"),
+//				AssumeRolePolicy: pulumi.String(assumeRole.Json),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example := iam.GetPolicyDocumentOutput(ctx, iam.GetPolicyDocumentOutputArgs{
+//				Statements: iam.GetPolicyDocumentStatementArray{
+//					&iam.GetPolicyDocumentStatementArgs{
+//						Actions: pulumi.StringArray{
+//							pulumi.String("s3:GetObject"),
+//						},
+//						Resources: pulumi.StringArray{
+//							exampleBucket.Arn.ApplyT(func(arn string) (string, error) {
+//								return fmt.Sprintf("%v/*", arn), nil
+//							}).(pulumi.StringOutput),
+//						},
+//					},
+//					&iam.GetPolicyDocumentStatementArgs{
+//						Actions: pulumi.StringArray{
+//							pulumi.String("ecr:GetAuthorizationToken"),
+//						},
+//						Resources: pulumi.StringArray{
+//							pulumi.String("*"),
+//						},
+//					},
+//					&iam.GetPolicyDocumentStatementArgs{
+//						Actions: pulumi.StringArray{
+//							pulumi.String("ecr:BatchCheckLayerAvailability"),
+//							pulumi.String("ecr:BatchGetImage"),
+//							pulumi.String("ecr:GetDownloadUrlForLayer"),
+//						},
+//						Resources: pulumi.StringArray{
+//							exampleRepository.Arn,
+//						},
+//					},
+//				},
+//			}, nil)
+//			exampleRolePolicy, err := iam.NewRolePolicy(ctx, "example", &iam.RolePolicyArgs{
+//				Name:   pulumi.String("example-sagemaker-model"),
+//				Role:   exampleRole.ID(),
+//				Policy: example.Json(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = sagemaker.NewModel(ctx, "example", &sagemaker.ModelArgs{
+//				PrimaryContainer: &sagemaker.ModelPrimaryContainerArgs{
+//					Image: exampleRepository.RepositoryUrl.ApplyT(func(repositoryUrl string) (string, error) {
+//						return fmt.Sprintf("%v:latest", repositoryUrl), nil
+//					}).(pulumi.StringOutput),
+//					ModelDataUrl: pulumi.All(exampleBucketObjectv2.Bucket, exampleBucketObjectv2.Key).ApplyT(func(_args []interface{}) (string, error) {
+//						bucket := _args[0].(string)
+//						key := _args[1].(string)
+//						return fmt.Sprintf("s3://%v/%v", bucket, key), nil
+//					}).(pulumi.StringOutput),
+//				},
+//				Name:             pulumi.String("example"),
+//				ExecutionRoleArn: exampleRole.Arn,
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				exampleRolePolicy,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Using `pulumi import`, import models using the `name`. For example:

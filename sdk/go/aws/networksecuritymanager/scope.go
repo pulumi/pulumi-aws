@@ -151,6 +151,8 @@ type Scope struct {
 	//
 	// The following arguments are optional:
 	ScopeConfiguration ScopeScopeConfigurationOutput `pulumi:"scopeConfiguration"`
+	// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+	SpecializedScopeType pulumi.StringPtrOutput `pulumi:"specializedScopeType"`
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -204,6 +206,8 @@ type scopeState struct {
 	//
 	// The following arguments are optional:
 	ScopeConfiguration *ScopeScopeConfiguration `pulumi:"scopeConfiguration"`
+	// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+	SpecializedScopeType *string `pulumi:"specializedScopeType"`
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -225,6 +229,8 @@ type ScopeState struct {
 	//
 	// The following arguments are optional:
 	ScopeConfiguration ScopeScopeConfigurationPtrInput
+	// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+	SpecializedScopeType pulumi.StringPtrInput
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -254,6 +260,8 @@ type scopeArgs struct {
 	//
 	// The following arguments are optional:
 	ScopeConfiguration ScopeScopeConfiguration `pulumi:"scopeConfiguration"`
+	// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+	SpecializedScopeType *string `pulumi:"specializedScopeType"`
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 }
@@ -272,6 +280,8 @@ type ScopeArgs struct {
 	//
 	// The following arguments are optional:
 	ScopeConfiguration ScopeScopeConfigurationInput
+	// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+	SpecializedScopeType pulumi.StringPtrInput
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 }
@@ -393,6 +403,11 @@ func (o ScopeOutput) Region() pulumi.StringOutput {
 // The following arguments are optional:
 func (o ScopeOutput) ScopeConfiguration() ScopeScopeConfigurationOutput {
 	return o.ApplyT(func(v *Scope) ScopeScopeConfigurationOutput { return v.ScopeConfiguration }).(ScopeScopeConfigurationOutput)
+}
+
+// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+func (o ScopeOutput) SpecializedScopeType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Scope) pulumi.StringPtrOutput { return v.SpecializedScopeType }).(pulumi.StringPtrOutput)
 }
 
 // Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

@@ -60,22 +60,25 @@ namespace Pulumi.Aws.WafV2
     public partial class RegexPatternSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ARN that identifies the cluster.
+        /// ARN that identifies the set.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly description of the regular expression pattern set.
+        /// Friendly description of the regular expression pattern set.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
+        /// <summary>
+        /// Token used for optimistic locking of the regex pattern set.
+        /// </summary>
         [Output("lockToken")]
         public Output<string> LockToken { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -93,25 +96,25 @@ namespace Pulumi.Aws.WafV2
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See Regular Expression below for details.
+        /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See `RegularExpression` Block below for details.
         /// </summary>
         [Output("regularExpressions")]
         public Output<ImmutableArray<Outputs.RegexPatternSetRegularExpression>> RegularExpressions { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
         /// </summary>
         [Output("scope")]
         public Output<string> Scope { get; private set; } = null!;
 
         /// <summary>
-        /// An array of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -163,13 +166,13 @@ namespace Pulumi.Aws.WafV2
     public sealed class RegexPatternSetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A friendly description of the regular expression pattern set.
+        /// Friendly description of the regular expression pattern set.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -190,7 +193,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<Inputs.RegexPatternSetRegularExpressionArgs>? _regularExpressions;
 
         /// <summary>
-        /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See Regular Expression below for details.
+        /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See `RegularExpression` Block below for details.
         /// </summary>
         public InputList<Inputs.RegexPatternSetRegularExpressionArgs> RegularExpressions
         {
@@ -199,7 +202,7 @@ namespace Pulumi.Aws.WafV2
         }
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
         /// </summary>
         [Input("scope", required: true)]
         public Input<string> Scope { get; set; } = null!;
@@ -208,7 +211,7 @@ namespace Pulumi.Aws.WafV2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// An array of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -225,22 +228,25 @@ namespace Pulumi.Aws.WafV2
     public sealed class RegexPatternSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN that identifies the cluster.
+        /// ARN that identifies the set.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// A friendly description of the regular expression pattern set.
+        /// Friendly description of the regular expression pattern set.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        /// <summary>
+        /// Token used for optimistic locking of the regex pattern set.
+        /// </summary>
         [Input("lockToken")]
         public Input<string>? LockToken { get; set; }
 
         /// <summary>
-        /// A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -261,7 +267,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<Inputs.RegexPatternSetRegularExpressionGetArgs>? _regularExpressions;
 
         /// <summary>
-        /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See Regular Expression below for details.
+        /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See `RegularExpression` Block below for details.
         /// </summary>
         public InputList<Inputs.RegexPatternSetRegularExpressionGetArgs> RegularExpressions
         {
@@ -270,7 +276,7 @@ namespace Pulumi.Aws.WafV2
         }
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
         /// </summary>
         [Input("scope")]
         public Input<string>? Scope { get; set; }
@@ -279,7 +285,7 @@ namespace Pulumi.Aws.WafV2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// An array of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -291,7 +297,7 @@ namespace Pulumi.Aws.WafV2
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

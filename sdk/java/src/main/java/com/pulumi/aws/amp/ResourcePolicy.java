@@ -250,14 +250,14 @@ public class ResourcePolicy extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * Revision ID of the current resource-based policy.
+     * Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy&#39;s current revision. If omitted, it is computed and exported after apply.
      * 
      */
     @Export(name="revisionId", refs={String.class}, tree="[0]")
     private Output<String> revisionId;
 
     /**
-     * @return Revision ID of the current resource-based policy.
+     * @return Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy&#39;s current revision. If omitted, it is computed and exported after apply.
      * 
      */
     public Output<String> revisionId() {

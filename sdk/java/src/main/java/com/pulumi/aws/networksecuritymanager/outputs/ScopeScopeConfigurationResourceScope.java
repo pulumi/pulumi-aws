@@ -31,7 +31,7 @@ public final class ScopeScopeConfigurationResourceScope {
      */
     private @Nullable Boolean includeAll;
     /**
-     * @return Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+     * @return Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
      * 
      */
     private String resourceType;
@@ -59,7 +59,7 @@ public final class ScopeScopeConfigurationResourceScope {
         return Optional.ofNullable(this.includeAll);
     }
     /**
-     * @return Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+     * @return Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
      * 
      */
     public String resourceType() {

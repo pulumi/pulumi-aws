@@ -32,9 +32,24 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+     * 
+     */
+    @Import(name="firewallType")
+    private @Nullable Output<String> firewallType;
+
+    /**
+     * @return Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+     * 
+     */
+    public Optional<Output<String>> firewallType() {
+        return Optional.ofNullable(this.firewallType);
+    }
+
+    /**
      * Descriptive name of the firewall.
      * 
-     * One or more of these arguments is required.
+     * One or more of `arn` and `name` is required.
      * 
      */
     @Import(name="name")
@@ -43,7 +58,7 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * @return Descriptive name of the firewall.
      * 
-     * One or more of these arguments is required.
+     * One or more of `arn` and `name` is required.
      * 
      */
     public Optional<Output<String>> name() {
@@ -84,6 +99,7 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
 
     private GetFirewallArgs(GetFirewallArgs $) {
         this.arn = $.arn;
+        this.firewallType = $.firewallType;
         this.name = $.name;
         this.region = $.region;
         this.tags = $.tags;
@@ -129,9 +145,30 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
+         * @param firewallType Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallType(@Nullable Output<String> firewallType) {
+            $.firewallType = firewallType;
+            return this;
+        }
+
+        /**
+         * @param firewallType Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder firewallType(String firewallType) {
+            return firewallType(Output.of(firewallType));
+        }
+
+        /**
          * @param name Descriptive name of the firewall.
          * 
-         * One or more of these arguments is required.
+         * One or more of `arn` and `name` is required.
          * 
          * @return builder
          * 
@@ -144,7 +181,7 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param name Descriptive name of the firewall.
          * 
-         * One or more of these arguments is required.
+         * One or more of `arn` and `name` is required.
          * 
          * @return builder
          * 

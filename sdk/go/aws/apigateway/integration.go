@@ -455,6 +455,188 @@ import (
 // }
 // ```
 //
+// ### AWS Service Integration (S3 Proxy)
+//
+// This example proxies `GET /{key}` requests to `GetObject` on an S3 bucket. An integration of type `AWS` calls an AWS service API directly using the IAM role in `credentials`. The `Content-Type` header is passed through from S3, and S3 `4xx` errors are mapped to a `400` response with `selectionPattern`.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"fmt"
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/apigateway"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/s3"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			current, err := aws.GetPartition(ctx, &aws.GetPartitionArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			currentGetRegion, err := aws.GetRegion(ctx, &aws.GetRegionArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			example, err := s3.NewBucket(ctx, "example", &s3.BucketArgs{
+//				Bucket: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			assumeRole, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+//				Statements: []iam.GetPolicyDocumentStatement{
+//					{
+//						Principals: []iam.GetPolicyDocumentStatementPrincipal{
+//							{
+//								Type: "Service",
+//								Identifiers: []string{
+//									"apigateway.amazonaws.com",
+//								},
+//							},
+//						},
+//						Effect: pulumi.StringRef("Allow"),
+//						Actions: []string{
+//							"sts:AssumeRole",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleRole, err := iam.NewRole(ctx, "example", &iam.RoleArgs{
+//				Name:             pulumi.String("example-api-gateway-s3"),
+//				AssumeRolePolicy: pulumi.String(assumeRole.Json),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			s3Read := iam.GetPolicyDocumentOutput(ctx, iam.GetPolicyDocumentOutputArgs{
+//				Statements: iam.GetPolicyDocumentStatementArray{
+//					&iam.GetPolicyDocumentStatementArgs{
+//						Effect: pulumi.String("Allow"),
+//						Actions: pulumi.StringArray{
+//							pulumi.String("s3:GetObject"),
+//						},
+//						Resources: pulumi.StringArray{
+//							example.Arn.ApplyT(func(arn string) (string, error) {
+//								return fmt.Sprintf("%v/*", arn), nil
+//							}).(pulumi.StringOutput),
+//						},
+//					},
+//				},
+//			}, nil)
+//			_, err = iam.NewRolePolicy(ctx, "example", &iam.RolePolicyArgs{
+//				Name:   pulumi.String("s3-read"),
+//				Role:   exampleRole.ID(),
+//				Policy: s3Read.Json(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleRestApi, err := apigateway.NewRestApi(ctx, "example", &apigateway.RestApiArgs{
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleResource, err := apigateway.NewResource(ctx, "example", &apigateway.ResourceArgs{
+//				RestApi:  exampleRestApi.ID(),
+//				ParentId: exampleRestApi.RootResourceId,
+//				PathPart: pulumi.String("{key}"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleMethod, err := apigateway.NewMethod(ctx, "example", &apigateway.MethodArgs{
+//				RestApi:       exampleRestApi.ID(),
+//				ResourceId:    exampleResource.ID(),
+//				HttpMethod:    pulumi.String("GET"),
+//				Authorization: pulumi.String("AWS_IAM"),
+//				RequestParameters: pulumi.BoolMap{
+//					"method.request.path.key": pulumi.Bool(true),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleIntegration, err := apigateway.NewIntegration(ctx, "example", &apigateway.IntegrationArgs{
+//				RestApi:               exampleRestApi.ID(),
+//				ResourceId:            exampleResource.ID(),
+//				HttpMethod:            exampleMethod.HttpMethod,
+//				Type:                  pulumi.String("AWS"),
+//				IntegrationHttpMethod: pulumi.String("GET"),
+//				Uri: example.Bucket.ApplyT(func(bucket string) (string, error) {
+//					return fmt.Sprintf("arn:%v:apigateway:%v:s3:path/%v/{key}", current.Partition, currentGetRegion.Region, bucket), nil
+//				}).(pulumi.StringOutput),
+//				Credentials: exampleRole.Arn,
+//				RequestParameters: pulumi.StringMap{
+//					"integration.request.path.key": pulumi.String("method.request.path.key"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ok, err := apigateway.NewMethodResponse(ctx, "ok", &apigateway.MethodResponseArgs{
+//				RestApi:    exampleRestApi.ID(),
+//				ResourceId: exampleResource.ID(),
+//				HttpMethod: exampleMethod.HttpMethod,
+//				StatusCode: pulumi.String("200"),
+//				ResponseParameters: pulumi.BoolMap{
+//					"method.response.header.Content-Type": pulumi.Bool(true),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			clientError, err := apigateway.NewMethodResponse(ctx, "client_error", &apigateway.MethodResponseArgs{
+//				RestApi:    exampleRestApi.ID(),
+//				ResourceId: exampleResource.ID(),
+//				HttpMethod: exampleMethod.HttpMethod,
+//				StatusCode: pulumi.String("400"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = apigateway.NewIntegrationResponse(ctx, "ok", &apigateway.IntegrationResponseArgs{
+//				RestApi:    exampleRestApi.ID(),
+//				ResourceId: exampleResource.ID(),
+//				HttpMethod: exampleMethod.HttpMethod,
+//				StatusCode: ok.StatusCode,
+//				ResponseParameters: pulumi.StringMap{
+//					"method.response.header.Content-Type": pulumi.String("integration.response.header.Content-Type"),
+//				},
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				exampleIntegration,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			_, err = apigateway.NewIntegrationResponse(ctx, "client_error", &apigateway.IntegrationResponseArgs{
+//				RestApi:          exampleRestApi.ID(),
+//				ResourceId:       exampleResource.ID(),
+//				HttpMethod:       exampleMethod.HttpMethod,
+//				StatusCode:       clientError.StatusCode,
+//				SelectionPattern: pulumi.String("4\\d{2}"),
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				exampleIntegration,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // ### Identity Schema

@@ -15,14 +15,14 @@ public final class RegexPatternSetRegularExpressionArgs extends com.pulumi.resou
     public static final RegexPatternSetRegularExpressionArgs Empty = new RegexPatternSetRegularExpressionArgs();
 
     /**
-     * The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+     * String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
      * 
      */
     @Import(name="regexString", required=true)
     private Output<String> regexString;
 
     /**
-     * @return The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+     * @return String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
      * 
      */
     public Output<String> regexString() {
@@ -54,7 +54,7 @@ public final class RegexPatternSetRegularExpressionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param regexString The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+         * @param regexString String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class RegexPatternSetRegularExpressionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param regexString The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+         * @param regexString String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
          * 
          * @return builder
          * 

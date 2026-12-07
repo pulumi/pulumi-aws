@@ -48,6 +48,9 @@ class ObjectCopyArgs:
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata_directive: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -94,6 +97,9 @@ class ObjectCopyArgs:
         :param pulumi.Input[_builtins.str] kms_key_id: AWS KMS Key ARN to use for object encryption. This value is a fully qualified **ARN** of the KMS Key. If using `kms.Key`, use the exported `arn` attribute: `kms_key_id = aws_kms_key.foo.arn`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
         :param pulumi.Input[_builtins.str] metadata_directive: Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`. An event hold duration must not be set while this is `OFF`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -107,6 +113,8 @@ class ObjectCopyArgs:
         :param pulumi.Input[_builtins.str] tagging_directive: Whether the object tag-set is copied from the source object or replaced with tag-set provided in the request. Valid values are `COPY` and `REPLACE`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the object. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 advances `object_lock_retain_until_date` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored, including after release.
         """
         pulumi.set(__self__, "bucket", bucket)
         pulumi.set(__self__, "key", key)
@@ -159,6 +167,12 @@ class ObjectCopyArgs:
             pulumi.set(__self__, "metadata", metadata)
         if metadata_directive is not None:
             pulumi.set(__self__, "metadata_directive", metadata_directive)
+        if object_lock_event_hold is not None:
+            pulumi.set(__self__, "object_lock_event_hold", object_lock_event_hold)
+        if object_lock_event_hold_duration_days is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_days", object_lock_event_hold_duration_days)
+        if object_lock_event_hold_duration_years is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_years", object_lock_event_hold_duration_years)
         if object_lock_legal_hold_status is not None:
             pulumi.set(__self__, "object_lock_legal_hold_status", object_lock_legal_hold_status)
         if object_lock_mode is not None:
@@ -515,6 +529,42 @@ class ObjectCopyArgs:
         pulumi.set(self, "metadata_directive", value)
 
     @_builtins.property
+    @pulumi.getter(name="objectLockEventHold")
+    def object_lock_event_hold(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`. An event hold duration must not be set while this is `OFF`.
+        """
+        return pulumi.get(self, "object_lock_event_hold")
+
+    @object_lock_event_hold.setter
+    def object_lock_event_hold(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_lock_event_hold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationDays")
+    def object_lock_event_hold_duration_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_days")
+
+    @object_lock_event_hold_duration_days.setter
+    def object_lock_event_hold_duration_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationYears")
+    def object_lock_event_hold_duration_years(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_years")
+
+    @object_lock_event_hold_duration_years.setter
+    def object_lock_event_hold_duration_years(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_years", value)
+
+    @_builtins.property
     @pulumi.getter(name="objectLockLegalHoldStatus")
     def object_lock_legal_hold_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -672,6 +722,8 @@ class ObjectCopyArgs:
     def website_redirect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+
+        > **NOTE:** While an event hold is active, S3 advances `object_lock_retain_until_date` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored, including after release.
         """
         return pulumi.get(self, "website_redirect")
 
@@ -718,6 +770,9 @@ class _ObjectCopyState:
                  last_modified: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata_directive: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -775,6 +830,9 @@ class _ObjectCopyState:
         :param pulumi.Input[_builtins.str] last_modified: Returns the date that the object was last modified, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
         :param pulumi.Input[_builtins.str] metadata_directive: Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`. An event hold duration must not be set while this is `OFF`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -795,6 +853,8 @@ class _ObjectCopyState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] version_id: Version ID of the newly created copy.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 advances `object_lock_retain_until_date` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored, including after release.
         """
         if acl is not None:
             pulumi.set(__self__, "acl", acl)
@@ -866,6 +926,12 @@ class _ObjectCopyState:
             pulumi.set(__self__, "metadata", metadata)
         if metadata_directive is not None:
             pulumi.set(__self__, "metadata_directive", metadata_directive)
+        if object_lock_event_hold is not None:
+            pulumi.set(__self__, "object_lock_event_hold", object_lock_event_hold)
+        if object_lock_event_hold_duration_days is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_days", object_lock_event_hold_duration_days)
+        if object_lock_event_hold_duration_years is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_years", object_lock_event_hold_duration_years)
         if object_lock_legal_hold_status is not None:
             pulumi.set(__self__, "object_lock_legal_hold_status", object_lock_legal_hold_status)
         if object_lock_mode is not None:
@@ -1326,6 +1392,42 @@ class _ObjectCopyState:
         pulumi.set(self, "metadata_directive", value)
 
     @_builtins.property
+    @pulumi.getter(name="objectLockEventHold")
+    def object_lock_event_hold(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`. An event hold duration must not be set while this is `OFF`.
+        """
+        return pulumi.get(self, "object_lock_event_hold")
+
+    @object_lock_event_hold.setter
+    def object_lock_event_hold(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_lock_event_hold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationDays")
+    def object_lock_event_hold_duration_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_days")
+
+    @object_lock_event_hold_duration_days.setter
+    def object_lock_event_hold_duration_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationYears")
+    def object_lock_event_hold_duration_years(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_years")
+
+    @object_lock_event_hold_duration_years.setter
+    def object_lock_event_hold_duration_years(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_years", value)
+
+    @_builtins.property
     @pulumi.getter(name="objectLockLegalHoldStatus")
     def object_lock_legal_hold_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1545,6 +1647,8 @@ class _ObjectCopyState:
     def website_redirect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+
+        > **NOTE:** While an event hold is active, S3 advances `object_lock_retain_until_date` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored, including after release.
         """
         return pulumi.get(self, "website_redirect")
 
@@ -1585,6 +1689,9 @@ class ObjectCopy(pulumi.CustomResource):
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata_directive: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1670,6 +1777,9 @@ class ObjectCopy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] kms_key_id: AWS KMS Key ARN to use for object encryption. This value is a fully qualified **ARN** of the KMS Key. If using `kms.Key`, use the exported `arn` attribute: `kms_key_id = aws_kms_key.foo.arn`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
         :param pulumi.Input[_builtins.str] metadata_directive: Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`. An event hold duration must not be set while this is `OFF`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -1686,6 +1796,8 @@ class ObjectCopy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] tagging_directive: Whether the object tag-set is copied from the source object or replaced with tag-set provided in the request. Valid values are `COPY` and `REPLACE`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the object. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 advances `object_lock_retain_until_date` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored, including after release.
         """
         ...
     @overload
@@ -1775,6 +1887,9 @@ class ObjectCopy(pulumi.CustomResource):
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata_directive: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1829,6 +1944,9 @@ class ObjectCopy(pulumi.CustomResource):
             __props__.__dict__["kms_key_id"] = None if kms_key_id is None else pulumi.Output.secret(kms_key_id)
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["metadata_directive"] = metadata_directive
+            __props__.__dict__["object_lock_event_hold"] = object_lock_event_hold
+            __props__.__dict__["object_lock_event_hold_duration_days"] = object_lock_event_hold_duration_days
+            __props__.__dict__["object_lock_event_hold_duration_years"] = object_lock_event_hold_duration_years
             __props__.__dict__["object_lock_legal_hold_status"] = object_lock_legal_hold_status
             __props__.__dict__["object_lock_mode"] = object_lock_mode
             __props__.__dict__["object_lock_retain_until_date"] = object_lock_retain_until_date
@@ -1906,6 +2024,9 @@ class ObjectCopy(pulumi.CustomResource):
             last_modified: pulumi.Input[Optional[_builtins.str]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             metadata_directive: pulumi.Input[Optional[_builtins.str]] = None,
+            object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+            object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+            object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
             object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1967,6 +2088,9 @@ class ObjectCopy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] last_modified: Returns the date that the object was last modified, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
         :param pulumi.Input[_builtins.str] metadata_directive: Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`. An event hold duration must not be set while this is `OFF`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -1987,6 +2111,8 @@ class ObjectCopy(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] version_id: Version ID of the newly created copy.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 advances `object_lock_retain_until_date` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored, including after release.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2027,6 +2153,9 @@ class ObjectCopy(pulumi.CustomResource):
         __props__.__dict__["last_modified"] = last_modified
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["metadata_directive"] = metadata_directive
+        __props__.__dict__["object_lock_event_hold"] = object_lock_event_hold
+        __props__.__dict__["object_lock_event_hold_duration_days"] = object_lock_event_hold_duration_days
+        __props__.__dict__["object_lock_event_hold_duration_years"] = object_lock_event_hold_duration_years
         __props__.__dict__["object_lock_legal_hold_status"] = object_lock_legal_hold_status
         __props__.__dict__["object_lock_mode"] = object_lock_mode
         __props__.__dict__["object_lock_retain_until_date"] = object_lock_retain_until_date
@@ -2086,6 +2215,9 @@ class ObjectCopy(pulumi.CustomResource):
             last_modified: pulumi.Input[Optional[_builtins.str]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             metadata_directive: pulumi.Input[Optional[_builtins.str]] = None,
+            object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+            object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+            object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
             object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2141,6 +2273,9 @@ class ObjectCopy(pulumi.CustomResource):
         __props__["lastModified"] = last_modified
         __props__["metadata"] = metadata
         __props__["metadataDirective"] = metadata_directive
+        __props__["objectLockEventHold"] = object_lock_event_hold
+        __props__["objectLockEventHoldDurationDays"] = object_lock_event_hold_duration_days
+        __props__["objectLockEventHoldDurationYears"] = object_lock_event_hold_duration_years
         __props__["objectLockLegalHoldStatus"] = object_lock_legal_hold_status
         __props__["objectLockMode"] = object_lock_mode
         __props__["objectLockRetainUntilDate"] = object_lock_retain_until_date
@@ -2443,6 +2578,30 @@ class ObjectCopy(pulumi.CustomResource):
         return pulumi.get(self, "metadata_directive")
 
     @_builtins.property
+    @pulumi.getter(name="objectLockEventHold")
+    def object_lock_event_hold(self) -> pulumi.Output[_builtins.str]:
+        """
+        [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`. An event hold duration must not be set while this is `OFF`.
+        """
+        return pulumi.get(self, "object_lock_event_hold")
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationDays")
+    def object_lock_event_hold_duration_days(self) -> pulumi.Output[_builtins.int]:
+        """
+        Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_days")
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationYears")
+    def object_lock_event_hold_duration_years(self) -> pulumi.Output[_builtins.int]:
+        """
+        Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_years")
+
+    @_builtins.property
     @pulumi.getter(name="objectLockLegalHoldStatus")
     def object_lock_legal_hold_status(self) -> pulumi.Output[_builtins.str]:
         """
@@ -2590,6 +2749,8 @@ class ObjectCopy(pulumi.CustomResource):
     def website_redirect(self) -> pulumi.Output[_builtins.str]:
         """
         Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+
+        > **NOTE:** While an event hold is active, S3 advances `object_lock_retain_until_date` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored, including after release.
         """
         return pulumi.get(self, "website_redirect")
 

@@ -134,10 +134,6 @@ public final class GetBucketObjectResult {
      * 
      */
     private Map<String,String> tags;
-    /**
-     * @return Latest version ID of the object returned.
-     * 
-     */
     private String versionId;
     /**
      * @return If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
@@ -317,10 +313,6 @@ public final class GetBucketObjectResult {
     public Map<String,String> tags() {
         return this.tags;
     }
-    /**
-     * @return Latest version ID of the object returned.
-     * 
-     */
     public String versionId() {
         return this.versionId;
     }

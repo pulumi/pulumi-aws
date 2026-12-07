@@ -29,10 +29,32 @@ __all__ = [
     'AccessGrantScopedActionResourceRowScopeGroupRowScopeArgsDict',
     'AccessProfileTimeoutsArgs',
     'AccessProfileTimeoutsArgsDict',
+    'AlertNotificationRuleArgs',
+    'AlertNotificationRuleArgsDict',
+    'AlertNotificationRuleTargetArgs',
+    'AlertNotificationRuleTargetArgsDict',
+    'AlertNotificationRuleTriggerArgs',
+    'AlertNotificationRuleTriggerArgsDict',
+    'AlertRuleArgs',
+    'AlertRuleArgsDict',
+    'AlertRuleTelemetryRuleArgs',
+    'AlertRuleTelemetryRuleArgsDict',
+    'AlertRuleTelemetryRuleConditionArgs',
+    'AlertRuleTelemetryRuleConditionArgsDict',
+    'AlertRuleTelemetryRuleEvaluationArgs',
+    'AlertRuleTelemetryRuleEvaluationArgsDict',
+    'AlertRuleTelemetryRuleNoDataArgs',
+    'AlertRuleTelemetryRuleNoDataArgsDict',
+    'AlertRuleTelemetryRuleQueryArgs',
+    'AlertRuleTelemetryRuleQueryArgsDict',
     'DomainIdentityProviderConfigurationArgs',
     'DomainIdentityProviderConfigurationArgsDict',
     'DomainIdentityProviderConfigurationIdentityCenterConfigurationArgs',
     'DomainIdentityProviderConfigurationIdentityCenterConfigurationArgsDict',
+    'OrganizationAccessGrantPrincipalArgs',
+    'OrganizationAccessGrantPrincipalArgsDict',
+    'OrganizationAccessGrantPrincipalPrincipalAttributeArgs',
+    'OrganizationAccessGrantPrincipalPrincipalAttributeArgsDict',
     'OrganizationDomainIdentityProviderConfigurationArgs',
     'OrganizationDomainIdentityProviderConfigurationArgsDict',
     'OrganizationDomainIdentityProviderConfigurationIdentityCenterConfigurationArgs',
@@ -435,6 +457,512 @@ class AccessProfileTimeoutsArgs:
         pulumi.set(self, "create", value)
 
 
+class AlertNotificationRuleArgsDict(TypedDict):
+    target: pulumi.Input['AlertNotificationRuleTargetArgsDict']
+    """
+    Destination for the notifications. See below.
+    """
+    trigger: pulumi.Input['AlertNotificationRuleTriggerArgsDict']
+    """
+    Alert states that trigger the notifications. See below.
+    """
+
+@pulumi.input_type
+class AlertNotificationRuleArgs:
+    def __init__(__self__, *,
+                 target: pulumi.Input['AlertNotificationRuleTargetArgs'],
+                 trigger: pulumi.Input['AlertNotificationRuleTriggerArgs']):
+        """
+        :param pulumi.Input['AlertNotificationRuleTargetArgs'] target: Destination for the notifications. See below.
+        :param pulumi.Input['AlertNotificationRuleTriggerArgs'] trigger: Alert states that trigger the notifications. See below.
+        """
+        pulumi.set(__self__, "target", target)
+        pulumi.set(__self__, "trigger", trigger)
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> pulumi.Input['AlertNotificationRuleTargetArgs']:
+        """
+        Destination for the notifications. See below.
+        """
+        return pulumi.get(self, "target")
+
+    @target.setter
+    def target(self, value: pulumi.Input['AlertNotificationRuleTargetArgs']):
+        pulumi.set(self, "target", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def trigger(self) -> pulumi.Input['AlertNotificationRuleTriggerArgs']:
+        """
+        Alert states that trigger the notifications. See below.
+        """
+        return pulumi.get(self, "trigger")
+
+    @trigger.setter
+    def trigger(self, value: pulumi.Input['AlertNotificationRuleTriggerArgs']):
+        pulumi.set(self, "trigger", value)
+
+
+class AlertNotificationRuleTargetArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    """
+    ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+    """
+    metadata: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Map of additional target-specific metadata. Must contain at least one entry if set.
+    """
+
+@pulumi.input_type
+class AlertNotificationRuleTargetArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] arn: ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+        :param pulumi.Input[_builtins.str] type: Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of additional target-specific metadata. Must contain at least one entry if set.
+        """
+        pulumi.set(__self__, "arn", arn)
+        pulumi.set(__self__, "type", type)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Map of additional target-specific metadata. Must contain at least one entry if set.
+        """
+        return pulumi.get(self, "metadata")
+
+    @metadata.setter
+    def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "metadata", value)
+
+
+class AlertNotificationRuleTriggerArgsDict(TypedDict):
+    state_values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+    """
+
+@pulumi.input_type
+class AlertNotificationRuleTriggerArgs:
+    def __init__(__self__, *,
+                 state_values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] state_values: Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+        """
+        if state_values is not None:
+            pulumi.set(__self__, "state_values", state_values)
+
+    @_builtins.property
+    @pulumi.getter(name="stateValues")
+    def state_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+        """
+        return pulumi.get(self, "state_values")
+
+    @state_values.setter
+    def state_values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "state_values", value)
+
+
+class AlertRuleArgsDict(TypedDict):
+    telemetry_rule: pulumi.Input['AlertRuleTelemetryRuleArgsDict']
+    """
+    Rule that evaluates a telemetry query. See below.
+    """
+
+@pulumi.input_type
+class AlertRuleArgs:
+    def __init__(__self__, *,
+                 telemetry_rule: pulumi.Input['AlertRuleTelemetryRuleArgs']):
+        """
+        :param pulumi.Input['AlertRuleTelemetryRuleArgs'] telemetry_rule: Rule that evaluates a telemetry query. See below.
+        """
+        pulumi.set(__self__, "telemetry_rule", telemetry_rule)
+
+    @_builtins.property
+    @pulumi.getter(name="telemetryRule")
+    def telemetry_rule(self) -> pulumi.Input['AlertRuleTelemetryRuleArgs']:
+        """
+        Rule that evaluates a telemetry query. See below.
+        """
+        return pulumi.get(self, "telemetry_rule")
+
+    @telemetry_rule.setter
+    def telemetry_rule(self, value: pulumi.Input['AlertRuleTelemetryRuleArgs']):
+        pulumi.set(self, "telemetry_rule", value)
+
+
+class AlertRuleTelemetryRuleArgsDict(TypedDict):
+    condition: pulumi.Input['AlertRuleTelemetryRuleConditionArgsDict']
+    """
+    Condition that determines when the alert fires. See below.
+    """
+    evaluation: pulumi.Input['AlertRuleTelemetryRuleEvaluationArgsDict']
+    """
+    Evaluation cadence and durations. See below.
+    """
+    no_data: pulumi.Input['AlertRuleTelemetryRuleNoDataArgsDict']
+    """
+    How the alert behaves when the query returns no data. See below.
+    """
+    query: pulumi.Input['AlertRuleTelemetryRuleQueryArgsDict']
+    """
+    Query to evaluate. See below.
+    """
+
+@pulumi.input_type
+class AlertRuleTelemetryRuleArgs:
+    def __init__(__self__, *,
+                 condition: pulumi.Input['AlertRuleTelemetryRuleConditionArgs'],
+                 evaluation: pulumi.Input['AlertRuleTelemetryRuleEvaluationArgs'],
+                 no_data: pulumi.Input['AlertRuleTelemetryRuleNoDataArgs'],
+                 query: pulumi.Input['AlertRuleTelemetryRuleQueryArgs']):
+        """
+        :param pulumi.Input['AlertRuleTelemetryRuleConditionArgs'] condition: Condition that determines when the alert fires. See below.
+        :param pulumi.Input['AlertRuleTelemetryRuleEvaluationArgs'] evaluation: Evaluation cadence and durations. See below.
+        :param pulumi.Input['AlertRuleTelemetryRuleNoDataArgs'] no_data: How the alert behaves when the query returns no data. See below.
+        :param pulumi.Input['AlertRuleTelemetryRuleQueryArgs'] query: Query to evaluate. See below.
+        """
+        pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "evaluation", evaluation)
+        pulumi.set(__self__, "no_data", no_data)
+        pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> pulumi.Input['AlertRuleTelemetryRuleConditionArgs']:
+        """
+        Condition that determines when the alert fires. See below.
+        """
+        return pulumi.get(self, "condition")
+
+    @condition.setter
+    def condition(self, value: pulumi.Input['AlertRuleTelemetryRuleConditionArgs']):
+        pulumi.set(self, "condition", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def evaluation(self) -> pulumi.Input['AlertRuleTelemetryRuleEvaluationArgs']:
+        """
+        Evaluation cadence and durations. See below.
+        """
+        return pulumi.get(self, "evaluation")
+
+    @evaluation.setter
+    def evaluation(self, value: pulumi.Input['AlertRuleTelemetryRuleEvaluationArgs']):
+        pulumi.set(self, "evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="noData")
+    def no_data(self) -> pulumi.Input['AlertRuleTelemetryRuleNoDataArgs']:
+        """
+        How the alert behaves when the query returns no data. See below.
+        """
+        return pulumi.get(self, "no_data")
+
+    @no_data.setter
+    def no_data(self, value: pulumi.Input['AlertRuleTelemetryRuleNoDataArgs']):
+        pulumi.set(self, "no_data", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> pulumi.Input['AlertRuleTelemetryRuleQueryArgs']:
+        """
+        Query to evaluate. See below.
+        """
+        return pulumi.get(self, "query")
+
+    @query.setter
+    def query(self, value: pulumi.Input['AlertRuleTelemetryRuleQueryArgs']):
+        pulumi.set(self, "query", value)
+
+
+class AlertRuleTelemetryRuleConditionArgsDict(TypedDict):
+    comparator: pulumi.Input[_builtins.str]
+    """
+    Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+    """
+    threshold_mode: pulumi.Input[_builtins.str]
+    """
+    How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+    """
+    critical_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Value at which the alert enters the `CRITICAL` state.
+    """
+    threshold_field: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Field of the query results that the thresholds are compared with.
+    """
+    warning_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Value at which the alert enters the `WARNING` state.
+    """
+
+@pulumi.input_type
+class AlertRuleTelemetryRuleConditionArgs:
+    def __init__(__self__, *,
+                 comparator: pulumi.Input[_builtins.str],
+                 threshold_mode: pulumi.Input[_builtins.str],
+                 critical_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 threshold_field: pulumi.Input[Optional[_builtins.str]] = None,
+                 warning_threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.str] comparator: Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+        :param pulumi.Input[_builtins.str] threshold_mode: How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+        :param pulumi.Input[_builtins.float] critical_threshold: Value at which the alert enters the `CRITICAL` state.
+        :param pulumi.Input[_builtins.str] threshold_field: Field of the query results that the thresholds are compared with.
+        :param pulumi.Input[_builtins.float] warning_threshold: Value at which the alert enters the `WARNING` state.
+        """
+        pulumi.set(__self__, "comparator", comparator)
+        pulumi.set(__self__, "threshold_mode", threshold_mode)
+        if critical_threshold is not None:
+            pulumi.set(__self__, "critical_threshold", critical_threshold)
+        if threshold_field is not None:
+            pulumi.set(__self__, "threshold_field", threshold_field)
+        if warning_threshold is not None:
+            pulumi.set(__self__, "warning_threshold", warning_threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparator(self) -> pulumi.Input[_builtins.str]:
+        """
+        Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+        """
+        return pulumi.get(self, "comparator")
+
+    @comparator.setter
+    def comparator(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "comparator", value)
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdMode")
+    def threshold_mode(self) -> pulumi.Input[_builtins.str]:
+        """
+        How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+        """
+        return pulumi.get(self, "threshold_mode")
+
+    @threshold_mode.setter
+    def threshold_mode(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "threshold_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="criticalThreshold")
+    def critical_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Value at which the alert enters the `CRITICAL` state.
+        """
+        return pulumi.get(self, "critical_threshold")
+
+    @critical_threshold.setter
+    def critical_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "critical_threshold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdField")
+    def threshold_field(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Field of the query results that the thresholds are compared with.
+        """
+        return pulumi.get(self, "threshold_field")
+
+    @threshold_field.setter
+    def threshold_field(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "threshold_field", value)
+
+    @_builtins.property
+    @pulumi.getter(name="warningThreshold")
+    def warning_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Value at which the alert enters the `WARNING` state.
+        """
+        return pulumi.get(self, "warning_threshold")
+
+    @warning_threshold.setter
+    def warning_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "warning_threshold", value)
+
+
+class AlertRuleTelemetryRuleEvaluationArgsDict(TypedDict):
+    interval_seconds: pulumi.Input[_builtins.int]
+    """
+    Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+    """
+    pending_duration_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How long a breach must last before the alert fires, in seconds. Must be a multiple of `interval_seconds`.
+    """
+    recovery_duration_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How long a recovery must last before the alert clears, in seconds. Must be a multiple of `interval_seconds`.
+    """
+
+@pulumi.input_type
+class AlertRuleTelemetryRuleEvaluationArgs:
+    def __init__(__self__, *,
+                 interval_seconds: pulumi.Input[_builtins.int],
+                 pending_duration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 recovery_duration_seconds: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] interval_seconds: Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+        :param pulumi.Input[_builtins.int] pending_duration_seconds: How long a breach must last before the alert fires, in seconds. Must be a multiple of `interval_seconds`.
+        :param pulumi.Input[_builtins.int] recovery_duration_seconds: How long a recovery must last before the alert clears, in seconds. Must be a multiple of `interval_seconds`.
+        """
+        pulumi.set(__self__, "interval_seconds", interval_seconds)
+        if pending_duration_seconds is not None:
+            pulumi.set(__self__, "pending_duration_seconds", pending_duration_seconds)
+        if recovery_duration_seconds is not None:
+            pulumi.set(__self__, "recovery_duration_seconds", recovery_duration_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="intervalSeconds")
+    def interval_seconds(self) -> pulumi.Input[_builtins.int]:
+        """
+        Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+        """
+        return pulumi.get(self, "interval_seconds")
+
+    @interval_seconds.setter
+    def interval_seconds(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "interval_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pendingDurationSeconds")
+    def pending_duration_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How long a breach must last before the alert fires, in seconds. Must be a multiple of `interval_seconds`.
+        """
+        return pulumi.get(self, "pending_duration_seconds")
+
+    @pending_duration_seconds.setter
+    def pending_duration_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "pending_duration_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recoveryDurationSeconds")
+    def recovery_duration_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How long a recovery must last before the alert clears, in seconds. Must be a multiple of `interval_seconds`.
+        """
+        return pulumi.get(self, "recovery_duration_seconds")
+
+    @recovery_duration_seconds.setter
+    def recovery_duration_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "recovery_duration_seconds", value)
+
+
+class AlertRuleTelemetryRuleNoDataArgsDict(TypedDict):
+    treat_as: pulumi.Input[_builtins.str]
+    """
+    State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+    """
+
+@pulumi.input_type
+class AlertRuleTelemetryRuleNoDataArgs:
+    def __init__(__self__, *,
+                 treat_as: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] treat_as: State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+        """
+        pulumi.set(__self__, "treat_as", treat_as)
+
+    @_builtins.property
+    @pulumi.getter(name="treatAs")
+    def treat_as(self) -> pulumi.Input[_builtins.str]:
+        """
+        State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+        """
+        return pulumi.get(self, "treat_as")
+
+    @treat_as.setter
+    def treat_as(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "treat_as", value)
+
+
+class AlertRuleTelemetryRuleQueryArgsDict(TypedDict):
+    expression: pulumi.Input[_builtins.str]
+    """
+    Query expression.
+    """
+    language: pulumi.Input[_builtins.str]
+    """
+    Query language of the expression. Valid values: `SQL`, `PROMQL`.
+    """
+
+@pulumi.input_type
+class AlertRuleTelemetryRuleQueryArgs:
+    def __init__(__self__, *,
+                 expression: pulumi.Input[_builtins.str],
+                 language: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] expression: Query expression.
+        :param pulumi.Input[_builtins.str] language: Query language of the expression. Valid values: `SQL`, `PROMQL`.
+        """
+        pulumi.set(__self__, "expression", expression)
+        pulumi.set(__self__, "language", language)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> pulumi.Input[_builtins.str]:
+        """
+        Query expression.
+        """
+        return pulumi.get(self, "expression")
+
+    @expression.setter
+    def expression(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def language(self) -> pulumi.Input[_builtins.str]:
+        """
+        Query language of the expression. Valid values: `SQL`, `PROMQL`.
+        """
+        return pulumi.get(self, "language")
+
+    @language.setter
+    def language(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "language", value)
+
+
 class DomainIdentityProviderConfigurationArgsDict(TypedDict):
     identity_center_configuration: pulumi.Input['DomainIdentityProviderConfigurationIdentityCenterConfigurationArgsDict']
     """
@@ -489,6 +1017,121 @@ class DomainIdentityProviderConfigurationIdentityCenterConfigurationArgs:
     @identity_center_instance_arn.setter
     def identity_center_instance_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "identity_center_instance_arn", value)
+
+
+class OrganizationAccessGrantPrincipalArgsDict(TypedDict):
+    principal_type: pulumi.Input[_builtins.str]
+    """
+    Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+    """
+    principal_attributes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAccessGrantPrincipalPrincipalAttributeArgsDict']]]]]
+    """
+    Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principal_type` is `IDC_USER`. Up to 10 blocks. See below.
+    """
+    principal_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+    """
+
+@pulumi.input_type
+class OrganizationAccessGrantPrincipalArgs:
+    def __init__(__self__, *,
+                 principal_type: pulumi.Input[_builtins.str],
+                 principal_attributes: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAccessGrantPrincipalPrincipalAttributeArgs']]]] = None,
+                 principal_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] principal_type: Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationAccessGrantPrincipalPrincipalAttributeArgs']]] principal_attributes: Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principal_type` is `IDC_USER`. Up to 10 blocks. See below.
+        :param pulumi.Input[_builtins.str] principal_id: ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+        """
+        pulumi.set(__self__, "principal_type", principal_type)
+        if principal_attributes is not None:
+            pulumi.set(__self__, "principal_attributes", principal_attributes)
+        if principal_id is not None:
+            pulumi.set(__self__, "principal_id", principal_id)
+
+    @_builtins.property
+    @pulumi.getter(name="principalType")
+    def principal_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+        """
+        return pulumi.get(self, "principal_type")
+
+    @principal_type.setter
+    def principal_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "principal_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="principalAttributes")
+    def principal_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAccessGrantPrincipalPrincipalAttributeArgs']]]]:
+        """
+        Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principal_type` is `IDC_USER`. Up to 10 blocks. See below.
+        """
+        return pulumi.get(self, "principal_attributes")
+
+    @principal_attributes.setter
+    def principal_attributes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAccessGrantPrincipalPrincipalAttributeArgs']]]]):
+        pulumi.set(self, "principal_attributes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="principalId")
+    def principal_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+        """
+        return pulumi.get(self, "principal_id")
+
+    @principal_id.setter
+    def principal_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "principal_id", value)
+
+
+class OrganizationAccessGrantPrincipalPrincipalAttributeArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    Attribute value. Must be 1-512 characters.
+    """
+
+@pulumi.input_type
+class OrganizationAccessGrantPrincipalPrincipalAttributeArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+        :param pulumi.Input[_builtins.str] value: Attribute value. Must be 1-512 characters.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Attribute value. Must be 1-512 characters.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
 
 
 class OrganizationDomainIdentityProviderConfigurationArgsDict(TypedDict):

@@ -22,7 +22,7 @@ namespace Pulumi.Aws.Fsx.Inputs
         private InputList<int>? _secondaryGids;
 
         /// <summary>
-        /// List of secondary GIDs for the file system user..
+        /// List of secondary GIDs for the file system user.
         /// </summary>
         public InputList<int> SecondaryGids
         {

@@ -22,6 +22,8 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
+ * ### Basic Usage
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -47,6 +49,76 @@ import javax.annotation.Nullable;
  *         var example = new PeeringAttachmentAccepter("example", PeeringAttachmentAccepterArgs.builder()
  *             .transitGatewayAttachmentId(exampleAwsEc2TransitGatewayPeeringAttachment.get("id"))
  *             .tags(Map.of("Name", "Example cross-account attachment"))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Cross-Account Usage
+ * 
+ * This example creates a Transit Gateway in each of two AWS accounts and Regions, requests a peering attachment from the second account, and accepts it in the first account. The accepter must be created in the account and Region of the peer Transit Gateway. Peering attachments must be accepted even when both Transit Gateways are in the same account.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.AwsFunctions;
+ * import com.pulumi.aws.inputs.GetRegionArgs;
+ * import com.pulumi.aws.ec2transitgateway.TransitGateway;
+ * import com.pulumi.aws.ec2transitgateway.TransitGatewayArgs;
+ * import com.pulumi.aws.ec2transitgateway.PeeringAttachment;
+ * import com.pulumi.aws.ec2transitgateway.PeeringAttachmentArgs;
+ * import com.pulumi.aws.ec2transitgateway.PeeringAttachmentAccepter;
+ * import com.pulumi.aws.ec2transitgateway.PeeringAttachmentAccepterArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var accepter = AwsFunctions.getRegion(GetRegionArgs.builder()
+ *             .build());
+ * 
+ *         // Accepter's side: create the peer Transit Gateway.
+ *         var accepterTransitGateway = new TransitGateway("accepterTransitGateway", TransitGatewayArgs.builder()
+ *             .tags(Map.of("Name", "Accepter TGW"))
+ *             .build());
+ * 
+ *         // Requester's side: create the local Transit Gateway and request the peering attachment.
+ *         var requester = new TransitGateway("requester", TransitGatewayArgs.builder()
+ *             .tags(Map.of("Name", "Requester TGW"))
+ *             .build());
+ * 
+ *         var example = new PeeringAttachment("example", PeeringAttachmentArgs.builder()
+ *             .peerAccountId(accepterTransitGateway.ownerId())
+ *             .peerRegion(accepter.region())
+ *             .peerTransitGatewayId(accepterTransitGateway.id())
+ *             .transitGatewayId(requester.id())
+ *             .tags(Map.ofEntries(
+ *                 Map.entry("Name", "Example cross-account attachment"),
+ *                 Map.entry("Side", "Requester")
+ *             ))
+ *             .build());
+ * 
+ *         // Accepter's side: accept the peering attachment.
+ *         var examplePeeringAttachmentAccepter = new PeeringAttachmentAccepter("examplePeeringAttachmentAccepter", PeeringAttachmentAccepterArgs.builder()
+ *             .transitGatewayAttachmentId(example.id())
+ *             .tags(Map.ofEntries(
+ *                 Map.entry("Name", "Example cross-account attachment"),
+ *                 Map.entry("Side", "Accepter")
+ *             ))
  *             .build());
  * 
  *     }

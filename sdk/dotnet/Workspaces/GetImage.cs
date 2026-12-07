@@ -130,7 +130,7 @@ namespace Pulumi.Aws.Workspaces
     public sealed class GetImageResult
     {
         /// <summary>
-        /// The description of the image.
+        /// Description of the image.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -139,17 +139,20 @@ namespace Pulumi.Aws.Workspaces
         public readonly string Id;
         public readonly string ImageId;
         /// <summary>
-        /// The name of the image.
+        /// Name of the image.
         /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
+        /// </summary>
         public readonly string OperatingSystemType;
         public readonly string Region;
         /// <summary>
-        /// Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+        /// Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
         /// </summary>
         public readonly string RequiredTenancy;
         /// <summary>
-        /// The status of the image.
+        /// Status of the image.
         /// </summary>
         public readonly string State;
 

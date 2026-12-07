@@ -18,14 +18,14 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
     public static final ByteMatchSetByteMatchTupleArgs Empty = new ByteMatchSetByteMatchTupleArgs();
 
     /**
-     * The part of a web request that you want to search, such as a specified header or a query string.
+     * Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatch", required=true)
     private Output<ByteMatchSetByteMatchTupleFieldToMatchArgs> fieldToMatch;
 
     /**
-     * @return The part of a web request that you want to search, such as a specified header or a query string.
+     * @return Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<ByteMatchSetByteMatchTupleFieldToMatchArgs> fieldToMatch() {
@@ -33,22 +33,14 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Within the portion of a web request that you want to search
-     * (for example, in the query string, if any), specify where you want to search.
-     * e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint)
-     * for all supported values.
+     * Within the portion of a web request to search (for example, in the query string, if any), where to search. e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint) for all supported values.
      * 
      */
     @Import(name="positionalConstraint", required=true)
     private Output<String> positionalConstraint;
 
     /**
-     * @return Within the portion of a web request that you want to search
-     * (for example, in the query string, if any), specify where you want to search.
-     * e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint)
-     * for all supported values.
+     * @return Within the portion of a web request to search (for example, in the query string, if any), where to search. e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint) for all supported values.
      * 
      */
     public Output<String> positionalConstraint() {
@@ -56,18 +48,14 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The value that you want to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`.
-     * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html)
-     * for all supported values.
+     * Value to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html) for all supported values.
      * 
      */
     @Import(name="targetString")
     private @Nullable Output<String> targetString;
 
     /**
-     * @return The value that you want to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`.
-     * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html)
-     * for all supported values.
+     * @return Value to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html) for all supported values.
      * 
      */
     public Optional<Output<String>> targetString() {
@@ -75,22 +63,14 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-     * for all supported values.
+     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
      * 
      */
     @Import(name="textTransformation", required=true)
     private Output<String> textTransformation;
 
     /**
-     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-     * for all supported values.
+     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
      * 
      */
     public Output<String> textTransformation() {
@@ -125,7 +105,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param fieldToMatch The part of a web request that you want to search, such as a specified header or a query string.
+         * @param fieldToMatch Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -136,7 +116,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param fieldToMatch The part of a web request that you want to search, such as a specified header or a query string.
+         * @param fieldToMatch Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -146,11 +126,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param positionalConstraint Within the portion of a web request that you want to search
-         * (for example, in the query string, if any), specify where you want to search.
-         * e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint)
-         * for all supported values.
+         * @param positionalConstraint Within the portion of a web request to search (for example, in the query string, if any), where to search. e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint) for all supported values.
          * 
          * @return builder
          * 
@@ -161,11 +137,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param positionalConstraint Within the portion of a web request that you want to search
-         * (for example, in the query string, if any), specify where you want to search.
-         * e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint)
-         * for all supported values.
+         * @param positionalConstraint Within the portion of a web request to search (for example, in the query string, if any), where to search. e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint) for all supported values.
          * 
          * @return builder
          * 
@@ -175,9 +147,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param targetString The value that you want to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html)
-         * for all supported values.
+         * @param targetString Value to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html) for all supported values.
          * 
          * @return builder
          * 
@@ -188,9 +158,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param targetString The value that you want to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html)
-         * for all supported values.
+         * @param targetString Value to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html) for all supported values.
          * 
          * @return builder
          * 
@@ -200,11 +168,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 
@@ -215,11 +179,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 

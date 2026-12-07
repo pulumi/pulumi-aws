@@ -43,6 +43,8 @@ import javax.annotation.Nullable;
  * 
  * ### Kinesis Usage
  * 
+ * EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -55,9 +57,16 @@ import javax.annotation.Nullable;
  * import com.pulumi.aws.kinesis.Stream;
  * import com.pulumi.aws.kinesis.StreamArgs;
  * import com.pulumi.aws.kinesis.inputs.StreamStreamModeDetailsArgs;
+ * import com.pulumi.aws.iam.IamFunctions;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+ * import com.pulumi.aws.iam.Role;
+ * import com.pulumi.aws.iam.RoleArgs;
  * import com.pulumi.aws.cloudwatch.EventTarget;
  * import com.pulumi.aws.cloudwatch.EventTargetArgs;
- * import com.pulumi.aws.cloudwatch.inputs.EventTargetRunCommandTargetArgs;
+ * import com.pulumi.aws.iam.RolePolicy;
+ * import com.pulumi.aws.iam.RolePolicyArgs;
  * import static com.pulumi.codegen.internal.Serialization.*;
  * import java.util.ArrayList;
  * import java.util.Arrays;
@@ -72,7 +81,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var console = new EventRule("console", EventRuleArgs.builder()
+ *         var exampleEventRule = new EventRule("exampleEventRule", EventRuleArgs.builder()
  *             .name("capture-ec2-scaling-events")
  *             .description("Capture all EC2 scaling events")
  *             .eventPattern(serializeJson(
@@ -87,26 +96,50 @@ import javax.annotation.Nullable;
  *                 )))
  *             .build());
  * 
- *         var testStream = new Stream("testStream", StreamArgs.builder()
+ *         var exampleStream = new Stream("exampleStream", StreamArgs.builder()
  *             .streamModeDetails(StreamStreamModeDetailsArgs.builder()
  *                 .streamMode("ON_DEMAND")
  *                 .build())
- *             .name("pulumi-kinesis-test")
+ *             .name("pulumi-kinesis-example")
  *             .build());
  * 
- *         var yada = new EventTarget("yada", EventTargetArgs.builder()
- *             .runCommandTargets(            
- *                 EventTargetRunCommandTargetArgs.builder()
- *                     .key("tag:Name")
- *                     .values("FooBar")
- *                     .build(),
- *                 EventTargetRunCommandTargetArgs.builder()
- *                     .key("InstanceIds")
- *                     .values("i-162058cd308bffec2")
+ *         final var eventBusInvokeKinesisTrust = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+ *                     .type("Service")
+ *                     .identifiers("events.amazonaws.com")
  *                     .build())
- *             .targetId("Yada")
- *             .rule(console.name())
- *             .arn(testStream.arn())
+ *                 .effect("Allow")
+ *                 .actions("sts:AssumeRole")
+ *                 .build())
+ *             .build());
+ * 
+ *         var eventBusInvokeKinesisRole = new Role("eventBusInvokeKinesisRole", RoleArgs.builder()
+ *             .name("event-bus-invoke-kinesis")
+ *             .assumeRolePolicy(eventBusInvokeKinesisTrust.json())
+ *             .build());
+ * 
+ *         var example = new EventTarget("example", EventTargetArgs.builder()
+ *             .targetId("example-target")
+ *             .rule(exampleEventRule.name())
+ *             .arn(exampleStream.arn())
+ *             .roleArn(eventBusInvokeKinesisRole.arn())
+ *             .build());
+ * 
+ *         final var eventBusInvokeKinesis = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .effect("Allow")
+ *                 .actions(                
+ *                     "kinesis:PutRecord",
+ *                     "kinesis:PutRecords")
+ *                 .resources(exampleStream.arn())
+ *                 .build())
+ *             .build());
+ * 
+ *         var eventBusInvokeKinesisRolePolicy = new RolePolicy("eventBusInvokeKinesisRolePolicy", RolePolicyArgs.builder()
+ *             .name("event-bus-invoke-kinesis")
+ *             .role(eventBusInvokeKinesisRole.id())
+ *             .policy(eventBusInvokeKinesis.applyValue(_eventBusInvokeKinesis -> _eventBusInvokeKinesis.json()))
  *             .build());
  * 
  *     }

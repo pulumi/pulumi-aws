@@ -21907,7 +21907,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -22009,7 +22009,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadata?: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata;
         /**
@@ -22247,7 +22247,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -22329,7 +22329,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -22423,7 +22423,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -22505,7 +22505,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -22600,7 +22600,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -22682,7 +22682,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -22764,7 +22764,7 @@ export namespace bedrock {
 
     export interface AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscovery {
         /**
-         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          */
         authorizationServerMetadatas: outputs.bedrock.AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata[];
         /**
@@ -31262,6 +31262,121 @@ export namespace cloudwatchomni {
         create?: string;
     }
 
+    export interface AlertNotificationRule {
+        /**
+         * Destination for the notifications. See below.
+         */
+        target: outputs.cloudwatchomni.AlertNotificationRuleTarget;
+        /**
+         * Alert states that trigger the notifications. See below.
+         */
+        trigger: outputs.cloudwatchomni.AlertNotificationRuleTrigger;
+    }
+
+    export interface AlertNotificationRuleTarget {
+        /**
+         * ARN of the notification target. For `sns`, the ARN of an SNS topic. For `slack` and `pagerduty`, the ARN of a CloudWatch Omni integration.
+         */
+        arn: string;
+        /**
+         * Map of additional target-specific metadata. Must contain at least one entry if set.
+         */
+        metadata?: {[key: string]: string};
+        /**
+         * Type of the notification target. Valid values: `sns`, `slack`, `pagerduty`.
+         */
+        type: string;
+    }
+
+    export interface AlertNotificationRuleTrigger {
+        /**
+         * Set of alert states that trigger the notifications. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`. Omit to trigger on any state.
+         */
+        stateValues?: string[];
+    }
+
+    export interface AlertRule {
+        /**
+         * Rule that evaluates a telemetry query. See below.
+         */
+        telemetryRule: outputs.cloudwatchomni.AlertRuleTelemetryRule;
+    }
+
+    export interface AlertRuleTelemetryRule {
+        /**
+         * Condition that determines when the alert fires. See below.
+         */
+        condition: outputs.cloudwatchomni.AlertRuleTelemetryRuleCondition;
+        /**
+         * Evaluation cadence and durations. See below.
+         */
+        evaluation: outputs.cloudwatchomni.AlertRuleTelemetryRuleEvaluation;
+        /**
+         * How the alert behaves when the query returns no data. See below.
+         */
+        noData: outputs.cloudwatchomni.AlertRuleTelemetryRuleNoData;
+        /**
+         * Query to evaluate. See below.
+         */
+        query: outputs.cloudwatchomni.AlertRuleTelemetryRuleQuery;
+    }
+
+    export interface AlertRuleTelemetryRuleCondition {
+        /**
+         * Comparison operator applied to the thresholds. Valid values: `GT`, `LT`, `GTE`, `LTE`.
+         */
+        comparator: string;
+        /**
+         * Value at which the alert enters the `CRITICAL` state.
+         */
+        criticalThreshold?: number;
+        /**
+         * Field of the query results that the thresholds are compared with.
+         */
+        thresholdField?: string;
+        /**
+         * How the thresholds are applied to query results. Valid values: `COUNT_OF_RESULTS`, `FIELD_VALUE`.
+         */
+        thresholdMode: string;
+        /**
+         * Value at which the alert enters the `WARNING` state.
+         */
+        warningThreshold?: number;
+    }
+
+    export interface AlertRuleTelemetryRuleEvaluation {
+        /**
+         * Interval between evaluations, in seconds. Valid values: `30`, `60`, `120`, `300`, `600`, `900`, `1800`, `3600`.
+         */
+        intervalSeconds: number;
+        /**
+         * How long a breach must last before the alert fires, in seconds. Must be a multiple of `intervalSeconds`.
+         */
+        pendingDurationSeconds: number;
+        /**
+         * How long a recovery must last before the alert clears, in seconds. Must be a multiple of `intervalSeconds`.
+         */
+        recoveryDurationSeconds: number;
+    }
+
+    export interface AlertRuleTelemetryRuleNoData {
+        /**
+         * State to report when an evaluation returns no data. Valid values: `OK`, `WARNING`, `CRITICAL`, `NODATA`.
+         */
+        treatAs: string;
+    }
+
+    export interface AlertRuleTelemetryRuleQuery {
+        /**
+         * Query expression.
+         */
+        expression: string;
+        /**
+         * Query language of the expression. Valid values: `SQL`, `PROMQL`.
+         */
+        language: string;
+    }
+
     export interface DomainIdentityProviderConfiguration {
         /**
          * IAM Identity Center configuration. See below.
@@ -31274,6 +31389,32 @@ export namespace cloudwatchomni {
          * ARN of the IAM Identity Center instance.
          */
         identityCenterInstanceArn: string;
+    }
+
+    export interface OrganizationAccessGrantPrincipal {
+        /**
+         * Attribute condition for attribute-based access. When set, the grant targets any principal matching all conditions. Supported only when `principalType` is `IDC_USER`. Up to 10 blocks. See below.
+         */
+        principalAttributes?: outputs.cloudwatchomni.OrganizationAccessGrantPrincipalPrincipalAttribute[];
+        /**
+         * ID of the principal, such as an IAM role ARN or an Identity Center user or group ID. Must be 1-2048 characters and start with a letter or number.
+         */
+        principalId?: string;
+        /**
+         * Type of principal. Valid values are `IDC_USER`, `IDC_GROUP`, `IAM_USER`, `IAM_ROLE` and `IAM_ROOT`.
+         */
+        principalType: string;
+    }
+
+    export interface OrganizationAccessGrantPrincipalPrincipalAttribute {
+        /**
+         * Identity Center user attribute to match, for example `userName` or `enterprise.department`. Must be 1-128 characters. Each key may appear only once per grant.
+         */
+        key: string;
+        /**
+         * Attribute value. Must be 1-512 characters.
+         */
+        value: string;
     }
 
     export interface OrganizationDomainIdentityProviderConfiguration {
@@ -40866,6 +41007,17 @@ export namespace devopsagent {
         zipFile: string;
     }
 
+    export interface AssetFileContent {
+        /**
+         * Base64-encoded binary file content. Use `filebase64()` to load a local file.
+         */
+        bytes?: string;
+        /**
+         * Text file content.
+         */
+        text?: string;
+    }
+
 }
 
 export namespace devopsguru {
@@ -44013,6 +44165,12 @@ export namespace ec2 {
         toPort: number;
     }
 
+    export interface DefaultVpcNetworkFirewallAssociation {
+        firewallArn: string;
+        firewallMode: string;
+        firewallOnboardingStatus: string;
+    }
+
     export interface EipDomainNameTimeouts {
         /**
          * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -46670,6 +46828,17 @@ export namespace ec2 {
         values: string[];
     }
 
+    export interface GetRouteIgwFirewall {
+        /**
+         * ARN of the firewall.
+         */
+        firewallArn: string;
+        /**
+         * Status of the firewall: `active`, `pending` or `disabling`.
+         */
+        status: string;
+    }
+
     export interface GetRouteTableAssociation {
         /**
          * ID of an Internet Gateway or Virtual Private Gateway which is connected to the Route Table (not exported if not passed as a parameter).
@@ -47221,6 +47390,21 @@ export namespace ec2 {
          * Current state of the desired VPC. Can be either `"pending"` or `"available"`.
          */
         state: string;
+    }
+
+    export interface GetVpcNetworkFirewallAssociation {
+        /**
+         * ARN of the firewall.
+         */
+        firewallArn: string;
+        /**
+         * Mode of the firewall: `enforce` or `monitor`.
+         */
+        firewallMode: string;
+        /**
+         * Status of the firewall for the VPC: `active`, `pending` or `disabling`.
+         */
+        firewallOnboardingStatus: string;
     }
 
     export interface GetVpcPeeringConnectionCidrBlockSet {
@@ -49945,6 +50129,17 @@ export namespace ec2 {
         allowRemoteVpcDnsResolution?: boolean;
     }
 
+    export interface RouteIgwFirewall {
+        /**
+         * ARN of the firewall.
+         */
+        firewallArn: string;
+        /**
+         * Status of the firewall: `active`, `pending` or `disabling`.
+         */
+        status: string;
+    }
+
     export interface RouteTableRoute {
         /**
          * Identifier of a carrier gateway. This attribute can only be used when the VPC contains a subnet which is associated with a Wavelength Zone.
@@ -51151,6 +51346,21 @@ export namespace ec2 {
          * AWS Organizations entity path. Build the path for the OU(s) using AWS Organizations IDs separated by a `/`. Include all child OUs by ending the path with `/*`.
          */
         organizationsEntityPath: string;
+    }
+
+    export interface VpcNetworkFirewallAssociation {
+        /**
+         * ARN of the firewall.
+         */
+        firewallArn: string;
+        /**
+         * Mode of the firewall. `enforce` applies the firewall policy to traffic. `monitor` logs traffic that the policy would act on but doesn't block it.
+         */
+        firewallMode: string;
+        /**
+         * Status of the firewall for the VPC. `active` means the firewall inspects traffic for the VPC, `pending` means AWS is still setting it up, and `disabling` means AWS is removing it.
+         */
+        firewallOnboardingStatus: string;
     }
 
     export interface VpcPeeringConnectionAccepter {
@@ -60432,9 +60642,49 @@ export namespace fsx {
         type: string;
     }
 
+    export interface S3AccessPointAttachmentOntapConfiguration {
+        /**
+         * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+         */
+        fileSystemIdentity: outputs.fsx.S3AccessPointAttachmentOntapConfigurationFileSystemIdentity;
+        /**
+         * ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+         */
+        volumeId: string;
+    }
+
+    export interface S3AccessPointAttachmentOntapConfigurationFileSystemIdentity {
+        /**
+         * FSx for OpenZFS user identity type. Valid values: `POSIX`.
+         */
+        type: string;
+        /**
+         * UNIX user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+         */
+        unixUser?: outputs.fsx.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser;
+        /**
+         * Windows user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+         */
+        windowsUser?: outputs.fsx.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser;
+    }
+
+    export interface S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser {
+        /**
+         * Name of the UNIX user. Up to 256 characters.
+         */
+        name: string;
+    }
+
+    export interface S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser {
+        /**
+         * Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+         */
+        name: string;
+    }
+
     export interface S3AccessPointAttachmentOpenzfsConfiguration {
         /**
-         * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+         * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
          */
         fileSystemIdentity: outputs.fsx.S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity;
         /**
@@ -60460,7 +60710,7 @@ export namespace fsx {
          */
         gid: number;
         /**
-         * List of secondary GIDs for the file system user..
+         * List of secondary GIDs for the file system user.
          */
         secondaryGids?: number[];
         /**
@@ -72399,6 +72649,13 @@ export namespace lambda {
         uri: string;
     }
 
+    export interface FunctionAcceleratorConfig {
+        /**
+         * Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+         */
+        acceleratorMemorySize: number;
+    }
+
     export interface FunctionCapacityProviderConfig {
         /**
          * Configuration block for Lambda Managed Instances Capacity Provider. See below.
@@ -72638,6 +72895,13 @@ export namespace lambda {
          * Code signing configuration policy for deployment validation failure. Valid values: `Warn`, `Enforce`.
          */
         untrustedArtifactOnDeployment: string;
+    }
+
+    export interface GetFunctionAcceleratorConfig {
+        /**
+         * Minimum accelerator (GPU) memory per execution environment, in GiB.
+         */
+        acceleratorMemorySize: number;
     }
 
     export interface GetFunctionCapacityProviderConfig {
@@ -95440,6 +95704,13 @@ export namespace networkfirewall {
         transitGatewayAttachmentStatus: string;
     }
 
+    export interface GetFirewallIgwFirewallConfiguration {
+        /**
+         * How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
+         */
+        enforcementMode: string;
+    }
+
     export interface GetFirewallPolicyFirewallPolicy {
         enableTlsSessionHolding: boolean;
         policyVariables: outputs.networkfirewall.GetFirewallPolicyFirewallPolicyPolicyVariable[];
@@ -96907,7 +97178,11 @@ export namespace networksecuritymanager {
 
     export interface PolicyConfiguration {
         /**
-         * Whether to automatically remediate noncompliant resources.
+         * Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+         */
+        igwFirewallConfig?: outputs.networksecuritymanager.PolicyConfigurationIgwFirewallConfig;
+        /**
+         * Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
          */
         remediationEnabled: boolean;
         /**
@@ -96918,6 +97193,28 @@ export namespace networksecuritymanager {
          * AWS WAF-specific settings. Required for `WAF` policies. See `wafConfig` below.
          */
         wafConfig?: outputs.networksecuritymanager.PolicyConfigurationWafConfig;
+    }
+
+    export interface PolicyConfigurationIgwFirewallConfig {
+        /**
+         * Default internet connectivity for subnets in scope, unless a `subnetConnectivityOverride` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+         */
+        defaultSubnetConnectivity: string;
+        /**
+         * Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnetConnectivityOverride` below.
+         */
+        subnetConnectivityOverrides?: outputs.networksecuritymanager.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride[];
+    }
+
+    export interface PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverride {
+        /**
+         * Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+         */
+        connectivityType: string;
+        /**
+         * List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specializedScopeType` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+         */
+        scopeArns: string[];
     }
 
     export interface PolicyConfigurationWafConfig {
@@ -97004,7 +97301,7 @@ export namespace networksecuritymanager {
          */
         includeAll?: boolean;
         /**
-         * Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+         * Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
          */
         resourceType: string;
     }
@@ -108935,15 +109232,34 @@ export namespace s3 {
 
     export interface BucketObjectLockConfigurationRuleDefaultRetention {
         /**
-         * Number of days that you want to specify for the default retention period.
+         * Number of days that you want to specify for the default retention period. Conflicts with `years`.
          */
         days?: number;
+        /**
+         * Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+         */
+        defaultEventHold?: outputs.s3.BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold;
         /**
          * Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
          */
         mode?: string;
         /**
-         * Number of years that you want to specify for the default retention period.
+         * Number of years that you want to specify for the default retention period. Conflicts with `days`.
+         *
+         * > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
+         */
+        years?: number;
+    }
+
+    export interface BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold {
+        /**
+         * Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+         */
+        days?: number;
+        /**
+         * Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+         *
+         * > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
          */
         years?: number;
     }
@@ -108957,15 +109273,34 @@ export namespace s3 {
 
     export interface BucketObjectLockConfigurationV2RuleDefaultRetention {
         /**
-         * Number of days that you want to specify for the default retention period.
+         * Number of days that you want to specify for the default retention period. Conflicts with `years`.
          */
         days?: number;
+        /**
+         * Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+         */
+        defaultEventHold?: outputs.s3.BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold;
         /**
          * Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
          */
         mode?: string;
         /**
-         * Number of years that you want to specify for the default retention period.
+         * Number of years that you want to specify for the default retention period. Conflicts with `days`.
+         *
+         * > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
+         */
+        years?: number;
+    }
+
+    export interface BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold {
+        /**
+         * Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+         */
+        days?: number;
+        /**
+         * Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+         *
+         * > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
          */
         years?: number;
     }
@@ -126149,57 +126484,41 @@ export namespace vpn {
 export namespace waf {
     export interface ByteMatchSetByteMatchTuple {
         /**
-         * The part of a web request that you want to search, such as a specified header or a query string.
+         * Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.waf.ByteMatchSetByteMatchTupleFieldToMatch;
         /**
-         * Within the portion of a web request that you want to search
-         * (for example, in the query string, if any), specify where you want to search.
-         * e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint)
-         * for all supported values.
+         * Within the portion of a web request to search (for example, in the query string, if any), where to search. e.g., `CONTAINS`, `CONTAINS_WORD` or `EXACTLY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-PositionalConstraint) for all supported values.
          */
         positionalConstraint: string;
         /**
-         * The value that you want to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html)
-         * for all supported values.
+         * Value to search for within the field specified by `fieldToMatch`, e.g., `badrefer1`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_waf_ByteMatchTuple.html) for all supported values.
          */
         targetString?: string;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: string;
     }
 
     export interface ByteMatchSetByteMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: string;
     }
 
     export interface GeoMatchSetGeoMatchConstraint {
         /**
-         * The type of geographical area you want AWS WAF to search for. Currently Country is the only valid value.
+         * Type of geographical area for AWS WAF to search for. Currently `Country` is the only valid value.
          */
         type: string;
         /**
-         * The country that you want AWS WAF to search for.
-         * This is the two-letter country code, e.g., `US`, `CA`, `RU`, `CN`, etc.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_GeoMatchConstraint.html) for all supported values.
+         * Country for AWS WAF to search for. This is the two-letter country code, e.g., `US`, `CA`, `RU`, `CN`, etc. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_GeoMatchConstraint.html) for all supported values.
          */
         value: string;
     }
@@ -126210,96 +126529,89 @@ export namespace waf {
          */
         type: string;
         /**
-         * An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+         * IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
          */
         value: string;
     }
 
     export interface RateBasedRulePredicate {
         /**
-         * A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+         * Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
          */
         dataId: string;
         /**
-         * Set this to `false` if you want to allow, block, or count requests
-         * based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-         * For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-         * If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+         * Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
          */
         negated: boolean;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: string;
     }
 
     export interface RegexMatchSetRegexMatchTuple {
         /**
-         * The part of a web request that you want to search, such as a specified header or a query string.
+         * Part of a web request to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.waf.RegexMatchSetRegexMatchTupleFieldToMatch;
         /**
-         * The ID of a Regex Pattern Set.
+         * ID of a Regex Pattern Set.
          */
         regexPatternSetId: string;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: string;
     }
 
     export interface RegexMatchSetRegexMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: string;
     }
 
     export interface RuleGroupActivatedRule {
         /**
-         * Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+         * Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
          */
         action: outputs.waf.RuleGroupActivatedRuleAction;
         /**
-         * Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: number;
         /**
-         * The ID of a rule
+         * ID of a rule.
          */
         ruleId: string;
+        /**
+         * Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+         */
         type?: string;
     }
 
     export interface RuleGroupActivatedRuleAction {
+        /**
+         * e.g., `BLOCK`, `ALLOW`, or `COUNT`.
+         */
         type: string;
     }
 
     export interface RulePredicate {
         /**
-         * A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+         * Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
          */
         dataId: string;
         /**
-         * Set this to `false` if you want to allow, block, or count requests
-         * based on the settings in the specified waf_byte_match_set, waf_ipset, aws_waf_size_constraint_set, aws.waf.SqlInjectionMatchSet or aws_waf_xss_match_set.
-         * For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-         * If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses except `192.0.2.44`.
+         * Set this to `false` if you want to allow, block, or count requests based on the settings in the specified waf_byte_match_set, waf_ipset, aws_waf_size_constraint_set, aws.waf.SqlInjectionMatchSet or aws_waf_xss_match_set. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses except `192.0.2.44`.
          */
         negated: boolean;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: string;
     }
@@ -126310,7 +126622,7 @@ export namespace waf {
          */
         comparisonOperator: string;
         /**
-         * Parameter that specifies where in a web request to look for the size constraint.
+         * Parameter that specifies where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.waf.SizeConstraintSetSizeConstraintFieldToMatch;
         /**
@@ -126318,8 +126630,7 @@ export namespace waf {
          */
         size: number;
         /**
-         * Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation).
-         * **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
+         * Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation). **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
          */
         textTransformation: string;
     }
@@ -126337,56 +126648,47 @@ export namespace waf {
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTuple {
         /**
-         * Specifies where in a web request to look for snippets of malicious SQL code.
+         * Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.waf.SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SqlInjectionMatchTuple.html#WAF-Type-SqlInjectionMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SqlInjectionMatchTuple.html#WAF-Type-SqlInjectionMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: string;
     }
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: string;
     }
 
     export interface WebAclDefaultAction {
         /**
-         * Specifies how you want AWS WAF to respond to requests that don't match the criteria in any of the `rules`.
-         * e.g., `ALLOW` or `BLOCK`
+         * How AWS WAF responds to requests that don't match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
          */
         type: string;
     }
 
     export interface WebAclLoggingConfiguration {
         /**
-         * ARN of Kinesis Firehose Delivery Stream
+         * ARN of Kinesis Firehose Delivery Stream.
          */
         logDestination: string;
         /**
-         * Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+         * Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
          */
         redactedFields?: outputs.waf.WebAclLoggingConfigurationRedactedFields;
     }
 
     export interface WebAclLoggingConfigurationRedactedFields {
         /**
-         * Set of configuration blocks for fields to redact. Detailed below.
+         * Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
          */
         fieldToMatches: outputs.waf.WebAclLoggingConfigurationRedactedFieldsFieldToMatch[];
     }
@@ -126397,23 +126699,22 @@ export namespace waf {
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * Part of the web request that you want AWS WAF to search for a specified string. E.g., `HEADER` or `METHOD`.
          */
         type: string;
     }
 
     export interface WebAclRule {
         /**
-         * The action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`.
+         * Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` Block below for details.
          */
         action?: outputs.waf.WebAclRuleAction;
         /**
-         * Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`.
+         * Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `overrideAction` Block below for details.
          */
         overrideAction?: outputs.waf.WebAclRuleOverrideAction;
         /**
-         * Specifies the order in which the rules in a WebACL are evaluated.
-         * Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: number;
         /**
@@ -126421,51 +126722,43 @@ export namespace waf {
          */
         ruleId: string;
         /**
-         * The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+         * Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is `REGULAR`. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
          */
         type?: string;
     }
 
     export interface WebAclRuleAction {
         /**
-         * valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+         * valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
          */
         type: string;
     }
 
     export interface WebAclRuleOverrideAction {
         /**
-         * valid values are: `NONE` or `COUNT`
+         * valid values are: `NONE` or `COUNT`.
          */
         type: string;
     }
 
     export interface XssMatchSetXssMatchTuple {
         /**
-         * Specifies where in a web request to look for cross-site scripting attacks.
+         * Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.waf.XssMatchSetXssMatchTupleFieldToMatch;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `targetString` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_XssMatchTuple.html#WAF-Type-XssMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: string;
     }
 
     export interface XssMatchSetXssMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: string;
     }
@@ -126475,7 +126768,7 @@ export namespace waf {
 export namespace wafregional {
     export interface ByteMatchSetByteMatchTuple {
         /**
-         * Settings for the ByteMatchTuple. FieldToMatch documented below.
+         * Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.wafregional.ByteMatchSetByteMatchTupleFieldToMatch;
         /**
@@ -126483,13 +126776,11 @@ export namespace wafregional {
          */
         positionalConstraint: string;
         /**
-         * The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+         * Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
          */
         targetString?: string;
         /**
-         * The formatting way for web request.
-         *
-         * FieldToMatch(field_to_match) support following:
+         * Formatting way for web request.
          */
         textTransformation: string;
     }
@@ -126500,7 +126791,7 @@ export namespace wafregional {
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
+         * Part of the web request that you want AWS WAF to search for a specified string.
          */
         type: string;
     }
@@ -126518,89 +126809,85 @@ export namespace wafregional {
 
     export interface IpSetIpSetDescriptor {
         /**
-         * The string like IPV4 or IPV6.
+         * Type of the IP address, either `IPV4` or `IPV6`.
          */
         type: string;
         /**
-         * The CIDR notation.
+         * CIDR notation of the IP address range from which web requests originate.
          */
         value: string;
     }
 
     export interface RateBasedRulePredicate {
         /**
-         * A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+         * Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
          */
         dataId: string;
         /**
-         * Set this to `false` if you want to allow, block, or count requests
-         * based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-         * For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-         * If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+         * Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
          */
         negated: boolean;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: string;
     }
 
     export interface RegexMatchSetRegexMatchTuple {
         /**
-         * The part of a web request that you want to search, such as a specified header or a query string.
+         * Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.wafregional.RegexMatchSetRegexMatchTupleFieldToMatch;
         /**
-         * The ID of a Regex Pattern Set.
+         * ID of a Regex Pattern Set.
          */
         regexPatternSetId: string;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: string;
     }
 
     export interface RegexMatchSetRegexMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: string;
     }
 
     export interface RuleGroupActivatedRule {
         /**
-         * Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+         * Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
          */
         action: outputs.wafregional.RuleGroupActivatedRuleAction;
         /**
-         * Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: number;
         /**
-         * The ID of a rule
+         * ID of a rule.
          */
         ruleId: string;
+        /**
+         * Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+         */
         type?: string;
     }
 
     export interface RuleGroupActivatedRuleAction {
+        /**
+         * Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+         */
         type: string;
     }
 
     export interface RulePredicate {
         /**
-         * The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+         * Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
          */
         dataId: string;
         /**
@@ -126608,104 +126895,84 @@ export namespace wafregional {
          */
         negated: boolean;
         /**
-         * The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+         * Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
          */
         type: string;
     }
 
     export interface SizeConstraintSetSizeConstraint {
         /**
-         * The type of comparison you want to perform.
-         * e.g., `EQ`, `NE`, `LT`, `GT`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+         * Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
          */
         comparisonOperator: string;
         /**
-         * Specifies where in a web request to look for the size constraint.
+         * Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.wafregional.SizeConstraintSetSizeConstraintFieldToMatch;
         /**
-         * The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-         * Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+         * Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
          */
         size: number;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-         * for all supported values.
-         * **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
          */
         textTransformation: string;
     }
 
     export interface SizeConstraintSetSizeConstraintFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          */
         type: string;
     }
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTuple {
         /**
-         * Specifies where in a web request to look for snippets of malicious SQL code.
+         * Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.wafregional.SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch;
         /**
-         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-         * for all supported values.
+         * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
          */
         textTransformation: string;
     }
 
     export interface SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch {
         /**
-         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-         * for all supported values.
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
          */
         type: string;
     }
 
     export interface WebAclDefaultAction {
         /**
-         * Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+         * How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
          */
         type: string;
     }
 
     export interface WebAclLoggingConfiguration {
         /**
-         * ARN of Kinesis Firehose Delivery Stream
+         * ARN of Kinesis Firehose Delivery Stream.
          */
         logDestination: string;
         /**
-         * Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+         * Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
          */
         redactedFields?: outputs.wafregional.WebAclLoggingConfigurationRedactedFields;
     }
 
     export interface WebAclLoggingConfigurationRedactedFields {
         /**
-         * Set of configuration blocks for fields to redact. Detailed below.
+         * Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
          */
         fieldToMatches: outputs.wafregional.WebAclLoggingConfigurationRedactedFieldsFieldToMatch[];
     }
@@ -126716,23 +126983,22 @@ export namespace wafregional {
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
          */
         type: string;
     }
 
     export interface WebAclRule {
         /**
-         * Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Not used if `type` is `GROUP`. Detailed below.
+         * Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
          */
         action?: outputs.wafregional.WebAclRuleAction;
         /**
-         * Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Only used if `type` is `GROUP`. Detailed below.
+         * Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
          */
         overrideAction?: outputs.wafregional.WebAclRuleOverrideAction;
         /**
-         * Specifies the order in which the rules in a WebACL are evaluated.
-         * Rules with a lower value are evaluated before rules with a higher value.
+         * Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
          */
         priority: number;
         /**
@@ -126740,25 +127006,28 @@ export namespace wafregional {
          */
         ruleId: string;
         /**
-         * The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+         * Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
          */
         type?: string;
     }
 
     export interface WebAclRuleAction {
         /**
-         * Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+         * How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
          */
         type: string;
     }
 
     export interface WebAclRuleOverrideAction {
+        /**
+         * How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+         */
         type: string;
     }
 
     export interface XssMatchSetXssMatchTuple {
         /**
-         * Specifies where in a web request to look for cross-site scripting attacks.
+         * Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
          */
         fieldToMatch: outputs.wafregional.XssMatchSetXssMatchTupleFieldToMatch;
         /**
@@ -126773,7 +127042,7 @@ export namespace wafregional {
          */
         data?: string;
         /**
-         * The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
          */
         type: string;
     }
@@ -126964,14 +127233,14 @@ export namespace wafv2 {
 
     export interface GetRegexPatternSetRegularExpression {
         /**
-         * (Required) String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+         * String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
          */
         regexString: string;
     }
 
     export interface RegexPatternSetRegularExpression {
         /**
-         * The string representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+         * String representing the regular expression. See the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
          */
         regexString: string;
     }
@@ -131029,7 +131298,7 @@ export namespace wafv2 {
          */
         defaultBehavior: string;
         /**
-         * Filter(s) that you want to apply to the logs. See Filter below for more details.
+         * Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
          */
         filters: outputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilter[];
     }
@@ -131040,7 +131309,7 @@ export namespace wafv2 {
          */
         behavior: string;
         /**
-         * Match condition(s) for the filter. See Condition below for more details.
+         * Match condition(s) for the filter. See `condition` Block below for more details.
          */
         conditions: outputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilterCondition[];
         /**
@@ -131051,11 +131320,11 @@ export namespace wafv2 {
 
     export interface WebAclLoggingConfigurationLoggingFilterFilterCondition {
         /**
-         * Configuration for a single action condition. See Action Condition below for more details.
+         * Configuration for a single action condition. See `actionCondition` Block below for more details.
          */
         actionCondition?: outputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilterConditionActionCondition;
         /**
-         * Condition for a single label name. See Label Name Condition below for more details.
+         * Condition for a single label name. See `labelNameCondition` Block below for more details.
          */
         labelNameCondition?: outputs.wafv2.WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameCondition;
     }
@@ -131084,7 +131353,7 @@ export namespace wafv2 {
          */
         queryString?: outputs.wafv2.WebAclLoggingConfigurationRedactedFieldQueryString;
         /**
-         * "singleHeader" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+         * "singleHeader" refers to the redaction of a single header. For more information, please see the details below under `singleHeader` Block.
          */
         singleHeader?: outputs.wafv2.WebAclLoggingConfigurationRedactedFieldSingleHeader;
         /**
@@ -131432,7 +131701,7 @@ export namespace wafv2 {
          */
         registrationPagePath: string;
         /**
-         * Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+         * Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
          */
         requestInspection?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection;
         /**
@@ -131450,21 +131719,15 @@ export namespace wafv2 {
          * Name of the field in the request payload that contains your customer's email. See below.
          */
         emailField?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField;
-        /**
-         * Details about your login page password field. See below.
-         */
         passwordField?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField;
         /**
-         * Payload type for your login endpoint, either JSON or form encoded.
+         * Payload type for inspection, either JSON or FORM_ENCODED.
          */
         payloadType: string;
         /**
          * Names of the fields in the request payload that contain your customer's primary phone number. See below.
          */
         phoneNumberFields?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields;
-        /**
-         * Details about your login page username field. See below.
-         */
         usernameField?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField;
     }
 
@@ -131550,7 +131813,7 @@ export namespace wafv2 {
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson {
         /**
-         * Strings that indicate a failed login or account creation attempt
+         * Values in the response's JSON that indicate a failed login attempt.
          */
         failureValues: string[];
         /**
@@ -131558,7 +131821,7 @@ export namespace wafv2 {
          */
         identifier: string;
         /**
-         * Strings that indicate a successful login or account creation attempt
+         * Values in the response's JSON that indicate a successful login attempt.
          */
         successValues: string[];
     }
@@ -131634,17 +131897,11 @@ export namespace wafv2 {
     }
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection {
-        /**
-         * Details about your login page password field. See below.
-         */
         passwordField?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField;
         /**
-         * Payload type for your login endpoint, either JSON or form encoded.
+         * Payload type for inspection, either JSON or FORM_ENCODED.
          */
         payloadType: string;
-        /**
-         * Details about your login page username field. See below.
-         */
         usernameField?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField;
     }
 
@@ -131709,7 +131966,7 @@ export namespace wafv2 {
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionJson {
         /**
-         * Strings that indicate a failed login or account creation attempt
+         * Values in the response's JSON that indicate a failed login attempt.
          */
         failureValues: string[];
         /**
@@ -131717,7 +131974,7 @@ export namespace wafv2 {
          */
         identifier: string;
         /**
-         * Strings that indicate a successful login or account creation attempt
+         * Values in the response's JSON that indicate a successful login attempt.
          */
         successValues: string[];
     }
@@ -131862,9 +132119,6 @@ export namespace wafv2 {
     }
 
     export interface WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge {
-        /**
-         * Custom handling for challenge requests. See below.
-         */
         customRequestHandling?: outputs.wafv2.WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling;
     }
 
@@ -132040,9 +132294,6 @@ export namespace wafv2 {
     }
 
     export interface WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallenge {
-        /**
-         * Custom handling for challenge requests. See below.
-         */
         customRequestHandling?: outputs.wafv2.WebAclRuleGroupAssociationRuleGroupReferenceRuleActionOverrideActionToUseChallengeCustomRequestHandling;
     }
 
@@ -134500,7 +134751,7 @@ export namespace wafv2 {
 
     export interface WebAclRuleStatementRateBasedStatement {
         /**
-         * Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+         * Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
          */
         aggregateKeyType: string;
         /**
@@ -137737,7 +137988,7 @@ export namespace workspaces {
 
     export interface DirectorySamlProperties {
         /**
-         * The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+         * Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
          */
         relayStateParameterName?: string;
         /**
@@ -137745,7 +137996,7 @@ export namespace workspaces {
          */
         status?: string;
         /**
-         * The SAML 2.0 identity provider (IdP) user access URL.
+         * SAML 2.0 identity provider (IdP) user access URL.
          */
         userAccessUrl?: string;
     }
@@ -137779,35 +138030,35 @@ export namespace workspaces {
          */
         accessEndpointConfig?: outputs.workspaces.DirectoryWorkspaceAccessPropertiesAccessEndpointConfig;
         /**
-         * Indicates whether users can use Android devices to access their WorkSpaces.
+         * Whether users can use Android devices to access their WorkSpaces.
          */
         deviceTypeAndroid?: string;
         /**
-         * Indicates whether users can use Chromebooks to access their WorkSpaces.
+         * Whether users can use Chromebooks to access their WorkSpaces.
          */
         deviceTypeChromeos?: string;
         /**
-         * Indicates whether users can use iOS devices to access their WorkSpaces.
+         * Whether users can use iOS devices to access their WorkSpaces.
          */
         deviceTypeIos?: string;
         /**
-         * Indicates whether users can use Linux clients to access their WorkSpaces.
+         * Whether users can use Linux clients to access their WorkSpaces.
          */
         deviceTypeLinux?: string;
         /**
-         * Indicates whether users can use macOS clients to access their WorkSpaces.
+         * Whether users can use macOS clients to access their WorkSpaces.
          */
         deviceTypeOsx?: string;
         /**
-         * Indicates whether users can access their WorkSpaces through a web browser.
+         * Whether users can access their WorkSpaces through a web browser.
          */
         deviceTypeWeb?: string;
         /**
-         * Indicates whether users can use Windows clients to access their WorkSpaces.
+         * Whether users can use Windows clients to access their WorkSpaces.
          */
         deviceTypeWindows?: string;
         /**
-         * Indicates whether users can use zero client devices to access their WorkSpaces.
+         * Whether users can use zero client devices to access their WorkSpaces.
          */
         deviceTypeZeroclient?: string;
     }
@@ -137836,23 +138087,23 @@ export namespace workspaces {
 
     export interface DirectoryWorkspaceCreationProperties {
         /**
-         * The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+         * Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
          */
         customSecurityGroupId?: string;
         /**
-         * The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+         * Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
          */
         defaultOu?: string;
         /**
-         * Indicates whether internet access is enabled for your WorkSpaces.
+         * Whether internet access is enabled for your WorkSpaces.
          */
         enableInternetAccess?: boolean;
         /**
-         * Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          */
         enableMaintenanceMode?: boolean;
         /**
-         * Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+         * Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
          */
         userEnabledAsLocalAdministrator?: boolean;
     }
@@ -137890,13 +138141,28 @@ export namespace workspaces {
     }
 
     export interface GetDirectoryCertificateBasedAuthProperty {
+        /**
+         * ARN of the certificate manager private certificate authority (ACM-PCA) that is used for certificate-based authentication.
+         */
         certificateAuthorityArn: string;
+        /**
+         * Status of SAML 2.0 authentication.
+         */
         status: string;
     }
 
     export interface GetDirectorySamlProperty {
+        /**
+         * Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
+         */
         relayStateParameterName: string;
+        /**
+         * Status of SAML 2.0 authentication.
+         */
         status: string;
+        /**
+         * SAML 2.0 identity provider (IdP) user access URL.
+         */
         userAccessUrl: string;
     }
 
@@ -137929,35 +138195,35 @@ export namespace workspaces {
          */
         accessEndpointConfigs: outputs.workspaces.GetDirectoryWorkspaceAccessPropertyAccessEndpointConfig[];
         /**
-         * (Optional) Indicates whether users can use Android devices to access their WorkSpaces.
+         * Whether users can use Android devices to access their WorkSpaces.
          */
         deviceTypeAndroid: string;
         /**
-         * (Optional) Indicates whether users can use Chromebooks to access their WorkSpaces.
+         * Whether users can use Chromebooks to access their WorkSpaces.
          */
         deviceTypeChromeos: string;
         /**
-         * (Optional) Indicates whether users can use iOS devices to access their WorkSpaces.
+         * Whether users can use iOS devices to access their WorkSpaces.
          */
         deviceTypeIos: string;
         /**
-         * (Optional) Indicates whether users can use Linux clients to access their WorkSpaces.
+         * Whether users can use Linux clients to access their WorkSpaces.
          */
         deviceTypeLinux: string;
         /**
-         * (Optional) Indicates whether users can use macOS clients to access their WorkSpaces.
+         * Whether users can use macOS clients to access their WorkSpaces.
          */
         deviceTypeOsx: string;
         /**
-         * (Optional) Indicates whether users can access their WorkSpaces through a web browser.
+         * Whether users can access their WorkSpaces through a web browser.
          */
         deviceTypeWeb: string;
         /**
-         * (Optional) Indicates whether users can use Windows clients to access their WorkSpaces.
+         * Whether users can use Windows clients to access their WorkSpaces.
          */
         deviceTypeWindows: string;
         /**
-         * (Optional) Indicates whether users can use zero client devices to access their WorkSpaces.
+         * Whether users can use zero client devices to access their WorkSpaces.
          */
         deviceTypeZeroclient: string;
     }
@@ -137986,23 +138252,23 @@ export namespace workspaces {
 
     export interface GetDirectoryWorkspaceCreationProperty {
         /**
-         * The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+         * Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
          */
         customSecurityGroupId: string;
         /**
-         * The default organizational unit (OU) for your WorkSpace directories.
+         * Default organizational unit (OU) for your WorkSpace directories.
          */
         defaultOu: string;
         /**
-         * Indicates whether internet access is enabled for your WorkSpaces.
+         * Whether internet access is enabled for your WorkSpaces.
          */
         enableInternetAccess: boolean;
         /**
-         * Indicates whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
+         * Whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
          */
         enableMaintenanceMode: boolean;
         /**
-         * Indicates whether users are local administrators of their WorkSpaces.
+         * Whether users are local administrators of their WorkSpaces.
          */
         userEnabledAsLocalAdministrator: boolean;
     }
@@ -138032,11 +138298,11 @@ export namespace workspaces {
 
     export interface IpGroupRule {
         /**
-         * The description of the IP group.
+         * Description of the IP rule.
          */
         description?: string;
         /**
-         * The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+         * IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
          */
         source: string;
     }
@@ -138110,23 +138376,23 @@ export namespace workspaces {
 
     export interface WorkspaceWorkspaceProperties {
         /**
-         * The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+         * Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
          */
         computeTypeName?: string;
         /**
-         * The size of the root volume.
+         * Size of the root volume.
          */
         rootVolumeSizeGib?: number;
         /**
-         * The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+         * Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
          */
         runningMode?: string;
         /**
-         * The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+         * Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
          */
         runningModeAutoStopTimeoutInMinutes: number;
         /**
-         * The size of the user storage.
+         * Size of the user storage.
          */
         userVolumeSizeGib?: number;
     }
@@ -138136,87 +138402,87 @@ export namespace workspaces {
 export namespace workspacesweb {
     export interface DataProtectionSettingsInlineRedactionConfiguration {
         /**
-         * The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          */
         globalConfidenceLevel?: number;
         /**
-         * The global enforced URL configuration for the inline redaction configuration.
+         * Global enforced URL configuration for the inline redaction configuration.
          */
         globalEnforcedUrls?: string[];
         /**
-         * The global exempt URL configuration for the inline redaction configuration.
+         * Global exempt URL configuration for the inline redaction configuration.
          */
         globalExemptUrls?: string[];
         /**
-         * The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+         * Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
          */
         inlineRedactionPatterns: outputs.workspacesweb.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern[];
     }
 
     export interface DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern {
         /**
-         * The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+         * Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
          */
         builtInPatternId?: string;
         /**
-         * The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+         * Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
          */
         confidenceLevel?: number;
         /**
-         * The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+         * Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
          */
         customPattern?: outputs.workspacesweb.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern;
         /**
-         * The enforced URL configuration for the inline redaction pattern.
+         * Enforced URL configuration for the inline redaction pattern.
          */
         enforcedUrls?: string[];
         /**
-         * The exempt URL configuration for the inline redaction pattern.
+         * Exempt URL configuration for the inline redaction pattern.
          */
         exemptUrls?: string[];
         /**
-         * The redaction placeholder that will replace the redacted text in session. Detailed below.
+         * Redaction placeholder that will replace the redacted text in session. Detailed below.
          */
         redactionPlaceHolders?: outputs.workspacesweb.DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder[];
     }
 
     export interface DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern {
         /**
-         * The keyword regex for the customer pattern.
+         * Keyword regex for the custom pattern.
          */
         keywordRegex?: string;
         /**
-         * The pattern description for the customer pattern.
+         * Pattern description for the custom pattern.
          */
         patternDescription?: string;
         /**
-         * The pattern name for the custom pattern.
+         * Pattern name for the custom pattern.
          */
         patternName: string;
         /**
-         * The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+         * Pattern regex for the custom pattern. The format must follow JavaScript regex format.
          */
         patternRegex: string;
     }
 
     export interface DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder {
         /**
-         * The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+         * Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
          */
         redactionPlaceHolderText?: string;
         /**
-         * The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+         * Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
          */
         redactionPlaceHolderType: string;
     }
 
     export interface IpAccessSettingsIpRule {
         /**
-         * The description of the IP access settings.
+         * Description of the IP rule.
          */
         description?: string;
         /**
-         * The IP range of the IP rule.
+         * IP range of the IP rule.
          */
         ipRange: string;
     }
@@ -138252,7 +138518,7 @@ export namespace workspacesweb {
 
     export interface SessionLoggerLogConfiguration {
         /**
-         * Configuration block for S3 log delivery. See S3 Configuration below.
+         * Configuration block for S3 log delivery. See `s3` Block below.
          */
         s3?: outputs.workspacesweb.SessionLoggerLogConfigurationS3;
     }
@@ -138309,11 +138575,11 @@ export namespace workspacesweb {
 
     export interface UserSettingsCookieSynchronizationConfiguration {
         /**
-         * List of cookie specifications that are allowed to be synchronized to the remote browser.
+         * List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
          */
         allowlists?: outputs.workspacesweb.UserSettingsCookieSynchronizationConfigurationAllowlist[];
         /**
-         * List of cookie specifications that are blocked from being synchronized to the remote browser.
+         * List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
          */
         blocklists?: outputs.workspacesweb.UserSettingsCookieSynchronizationConfigurationBlocklist[];
     }

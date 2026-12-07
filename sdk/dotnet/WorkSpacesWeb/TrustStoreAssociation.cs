@@ -66,8 +66,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the trust store. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Output("portalArn")]
         public Output<string> PortalArn { get; private set; } = null!;
@@ -80,6 +78,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the trust store to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Output("trustStoreArn")]
         public Output<string> TrustStoreArn { get; private set; } = null!;
@@ -132,8 +132,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the trust store. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Input("portalArn", required: true)]
         public Input<string> PortalArn { get; set; } = null!;
@@ -146,6 +144,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the trust store to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("trustStoreArn", required: true)]
         public Input<string> TrustStoreArn { get; set; } = null!;
@@ -160,8 +160,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the trust store. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Input("portalArn")]
         public Input<string>? PortalArn { get; set; }
@@ -174,6 +172,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the trust store to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("trustStoreArn")]
         public Input<string>? TrustStoreArn { get; set; }

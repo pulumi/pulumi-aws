@@ -13367,6 +13367,58 @@
                 "current": "aws:cloudwatchomni/accessProfile:AccessProfile",
                 "majorVersion": 7
             },
+            "aws_cloudwatchomni_alert": {
+                "current": "aws:cloudwatchomni/alert:Alert",
+                "majorVersion": 7,
+                "fields": {
+                    "notification_rule": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "target": {
+                                    "maxItemsOne": true
+                                },
+                                "trigger": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "state_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "rule": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "telemetry_rule": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "condition": {
+                                                "maxItemsOne": true
+                                            },
+                                            "evaluation": {
+                                                "maxItemsOne": true
+                                            },
+                                            "no_data": {
+                                                "maxItemsOne": true
+                                            },
+                                            "query": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "aws_cloudwatchomni_dashboard": {
                 "current": "aws:cloudwatchomni/dashboard:Dashboard",
                 "majorVersion": 7
@@ -13390,6 +13442,22 @@
                     },
                     "identity_providers": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "aws_cloudwatchomni_organization_access_grant": {
+                "current": "aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant",
+                "majorVersion": 7,
+                "fields": {
+                    "principal": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "principal_attribute": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -16366,7 +16434,12 @@
             },
             "aws_default_vpc": {
                 "current": "aws:ec2/defaultVpc:DefaultVpc",
-                "majorVersion": 7
+                "majorVersion": 7,
+                "fields": {
+                    "network_firewall_association": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "aws_default_vpc_dhcp_options": {
                 "current": "aws:ec2/defaultVpcDhcpOptions:DefaultVpcDhcpOptions",
@@ -16471,6 +16544,15 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "aws_devopsagent_asset_file": {
+                "current": "aws:devopsagent/assetFile:AssetFile",
+                "majorVersion": 7,
+                "fields": {
+                    "content": {
+                        "maxItemsOne": true
                     }
                 }
             },
@@ -21424,6 +21506,26 @@
                 "current": "aws:fsx/s3AccessPointAttachment:S3AccessPointAttachment",
                 "majorVersion": 7,
                 "fields": {
+                    "ontap_configuration": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "file_system_identity": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "unix_user": {
+                                                "maxItemsOne": true
+                                            },
+                                            "windows_user": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "openzfs_configuration": {
                         "maxItemsOne": true,
                         "elem": {
@@ -25845,6 +25947,9 @@
                 "current": "aws:lambda/function:Function",
                 "majorVersion": 7,
                 "fields": {
+                    "accelerator_config": {
+                        "maxItemsOne": true
+                    },
                     "architectures": {
                         "maxItemsOne": false
                     },
@@ -35906,6 +36011,23 @@
                         "maxItemsOne": true,
                         "elem": {
                             "fields": {
+                                "igw_firewall_config": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "subnet_connectivity_override": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "scope_arn": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
                                 "waf_config": {
                                     "maxItemsOne": true
                                 }
@@ -37342,6 +37464,10 @@
                 "current": "aws:pinpoint/smsChannel:SmsChannel",
                 "majorVersion": 7
             },
+            "aws_pinpointsmsvoicev2_account_default_protect_configuration": {
+                "current": "aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration",
+                "majorVersion": 7
+            },
             "aws_pinpointsmsvoicev2_configuration_set": {
                 "current": "aws:pinpoint/smsvoicev2ConfigurationSet:Smsvoicev2ConfigurationSet",
                 "majorVersion": 7
@@ -37392,6 +37518,10 @@
             },
             "aws_pinpointsmsvoicev2_protect_configuration": {
                 "current": "aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration",
+                "majorVersion": 7
+            },
+            "aws_pinpointsmsvoicev2_protect_configuration_association": {
+                "current": "aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation",
                 "majorVersion": 7
             },
             "aws_pinpointsmsvoicev2_resource_policy": {
@@ -166539,7 +166669,12 @@
             },
             "aws_route": {
                 "current": "aws:ec2/route:Route",
-                "majorVersion": 7
+                "majorVersion": 7,
+                "fields": {
+                    "igw_firewall": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "aws_route53_cidr_collection": {
                 "current": "aws:route53/cidrCollection:CidrCollection",
@@ -167537,7 +167672,14 @@
                         "elem": {
                             "fields": {
                                 "default_retention": {
-                                    "maxItemsOne": true
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "default_event_hold": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -174593,7 +174735,12 @@
             },
             "aws_vpc": {
                 "current": "aws:ec2/vpc:Vpc",
-                "majorVersion": 7
+                "majorVersion": 7,
+                "fields": {
+                    "network_firewall_association": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "aws_vpc_block_public_access_exclusion": {
                 "current": "aws:ec2/vpcBlockPublicAccessExclusion:VpcBlockPublicAccessExclusion",
@@ -288652,6 +288799,9 @@
                 "current": "aws:lambda/getFunction:getFunction",
                 "majorVersion": 7,
                 "fields": {
+                    "accelerator_config": {
+                        "maxItemsOne": false
+                    },
                     "architectures": {
                         "maxItemsOne": false
                     },
@@ -290032,6 +290182,9 @@
                                 }
                             }
                         }
+                    },
+                    "igw_firewall_configuration": {
+                        "maxItemsOne": false
                     },
                     "subnet_mapping": {
                         "maxItemsOne": false
@@ -334388,7 +334541,12 @@
             },
             "aws_route": {
                 "current": "aws:ec2/getRoute:getRoute",
-                "majorVersion": 7
+                "majorVersion": 7,
+                "fields": {
+                    "igw_firewall": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "aws_route53_delegation_set": {
                 "current": "aws:route53/getDelegationSet:getDelegationSet",
@@ -336019,6 +336177,9 @@
                     },
                     "ipv6_cidr_block_associations": {
                         "maxItemsOne": false
+                    },
+                    "network_firewall_association": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -337253,12 +337414,22 @@
                     "kind": "missing"
                 }
             },
+            "aws_cloudwatchomni_alert": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "aws_cloudwatchomni_dashboard": {
                 "computeID": {
                     "kind": "missing"
                 }
             },
             "aws_cloudwatchomni_domain": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "aws_cloudwatchomni_organization_access_grant": {
                 "computeID": {
                     "kind": "missing"
                 }
@@ -337348,6 +337519,11 @@
                 }
             },
             "aws_devopsagent_asset": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "aws_devopsagent_asset_file": {
                 "computeID": {
                     "kind": "missing"
                 }
@@ -337926,6 +338102,7 @@
                     "kind": "missing"
                 }
             },
+            "aws_pinpointsmsvoicev2_account_default_protect_configuration": {},
             "aws_pinpointsmsvoicev2_configuration_set": {},
             "aws_pinpointsmsvoicev2_event_destination": {
                 "computeID": {
@@ -337941,6 +338118,11 @@
             "aws_pinpointsmsvoicev2_phone_number": {},
             "aws_pinpointsmsvoicev2_pool": {},
             "aws_pinpointsmsvoicev2_protect_configuration": {},
+            "aws_pinpointsmsvoicev2_protect_configuration_association": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "aws_pinpointsmsvoicev2_resource_policy": {
                 "computeID": {
                     "kind": "missing"
@@ -338937,8 +339119,10 @@
             "aws:cloudwatch/resourceMetricsConfiguration:ResourceMetricsConfiguration": 1,
             "aws:cloudwatchomni/accessGrant:AccessGrant": 1,
             "aws:cloudwatchomni/accessProfile:AccessProfile": 1,
+            "aws:cloudwatchomni/alert:Alert": 1,
             "aws:cloudwatchomni/dashboard:Dashboard": 1,
             "aws:cloudwatchomni/domain:Domain": 1,
+            "aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant": 1,
             "aws:cloudwatchomni/organizationDomain:OrganizationDomain": 1,
             "aws:cloudwatchomni/space:Space": 1,
             "aws:cloudwatchomni/view:View": 1,
@@ -339067,6 +339251,7 @@
             "aws:devicefarm/upload:Upload": 0,
             "aws:devopsagent/agentSpace:AgentSpace": 1,
             "aws:devopsagent/asset:Asset": 1,
+            "aws:devopsagent/assetFile:AssetFile": 1,
             "aws:devopsguru/eventSourcesConfig:EventSourcesConfig": 1,
             "aws:devopsguru/notificationChannel:NotificationChannel": 1,
             "aws:devopsguru/resourceCollection:ResourceCollection": 1,
@@ -339815,6 +340000,7 @@
             "aws:pinpoint/eventStream:EventStream": 0,
             "aws:pinpoint/gcmChannel:GcmChannel": 0,
             "aws:pinpoint/smsChannel:SmsChannel": 0,
+            "aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration": 1,
             "aws:pinpoint/smsvoicev2ConfigurationSet:Smsvoicev2ConfigurationSet": 1,
             "aws:pinpoint/smsvoicev2EventDestination:Smsvoicev2EventDestination": 1,
             "aws:pinpoint/smsvoicev2Keyword:Smsvoicev2Keyword": 1,
@@ -339822,6 +340008,7 @@
             "aws:pinpoint/smsvoicev2PhoneNumber:Smsvoicev2PhoneNumber": 1,
             "aws:pinpoint/smsvoicev2Pool:Smsvoicev2Pool": 1,
             "aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration": 1,
+            "aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation": 1,
             "aws:pinpoint/smsvoicev2ResourcePolicy:Smsvoicev2ResourcePolicy": 1,
             "aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId": 1,
             "aws:pipes/pipe:Pipe": 0,
@@ -341144,8 +341331,10 @@
             "aws:cloudwatch/metricAlarm:MetricAlarm": 1,
             "aws:cloudwatchomni/accessGrant:AccessGrant": 1,
             "aws:cloudwatchomni/accessProfile:AccessProfile": 1,
+            "aws:cloudwatchomni/alert:Alert": 1,
             "aws:cloudwatchomni/dashboard:Dashboard": 1,
             "aws:cloudwatchomni/domain:Domain": 1,
+            "aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant": 1,
             "aws:cloudwatchomni/organizationDomain:OrganizationDomain": 1,
             "aws:cloudwatchomni/space:Space": 1,
             "aws:cloudwatchomni/view:View": 1,
@@ -341153,6 +341342,7 @@
             "aws:codepipeline/pipeline:Pipeline": 1,
             "aws:devopsagent/agentSpace:AgentSpace": 1,
             "aws:devopsagent/asset:Asset": 1,
+            "aws:devopsagent/assetFile:AssetFile": 1,
             "aws:directoryservice/directorySetting:DirectorySetting": 1,
             "aws:directoryservice/ipRoute:IpRoute": 1,
             "aws:directoryservicedata/group:Group": 1,
@@ -341226,6 +341416,7 @@
             "aws:iam/user:User": 1,
             "aws:iam/userPolicy:UserPolicy": 1,
             "aws:iam/userPolicyAttachment:UserPolicyAttachment": 1,
+            "aws:identitystore/groupMembership:GroupMembership": 1,
             "aws:kinesis/firehoseDeliveryStream:FirehoseDeliveryStream": 1,
             "aws:kms/alias:Alias": 1,
             "aws:kms/key:Key": 1,
@@ -341281,6 +341472,7 @@
             "aws:pinpoint/smsvoicev2Keyword:Smsvoicev2Keyword": 1,
             "aws:pinpoint/smsvoicev2Pool:Smsvoicev2Pool": 1,
             "aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration": 1,
+            "aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation": 1,
             "aws:pinpoint/smsvoicev2ResourcePolicy:Smsvoicev2ResourcePolicy": 1,
             "aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId": 1,
             "aws:pricingplanmanager/subscription:Subscription": 1,
@@ -341353,6 +341545,7 @@
             "aws:ssm/patchGroup:PatchGroup": 1,
             "aws:ssm/serviceSetting:ServiceSetting": 1,
             "aws:ssoadmin/accountAssignment:AccountAssignment": 1,
+            "aws:ssoadmin/managedPolicyAttachment:ManagedPolicyAttachment": 1,
             "aws:ssoadmin/region:Region": 1,
             "aws:vpc/securityGroupEgressRule:SecurityGroupEgressRule": 1,
             "aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule": 1,

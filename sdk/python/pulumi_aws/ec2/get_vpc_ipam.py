@@ -129,9 +129,6 @@ class GetVpcIpamResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        ID of the IPAM resource.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property

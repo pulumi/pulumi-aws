@@ -14,7 +14,7 @@ namespace Pulumi.Aws.WorkSpacesWeb.Outputs
     public sealed class SessionLoggerLogConfiguration
     {
         /// <summary>
-        /// Configuration block for S3 log delivery. See S3 Configuration below.
+        /// Configuration block for S3 log delivery. See `S3` Block below.
         /// </summary>
         public readonly Outputs.SessionLoggerLogConfigurationS3? S3;
 

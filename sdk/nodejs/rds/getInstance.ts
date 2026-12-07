@@ -204,6 +204,10 @@ export interface GetInstanceResult {
      */
     readonly replicateSourceDb: string;
     /**
+     * Identifier of the source Multi-AZ DB cluster that this is a replica of.
+     */
+    readonly replicateSourceDbCluster: string;
+    /**
      * RDS Resource ID of this instance.
      */
     readonly resourceId: string;

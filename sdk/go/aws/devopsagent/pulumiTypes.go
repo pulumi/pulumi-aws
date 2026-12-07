@@ -793,6 +793,162 @@ func (o AssetContentZipPtrOutput) ZipFile() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type AssetFileContent struct {
+	// Base64-encoded binary file content. Use `filebase64()` to load a local file.
+	Bytes *string `pulumi:"bytes"`
+	// Text file content.
+	Text *string `pulumi:"text"`
+}
+
+// AssetFileContentInput is an input type that accepts AssetFileContentArgs and AssetFileContentOutput values.
+// You can construct a concrete instance of `AssetFileContentInput` via:
+//
+//	AssetFileContentArgs{...}
+type AssetFileContentInput interface {
+	pulumi.Input
+
+	ToAssetFileContentOutput() AssetFileContentOutput
+	ToAssetFileContentOutputWithContext(context.Context) AssetFileContentOutput
+}
+
+type AssetFileContentArgs struct {
+	// Base64-encoded binary file content. Use `filebase64()` to load a local file.
+	Bytes pulumi.StringPtrInput `pulumi:"bytes"`
+	// Text file content.
+	Text pulumi.StringPtrInput `pulumi:"text"`
+}
+
+func (AssetFileContentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AssetFileContent)(nil)).Elem()
+}
+
+func (i AssetFileContentArgs) ToAssetFileContentOutput() AssetFileContentOutput {
+	return i.ToAssetFileContentOutputWithContext(context.Background())
+}
+
+func (i AssetFileContentArgs) ToAssetFileContentOutputWithContext(ctx context.Context) AssetFileContentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AssetFileContentOutput)
+}
+
+func (i AssetFileContentArgs) ToAssetFileContentPtrOutput() AssetFileContentPtrOutput {
+	return i.ToAssetFileContentPtrOutputWithContext(context.Background())
+}
+
+func (i AssetFileContentArgs) ToAssetFileContentPtrOutputWithContext(ctx context.Context) AssetFileContentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AssetFileContentOutput).ToAssetFileContentPtrOutputWithContext(ctx)
+}
+
+// AssetFileContentPtrInput is an input type that accepts AssetFileContentArgs, AssetFileContentPtr and AssetFileContentPtrOutput values.
+// You can construct a concrete instance of `AssetFileContentPtrInput` via:
+//
+//	        AssetFileContentArgs{...}
+//
+//	or:
+//
+//	        nil
+type AssetFileContentPtrInput interface {
+	pulumi.Input
+
+	ToAssetFileContentPtrOutput() AssetFileContentPtrOutput
+	ToAssetFileContentPtrOutputWithContext(context.Context) AssetFileContentPtrOutput
+}
+
+type assetFileContentPtrType AssetFileContentArgs
+
+func AssetFileContentPtr(v *AssetFileContentArgs) AssetFileContentPtrInput {
+	return (*assetFileContentPtrType)(v)
+}
+
+func (*assetFileContentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AssetFileContent)(nil)).Elem()
+}
+
+func (i *assetFileContentPtrType) ToAssetFileContentPtrOutput() AssetFileContentPtrOutput {
+	return i.ToAssetFileContentPtrOutputWithContext(context.Background())
+}
+
+func (i *assetFileContentPtrType) ToAssetFileContentPtrOutputWithContext(ctx context.Context) AssetFileContentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AssetFileContentPtrOutput)
+}
+
+type AssetFileContentOutput struct{ *pulumi.OutputState }
+
+func (AssetFileContentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AssetFileContent)(nil)).Elem()
+}
+
+func (o AssetFileContentOutput) ToAssetFileContentOutput() AssetFileContentOutput {
+	return o
+}
+
+func (o AssetFileContentOutput) ToAssetFileContentOutputWithContext(ctx context.Context) AssetFileContentOutput {
+	return o
+}
+
+func (o AssetFileContentOutput) ToAssetFileContentPtrOutput() AssetFileContentPtrOutput {
+	return o.ToAssetFileContentPtrOutputWithContext(context.Background())
+}
+
+func (o AssetFileContentOutput) ToAssetFileContentPtrOutputWithContext(ctx context.Context) AssetFileContentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AssetFileContent) *AssetFileContent {
+		return &v
+	}).(AssetFileContentPtrOutput)
+}
+
+// Base64-encoded binary file content. Use `filebase64()` to load a local file.
+func (o AssetFileContentOutput) Bytes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AssetFileContent) *string { return v.Bytes }).(pulumi.StringPtrOutput)
+}
+
+// Text file content.
+func (o AssetFileContentOutput) Text() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AssetFileContent) *string { return v.Text }).(pulumi.StringPtrOutput)
+}
+
+type AssetFileContentPtrOutput struct{ *pulumi.OutputState }
+
+func (AssetFileContentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AssetFileContent)(nil)).Elem()
+}
+
+func (o AssetFileContentPtrOutput) ToAssetFileContentPtrOutput() AssetFileContentPtrOutput {
+	return o
+}
+
+func (o AssetFileContentPtrOutput) ToAssetFileContentPtrOutputWithContext(ctx context.Context) AssetFileContentPtrOutput {
+	return o
+}
+
+func (o AssetFileContentPtrOutput) Elem() AssetFileContentOutput {
+	return o.ApplyT(func(v *AssetFileContent) AssetFileContent {
+		if v != nil {
+			return *v
+		}
+		var ret AssetFileContent
+		return ret
+	}).(AssetFileContentOutput)
+}
+
+// Base64-encoded binary file content. Use `filebase64()` to load a local file.
+func (o AssetFileContentPtrOutput) Bytes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AssetFileContent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Bytes
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text file content.
+func (o AssetFileContentPtrOutput) Text() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AssetFileContent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Text
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AssetContentInput)(nil)).Elem(), AssetContentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AssetContentPtrInput)(nil)).Elem(), AssetContentArgs{})
@@ -804,6 +960,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AssetContentSourceUrlPtrInput)(nil)).Elem(), AssetContentSourceUrlArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AssetContentZipInput)(nil)).Elem(), AssetContentZipArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AssetContentZipPtrInput)(nil)).Elem(), AssetContentZipArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AssetFileContentInput)(nil)).Elem(), AssetFileContentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AssetFileContentPtrInput)(nil)).Elem(), AssetFileContentArgs{})
 	pulumi.RegisterOutputType(AssetContentOutput{})
 	pulumi.RegisterOutputType(AssetContentPtrOutput{})
 	pulumi.RegisterOutputType(AssetContentFileOutput{})
@@ -814,4 +972,6 @@ func init() {
 	pulumi.RegisterOutputType(AssetContentSourceUrlPtrOutput{})
 	pulumi.RegisterOutputType(AssetContentZipOutput{})
 	pulumi.RegisterOutputType(AssetContentZipPtrOutput{})
+	pulumi.RegisterOutputType(AssetFileContentOutput{})
+	pulumi.RegisterOutputType(AssetFileContentPtrOutput{})
 }

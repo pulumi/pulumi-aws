@@ -6,11 +6,13 @@ package com.pulumi.aws.ec2;
 import com.pulumi.aws.Utilities;
 import com.pulumi.aws.ec2.RouteArgs;
 import com.pulumi.aws.ec2.inputs.RouteState;
+import com.pulumi.aws.ec2.outputs.RouteIgwFirewall;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
+import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -250,6 +252,20 @@ public class Route extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> gatewayId() {
         return Codegen.optional(this.gatewayId);
+    }
+    /**
+     * Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+     * 
+     */
+    @Export(name="igwFirewalls", refs={List.class,RouteIgwFirewall.class}, tree="[0,1]")
+    private Output<List<RouteIgwFirewall>> igwFirewalls;
+
+    /**
+     * @return Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+     * 
+     */
+    public Output<List<RouteIgwFirewall>> igwFirewalls() {
+        return this.igwFirewalls;
     }
     /**
      * Identifier of an EC2 instance.

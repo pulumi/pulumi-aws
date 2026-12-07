@@ -158,9 +158,6 @@ namespace Pulumi.Aws.TimestreamWrite
         /// Time that table was created.
         /// </summary>
         public readonly string CreationTime;
-        /// <summary>
-        /// Name of database.
-        /// </summary>
         public readonly string DatabaseName;
         /// <summary>
         /// Last time table was updated.

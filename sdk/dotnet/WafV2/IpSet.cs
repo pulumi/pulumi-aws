@@ -68,7 +68,7 @@ namespace Pulumi.Aws.WafV2
     public partial class IpSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+        /// Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
         /// </summary>
         [Output("addresses")]
         public Output<ImmutableArray<string>> Addresses { get; private set; } = null!;
@@ -80,7 +80,7 @@ namespace Pulumi.Aws.WafV2
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly description of the IP set.
+        /// Friendly description of the IP set.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -91,11 +91,14 @@ namespace Pulumi.Aws.WafV2
         [Output("ipAddressVersion")]
         public Output<string> IpAddressVersion { get; private set; } = null!;
 
+        /// <summary>
+        /// Token used for optimistic locking of the IP set.
+        /// </summary>
         [Output("lockToken")]
         public Output<string> LockToken { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -113,19 +116,19 @@ namespace Pulumi.Aws.WafV2
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
         /// </summary>
         [Output("scope")]
         public Output<string> Scope { get; private set; } = null!;
 
         /// <summary>
-        /// An array of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -180,7 +183,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<string>? _addresses;
 
         /// <summary>
-        /// Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+        /// Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
         /// </summary>
         public InputList<string> Addresses
         {
@@ -189,7 +192,7 @@ namespace Pulumi.Aws.WafV2
         }
 
         /// <summary>
-        /// A friendly description of the IP set.
+        /// Friendly description of the IP set.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -201,7 +204,7 @@ namespace Pulumi.Aws.WafV2
         public Input<string> IpAddressVersion { get; set; } = null!;
 
         /// <summary>
-        /// A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -219,7 +222,7 @@ namespace Pulumi.Aws.WafV2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
         /// </summary>
         [Input("scope", required: true)]
         public Input<string> Scope { get; set; } = null!;
@@ -228,7 +231,7 @@ namespace Pulumi.Aws.WafV2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// An array of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -248,7 +251,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<string>? _addresses;
 
         /// <summary>
-        /// Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+        /// Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
         /// </summary>
         public InputList<string> Addresses
         {
@@ -263,7 +266,7 @@ namespace Pulumi.Aws.WafV2
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// A friendly description of the IP set.
+        /// Friendly description of the IP set.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -274,11 +277,14 @@ namespace Pulumi.Aws.WafV2
         [Input("ipAddressVersion")]
         public Input<string>? IpAddressVersion { get; set; }
 
+        /// <summary>
+        /// Token used for optimistic locking of the IP set.
+        /// </summary>
         [Input("lockToken")]
         public Input<string>? LockToken { get; set; }
 
         /// <summary>
-        /// A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -296,7 +302,7 @@ namespace Pulumi.Aws.WafV2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
         /// </summary>
         [Input("scope")]
         public Input<string>? Scope { get; set; }
@@ -305,7 +311,7 @@ namespace Pulumi.Aws.WafV2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// An array of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -317,7 +323,7 @@ namespace Pulumi.Aws.WafV2
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

@@ -54,9 +54,6 @@ export interface GetBotAliasResult {
      * ARN of the bot alias.
      */
     readonly arn: string;
-    /**
-     * Name of the bot.
-     */
     readonly botName: string;
     /**
      * Version of the bot that the alias points to.
@@ -82,9 +79,6 @@ export interface GetBotAliasResult {
      * Date that the bot alias was updated. When you create a resource, the creation date and the last updated date are the same.
      */
     readonly lastUpdatedDate: string;
-    /**
-     * Name of the alias. The name is not case sensitive.
-     */
     readonly name: string;
     readonly region: string;
 }

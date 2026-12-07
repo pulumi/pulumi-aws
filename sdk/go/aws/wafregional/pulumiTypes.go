@@ -14,15 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ByteMatchSetByteMatchTuple struct {
-	// Settings for the ByteMatchTuple. FieldToMatch documented below.
+	// Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
 	FieldToMatch ByteMatchSetByteMatchTupleFieldToMatch `pulumi:"fieldToMatch"`
 	// Within the portion of a web request that you want to search.
 	PositionalConstraint string `pulumi:"positionalConstraint"`
-	// The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+	// Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
 	TargetString *string `pulumi:"targetString"`
-	// The formatting way for web request.
-	//
-	// FieldToMatch(field_to_match) support following:
+	// Formatting way for web request.
 	TextTransformation string `pulumi:"textTransformation"`
 }
 
@@ -38,15 +36,13 @@ type ByteMatchSetByteMatchTupleInput interface {
 }
 
 type ByteMatchSetByteMatchTupleArgs struct {
-	// Settings for the ByteMatchTuple. FieldToMatch documented below.
+	// Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
 	FieldToMatch ByteMatchSetByteMatchTupleFieldToMatchInput `pulumi:"fieldToMatch"`
 	// Within the portion of a web request that you want to search.
 	PositionalConstraint pulumi.StringInput `pulumi:"positionalConstraint"`
-	// The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+	// Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
 	TargetString pulumi.StringPtrInput `pulumi:"targetString"`
-	// The formatting way for web request.
-	//
-	// FieldToMatch(field_to_match) support following:
+	// Formatting way for web request.
 	TextTransformation pulumi.StringInput `pulumi:"textTransformation"`
 }
 
@@ -101,7 +97,7 @@ func (o ByteMatchSetByteMatchTupleOutput) ToByteMatchSetByteMatchTupleOutputWith
 	return o
 }
 
-// Settings for the ByteMatchTuple. FieldToMatch documented below.
+// Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
 func (o ByteMatchSetByteMatchTupleOutput) FieldToMatch() ByteMatchSetByteMatchTupleFieldToMatchOutput {
 	return o.ApplyT(func(v ByteMatchSetByteMatchTuple) ByteMatchSetByteMatchTupleFieldToMatch { return v.FieldToMatch }).(ByteMatchSetByteMatchTupleFieldToMatchOutput)
 }
@@ -111,14 +107,12 @@ func (o ByteMatchSetByteMatchTupleOutput) PositionalConstraint() pulumi.StringOu
 	return o.ApplyT(func(v ByteMatchSetByteMatchTuple) string { return v.PositionalConstraint }).(pulumi.StringOutput)
 }
 
-// The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+// Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
 func (o ByteMatchSetByteMatchTupleOutput) TargetString() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ByteMatchSetByteMatchTuple) *string { return v.TargetString }).(pulumi.StringPtrOutput)
 }
 
-// The formatting way for web request.
-//
-// FieldToMatch(field_to_match) support following:
+// Formatting way for web request.
 func (o ByteMatchSetByteMatchTupleOutput) TextTransformation() pulumi.StringOutput {
 	return o.ApplyT(func(v ByteMatchSetByteMatchTuple) string { return v.TextTransformation }).(pulumi.StringOutput)
 }
@@ -146,7 +140,7 @@ func (o ByteMatchSetByteMatchTupleArrayOutput) Index(i pulumi.IntInput) ByteMatc
 type ByteMatchSetByteMatchTupleFieldToMatch struct {
 	// When the value of Type is HEADER, enter the name of the header that you want AWS WAF to search, for example, User-Agent or Referer. If the value of Type is any other value, omit Data.
 	Data *string `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
+	// Part of the web request that you want AWS WAF to search for a specified string.
 	Type string `pulumi:"type"`
 }
 
@@ -164,7 +158,7 @@ type ByteMatchSetByteMatchTupleFieldToMatchInput interface {
 type ByteMatchSetByteMatchTupleFieldToMatchArgs struct {
 	// When the value of Type is HEADER, enter the name of the header that you want AWS WAF to search, for example, User-Agent or Referer. If the value of Type is any other value, omit Data.
 	Data pulumi.StringPtrInput `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
+	// Part of the web request that you want AWS WAF to search for a specified string.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -199,7 +193,7 @@ func (o ByteMatchSetByteMatchTupleFieldToMatchOutput) Data() pulumi.StringPtrOut
 	return o.ApplyT(func(v ByteMatchSetByteMatchTupleFieldToMatch) *string { return v.Data }).(pulumi.StringPtrOutput)
 }
 
-// The part of the web request that you want AWS WAF to search for a specified string.
+// Part of the web request that you want AWS WAF to search for a specified string.
 func (o ByteMatchSetByteMatchTupleFieldToMatchOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v ByteMatchSetByteMatchTupleFieldToMatch) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -311,9 +305,9 @@ func (o GeoMatchSetGeoMatchConstraintArrayOutput) Index(i pulumi.IntInput) GeoMa
 }
 
 type IpSetIpSetDescriptor struct {
-	// The string like IPV4 or IPV6.
+	// Type of the IP address, either `IPV4` or `IPV6`.
 	Type string `pulumi:"type"`
-	// The CIDR notation.
+	// CIDR notation of the IP address range from which web requests originate.
 	Value string `pulumi:"value"`
 }
 
@@ -329,9 +323,9 @@ type IpSetIpSetDescriptorInput interface {
 }
 
 type IpSetIpSetDescriptorArgs struct {
-	// The string like IPV4 or IPV6.
+	// Type of the IP address, either `IPV4` or `IPV6`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The CIDR notation.
+	// CIDR notation of the IP address range from which web requests originate.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -386,12 +380,12 @@ func (o IpSetIpSetDescriptorOutput) ToIpSetIpSetDescriptorOutputWithContext(ctx 
 	return o
 }
 
-// The string like IPV4 or IPV6.
+// Type of the IP address, either `IPV4` or `IPV6`.
 func (o IpSetIpSetDescriptorOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v IpSetIpSetDescriptor) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The CIDR notation.
+// CIDR notation of the IP address range from which web requests originate.
 func (o IpSetIpSetDescriptorOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v IpSetIpSetDescriptor) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -417,14 +411,11 @@ func (o IpSetIpSetDescriptorArrayOutput) Index(i pulumi.IntInput) IpSetIpSetDesc
 }
 
 type RateBasedRulePredicate struct {
-	// A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+	// Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
 	DataId string `pulumi:"dataId"`
-	// Set this to `false` if you want to allow, block, or count requests
-	// based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-	// For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-	// If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+	// Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
 	Negated bool `pulumi:"negated"`
-	// The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+	// Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
 	Type string `pulumi:"type"`
 }
 
@@ -440,14 +431,11 @@ type RateBasedRulePredicateInput interface {
 }
 
 type RateBasedRulePredicateArgs struct {
-	// A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+	// Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
 	DataId pulumi.StringInput `pulumi:"dataId"`
-	// Set this to `false` if you want to allow, block, or count requests
-	// based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-	// For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-	// If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+	// Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
 	Negated pulumi.BoolInput `pulumi:"negated"`
-	// The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+	// Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -502,20 +490,17 @@ func (o RateBasedRulePredicateOutput) ToRateBasedRulePredicateOutputWithContext(
 	return o
 }
 
-// A unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
+// Unique identifier for a predicate in the rule, such as Byte Match Set ID or IPSet ID.
 func (o RateBasedRulePredicateOutput) DataId() pulumi.StringOutput {
 	return o.ApplyT(func(v RateBasedRulePredicate) string { return v.DataId }).(pulumi.StringOutput)
 }
 
-// Set this to `false` if you want to allow, block, or count requests
-// based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`.
-// For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address.
-// If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
+// Set this to `false` if you want to allow, block, or count requests based on the settings in the specified `ByteMatchSet`, `IPSet`, `SqlInjectionMatchSet`, `XssMatchSet`, or `SizeConstraintSet`. For example, if an IPSet includes the IP address `192.0.2.44`, AWS WAF will allow or block requests based on that IP address. If set to `true`, AWS WAF will allow, block, or count requests based on all IP addresses _except_ `192.0.2.44`.
 func (o RateBasedRulePredicateOutput) Negated() pulumi.BoolOutput {
 	return o.ApplyT(func(v RateBasedRulePredicate) bool { return v.Negated }).(pulumi.BoolOutput)
 }
 
-// The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
+// Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
 func (o RateBasedRulePredicateOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v RateBasedRulePredicate) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -541,14 +526,11 @@ func (o RateBasedRulePredicateArrayOutput) Index(i pulumi.IntInput) RateBasedRul
 }
 
 type RegexMatchSetRegexMatchTuple struct {
-	// The part of a web request that you want to search, such as a specified header or a query string.
+	// Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
 	FieldToMatch RegexMatchSetRegexMatchTupleFieldToMatch `pulumi:"fieldToMatch"`
-	// The ID of a Regex Pattern Set.
+	// ID of a Regex Pattern Set.
 	RegexPatternSetId string `pulumi:"regexPatternSetId"`
-	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-	// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-	// for all supported values.
+	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
 	TextTransformation string `pulumi:"textTransformation"`
 }
 
@@ -564,14 +546,11 @@ type RegexMatchSetRegexMatchTupleInput interface {
 }
 
 type RegexMatchSetRegexMatchTupleArgs struct {
-	// The part of a web request that you want to search, such as a specified header or a query string.
+	// Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
 	FieldToMatch RegexMatchSetRegexMatchTupleFieldToMatchInput `pulumi:"fieldToMatch"`
-	// The ID of a Regex Pattern Set.
+	// ID of a Regex Pattern Set.
 	RegexPatternSetId pulumi.StringInput `pulumi:"regexPatternSetId"`
-	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-	// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-	// for all supported values.
+	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
 	TextTransformation pulumi.StringInput `pulumi:"textTransformation"`
 }
 
@@ -626,20 +605,17 @@ func (o RegexMatchSetRegexMatchTupleOutput) ToRegexMatchSetRegexMatchTupleOutput
 	return o
 }
 
-// The part of a web request that you want to search, such as a specified header or a query string.
+// Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
 func (o RegexMatchSetRegexMatchTupleOutput) FieldToMatch() RegexMatchSetRegexMatchTupleFieldToMatchOutput {
 	return o.ApplyT(func(v RegexMatchSetRegexMatchTuple) RegexMatchSetRegexMatchTupleFieldToMatch { return v.FieldToMatch }).(RegexMatchSetRegexMatchTupleFieldToMatchOutput)
 }
 
-// The ID of a Regex Pattern Set.
+// ID of a Regex Pattern Set.
 func (o RegexMatchSetRegexMatchTupleOutput) RegexPatternSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v RegexMatchSetRegexMatchTuple) string { return v.RegexPatternSetId }).(pulumi.StringOutput)
 }
 
-// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-// for all supported values.
+// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
 func (o RegexMatchSetRegexMatchTupleOutput) TextTransformation() pulumi.StringOutput {
 	return o.ApplyT(func(v RegexMatchSetRegexMatchTuple) string { return v.TextTransformation }).(pulumi.StringOutput)
 }
@@ -665,13 +641,9 @@ func (o RegexMatchSetRegexMatchTupleArrayOutput) Index(i pulumi.IntInput) RegexM
 }
 
 type RegexMatchSetRegexMatchTupleFieldToMatch struct {
-	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-	// If `type` is any other value, omit this field.
+	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 	Data *string `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
-	// e.g., `HEADER`, `METHOD` or `BODY`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-	// for all supported values.
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
 	Type string `pulumi:"type"`
 }
 
@@ -687,13 +659,9 @@ type RegexMatchSetRegexMatchTupleFieldToMatchInput interface {
 }
 
 type RegexMatchSetRegexMatchTupleFieldToMatchArgs struct {
-	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-	// If `type` is any other value, omit this field.
+	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 	Data pulumi.StringPtrInput `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
-	// e.g., `HEADER`, `METHOD` or `BODY`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-	// for all supported values.
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -723,28 +691,25 @@ func (o RegexMatchSetRegexMatchTupleFieldToMatchOutput) ToRegexMatchSetRegexMatc
 	return o
 }
 
-// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-// If `type` is any other value, omit this field.
+// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 func (o RegexMatchSetRegexMatchTupleFieldToMatchOutput) Data() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RegexMatchSetRegexMatchTupleFieldToMatch) *string { return v.Data }).(pulumi.StringPtrOutput)
 }
 
-// The part of the web request that you want AWS WAF to search for a specified string.
-// e.g., `HEADER`, `METHOD` or `BODY`.
-// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-// for all supported values.
+// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
 func (o RegexMatchSetRegexMatchTupleFieldToMatchOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v RegexMatchSetRegexMatchTupleFieldToMatch) string { return v.Type }).(pulumi.StringOutput)
 }
 
 type RuleGroupActivatedRule struct {
-	// Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+	// Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
 	Action RuleGroupActivatedRuleAction `pulumi:"action"`
-	// Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+	// Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
 	Priority int `pulumi:"priority"`
-	// The ID of a rule
-	RuleId string  `pulumi:"ruleId"`
-	Type   *string `pulumi:"type"`
+	// ID of a rule.
+	RuleId string `pulumi:"ruleId"`
+	// Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+	Type *string `pulumi:"type"`
 }
 
 // RuleGroupActivatedRuleInput is an input type that accepts RuleGroupActivatedRuleArgs and RuleGroupActivatedRuleOutput values.
@@ -759,13 +724,14 @@ type RuleGroupActivatedRuleInput interface {
 }
 
 type RuleGroupActivatedRuleArgs struct {
-	// Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+	// Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
 	Action RuleGroupActivatedRuleActionInput `pulumi:"action"`
-	// Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+	// Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The ID of a rule
-	RuleId pulumi.StringInput    `pulumi:"ruleId"`
-	Type   pulumi.StringPtrInput `pulumi:"type"`
+	// ID of a rule.
+	RuleId pulumi.StringInput `pulumi:"ruleId"`
+	// Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
 func (RuleGroupActivatedRuleArgs) ElementType() reflect.Type {
@@ -819,21 +785,22 @@ func (o RuleGroupActivatedRuleOutput) ToRuleGroupActivatedRuleOutputWithContext(
 	return o
 }
 
-// Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+// Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
 func (o RuleGroupActivatedRuleOutput) Action() RuleGroupActivatedRuleActionOutput {
 	return o.ApplyT(func(v RuleGroupActivatedRule) RuleGroupActivatedRuleAction { return v.Action }).(RuleGroupActivatedRuleActionOutput)
 }
 
-// Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+// Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
 func (o RuleGroupActivatedRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v RuleGroupActivatedRule) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The ID of a rule
+// ID of a rule.
 func (o RuleGroupActivatedRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupActivatedRule) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
+// Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
 func (o RuleGroupActivatedRuleOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleGroupActivatedRule) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -859,6 +826,7 @@ func (o RuleGroupActivatedRuleArrayOutput) Index(i pulumi.IntInput) RuleGroupAct
 }
 
 type RuleGroupActivatedRuleAction struct {
+	// Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
 	Type string `pulumi:"type"`
 }
 
@@ -874,6 +842,7 @@ type RuleGroupActivatedRuleActionInput interface {
 }
 
 type RuleGroupActivatedRuleActionArgs struct {
+	// Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -903,16 +872,17 @@ func (o RuleGroupActivatedRuleActionOutput) ToRuleGroupActivatedRuleActionOutput
 	return o
 }
 
+// Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
 func (o RuleGroupActivatedRuleActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupActivatedRuleAction) string { return v.Type }).(pulumi.StringOutput)
 }
 
 type RulePredicate struct {
-	// The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+	// Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
 	DataId string `pulumi:"dataId"`
 	// Whether to use the settings or the negated settings that you specified in the objects.
 	Negated bool `pulumi:"negated"`
-	// The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+	// Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
 	Type string `pulumi:"type"`
 }
 
@@ -928,11 +898,11 @@ type RulePredicateInput interface {
 }
 
 type RulePredicateArgs struct {
-	// The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+	// Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
 	DataId pulumi.StringInput `pulumi:"dataId"`
 	// Whether to use the settings or the negated settings that you specified in the objects.
 	Negated pulumi.BoolInput `pulumi:"negated"`
-	// The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+	// Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -987,7 +957,7 @@ func (o RulePredicateOutput) ToRulePredicateOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+// Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
 func (o RulePredicateOutput) DataId() pulumi.StringOutput {
 	return o.ApplyT(func(v RulePredicate) string { return v.DataId }).(pulumi.StringOutput)
 }
@@ -997,7 +967,7 @@ func (o RulePredicateOutput) Negated() pulumi.BoolOutput {
 	return o.ApplyT(func(v RulePredicate) bool { return v.Negated }).(pulumi.BoolOutput)
 }
 
-// The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+// Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
 func (o RulePredicateOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v RulePredicate) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1023,21 +993,13 @@ func (o RulePredicateArrayOutput) Index(i pulumi.IntInput) RulePredicateOutput {
 }
 
 type SizeConstraintSetSizeConstraint struct {
-	// The type of comparison you want to perform.
-	// e.g., `EQ`, `NE`, `LT`, `GT`.
-	// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+	// Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
 	ComparisonOperator string `pulumi:"comparisonOperator"`
-	// Specifies where in a web request to look for the size constraint.
+	// Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
 	FieldToMatch SizeConstraintSetSizeConstraintFieldToMatch `pulumi:"fieldToMatch"`
-	// The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-	// Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+	// Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
 	Size int `pulumi:"size"`
-	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-	// If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-	// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-	// for all supported values.
-	// **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
 	TextTransformation string `pulumi:"textTransformation"`
 }
 
@@ -1053,21 +1015,13 @@ type SizeConstraintSetSizeConstraintInput interface {
 }
 
 type SizeConstraintSetSizeConstraintArgs struct {
-	// The type of comparison you want to perform.
-	// e.g., `EQ`, `NE`, `LT`, `GT`.
-	// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+	// Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
-	// Specifies where in a web request to look for the size constraint.
+	// Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
 	FieldToMatch SizeConstraintSetSizeConstraintFieldToMatchInput `pulumi:"fieldToMatch"`
-	// The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-	// Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+	// Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
 	Size pulumi.IntInput `pulumi:"size"`
-	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-	// If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-	// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-	// for all supported values.
-	// **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
 	TextTransformation pulumi.StringInput `pulumi:"textTransformation"`
 }
 
@@ -1122,32 +1076,24 @@ func (o SizeConstraintSetSizeConstraintOutput) ToSizeConstraintSetSizeConstraint
 	return o
 }
 
-// The type of comparison you want to perform.
-// e.g., `EQ`, `NE`, `LT`, `GT`.
-// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
+// Type of comparison you want to perform. For example, `EQ`, `NE`, `LT`, `GT`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_wafRegional_SizeConstraint.html) for all supported values.
 func (o SizeConstraintSetSizeConstraintOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v SizeConstraintSetSizeConstraint) string { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
 
-// Specifies where in a web request to look for the size constraint.
+// Where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
 func (o SizeConstraintSetSizeConstraintOutput) FieldToMatch() SizeConstraintSetSizeConstraintFieldToMatchOutput {
 	return o.ApplyT(func(v SizeConstraintSetSizeConstraint) SizeConstraintSetSizeConstraintFieldToMatch {
 		return v.FieldToMatch
 	}).(SizeConstraintSetSizeConstraintFieldToMatchOutput)
 }
 
-// The size in bytes that you want to compare against the size of the specified `fieldToMatch`.
-// Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
+// Size in bytes that you want to compare against the size of the specified `fieldToMatch`. Valid values are between 0 - 21474836480 bytes (0 - 20 GB).
 func (o SizeConstraintSetSizeConstraintOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v SizeConstraintSetSizeConstraint) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-// If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation)
-// for all supported values.
-// **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
+// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation) for all supported values. **Note:** if you choose `BODY` as `type`, you must choose `NONE` because CloudFront forwards only the first 8192 bytes for inspection.
 func (o SizeConstraintSetSizeConstraintOutput) TextTransformation() pulumi.StringOutput {
 	return o.ApplyT(func(v SizeConstraintSetSizeConstraint) string { return v.TextTransformation }).(pulumi.StringOutput)
 }
@@ -1173,13 +1119,9 @@ func (o SizeConstraintSetSizeConstraintArrayOutput) Index(i pulumi.IntInput) Siz
 }
 
 type SizeConstraintSetSizeConstraintFieldToMatch struct {
-	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-	// If `type` is any other value, omit this field.
+	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 	Data *string `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
-	// e.g., `HEADER`, `METHOD` or `BODY`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-	// for all supported values.
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
 	Type string `pulumi:"type"`
 }
 
@@ -1195,13 +1137,9 @@ type SizeConstraintSetSizeConstraintFieldToMatchInput interface {
 }
 
 type SizeConstraintSetSizeConstraintFieldToMatchArgs struct {
-	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-	// If `type` is any other value, omit this field.
+	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 	Data pulumi.StringPtrInput `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
-	// e.g., `HEADER`, `METHOD` or `BODY`.
-	// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-	// for all supported values.
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1231,28 +1169,20 @@ func (o SizeConstraintSetSizeConstraintFieldToMatchOutput) ToSizeConstraintSetSi
 	return o
 }
 
-// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-// If `type` is any other value, omit this field.
+// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 func (o SizeConstraintSetSizeConstraintFieldToMatchOutput) Data() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SizeConstraintSetSizeConstraintFieldToMatch) *string { return v.Data }).(pulumi.StringPtrOutput)
 }
 
-// The part of the web request that you want AWS WAF to search for a specified string.
-// e.g., `HEADER`, `METHOD` or `BODY`.
-// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-// for all supported values.
+// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
 func (o SizeConstraintSetSizeConstraintFieldToMatchOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v SizeConstraintSetSizeConstraintFieldToMatch) string { return v.Type }).(pulumi.StringOutput)
 }
 
 type SqlInjectionMatchSetSqlInjectionMatchTuple struct {
-	// Specifies where in a web request to look for snippets of malicious SQL code.
+	// Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
 	FieldToMatch SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch `pulumi:"fieldToMatch"`
-	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-	// If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-	// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-	// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-	// for all supported values.
+	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
 	TextTransformation string `pulumi:"textTransformation"`
 }
 
@@ -1268,13 +1198,9 @@ type SqlInjectionMatchSetSqlInjectionMatchTupleInput interface {
 }
 
 type SqlInjectionMatchSetSqlInjectionMatchTupleArgs struct {
-	// Specifies where in a web request to look for snippets of malicious SQL code.
+	// Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
 	FieldToMatch SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchInput `pulumi:"fieldToMatch"`
-	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-	// If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-	// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-	// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-	// for all supported values.
+	// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
 	TextTransformation pulumi.StringInput `pulumi:"textTransformation"`
 }
 
@@ -1329,18 +1255,14 @@ func (o SqlInjectionMatchSetSqlInjectionMatchTupleOutput) ToSqlInjectionMatchSet
 	return o
 }
 
-// Specifies where in a web request to look for snippets of malicious SQL code.
+// Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
 func (o SqlInjectionMatchSetSqlInjectionMatchTupleOutput) FieldToMatch() SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchOutput {
 	return o.ApplyT(func(v SqlInjectionMatchSetSqlInjectionMatchTuple) SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch {
 		return v.FieldToMatch
 	}).(SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchOutput)
 }
 
-// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-// If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-// for all supported values.
+// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
 func (o SqlInjectionMatchSetSqlInjectionMatchTupleOutput) TextTransformation() pulumi.StringOutput {
 	return o.ApplyT(func(v SqlInjectionMatchSetSqlInjectionMatchTuple) string { return v.TextTransformation }).(pulumi.StringOutput)
 }
@@ -1366,13 +1288,9 @@ func (o SqlInjectionMatchSetSqlInjectionMatchTupleArrayOutput) Index(i pulumi.In
 }
 
 type SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch struct {
-	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-	// If `type` is any other value, omit this field.
+	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 	Data *string `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
-	// e.g., `HEADER`, `METHOD` or `BODY`.
-	// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-	// for all supported values.
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
 	Type string `pulumi:"type"`
 }
 
@@ -1388,13 +1306,9 @@ type SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchInput interface {
 }
 
 type SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchArgs struct {
-	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-	// If `type` is any other value, omit this field.
+	// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 	Data pulumi.StringPtrInput `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified string.
-	// e.g., `HEADER`, `METHOD` or `BODY`.
-	// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-	// for all supported values.
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1424,22 +1338,18 @@ func (o SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchOutput) ToSqlInjec
 	return o
 }
 
-// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-// If `type` is any other value, omit this field.
+// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
 func (o SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchOutput) Data() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch) *string { return v.Data }).(pulumi.StringPtrOutput)
 }
 
-// The part of the web request that you want AWS WAF to search for a specified string.
-// e.g., `HEADER`, `METHOD` or `BODY`.
-// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-// for all supported values.
+// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
 func (o SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch) string { return v.Type }).(pulumi.StringOutput)
 }
 
 type WebAclDefaultAction struct {
-	// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+	// How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
 	Type string `pulumi:"type"`
 }
 
@@ -1455,7 +1365,7 @@ type WebAclDefaultActionInput interface {
 }
 
 type WebAclDefaultActionArgs struct {
-	// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+	// How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1536,7 +1446,7 @@ func (o WebAclDefaultActionOutput) ToWebAclDefaultActionPtrOutputWithContext(ctx
 	}).(WebAclDefaultActionPtrOutput)
 }
 
-// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+// How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
 func (o WebAclDefaultActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclDefaultAction) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1565,7 +1475,7 @@ func (o WebAclDefaultActionPtrOutput) Elem() WebAclDefaultActionOutput {
 	}).(WebAclDefaultActionOutput)
 }
 
-// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+// How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
 func (o WebAclDefaultActionPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebAclDefaultAction) *string {
 		if v == nil {
@@ -1576,9 +1486,9 @@ func (o WebAclDefaultActionPtrOutput) Type() pulumi.StringPtrOutput {
 }
 
 type WebAclLoggingConfiguration struct {
-	// ARN of Kinesis Firehose Delivery Stream
+	// ARN of Kinesis Firehose Delivery Stream.
 	LogDestination string `pulumi:"logDestination"`
-	// Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+	// Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
 	RedactedFields *WebAclLoggingConfigurationRedactedFields `pulumi:"redactedFields"`
 }
 
@@ -1594,9 +1504,9 @@ type WebAclLoggingConfigurationInput interface {
 }
 
 type WebAclLoggingConfigurationArgs struct {
-	// ARN of Kinesis Firehose Delivery Stream
+	// ARN of Kinesis Firehose Delivery Stream.
 	LogDestination pulumi.StringInput `pulumi:"logDestination"`
-	// Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+	// Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
 	RedactedFields WebAclLoggingConfigurationRedactedFieldsPtrInput `pulumi:"redactedFields"`
 }
 
@@ -1677,12 +1587,12 @@ func (o WebAclLoggingConfigurationOutput) ToWebAclLoggingConfigurationPtrOutputW
 	}).(WebAclLoggingConfigurationPtrOutput)
 }
 
-// ARN of Kinesis Firehose Delivery Stream
+// ARN of Kinesis Firehose Delivery Stream.
 func (o WebAclLoggingConfigurationOutput) LogDestination() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclLoggingConfiguration) string { return v.LogDestination }).(pulumi.StringOutput)
 }
 
-// Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+// Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
 func (o WebAclLoggingConfigurationOutput) RedactedFields() WebAclLoggingConfigurationRedactedFieldsPtrOutput {
 	return o.ApplyT(func(v WebAclLoggingConfiguration) *WebAclLoggingConfigurationRedactedFields { return v.RedactedFields }).(WebAclLoggingConfigurationRedactedFieldsPtrOutput)
 }
@@ -1711,7 +1621,7 @@ func (o WebAclLoggingConfigurationPtrOutput) Elem() WebAclLoggingConfigurationOu
 	}).(WebAclLoggingConfigurationOutput)
 }
 
-// ARN of Kinesis Firehose Delivery Stream
+// ARN of Kinesis Firehose Delivery Stream.
 func (o WebAclLoggingConfigurationPtrOutput) LogDestination() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebAclLoggingConfiguration) *string {
 		if v == nil {
@@ -1721,7 +1631,7 @@ func (o WebAclLoggingConfigurationPtrOutput) LogDestination() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+// Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
 func (o WebAclLoggingConfigurationPtrOutput) RedactedFields() WebAclLoggingConfigurationRedactedFieldsPtrOutput {
 	return o.ApplyT(func(v *WebAclLoggingConfiguration) *WebAclLoggingConfigurationRedactedFields {
 		if v == nil {
@@ -1732,7 +1642,7 @@ func (o WebAclLoggingConfigurationPtrOutput) RedactedFields() WebAclLoggingConfi
 }
 
 type WebAclLoggingConfigurationRedactedFields struct {
-	// Set of configuration blocks for fields to redact. Detailed below.
+	// Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
 	FieldToMatches []WebAclLoggingConfigurationRedactedFieldsFieldToMatch `pulumi:"fieldToMatches"`
 }
 
@@ -1748,7 +1658,7 @@ type WebAclLoggingConfigurationRedactedFieldsInput interface {
 }
 
 type WebAclLoggingConfigurationRedactedFieldsArgs struct {
-	// Set of configuration blocks for fields to redact. Detailed below.
+	// Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
 	FieldToMatches WebAclLoggingConfigurationRedactedFieldsFieldToMatchArrayInput `pulumi:"fieldToMatches"`
 }
 
@@ -1829,7 +1739,7 @@ func (o WebAclLoggingConfigurationRedactedFieldsOutput) ToWebAclLoggingConfigura
 	}).(WebAclLoggingConfigurationRedactedFieldsPtrOutput)
 }
 
-// Set of configuration blocks for fields to redact. Detailed below.
+// Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
 func (o WebAclLoggingConfigurationRedactedFieldsOutput) FieldToMatches() WebAclLoggingConfigurationRedactedFieldsFieldToMatchArrayOutput {
 	return o.ApplyT(func(v WebAclLoggingConfigurationRedactedFields) []WebAclLoggingConfigurationRedactedFieldsFieldToMatch {
 		return v.FieldToMatches
@@ -1860,7 +1770,7 @@ func (o WebAclLoggingConfigurationRedactedFieldsPtrOutput) Elem() WebAclLoggingC
 	}).(WebAclLoggingConfigurationRedactedFieldsOutput)
 }
 
-// Set of configuration blocks for fields to redact. Detailed below.
+// Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
 func (o WebAclLoggingConfigurationRedactedFieldsPtrOutput) FieldToMatches() WebAclLoggingConfigurationRedactedFieldsFieldToMatchArrayOutput {
 	return o.ApplyT(func(v *WebAclLoggingConfigurationRedactedFields) []WebAclLoggingConfigurationRedactedFieldsFieldToMatch {
 		if v == nil {
@@ -1873,7 +1783,7 @@ func (o WebAclLoggingConfigurationRedactedFieldsPtrOutput) FieldToMatches() WebA
 type WebAclLoggingConfigurationRedactedFieldsFieldToMatch struct {
 	// When the value of `type` is `HEADER`, enter the name of the header that you want the WAF to search, for example, `User-Agent` or `Referer`. If the value of `type` is any other value, omit `data`.
 	Data *string `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
 	Type string `pulumi:"type"`
 }
 
@@ -1891,7 +1801,7 @@ type WebAclLoggingConfigurationRedactedFieldsFieldToMatchInput interface {
 type WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs struct {
 	// When the value of `type` is `HEADER`, enter the name of the header that you want the WAF to search, for example, `User-Agent` or `Referer`. If the value of `type` is any other value, omit `data`.
 	Data pulumi.StringPtrInput `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1951,7 +1861,7 @@ func (o WebAclLoggingConfigurationRedactedFieldsFieldToMatchOutput) Data() pulum
 	return o.ApplyT(func(v WebAclLoggingConfigurationRedactedFieldsFieldToMatch) *string { return v.Data }).(pulumi.StringPtrOutput)
 }
 
-// The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
 func (o WebAclLoggingConfigurationRedactedFieldsFieldToMatchOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclLoggingConfigurationRedactedFieldsFieldToMatch) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1977,16 +1887,15 @@ func (o WebAclLoggingConfigurationRedactedFieldsFieldToMatchArrayOutput) Index(i
 }
 
 type WebAclRule struct {
-	// Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Not used if `type` is `GROUP`. Detailed below.
+	// Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
 	Action *WebAclRuleAction `pulumi:"action"`
-	// Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Only used if `type` is `GROUP`. Detailed below.
+	// Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
 	OverrideAction *WebAclRuleOverrideAction `pulumi:"overrideAction"`
-	// Specifies the order in which the rules in a WebACL are evaluated.
-	// Rules with a lower value are evaluated before rules with a higher value.
+	// Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
 	Priority int `pulumi:"priority"`
 	// ID of the associated WAF (Regional) rule (e.g., `wafregional.Rule`). WAF (Global) rules cannot be used.
 	RuleId string `pulumi:"ruleId"`
-	// The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+	// Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
 	Type *string `pulumi:"type"`
 }
 
@@ -2002,16 +1911,15 @@ type WebAclRuleInput interface {
 }
 
 type WebAclRuleArgs struct {
-	// Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Not used if `type` is `GROUP`. Detailed below.
+	// Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
 	Action WebAclRuleActionPtrInput `pulumi:"action"`
-	// Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Only used if `type` is `GROUP`. Detailed below.
+	// Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
 	OverrideAction WebAclRuleOverrideActionPtrInput `pulumi:"overrideAction"`
-	// Specifies the order in which the rules in a WebACL are evaluated.
-	// Rules with a lower value are evaluated before rules with a higher value.
+	// Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
 	Priority pulumi.IntInput `pulumi:"priority"`
 	// ID of the associated WAF (Regional) rule (e.g., `wafregional.Rule`). WAF (Global) rules cannot be used.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
-	// The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+	// Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -2066,18 +1974,17 @@ func (o WebAclRuleOutput) ToWebAclRuleOutputWithContext(ctx context.Context) Web
 	return o
 }
 
-// Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Not used if `type` is `GROUP`. Detailed below.
+// Configuration block of the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
 func (o WebAclRuleOutput) Action() WebAclRuleActionPtrOutput {
 	return o.ApplyT(func(v WebAclRule) *WebAclRuleAction { return v.Action }).(WebAclRuleActionPtrOutput)
 }
 
-// Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule.  Only used if `type` is `GROUP`. Detailed below.
+// Configuration block of the override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `type` is `GROUP`. See `action` and `overrideAction` Block below for details.
 func (o WebAclRuleOutput) OverrideAction() WebAclRuleOverrideActionPtrOutput {
 	return o.ApplyT(func(v WebAclRule) *WebAclRuleOverrideAction { return v.OverrideAction }).(WebAclRuleOverrideActionPtrOutput)
 }
 
-// Specifies the order in which the rules in a WebACL are evaluated.
-// Rules with a lower value are evaluated before rules with a higher value.
+// Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
 func (o WebAclRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v WebAclRule) int { return v.Priority }).(pulumi.IntOutput)
 }
@@ -2087,7 +1994,7 @@ func (o WebAclRuleOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclRule) string { return v.RuleId }).(pulumi.StringOutput)
 }
 
-// The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
+// Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `type` as `RATE_BASED`. If you add a GROUP rule, you need to set `type` as `GROUP`.
 func (o WebAclRuleOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WebAclRule) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2113,7 +2020,7 @@ func (o WebAclRuleArrayOutput) Index(i pulumi.IntInput) WebAclRuleOutput {
 }
 
 type WebAclRuleAction struct {
-	// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+	// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 	Type string `pulumi:"type"`
 }
 
@@ -2129,7 +2036,7 @@ type WebAclRuleActionInput interface {
 }
 
 type WebAclRuleActionArgs struct {
-	// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+	// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2210,7 +2117,7 @@ func (o WebAclRuleActionOutput) ToWebAclRuleActionPtrOutputWithContext(ctx conte
 	}).(WebAclRuleActionPtrOutput)
 }
 
-// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 func (o WebAclRuleActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclRuleAction) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2239,7 +2146,7 @@ func (o WebAclRuleActionPtrOutput) Elem() WebAclRuleActionOutput {
 	}).(WebAclRuleActionOutput)
 }
 
-// Specifies how you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
+// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 func (o WebAclRuleActionPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleAction) *string {
 		if v == nil {
@@ -2250,6 +2157,7 @@ func (o WebAclRuleActionPtrOutput) Type() pulumi.StringPtrOutput {
 }
 
 type WebAclRuleOverrideAction struct {
+	// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 	Type string `pulumi:"type"`
 }
 
@@ -2265,6 +2173,7 @@ type WebAclRuleOverrideActionInput interface {
 }
 
 type WebAclRuleOverrideActionArgs struct {
+	// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2345,6 +2254,7 @@ func (o WebAclRuleOverrideActionOutput) ToWebAclRuleOverrideActionPtrOutputWithC
 	}).(WebAclRuleOverrideActionPtrOutput)
 }
 
+// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 func (o WebAclRuleOverrideActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v WebAclRuleOverrideAction) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2373,6 +2283,7 @@ func (o WebAclRuleOverrideActionPtrOutput) Elem() WebAclRuleOverrideActionOutput
 	}).(WebAclRuleOverrideActionOutput)
 }
 
+// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
 func (o WebAclRuleOverrideActionPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebAclRuleOverrideAction) *string {
 		if v == nil {
@@ -2383,7 +2294,7 @@ func (o WebAclRuleOverrideActionPtrOutput) Type() pulumi.StringPtrOutput {
 }
 
 type XssMatchSetXssMatchTuple struct {
-	// Specifies where in a web request to look for cross-site scripting attacks.
+	// Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
 	FieldToMatch XssMatchSetXssMatchTupleFieldToMatch `pulumi:"fieldToMatch"`
 	// Which text transformation, if any, to perform on the web request before inspecting the request for cross-site scripting attacks.
 	TextTransformation string `pulumi:"textTransformation"`
@@ -2401,7 +2312,7 @@ type XssMatchSetXssMatchTupleInput interface {
 }
 
 type XssMatchSetXssMatchTupleArgs struct {
-	// Specifies where in a web request to look for cross-site scripting attacks.
+	// Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
 	FieldToMatch XssMatchSetXssMatchTupleFieldToMatchInput `pulumi:"fieldToMatch"`
 	// Which text transformation, if any, to perform on the web request before inspecting the request for cross-site scripting attacks.
 	TextTransformation pulumi.StringInput `pulumi:"textTransformation"`
@@ -2458,7 +2369,7 @@ func (o XssMatchSetXssMatchTupleOutput) ToXssMatchSetXssMatchTupleOutputWithCont
 	return o
 }
 
-// Specifies where in a web request to look for cross-site scripting attacks.
+// Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
 func (o XssMatchSetXssMatchTupleOutput) FieldToMatch() XssMatchSetXssMatchTupleFieldToMatchOutput {
 	return o.ApplyT(func(v XssMatchSetXssMatchTuple) XssMatchSetXssMatchTupleFieldToMatch { return v.FieldToMatch }).(XssMatchSetXssMatchTupleFieldToMatchOutput)
 }
@@ -2491,7 +2402,7 @@ func (o XssMatchSetXssMatchTupleArrayOutput) Index(i pulumi.IntInput) XssMatchSe
 type XssMatchSetXssMatchTupleFieldToMatch struct {
 	// When the value of `type` is `HEADER`, enter the name of the header that you want the WAF to search, for example, `User-Agent` or `Referer`. If the value of `type` is any other value, omit `data`.
 	Data *string `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
 	Type string `pulumi:"type"`
 }
 
@@ -2509,7 +2420,7 @@ type XssMatchSetXssMatchTupleFieldToMatchInput interface {
 type XssMatchSetXssMatchTupleFieldToMatchArgs struct {
 	// When the value of `type` is `HEADER`, enter the name of the header that you want the WAF to search, for example, `User-Agent` or `Referer`. If the value of `type` is any other value, omit `data`.
 	Data pulumi.StringPtrInput `pulumi:"data"`
-	// The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+	// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2544,7 +2455,7 @@ func (o XssMatchSetXssMatchTupleFieldToMatchOutput) Data() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v XssMatchSetXssMatchTupleFieldToMatch) *string { return v.Data }).(pulumi.StringPtrOutput)
 }
 
-// The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
 func (o XssMatchSetXssMatchTupleFieldToMatchOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v XssMatchSetXssMatchTupleFieldToMatch) string { return v.Type }).(pulumi.StringOutput)
 }

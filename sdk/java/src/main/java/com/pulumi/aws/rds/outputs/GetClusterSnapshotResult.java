@@ -26,10 +26,6 @@ public final class GetClusterSnapshotResult {
      * 
      */
     private List<String> availabilityZones;
-    /**
-     * @return DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
-     * 
-     */
     private @Nullable String dbClusterIdentifier;
     /**
      * @return ARN for the DB Cluster Snapshot.
@@ -92,10 +88,6 @@ public final class GetClusterSnapshotResult {
      * 
      */
     private Boolean storageEncrypted;
-    /**
-     * @return Map of tags for the resource.
-     * 
-     */
     private Map<String,String> tags;
     /**
      * @return VPC ID associated with the DB cluster snapshot.
@@ -118,10 +110,6 @@ public final class GetClusterSnapshotResult {
     public List<String> availabilityZones() {
         return this.availabilityZones;
     }
-    /**
-     * @return DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
-     * 
-     */
     public Optional<String> dbClusterIdentifier() {
         return Optional.ofNullable(this.dbClusterIdentifier);
     }
@@ -220,10 +208,6 @@ public final class GetClusterSnapshotResult {
     public Boolean storageEncrypted() {
         return this.storageEncrypted;
     }
-    /**
-     * @return Map of tags for the resource.
-     * 
-     */
     public Map<String,String> tags() {
         return this.tags;
     }

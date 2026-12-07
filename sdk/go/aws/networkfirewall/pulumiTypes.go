@@ -10268,6 +10268,103 @@ func (o GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateArrayOutput) I
 	}).(GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput)
 }
 
+type GetFirewallIgwFirewallConfiguration struct {
+	// How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
+	EnforcementMode string `pulumi:"enforcementMode"`
+}
+
+// GetFirewallIgwFirewallConfigurationInput is an input type that accepts GetFirewallIgwFirewallConfigurationArgs and GetFirewallIgwFirewallConfigurationOutput values.
+// You can construct a concrete instance of `GetFirewallIgwFirewallConfigurationInput` via:
+//
+//	GetFirewallIgwFirewallConfigurationArgs{...}
+type GetFirewallIgwFirewallConfigurationInput interface {
+	pulumi.Input
+
+	ToGetFirewallIgwFirewallConfigurationOutput() GetFirewallIgwFirewallConfigurationOutput
+	ToGetFirewallIgwFirewallConfigurationOutputWithContext(context.Context) GetFirewallIgwFirewallConfigurationOutput
+}
+
+type GetFirewallIgwFirewallConfigurationArgs struct {
+	// How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
+	EnforcementMode pulumi.StringInput `pulumi:"enforcementMode"`
+}
+
+func (GetFirewallIgwFirewallConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFirewallIgwFirewallConfiguration)(nil)).Elem()
+}
+
+func (i GetFirewallIgwFirewallConfigurationArgs) ToGetFirewallIgwFirewallConfigurationOutput() GetFirewallIgwFirewallConfigurationOutput {
+	return i.ToGetFirewallIgwFirewallConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetFirewallIgwFirewallConfigurationArgs) ToGetFirewallIgwFirewallConfigurationOutputWithContext(ctx context.Context) GetFirewallIgwFirewallConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFirewallIgwFirewallConfigurationOutput)
+}
+
+// GetFirewallIgwFirewallConfigurationArrayInput is an input type that accepts GetFirewallIgwFirewallConfigurationArray and GetFirewallIgwFirewallConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetFirewallIgwFirewallConfigurationArrayInput` via:
+//
+//	GetFirewallIgwFirewallConfigurationArray{ GetFirewallIgwFirewallConfigurationArgs{...} }
+type GetFirewallIgwFirewallConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetFirewallIgwFirewallConfigurationArrayOutput() GetFirewallIgwFirewallConfigurationArrayOutput
+	ToGetFirewallIgwFirewallConfigurationArrayOutputWithContext(context.Context) GetFirewallIgwFirewallConfigurationArrayOutput
+}
+
+type GetFirewallIgwFirewallConfigurationArray []GetFirewallIgwFirewallConfigurationInput
+
+func (GetFirewallIgwFirewallConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFirewallIgwFirewallConfiguration)(nil)).Elem()
+}
+
+func (i GetFirewallIgwFirewallConfigurationArray) ToGetFirewallIgwFirewallConfigurationArrayOutput() GetFirewallIgwFirewallConfigurationArrayOutput {
+	return i.ToGetFirewallIgwFirewallConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetFirewallIgwFirewallConfigurationArray) ToGetFirewallIgwFirewallConfigurationArrayOutputWithContext(ctx context.Context) GetFirewallIgwFirewallConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFirewallIgwFirewallConfigurationArrayOutput)
+}
+
+type GetFirewallIgwFirewallConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetFirewallIgwFirewallConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFirewallIgwFirewallConfiguration)(nil)).Elem()
+}
+
+func (o GetFirewallIgwFirewallConfigurationOutput) ToGetFirewallIgwFirewallConfigurationOutput() GetFirewallIgwFirewallConfigurationOutput {
+	return o
+}
+
+func (o GetFirewallIgwFirewallConfigurationOutput) ToGetFirewallIgwFirewallConfigurationOutputWithContext(ctx context.Context) GetFirewallIgwFirewallConfigurationOutput {
+	return o
+}
+
+// How the internet gateway firewall enforces its rules. `POLICY_CONTROLLED` means the firewall policy that AWS Network Security Manager associates with the firewall sets the enforcement mode.
+func (o GetFirewallIgwFirewallConfigurationOutput) EnforcementMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFirewallIgwFirewallConfiguration) string { return v.EnforcementMode }).(pulumi.StringOutput)
+}
+
+type GetFirewallIgwFirewallConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFirewallIgwFirewallConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFirewallIgwFirewallConfiguration)(nil)).Elem()
+}
+
+func (o GetFirewallIgwFirewallConfigurationArrayOutput) ToGetFirewallIgwFirewallConfigurationArrayOutput() GetFirewallIgwFirewallConfigurationArrayOutput {
+	return o
+}
+
+func (o GetFirewallIgwFirewallConfigurationArrayOutput) ToGetFirewallIgwFirewallConfigurationArrayOutputWithContext(ctx context.Context) GetFirewallIgwFirewallConfigurationArrayOutput {
+	return o
+}
+
+func (o GetFirewallIgwFirewallConfigurationArrayOutput) Index(i pulumi.IntInput) GetFirewallIgwFirewallConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFirewallIgwFirewallConfiguration {
+		return vs[0].([]GetFirewallIgwFirewallConfiguration)[vs[1].(int)]
+	}).(GetFirewallIgwFirewallConfigurationOutput)
+}
+
 type GetFirewallPolicyFirewallPolicy struct {
 	EnableTlsSessionHolding         bool                                                         `pulumi:"enableTlsSessionHolding"`
 	PolicyVariables                 []GetFirewallPolicyFirewallPolicyPolicyVariable              `pulumi:"policyVariables"`
@@ -12010,6 +12107,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallFirewallStatusSyncStateAttachmentArrayInput)(nil)).Elem(), GetFirewallFirewallStatusSyncStateAttachmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateInput)(nil)).Elem(), GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateArrayInput)(nil)).Elem(), GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallIgwFirewallConfigurationInput)(nil)).Elem(), GetFirewallIgwFirewallConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallIgwFirewallConfigurationArrayInput)(nil)).Elem(), GetFirewallIgwFirewallConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallPolicyFirewallPolicyInput)(nil)).Elem(), GetFirewallPolicyFirewallPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallPolicyFirewallPolicyArrayInput)(nil)).Elem(), GetFirewallPolicyFirewallPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFirewallPolicyFirewallPolicyPolicyVariableInput)(nil)).Elem(), GetFirewallPolicyFirewallPolicyPolicyVariableArgs{})
@@ -12198,6 +12297,8 @@ func init() {
 	pulumi.RegisterOutputType(GetFirewallFirewallStatusSyncStateAttachmentArrayOutput{})
 	pulumi.RegisterOutputType(GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput{})
 	pulumi.RegisterOutputType(GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateArrayOutput{})
+	pulumi.RegisterOutputType(GetFirewallIgwFirewallConfigurationOutput{})
+	pulumi.RegisterOutputType(GetFirewallIgwFirewallConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetFirewallPolicyFirewallPolicyOutput{})
 	pulumi.RegisterOutputType(GetFirewallPolicyFirewallPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetFirewallPolicyFirewallPolicyPolicyVariableOutput{})

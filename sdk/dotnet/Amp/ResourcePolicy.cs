@@ -216,7 +216,7 @@ namespace Pulumi.Aws.Amp
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Revision ID of the current resource-based policy.
+        /// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         /// </summary>
         [Output("revisionId")]
         public Output<string> RevisionId { get; private set; } = null!;
@@ -291,7 +291,7 @@ namespace Pulumi.Aws.Amp
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Revision ID of the current resource-based policy.
+        /// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         /// </summary>
         [Input("revisionId")]
         public Input<string>? RevisionId { get; set; }
@@ -328,7 +328,7 @@ namespace Pulumi.Aws.Amp
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Revision ID of the current resource-based policy.
+        /// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
         /// </summary>
         [Input("revisionId")]
         public Input<string>? RevisionId { get; set; }

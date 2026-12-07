@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Bedrock.Outputs
     public sealed class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery
     {
         /// <summary>
-        /// OAuth2 authorization server metadata resolved by the service. See `AuthorizationServerMetadata` Block below.
+        /// OAuth2 authorization server metadata resolved by the service. See `AuthorizationServerMetadata` Block above.
         /// </summary>
         public readonly Outputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata? AuthorizationServerMetadata;
         /// <summary>

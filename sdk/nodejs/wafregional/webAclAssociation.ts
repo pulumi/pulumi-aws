@@ -128,7 +128,7 @@ export class WebAclAssociation extends pulumi.CustomResource {
      */
     declare public readonly resourceArn: pulumi.Output<string>;
     /**
-     * The ID of the WAF Regional WebACL to create an association.
+     * ID of the WAF Regional WebACL to create an association.
      */
     declare public readonly webAclId: pulumi.Output<string>;
 
@@ -178,7 +178,7 @@ export interface WebAclAssociationState {
      */
     resourceArn?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the WAF Regional WebACL to create an association.
+     * ID of the WAF Regional WebACL to create an association.
      */
     webAclId?: pulumi.Input<string | undefined>;
 }
@@ -196,7 +196,7 @@ export interface WebAclAssociationArgs {
      */
     resourceArn: pulumi.Input<string>;
     /**
-     * The ID of the WAF Regional WebACL to create an association.
+     * ID of the WAF Regional WebACL to create an association.
      */
     webAclId: pulumi.Input<string>;
 }

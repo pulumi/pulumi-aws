@@ -22,11 +22,13 @@ import * as utilities from "../utilities";
  *
  * ### Kinesis Usage
  *
+ * EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aws from "@pulumi/aws";
  *
- * const console = new aws.cloudwatch.EventRule("console", {
+ * const exampleEventRule = new aws.cloudwatch.EventRule("example", {
  *     name: "capture-ec2-scaling-events",
  *     description: "Capture all EC2 scaling events",
  *     eventPattern: JSON.stringify({
@@ -39,26 +41,46 @@ import * as utilities from "../utilities";
  *         ],
  *     }),
  * });
- * const testStream = new aws.kinesis.Stream("test_stream", {
+ * const exampleStream = new aws.kinesis.Stream("example", {
  *     streamModeDetails: {
  *         streamMode: "ON_DEMAND",
  *     },
- *     name: "pulumi-kinesis-test",
+ *     name: "pulumi-kinesis-example",
  * });
- * const yada = new aws.cloudwatch.EventTarget("yada", {
- *     runCommandTargets: [
- *         {
- *             key: "tag:Name",
- *             values: ["FooBar"],
- *         },
- *         {
- *             key: "InstanceIds",
- *             values: ["i-162058cd308bffec2"],
- *         },
- *     ],
- *     targetId: "Yada",
- *     rule: console.name,
- *     arn: testStream.arn,
+ * const eventBusInvokeKinesisTrust = aws.iam.getPolicyDocument({
+ *     statements: [{
+ *         principals: [{
+ *             type: "Service",
+ *             identifiers: ["events.amazonaws.com"],
+ *         }],
+ *         effect: "Allow",
+ *         actions: ["sts:AssumeRole"],
+ *     }],
+ * });
+ * const eventBusInvokeKinesisRole = new aws.iam.Role("event_bus_invoke_kinesis", {
+ *     name: "event-bus-invoke-kinesis",
+ *     assumeRolePolicy: eventBusInvokeKinesisTrust.then(eventBusInvokeKinesisTrust => eventBusInvokeKinesisTrust.json),
+ * });
+ * const example = new aws.cloudwatch.EventTarget("example", {
+ *     targetId: "example-target",
+ *     rule: exampleEventRule.name,
+ *     arn: exampleStream.arn,
+ *     roleArn: eventBusInvokeKinesisRole.arn,
+ * });
+ * const eventBusInvokeKinesis = aws.iam.getPolicyDocumentOutput({
+ *     statements: [{
+ *         effect: "Allow",
+ *         actions: [
+ *             "kinesis:PutRecord",
+ *             "kinesis:PutRecords",
+ *         ],
+ *         resources: [exampleStream.arn],
+ *     }],
+ * });
+ * const eventBusInvokeKinesisRolePolicy = new aws.iam.RolePolicy("event_bus_invoke_kinesis", {
+ *     name: "event-bus-invoke-kinesis",
+ *     role: eventBusInvokeKinesisRole.id,
+ *     policy: eventBusInvokeKinesis.json,
  * });
  * ```
  *

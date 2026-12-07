@@ -37,7 +37,7 @@ public final class GetWorkspaceResult {
     private String ipAddress;
     private String region;
     /**
-     * @return Indicates whether the data stored on the root volume is encrypted.
+     * @return Whether the data stored on the root volume is encrypted.
      * 
      */
     private Boolean rootVolumeEncryptionEnabled;
@@ -53,8 +53,7 @@ public final class GetWorkspaceResult {
     private Map<String,String> tags;
     private String userName;
     /**
-     * @return Indicates whether the data stored on the user volume
-     * is encrypted.
+     * @return Whether the data stored on the user volume is encrypted.
      * 
      */
     private Boolean userVolumeEncryptionEnabled;
@@ -106,7 +105,7 @@ public final class GetWorkspaceResult {
         return this.region;
     }
     /**
-     * @return Indicates whether the data stored on the root volume is encrypted.
+     * @return Whether the data stored on the root volume is encrypted.
      * 
      */
     public Boolean rootVolumeEncryptionEnabled() {
@@ -130,8 +129,7 @@ public final class GetWorkspaceResult {
         return this.userName;
     }
     /**
-     * @return Indicates whether the data stored on the user volume
-     * is encrypted.
+     * @return Whether the data stored on the user volume is encrypted.
      * 
      */
     public Boolean userVolumeEncryptionEnabled() {

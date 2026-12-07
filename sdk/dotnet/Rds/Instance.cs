@@ -133,6 +133,28 @@ namespace Pulumi.Aws.Rds
     /// });
     /// ```
     /// 
+    /// ### Read Replica of a Multi-AZ DB Cluster
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var replica = new Aws.Rds.Instance("replica", new()
+    ///     {
+    ///         Identifier = "example-replica",
+    ///         InstanceClass = example.DbClusterInstanceClass,
+    ///         ReplicateSourceDbCluster = example.ClusterIdentifier,
+    ///         SkipFinalSnapshot = true,
+    ///         StorageEncrypted = example.StorageEncrypted,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### RDS Custom for SQL Server
     /// 
     /// ```csharp
@@ -405,7 +427,7 @@ namespace Pulumi.Aws.Rds
     /// });
     /// ```
     /// 
-    /// &gt; **NOTE:** Removing the `ReplicateSourceDb` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
+    /// &gt; **NOTE:** Removing the `ReplicateSourceDb` or `ReplicateSourceDbCluster` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
     /// 
     /// For more detailed documentation about each argument, refer to the [AWS official documentation](http://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
     /// 
@@ -438,7 +460,7 @@ namespace Pulumi.Aws.Rds
         public Output<string> Address { get; private set; } = null!;
 
         /// <summary>
-        /// Allocated storage in gibibytes. If `MaxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `ReplicateSourceDb` is set, the value is ignored during the creation of the instance.
+        /// Allocated storage in gibibytes. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. If `MaxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `ReplicateSourceDb` or `ReplicateSourceDbCluster` is set, the value is ignored during the creation of the instance.
         /// </summary>
         [Output("allocatedStorage")]
         public Output<int> AllocatedStorage { get; private set; } = null!;
@@ -504,7 +526,7 @@ namespace Pulumi.Aws.Rds
         public Output<string> CaCertIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `ReplicateSourceDb`, `RestoreToPointInTime`, `S3Import`, or `SnapshotIdentifier`.
+        /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `ReplicateSourceDb`, `ReplicateSourceDbCluster`, `RestoreToPointInTime`, `S3Import`, or `SnapshotIdentifier`.
         /// </summary>
         [Output("characterSetName")]
         public Output<string> CharacterSetName { get; private set; } = null!;
@@ -612,7 +634,7 @@ namespace Pulumi.Aws.Rds
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        /// Database engine to use. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
@@ -853,6 +875,12 @@ namespace Pulumi.Aws.Rds
         public Output<string?> ReplicateSourceDb { get; private set; } = null!;
 
         /// <summary>
+        /// Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `ClusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `BackupRetentionPeriod` greater than `0`. Conflicts with `ReplicateSourceDb`. The replica inherits encryption from the source cluster, so set `StorageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+        /// </summary>
+        [Output("replicateSourceDbCluster")]
+        public Output<string?> ReplicateSourceDbCluster { get; private set; } = null!;
+
+        /// <summary>
         /// RDS Resource ID of this instance.
         /// </summary>
         [Output("resourceId")]
@@ -937,7 +965,7 @@ namespace Pulumi.Aws.Rds
         public Output<bool?> UpgradeStorageConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Username for the master DB user. Cannot be specified for a replica.
+        /// Username for the master DB user. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. Cannot be specified for a replica.
         /// </summary>
         [Output("username")]
         public Output<string> Username { get; private set; } = null!;
@@ -1006,7 +1034,7 @@ namespace Pulumi.Aws.Rds
     public sealed class InstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allocated storage in gibibytes. If `MaxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `ReplicateSourceDb` is set, the value is ignored during the creation of the instance.
+        /// Allocated storage in gibibytes. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. If `MaxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `ReplicateSourceDb` or `ReplicateSourceDbCluster` is set, the value is ignored during the creation of the instance.
         /// </summary>
         [Input("allocatedStorage")]
         public Input<int>? AllocatedStorage { get; set; }
@@ -1066,7 +1094,7 @@ namespace Pulumi.Aws.Rds
         public Input<string>? CaCertIdentifier { get; set; }
 
         /// <summary>
-        /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `ReplicateSourceDb`, `RestoreToPointInTime`, `S3Import`, or `SnapshotIdentifier`.
+        /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `ReplicateSourceDb`, `ReplicateSourceDbCluster`, `RestoreToPointInTime`, `S3Import`, or `SnapshotIdentifier`.
         /// </summary>
         [Input("characterSetName")]
         public Input<string>? CharacterSetName { get; set; }
@@ -1180,7 +1208,7 @@ namespace Pulumi.Aws.Rds
         }
 
         /// <summary>
-        /// Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        /// Database engine to use. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -1405,6 +1433,12 @@ namespace Pulumi.Aws.Rds
         public Input<string>? ReplicateSourceDb { get; set; }
 
         /// <summary>
+        /// Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `ClusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `BackupRetentionPeriod` greater than `0`. Conflicts with `ReplicateSourceDb`. The replica inherits encryption from the source cluster, so set `StorageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+        /// </summary>
+        [Input("replicateSourceDbCluster")]
+        public Input<string>? ReplicateSourceDbCluster { get; set; }
+
+        /// <summary>
         /// Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `Identifier` argument to be set with the name of the new DB instance to be created. See `RestoreToPointInTime` Block below for details.
         /// </summary>
         [Input("restoreToPointInTime")]
@@ -1471,7 +1505,7 @@ namespace Pulumi.Aws.Rds
         public Input<bool>? UpgradeStorageConfig { get; set; }
 
         /// <summary>
-        /// Username for the master DB user. Cannot be specified for a replica.
+        /// Username for the master DB user. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. Cannot be specified for a replica.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }
@@ -1515,7 +1549,7 @@ namespace Pulumi.Aws.Rds
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// Allocated storage in gibibytes. If `MaxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `ReplicateSourceDb` is set, the value is ignored during the creation of the instance.
+        /// Allocated storage in gibibytes. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. If `MaxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `ReplicateSourceDb` or `ReplicateSourceDbCluster` is set, the value is ignored during the creation of the instance.
         /// </summary>
         [Input("allocatedStorage")]
         public Input<int>? AllocatedStorage { get; set; }
@@ -1581,7 +1615,7 @@ namespace Pulumi.Aws.Rds
         public Input<string>? CaCertIdentifier { get; set; }
 
         /// <summary>
-        /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `ReplicateSourceDb`, `RestoreToPointInTime`, `S3Import`, or `SnapshotIdentifier`.
+        /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `ReplicateSourceDb`, `ReplicateSourceDbCluster`, `RestoreToPointInTime`, `S3Import`, or `SnapshotIdentifier`.
         /// </summary>
         [Input("characterSetName")]
         public Input<string>? CharacterSetName { get; set; }
@@ -1701,7 +1735,7 @@ namespace Pulumi.Aws.Rds
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+        /// Database engine to use. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -1980,6 +2014,12 @@ namespace Pulumi.Aws.Rds
         public Input<string>? ReplicateSourceDb { get; set; }
 
         /// <summary>
+        /// Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `ClusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `BackupRetentionPeriod` greater than `0`. Conflicts with `ReplicateSourceDb`. The replica inherits encryption from the source cluster, so set `StorageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+        /// </summary>
+        [Input("replicateSourceDbCluster")]
+        public Input<string>? ReplicateSourceDbCluster { get; set; }
+
+        /// <summary>
         /// RDS Resource ID of this instance.
         /// </summary>
         [Input("resourceId")]
@@ -2076,7 +2116,7 @@ namespace Pulumi.Aws.Rds
         public Input<bool>? UpgradeStorageConfig { get; set; }
 
         /// <summary>
-        /// Username for the master DB user. Cannot be specified for a replica.
+        /// Username for the master DB user. Required unless a `SnapshotIdentifier`, `ReplicateSourceDb`, or `ReplicateSourceDbCluster` is provided. Cannot be specified for a replica.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }

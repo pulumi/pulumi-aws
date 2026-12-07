@@ -158,28 +158,28 @@ public class WebAclLoggingConfiguration extends com.pulumi.resources.CustomResou
         return this.logDestinationConfigs;
     }
     /**
-     * Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the Logging Filter section below.
+     * Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `loggingFilter` Block section below.
      * 
      */
     @Export(name="loggingFilter", refs={WebAclLoggingConfigurationLoggingFilter.class}, tree="[0]")
     private Output</* @Nullable */ WebAclLoggingConfigurationLoggingFilter> loggingFilter;
 
     /**
-     * @return Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the Logging Filter section below.
+     * @return Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `loggingFilter` Block section below.
      * 
      */
     public Output<Optional<WebAclLoggingConfigurationLoggingFilter>> loggingFilter() {
         return Codegen.optional(this.loggingFilter);
     }
     /**
-     * Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See Redacted Fields below for more details.
+     * Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See `redactedFields` Block below for more details.
      * 
      */
     @Export(name="redactedFields", refs={List.class,WebAclLoggingConfigurationRedactedField.class}, tree="[0,1]")
     private Output</* @Nullable */ List<WebAclLoggingConfigurationRedactedField>> redactedFields;
 
     /**
-     * @return Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See Redacted Fields below for more details.
+     * @return Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See `redactedFields` Block below for more details.
      * 
      */
     public Output<Optional<List<WebAclLoggingConfigurationRedactedField>>> redactedFields() {

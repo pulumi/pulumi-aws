@@ -18,6 +18,29 @@ import * as utilities from "../utilities";
  * const example = new aws.ivs.Channel("example", {name: "channel-1"});
  * ```
  *
+ * ### With Recording Configuration
+ *
+ * This example records broadcasts from the channel to an S3 bucket. To start streaming, configure streaming software with the channel's `ingestEndpoint` and the stream key from the `aws.ivs.getStreamKey` data source.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = new aws.s3.Bucket("example", {bucketPrefix: "example-ivs-recordings-"});
+ * const exampleRecordingConfiguration = new aws.ivs.RecordingConfiguration("example", {
+ *     destinationConfiguration: {
+ *         s3: {
+ *             bucketName: example.id,
+ *         },
+ *     },
+ *     name: "example",
+ * });
+ * const exampleChannel = new aws.ivs.Channel("example", {
+ *     name: "example",
+ *     recordingConfigurationArn: exampleRecordingConfiguration.arn,
+ * });
+ * ```
+ *
  * ## Import
  *
  * ### Identity Schema

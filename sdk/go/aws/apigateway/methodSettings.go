@@ -18,8 +18,6 @@ import (
 //
 // ## Example Usage
 //
-// ### End-to-end
-//
 // ### Off
 //
 // ```go

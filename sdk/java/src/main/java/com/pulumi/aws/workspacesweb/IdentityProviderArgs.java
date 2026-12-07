@@ -18,16 +18,14 @@ public final class IdentityProviderArgs extends com.pulumi.resources.ResourceArg
     public static final IdentityProviderArgs Empty = new IdentityProviderArgs();
 
     /**
-     * Identity provider details. The following list describes the provider detail keys for each identity provider type:
-     * * For Google and Login with Amazon:
+     * Identity provider details. The keys depend on `identityProviderType`: `Google` and `LoginWithAmazon` use `clientId`, `clientSecret`, and `authorizeScopes`. `Facebook` uses `clientId`, `clientSecret`, `authorizeScopes`, and `apiVersion`. `SignInWithApple` uses `clientId`, `teamId`, `keyId`, `privateKey`, and `authorizeScopes`. `OIDC` uses `clientId`, `clientSecret`, `attributesRequestMethod`, `oidcIssuer`, and `authorizeScopes`, plus `authorizeUrl`, `tokenUrl`, `attributesUrl`, and `jwksUri` if they aren&#39;t available from the discovery URL in `oidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
      * 
      */
     @Import(name="identityProviderDetails", required=true)
     private Output<Map<String,String>> identityProviderDetails;
 
     /**
-     * @return Identity provider details. The following list describes the provider detail keys for each identity provider type:
-     * * For Google and Login with Amazon:
+     * @return Identity provider details. The keys depend on `identityProviderType`: `Google` and `LoginWithAmazon` use `clientId`, `clientSecret`, and `authorizeScopes`. `Facebook` uses `clientId`, `clientSecret`, `authorizeScopes`, and `apiVersion`. `SignInWithApple` uses `clientId`, `teamId`, `keyId`, `privateKey`, and `authorizeScopes`. `OIDC` uses `clientId`, `clientSecret`, `attributesRequestMethod`, `oidcIssuer`, and `authorizeScopes`, plus `authorizeUrl`, `tokenUrl`, `attributesUrl`, and `jwksUri` if they aren&#39;t available from the discovery URL in `oidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
      * 
      */
     public Output<Map<String,String>> identityProviderDetails() {
@@ -143,8 +141,7 @@ public final class IdentityProviderArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param identityProviderDetails Identity provider details. The following list describes the provider detail keys for each identity provider type:
-         * * For Google and Login with Amazon:
+         * @param identityProviderDetails Identity provider details. The keys depend on `identityProviderType`: `Google` and `LoginWithAmazon` use `clientId`, `clientSecret`, and `authorizeScopes`. `Facebook` uses `clientId`, `clientSecret`, `authorizeScopes`, and `apiVersion`. `SignInWithApple` uses `clientId`, `teamId`, `keyId`, `privateKey`, and `authorizeScopes`. `OIDC` uses `clientId`, `clientSecret`, `attributesRequestMethod`, `oidcIssuer`, and `authorizeScopes`, plus `authorizeUrl`, `tokenUrl`, `attributesUrl`, and `jwksUri` if they aren&#39;t available from the discovery URL in `oidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
          * 
          * @return builder
          * 
@@ -155,8 +152,7 @@ public final class IdentityProviderArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param identityProviderDetails Identity provider details. The following list describes the provider detail keys for each identity provider type:
-         * * For Google and Login with Amazon:
+         * @param identityProviderDetails Identity provider details. The keys depend on `identityProviderType`: `Google` and `LoginWithAmazon` use `clientId`, `clientSecret`, and `authorizeScopes`. `Facebook` uses `clientId`, `clientSecret`, `authorizeScopes`, and `apiVersion`. `SignInWithApple` uses `clientId`, `teamId`, `keyId`, `privateKey`, and `authorizeScopes`. `OIDC` uses `clientId`, `clientSecret`, `attributesRequestMethod`, `oidcIssuer`, and `authorizeScopes`, plus `authorizeUrl`, `tokenUrl`, `attributesUrl`, and `jwksUri` if they aren&#39;t available from the discovery URL in `oidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
          * 
          * @return builder
          * 

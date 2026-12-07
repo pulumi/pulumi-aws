@@ -28,8 +28,8 @@ class NetworkSettingsArgs:
         The set of arguments for constructing a NetworkSettings resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: One or more security groups used to control access from streaming instances to your VPC.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC that streaming instances will connect to.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC that streaming instances will connect to.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -59,7 +59,7 @@ class NetworkSettingsArgs:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+        Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -71,7 +71,7 @@ class NetworkSettingsArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The VPC that streaming instances will connect to.
+        VPC that streaming instances will connect to.
 
         The following arguments are optional:
         """
@@ -124,10 +124,10 @@ class _NetworkSettingsState:
         :param pulumi.Input[_builtins.str] network_settings_arn: ARN of the network settings resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: One or more security groups used to control access from streaming instances to your VPC.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC that streaming instances will connect to.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC that streaming instances will connect to.
                
                The following arguments are optional:
         """
@@ -200,7 +200,7 @@ class _NetworkSettingsState:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+        Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -236,7 +236,7 @@ class _NetworkSettingsState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPC that streaming instances will connect to.
+        VPC that streaming instances will connect to.
 
         The following arguments are optional:
         """
@@ -311,9 +311,9 @@ class NetworkSettings(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: One or more security groups used to control access from streaming instances to your VPC.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC that streaming instances will connect to.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC that streaming instances will connect to.
                
                The following arguments are optional:
         """
@@ -445,10 +445,10 @@ class NetworkSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_settings_arn: ARN of the network settings resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: One or more security groups used to control access from streaming instances to your VPC.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC that streaming instances will connect to.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC that streaming instances will connect to.
                
                The following arguments are optional:
         """
@@ -524,7 +524,7 @@ class NetworkSettings(pulumi.CustomResource):
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
+        Subnets in which network interfaces are created to connect streaming instances to your VPC. At least two subnet IDs must be specified.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -548,7 +548,7 @@ class NetworkSettings(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The VPC that streaming instances will connect to.
+        VPC that streaming instances will connect to.
 
         The following arguments are optional:
         """

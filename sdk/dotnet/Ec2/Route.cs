@@ -157,6 +157,12 @@ namespace Pulumi.Aws.Ec2
         public Output<string?> GatewayId { get; private set; } = null!;
 
         /// <summary>
+        /// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+        /// </summary>
+        [Output("igwFirewalls")]
+        public Output<ImmutableArray<Outputs.RouteIgwFirewall>> IgwFirewalls { get; private set; } = null!;
+
+        /// <summary>
         /// Identifier of an EC2 instance.
         /// </summary>
         [Output("instanceId")]
@@ -437,6 +443,18 @@ namespace Pulumi.Aws.Ec2
         /// </summary>
         [Input("gatewayId")]
         public Input<string>? GatewayId { get; set; }
+
+        [Input("igwFirewalls")]
+        private InputList<Inputs.RouteIgwFirewallGetArgs>? _igwFirewalls;
+
+        /// <summary>
+        /// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+        /// </summary>
+        public InputList<Inputs.RouteIgwFirewallGetArgs> IgwFirewalls
+        {
+            get => _igwFirewalls ?? (_igwFirewalls = new InputList<Inputs.RouteIgwFirewallGetArgs>());
+            set => _igwFirewalls = value;
+        }
 
         /// <summary>
         /// Identifier of an EC2 instance.

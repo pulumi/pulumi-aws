@@ -33,6 +33,7 @@ __all__ = [
     'DefaultRouteTableRoute',
     'DefaultSecurityGroupEgress',
     'DefaultSecurityGroupIngress',
+    'DefaultVpcNetworkFirewallAssociation',
     'EipDomainNameTimeouts',
     'EncryptionControlResourceExclusions',
     'EncryptionControlResourceExclusionsEgressOnlyInternetGateway',
@@ -237,6 +238,7 @@ __all__ = [
     'NetworkInterfacePermissionTimeouts',
     'PeeringConnectionOptionsAccepter',
     'PeeringConnectionOptionsRequester',
+    'RouteIgwFirewall',
     'RouteTableRoute',
     'SecondaryNetworkIpv4CidrBlockAssociation',
     'SecondaryNetworkTimeouts',
@@ -301,6 +303,7 @@ __all__ = [
     'VpcIpamPoolSourceResource',
     'VpcIpamResourceDiscoveryOperatingRegion',
     'VpcIpamResourceDiscoveryOrganizationalUnitExclusion',
+    'VpcNetworkFirewallAssociation',
     'VpcPeeringConnectionAccepter',
     'VpcPeeringConnectionAccepterAccepter',
     'VpcPeeringConnectionAccepterRequester',
@@ -501,6 +504,7 @@ __all__ = [
     'GetPrefixListFilterResult',
     'GetPublicIpv4PoolPoolAddressRangeResult',
     'GetPublicIpv4PoolsFilterResult',
+    'GetRouteIgwFirewallResult',
     'GetRouteTableAssociationResult',
     'GetRouteTableFilterResult',
     'GetRouteTableRouteResult',
@@ -531,6 +535,7 @@ __all__ = [
     'GetVpcIpamsIpamResult',
     'GetVpcIpamsIpamOperatingRegionResult',
     'GetVpcIpv6CidrBlockAssociationResult',
+    'GetVpcNetworkFirewallAssociationResult',
     'GetVpcPeeringConnectionCidrBlockSetResult',
     'GetVpcPeeringConnectionFilterResult',
     'GetVpcPeeringConnectionIpv6CidrBlockSetResult',
@@ -2153,6 +2158,56 @@ class DefaultSecurityGroupIngress(dict):
         Whether the security group itself will be added as a source to this egress rule.
         """
         return pulumi.get(self, "self")
+
+
+@pulumi.output_type
+class DefaultVpcNetworkFirewallAssociation(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "firewallArn":
+            suggest = "firewall_arn"
+        elif key == "firewallMode":
+            suggest = "firewall_mode"
+        elif key == "firewallOnboardingStatus":
+            suggest = "firewall_onboarding_status"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DefaultVpcNetworkFirewallAssociation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DefaultVpcNetworkFirewallAssociation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DefaultVpcNetworkFirewallAssociation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 firewall_arn: Optional[_builtins.str] = None,
+                 firewall_mode: Optional[_builtins.str] = None,
+                 firewall_onboarding_status: Optional[_builtins.str] = None):
+        if firewall_arn is not None:
+            pulumi.set(__self__, "firewall_arn", firewall_arn)
+        if firewall_mode is not None:
+            pulumi.set(__self__, "firewall_mode", firewall_mode)
+        if firewall_onboarding_status is not None:
+            pulumi.set(__self__, "firewall_onboarding_status", firewall_onboarding_status)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallArn")
+    def firewall_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "firewall_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallMode")
+    def firewall_mode(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "firewall_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallOnboardingStatus")
+    def firewall_onboarding_status(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "firewall_onboarding_status")
 
 
 @pulumi.output_type
@@ -15318,6 +15373,54 @@ class PeeringConnectionOptionsRequester(dict):
 
 
 @pulumi.output_type
+class RouteIgwFirewall(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "firewallArn":
+            suggest = "firewall_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RouteIgwFirewall. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RouteIgwFirewall.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RouteIgwFirewall.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 firewall_arn: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str firewall_arn: ARN of the firewall.
+        :param _builtins.str status: Status of the firewall: `active`, `pending` or `disabling`.
+        """
+        if firewall_arn is not None:
+            pulumi.set(__self__, "firewall_arn", firewall_arn)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallArn")
+    def firewall_arn(self) -> Optional[_builtins.str]:
+        """
+        ARN of the firewall.
+        """
+        return pulumi.get(self, "firewall_arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        Status of the firewall: `active`, `pending` or `disabling`.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
 class RouteTableRoute(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -19891,6 +19994,70 @@ class VpcIpamResourceDiscoveryOrganizationalUnitExclusion(dict):
         AWS Organizations entity path. Build the path for the OU(s) using AWS Organizations IDs separated by a `/`. Include all child OUs by ending the path with `/*`.
         """
         return pulumi.get(self, "organizations_entity_path")
+
+
+@pulumi.output_type
+class VpcNetworkFirewallAssociation(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "firewallArn":
+            suggest = "firewall_arn"
+        elif key == "firewallMode":
+            suggest = "firewall_mode"
+        elif key == "firewallOnboardingStatus":
+            suggest = "firewall_onboarding_status"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcNetworkFirewallAssociation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcNetworkFirewallAssociation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcNetworkFirewallAssociation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 firewall_arn: Optional[_builtins.str] = None,
+                 firewall_mode: Optional[_builtins.str] = None,
+                 firewall_onboarding_status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str firewall_arn: ARN of the firewall.
+        :param _builtins.str firewall_mode: Mode of the firewall. `enforce` applies the firewall policy to traffic. `monitor` logs traffic that the policy would act on but doesn't block it.
+        :param _builtins.str firewall_onboarding_status: Status of the firewall for the VPC. `active` means the firewall inspects traffic for the VPC, `pending` means AWS is still setting it up, and `disabling` means AWS is removing it.
+        """
+        if firewall_arn is not None:
+            pulumi.set(__self__, "firewall_arn", firewall_arn)
+        if firewall_mode is not None:
+            pulumi.set(__self__, "firewall_mode", firewall_mode)
+        if firewall_onboarding_status is not None:
+            pulumi.set(__self__, "firewall_onboarding_status", firewall_onboarding_status)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallArn")
+    def firewall_arn(self) -> Optional[_builtins.str]:
+        """
+        ARN of the firewall.
+        """
+        return pulumi.get(self, "firewall_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallMode")
+    def firewall_mode(self) -> Optional[_builtins.str]:
+        """
+        Mode of the firewall. `enforce` applies the firewall policy to traffic. `monitor` logs traffic that the policy would act on but doesn't block it.
+        """
+        return pulumi.get(self, "firewall_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallOnboardingStatus")
+    def firewall_onboarding_status(self) -> Optional[_builtins.str]:
+        """
+        Status of the firewall for the VPC. `active` means the firewall inspects traffic for the VPC, `pending` means AWS is still setting it up, and `disabling` means AWS is removing it.
+        """
+        return pulumi.get(self, "firewall_onboarding_status")
 
 
 @pulumi.output_type
@@ -27703,6 +27870,35 @@ class GetPublicIpv4PoolsFilterResult(dict):
 
 
 @pulumi.output_type
+class GetRouteIgwFirewallResult(dict):
+    def __init__(__self__, *,
+                 firewall_arn: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str firewall_arn: ARN of the firewall.
+        :param _builtins.str status: Status of the firewall: `active`, `pending` or `disabling`.
+        """
+        pulumi.set(__self__, "firewall_arn", firewall_arn)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallArn")
+    def firewall_arn(self) -> _builtins.str:
+        """
+        ARN of the firewall.
+        """
+        return pulumi.get(self, "firewall_arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Status of the firewall: `active`, `pending` or `disabling`.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
 class GetRouteTableAssociationResult(dict):
     def __init__(__self__, *,
                  gateway_id: _builtins.str,
@@ -29183,6 +29379,46 @@ class GetVpcIpv6CidrBlockAssociationResult(dict):
         Current state of the desired VPC. Can be either `"pending"` or `"available"`.
         """
         return pulumi.get(self, "state")
+
+
+@pulumi.output_type
+class GetVpcNetworkFirewallAssociationResult(dict):
+    def __init__(__self__, *,
+                 firewall_arn: _builtins.str,
+                 firewall_mode: _builtins.str,
+                 firewall_onboarding_status: _builtins.str):
+        """
+        :param _builtins.str firewall_arn: ARN of the firewall.
+        :param _builtins.str firewall_mode: Mode of the firewall: `enforce` or `monitor`.
+        :param _builtins.str firewall_onboarding_status: Status of the firewall for the VPC: `active`, `pending` or `disabling`.
+        """
+        pulumi.set(__self__, "firewall_arn", firewall_arn)
+        pulumi.set(__self__, "firewall_mode", firewall_mode)
+        pulumi.set(__self__, "firewall_onboarding_status", firewall_onboarding_status)
+
+    @_builtins.property
+    @pulumi.getter(name="firewallArn")
+    def firewall_arn(self) -> _builtins.str:
+        """
+        ARN of the firewall.
+        """
+        return pulumi.get(self, "firewall_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallMode")
+    def firewall_mode(self) -> _builtins.str:
+        """
+        Mode of the firewall: `enforce` or `monitor`.
+        """
+        return pulumi.get(self, "firewall_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="firewallOnboardingStatus")
+    def firewall_onboarding_status(self) -> _builtins.str:
+        """
+        Status of the firewall for the VPC: `active`, `pending` or `disabling`.
+        """
+        return pulumi.get(self, "firewall_onboarding_status")
 
 
 @pulumi.output_type

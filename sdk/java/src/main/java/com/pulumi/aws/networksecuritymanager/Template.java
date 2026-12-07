@@ -121,14 +121,14 @@ public class Template extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Firewall type of the template. Valid values: `WAF`.
+     * Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
      * 
      */
     @Export(name="firewallType", refs={String.class}, tree="[0]")
     private Output<String> firewallType;
 
     /**
-     * @return Firewall type of the template. Valid values: `WAF`.
+     * @return Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
      * 
      */
     public Output<String> firewallType() {

@@ -89,7 +89,7 @@ namespace Pulumi.Aws.S3
         public Output<ImmutableArray<Outputs.FilesSynchronizationConfigurationImportDataRule>> ImportDataRules { get; private set; } = null!;
 
         /// <summary>
-        /// Latest synchronization configuration version number.
+        /// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         /// </summary>
         [Output("latestVersionNumber")]
         public Output<int> LatestVersionNumber { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.Aws.S3
         }
 
         /// <summary>
-        /// Latest synchronization configuration version number.
+        /// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         /// </summary>
         [Input("latestVersionNumber")]
         public Input<int>? LatestVersionNumber { get; set; }
@@ -231,7 +231,7 @@ namespace Pulumi.Aws.S3
         }
 
         /// <summary>
-        /// Latest synchronization configuration version number.
+        /// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         /// </summary>
         [Input("latestVersionNumber")]
         public Input<int>? LatestVersionNumber { get; set; }

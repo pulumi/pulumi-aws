@@ -16,7 +16,7 @@ public final class IpSetIpSetDescriptor {
      */
     private String type;
     /**
-     * @return An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+     * @return IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
      * 
      */
     private String value;
@@ -30,7 +30,7 @@ public final class IpSetIpSetDescriptor {
         return this.type;
     }
     /**
-     * @return An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+     * @return IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
      * 
      */
     public String value() {

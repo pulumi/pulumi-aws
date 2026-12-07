@@ -104,9 +104,6 @@ class GetKeyResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        Set to the ID of the API Key.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property

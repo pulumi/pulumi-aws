@@ -294,9 +294,6 @@ namespace Pulumi.Aws.Fsx
         /// </summary>
         public readonly string FileSystemId;
         public readonly ImmutableArray<Outputs.GetOntapStorageVirtualMachineFilterResult> Filters;
-        /// <summary>
-        /// SVM's system generated unique ID.
-        /// </summary>
         public readonly string Id;
         /// <summary>
         /// SVM's lifecycle status.

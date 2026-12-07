@@ -79,9 +79,8 @@ type LookupOntapFileSystemResult struct {
 	// Management and Intercluster FileSystemEndpoints that are used to access data or to manage the file system using the NetApp ONTAP CLI, REST API, or NetApp SnapMirror. See `endpoints` below.
 	Endpoints []GetOntapFileSystemEndpoint `pulumi:"endpoints"`
 	// Number of HA pairs for the file system.
-	HaPairs int `pulumi:"haPairs"`
-	// Identifier of the file system (e.g. `fs-12345678`).
-	Id string `pulumi:"id"`
+	HaPairs int    `pulumi:"haPairs"`
+	Id      string `pulumi:"id"`
 	// ARN for the KMS Key to encrypt the file system at rest.
 	KmsKeyId string `pulumi:"kmsKeyId"`
 	// IDs of the elastic network interfaces from which a specific file system is accessible.
@@ -194,7 +193,6 @@ func (o LookupOntapFileSystemResultOutput) HaPairs() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupOntapFileSystemResult) int { return v.HaPairs }).(pulumi.IntOutput)
 }
 
-// Identifier of the file system (e.g. `fs-12345678`).
 func (o LookupOntapFileSystemResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOntapFileSystemResult) string { return v.Id }).(pulumi.StringOutput)
 }

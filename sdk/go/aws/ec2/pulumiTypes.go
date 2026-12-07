@@ -2638,6 +2638,112 @@ func (o DefaultSecurityGroupIngressArrayOutput) Index(i pulumi.IntInput) Default
 	}).(DefaultSecurityGroupIngressOutput)
 }
 
+type DefaultVpcNetworkFirewallAssociation struct {
+	FirewallArn              *string `pulumi:"firewallArn"`
+	FirewallMode             *string `pulumi:"firewallMode"`
+	FirewallOnboardingStatus *string `pulumi:"firewallOnboardingStatus"`
+}
+
+// DefaultVpcNetworkFirewallAssociationInput is an input type that accepts DefaultVpcNetworkFirewallAssociationArgs and DefaultVpcNetworkFirewallAssociationOutput values.
+// You can construct a concrete instance of `DefaultVpcNetworkFirewallAssociationInput` via:
+//
+//	DefaultVpcNetworkFirewallAssociationArgs{...}
+type DefaultVpcNetworkFirewallAssociationInput interface {
+	pulumi.Input
+
+	ToDefaultVpcNetworkFirewallAssociationOutput() DefaultVpcNetworkFirewallAssociationOutput
+	ToDefaultVpcNetworkFirewallAssociationOutputWithContext(context.Context) DefaultVpcNetworkFirewallAssociationOutput
+}
+
+type DefaultVpcNetworkFirewallAssociationArgs struct {
+	FirewallArn              pulumi.StringPtrInput `pulumi:"firewallArn"`
+	FirewallMode             pulumi.StringPtrInput `pulumi:"firewallMode"`
+	FirewallOnboardingStatus pulumi.StringPtrInput `pulumi:"firewallOnboardingStatus"`
+}
+
+func (DefaultVpcNetworkFirewallAssociationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DefaultVpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (i DefaultVpcNetworkFirewallAssociationArgs) ToDefaultVpcNetworkFirewallAssociationOutput() DefaultVpcNetworkFirewallAssociationOutput {
+	return i.ToDefaultVpcNetworkFirewallAssociationOutputWithContext(context.Background())
+}
+
+func (i DefaultVpcNetworkFirewallAssociationArgs) ToDefaultVpcNetworkFirewallAssociationOutputWithContext(ctx context.Context) DefaultVpcNetworkFirewallAssociationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DefaultVpcNetworkFirewallAssociationOutput)
+}
+
+// DefaultVpcNetworkFirewallAssociationArrayInput is an input type that accepts DefaultVpcNetworkFirewallAssociationArray and DefaultVpcNetworkFirewallAssociationArrayOutput values.
+// You can construct a concrete instance of `DefaultVpcNetworkFirewallAssociationArrayInput` via:
+//
+//	DefaultVpcNetworkFirewallAssociationArray{ DefaultVpcNetworkFirewallAssociationArgs{...} }
+type DefaultVpcNetworkFirewallAssociationArrayInput interface {
+	pulumi.Input
+
+	ToDefaultVpcNetworkFirewallAssociationArrayOutput() DefaultVpcNetworkFirewallAssociationArrayOutput
+	ToDefaultVpcNetworkFirewallAssociationArrayOutputWithContext(context.Context) DefaultVpcNetworkFirewallAssociationArrayOutput
+}
+
+type DefaultVpcNetworkFirewallAssociationArray []DefaultVpcNetworkFirewallAssociationInput
+
+func (DefaultVpcNetworkFirewallAssociationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DefaultVpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (i DefaultVpcNetworkFirewallAssociationArray) ToDefaultVpcNetworkFirewallAssociationArrayOutput() DefaultVpcNetworkFirewallAssociationArrayOutput {
+	return i.ToDefaultVpcNetworkFirewallAssociationArrayOutputWithContext(context.Background())
+}
+
+func (i DefaultVpcNetworkFirewallAssociationArray) ToDefaultVpcNetworkFirewallAssociationArrayOutputWithContext(ctx context.Context) DefaultVpcNetworkFirewallAssociationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DefaultVpcNetworkFirewallAssociationArrayOutput)
+}
+
+type DefaultVpcNetworkFirewallAssociationOutput struct{ *pulumi.OutputState }
+
+func (DefaultVpcNetworkFirewallAssociationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DefaultVpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (o DefaultVpcNetworkFirewallAssociationOutput) ToDefaultVpcNetworkFirewallAssociationOutput() DefaultVpcNetworkFirewallAssociationOutput {
+	return o
+}
+
+func (o DefaultVpcNetworkFirewallAssociationOutput) ToDefaultVpcNetworkFirewallAssociationOutputWithContext(ctx context.Context) DefaultVpcNetworkFirewallAssociationOutput {
+	return o
+}
+
+func (o DefaultVpcNetworkFirewallAssociationOutput) FirewallArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DefaultVpcNetworkFirewallAssociation) *string { return v.FirewallArn }).(pulumi.StringPtrOutput)
+}
+
+func (o DefaultVpcNetworkFirewallAssociationOutput) FirewallMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DefaultVpcNetworkFirewallAssociation) *string { return v.FirewallMode }).(pulumi.StringPtrOutput)
+}
+
+func (o DefaultVpcNetworkFirewallAssociationOutput) FirewallOnboardingStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DefaultVpcNetworkFirewallAssociation) *string { return v.FirewallOnboardingStatus }).(pulumi.StringPtrOutput)
+}
+
+type DefaultVpcNetworkFirewallAssociationArrayOutput struct{ *pulumi.OutputState }
+
+func (DefaultVpcNetworkFirewallAssociationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DefaultVpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (o DefaultVpcNetworkFirewallAssociationArrayOutput) ToDefaultVpcNetworkFirewallAssociationArrayOutput() DefaultVpcNetworkFirewallAssociationArrayOutput {
+	return o
+}
+
+func (o DefaultVpcNetworkFirewallAssociationArrayOutput) ToDefaultVpcNetworkFirewallAssociationArrayOutputWithContext(ctx context.Context) DefaultVpcNetworkFirewallAssociationArrayOutput {
+	return o
+}
+
+func (o DefaultVpcNetworkFirewallAssociationArrayOutput) Index(i pulumi.IntInput) DefaultVpcNetworkFirewallAssociationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DefaultVpcNetworkFirewallAssociation {
+		return vs[0].([]DefaultVpcNetworkFirewallAssociation)[vs[1].(int)]
+	}).(DefaultVpcNetworkFirewallAssociationOutput)
+}
+
 type EipDomainNameTimeouts struct {
 	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 	Create *string `pulumi:"create"`
@@ -34676,6 +34782,112 @@ func (o PeeringConnectionOptionsRequesterPtrOutput) AllowRemoteVpcDnsResolution(
 	}).(pulumi.BoolPtrOutput)
 }
 
+type RouteIgwFirewall struct {
+	// ARN of the firewall.
+	FirewallArn *string `pulumi:"firewallArn"`
+	// Status of the firewall: `active`, `pending` or `disabling`.
+	Status *string `pulumi:"status"`
+}
+
+// RouteIgwFirewallInput is an input type that accepts RouteIgwFirewallArgs and RouteIgwFirewallOutput values.
+// You can construct a concrete instance of `RouteIgwFirewallInput` via:
+//
+//	RouteIgwFirewallArgs{...}
+type RouteIgwFirewallInput interface {
+	pulumi.Input
+
+	ToRouteIgwFirewallOutput() RouteIgwFirewallOutput
+	ToRouteIgwFirewallOutputWithContext(context.Context) RouteIgwFirewallOutput
+}
+
+type RouteIgwFirewallArgs struct {
+	// ARN of the firewall.
+	FirewallArn pulumi.StringPtrInput `pulumi:"firewallArn"`
+	// Status of the firewall: `active`, `pending` or `disabling`.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+}
+
+func (RouteIgwFirewallArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteIgwFirewall)(nil)).Elem()
+}
+
+func (i RouteIgwFirewallArgs) ToRouteIgwFirewallOutput() RouteIgwFirewallOutput {
+	return i.ToRouteIgwFirewallOutputWithContext(context.Background())
+}
+
+func (i RouteIgwFirewallArgs) ToRouteIgwFirewallOutputWithContext(ctx context.Context) RouteIgwFirewallOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteIgwFirewallOutput)
+}
+
+// RouteIgwFirewallArrayInput is an input type that accepts RouteIgwFirewallArray and RouteIgwFirewallArrayOutput values.
+// You can construct a concrete instance of `RouteIgwFirewallArrayInput` via:
+//
+//	RouteIgwFirewallArray{ RouteIgwFirewallArgs{...} }
+type RouteIgwFirewallArrayInput interface {
+	pulumi.Input
+
+	ToRouteIgwFirewallArrayOutput() RouteIgwFirewallArrayOutput
+	ToRouteIgwFirewallArrayOutputWithContext(context.Context) RouteIgwFirewallArrayOutput
+}
+
+type RouteIgwFirewallArray []RouteIgwFirewallInput
+
+func (RouteIgwFirewallArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteIgwFirewall)(nil)).Elem()
+}
+
+func (i RouteIgwFirewallArray) ToRouteIgwFirewallArrayOutput() RouteIgwFirewallArrayOutput {
+	return i.ToRouteIgwFirewallArrayOutputWithContext(context.Background())
+}
+
+func (i RouteIgwFirewallArray) ToRouteIgwFirewallArrayOutputWithContext(ctx context.Context) RouteIgwFirewallArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouteIgwFirewallArrayOutput)
+}
+
+type RouteIgwFirewallOutput struct{ *pulumi.OutputState }
+
+func (RouteIgwFirewallOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouteIgwFirewall)(nil)).Elem()
+}
+
+func (o RouteIgwFirewallOutput) ToRouteIgwFirewallOutput() RouteIgwFirewallOutput {
+	return o
+}
+
+func (o RouteIgwFirewallOutput) ToRouteIgwFirewallOutputWithContext(ctx context.Context) RouteIgwFirewallOutput {
+	return o
+}
+
+// ARN of the firewall.
+func (o RouteIgwFirewallOutput) FirewallArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteIgwFirewall) *string { return v.FirewallArn }).(pulumi.StringPtrOutput)
+}
+
+// Status of the firewall: `active`, `pending` or `disabling`.
+func (o RouteIgwFirewallOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RouteIgwFirewall) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+type RouteIgwFirewallArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteIgwFirewallArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RouteIgwFirewall)(nil)).Elem()
+}
+
+func (o RouteIgwFirewallArrayOutput) ToRouteIgwFirewallArrayOutput() RouteIgwFirewallArrayOutput {
+	return o
+}
+
+func (o RouteIgwFirewallArrayOutput) ToRouteIgwFirewallArrayOutputWithContext(ctx context.Context) RouteIgwFirewallArrayOutput {
+	return o
+}
+
+func (o RouteIgwFirewallArrayOutput) Index(i pulumi.IntInput) RouteIgwFirewallOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RouteIgwFirewall {
+		return vs[0].([]RouteIgwFirewall)[vs[1].(int)]
+	}).(RouteIgwFirewallOutput)
+}
+
 type RouteTableFilter struct {
 	Name   string   `pulumi:"name"`
 	Values []string `pulumi:"values"`
@@ -45875,6 +46087,121 @@ func (o VpcIpamResourceDiscoveryOrganizationalUnitExclusionArrayOutput) Index(i 
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VpcIpamResourceDiscoveryOrganizationalUnitExclusion {
 		return vs[0].([]VpcIpamResourceDiscoveryOrganizationalUnitExclusion)[vs[1].(int)]
 	}).(VpcIpamResourceDiscoveryOrganizationalUnitExclusionOutput)
+}
+
+type VpcNetworkFirewallAssociation struct {
+	// ARN of the firewall.
+	FirewallArn *string `pulumi:"firewallArn"`
+	// Mode of the firewall. `enforce` applies the firewall policy to traffic. `monitor` logs traffic that the policy would act on but doesn't block it.
+	FirewallMode *string `pulumi:"firewallMode"`
+	// Status of the firewall for the VPC. `active` means the firewall inspects traffic for the VPC, `pending` means AWS is still setting it up, and `disabling` means AWS is removing it.
+	FirewallOnboardingStatus *string `pulumi:"firewallOnboardingStatus"`
+}
+
+// VpcNetworkFirewallAssociationInput is an input type that accepts VpcNetworkFirewallAssociationArgs and VpcNetworkFirewallAssociationOutput values.
+// You can construct a concrete instance of `VpcNetworkFirewallAssociationInput` via:
+//
+//	VpcNetworkFirewallAssociationArgs{...}
+type VpcNetworkFirewallAssociationInput interface {
+	pulumi.Input
+
+	ToVpcNetworkFirewallAssociationOutput() VpcNetworkFirewallAssociationOutput
+	ToVpcNetworkFirewallAssociationOutputWithContext(context.Context) VpcNetworkFirewallAssociationOutput
+}
+
+type VpcNetworkFirewallAssociationArgs struct {
+	// ARN of the firewall.
+	FirewallArn pulumi.StringPtrInput `pulumi:"firewallArn"`
+	// Mode of the firewall. `enforce` applies the firewall policy to traffic. `monitor` logs traffic that the policy would act on but doesn't block it.
+	FirewallMode pulumi.StringPtrInput `pulumi:"firewallMode"`
+	// Status of the firewall for the VPC. `active` means the firewall inspects traffic for the VPC, `pending` means AWS is still setting it up, and `disabling` means AWS is removing it.
+	FirewallOnboardingStatus pulumi.StringPtrInput `pulumi:"firewallOnboardingStatus"`
+}
+
+func (VpcNetworkFirewallAssociationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (i VpcNetworkFirewallAssociationArgs) ToVpcNetworkFirewallAssociationOutput() VpcNetworkFirewallAssociationOutput {
+	return i.ToVpcNetworkFirewallAssociationOutputWithContext(context.Background())
+}
+
+func (i VpcNetworkFirewallAssociationArgs) ToVpcNetworkFirewallAssociationOutputWithContext(ctx context.Context) VpcNetworkFirewallAssociationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcNetworkFirewallAssociationOutput)
+}
+
+// VpcNetworkFirewallAssociationArrayInput is an input type that accepts VpcNetworkFirewallAssociationArray and VpcNetworkFirewallAssociationArrayOutput values.
+// You can construct a concrete instance of `VpcNetworkFirewallAssociationArrayInput` via:
+//
+//	VpcNetworkFirewallAssociationArray{ VpcNetworkFirewallAssociationArgs{...} }
+type VpcNetworkFirewallAssociationArrayInput interface {
+	pulumi.Input
+
+	ToVpcNetworkFirewallAssociationArrayOutput() VpcNetworkFirewallAssociationArrayOutput
+	ToVpcNetworkFirewallAssociationArrayOutputWithContext(context.Context) VpcNetworkFirewallAssociationArrayOutput
+}
+
+type VpcNetworkFirewallAssociationArray []VpcNetworkFirewallAssociationInput
+
+func (VpcNetworkFirewallAssociationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (i VpcNetworkFirewallAssociationArray) ToVpcNetworkFirewallAssociationArrayOutput() VpcNetworkFirewallAssociationArrayOutput {
+	return i.ToVpcNetworkFirewallAssociationArrayOutputWithContext(context.Background())
+}
+
+func (i VpcNetworkFirewallAssociationArray) ToVpcNetworkFirewallAssociationArrayOutputWithContext(ctx context.Context) VpcNetworkFirewallAssociationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcNetworkFirewallAssociationArrayOutput)
+}
+
+type VpcNetworkFirewallAssociationOutput struct{ *pulumi.OutputState }
+
+func (VpcNetworkFirewallAssociationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (o VpcNetworkFirewallAssociationOutput) ToVpcNetworkFirewallAssociationOutput() VpcNetworkFirewallAssociationOutput {
+	return o
+}
+
+func (o VpcNetworkFirewallAssociationOutput) ToVpcNetworkFirewallAssociationOutputWithContext(ctx context.Context) VpcNetworkFirewallAssociationOutput {
+	return o
+}
+
+// ARN of the firewall.
+func (o VpcNetworkFirewallAssociationOutput) FirewallArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcNetworkFirewallAssociation) *string { return v.FirewallArn }).(pulumi.StringPtrOutput)
+}
+
+// Mode of the firewall. `enforce` applies the firewall policy to traffic. `monitor` logs traffic that the policy would act on but doesn't block it.
+func (o VpcNetworkFirewallAssociationOutput) FirewallMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcNetworkFirewallAssociation) *string { return v.FirewallMode }).(pulumi.StringPtrOutput)
+}
+
+// Status of the firewall for the VPC. `active` means the firewall inspects traffic for the VPC, `pending` means AWS is still setting it up, and `disabling` means AWS is removing it.
+func (o VpcNetworkFirewallAssociationOutput) FirewallOnboardingStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcNetworkFirewallAssociation) *string { return v.FirewallOnboardingStatus }).(pulumi.StringPtrOutput)
+}
+
+type VpcNetworkFirewallAssociationArrayOutput struct{ *pulumi.OutputState }
+
+func (VpcNetworkFirewallAssociationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VpcNetworkFirewallAssociation)(nil)).Elem()
+}
+
+func (o VpcNetworkFirewallAssociationArrayOutput) ToVpcNetworkFirewallAssociationArrayOutput() VpcNetworkFirewallAssociationArrayOutput {
+	return o
+}
+
+func (o VpcNetworkFirewallAssociationArrayOutput) ToVpcNetworkFirewallAssociationArrayOutputWithContext(ctx context.Context) VpcNetworkFirewallAssociationArrayOutput {
+	return o
+}
+
+func (o VpcNetworkFirewallAssociationArrayOutput) Index(i pulumi.IntInput) VpcNetworkFirewallAssociationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VpcNetworkFirewallAssociation {
+		return vs[0].([]VpcNetworkFirewallAssociation)[vs[1].(int)]
+	}).(VpcNetworkFirewallAssociationOutput)
 }
 
 type VpcPeeringConnectionAccepterType struct {
@@ -69412,468 +69739,6 @@ func (o GetPublicIpv4PoolsFilterArrayOutput) Index(i pulumi.IntInput) GetPublicI
 	}).(GetPublicIpv4PoolsFilterOutput)
 }
 
-type GetRouteTableAssociationType struct {
-	// ID of an Internet Gateway or Virtual Private Gateway which is connected to the Route Table (not exported if not passed as a parameter).
-	GatewayId string `pulumi:"gatewayId"`
-	// Whether the association is due to the main route table.
-	Main bool `pulumi:"main"`
-	// Association ID.
-	RouteTableAssociationId string `pulumi:"routeTableAssociationId"`
-	// ID of the specific Route Table to retrieve.
-	RouteTableId string `pulumi:"routeTableId"`
-	// ID of a Subnet which is connected to the Route Table (not exported if not passed as a parameter).
-	SubnetId string `pulumi:"subnetId"`
-}
-
-// GetRouteTableAssociationTypeInput is an input type that accepts GetRouteTableAssociationTypeArgs and GetRouteTableAssociationTypeOutput values.
-// You can construct a concrete instance of `GetRouteTableAssociationTypeInput` via:
-//
-//	GetRouteTableAssociationTypeArgs{...}
-type GetRouteTableAssociationTypeInput interface {
-	pulumi.Input
-
-	ToGetRouteTableAssociationTypeOutput() GetRouteTableAssociationTypeOutput
-	ToGetRouteTableAssociationTypeOutputWithContext(context.Context) GetRouteTableAssociationTypeOutput
-}
-
-type GetRouteTableAssociationTypeArgs struct {
-	// ID of an Internet Gateway or Virtual Private Gateway which is connected to the Route Table (not exported if not passed as a parameter).
-	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// Whether the association is due to the main route table.
-	Main pulumi.BoolInput `pulumi:"main"`
-	// Association ID.
-	RouteTableAssociationId pulumi.StringInput `pulumi:"routeTableAssociationId"`
-	// ID of the specific Route Table to retrieve.
-	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
-	// ID of a Subnet which is connected to the Route Table (not exported if not passed as a parameter).
-	SubnetId pulumi.StringInput `pulumi:"subnetId"`
-}
-
-func (GetRouteTableAssociationTypeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRouteTableAssociationType)(nil)).Elem()
-}
-
-func (i GetRouteTableAssociationTypeArgs) ToGetRouteTableAssociationTypeOutput() GetRouteTableAssociationTypeOutput {
-	return i.ToGetRouteTableAssociationTypeOutputWithContext(context.Background())
-}
-
-func (i GetRouteTableAssociationTypeArgs) ToGetRouteTableAssociationTypeOutputWithContext(ctx context.Context) GetRouteTableAssociationTypeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRouteTableAssociationTypeOutput)
-}
-
-// GetRouteTableAssociationTypeArrayInput is an input type that accepts GetRouteTableAssociationTypeArray and GetRouteTableAssociationTypeArrayOutput values.
-// You can construct a concrete instance of `GetRouteTableAssociationTypeArrayInput` via:
-//
-//	GetRouteTableAssociationTypeArray{ GetRouteTableAssociationTypeArgs{...} }
-type GetRouteTableAssociationTypeArrayInput interface {
-	pulumi.Input
-
-	ToGetRouteTableAssociationTypeArrayOutput() GetRouteTableAssociationTypeArrayOutput
-	ToGetRouteTableAssociationTypeArrayOutputWithContext(context.Context) GetRouteTableAssociationTypeArrayOutput
-}
-
-type GetRouteTableAssociationTypeArray []GetRouteTableAssociationTypeInput
-
-func (GetRouteTableAssociationTypeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRouteTableAssociationType)(nil)).Elem()
-}
-
-func (i GetRouteTableAssociationTypeArray) ToGetRouteTableAssociationTypeArrayOutput() GetRouteTableAssociationTypeArrayOutput {
-	return i.ToGetRouteTableAssociationTypeArrayOutputWithContext(context.Background())
-}
-
-func (i GetRouteTableAssociationTypeArray) ToGetRouteTableAssociationTypeArrayOutputWithContext(ctx context.Context) GetRouteTableAssociationTypeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRouteTableAssociationTypeArrayOutput)
-}
-
-type GetRouteTableAssociationTypeOutput struct{ *pulumi.OutputState }
-
-func (GetRouteTableAssociationTypeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRouteTableAssociationType)(nil)).Elem()
-}
-
-func (o GetRouteTableAssociationTypeOutput) ToGetRouteTableAssociationTypeOutput() GetRouteTableAssociationTypeOutput {
-	return o
-}
-
-func (o GetRouteTableAssociationTypeOutput) ToGetRouteTableAssociationTypeOutputWithContext(ctx context.Context) GetRouteTableAssociationTypeOutput {
-	return o
-}
-
-// ID of an Internet Gateway or Virtual Private Gateway which is connected to the Route Table (not exported if not passed as a parameter).
-func (o GetRouteTableAssociationTypeOutput) GatewayId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableAssociationType) string { return v.GatewayId }).(pulumi.StringOutput)
-}
-
-// Whether the association is due to the main route table.
-func (o GetRouteTableAssociationTypeOutput) Main() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetRouteTableAssociationType) bool { return v.Main }).(pulumi.BoolOutput)
-}
-
-// Association ID.
-func (o GetRouteTableAssociationTypeOutput) RouteTableAssociationId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableAssociationType) string { return v.RouteTableAssociationId }).(pulumi.StringOutput)
-}
-
-// ID of the specific Route Table to retrieve.
-func (o GetRouteTableAssociationTypeOutput) RouteTableId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableAssociationType) string { return v.RouteTableId }).(pulumi.StringOutput)
-}
-
-// ID of a Subnet which is connected to the Route Table (not exported if not passed as a parameter).
-func (o GetRouteTableAssociationTypeOutput) SubnetId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableAssociationType) string { return v.SubnetId }).(pulumi.StringOutput)
-}
-
-type GetRouteTableAssociationTypeArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRouteTableAssociationTypeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRouteTableAssociationType)(nil)).Elem()
-}
-
-func (o GetRouteTableAssociationTypeArrayOutput) ToGetRouteTableAssociationTypeArrayOutput() GetRouteTableAssociationTypeArrayOutput {
-	return o
-}
-
-func (o GetRouteTableAssociationTypeArrayOutput) ToGetRouteTableAssociationTypeArrayOutputWithContext(ctx context.Context) GetRouteTableAssociationTypeArrayOutput {
-	return o
-}
-
-func (o GetRouteTableAssociationTypeArrayOutput) Index(i pulumi.IntInput) GetRouteTableAssociationTypeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteTableAssociationType {
-		return vs[0].([]GetRouteTableAssociationType)[vs[1].(int)]
-	}).(GetRouteTableAssociationTypeOutput)
-}
-
-type GetRouteTableFilter struct {
-	// Name of the field to filter by, as defined by [the underlying AWS API](http://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeRouteTables.html).
-	Name string `pulumi:"name"`
-	// Set of values that are accepted for the given field. A Route Table will be selected if any one of the given values matches.
-	Values []string `pulumi:"values"`
-}
-
-// GetRouteTableFilterInput is an input type that accepts GetRouteTableFilterArgs and GetRouteTableFilterOutput values.
-// You can construct a concrete instance of `GetRouteTableFilterInput` via:
-//
-//	GetRouteTableFilterArgs{...}
-type GetRouteTableFilterInput interface {
-	pulumi.Input
-
-	ToGetRouteTableFilterOutput() GetRouteTableFilterOutput
-	ToGetRouteTableFilterOutputWithContext(context.Context) GetRouteTableFilterOutput
-}
-
-type GetRouteTableFilterArgs struct {
-	// Name of the field to filter by, as defined by [the underlying AWS API](http://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeRouteTables.html).
-	Name pulumi.StringInput `pulumi:"name"`
-	// Set of values that are accepted for the given field. A Route Table will be selected if any one of the given values matches.
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetRouteTableFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRouteTableFilter)(nil)).Elem()
-}
-
-func (i GetRouteTableFilterArgs) ToGetRouteTableFilterOutput() GetRouteTableFilterOutput {
-	return i.ToGetRouteTableFilterOutputWithContext(context.Background())
-}
-
-func (i GetRouteTableFilterArgs) ToGetRouteTableFilterOutputWithContext(ctx context.Context) GetRouteTableFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRouteTableFilterOutput)
-}
-
-// GetRouteTableFilterArrayInput is an input type that accepts GetRouteTableFilterArray and GetRouteTableFilterArrayOutput values.
-// You can construct a concrete instance of `GetRouteTableFilterArrayInput` via:
-//
-//	GetRouteTableFilterArray{ GetRouteTableFilterArgs{...} }
-type GetRouteTableFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetRouteTableFilterArrayOutput() GetRouteTableFilterArrayOutput
-	ToGetRouteTableFilterArrayOutputWithContext(context.Context) GetRouteTableFilterArrayOutput
-}
-
-type GetRouteTableFilterArray []GetRouteTableFilterInput
-
-func (GetRouteTableFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRouteTableFilter)(nil)).Elem()
-}
-
-func (i GetRouteTableFilterArray) ToGetRouteTableFilterArrayOutput() GetRouteTableFilterArrayOutput {
-	return i.ToGetRouteTableFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetRouteTableFilterArray) ToGetRouteTableFilterArrayOutputWithContext(ctx context.Context) GetRouteTableFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRouteTableFilterArrayOutput)
-}
-
-type GetRouteTableFilterOutput struct{ *pulumi.OutputState }
-
-func (GetRouteTableFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRouteTableFilter)(nil)).Elem()
-}
-
-func (o GetRouteTableFilterOutput) ToGetRouteTableFilterOutput() GetRouteTableFilterOutput {
-	return o
-}
-
-func (o GetRouteTableFilterOutput) ToGetRouteTableFilterOutputWithContext(ctx context.Context) GetRouteTableFilterOutput {
-	return o
-}
-
-// Name of the field to filter by, as defined by [the underlying AWS API](http://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeRouteTables.html).
-func (o GetRouteTableFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Set of values that are accepted for the given field. A Route Table will be selected if any one of the given values matches.
-func (o GetRouteTableFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetRouteTableFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetRouteTableFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRouteTableFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRouteTableFilter)(nil)).Elem()
-}
-
-func (o GetRouteTableFilterArrayOutput) ToGetRouteTableFilterArrayOutput() GetRouteTableFilterArrayOutput {
-	return o
-}
-
-func (o GetRouteTableFilterArrayOutput) ToGetRouteTableFilterArrayOutputWithContext(ctx context.Context) GetRouteTableFilterArrayOutput {
-	return o
-}
-
-func (o GetRouteTableFilterArrayOutput) Index(i pulumi.IntInput) GetRouteTableFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteTableFilter {
-		return vs[0].([]GetRouteTableFilter)[vs[1].(int)]
-	}).(GetRouteTableFilterOutput)
-}
-
-type GetRouteTableRoute struct {
-	// ID of the Carrier Gateway.
-	CarrierGatewayId string `pulumi:"carrierGatewayId"`
-	// CIDR block of the route.
-	CidrBlock string `pulumi:"cidrBlock"`
-	// ARN of the core network.
-	CoreNetworkArn string `pulumi:"coreNetworkArn"`
-	// The ID of a managed prefix list destination of the route.
-	DestinationPrefixListId string `pulumi:"destinationPrefixListId"`
-	// ID of the Egress Only Internet Gateway.
-	EgressOnlyGatewayId string `pulumi:"egressOnlyGatewayId"`
-	// ID of an Internet Gateway or Virtual Private Gateway which is connected to the Route Table (not exported if not passed as a parameter).
-	GatewayId string `pulumi:"gatewayId"`
-	// EC2 instance ID.
-	InstanceId string `pulumi:"instanceId"`
-	// IPv6 CIDR block of the route.
-	Ipv6CidrBlock string `pulumi:"ipv6CidrBlock"`
-	// Local Gateway ID.
-	LocalGatewayId string `pulumi:"localGatewayId"`
-	// NAT Gateway ID.
-	NatGatewayId string `pulumi:"natGatewayId"`
-	// ID of the elastic network interface (eni) to use.
-	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// ARN of the ODB network.
-	OdbNetworkArn string `pulumi:"odbNetworkArn"`
-	// EC2 Transit Gateway ID.
-	TransitGatewayId string `pulumi:"transitGatewayId"`
-	// VPC Endpoint ID.
-	VpcEndpointId string `pulumi:"vpcEndpointId"`
-	// VPC Peering ID.
-	VpcPeeringConnectionId string `pulumi:"vpcPeeringConnectionId"`
-}
-
-// GetRouteTableRouteInput is an input type that accepts GetRouteTableRouteArgs and GetRouteTableRouteOutput values.
-// You can construct a concrete instance of `GetRouteTableRouteInput` via:
-//
-//	GetRouteTableRouteArgs{...}
-type GetRouteTableRouteInput interface {
-	pulumi.Input
-
-	ToGetRouteTableRouteOutput() GetRouteTableRouteOutput
-	ToGetRouteTableRouteOutputWithContext(context.Context) GetRouteTableRouteOutput
-}
-
-type GetRouteTableRouteArgs struct {
-	// ID of the Carrier Gateway.
-	CarrierGatewayId pulumi.StringInput `pulumi:"carrierGatewayId"`
-	// CIDR block of the route.
-	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// ARN of the core network.
-	CoreNetworkArn pulumi.StringInput `pulumi:"coreNetworkArn"`
-	// The ID of a managed prefix list destination of the route.
-	DestinationPrefixListId pulumi.StringInput `pulumi:"destinationPrefixListId"`
-	// ID of the Egress Only Internet Gateway.
-	EgressOnlyGatewayId pulumi.StringInput `pulumi:"egressOnlyGatewayId"`
-	// ID of an Internet Gateway or Virtual Private Gateway which is connected to the Route Table (not exported if not passed as a parameter).
-	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
-	// EC2 instance ID.
-	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// IPv6 CIDR block of the route.
-	Ipv6CidrBlock pulumi.StringInput `pulumi:"ipv6CidrBlock"`
-	// Local Gateway ID.
-	LocalGatewayId pulumi.StringInput `pulumi:"localGatewayId"`
-	// NAT Gateway ID.
-	NatGatewayId pulumi.StringInput `pulumi:"natGatewayId"`
-	// ID of the elastic network interface (eni) to use.
-	NetworkInterfaceId pulumi.StringInput `pulumi:"networkInterfaceId"`
-	// ARN of the ODB network.
-	OdbNetworkArn pulumi.StringInput `pulumi:"odbNetworkArn"`
-	// EC2 Transit Gateway ID.
-	TransitGatewayId pulumi.StringInput `pulumi:"transitGatewayId"`
-	// VPC Endpoint ID.
-	VpcEndpointId pulumi.StringInput `pulumi:"vpcEndpointId"`
-	// VPC Peering ID.
-	VpcPeeringConnectionId pulumi.StringInput `pulumi:"vpcPeeringConnectionId"`
-}
-
-func (GetRouteTableRouteArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRouteTableRoute)(nil)).Elem()
-}
-
-func (i GetRouteTableRouteArgs) ToGetRouteTableRouteOutput() GetRouteTableRouteOutput {
-	return i.ToGetRouteTableRouteOutputWithContext(context.Background())
-}
-
-func (i GetRouteTableRouteArgs) ToGetRouteTableRouteOutputWithContext(ctx context.Context) GetRouteTableRouteOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRouteTableRouteOutput)
-}
-
-// GetRouteTableRouteArrayInput is an input type that accepts GetRouteTableRouteArray and GetRouteTableRouteArrayOutput values.
-// You can construct a concrete instance of `GetRouteTableRouteArrayInput` via:
-//
-//	GetRouteTableRouteArray{ GetRouteTableRouteArgs{...} }
-type GetRouteTableRouteArrayInput interface {
-	pulumi.Input
-
-	ToGetRouteTableRouteArrayOutput() GetRouteTableRouteArrayOutput
-	ToGetRouteTableRouteArrayOutputWithContext(context.Context) GetRouteTableRouteArrayOutput
-}
-
-type GetRouteTableRouteArray []GetRouteTableRouteInput
-
-func (GetRouteTableRouteArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRouteTableRoute)(nil)).Elem()
-}
-
-func (i GetRouteTableRouteArray) ToGetRouteTableRouteArrayOutput() GetRouteTableRouteArrayOutput {
-	return i.ToGetRouteTableRouteArrayOutputWithContext(context.Background())
-}
-
-func (i GetRouteTableRouteArray) ToGetRouteTableRouteArrayOutputWithContext(ctx context.Context) GetRouteTableRouteArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRouteTableRouteArrayOutput)
-}
-
-type GetRouteTableRouteOutput struct{ *pulumi.OutputState }
-
-func (GetRouteTableRouteOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRouteTableRoute)(nil)).Elem()
-}
-
-func (o GetRouteTableRouteOutput) ToGetRouteTableRouteOutput() GetRouteTableRouteOutput {
-	return o
-}
-
-func (o GetRouteTableRouteOutput) ToGetRouteTableRouteOutputWithContext(ctx context.Context) GetRouteTableRouteOutput {
-	return o
-}
-
-// ID of the Carrier Gateway.
-func (o GetRouteTableRouteOutput) CarrierGatewayId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.CarrierGatewayId }).(pulumi.StringOutput)
-}
-
-// CIDR block of the route.
-func (o GetRouteTableRouteOutput) CidrBlock() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.CidrBlock }).(pulumi.StringOutput)
-}
-
-// ARN of the core network.
-func (o GetRouteTableRouteOutput) CoreNetworkArn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.CoreNetworkArn }).(pulumi.StringOutput)
-}
-
-// The ID of a managed prefix list destination of the route.
-func (o GetRouteTableRouteOutput) DestinationPrefixListId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.DestinationPrefixListId }).(pulumi.StringOutput)
-}
-
-// ID of the Egress Only Internet Gateway.
-func (o GetRouteTableRouteOutput) EgressOnlyGatewayId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.EgressOnlyGatewayId }).(pulumi.StringOutput)
-}
-
-// ID of an Internet Gateway or Virtual Private Gateway which is connected to the Route Table (not exported if not passed as a parameter).
-func (o GetRouteTableRouteOutput) GatewayId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.GatewayId }).(pulumi.StringOutput)
-}
-
-// EC2 instance ID.
-func (o GetRouteTableRouteOutput) InstanceId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.InstanceId }).(pulumi.StringOutput)
-}
-
-// IPv6 CIDR block of the route.
-func (o GetRouteTableRouteOutput) Ipv6CidrBlock() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.Ipv6CidrBlock }).(pulumi.StringOutput)
-}
-
-// Local Gateway ID.
-func (o GetRouteTableRouteOutput) LocalGatewayId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.LocalGatewayId }).(pulumi.StringOutput)
-}
-
-// NAT Gateway ID.
-func (o GetRouteTableRouteOutput) NatGatewayId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.NatGatewayId }).(pulumi.StringOutput)
-}
-
-// ID of the elastic network interface (eni) to use.
-func (o GetRouteTableRouteOutput) NetworkInterfaceId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.NetworkInterfaceId }).(pulumi.StringOutput)
-}
-
-// ARN of the ODB network.
-func (o GetRouteTableRouteOutput) OdbNetworkArn() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.OdbNetworkArn }).(pulumi.StringOutput)
-}
-
-// EC2 Transit Gateway ID.
-func (o GetRouteTableRouteOutput) TransitGatewayId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.TransitGatewayId }).(pulumi.StringOutput)
-}
-
-// VPC Endpoint ID.
-func (o GetRouteTableRouteOutput) VpcEndpointId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.VpcEndpointId }).(pulumi.StringOutput)
-}
-
-// VPC Peering ID.
-func (o GetRouteTableRouteOutput) VpcPeeringConnectionId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRouteTableRoute) string { return v.VpcPeeringConnectionId }).(pulumi.StringOutput)
-}
-
-type GetRouteTableRouteArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRouteTableRouteArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRouteTableRoute)(nil)).Elem()
-}
-
-func (o GetRouteTableRouteArrayOutput) ToGetRouteTableRouteArrayOutput() GetRouteTableRouteArrayOutput {
-	return o
-}
-
-func (o GetRouteTableRouteArrayOutput) ToGetRouteTableRouteArrayOutputWithContext(ctx context.Context) GetRouteTableRouteArrayOutput {
-	return o
-}
-
-func (o GetRouteTableRouteArrayOutput) Index(i pulumi.IntInput) GetRouteTableRouteOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRouteTableRoute {
-		return vs[0].([]GetRouteTableRoute)[vs[1].(int)]
-	}).(GetRouteTableRouteOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AllowedImagesSettingsImageCriterionInput)(nil)).Elem(), AllowedImagesSettingsImageCriterionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AllowedImagesSettingsImageCriterionArrayInput)(nil)).Elem(), AllowedImagesSettingsImageCriterionArray{})
@@ -69909,6 +69774,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DefaultSecurityGroupFilterArrayInput)(nil)).Elem(), DefaultSecurityGroupFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DefaultSecurityGroupIngressInput)(nil)).Elem(), DefaultSecurityGroupIngressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DefaultSecurityGroupIngressArrayInput)(nil)).Elem(), DefaultSecurityGroupIngressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DefaultVpcNetworkFirewallAssociationInput)(nil)).Elem(), DefaultVpcNetworkFirewallAssociationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DefaultVpcNetworkFirewallAssociationArrayInput)(nil)).Elem(), DefaultVpcNetworkFirewallAssociationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EipDomainNameTimeoutsInput)(nil)).Elem(), EipDomainNameTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EipDomainNameTimeoutsPtrInput)(nil)).Elem(), EipDomainNameTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EncryptionControlResourceExclusionsInput)(nil)).Elem(), EncryptionControlResourceExclusionsArgs{})
@@ -70329,6 +70196,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PeeringConnectionOptionsAccepterPtrInput)(nil)).Elem(), PeeringConnectionOptionsAccepterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PeeringConnectionOptionsRequesterInput)(nil)).Elem(), PeeringConnectionOptionsRequesterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PeeringConnectionOptionsRequesterPtrInput)(nil)).Elem(), PeeringConnectionOptionsRequesterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteIgwFirewallInput)(nil)).Elem(), RouteIgwFirewallArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouteIgwFirewallArrayInput)(nil)).Elem(), RouteIgwFirewallArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteTableFilterInput)(nil)).Elem(), RouteTableFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteTableFilterArrayInput)(nil)).Elem(), RouteTableFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteTableRouteInput)(nil)).Elem(), RouteTableRouteArgs{})
@@ -70468,6 +70337,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcIpamResourceDiscoveryOperatingRegionArrayInput)(nil)).Elem(), VpcIpamResourceDiscoveryOperatingRegionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcIpamResourceDiscoveryOrganizationalUnitExclusionInput)(nil)).Elem(), VpcIpamResourceDiscoveryOrganizationalUnitExclusionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcIpamResourceDiscoveryOrganizationalUnitExclusionArrayInput)(nil)).Elem(), VpcIpamResourceDiscoveryOrganizationalUnitExclusionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcNetworkFirewallAssociationInput)(nil)).Elem(), VpcNetworkFirewallAssociationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcNetworkFirewallAssociationArrayInput)(nil)).Elem(), VpcNetworkFirewallAssociationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcPeeringConnectionAccepterTypeInput)(nil)).Elem(), VpcPeeringConnectionAccepterTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcPeeringConnectionAccepterTypePtrInput)(nil)).Elem(), VpcPeeringConnectionAccepterTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcPeeringConnectionAccepterAccepterInput)(nil)).Elem(), VpcPeeringConnectionAccepterAccepterArgs{})
@@ -70865,12 +70736,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPublicIpv4PoolPoolAddressRangeArrayInput)(nil)).Elem(), GetPublicIpv4PoolPoolAddressRangeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPublicIpv4PoolsFilterInput)(nil)).Elem(), GetPublicIpv4PoolsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPublicIpv4PoolsFilterArrayInput)(nil)).Elem(), GetPublicIpv4PoolsFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteTableAssociationTypeInput)(nil)).Elem(), GetRouteTableAssociationTypeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteTableAssociationTypeArrayInput)(nil)).Elem(), GetRouteTableAssociationTypeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteTableFilterInput)(nil)).Elem(), GetRouteTableFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteTableFilterArrayInput)(nil)).Elem(), GetRouteTableFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteTableRouteInput)(nil)).Elem(), GetRouteTableRouteArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRouteTableRouteArrayInput)(nil)).Elem(), GetRouteTableRouteArray{})
 	pulumi.RegisterOutputType(AllowedImagesSettingsImageCriterionOutput{})
 	pulumi.RegisterOutputType(AllowedImagesSettingsImageCriterionArrayOutput{})
 	pulumi.RegisterOutputType(AllowedImagesSettingsImageCriterionCreationDateConditionOutput{})
@@ -70905,6 +70770,8 @@ func init() {
 	pulumi.RegisterOutputType(DefaultSecurityGroupFilterArrayOutput{})
 	pulumi.RegisterOutputType(DefaultSecurityGroupIngressOutput{})
 	pulumi.RegisterOutputType(DefaultSecurityGroupIngressArrayOutput{})
+	pulumi.RegisterOutputType(DefaultVpcNetworkFirewallAssociationOutput{})
+	pulumi.RegisterOutputType(DefaultVpcNetworkFirewallAssociationArrayOutput{})
 	pulumi.RegisterOutputType(EipDomainNameTimeoutsOutput{})
 	pulumi.RegisterOutputType(EipDomainNameTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(EncryptionControlResourceExclusionsOutput{})
@@ -71325,6 +71192,8 @@ func init() {
 	pulumi.RegisterOutputType(PeeringConnectionOptionsAccepterPtrOutput{})
 	pulumi.RegisterOutputType(PeeringConnectionOptionsRequesterOutput{})
 	pulumi.RegisterOutputType(PeeringConnectionOptionsRequesterPtrOutput{})
+	pulumi.RegisterOutputType(RouteIgwFirewallOutput{})
+	pulumi.RegisterOutputType(RouteIgwFirewallArrayOutput{})
 	pulumi.RegisterOutputType(RouteTableFilterOutput{})
 	pulumi.RegisterOutputType(RouteTableFilterArrayOutput{})
 	pulumi.RegisterOutputType(RouteTableRouteOutput{})
@@ -71464,6 +71333,8 @@ func init() {
 	pulumi.RegisterOutputType(VpcIpamResourceDiscoveryOperatingRegionArrayOutput{})
 	pulumi.RegisterOutputType(VpcIpamResourceDiscoveryOrganizationalUnitExclusionOutput{})
 	pulumi.RegisterOutputType(VpcIpamResourceDiscoveryOrganizationalUnitExclusionArrayOutput{})
+	pulumi.RegisterOutputType(VpcNetworkFirewallAssociationOutput{})
+	pulumi.RegisterOutputType(VpcNetworkFirewallAssociationArrayOutput{})
 	pulumi.RegisterOutputType(VpcPeeringConnectionAccepterTypeOutput{})
 	pulumi.RegisterOutputType(VpcPeeringConnectionAccepterTypePtrOutput{})
 	pulumi.RegisterOutputType(VpcPeeringConnectionAccepterAccepterOutput{})
@@ -71861,10 +71732,4 @@ func init() {
 	pulumi.RegisterOutputType(GetPublicIpv4PoolPoolAddressRangeArrayOutput{})
 	pulumi.RegisterOutputType(GetPublicIpv4PoolsFilterOutput{})
 	pulumi.RegisterOutputType(GetPublicIpv4PoolsFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetRouteTableAssociationTypeOutput{})
-	pulumi.RegisterOutputType(GetRouteTableAssociationTypeArrayOutput{})
-	pulumi.RegisterOutputType(GetRouteTableFilterOutput{})
-	pulumi.RegisterOutputType(GetRouteTableFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetRouteTableRouteOutput{})
-	pulumi.RegisterOutputType(GetRouteTableRouteArrayOutput{})
 }

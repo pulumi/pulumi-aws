@@ -67,7 +67,6 @@ type LookupTableResult struct {
 	Arn string `pulumi:"arn"`
 	// Time that table was created.
 	CreationTime string `pulumi:"creationTime"`
-	// Name of database.
 	DatabaseName string `pulumi:"databaseName"`
 	// Last time table was updated.
 	LastUpdatedTime string `pulumi:"lastUpdatedTime"`
@@ -128,7 +127,6 @@ func (o LookupTableResultOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTableResult) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Name of database.
 func (o LookupTableResultOutput) DatabaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTableResult) string { return v.DatabaseName }).(pulumi.StringOutput)
 }

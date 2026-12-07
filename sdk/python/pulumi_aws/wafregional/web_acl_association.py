@@ -26,7 +26,7 @@ class WebAclAssociationArgs:
         The set of arguments for constructing a WebAclAssociation resource.
 
         :param pulumi.Input[_builtins.str] resource_arn: ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
-        :param pulumi.Input[_builtins.str] web_acl_id: The ID of the WAF Regional WebACL to create an association.
+        :param pulumi.Input[_builtins.str] web_acl_id: ID of the WAF Regional WebACL to create an association.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "resource_arn", resource_arn)
@@ -50,7 +50,7 @@ class WebAclAssociationArgs:
     @pulumi.getter(name="webAclId")
     def web_acl_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the WAF Regional WebACL to create an association.
+        ID of the WAF Regional WebACL to create an association.
         """
         return pulumi.get(self, "web_acl_id")
 
@@ -82,7 +82,7 @@ class _WebAclAssociationState:
 
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] resource_arn: ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
-        :param pulumi.Input[_builtins.str] web_acl_id: The ID of the WAF Regional WebACL to create an association.
+        :param pulumi.Input[_builtins.str] web_acl_id: ID of the WAF Regional WebACL to create an association.
         """
         if region is not None:
             pulumi.set(__self__, "region", region)
@@ -119,7 +119,7 @@ class _WebAclAssociationState:
     @pulumi.getter(name="webAclId")
     def web_acl_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the WAF Regional WebACL to create an association.
+        ID of the WAF Regional WebACL to create an association.
         """
         return pulumi.get(self, "web_acl_id")
 
@@ -212,7 +212,7 @@ class WebAclAssociation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] resource_arn: ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
-        :param pulumi.Input[_builtins.str] web_acl_id: The ID of the WAF Regional WebACL to create an association.
+        :param pulumi.Input[_builtins.str] web_acl_id: ID of the WAF Regional WebACL to create an association.
         """
         ...
     @overload
@@ -346,7 +346,7 @@ class WebAclAssociation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] resource_arn: ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
-        :param pulumi.Input[_builtins.str] web_acl_id: The ID of the WAF Regional WebACL to create an association.
+        :param pulumi.Input[_builtins.str] web_acl_id: ID of the WAF Regional WebACL to create an association.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -389,7 +389,7 @@ class WebAclAssociation(pulumi.CustomResource):
     @pulumi.getter(name="webAclId")
     def web_acl_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the WAF Regional WebACL to create an association.
+        ID of the WAF Regional WebACL to create an association.
         """
         return pulumi.get(self, "web_acl_id")
 

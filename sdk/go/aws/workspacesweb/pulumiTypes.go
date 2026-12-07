@@ -14,13 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type DataProtectionSettingsInlineRedactionConfiguration struct {
-	// The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+	// Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
 	GlobalConfidenceLevel *int `pulumi:"globalConfidenceLevel"`
-	// The global enforced URL configuration for the inline redaction configuration.
+	// Global enforced URL configuration for the inline redaction configuration.
 	GlobalEnforcedUrls []string `pulumi:"globalEnforcedUrls"`
-	// The global exempt URL configuration for the inline redaction configuration.
+	// Global exempt URL configuration for the inline redaction configuration.
 	GlobalExemptUrls []string `pulumi:"globalExemptUrls"`
-	// The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+	// Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
 	InlineRedactionPatterns []DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern `pulumi:"inlineRedactionPatterns"`
 }
 
@@ -36,13 +36,13 @@ type DataProtectionSettingsInlineRedactionConfigurationInput interface {
 }
 
 type DataProtectionSettingsInlineRedactionConfigurationArgs struct {
-	// The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+	// Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
 	GlobalConfidenceLevel pulumi.IntPtrInput `pulumi:"globalConfidenceLevel"`
-	// The global enforced URL configuration for the inline redaction configuration.
+	// Global enforced URL configuration for the inline redaction configuration.
 	GlobalEnforcedUrls pulumi.StringArrayInput `pulumi:"globalEnforcedUrls"`
-	// The global exempt URL configuration for the inline redaction configuration.
+	// Global exempt URL configuration for the inline redaction configuration.
 	GlobalExemptUrls pulumi.StringArrayInput `pulumi:"globalExemptUrls"`
-	// The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+	// Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
 	InlineRedactionPatterns DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArrayInput `pulumi:"inlineRedactionPatterns"`
 }
 
@@ -123,22 +123,22 @@ func (o DataProtectionSettingsInlineRedactionConfigurationOutput) ToDataProtecti
 	}).(DataProtectionSettingsInlineRedactionConfigurationPtrOutput)
 }
 
-// The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+// Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
 func (o DataProtectionSettingsInlineRedactionConfigurationOutput) GlobalConfidenceLevel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfiguration) *int { return v.GlobalConfidenceLevel }).(pulumi.IntPtrOutput)
 }
 
-// The global enforced URL configuration for the inline redaction configuration.
+// Global enforced URL configuration for the inline redaction configuration.
 func (o DataProtectionSettingsInlineRedactionConfigurationOutput) GlobalEnforcedUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfiguration) []string { return v.GlobalEnforcedUrls }).(pulumi.StringArrayOutput)
 }
 
-// The global exempt URL configuration for the inline redaction configuration.
+// Global exempt URL configuration for the inline redaction configuration.
 func (o DataProtectionSettingsInlineRedactionConfigurationOutput) GlobalExemptUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfiguration) []string { return v.GlobalExemptUrls }).(pulumi.StringArrayOutput)
 }
 
-// The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+// Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
 func (o DataProtectionSettingsInlineRedactionConfigurationOutput) InlineRedactionPatterns() DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArrayOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfiguration) []DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern {
 		return v.InlineRedactionPatterns
@@ -169,7 +169,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) Elem() Data
 	}).(DataProtectionSettingsInlineRedactionConfigurationOutput)
 }
 
-// The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+// Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
 func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) GlobalConfidenceLevel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfiguration) *int {
 		if v == nil {
@@ -179,7 +179,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) GlobalConfi
 	}).(pulumi.IntPtrOutput)
 }
 
-// The global enforced URL configuration for the inline redaction configuration.
+// Global enforced URL configuration for the inline redaction configuration.
 func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) GlobalEnforcedUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfiguration) []string {
 		if v == nil {
@@ -189,7 +189,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) GlobalEnfor
 	}).(pulumi.StringArrayOutput)
 }
 
-// The global exempt URL configuration for the inline redaction configuration.
+// Global exempt URL configuration for the inline redaction configuration.
 func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) GlobalExemptUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfiguration) []string {
 		if v == nil {
@@ -199,7 +199,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) GlobalExemp
 	}).(pulumi.StringArrayOutput)
 }
 
-// The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+// Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
 func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) InlineRedactionPatterns() DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArrayOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfiguration) []DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern {
 		if v == nil {
@@ -210,17 +210,17 @@ func (o DataProtectionSettingsInlineRedactionConfigurationPtrOutput) InlineRedac
 }
 
 type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern struct {
-	// The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+	// Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
 	BuiltInPatternId *string `pulumi:"builtInPatternId"`
-	// The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+	// Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
 	ConfidenceLevel *int `pulumi:"confidenceLevel"`
-	// The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+	// Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
 	CustomPattern *DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern `pulumi:"customPattern"`
-	// The enforced URL configuration for the inline redaction pattern.
+	// Enforced URL configuration for the inline redaction pattern.
 	EnforcedUrls []string `pulumi:"enforcedUrls"`
-	// The exempt URL configuration for the inline redaction pattern.
+	// Exempt URL configuration for the inline redaction pattern.
 	ExemptUrls []string `pulumi:"exemptUrls"`
-	// The redaction placeholder that will replace the redacted text in session. Detailed below.
+	// Redaction placeholder that will replace the redacted text in session. Detailed below.
 	RedactionPlaceHolders []DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder `pulumi:"redactionPlaceHolders"`
 }
 
@@ -236,17 +236,17 @@ type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternInp
 }
 
 type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs struct {
-	// The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+	// Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
 	BuiltInPatternId pulumi.StringPtrInput `pulumi:"builtInPatternId"`
-	// The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+	// Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
 	ConfidenceLevel pulumi.IntPtrInput `pulumi:"confidenceLevel"`
-	// The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+	// Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
 	CustomPattern DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrInput `pulumi:"customPattern"`
-	// The enforced URL configuration for the inline redaction pattern.
+	// Enforced URL configuration for the inline redaction pattern.
 	EnforcedUrls pulumi.StringArrayInput `pulumi:"enforcedUrls"`
-	// The exempt URL configuration for the inline redaction pattern.
+	// Exempt URL configuration for the inline redaction pattern.
 	ExemptUrls pulumi.StringArrayInput `pulumi:"exemptUrls"`
-	// The redaction placeholder that will replace the redacted text in session. Detailed below.
+	// Redaction placeholder that will replace the redacted text in session. Detailed below.
 	RedactionPlaceHolders DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArrayInput `pulumi:"redactionPlaceHolders"`
 }
 
@@ -301,42 +301,42 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 	return o
 }
 
-// The built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
+// Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternOutput) BuiltInPatternId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern) *string {
 		return v.BuiltInPatternId
 	}).(pulumi.StringPtrOutput)
 }
 
-// The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+// Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternOutput) ConfidenceLevel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern) *int {
 		return v.ConfidenceLevel
 	}).(pulumi.IntPtrOutput)
 }
 
-// The configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
+// Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternOutput) CustomPattern() DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern) *DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern {
 		return v.CustomPattern
 	}).(DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrOutput)
 }
 
-// The enforced URL configuration for the inline redaction pattern.
+// Enforced URL configuration for the inline redaction pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternOutput) EnforcedUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern) []string {
 		return v.EnforcedUrls
 	}).(pulumi.StringArrayOutput)
 }
 
-// The exempt URL configuration for the inline redaction pattern.
+// Exempt URL configuration for the inline redaction pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternOutput) ExemptUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern) []string {
 		return v.ExemptUrls
 	}).(pulumi.StringArrayOutput)
 }
 
-// The redaction placeholder that will replace the redacted text in session. Detailed below.
+// Redaction placeholder that will replace the redacted text in session. Detailed below.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternOutput) RedactionPlaceHolders() DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArrayOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern) []DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder {
 		return v.RedactionPlaceHolders
@@ -364,13 +364,13 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 }
 
 type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern struct {
-	// The keyword regex for the customer pattern.
+	// Keyword regex for the custom pattern.
 	KeywordRegex *string `pulumi:"keywordRegex"`
-	// The pattern description for the customer pattern.
+	// Pattern description for the custom pattern.
 	PatternDescription *string `pulumi:"patternDescription"`
-	// The pattern name for the custom pattern.
+	// Pattern name for the custom pattern.
 	PatternName string `pulumi:"patternName"`
-	// The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+	// Pattern regex for the custom pattern. The format must follow JavaScript regex format.
 	PatternRegex string `pulumi:"patternRegex"`
 }
 
@@ -386,13 +386,13 @@ type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCus
 }
 
 type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs struct {
-	// The keyword regex for the customer pattern.
+	// Keyword regex for the custom pattern.
 	KeywordRegex pulumi.StringPtrInput `pulumi:"keywordRegex"`
-	// The pattern description for the customer pattern.
+	// Pattern description for the custom pattern.
 	PatternDescription pulumi.StringPtrInput `pulumi:"patternDescription"`
-	// The pattern name for the custom pattern.
+	// Pattern name for the custom pattern.
 	PatternName pulumi.StringInput `pulumi:"patternName"`
-	// The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+	// Pattern regex for the custom pattern. The format must follow JavaScript regex format.
 	PatternRegex pulumi.StringInput `pulumi:"patternRegex"`
 }
 
@@ -473,28 +473,28 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 	}).(DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrOutput)
 }
 
-// The keyword regex for the customer pattern.
+// Keyword regex for the custom pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternOutput) KeywordRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) *string {
 		return v.KeywordRegex
 	}).(pulumi.StringPtrOutput)
 }
 
-// The pattern description for the customer pattern.
+// Pattern description for the custom pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternOutput) PatternDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) *string {
 		return v.PatternDescription
 	}).(pulumi.StringPtrOutput)
 }
 
-// The pattern name for the custom pattern.
+// Pattern name for the custom pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternOutput) PatternName() pulumi.StringOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) string {
 		return v.PatternName
 	}).(pulumi.StringOutput)
 }
 
-// The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+// Pattern regex for the custom pattern. The format must follow JavaScript regex format.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternOutput) PatternRegex() pulumi.StringOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) string {
 		return v.PatternRegex
@@ -525,7 +525,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 	}).(DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternOutput)
 }
 
-// The keyword regex for the customer pattern.
+// Keyword regex for the custom pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrOutput) KeywordRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) *string {
 		if v == nil {
@@ -535,7 +535,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 	}).(pulumi.StringPtrOutput)
 }
 
-// The pattern description for the customer pattern.
+// Pattern description for the custom pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrOutput) PatternDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) *string {
 		if v == nil {
@@ -545,7 +545,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 	}).(pulumi.StringPtrOutput)
 }
 
-// The pattern name for the custom pattern.
+// Pattern name for the custom pattern.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrOutput) PatternName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) *string {
 		if v == nil {
@@ -555,7 +555,7 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 	}).(pulumi.StringPtrOutput)
 }
 
-// The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+// Pattern regex for the custom pattern. The format must follow JavaScript regex format.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternPtrOutput) PatternRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern) *string {
 		if v == nil {
@@ -566,9 +566,9 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 }
 
 type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder struct {
-	// The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+	// Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
 	RedactionPlaceHolderText *string `pulumi:"redactionPlaceHolderText"`
-	// The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+	// Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
 	RedactionPlaceHolderType string `pulumi:"redactionPlaceHolderType"`
 }
 
@@ -584,9 +584,9 @@ type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRed
 }
 
 type DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs struct {
-	// The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+	// Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
 	RedactionPlaceHolderText pulumi.StringPtrInput `pulumi:"redactionPlaceHolderText"`
-	// The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+	// Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
 	RedactionPlaceHolderType pulumi.StringInput `pulumi:"redactionPlaceHolderType"`
 }
 
@@ -641,14 +641,14 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 	return o
 }
 
-// The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+// Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderOutput) RedactionPlaceHolderText() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder) *string {
 		return v.RedactionPlaceHolderText
 	}).(pulumi.StringPtrOutput)
 }
 
-// The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+// Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
 func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderOutput) RedactionPlaceHolderType() pulumi.StringOutput {
 	return o.ApplyT(func(v DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder) string {
 		return v.RedactionPlaceHolderType
@@ -676,9 +676,9 @@ func (o DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern
 }
 
 type IpAccessSettingsIpRule struct {
-	// The description of the IP access settings.
+	// Description of the IP rule.
 	Description *string `pulumi:"description"`
-	// The IP range of the IP rule.
+	// IP range of the IP rule.
 	IpRange string `pulumi:"ipRange"`
 }
 
@@ -694,9 +694,9 @@ type IpAccessSettingsIpRuleInput interface {
 }
 
 type IpAccessSettingsIpRuleArgs struct {
-	// The description of the IP access settings.
+	// Description of the IP rule.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// The IP range of the IP rule.
+	// IP range of the IP rule.
 	IpRange pulumi.StringInput `pulumi:"ipRange"`
 }
 
@@ -751,12 +751,12 @@ func (o IpAccessSettingsIpRuleOutput) ToIpAccessSettingsIpRuleOutputWithContext(
 	return o
 }
 
-// The description of the IP access settings.
+// Description of the IP rule.
 func (o IpAccessSettingsIpRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IpAccessSettingsIpRule) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The IP range of the IP rule.
+// IP range of the IP rule.
 func (o IpAccessSettingsIpRuleOutput) IpRange() pulumi.StringOutput {
 	return o.ApplyT(func(v IpAccessSettingsIpRule) string { return v.IpRange }).(pulumi.StringOutput)
 }
@@ -1231,7 +1231,7 @@ func (o SessionLoggerEventFilterAllPtrOutput) Elem() SessionLoggerEventFilterAll
 }
 
 type SessionLoggerLogConfiguration struct {
-	// Configuration block for S3 log delivery. See S3 Configuration below.
+	// Configuration block for S3 log delivery. See `s3` Block below.
 	S3 *SessionLoggerLogConfigurationS3 `pulumi:"s3"`
 }
 
@@ -1247,7 +1247,7 @@ type SessionLoggerLogConfigurationInput interface {
 }
 
 type SessionLoggerLogConfigurationArgs struct {
-	// Configuration block for S3 log delivery. See S3 Configuration below.
+	// Configuration block for S3 log delivery. See `s3` Block below.
 	S3 SessionLoggerLogConfigurationS3PtrInput `pulumi:"s3"`
 }
 
@@ -1328,7 +1328,7 @@ func (o SessionLoggerLogConfigurationOutput) ToSessionLoggerLogConfigurationPtrO
 	}).(SessionLoggerLogConfigurationPtrOutput)
 }
 
-// Configuration block for S3 log delivery. See S3 Configuration below.
+// Configuration block for S3 log delivery. See `s3` Block below.
 func (o SessionLoggerLogConfigurationOutput) S3() SessionLoggerLogConfigurationS3PtrOutput {
 	return o.ApplyT(func(v SessionLoggerLogConfiguration) *SessionLoggerLogConfigurationS3 { return v.S3 }).(SessionLoggerLogConfigurationS3PtrOutput)
 }
@@ -1357,7 +1357,7 @@ func (o SessionLoggerLogConfigurationPtrOutput) Elem() SessionLoggerLogConfigura
 	}).(SessionLoggerLogConfigurationOutput)
 }
 
-// Configuration block for S3 log delivery. See S3 Configuration below.
+// Configuration block for S3 log delivery. See `s3` Block below.
 func (o SessionLoggerLogConfigurationPtrOutput) S3() SessionLoggerLogConfigurationS3PtrOutput {
 	return o.ApplyT(func(v *SessionLoggerLogConfiguration) *SessionLoggerLogConfigurationS3 {
 		if v == nil {
@@ -1723,9 +1723,9 @@ func (o TrustStoreCertificateArrayOutput) Index(i pulumi.IntInput) TrustStoreCer
 }
 
 type UserSettingsCookieSynchronizationConfiguration struct {
-	// List of cookie specifications that are allowed to be synchronized to the remote browser.
+	// List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
 	Allowlists []UserSettingsCookieSynchronizationConfigurationAllowlist `pulumi:"allowlists"`
-	// List of cookie specifications that are blocked from being synchronized to the remote browser.
+	// List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
 	Blocklists []UserSettingsCookieSynchronizationConfigurationBlocklist `pulumi:"blocklists"`
 }
 
@@ -1741,9 +1741,9 @@ type UserSettingsCookieSynchronizationConfigurationInput interface {
 }
 
 type UserSettingsCookieSynchronizationConfigurationArgs struct {
-	// List of cookie specifications that are allowed to be synchronized to the remote browser.
+	// List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
 	Allowlists UserSettingsCookieSynchronizationConfigurationAllowlistArrayInput `pulumi:"allowlists"`
-	// List of cookie specifications that are blocked from being synchronized to the remote browser.
+	// List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
 	Blocklists UserSettingsCookieSynchronizationConfigurationBlocklistArrayInput `pulumi:"blocklists"`
 }
 
@@ -1824,14 +1824,14 @@ func (o UserSettingsCookieSynchronizationConfigurationOutput) ToUserSettingsCook
 	}).(UserSettingsCookieSynchronizationConfigurationPtrOutput)
 }
 
-// List of cookie specifications that are allowed to be synchronized to the remote browser.
+// List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
 func (o UserSettingsCookieSynchronizationConfigurationOutput) Allowlists() UserSettingsCookieSynchronizationConfigurationAllowlistArrayOutput {
 	return o.ApplyT(func(v UserSettingsCookieSynchronizationConfiguration) []UserSettingsCookieSynchronizationConfigurationAllowlist {
 		return v.Allowlists
 	}).(UserSettingsCookieSynchronizationConfigurationAllowlistArrayOutput)
 }
 
-// List of cookie specifications that are blocked from being synchronized to the remote browser.
+// List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
 func (o UserSettingsCookieSynchronizationConfigurationOutput) Blocklists() UserSettingsCookieSynchronizationConfigurationBlocklistArrayOutput {
 	return o.ApplyT(func(v UserSettingsCookieSynchronizationConfiguration) []UserSettingsCookieSynchronizationConfigurationBlocklist {
 		return v.Blocklists
@@ -1862,7 +1862,7 @@ func (o UserSettingsCookieSynchronizationConfigurationPtrOutput) Elem() UserSett
 	}).(UserSettingsCookieSynchronizationConfigurationOutput)
 }
 
-// List of cookie specifications that are allowed to be synchronized to the remote browser.
+// List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
 func (o UserSettingsCookieSynchronizationConfigurationPtrOutput) Allowlists() UserSettingsCookieSynchronizationConfigurationAllowlistArrayOutput {
 	return o.ApplyT(func(v *UserSettingsCookieSynchronizationConfiguration) []UserSettingsCookieSynchronizationConfigurationAllowlist {
 		if v == nil {
@@ -1872,7 +1872,7 @@ func (o UserSettingsCookieSynchronizationConfigurationPtrOutput) Allowlists() Us
 	}).(UserSettingsCookieSynchronizationConfigurationAllowlistArrayOutput)
 }
 
-// List of cookie specifications that are blocked from being synchronized to the remote browser.
+// List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
 func (o UserSettingsCookieSynchronizationConfigurationPtrOutput) Blocklists() UserSettingsCookieSynchronizationConfigurationBlocklistArrayOutput {
 	return o.ApplyT(func(v *UserSettingsCookieSynchronizationConfiguration) []UserSettingsCookieSynchronizationConfigurationBlocklist {
 		if v == nil {

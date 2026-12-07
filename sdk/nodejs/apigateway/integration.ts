@@ -253,6 +253,107 @@ import {RestApi} from "./index";
  * });
  * ```
  *
+ * ### AWS Service Integration (S3 Proxy)
+ *
+ * This example proxies `GET /{key}` requests to `GetObject` on an S3 bucket. An integration of type `AWS` calls an AWS service API directly using the IAM role in `credentials`. The `Content-Type` header is passed through from S3, and S3 `4xx` errors are mapped to a `400` response with `selectionPattern`.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const current = aws.getPartition({});
+ * const currentGetRegion = aws.getRegion({});
+ * const example = new aws.s3.Bucket("example", {bucket: "example"});
+ * const assumeRole = aws.iam.getPolicyDocument({
+ *     statements: [{
+ *         principals: [{
+ *             type: "Service",
+ *             identifiers: ["apigateway.amazonaws.com"],
+ *         }],
+ *         effect: "Allow",
+ *         actions: ["sts:AssumeRole"],
+ *     }],
+ * });
+ * const exampleRole = new aws.iam.Role("example", {
+ *     name: "example-api-gateway-s3",
+ *     assumeRolePolicy: assumeRole.then(assumeRole => assumeRole.json),
+ * });
+ * const s3Read = aws.iam.getPolicyDocumentOutput({
+ *     statements: [{
+ *         effect: "Allow",
+ *         actions: ["s3:GetObject"],
+ *         resources: [pulumi.interpolate`${example.arn}/*`],
+ *     }],
+ * });
+ * const exampleRolePolicy = new aws.iam.RolePolicy("example", {
+ *     name: "s3-read",
+ *     role: exampleRole.id,
+ *     policy: s3Read.json,
+ * });
+ * const exampleRestApi = new aws.apigateway.RestApi("example", {name: "example"});
+ * const exampleResource = new aws.apigateway.Resource("example", {
+ *     restApi: exampleRestApi.id,
+ *     parentId: exampleRestApi.rootResourceId,
+ *     pathPart: "{key}",
+ * });
+ * const exampleMethod = new aws.apigateway.Method("example", {
+ *     restApi: exampleRestApi.id,
+ *     resourceId: exampleResource.id,
+ *     httpMethod: "GET",
+ *     authorization: "AWS_IAM",
+ *     requestParameters: {
+ *         "method.request.path.key": true,
+ *     },
+ * });
+ * const exampleIntegration = new aws.apigateway.Integration("example", {
+ *     restApi: exampleRestApi.id,
+ *     resourceId: exampleResource.id,
+ *     httpMethod: exampleMethod.httpMethod,
+ *     type: "AWS",
+ *     integrationHttpMethod: "GET",
+ *     uri: pulumi.all([current, currentGetRegion, example.bucket]).apply(([current, currentGetRegion, bucket]) => `arn:${current.partition}:apigateway:${currentGetRegion.region}:s3:path/${bucket}/{key}`),
+ *     credentials: exampleRole.arn,
+ *     requestParameters: {
+ *         "integration.request.path.key": "method.request.path.key",
+ *     },
+ * });
+ * const ok = new aws.apigateway.MethodResponse("ok", {
+ *     restApi: exampleRestApi.id,
+ *     resourceId: exampleResource.id,
+ *     httpMethod: exampleMethod.httpMethod,
+ *     statusCode: "200",
+ *     responseParameters: {
+ *         "method.response.header.Content-Type": true,
+ *     },
+ * });
+ * const clientError = new aws.apigateway.MethodResponse("client_error", {
+ *     restApi: exampleRestApi.id,
+ *     resourceId: exampleResource.id,
+ *     httpMethod: exampleMethod.httpMethod,
+ *     statusCode: "400",
+ * });
+ * const okIntegrationResponse = new aws.apigateway.IntegrationResponse("ok", {
+ *     restApi: exampleRestApi.id,
+ *     resourceId: exampleResource.id,
+ *     httpMethod: exampleMethod.httpMethod,
+ *     statusCode: ok.statusCode,
+ *     responseParameters: {
+ *         "method.response.header.Content-Type": "integration.response.header.Content-Type",
+ *     },
+ * }, {
+ *     dependsOn: [exampleIntegration],
+ * });
+ * const clientErrorIntegrationResponse = new aws.apigateway.IntegrationResponse("client_error", {
+ *     restApi: exampleRestApi.id,
+ *     resourceId: exampleResource.id,
+ *     httpMethod: exampleMethod.httpMethod,
+ *     statusCode: clientError.statusCode,
+ *     selectionPattern: "4\\d{2}",
+ * }, {
+ *     dependsOn: [exampleIntegration],
+ * });
+ * ```
+ *
  * ## Import
  *
  * ### Identity Schema

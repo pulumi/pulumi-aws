@@ -18,7 +18,7 @@ import (
 //
 // ### Encryption Security Policy
 //
-// ### Applies to a single collection
+// ### Single Collection
 //
 // ```go
 // package main
@@ -64,7 +64,7 @@ import (
 //
 // ```
 //
-// ### Applies to multiple collections
+// ### Multiple Collections
 //
 // ```go
 // package main
@@ -110,7 +110,7 @@ import (
 //
 // ```
 //
-// ### Using a customer managed key
+// ### Customer Managed Key
 //
 // ```go
 // package main
@@ -159,7 +159,7 @@ import (
 //
 // ### Network Security Policy
 //
-// ### Allow public access to the collection endpoint and the Dashboards endpoint
+// ### Public Access
 //
 // ```go
 // package main
@@ -214,7 +214,7 @@ import (
 //
 // ```
 //
-// ### Allow VPC access to the collection endpoint and the Dashboards endpoint
+// ### VPC Access
 //
 // ```go
 // package main
@@ -272,7 +272,7 @@ import (
 //
 // ```
 //
-// ### Mixed access for different collections
+// ### Mixed Access by Collection
 //
 // ```go
 // package main
@@ -332,6 +332,88 @@ import (
 //				Type:        pulumi.String("network"),
 //				Description: pulumi.String("Mixed access for marketing and sales"),
 //				Policy:      pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### VPC Collection with Public Dashboards
+//
+// This example creates an OpenSearch Serverless VPC endpoint and references it in the policy, so the collection endpoint is reachable only from the VPC while the Dashboards endpoint remains public.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/opensearch"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := opensearch.NewServerlessVpcEndpoint(ctx, "example", &opensearch.ServerlessVpcEndpointArgs{
+//				Name:  pulumi.String("example"),
+//				VpcId: pulumi.Any(exampleAwsVpc.Id),
+//				SubnetIds: pulumi.StringArray{
+//					exampleAwsSubnet.Id,
+//				},
+//				SecurityGroupIds: pulumi.StringArray{
+//					exampleAwsSecurityGroup.Id,
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = opensearch.NewServerlessSecurityPolicy(ctx, "example", &opensearch.ServerlessSecurityPolicyArgs{
+//				Name:        pulumi.String("example"),
+//				Type:        pulumi.String("network"),
+//				Description: pulumi.String("VPC access for collection endpoint, public access for Dashboards"),
+//				Policy: example.ID().ApplyT(func(id pulumi.ID) (pulumi.String, error) {
+//					var _zero pulumi.String
+//					tmpJSON0, err := json.Marshal([]interface{}{
+//						map[string]interface{}{
+//							"Description": "VPC access for collection endpoint",
+//							"Rules": []map[string]interface{}{
+//								map[string]interface{}{
+//									"ResourceType": "collection",
+//									"Resource": []string{
+//										"collection/example-collection",
+//									},
+//								},
+//							},
+//							"AllowFromPublic": false,
+//							"SourceVPCEs": pulumi.IDArray{
+//								id,
+//							},
+//						},
+//						map[string]interface{}{
+//							"Description": "Public access for Dashboards",
+//							"Rules": []map[string]interface{}{
+//								map[string]interface{}{
+//									"ResourceType": "dashboard",
+//									"Resource": []string{
+//										"collection/example-collection",
+//									},
+//								},
+//							},
+//							"AllowFromPublic": true,
+//						},
+//					})
+//					if err != nil {
+//						return _zero, err
+//					}
+//					json0 := string(tmpJSON0)
+//					return pulumi.String(json0), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

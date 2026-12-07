@@ -17,14 +17,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     public static final DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs Empty = new DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs();
 
     /**
-     * The keyword regex for the customer pattern.
+     * Keyword regex for the custom pattern.
      * 
      */
     @Import(name="keywordRegex")
     private @Nullable Output<String> keywordRegex;
 
     /**
-     * @return The keyword regex for the customer pattern.
+     * @return Keyword regex for the custom pattern.
      * 
      */
     public Optional<Output<String>> keywordRegex() {
@@ -32,14 +32,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The pattern description for the customer pattern.
+     * Pattern description for the custom pattern.
      * 
      */
     @Import(name="patternDescription")
     private @Nullable Output<String> patternDescription;
 
     /**
-     * @return The pattern description for the customer pattern.
+     * @return Pattern description for the custom pattern.
      * 
      */
     public Optional<Output<String>> patternDescription() {
@@ -47,14 +47,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The pattern name for the custom pattern.
+     * Pattern name for the custom pattern.
      * 
      */
     @Import(name="patternName", required=true)
     private Output<String> patternName;
 
     /**
-     * @return The pattern name for the custom pattern.
+     * @return Pattern name for the custom pattern.
      * 
      */
     public Output<String> patternName() {
@@ -62,14 +62,14 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
     }
 
     /**
-     * The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+     * Pattern regex for the custom pattern. The format must follow JavaScript regex format.
      * 
      */
     @Import(name="patternRegex", required=true)
     private Output<String> patternRegex;
 
     /**
-     * @return The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+     * @return Pattern regex for the custom pattern. The format must follow JavaScript regex format.
      * 
      */
     public Output<String> patternRegex() {
@@ -104,7 +104,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param keywordRegex The keyword regex for the customer pattern.
+         * @param keywordRegex Keyword regex for the custom pattern.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param keywordRegex The keyword regex for the customer pattern.
+         * @param keywordRegex Keyword regex for the custom pattern.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param patternDescription The pattern description for the customer pattern.
+         * @param patternDescription Pattern description for the custom pattern.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param patternDescription The pattern description for the customer pattern.
+         * @param patternDescription Pattern description for the custom pattern.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param patternName The pattern name for the custom pattern.
+         * @param patternName Pattern name for the custom pattern.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param patternName The pattern name for the custom pattern.
+         * @param patternName Pattern name for the custom pattern.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param patternRegex The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+         * @param patternRegex Pattern regex for the custom pattern. The format must follow JavaScript regex format.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class DataProtectionSettingsInlineRedactionConfigurationInlineRedac
         }
 
         /**
-         * @param patternRegex The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+         * @param patternRegex Pattern regex for the custom pattern. The format must follow JavaScript regex format.
          * 
          * @return builder
          * 

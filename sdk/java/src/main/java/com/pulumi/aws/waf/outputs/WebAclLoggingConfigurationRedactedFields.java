@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class WebAclLoggingConfigurationRedactedFields {
     /**
-     * @return Set of configuration blocks for fields to redact. Detailed below.
+     * @return Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
      * 
      */
     private List<WebAclLoggingConfigurationRedactedFieldsFieldToMatch> fieldToMatches;
 
     private WebAclLoggingConfigurationRedactedFields() {}
     /**
-     * @return Set of configuration blocks for fields to redact. Detailed below.
+     * @return Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
      * 
      */
     public List<WebAclLoggingConfigurationRedactedFieldsFieldToMatch> fieldToMatches() {

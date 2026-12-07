@@ -74,6 +74,35 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### Cross-Account VPN Gateway Association
+ *
+ * This example creates a VPN Gateway in one AWS account (the proposer), creates a Direct Connect Gateway in a second AWS account (the accepter), proposes the association from the first account with an `aws.directconnect.GatewayAssociationProposal` resource, and accepts the proposal in the second account.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const proposer = aws.getCallerIdentity({});
+ * // Proposer's side: create the VPN Gateway and propose the association.
+ * const example = new aws.ec2.Vpc("example", {cidrBlock: "10.255.255.0/28"});
+ * const exampleVpnGateway = new aws.ec2.VpnGateway("example", {vpcId: example.id});
+ * // Accepter's side: create the Direct Connect Gateway and accept the proposal.
+ * const exampleGateway = new aws.directconnect.Gateway("example", {
+ *     name: "example",
+ *     amazonSideAsn: "64512",
+ * });
+ * const exampleGatewayAssociationProposal = new aws.directconnect.GatewayAssociationProposal("example", {
+ *     dxGatewayId: exampleGateway.id,
+ *     dxGatewayOwnerAccountId: exampleGateway.ownerAccountId,
+ *     associatedGatewayId: exampleVpnGateway.id,
+ * });
+ * const exampleGatewayAssociation = new aws.directconnect.GatewayAssociation("example", {
+ *     proposalId: exampleGatewayAssociationProposal.id,
+ *     dxGatewayId: exampleGateway.id,
+ *     associatedGatewayOwnerAccountId: proposer.then(proposer => proposer.accountId),
+ * });
+ * ```
+ *
  * ## Import
  *
  * Using `pulumi import`, import Direct Connect gateway associations using `dxGatewayId` together with `associatedGatewayId`. For example:

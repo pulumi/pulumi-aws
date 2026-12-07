@@ -164,10 +164,14 @@ __all__ = [
     'BucketObjectLockConfigurationRuleArgsDict',
     'BucketObjectLockConfigurationRuleDefaultRetentionArgs',
     'BucketObjectLockConfigurationRuleDefaultRetentionArgsDict',
+    'BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs',
+    'BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgsDict',
     'BucketObjectLockConfigurationV2RuleArgs',
     'BucketObjectLockConfigurationV2RuleArgsDict',
     'BucketObjectLockConfigurationV2RuleDefaultRetentionArgs',
     'BucketObjectLockConfigurationV2RuleDefaultRetentionArgsDict',
+    'BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs',
+    'BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgsDict',
     'BucketObjectv2OverrideProviderArgs',
     'BucketObjectv2OverrideProviderArgsDict',
     'BucketObjectv2OverrideProviderDefaultTagsArgs',
@@ -5241,7 +5245,11 @@ class BucketObjectLockConfigurationRuleArgs:
 class BucketObjectLockConfigurationRuleDefaultRetentionArgsDict(TypedDict):
     days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of days that you want to specify for the default retention period.
+    Number of days that you want to specify for the default retention period. Conflicts with `years`.
+    """
+    default_event_hold: NotRequired[pulumi.Input[Optional['BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgsDict']]]
+    """
+    Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
     """
     mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5249,22 +5257,30 @@ class BucketObjectLockConfigurationRuleDefaultRetentionArgsDict(TypedDict):
     """
     years: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of years that you want to specify for the default retention period.
+    Number of years that you want to specify for the default retention period. Conflicts with `days`.
+
+    > **NOTE:** Either `days` or `years` is required unless `default_event_hold` is set. When a retention period and `default_event_hold` are both set, the retention period must be greater than or equal to the event hold duration.
     """
 
 @pulumi.input_type
 class BucketObjectLockConfigurationRuleDefaultRetentionArgs:
     def __init__(__self__, *,
                  days: pulumi.Input[Optional[_builtins.int]] = None,
+                 default_event_hold: pulumi.Input[Optional['BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs']] = None,
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
                  years: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] days: Number of days that you want to specify for the default retention period.
+        :param pulumi.Input[_builtins.int] days: Number of days that you want to specify for the default retention period. Conflicts with `years`.
+        :param pulumi.Input['BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs'] default_event_hold: Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
         :param pulumi.Input[_builtins.str] mode: Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
-        :param pulumi.Input[_builtins.int] years: Number of years that you want to specify for the default retention period.
+        :param pulumi.Input[_builtins.int] years: Number of years that you want to specify for the default retention period. Conflicts with `days`.
+               
+               > **NOTE:** Either `days` or `years` is required unless `default_event_hold` is set. When a retention period and `default_event_hold` are both set, the retention period must be greater than or equal to the event hold duration.
         """
         if days is not None:
             pulumi.set(__self__, "days", days)
+        if default_event_hold is not None:
+            pulumi.set(__self__, "default_event_hold", default_event_hold)
         if mode is not None:
             pulumi.set(__self__, "mode", mode)
         if years is not None:
@@ -5274,13 +5290,25 @@ class BucketObjectLockConfigurationRuleDefaultRetentionArgs:
     @pulumi.getter
     def days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of days that you want to specify for the default retention period.
+        Number of days that you want to specify for the default retention period. Conflicts with `years`.
         """
         return pulumi.get(self, "days")
 
     @days.setter
     def days(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultEventHold")
+    def default_event_hold(self) -> pulumi.Input[Optional['BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs']]:
+        """
+        Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+        """
+        return pulumi.get(self, "default_event_hold")
+
+    @default_event_hold.setter
+    def default_event_hold(self, value: pulumi.Input[Optional['BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs']]):
+        pulumi.set(self, "default_event_hold", value)
 
     @_builtins.property
     @pulumi.getter
@@ -5298,7 +5326,64 @@ class BucketObjectLockConfigurationRuleDefaultRetentionArgs:
     @pulumi.getter
     def years(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of years that you want to specify for the default retention period.
+        Number of years that you want to specify for the default retention period. Conflicts with `days`.
+
+        > **NOTE:** Either `days` or `years` is required unless `default_event_hold` is set. When a retention period and `default_event_hold` are both set, the retention period must be greater than or equal to the event hold duration.
+        """
+        return pulumi.get(self, "years")
+
+    @years.setter
+    def years(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "years", value)
+
+
+class BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgsDict(TypedDict):
+    days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+    """
+    years: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+
+    > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+    """
+
+@pulumi.input_type
+class BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs:
+    def __init__(__self__, *,
+                 days: pulumi.Input[Optional[_builtins.int]] = None,
+                 years: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] days: Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+        :param pulumi.Input[_builtins.int] years: Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+               
+               > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+        """
+        if days is not None:
+            pulumi.set(__self__, "days", days)
+        if years is not None:
+            pulumi.set(__self__, "years", years)
+
+    @_builtins.property
+    @pulumi.getter
+    def days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+        """
+        return pulumi.get(self, "days")
+
+    @days.setter
+    def days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def years(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+
+        > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
         """
         return pulumi.get(self, "years")
 
@@ -5338,7 +5423,11 @@ class BucketObjectLockConfigurationV2RuleArgs:
 class BucketObjectLockConfigurationV2RuleDefaultRetentionArgsDict(TypedDict):
     days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of days that you want to specify for the default retention period.
+    Number of days that you want to specify for the default retention period. Conflicts with `years`.
+    """
+    default_event_hold: NotRequired[pulumi.Input[Optional['BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgsDict']]]
+    """
+    Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
     """
     mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5346,22 +5435,30 @@ class BucketObjectLockConfigurationV2RuleDefaultRetentionArgsDict(TypedDict):
     """
     years: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of years that you want to specify for the default retention period.
+    Number of years that you want to specify for the default retention period. Conflicts with `days`.
+
+    > **NOTE:** Either `days` or `years` is required unless `default_event_hold` is set. When a retention period and `default_event_hold` are both set, the retention period must be greater than or equal to the event hold duration.
     """
 
 @pulumi.input_type
 class BucketObjectLockConfigurationV2RuleDefaultRetentionArgs:
     def __init__(__self__, *,
                  days: pulumi.Input[Optional[_builtins.int]] = None,
+                 default_event_hold: pulumi.Input[Optional['BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs']] = None,
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
                  years: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] days: Number of days that you want to specify for the default retention period.
+        :param pulumi.Input[_builtins.int] days: Number of days that you want to specify for the default retention period. Conflicts with `years`.
+        :param pulumi.Input['BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs'] default_event_hold: Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
         :param pulumi.Input[_builtins.str] mode: Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
-        :param pulumi.Input[_builtins.int] years: Number of years that you want to specify for the default retention period.
+        :param pulumi.Input[_builtins.int] years: Number of years that you want to specify for the default retention period. Conflicts with `days`.
+               
+               > **NOTE:** Either `days` or `years` is required unless `default_event_hold` is set. When a retention period and `default_event_hold` are both set, the retention period must be greater than or equal to the event hold duration.
         """
         if days is not None:
             pulumi.set(__self__, "days", days)
+        if default_event_hold is not None:
+            pulumi.set(__self__, "default_event_hold", default_event_hold)
         if mode is not None:
             pulumi.set(__self__, "mode", mode)
         if years is not None:
@@ -5371,13 +5468,25 @@ class BucketObjectLockConfigurationV2RuleDefaultRetentionArgs:
     @pulumi.getter
     def days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of days that you want to specify for the default retention period.
+        Number of days that you want to specify for the default retention period. Conflicts with `years`.
         """
         return pulumi.get(self, "days")
 
     @days.setter
     def days(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultEventHold")
+    def default_event_hold(self) -> pulumi.Input[Optional['BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs']]:
+        """
+        Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+        """
+        return pulumi.get(self, "default_event_hold")
+
+    @default_event_hold.setter
+    def default_event_hold(self, value: pulumi.Input[Optional['BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs']]):
+        pulumi.set(self, "default_event_hold", value)
 
     @_builtins.property
     @pulumi.getter
@@ -5395,7 +5504,64 @@ class BucketObjectLockConfigurationV2RuleDefaultRetentionArgs:
     @pulumi.getter
     def years(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of years that you want to specify for the default retention period.
+        Number of years that you want to specify for the default retention period. Conflicts with `days`.
+
+        > **NOTE:** Either `days` or `years` is required unless `default_event_hold` is set. When a retention period and `default_event_hold` are both set, the retention period must be greater than or equal to the event hold duration.
+        """
+        return pulumi.get(self, "years")
+
+    @years.setter
+    def years(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "years", value)
+
+
+class BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgsDict(TypedDict):
+    days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+    """
+    years: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+
+    > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+    """
+
+@pulumi.input_type
+class BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs:
+    def __init__(__self__, *,
+                 days: pulumi.Input[Optional[_builtins.int]] = None,
+                 years: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] days: Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+        :param pulumi.Input[_builtins.int] years: Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+               
+               > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+        """
+        if days is not None:
+            pulumi.set(__self__, "days", days)
+        if years is not None:
+            pulumi.set(__self__, "years", years)
+
+    @_builtins.property
+    @pulumi.getter
+    def days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+        """
+        return pulumi.get(self, "days")
+
+    @days.setter
+    def days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def years(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+
+        > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
         """
         return pulumi.get(self, "years")
 

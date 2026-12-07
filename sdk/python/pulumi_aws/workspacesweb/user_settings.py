@@ -38,17 +38,17 @@ class UserSettingsArgs:
         """
         The set of arguments for constructing a UserSettings resource.
 
-        :param pulumi.Input[_builtins.str] copy_allowed: Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
-        :param pulumi.Input[_builtins.str] download_allowed: Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
-        :param pulumi.Input[_builtins.str] paste_allowed: Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
-        :param pulumi.Input[_builtins.str] print_allowed: Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
-        :param pulumi.Input[_builtins.str] upload_allowed: Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] copy_allowed: Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] download_allowed: Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] paste_allowed: Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] print_allowed: Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] upload_allowed: Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
                
                The following arguments are optional:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the user settings.
         :param pulumi.Input['UserSettingsCookieSynchronizationConfigurationArgs'] cookie_synchronization_configuration: Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] deep_link_allowed: Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] deep_link_allowed: Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.int] disconnect_timeout_in_minutes: Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
         :param pulumi.Input[_builtins.int] idle_disconnect_timeout_in_minutes: Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -83,7 +83,7 @@ class UserSettingsArgs:
     @pulumi.getter(name="copyAllowed")
     def copy_allowed(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "copy_allowed")
 
@@ -95,7 +95,7 @@ class UserSettingsArgs:
     @pulumi.getter(name="downloadAllowed")
     def download_allowed(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "download_allowed")
 
@@ -107,7 +107,7 @@ class UserSettingsArgs:
     @pulumi.getter(name="pasteAllowed")
     def paste_allowed(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "paste_allowed")
 
@@ -119,7 +119,7 @@ class UserSettingsArgs:
     @pulumi.getter(name="printAllowed")
     def print_allowed(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "print_allowed")
 
@@ -131,7 +131,7 @@ class UserSettingsArgs:
     @pulumi.getter(name="uploadAllowed")
     def upload_allowed(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 
         The following arguments are optional:
         """
@@ -181,7 +181,7 @@ class UserSettingsArgs:
     @pulumi.getter(name="deepLinkAllowed")
     def deep_link_allowed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "deep_link_allowed")
 
@@ -274,21 +274,21 @@ class _UserSettingsState:
         Input properties used for looking up and filtering UserSettings resources.
 
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the user settings.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs to associate with the user settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs associated with the user settings.
         :param pulumi.Input['UserSettingsCookieSynchronizationConfigurationArgs'] cookie_synchronization_configuration: Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
-        :param pulumi.Input[_builtins.str] copy_allowed: Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] copy_allowed: Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] deep_link_allowed: Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] deep_link_allowed: Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.int] disconnect_timeout_in_minutes: Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
-        :param pulumi.Input[_builtins.str] download_allowed: Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] download_allowed: Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.int] idle_disconnect_timeout_in_minutes: Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
-        :param pulumi.Input[_builtins.str] paste_allowed: Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
-        :param pulumi.Input[_builtins.str] print_allowed: Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] paste_allowed: Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] print_allowed: Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input['UserSettingsToolbarConfigurationArgs'] toolbar_configuration: Configuration of the toolbar. Detailed below.
-        :param pulumi.Input[_builtins.str] upload_allowed: Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] upload_allowed: Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] user_settings_arn: ARN of the user settings resource.
@@ -344,7 +344,7 @@ class _UserSettingsState:
     @pulumi.getter(name="associatedPortalArns")
     def associated_portal_arns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of web portal ARNs to associate with the user settings.
+        List of web portal ARNs associated with the user settings.
         """
         return pulumi.get(self, "associated_portal_arns")
 
@@ -368,7 +368,7 @@ class _UserSettingsState:
     @pulumi.getter(name="copyAllowed")
     def copy_allowed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "copy_allowed")
 
@@ -392,7 +392,7 @@ class _UserSettingsState:
     @pulumi.getter(name="deepLinkAllowed")
     def deep_link_allowed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "deep_link_allowed")
 
@@ -416,7 +416,7 @@ class _UserSettingsState:
     @pulumi.getter(name="downloadAllowed")
     def download_allowed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "download_allowed")
 
@@ -440,7 +440,7 @@ class _UserSettingsState:
     @pulumi.getter(name="pasteAllowed")
     def paste_allowed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "paste_allowed")
 
@@ -452,7 +452,7 @@ class _UserSettingsState:
     @pulumi.getter(name="printAllowed")
     def print_allowed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "print_allowed")
 
@@ -512,7 +512,7 @@ class _UserSettingsState:
     @pulumi.getter(name="uploadAllowed")
     def upload_allowed(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 
         The following arguments are optional:
         """
@@ -655,18 +655,18 @@ class UserSettings(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the user settings.
         :param pulumi.Input[Union['UserSettingsCookieSynchronizationConfigurationArgs', 'UserSettingsCookieSynchronizationConfigurationArgsDict', 'outputs.UserSettingsCookieSynchronizationConfiguration']] cookie_synchronization_configuration: Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
-        :param pulumi.Input[_builtins.str] copy_allowed: Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] copy_allowed: Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] deep_link_allowed: Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] deep_link_allowed: Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.int] disconnect_timeout_in_minutes: Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
-        :param pulumi.Input[_builtins.str] download_allowed: Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] download_allowed: Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.int] idle_disconnect_timeout_in_minutes: Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
-        :param pulumi.Input[_builtins.str] paste_allowed: Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
-        :param pulumi.Input[_builtins.str] print_allowed: Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] paste_allowed: Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] print_allowed: Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Union['UserSettingsToolbarConfigurationArgs', 'UserSettingsToolbarConfigurationArgsDict', 'outputs.UserSettingsToolbarConfiguration']] toolbar_configuration: Configuration of the toolbar. Detailed below.
-        :param pulumi.Input[_builtins.str] upload_allowed: Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] upload_allowed: Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
                
                The following arguments are optional:
         """
@@ -873,21 +873,21 @@ class UserSettings(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_encryption_context: Additional encryption context for the user settings.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs to associate with the user settings.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] associated_portal_arns: List of web portal ARNs associated with the user settings.
         :param pulumi.Input[Union['UserSettingsCookieSynchronizationConfigurationArgs', 'UserSettingsCookieSynchronizationConfigurationArgsDict', 'outputs.UserSettingsCookieSynchronizationConfiguration']] cookie_synchronization_configuration: Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
-        :param pulumi.Input[_builtins.str] copy_allowed: Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] copy_allowed: Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.str] customer_managed_key: ARN of the customer managed KMS key.
-        :param pulumi.Input[_builtins.str] deep_link_allowed: Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] deep_link_allowed: Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.int] disconnect_timeout_in_minutes: Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
-        :param pulumi.Input[_builtins.str] download_allowed: Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] download_allowed: Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.int] idle_disconnect_timeout_in_minutes: Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
-        :param pulumi.Input[_builtins.str] paste_allowed: Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
-        :param pulumi.Input[_builtins.str] print_allowed: Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] paste_allowed: Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] print_allowed: Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[Union['UserSettingsToolbarConfigurationArgs', 'UserSettingsToolbarConfigurationArgsDict', 'outputs.UserSettingsToolbarConfiguration']] toolbar_configuration: Configuration of the toolbar. Detailed below.
-        :param pulumi.Input[_builtins.str] upload_allowed: Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        :param pulumi.Input[_builtins.str] upload_allowed: Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] user_settings_arn: ARN of the user settings resource.
@@ -967,7 +967,7 @@ class UserSettings(pulumi.CustomResource):
     @pulumi.getter(name="associatedPortalArns")
     def associated_portal_arns(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        List of web portal ARNs to associate with the user settings.
+        List of web portal ARNs associated with the user settings.
         """
         return pulumi.get(self, "associated_portal_arns")
 
@@ -983,7 +983,7 @@ class UserSettings(pulumi.CustomResource):
     @pulumi.getter(name="copyAllowed")
     def copy_allowed(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "copy_allowed")
 
@@ -999,7 +999,7 @@ class UserSettings(pulumi.CustomResource):
     @pulumi.getter(name="deepLinkAllowed")
     def deep_link_allowed(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "deep_link_allowed")
 
@@ -1015,7 +1015,7 @@ class UserSettings(pulumi.CustomResource):
     @pulumi.getter(name="downloadAllowed")
     def download_allowed(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "download_allowed")
 
@@ -1031,7 +1031,7 @@ class UserSettings(pulumi.CustomResource):
     @pulumi.getter(name="pasteAllowed")
     def paste_allowed(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "paste_allowed")
 
@@ -1039,7 +1039,7 @@ class UserSettings(pulumi.CustomResource):
     @pulumi.getter(name="printAllowed")
     def print_allowed(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         """
         return pulumi.get(self, "print_allowed")
 
@@ -1079,7 +1079,7 @@ class UserSettings(pulumi.CustomResource):
     @pulumi.getter(name="uploadAllowed")
     def upload_allowed(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
 
         The following arguments are optional:
         """

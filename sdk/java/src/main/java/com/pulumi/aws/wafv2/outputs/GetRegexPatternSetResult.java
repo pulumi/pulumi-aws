@@ -30,7 +30,7 @@ public final class GetRegexPatternSetResult {
     private String name;
     private String region;
     /**
-     * @return One or more blocks of regular expression patterns that AWS WAF is searching for. See Regular Expression below for details.
+     * @return One or more blocks of regular expression patterns that AWS WAF is searching for. See `regularExpression` Block below for details.
      * 
      */
     private List<GetRegexPatternSetRegularExpression> regularExpressions;
@@ -65,7 +65,7 @@ public final class GetRegexPatternSetResult {
         return this.region;
     }
     /**
-     * @return One or more blocks of regular expression patterns that AWS WAF is searching for. See Regular Expression below for details.
+     * @return One or more blocks of regular expression patterns that AWS WAF is searching for. See `regularExpression` Block below for details.
      * 
      */
     public List<GetRegexPatternSetRegularExpression> regularExpressions() {

@@ -47,13 +47,13 @@ namespace Pulumi.Aws.WafRegional
     public partial class RegexPatternSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name or description of the Regex Pattern Set.
+        /// Name or description of the Regex Pattern Set.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        /// List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         /// </summary>
         [Output("regexPatternStrings")]
         public Output<ImmutableArray<string>> RegexPatternStrings { get; private set; } = null!;
@@ -111,7 +111,7 @@ namespace Pulumi.Aws.WafRegional
     public sealed class RegexPatternSetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name or description of the Regex Pattern Set.
+        /// Name or description of the Regex Pattern Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -120,7 +120,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<string>? _regexPatternStrings;
 
         /// <summary>
-        /// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        /// List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         /// </summary>
         public InputList<string> RegexPatternStrings
         {
@@ -143,7 +143,7 @@ namespace Pulumi.Aws.WafRegional
     public sealed class RegexPatternSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name or description of the Regex Pattern Set.
+        /// Name or description of the Regex Pattern Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -152,7 +152,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<string>? _regexPatternStrings;
 
         /// <summary>
-        /// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        /// List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         /// </summary>
         public InputList<string> RegexPatternStrings
         {

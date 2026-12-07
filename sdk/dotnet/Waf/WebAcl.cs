@@ -141,37 +141,37 @@ namespace Pulumi.Aws.Waf
     public partial class WebAcl : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ARN of the WAF WebACL.
+        /// ARN of the WAF WebACL.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+        /// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `DefaultAction` Block below for details.
         /// </summary>
         [Output("defaultAction")]
         public Output<Outputs.WebAclDefaultAction> DefaultAction { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block to enable WAF logging. Detailed below.
+        /// Configuration block to enable WAF logging. See `LoggingConfiguration` Block below for details.
         /// </summary>
         [Output("loggingConfiguration")]
         public Output<Outputs.WebAclLoggingConfiguration?> LoggingConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description for the Amazon CloudWatch metric of this web ACL.
+        /// Name or description for the Amazon CloudWatch metric of this web ACL.
         /// </summary>
         [Output("metricName")]
         public Output<string> MetricName { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description of the web ACL.
+        /// Name or description of the web ACL.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        /// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `Rules` Block below for details.
         /// </summary>
         [Output("rules")]
         public Output<ImmutableArray<Outputs.WebAclRule>> Rules { get; private set; } = null!;
@@ -183,7 +183,7 @@ namespace Pulumi.Aws.Waf
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -235,25 +235,25 @@ namespace Pulumi.Aws.Waf
     public sealed class WebAclArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+        /// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `DefaultAction` Block below for details.
         /// </summary>
         [Input("defaultAction", required: true)]
         public Input<Inputs.WebAclDefaultActionArgs> DefaultAction { get; set; } = null!;
 
         /// <summary>
-        /// Configuration block to enable WAF logging. Detailed below.
+        /// Configuration block to enable WAF logging. See `LoggingConfiguration` Block below for details.
         /// </summary>
         [Input("loggingConfiguration")]
         public Input<Inputs.WebAclLoggingConfigurationArgs>? LoggingConfiguration { get; set; }
 
         /// <summary>
-        /// The name or description for the Amazon CloudWatch metric of this web ACL.
+        /// Name or description for the Amazon CloudWatch metric of this web ACL.
         /// </summary>
         [Input("metricName", required: true)]
         public Input<string> MetricName { get; set; } = null!;
 
         /// <summary>
-        /// The name or description of the web ACL.
+        /// Name or description of the web ACL.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -262,7 +262,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.WebAclRuleArgs>? _rules;
 
         /// <summary>
-        /// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        /// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `Rules` Block below for details.
         /// </summary>
         public InputList<Inputs.WebAclRuleArgs> Rules
         {
@@ -291,31 +291,31 @@ namespace Pulumi.Aws.Waf
     public sealed class WebAclState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ARN of the WAF WebACL.
+        /// ARN of the WAF WebACL.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+        /// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `DefaultAction` Block below for details.
         /// </summary>
         [Input("defaultAction")]
         public Input<Inputs.WebAclDefaultActionGetArgs>? DefaultAction { get; set; }
 
         /// <summary>
-        /// Configuration block to enable WAF logging. Detailed below.
+        /// Configuration block to enable WAF logging. See `LoggingConfiguration` Block below for details.
         /// </summary>
         [Input("loggingConfiguration")]
         public Input<Inputs.WebAclLoggingConfigurationGetArgs>? LoggingConfiguration { get; set; }
 
         /// <summary>
-        /// The name or description for the Amazon CloudWatch metric of this web ACL.
+        /// Name or description for the Amazon CloudWatch metric of this web ACL.
         /// </summary>
         [Input("metricName")]
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The name or description of the web ACL.
+        /// Name or description of the web ACL.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -324,7 +324,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.WebAclRuleGetArgs>? _rules;
 
         /// <summary>
-        /// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+        /// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `Rules` Block below for details.
         /// </summary>
         public InputList<Inputs.WebAclRuleGetArgs> Rules
         {
@@ -348,7 +348,7 @@ namespace Pulumi.Aws.Waf
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

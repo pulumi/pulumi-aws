@@ -16,14 +16,14 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
     public static final WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonArgs Empty = new WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJsonArgs();
 
     /**
-     * Strings that indicate a failed login or account creation attempt
+     * Values in the response&#39;s JSON that indicate a failed login attempt.
      * 
      */
     @Import(name="failureValues", required=true)
     private Output<List<String>> failureValues;
 
     /**
-     * @return Strings that indicate a failed login or account creation attempt
+     * @return Values in the response&#39;s JSON that indicate a failed login attempt.
      * 
      */
     public Output<List<String>> failureValues() {
@@ -46,14 +46,14 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
     }
 
     /**
-     * Strings that indicate a successful login or account creation attempt
+     * Values in the response&#39;s JSON that indicate a successful login attempt.
      * 
      */
     @Import(name="successValues", required=true)
     private Output<List<String>> successValues;
 
     /**
-     * @return Strings that indicate a successful login or account creation attempt
+     * @return Values in the response&#39;s JSON that indicate a successful login attempt.
      * 
      */
     public Output<List<String>> successValues() {
@@ -87,7 +87,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param failureValues Strings that indicate a failed login or account creation attempt
+         * @param failureValues Values in the response&#39;s JSON that indicate a failed login attempt.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param failureValues Strings that indicate a failed login or account creation attempt
+         * @param failureValues Values in the response&#39;s JSON that indicate a failed login attempt.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param failureValues Strings that indicate a failed login or account creation attempt
+         * @param failureValues Values in the response&#39;s JSON that indicate a failed login attempt.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param successValues Strings that indicate a successful login or account creation attempt
+         * @param successValues Values in the response&#39;s JSON that indicate a successful login attempt.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param successValues Strings that indicate a successful login or account creation attempt
+         * @param successValues Values in the response&#39;s JSON that indicate a successful login attempt.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param successValues Strings that indicate a successful login or account creation attempt
+         * @param successValues Values in the response&#39;s JSON that indicate a successful login attempt.
          * 
          * @return builder
          * 

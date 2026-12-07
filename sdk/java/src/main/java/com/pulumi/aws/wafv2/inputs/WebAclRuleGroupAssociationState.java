@@ -118,14 +118,14 @@ public final class WebAclRuleGroupAssociationState extends com.pulumi.resources.
     }
 
     /**
-     * Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      * 
      */
     @Import(name="visibilityConfig")
     private @Nullable Output<WebAclRuleGroupAssociationVisibilityConfigArgs> visibilityConfig;
 
     /**
-     * @return Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * @return Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      * 
      */
     public Optional<Output<WebAclRuleGroupAssociationVisibilityConfigArgs>> visibilityConfig() {
@@ -319,7 +319,7 @@ public final class WebAclRuleGroupAssociationState extends com.pulumi.resources.
         }
 
         /**
-         * @param visibilityConfig Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+         * @param visibilityConfig Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class WebAclRuleGroupAssociationState extends com.pulumi.resources.
         }
 
         /**
-         * @param visibilityConfig Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+         * @param visibilityConfig Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
          * 
          * @return builder
          * 

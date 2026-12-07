@@ -27,7 +27,7 @@ import javax.annotation.Nullable;
  * &gt; **NOTE:** A CloudHSM Cluster can take several minutes to set up.
  * Practically no single attribute can be updated, except for `tags`.
  * If you need to delete a cluster, you have to remove its HSM modules first.
- * To initialize cluster, you have to add an HSM instance to the cluster, then sign CSR and upload it.
+ * To initialize cluster, you have to add an HSM instance to the cluster, then sign CSR and upload it. See the `aws.cloudhsmv2.Hsm` resource for an example of retrieving the CSR.
  * 
  * ## Example Usage
  * 

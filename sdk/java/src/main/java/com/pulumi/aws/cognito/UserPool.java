@@ -73,6 +73,8 @@ import javax.annotation.Nullable;
  * 
  * ### Enabling SMS and Software Token Multi-Factor Authentication
  * 
+ * The IAM role in `snsCallerArn` must trust Amazon Cognito, with an `sts:ExternalId` condition matching `externalId`, and allow `sns:Publish`.
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -80,10 +82,19 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.aws.iam.IamFunctions;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementConditionArgs;
+ * import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+ * import com.pulumi.aws.iam.Role;
+ * import com.pulumi.aws.iam.RoleArgs;
  * import com.pulumi.aws.cognito.UserPool;
  * import com.pulumi.aws.cognito.UserPoolArgs;
  * import com.pulumi.aws.cognito.inputs.UserPoolSmsConfigurationArgs;
  * import com.pulumi.aws.cognito.inputs.UserPoolSoftwareTokenMfaConfigurationArgs;
+ * import com.pulumi.aws.iam.RolePolicy;
+ * import com.pulumi.aws.iam.RolePolicyArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -97,10 +108,31 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
+ *         final var assumeRole = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .conditions(GetPolicyDocumentStatementConditionArgs.builder()
+ *                     .test("StringEquals")
+ *                     .variable("sts:ExternalId")
+ *                     .values("example")
+ *                     .build())
+ *                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+ *                     .type("Service")
+ *                     .identifiers("cognito-idp.amazonaws.com")
+ *                     .build())
+ *                 .effect("Allow")
+ *                 .actions("sts:AssumeRole")
+ *                 .build())
+ *             .build());
+ * 
+ *         var exampleRole = new Role("exampleRole", RoleArgs.builder()
+ *             .name("example-cognito-sms")
+ *             .assumeRolePolicy(assumeRole.json())
+ *             .build());
+ * 
  *         var example = new UserPool("example", UserPoolArgs.builder()
  *             .smsConfiguration(UserPoolSmsConfigurationArgs.builder()
  *                 .externalId("example")
- *                 .snsCallerArn(exampleAwsIamRole.get("arn"))
+ *                 .snsCallerArn(exampleRole.arn())
  *                 .snsRegion("us-east-1")
  *                 .build())
  *             .softwareTokenMfaConfiguration(UserPoolSoftwareTokenMfaConfigurationArgs.builder()
@@ -108,6 +140,20 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .mfaConfiguration("ON")
  *             .smsAuthenticationMessage("Your code is {####}")
+ *             .build());
+ * 
+ *         final var snsPublish = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+ *             .statements(GetPolicyDocumentStatementArgs.builder()
+ *                 .effect("Allow")
+ *                 .actions("sns:Publish")
+ *                 .resources("*")
+ *                 .build())
+ *             .build());
+ * 
+ *         var exampleRolePolicy = new RolePolicy("exampleRolePolicy", RolePolicyArgs.builder()
+ *             .name("sns-publish")
+ *             .role(exampleRole.id())
+ *             .policy(snsPublish.json())
  *             .build());
  * 
  *     }
@@ -154,6 +200,61 @@ import javax.annotation.Nullable;
  *                         .build())
  *                 .build())
  *             .name("mypool")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Lambda Triggers
+ * 
+ * Each Lambda function used as a trigger must grant Amazon Cognito permission to invoke it. Access token customization with `preTokenGenerationConfig` `lambdaVersion` `V2_0` or `V3_0` requires the `ESSENTIALS` or `PLUS` `userPoolTier`.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.cognito.UserPool;
+ * import com.pulumi.aws.cognito.UserPoolArgs;
+ * import com.pulumi.aws.cognito.inputs.UserPoolLambdaConfigArgs;
+ * import com.pulumi.aws.cognito.inputs.UserPoolLambdaConfigPreTokenGenerationConfigArgs;
+ * import com.pulumi.aws.lambda.Permission;
+ * import com.pulumi.aws.lambda.PermissionArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new UserPool("example", UserPoolArgs.builder()
+ *             .lambdaConfig(UserPoolLambdaConfigArgs.builder()
+ *                 .preTokenGenerationConfig(UserPoolLambdaConfigPreTokenGenerationConfigArgs.builder()
+ *                     .lambdaArn(exampleAwsLambdaFunction.get("arn"))
+ *                     .lambdaVersion("V2_0")
+ *                     .build())
+ *                 .preSignUp(exampleAwsLambdaFunction.get("arn"))
+ *                 .postConfirmation(exampleAwsLambdaFunction.get("arn"))
+ *                 .build())
+ *             .name("example")
+ *             .userPoolTier("ESSENTIALS")
+ *             .build());
+ * 
+ *         var examplePermission = new Permission("examplePermission", PermissionArgs.builder()
+ *             .action("lambda:InvokeFunction")
+ *             .function(exampleAwsLambdaFunction.get("functionName"))
+ *             .principal("cognito-idp.amazonaws.com")
+ *             .sourceArn(example.arn())
  *             .build());
  * 
  *     }

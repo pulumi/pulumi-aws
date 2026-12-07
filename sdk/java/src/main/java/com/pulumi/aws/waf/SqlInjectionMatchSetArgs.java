@@ -18,14 +18,14 @@ public final class SqlInjectionMatchSetArgs extends com.pulumi.resources.Resourc
     public static final SqlInjectionMatchSetArgs Empty = new SqlInjectionMatchSetArgs();
 
     /**
-     * The name or description of the SQL Injection Match Set.
+     * Name or description of the SQL Injection Match Set.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the SQL Injection Match Set.
+     * @return Name or description of the SQL Injection Match Set.
      * 
      */
     public Optional<Output<String>> name() {
@@ -33,14 +33,14 @@ public final class SqlInjectionMatchSetArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
      * 
      */
     @Import(name="sqlInjectionMatchTuples")
     private @Nullable Output<List<SqlInjectionMatchSetSqlInjectionMatchTupleArgs>> sqlInjectionMatchTuples;
 
     /**
-     * @return The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * @return Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
      * 
      */
     public Optional<Output<List<SqlInjectionMatchSetSqlInjectionMatchTupleArgs>>> sqlInjectionMatchTuples() {
@@ -73,7 +73,7 @@ public final class SqlInjectionMatchSetArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name or description of the SQL Injection Match Set.
+         * @param name Name or description of the SQL Injection Match Set.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class SqlInjectionMatchSetArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name or description of the SQL Injection Match Set.
+         * @param name Name or description of the SQL Injection Match Set.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class SqlInjectionMatchSetArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param sqlInjectionMatchTuples The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+         * @param sqlInjectionMatchTuples Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class SqlInjectionMatchSetArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param sqlInjectionMatchTuples The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+         * @param sqlInjectionMatchTuples Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class SqlInjectionMatchSetArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param sqlInjectionMatchTuples The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+         * @param sqlInjectionMatchTuples Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
          * 
          * @return builder
          * 

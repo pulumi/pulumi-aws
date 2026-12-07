@@ -163,6 +163,10 @@ export class Scope extends pulumi.CustomResource {
      */
     declare public readonly scopeConfiguration: pulumi.Output<outputs.networksecuritymanager.ScopeScopeConfiguration>;
     /**
+     * Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+     */
+    declare public readonly specializedScopeType: pulumi.Output<string | undefined>;
+    /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
@@ -190,6 +194,7 @@ export class Scope extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["region"] = state?.region;
             resourceInputs["scopeConfiguration"] = state?.scopeConfiguration;
+            resourceInputs["specializedScopeType"] = state?.specializedScopeType;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["tagsAll"] = state?.tagsAll;
         } else {
@@ -202,6 +207,7 @@ export class Scope extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["region"] = args?.region;
             resourceInputs["scopeConfiguration"] = args?.scopeConfiguration;
+            resourceInputs["specializedScopeType"] = args?.specializedScopeType;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["tagsAll"] = undefined /*out*/;
@@ -242,6 +248,10 @@ export interface ScopeState {
      */
     scopeConfiguration?: pulumi.Input<inputs.networksecuritymanager.ScopeScopeConfiguration | undefined>;
     /**
+     * Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+     */
+    specializedScopeType?: pulumi.Input<string | undefined>;
+    /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -277,6 +287,10 @@ export interface ScopeArgs {
      * The following arguments are optional:
      */
     scopeConfiguration: pulumi.Input<inputs.networksecuritymanager.ScopeScopeConfiguration>;
+    /**
+     * Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnetConnectivityOverride`.
+     */
+    specializedScopeType?: pulumi.Input<string | undefined>;
     /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */

@@ -179,7 +179,9 @@ import (
 //
 //	"fmt"
 //
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
 //	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/efs"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 //	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/lambda"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
@@ -243,6 +245,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			current, err := aws.GetPartition(ctx, &aws.GetPartitionArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Execution role permissions for VPC networking and EFS access
+//			vpcAccess, err := iam.NewRolePolicyAttachment(ctx, "vpc_access", &iam.RolePolicyAttachmentArgs{
+//				Role:      pulumi.Any(exampleAwsIamRole.Name),
+//				PolicyArn: pulumi.Sprintf("arn:%v:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole", current.Partition),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			// Lambda function with EFS
 //			_, err = lambda.NewFunction(ctx, "example", &lambda.FunctionArgs{
 //				VpcConfig: &lambda.FunctionVpcConfigArgs{
@@ -262,7 +276,15 @@ import (
 //				Runtime: pulumi.String(lambda.RuntimeNodeJS24dX),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleMountTarget,
+//				vpcAccess,
 //			}))
+//			if err != nil {
+//				return err
+//			}
+//			_, err = iam.NewRolePolicyAttachment(ctx, "efs_access", &iam.RolePolicyAttachmentArgs{
+//				Role:      pulumi.Any(exampleAwsIamRole.Name),
+//				PolicyArn: pulumi.Sprintf("arn:%v:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess", current.Partition),
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -989,6 +1011,8 @@ import (
 type Function struct {
 	pulumi.CustomResourceState
 
+	// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+	AcceleratorConfig FunctionAcceleratorConfigPtrOutput `pulumi:"acceleratorConfig"`
 	// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
 	Architectures pulumi.StringArrayOutput `pulumi:"architectures"`
 	// ARN identifying your Lambda Function.
@@ -1021,7 +1045,7 @@ type Function struct {
 	ImageUri pulumi.StringPtrOutput `pulumi:"imageUri"`
 	// ARN to be used for invoking Lambda Function from API Gateway - to be used in `apigateway.Integration`'s `uri`.
 	InvokeArn pulumi.StringOutput `pulumi:"invokeArn"`
-	// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+	// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
 	KmsKeyArn pulumi.StringPtrOutput `pulumi:"kmsKeyArn"`
 	// Date this resource was last modified.
 	LastModified pulumi.StringOutput `pulumi:"lastModified"`
@@ -1089,7 +1113,7 @@ type Function struct {
 	Timeout pulumi.IntPtrOutput `pulumi:"timeout"`
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig FunctionTracingConfigOutput `pulumi:"tracingConfig"`
-	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
 	UseResourceTimeoutForPropagation pulumi.BoolPtrOutput `pulumi:"useResourceTimeoutForPropagation"`
 	// Latest published version of your Lambda Function.
 	Version pulumi.StringOutput `pulumi:"version"`
@@ -1130,6 +1154,8 @@ func GetFunction(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Function resources.
 type functionState struct {
+	// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+	AcceleratorConfig *FunctionAcceleratorConfig `pulumi:"acceleratorConfig"`
 	// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
 	Architectures []string `pulumi:"architectures"`
 	// ARN identifying your Lambda Function.
@@ -1162,7 +1188,7 @@ type functionState struct {
 	ImageUri *string `pulumi:"imageUri"`
 	// ARN to be used for invoking Lambda Function from API Gateway - to be used in `apigateway.Integration`'s `uri`.
 	InvokeArn *string `pulumi:"invokeArn"`
-	// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+	// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
 	KmsKeyArn *string `pulumi:"kmsKeyArn"`
 	// Date this resource was last modified.
 	LastModified *string `pulumi:"lastModified"`
@@ -1230,7 +1256,7 @@ type functionState struct {
 	Timeout *int `pulumi:"timeout"`
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig *FunctionTracingConfig `pulumi:"tracingConfig"`
-	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
 	UseResourceTimeoutForPropagation *bool `pulumi:"useResourceTimeoutForPropagation"`
 	// Latest published version of your Lambda Function.
 	Version *string `pulumi:"version"`
@@ -1239,6 +1265,8 @@ type functionState struct {
 }
 
 type FunctionState struct {
+	// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+	AcceleratorConfig FunctionAcceleratorConfigPtrInput
 	// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
 	Architectures pulumi.StringArrayInput
 	// ARN identifying your Lambda Function.
@@ -1271,7 +1299,7 @@ type FunctionState struct {
 	ImageUri pulumi.StringPtrInput
 	// ARN to be used for invoking Lambda Function from API Gateway - to be used in `apigateway.Integration`'s `uri`.
 	InvokeArn pulumi.StringPtrInput
-	// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+	// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
 	KmsKeyArn pulumi.StringPtrInput
 	// Date this resource was last modified.
 	LastModified pulumi.StringPtrInput
@@ -1339,7 +1367,7 @@ type FunctionState struct {
 	Timeout pulumi.IntPtrInput
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig FunctionTracingConfigPtrInput
-	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
 	UseResourceTimeoutForPropagation pulumi.BoolPtrInput
 	// Latest published version of your Lambda Function.
 	Version pulumi.StringPtrInput
@@ -1358,6 +1386,8 @@ func FunctionExists(ctx *pulumi.Context,
 }
 
 type functionArgs struct {
+	// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+	AcceleratorConfig *FunctionAcceleratorConfig `pulumi:"acceleratorConfig"`
 	// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
 	Architectures []string `pulumi:"architectures"`
 	// Configuration block for Lambda Capacity Provider. See below.
@@ -1386,7 +1416,7 @@ type functionArgs struct {
 	ImageConfig *FunctionImageConfig `pulumi:"imageConfig"`
 	// ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3Bucket`. One of `filename`, `imageUri`, or `s3Bucket` must be specified.
 	ImageUri *string `pulumi:"imageUri"`
-	// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+	// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
 	KmsKeyArn *string `pulumi:"kmsKeyArn"`
 	// List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
 	Layers []string `pulumi:"layers"`
@@ -1438,7 +1468,7 @@ type functionArgs struct {
 	Timeout *int `pulumi:"timeout"`
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig *FunctionTracingConfig `pulumi:"tracingConfig"`
-	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
 	UseResourceTimeoutForPropagation *bool `pulumi:"useResourceTimeoutForPropagation"`
 	// Configuration block for VPC. See below.
 	VpcConfig *FunctionVpcConfig `pulumi:"vpcConfig"`
@@ -1446,6 +1476,8 @@ type functionArgs struct {
 
 // The set of arguments for constructing a Function resource.
 type FunctionArgs struct {
+	// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+	AcceleratorConfig FunctionAcceleratorConfigPtrInput
 	// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
 	Architectures pulumi.StringArrayInput
 	// Configuration block for Lambda Capacity Provider. See below.
@@ -1474,7 +1506,7 @@ type FunctionArgs struct {
 	ImageConfig FunctionImageConfigPtrInput
 	// ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3Bucket`. One of `filename`, `imageUri`, or `s3Bucket` must be specified.
 	ImageUri pulumi.StringPtrInput
-	// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+	// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
 	KmsKeyArn pulumi.StringPtrInput
 	// List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
 	Layers pulumi.StringArrayInput
@@ -1526,7 +1558,7 @@ type FunctionArgs struct {
 	Timeout pulumi.IntPtrInput
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig FunctionTracingConfigPtrInput
-	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+	// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
 	UseResourceTimeoutForPropagation pulumi.BoolPtrInput
 	// Configuration block for VPC. See below.
 	VpcConfig FunctionVpcConfigPtrInput
@@ -1619,6 +1651,11 @@ func (o FunctionOutput) ToFunctionOutputWithContext(ctx context.Context) Functio
 	return o
 }
 
+// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+func (o FunctionOutput) AcceleratorConfig() FunctionAcceleratorConfigPtrOutput {
+	return o.ApplyT(func(v *Function) FunctionAcceleratorConfigPtrOutput { return v.AcceleratorConfig }).(FunctionAcceleratorConfigPtrOutput)
+}
+
 // Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
 func (o FunctionOutput) Architectures() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Function) pulumi.StringArrayOutput { return v.Architectures }).(pulumi.StringArrayOutput)
@@ -1699,7 +1736,7 @@ func (o FunctionOutput) InvokeArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Function) pulumi.StringOutput { return v.InvokeArn }).(pulumi.StringOutput)
 }
 
-// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
 func (o FunctionOutput) KmsKeyArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Function) pulumi.StringPtrOutput { return v.KmsKeyArn }).(pulumi.StringPtrOutput)
 }
@@ -1866,7 +1903,7 @@ func (o FunctionOutput) TracingConfig() FunctionTracingConfigOutput {
 	return o.ApplyT(func(v *Function) FunctionTracingConfigOutput { return v.TracingConfig }).(FunctionTracingConfigOutput)
 }
 
-// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
 func (o FunctionOutput) UseResourceTimeoutForPropagation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Function) pulumi.BoolPtrOutput { return v.UseResourceTimeoutForPropagation }).(pulumi.BoolPtrOutput)
 }

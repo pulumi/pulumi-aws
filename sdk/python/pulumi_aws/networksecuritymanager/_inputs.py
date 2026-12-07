@@ -31,6 +31,10 @@ __all__ = [
     'DeploymentConfigurationArgsDict',
     'PolicyConfigurationArgs',
     'PolicyConfigurationArgsDict',
+    'PolicyConfigurationIgwFirewallConfigArgs',
+    'PolicyConfigurationIgwFirewallConfigArgsDict',
+    'PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs',
+    'PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgsDict',
     'PolicyConfigurationWafConfigArgs',
     'PolicyConfigurationWafConfigArgsDict',
     'PolicyTemplateOrRuleArgs',
@@ -452,11 +456,15 @@ class DeploymentConfigurationArgs:
 class PolicyConfigurationArgsDict(TypedDict):
     remediation_enabled: pulumi.Input[_builtins.bool]
     """
-    Whether to automatically remediate noncompliant resources.
+    Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
     """
     resources_clean_up: pulumi.Input[_builtins.bool]
     """
     Whether to automatically remove the resources the service created when they are no longer needed. The service currently only accepts `true`.
+    """
+    igw_firewall_config: NotRequired[pulumi.Input[Optional['PolicyConfigurationIgwFirewallConfigArgsDict']]]
+    """
+    Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igw_firewall_config` below.
     """
     waf_config: NotRequired[pulumi.Input[Optional['PolicyConfigurationWafConfigArgsDict']]]
     """
@@ -468,14 +476,18 @@ class PolicyConfigurationArgs:
     def __init__(__self__, *,
                  remediation_enabled: pulumi.Input[_builtins.bool],
                  resources_clean_up: pulumi.Input[_builtins.bool],
+                 igw_firewall_config: pulumi.Input[Optional['PolicyConfigurationIgwFirewallConfigArgs']] = None,
                  waf_config: pulumi.Input[Optional['PolicyConfigurationWafConfigArgs']] = None):
         """
-        :param pulumi.Input[_builtins.bool] remediation_enabled: Whether to automatically remediate noncompliant resources.
+        :param pulumi.Input[_builtins.bool] remediation_enabled: Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
         :param pulumi.Input[_builtins.bool] resources_clean_up: Whether to automatically remove the resources the service created when they are no longer needed. The service currently only accepts `true`.
+        :param pulumi.Input['PolicyConfigurationIgwFirewallConfigArgs'] igw_firewall_config: Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igw_firewall_config` below.
         :param pulumi.Input['PolicyConfigurationWafConfigArgs'] waf_config: AWS WAF-specific settings. Required for `WAF` policies. See `waf_config` below.
         """
         pulumi.set(__self__, "remediation_enabled", remediation_enabled)
         pulumi.set(__self__, "resources_clean_up", resources_clean_up)
+        if igw_firewall_config is not None:
+            pulumi.set(__self__, "igw_firewall_config", igw_firewall_config)
         if waf_config is not None:
             pulumi.set(__self__, "waf_config", waf_config)
 
@@ -483,7 +495,7 @@ class PolicyConfigurationArgs:
     @pulumi.getter(name="remediationEnabled")
     def remediation_enabled(self) -> pulumi.Input[_builtins.bool]:
         """
-        Whether to automatically remediate noncompliant resources.
+        Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
         """
         return pulumi.get(self, "remediation_enabled")
 
@@ -504,6 +516,18 @@ class PolicyConfigurationArgs:
         pulumi.set(self, "resources_clean_up", value)
 
     @_builtins.property
+    @pulumi.getter(name="igwFirewallConfig")
+    def igw_firewall_config(self) -> pulumi.Input[Optional['PolicyConfigurationIgwFirewallConfigArgs']]:
+        """
+        Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igw_firewall_config` below.
+        """
+        return pulumi.get(self, "igw_firewall_config")
+
+    @igw_firewall_config.setter
+    def igw_firewall_config(self, value: pulumi.Input[Optional['PolicyConfigurationIgwFirewallConfigArgs']]):
+        pulumi.set(self, "igw_firewall_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="wafConfig")
     def waf_config(self) -> pulumi.Input[Optional['PolicyConfigurationWafConfigArgs']]:
         """
@@ -514,6 +538,101 @@ class PolicyConfigurationArgs:
     @waf_config.setter
     def waf_config(self, value: pulumi.Input[Optional['PolicyConfigurationWafConfigArgs']]):
         pulumi.set(self, "waf_config", value)
+
+
+class PolicyConfigurationIgwFirewallConfigArgsDict(TypedDict):
+    default_subnet_connectivity: pulumi.Input[_builtins.str]
+    """
+    Default internet connectivity for subnets in scope, unless a `subnet_connectivity_override` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+    """
+    subnet_connectivity_overrides: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgsDict']]]]]
+    """
+    Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnet_connectivity_override` below.
+    """
+
+@pulumi.input_type
+class PolicyConfigurationIgwFirewallConfigArgs:
+    def __init__(__self__, *,
+                 default_subnet_connectivity: pulumi.Input[_builtins.str],
+                 subnet_connectivity_overrides: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] default_subnet_connectivity: Default internet connectivity for subnets in scope, unless a `subnet_connectivity_override` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs']]] subnet_connectivity_overrides: Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnet_connectivity_override` below.
+        """
+        pulumi.set(__self__, "default_subnet_connectivity", default_subnet_connectivity)
+        if subnet_connectivity_overrides is not None:
+            pulumi.set(__self__, "subnet_connectivity_overrides", subnet_connectivity_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultSubnetConnectivity")
+    def default_subnet_connectivity(self) -> pulumi.Input[_builtins.str]:
+        """
+        Default internet connectivity for subnets in scope, unless a `subnet_connectivity_override` applies. Valid values: `flexible` (bidirectional for network interfaces with a public IP address, outbound-only for the others), `bidirectional`, `outbound-only`.
+        """
+        return pulumi.get(self, "default_subnet_connectivity")
+
+    @default_subnet_connectivity.setter
+    def default_subnet_connectivity(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_subnet_connectivity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetConnectivityOverrides")
+    def subnet_connectivity_overrides(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs']]]]:
+        """
+        Ordered list of up to 4 overrides that apply a different connectivity to the subnets a scope selects. When a subnet matches more than one override, the first one applies. At most one override per connectivity type. See `subnet_connectivity_override` below.
+        """
+        return pulumi.get(self, "subnet_connectivity_overrides")
+
+    @subnet_connectivity_overrides.setter
+    def subnet_connectivity_overrides(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs']]]]):
+        pulumi.set(self, "subnet_connectivity_overrides", value)
+
+
+class PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgsDict(TypedDict):
+    connectivity_type: pulumi.Input[_builtins.str]
+    """
+    Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+    """
+    scope_arns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specialized_scope_type` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+    """
+
+@pulumi.input_type
+class PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs:
+    def __init__(__self__, *,
+                 connectivity_type: pulumi.Input[_builtins.str],
+                 scope_arns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] connectivity_type: Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_arns: List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specialized_scope_type` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+        """
+        pulumi.set(__self__, "connectivity_type", connectivity_type)
+        pulumi.set(__self__, "scope_arns", scope_arns)
+
+    @_builtins.property
+    @pulumi.getter(name="connectivityType")
+    def connectivity_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Connectivity to apply to the selected subnets. Valid values: `flexible`, `bidirectional`, `outbound-only`, `exclude`.
+        """
+        return pulumi.get(self, "connectivity_type")
+
+    @connectivity_type.setter
+    def connectivity_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "connectivity_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopeArns")
+    def scope_arns(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        List with the ARN of the scope that selects the subnets. The service currently accepts exactly one scope ARN. The scope must have `specialized_scope_type` set to `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`.
+        """
+        return pulumi.get(self, "scope_arns")
+
+    @scope_arns.setter
+    def scope_arns(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "scope_arns", value)
 
 
 class PolicyConfigurationWafConfigArgsDict(TypedDict):
@@ -830,7 +949,7 @@ class ScopeScopeConfigurationAccountFilterIncludeArgs:
 class ScopeScopeConfigurationResourceScopeArgsDict(TypedDict):
     resource_type: pulumi.Input[_builtins.str]
     """
-    Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+    Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
     """
     exclude: NotRequired[pulumi.Input[Optional['ScopeScopeConfigurationResourceScopeExcludeArgsDict']]]
     """
@@ -853,7 +972,7 @@ class ScopeScopeConfigurationResourceScopeArgs:
                  include: pulumi.Input[Optional['ScopeScopeConfigurationResourceScopeIncludeArgs']] = None,
                  include_all: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] resource_type: Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+        :param pulumi.Input[_builtins.str] resource_type: Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
         :param pulumi.Input['ScopeScopeConfigurationResourceScopeExcludeArgs'] exclude: Resources to exclude. All other resources of the type are in scope. See `scope_configuration.resource_scope.exclude` Block below.
         :param pulumi.Input['ScopeScopeConfigurationResourceScopeIncludeArgs'] include: Resources to include. See `scope_configuration.resource_scope.include` Block below.
         :param pulumi.Input[_builtins.bool] include_all: Set to `true` to include all resources of the type.
@@ -870,7 +989,7 @@ class ScopeScopeConfigurationResourceScopeArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
+        Resource type. Valid values: `AWS::ApiGateway::Stage`, `AWS::CloudFront::Distribution`, `AWS::EC2::EIP`, `AWS::EC2::Subnet`, `AWS::EC2::VPC`, `AWS::ElasticLoadBalancing::LoadBalancer`, `AWS::ElasticLoadBalancingV2::LoadBalancer::application`.
         """
         return pulumi.get(self, "resource_type")
 

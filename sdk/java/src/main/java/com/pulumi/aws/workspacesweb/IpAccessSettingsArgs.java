@@ -50,14 +50,14 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The description of the IP access settings.
+     * Description of the IP access settings.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the IP access settings.
+     * @return Description of the IP access settings.
      * 
      */
     public Optional<Output<String>> description() {
@@ -65,14 +65,14 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The display name of the IP access settings.
+     * Display name of the IP access settings.
      * 
      */
     @Import(name="displayName", required=true)
     private Output<String> displayName;
 
     /**
-     * @return The display name of the IP access settings.
+     * @return Display name of the IP access settings.
      * 
      */
     public Output<String> displayName() {
@@ -80,7 +80,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The IP rules of the IP access settings. See IP Rule below.
+     * IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -89,7 +89,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
     private Output<List<IpAccessSettingsIpRuleArgs>> ipRules;
 
     /**
-     * @return The IP rules of the IP access settings. See IP Rule below.
+     * @return IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -201,7 +201,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description The description of the IP access settings.
+         * @param description Description of the IP access settings.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description The description of the IP access settings.
+         * @param description Description of the IP access settings.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param displayName The display name of the IP access settings.
+         * @param displayName Display name of the IP access settings.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param displayName The display name of the IP access settings.
+         * @param displayName Display name of the IP access settings.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+         * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
          * 
          * The following arguments are optional:
          * 
@@ -256,7 +256,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+         * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
          * 
          * The following arguments are optional:
          * 
@@ -268,7 +268,7 @@ public final class IpAccessSettingsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+         * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
          * 
          * The following arguments are optional:
          * 

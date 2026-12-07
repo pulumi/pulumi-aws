@@ -89,10 +89,6 @@ public final class GetVpcEndpointServiceResult {
      * 
      */
     private List<String> supportedIpAddressTypes;
-    /**
-     * @return Map of tags assigned to the resource.
-     * 
-     */
     private Map<String,String> tags;
     /**
      * @return Whether or not the service supports endpoint policies - `true` or `false`.
@@ -210,10 +206,6 @@ public final class GetVpcEndpointServiceResult {
     public List<String> supportedIpAddressTypes() {
         return this.supportedIpAddressTypes;
     }
-    /**
-     * @return Map of tags assigned to the resource.
-     * 
-     */
     public Map<String,String> tags() {
         return this.tags;
     }

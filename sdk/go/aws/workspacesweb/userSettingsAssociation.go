@@ -62,12 +62,12 @@ type UserSettingsAssociation struct {
 	pulumi.CustomResourceState
 
 	// ARN of the portal to associate with the user settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringOutput `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// ARN of the user settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserSettingsArn pulumi.StringOutput `pulumi:"userSettingsArn"`
 }
 
@@ -108,23 +108,23 @@ func GetUserSettingsAssociation(ctx *pulumi.Context,
 // Input properties used for looking up and filtering UserSettingsAssociation resources.
 type userSettingsAssociationState struct {
 	// ARN of the portal to associate with the user settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn *string `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// ARN of the user settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserSettingsArn *string `pulumi:"userSettingsArn"`
 }
 
 type UserSettingsAssociationState struct {
 	// ARN of the portal to associate with the user settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// ARN of the user settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserSettingsArn pulumi.StringPtrInput
 }
 
@@ -140,24 +140,24 @@ func UserSettingsAssociationExists(ctx *pulumi.Context,
 
 type userSettingsAssociationArgs struct {
 	// ARN of the portal to associate with the user settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn string `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// ARN of the user settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserSettingsArn string `pulumi:"userSettingsArn"`
 }
 
 // The set of arguments for constructing a UserSettingsAssociation resource.
 type UserSettingsAssociationArgs struct {
 	// ARN of the portal to associate with the user settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// ARN of the user settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserSettingsArn pulumi.StringInput
 }
 
@@ -249,8 +249,6 @@ func (o UserSettingsAssociationOutput) ToUserSettingsAssociationOutputWithContex
 }
 
 // ARN of the portal to associate with the user settings. Forces replacement if changed.
-//
-// The following arguments are optional:
 func (o UserSettingsAssociationOutput) PortalArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserSettingsAssociation) pulumi.StringOutput { return v.PortalArn }).(pulumi.StringOutput)
 }
@@ -261,6 +259,8 @@ func (o UserSettingsAssociationOutput) Region() pulumi.StringOutput {
 }
 
 // ARN of the user settings to associate with the portal. Forces replacement if changed.
+//
+// The following arguments are optional:
 func (o UserSettingsAssociationOutput) UserSettingsArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserSettingsAssociation) pulumi.StringOutput { return v.UserSettingsArn }).(pulumi.StringOutput)
 }

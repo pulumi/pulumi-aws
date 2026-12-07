@@ -70,8 +70,6 @@ export class UserSettingsAssociation extends pulumi.CustomResource {
 
     /**
      * ARN of the portal to associate with the user settings. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     declare public readonly portalArn: pulumi.Output<string>;
     /**
@@ -80,6 +78,8 @@ export class UserSettingsAssociation extends pulumi.CustomResource {
     declare public readonly region: pulumi.Output<string>;
     /**
      * ARN of the user settings to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     declare public readonly userSettingsArn: pulumi.Output<string>;
 
@@ -122,8 +122,6 @@ export class UserSettingsAssociation extends pulumi.CustomResource {
 export interface UserSettingsAssociationState {
     /**
      * ARN of the portal to associate with the user settings. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     portalArn?: pulumi.Input<string | undefined>;
     /**
@@ -132,6 +130,8 @@ export interface UserSettingsAssociationState {
     region?: pulumi.Input<string | undefined>;
     /**
      * ARN of the user settings to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     userSettingsArn?: pulumi.Input<string | undefined>;
 }
@@ -142,8 +142,6 @@ export interface UserSettingsAssociationState {
 export interface UserSettingsAssociationArgs {
     /**
      * ARN of the portal to associate with the user settings. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     portalArn: pulumi.Input<string>;
     /**
@@ -152,6 +150,8 @@ export interface UserSettingsAssociationArgs {
     region?: pulumi.Input<string | undefined>;
     /**
      * ARN of the user settings to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     userSettingsArn: pulumi.Input<string>;
 }

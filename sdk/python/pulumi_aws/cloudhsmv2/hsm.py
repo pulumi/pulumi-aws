@@ -266,6 +266,8 @@ class Hsm(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         The following example below creates an HSM module in CloudHSM cluster.
 
         ```python
@@ -276,6 +278,28 @@ class Hsm(pulumi.CustomResource):
         cloudhsm_v2_hsm = aws.cloudhsmv2.Hsm("cloudhsm_v2_hsm",
             subnet_id=cluster.subnet_ids[0],
             cluster_id=cluster.cluster_id)
+        ```
+
+        ### Cluster Certificate Signing Request
+
+        A cluster's certificate signing request (CSR) is only available after the first HSM is added to the cluster. This example creates a cluster and its first HSM, then reads the CSR with the `cloudhsmv2.Cluster` data source. Sign the CSR and initialize the cluster outside of Terraform.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example_cluster = aws.cloudhsmv2.Cluster("example",
+            hsm_type="hsm2m.medium",
+            mode="FIPS",
+            subnet_ids=[
+                example1["id"],
+                example2["id"],
+            ])
+        example_hsm = aws.cloudhsmv2.Hsm("example",
+            cluster_id=example_cluster.cluster_id,
+            subnet_id=example1["id"])
+        example = aws.cloudhsmv2.get_cluster_output(cluster_id=example_cluster.cluster_id)
+        pulumi.export("clusterCsr", example.cluster_certificates[0].cluster_csr)
         ```
 
         ## Import
@@ -308,6 +332,8 @@ class Hsm(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         The following example below creates an HSM module in CloudHSM cluster.
 
         ```python
@@ -318,6 +344,28 @@ class Hsm(pulumi.CustomResource):
         cloudhsm_v2_hsm = aws.cloudhsmv2.Hsm("cloudhsm_v2_hsm",
             subnet_id=cluster.subnet_ids[0],
             cluster_id=cluster.cluster_id)
+        ```
+
+        ### Cluster Certificate Signing Request
+
+        A cluster's certificate signing request (CSR) is only available after the first HSM is added to the cluster. This example creates a cluster and its first HSM, then reads the CSR with the `cloudhsmv2.Cluster` data source. Sign the CSR and initialize the cluster outside of Terraform.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example_cluster = aws.cloudhsmv2.Cluster("example",
+            hsm_type="hsm2m.medium",
+            mode="FIPS",
+            subnet_ids=[
+                example1["id"],
+                example2["id"],
+            ])
+        example_hsm = aws.cloudhsmv2.Hsm("example",
+            cluster_id=example_cluster.cluster_id,
+            subnet_id=example1["id"])
+        example = aws.cloudhsmv2.get_cluster_output(cluster_id=example_cluster.cluster_id)
+        pulumi.export("clusterCsr", example.cluster_certificates[0].cluster_csr)
         ```
 
         ## Import

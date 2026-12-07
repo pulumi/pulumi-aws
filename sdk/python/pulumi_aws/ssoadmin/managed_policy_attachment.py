@@ -243,6 +243,19 @@ class ManagedPolicyAttachment(pulumi.CustomResource):
 
         ## Import
 
+        ### Identity Schema
+
+        #### Required
+
+        * `instance_arn` (String) ARN of the SSO Instance.
+        * `managed_policy_arn` (String) ARN of the IAM Managed Policy.
+        * `permission_set_arn` (String) ARN of the Permission Set.
+
+        #### Optional
+
+        * `account_id` (String) AWS Account where this resource is managed.
+        * `region` (String) Region where this resource is managed.
+
         Using `pulumi import`, import SSO Managed Policy Attachments using the `managed_policy_arn`, `permission_set_arn`, and `instance_arn` separated by a comma (`,`). For example:
 
         ```sh
@@ -319,6 +332,19 @@ class ManagedPolicyAttachment(pulumi.CustomResource):
         ```
 
         ## Import
+
+        ### Identity Schema
+
+        #### Required
+
+        * `instance_arn` (String) ARN of the SSO Instance.
+        * `managed_policy_arn` (String) ARN of the IAM Managed Policy.
+        * `permission_set_arn` (String) ARN of the Permission Set.
+
+        #### Optional
+
+        * `account_id` (String) AWS Account where this resource is managed.
+        * `region` (String) Region where this resource is managed.
 
         Using `pulumi import`, import SSO Managed Policy Attachments using the `managed_policy_arn`, `permission_set_arn`, and `instance_arn` separated by a comma (`,`). For example:
 

@@ -259,7 +259,7 @@ namespace Pulumi.Aws.Workspaces
         public readonly string IpAddress;
         public readonly string Region;
         /// <summary>
-        /// Indicates whether the data stored on the root volume is encrypted.
+        /// Whether the data stored on the root volume is encrypted.
         /// </summary>
         public readonly bool RootVolumeEncryptionEnabled;
         /// <summary>
@@ -272,8 +272,7 @@ namespace Pulumi.Aws.Workspaces
         public readonly ImmutableDictionary<string, string> Tags;
         public readonly string UserName;
         /// <summary>
-        /// Indicates whether the data stored on the user volume
-        /// is encrypted.
+        /// Whether the data stored on the user volume is encrypted.
         /// </summary>
         public readonly bool UserVolumeEncryptionEnabled;
         /// <summary>

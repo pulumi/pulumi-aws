@@ -17,6 +17,7 @@ package provider
 import (
 	"context"
 
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	awsShim "github.com/hashicorp/terraform-provider-aws/shim"
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
@@ -159,4 +160,36 @@ func mergeTags(
 		return resource.NewObjectProperty(allTagProperties), nil
 	}
 	return resource.NewNullProperty(), nil
+}
+
+const tagsAllAttr = "tags_all"
+
+// TODO[pulumi/pulumi-aws#6805] Temporarily strip upstream's WarnShouldBeComputedOnly validator
+// from SDKv2 resource `tags_all` attributes while `applyTags` still injects `tagsAll` into
+// Check inputs. Remove this helper together with `applyTags` once #6805 lands.
+func stripTagsAllValidateDiagFunc(p *schema.Provider) {
+	clearTagsAllValidator := func(resourceSchema map[string]*schema.Schema) {
+		s, ok := resourceSchema[tagsAllAttr]
+		if !ok || s == nil || s.ValidateDiagFunc == nil {
+			return
+		}
+		// Shallow-copy so we do not mutate upstream's shared sync.OnceValue singleton
+		// (which is also reused by data source `tags`).
+		copied := *s
+		copied.ValidateDiagFunc = nil
+		resourceSchema[tagsAllAttr] = &copied
+	}
+
+	for _, r := range p.ResourcesMap {
+		if r.SchemaFunc == nil {
+			clearTagsAllValidator(r.Schema)
+			continue
+		}
+		oldSchemaFunc := r.SchemaFunc
+		r.SchemaFunc = func() map[string]*schema.Schema {
+			s := oldSchemaFunc()
+			clearTagsAllValidator(s)
+			return s
+		}
+	}
 }

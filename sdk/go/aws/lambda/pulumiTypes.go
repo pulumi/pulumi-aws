@@ -4245,6 +4245,143 @@ func (o EventSourceMappingSourceAccessConfigurationArrayOutput) Index(i pulumi.I
 	}).(EventSourceMappingSourceAccessConfigurationOutput)
 }
 
+type FunctionAcceleratorConfig struct {
+	// Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+	AcceleratorMemorySize int `pulumi:"acceleratorMemorySize"`
+}
+
+// FunctionAcceleratorConfigInput is an input type that accepts FunctionAcceleratorConfigArgs and FunctionAcceleratorConfigOutput values.
+// You can construct a concrete instance of `FunctionAcceleratorConfigInput` via:
+//
+//	FunctionAcceleratorConfigArgs{...}
+type FunctionAcceleratorConfigInput interface {
+	pulumi.Input
+
+	ToFunctionAcceleratorConfigOutput() FunctionAcceleratorConfigOutput
+	ToFunctionAcceleratorConfigOutputWithContext(context.Context) FunctionAcceleratorConfigOutput
+}
+
+type FunctionAcceleratorConfigArgs struct {
+	// Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+	AcceleratorMemorySize pulumi.IntInput `pulumi:"acceleratorMemorySize"`
+}
+
+func (FunctionAcceleratorConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (i FunctionAcceleratorConfigArgs) ToFunctionAcceleratorConfigOutput() FunctionAcceleratorConfigOutput {
+	return i.ToFunctionAcceleratorConfigOutputWithContext(context.Background())
+}
+
+func (i FunctionAcceleratorConfigArgs) ToFunctionAcceleratorConfigOutputWithContext(ctx context.Context) FunctionAcceleratorConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAcceleratorConfigOutput)
+}
+
+func (i FunctionAcceleratorConfigArgs) ToFunctionAcceleratorConfigPtrOutput() FunctionAcceleratorConfigPtrOutput {
+	return i.ToFunctionAcceleratorConfigPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionAcceleratorConfigArgs) ToFunctionAcceleratorConfigPtrOutputWithContext(ctx context.Context) FunctionAcceleratorConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAcceleratorConfigOutput).ToFunctionAcceleratorConfigPtrOutputWithContext(ctx)
+}
+
+// FunctionAcceleratorConfigPtrInput is an input type that accepts FunctionAcceleratorConfigArgs, FunctionAcceleratorConfigPtr and FunctionAcceleratorConfigPtrOutput values.
+// You can construct a concrete instance of `FunctionAcceleratorConfigPtrInput` via:
+//
+//	        FunctionAcceleratorConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionAcceleratorConfigPtrInput interface {
+	pulumi.Input
+
+	ToFunctionAcceleratorConfigPtrOutput() FunctionAcceleratorConfigPtrOutput
+	ToFunctionAcceleratorConfigPtrOutputWithContext(context.Context) FunctionAcceleratorConfigPtrOutput
+}
+
+type functionAcceleratorConfigPtrType FunctionAcceleratorConfigArgs
+
+func FunctionAcceleratorConfigPtr(v *FunctionAcceleratorConfigArgs) FunctionAcceleratorConfigPtrInput {
+	return (*functionAcceleratorConfigPtrType)(v)
+}
+
+func (*functionAcceleratorConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (i *functionAcceleratorConfigPtrType) ToFunctionAcceleratorConfigPtrOutput() FunctionAcceleratorConfigPtrOutput {
+	return i.ToFunctionAcceleratorConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *functionAcceleratorConfigPtrType) ToFunctionAcceleratorConfigPtrOutputWithContext(ctx context.Context) FunctionAcceleratorConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionAcceleratorConfigPtrOutput)
+}
+
+type FunctionAcceleratorConfigOutput struct{ *pulumi.OutputState }
+
+func (FunctionAcceleratorConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (o FunctionAcceleratorConfigOutput) ToFunctionAcceleratorConfigOutput() FunctionAcceleratorConfigOutput {
+	return o
+}
+
+func (o FunctionAcceleratorConfigOutput) ToFunctionAcceleratorConfigOutputWithContext(ctx context.Context) FunctionAcceleratorConfigOutput {
+	return o
+}
+
+func (o FunctionAcceleratorConfigOutput) ToFunctionAcceleratorConfigPtrOutput() FunctionAcceleratorConfigPtrOutput {
+	return o.ToFunctionAcceleratorConfigPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionAcceleratorConfigOutput) ToFunctionAcceleratorConfigPtrOutputWithContext(ctx context.Context) FunctionAcceleratorConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionAcceleratorConfig) *FunctionAcceleratorConfig {
+		return &v
+	}).(FunctionAcceleratorConfigPtrOutput)
+}
+
+// Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+func (o FunctionAcceleratorConfigOutput) AcceleratorMemorySize() pulumi.IntOutput {
+	return o.ApplyT(func(v FunctionAcceleratorConfig) int { return v.AcceleratorMemorySize }).(pulumi.IntOutput)
+}
+
+type FunctionAcceleratorConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionAcceleratorConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (o FunctionAcceleratorConfigPtrOutput) ToFunctionAcceleratorConfigPtrOutput() FunctionAcceleratorConfigPtrOutput {
+	return o
+}
+
+func (o FunctionAcceleratorConfigPtrOutput) ToFunctionAcceleratorConfigPtrOutputWithContext(ctx context.Context) FunctionAcceleratorConfigPtrOutput {
+	return o
+}
+
+func (o FunctionAcceleratorConfigPtrOutput) Elem() FunctionAcceleratorConfigOutput {
+	return o.ApplyT(func(v *FunctionAcceleratorConfig) FunctionAcceleratorConfig {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionAcceleratorConfig
+		return ret
+	}).(FunctionAcceleratorConfigOutput)
+}
+
+// Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+func (o FunctionAcceleratorConfigPtrOutput) AcceleratorMemorySize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FunctionAcceleratorConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.AcceleratorMemorySize
+	}).(pulumi.IntPtrOutput)
+}
+
 type FunctionCapacityProviderConfig struct {
 	// Configuration block for Lambda Managed Instances Capacity Provider. See below.
 	LambdaManagedInstancesCapacityProviderConfig FunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig `pulumi:"lambdaManagedInstancesCapacityProviderConfig"`
@@ -7908,6 +8045,103 @@ func (o GetCodeSigningConfigPolicyArrayOutput) Index(i pulumi.IntInput) GetCodeS
 	}).(GetCodeSigningConfigPolicyOutput)
 }
 
+type GetFunctionAcceleratorConfig struct {
+	// Minimum accelerator (GPU) memory per execution environment, in GiB.
+	AcceleratorMemorySize int `pulumi:"acceleratorMemorySize"`
+}
+
+// GetFunctionAcceleratorConfigInput is an input type that accepts GetFunctionAcceleratorConfigArgs and GetFunctionAcceleratorConfigOutput values.
+// You can construct a concrete instance of `GetFunctionAcceleratorConfigInput` via:
+//
+//	GetFunctionAcceleratorConfigArgs{...}
+type GetFunctionAcceleratorConfigInput interface {
+	pulumi.Input
+
+	ToGetFunctionAcceleratorConfigOutput() GetFunctionAcceleratorConfigOutput
+	ToGetFunctionAcceleratorConfigOutputWithContext(context.Context) GetFunctionAcceleratorConfigOutput
+}
+
+type GetFunctionAcceleratorConfigArgs struct {
+	// Minimum accelerator (GPU) memory per execution environment, in GiB.
+	AcceleratorMemorySize pulumi.IntInput `pulumi:"acceleratorMemorySize"`
+}
+
+func (GetFunctionAcceleratorConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (i GetFunctionAcceleratorConfigArgs) ToGetFunctionAcceleratorConfigOutput() GetFunctionAcceleratorConfigOutput {
+	return i.ToGetFunctionAcceleratorConfigOutputWithContext(context.Background())
+}
+
+func (i GetFunctionAcceleratorConfigArgs) ToGetFunctionAcceleratorConfigOutputWithContext(ctx context.Context) GetFunctionAcceleratorConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFunctionAcceleratorConfigOutput)
+}
+
+// GetFunctionAcceleratorConfigArrayInput is an input type that accepts GetFunctionAcceleratorConfigArray and GetFunctionAcceleratorConfigArrayOutput values.
+// You can construct a concrete instance of `GetFunctionAcceleratorConfigArrayInput` via:
+//
+//	GetFunctionAcceleratorConfigArray{ GetFunctionAcceleratorConfigArgs{...} }
+type GetFunctionAcceleratorConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetFunctionAcceleratorConfigArrayOutput() GetFunctionAcceleratorConfigArrayOutput
+	ToGetFunctionAcceleratorConfigArrayOutputWithContext(context.Context) GetFunctionAcceleratorConfigArrayOutput
+}
+
+type GetFunctionAcceleratorConfigArray []GetFunctionAcceleratorConfigInput
+
+func (GetFunctionAcceleratorConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (i GetFunctionAcceleratorConfigArray) ToGetFunctionAcceleratorConfigArrayOutput() GetFunctionAcceleratorConfigArrayOutput {
+	return i.ToGetFunctionAcceleratorConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetFunctionAcceleratorConfigArray) ToGetFunctionAcceleratorConfigArrayOutputWithContext(ctx context.Context) GetFunctionAcceleratorConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFunctionAcceleratorConfigArrayOutput)
+}
+
+type GetFunctionAcceleratorConfigOutput struct{ *pulumi.OutputState }
+
+func (GetFunctionAcceleratorConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (o GetFunctionAcceleratorConfigOutput) ToGetFunctionAcceleratorConfigOutput() GetFunctionAcceleratorConfigOutput {
+	return o
+}
+
+func (o GetFunctionAcceleratorConfigOutput) ToGetFunctionAcceleratorConfigOutputWithContext(ctx context.Context) GetFunctionAcceleratorConfigOutput {
+	return o
+}
+
+// Minimum accelerator (GPU) memory per execution environment, in GiB.
+func (o GetFunctionAcceleratorConfigOutput) AcceleratorMemorySize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFunctionAcceleratorConfig) int { return v.AcceleratorMemorySize }).(pulumi.IntOutput)
+}
+
+type GetFunctionAcceleratorConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFunctionAcceleratorConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFunctionAcceleratorConfig)(nil)).Elem()
+}
+
+func (o GetFunctionAcceleratorConfigArrayOutput) ToGetFunctionAcceleratorConfigArrayOutput() GetFunctionAcceleratorConfigArrayOutput {
+	return o
+}
+
+func (o GetFunctionAcceleratorConfigArrayOutput) ToGetFunctionAcceleratorConfigArrayOutputWithContext(ctx context.Context) GetFunctionAcceleratorConfigArrayOutput {
+	return o
+}
+
+func (o GetFunctionAcceleratorConfigArrayOutput) Index(i pulumi.IntInput) GetFunctionAcceleratorConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFunctionAcceleratorConfig {
+		return vs[0].([]GetFunctionAcceleratorConfig)[vs[1].(int)]
+	}).(GetFunctionAcceleratorConfigOutput)
+}
+
 type GetFunctionCapacityProviderConfig struct {
 	// Configuration block for Lambda Managed Instances Capacity Provider. See `lambdaManagedInstancesCapacityProviderConfig` below.
 	LambdaManagedInstancesCapacityProviderConfigs []GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig `pulumi:"lambdaManagedInstancesCapacityProviderConfigs"`
@@ -9105,6 +9339,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfigArrayInput)(nil)).Elem(), EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EventSourceMappingSourceAccessConfigurationInput)(nil)).Elem(), EventSourceMappingSourceAccessConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EventSourceMappingSourceAccessConfigurationArrayInput)(nil)).Elem(), EventSourceMappingSourceAccessConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAcceleratorConfigInput)(nil)).Elem(), FunctionAcceleratorConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionAcceleratorConfigPtrInput)(nil)).Elem(), FunctionAcceleratorConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionCapacityProviderConfigInput)(nil)).Elem(), FunctionCapacityProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionCapacityProviderConfigPtrInput)(nil)).Elem(), FunctionCapacityProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigInput)(nil)).Elem(), FunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigArgs{})
@@ -9153,6 +9389,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCodeSigningConfigAllowedPublisherArrayInput)(nil)).Elem(), GetCodeSigningConfigAllowedPublisherArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCodeSigningConfigPolicyInput)(nil)).Elem(), GetCodeSigningConfigPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCodeSigningConfigPolicyArrayInput)(nil)).Elem(), GetCodeSigningConfigPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionAcceleratorConfigInput)(nil)).Elem(), GetFunctionAcceleratorConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionAcceleratorConfigArrayInput)(nil)).Elem(), GetFunctionAcceleratorConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionCapacityProviderConfigInput)(nil)).Elem(), GetFunctionCapacityProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionCapacityProviderConfigArrayInput)(nil)).Elem(), GetFunctionCapacityProviderConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigInput)(nil)).Elem(), GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigArgs{})
@@ -9233,6 +9471,8 @@ func init() {
 	pulumi.RegisterOutputType(EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfigArrayOutput{})
 	pulumi.RegisterOutputType(EventSourceMappingSourceAccessConfigurationOutput{})
 	pulumi.RegisterOutputType(EventSourceMappingSourceAccessConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(FunctionAcceleratorConfigOutput{})
+	pulumi.RegisterOutputType(FunctionAcceleratorConfigPtrOutput{})
 	pulumi.RegisterOutputType(FunctionCapacityProviderConfigOutput{})
 	pulumi.RegisterOutputType(FunctionCapacityProviderConfigPtrOutput{})
 	pulumi.RegisterOutputType(FunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigOutput{})
@@ -9281,6 +9521,8 @@ func init() {
 	pulumi.RegisterOutputType(GetCodeSigningConfigAllowedPublisherArrayOutput{})
 	pulumi.RegisterOutputType(GetCodeSigningConfigPolicyOutput{})
 	pulumi.RegisterOutputType(GetCodeSigningConfigPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetFunctionAcceleratorConfigOutput{})
+	pulumi.RegisterOutputType(GetFunctionAcceleratorConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetFunctionCapacityProviderConfigOutput{})
 	pulumi.RegisterOutputType(GetFunctionCapacityProviderConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigOutput{})

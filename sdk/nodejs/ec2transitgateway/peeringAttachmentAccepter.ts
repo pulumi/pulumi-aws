@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Basic Usage
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aws from "@pulumi/aws";
@@ -17,6 +19,43 @@ import * as utilities from "../utilities";
  *     transitGatewayAttachmentId: exampleAwsEc2TransitGatewayPeeringAttachment.id,
  *     tags: {
  *         Name: "Example cross-account attachment",
+ *     },
+ * });
+ * ```
+ *
+ * ### Cross-Account Usage
+ *
+ * This example creates a Transit Gateway in each of two AWS accounts and Regions, requests a peering attachment from the second account, and accepts it in the first account. The accepter must be created in the account and Region of the peer Transit Gateway. Peering attachments must be accepted even when both Transit Gateways are in the same account.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const accepter = aws.getRegion({});
+ * // Accepter's side: create the peer Transit Gateway.
+ * const accepterTransitGateway = new aws.ec2transitgateway.TransitGateway("accepter", {tags: {
+ *     Name: "Accepter TGW",
+ * }});
+ * // Requester's side: create the local Transit Gateway and request the peering attachment.
+ * const requester = new aws.ec2transitgateway.TransitGateway("requester", {tags: {
+ *     Name: "Requester TGW",
+ * }});
+ * const example = new aws.ec2transitgateway.PeeringAttachment("example", {
+ *     peerAccountId: accepterTransitGateway.ownerId,
+ *     peerRegion: accepter.then(accepter => accepter.region),
+ *     peerTransitGatewayId: accepterTransitGateway.id,
+ *     transitGatewayId: requester.id,
+ *     tags: {
+ *         Name: "Example cross-account attachment",
+ *         Side: "Requester",
+ *     },
+ * });
+ * // Accepter's side: accept the peering attachment.
+ * const examplePeeringAttachmentAccepter = new aws.ec2transitgateway.PeeringAttachmentAccepter("example", {
+ *     transitGatewayAttachmentId: example.id,
+ *     tags: {
+ *         Name: "Example cross-account attachment",
+ *         Side: "Accepter",
  *     },
  * });
  * ```

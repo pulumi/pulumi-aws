@@ -111,9 +111,6 @@ export interface GetSecretVersionResult {
      * Decrypted part of the protected secret information that was originally provided as a string.
      */
     readonly secretString: string;
-    /**
-     * Unique identifier of this version of the secret.
-     */
     readonly versionId: string;
     readonly versionStage?: string;
     /**

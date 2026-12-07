@@ -19,16 +19,12 @@ public final class UserSettingsAssociationArgs extends com.pulumi.resources.Reso
     /**
      * ARN of the portal to associate with the user settings. Forces replacement if changed.
      * 
-     * The following arguments are optional:
-     * 
      */
     @Import(name="portalArn", required=true)
     private Output<String> portalArn;
 
     /**
      * @return ARN of the portal to associate with the user settings. Forces replacement if changed.
-     * 
-     * The following arguments are optional:
      * 
      */
     public Output<String> portalArn() {
@@ -53,12 +49,16 @@ public final class UserSettingsAssociationArgs extends com.pulumi.resources.Reso
     /**
      * ARN of the user settings to associate with the portal. Forces replacement if changed.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Import(name="userSettingsArn", required=true)
     private Output<String> userSettingsArn;
 
     /**
      * @return ARN of the user settings to associate with the portal. Forces replacement if changed.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> userSettingsArn() {
@@ -94,8 +94,6 @@ public final class UserSettingsAssociationArgs extends com.pulumi.resources.Reso
         /**
          * @param portalArn ARN of the portal to associate with the user settings. Forces replacement if changed.
          * 
-         * The following arguments are optional:
-         * 
          * @return builder
          * 
          */
@@ -106,8 +104,6 @@ public final class UserSettingsAssociationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param portalArn ARN of the portal to associate with the user settings. Forces replacement if changed.
-         * 
-         * The following arguments are optional:
          * 
          * @return builder
          * 
@@ -140,6 +136,8 @@ public final class UserSettingsAssociationArgs extends com.pulumi.resources.Reso
         /**
          * @param userSettingsArn ARN of the user settings to associate with the portal. Forces replacement if changed.
          * 
+         * The following arguments are optional:
+         * 
          * @return builder
          * 
          */
@@ -150,6 +148,8 @@ public final class UserSettingsAssociationArgs extends com.pulumi.resources.Reso
 
         /**
          * @param userSettingsArn ARN of the user settings to associate with the portal. Forces replacement if changed.
+         * 
+         * The following arguments are optional:
          * 
          * @return builder
          * 

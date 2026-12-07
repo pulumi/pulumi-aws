@@ -120,9 +120,6 @@ class GetOntapStorageVirtualMachineResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        SVM's system generated unique ID.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property

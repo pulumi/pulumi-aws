@@ -130,13 +130,13 @@ namespace Pulumi.Aws.DirectConnect
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         /// </summary>
         [Output("prefixPoolAllocatedCountIpv4")]
         public Output<int> PrefixPoolAllocatedCountIpv4 { get; private set; } = null!;
 
         /// <summary>
-        /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         /// </summary>
         [Output("prefixPoolAllocatedCountIpv6")]
         public Output<int> PrefixPoolAllocatedCountIpv6 { get; private set; } = null!;
@@ -291,13 +291,13 @@ namespace Pulumi.Aws.DirectConnect
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         /// </summary>
         [Input("prefixPoolAllocatedCountIpv4")]
         public Input<int>? PrefixPoolAllocatedCountIpv4 { get; set; }
 
         /// <summary>
-        /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         /// </summary>
         [Input("prefixPoolAllocatedCountIpv6")]
         public Input<int>? PrefixPoolAllocatedCountIpv6 { get; set; }
@@ -435,13 +435,13 @@ namespace Pulumi.Aws.DirectConnect
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         /// </summary>
         [Input("prefixPoolAllocatedCountIpv4")]
         public Input<int>? PrefixPoolAllocatedCountIpv4 { get; set; }
 
         /// <summary>
-        /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         /// </summary>
         [Input("prefixPoolAllocatedCountIpv6")]
         public Input<int>? PrefixPoolAllocatedCountIpv6 { get; set; }

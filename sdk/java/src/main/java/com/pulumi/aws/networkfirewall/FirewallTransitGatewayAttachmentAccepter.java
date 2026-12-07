@@ -50,7 +50,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new FirewallTransitGatewayAttachmentAccepter("example", FirewallTransitGatewayAttachmentAccepterArgs.builder()
- *             .transitGatewayAttachmentId(exampleAwsNetworkfirewallFirewall.get("firewallStatus")[0].get("transitGatewayAttachmentSyncState")[0].get("attachmentId"))
+ *             .transitGatewayAttachmentId(exampleAwsNetworkfirewallFirewall.get("firewallStatus")[0].get("transitGatewayAttachmentSyncStates")[0].get("attachmentId"))
  *             .build());
  * 
  *     }
@@ -58,7 +58,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+ * For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `aws.networkfirewall.Firewall` resource.
  * 
  * ## Import
  * 

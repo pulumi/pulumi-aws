@@ -76,8 +76,7 @@ type GetDbNodeResult struct {
 	// OCID of the second backup VNIC.
 	BackupVnic2Id string `pulumi:"backupVnic2Id"`
 	// OCID of the backup VNIC.
-	BackupVnicId string `pulumi:"backupVnicId"`
-	// ID of the cloud VM cluster.
+	BackupVnicId     string `pulumi:"backupVnicId"`
 	CloudVmClusterId string `pulumi:"cloudVmClusterId"`
 	// Number of CPU cores enabled on the DB node.
 	CpuCoreCount int `pulumi:"cpuCoreCount"`
@@ -188,7 +187,6 @@ func (o GetDbNodeResultOutput) BackupVnicId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbNodeResult) string { return v.BackupVnicId }).(pulumi.StringOutput)
 }
 
-// ID of the cloud VM cluster.
 func (o GetDbNodeResultOutput) CloudVmClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbNodeResult) string { return v.CloudVmClusterId }).(pulumi.StringOutput)
 }

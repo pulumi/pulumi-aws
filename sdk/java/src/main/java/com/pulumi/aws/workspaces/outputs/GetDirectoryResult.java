@@ -28,6 +28,10 @@ public final class GetDirectoryResult {
      * 
      */
     private String alias;
+    /**
+     * @return Configuration of certificate-based authentication (CBA) integration.
+     * 
+     */
     private List<GetDirectoryCertificateBasedAuthProperty> certificateBasedAuthProperties;
     /**
      * @return User name for the service account.
@@ -71,9 +75,13 @@ public final class GetDirectoryResult {
      * 
      */
     private String registrationCode;
+    /**
+     * @return Configuration of SAML authentication integration.
+     * 
+     */
     private List<GetDirectorySamlProperty> samlProperties;
     /**
-     * @return The permissions to enable or disable self-service capabilities.
+     * @return Permissions to enable or disable self-service capabilities.
      * 
      */
     private List<GetDirectorySelfServicePermission> selfServicePermissions;
@@ -83,7 +91,7 @@ public final class GetDirectoryResult {
      */
     private List<String> subnetIds;
     /**
-     * @return A map of tags assigned to the WorkSpaces directory.
+     * @return Map of tags assigned to the WorkSpaces directory.
      * 
      */
     private Map<String,String> tags;
@@ -93,37 +101,37 @@ public final class GetDirectoryResult {
      */
     private String tenancy;
     /**
-     * @return The user identity type for the WorkSpaces directory.
+     * @return User identity type for the WorkSpaces directory.
      * 
      */
     private String userIdentityType;
     /**
-     * @return Specifies which devices and operating systems users can use to access their WorkSpaces.
+     * @return Devices and operating systems that users can use to access their WorkSpaces.
      * 
      */
     private List<GetDirectoryWorkspaceAccessProperty> workspaceAccessProperties;
     /**
-     * @return The default properties that are used for creating WorkSpaces.
+     * @return Default properties that are used for creating WorkSpaces.
      * 
      */
     private List<GetDirectoryWorkspaceCreationProperty> workspaceCreationProperties;
     /**
-     * @return The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
      * 
      */
     private String workspaceDirectoryDescription;
     /**
-     * @return The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
      * 
      */
     private String workspaceDirectoryName;
     /**
-     * @return The identifier of the security group that is assigned to new WorkSpaces.
+     * @return Identifier of the security group that is assigned to new WorkSpaces.
      * 
      */
     private String workspaceSecurityGroupId;
     /**
-     * @return The type of WorkSpaces directory.
+     * @return Type of WorkSpaces directory.
      * 
      */
     private String workspaceType;
@@ -143,6 +151,10 @@ public final class GetDirectoryResult {
     public String alias() {
         return this.alias;
     }
+    /**
+     * @return Configuration of certificate-based authentication (CBA) integration.
+     * 
+     */
     public List<GetDirectoryCertificateBasedAuthProperty> certificateBasedAuthProperties() {
         return this.certificateBasedAuthProperties;
     }
@@ -208,11 +220,15 @@ public final class GetDirectoryResult {
     public String registrationCode() {
         return this.registrationCode;
     }
+    /**
+     * @return Configuration of SAML authentication integration.
+     * 
+     */
     public List<GetDirectorySamlProperty> samlProperties() {
         return this.samlProperties;
     }
     /**
-     * @return The permissions to enable or disable self-service capabilities.
+     * @return Permissions to enable or disable self-service capabilities.
      * 
      */
     public List<GetDirectorySelfServicePermission> selfServicePermissions() {
@@ -226,7 +242,7 @@ public final class GetDirectoryResult {
         return this.subnetIds;
     }
     /**
-     * @return A map of tags assigned to the WorkSpaces directory.
+     * @return Map of tags assigned to the WorkSpaces directory.
      * 
      */
     public Map<String,String> tags() {
@@ -240,49 +256,49 @@ public final class GetDirectoryResult {
         return this.tenancy;
     }
     /**
-     * @return The user identity type for the WorkSpaces directory.
+     * @return User identity type for the WorkSpaces directory.
      * 
      */
     public String userIdentityType() {
         return this.userIdentityType;
     }
     /**
-     * @return Specifies which devices and operating systems users can use to access their WorkSpaces.
+     * @return Devices and operating systems that users can use to access their WorkSpaces.
      * 
      */
     public List<GetDirectoryWorkspaceAccessProperty> workspaceAccessProperties() {
         return this.workspaceAccessProperties;
     }
     /**
-     * @return The default properties that are used for creating WorkSpaces.
+     * @return Default properties that are used for creating WorkSpaces.
      * 
      */
     public List<GetDirectoryWorkspaceCreationProperty> workspaceCreationProperties() {
         return this.workspaceCreationProperties;
     }
     /**
-     * @return The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
      * 
      */
     public String workspaceDirectoryDescription() {
         return this.workspaceDirectoryDescription;
     }
     /**
-     * @return The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
      * 
      */
     public String workspaceDirectoryName() {
         return this.workspaceDirectoryName;
     }
     /**
-     * @return The identifier of the security group that is assigned to new WorkSpaces.
+     * @return Identifier of the security group that is assigned to new WorkSpaces.
      * 
      */
     public String workspaceSecurityGroupId() {
         return this.workspaceSecurityGroupId;
     }
     /**
-     * @return The type of WorkSpaces directory.
+     * @return Type of WorkSpaces directory.
      * 
      */
     public String workspaceType() {

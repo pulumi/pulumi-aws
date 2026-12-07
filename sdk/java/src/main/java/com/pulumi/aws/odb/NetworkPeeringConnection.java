@@ -171,14 +171,14 @@ public class NetworkPeeringConnection extends com.pulumi.resources.CustomResourc
         return this.peerNetworkArn;
     }
     /**
-     * Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+     * Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
      * 
      */
     @Export(name="peerNetworkCidrs", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> peerNetworkCidrs;
 
     /**
-     * @return Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+     * @return Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
      * 
      */
     public Output<List<String>> peerNetworkCidrs() {

@@ -14,6 +14,8 @@ namespace Pulumi.Aws.Workspaces
     /// 
     /// &gt; **NOTE:** AWS WorkSpaces service requires [`workspaces_DefaultRole`](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role) IAM role to operate normally.
     /// 
+    /// &gt; **NOTE:** WorkSpaces is available only in [certain Availability Zones](https://docs.aws.amazon.com/workspaces/latest/adminguide/azs-workspaces.html) in each Region, identified by Availability Zone ID. Because Availability Zone names map to different Availability Zone IDs in each AWS account, use the `AvailabilityZoneId` argument of the `aws.ec2.Subnet` resource to place subnets in supported Availability Zones. The example below uses Availability Zone IDs supported in the `us-east-1` Region.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -32,14 +34,14 @@ namespace Pulumi.Aws.Workspaces
     ///     var exampleA = new Aws.Ec2.Subnet("example_a", new()
     ///     {
     ///         VpcId = exampleVpc.Id,
-    ///         AvailabilityZone = "us-east-1a",
+    ///         AvailabilityZoneId = "use1-az2",
     ///         CidrBlock = "10.0.0.0/24",
     ///     });
     /// 
     ///     var exampleB = new Aws.Ec2.Subnet("example_b", new()
     ///     {
     ///         VpcId = exampleVpc.Id,
-    ///         AvailabilityZone = "us-east-1b",
+    ///         AvailabilityZoneId = "use1-az4",
     ///         CidrBlock = "10.0.1.0/24",
     ///     });
     /// 
@@ -105,14 +107,14 @@ namespace Pulumi.Aws.Workspaces
     ///     var exampleC = new Aws.Ec2.Subnet("example_c", new()
     ///     {
     ///         VpcId = exampleVpc.Id,
-    ///         AvailabilityZone = "us-east-1c",
+    ///         AvailabilityZoneId = "use1-az4",
     ///         CidrBlock = "10.0.2.0/24",
     ///     });
     /// 
     ///     var exampleD = new Aws.Ec2.Subnet("example_d", new()
     ///     {
     ///         VpcId = exampleVpc.Id,
-    ///         AvailabilityZone = "us-east-1d",
+    ///         AvailabilityZoneId = "use1-az6",
     ///         CidrBlock = "10.0.3.0/24",
     ///     });
     /// 
@@ -374,7 +376,7 @@ namespace Pulumi.Aws.Workspaces
         public Output<Outputs.DirectoryActiveDirectoryConfig?> ActiveDirectoryConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The directory alias.
+        /// Directory alias.
         /// </summary>
         [Output("alias")]
         public Output<string> Alias { get; private set; } = null!;
@@ -386,43 +388,43 @@ namespace Pulumi.Aws.Workspaces
         public Output<Outputs.DirectoryCertificateBasedAuthProperties> CertificateBasedAuthProperties { get; private set; } = null!;
 
         /// <summary>
-        /// The user name for the service account.
+        /// User name for the service account.
         /// </summary>
         [Output("customerUserName")]
         public Output<string> CustomerUserName { get; private set; } = null!;
 
         /// <summary>
-        /// The directory identifier for registration in WorkSpaces service.
+        /// Directory identifier for registration in WorkSpaces service.
         /// </summary>
         [Output("directoryId")]
         public Output<string> DirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the directory.
+        /// Name of the directory.
         /// </summary>
         [Output("directoryName")]
         public Output<string> DirectoryName { get; private set; } = null!;
 
         /// <summary>
-        /// The directory type.
+        /// Directory type.
         /// </summary>
         [Output("directoryType")]
         public Output<string> DirectoryType { get; private set; } = null!;
 
         /// <summary>
-        /// The IP addresses of the DNS servers for the directory.
+        /// IP addresses of the DNS servers for the directory.
         /// </summary>
         [Output("dnsIpAddresses")]
         public Output<ImmutableArray<string>> DnsIpAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+        /// Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
         /// </summary>
         [Output("iamRoleId")]
         public Output<string> IamRoleId { get; private set; } = null!;
 
         /// <summary>
-        /// The identifiers of the IP access control groups associated with the directory.
+        /// Identifiers of the IP access control groups associated with the directory.
         /// </summary>
         [Output("ipGroupIds")]
         public Output<ImmutableArray<string>> IpGroupIds { get; private set; } = null!;
@@ -434,7 +436,7 @@ namespace Pulumi.Aws.Workspaces
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+        /// Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
         /// </summary>
         [Output("registrationCode")]
         public Output<string> RegistrationCode { get; private set; } = null!;
@@ -446,25 +448,25 @@ namespace Pulumi.Aws.Workspaces
         public Output<Outputs.DirectorySamlProperties> SamlProperties { get; private set; } = null!;
 
         /// <summary>
-        /// Permissions to enable or disable self-service capabilities when `WorkspaceType` is set to `PERSONAL`.. Defined below.
+        /// Permissions to enable or disable self-service capabilities when `WorkspaceType` is set to `PERSONAL`. Defined below.
         /// </summary>
         [Output("selfServicePermissions")]
         public Output<Outputs.DirectorySelfServicePermissions> SelfServicePermissions { get; private set; } = null!;
 
         /// <summary>
-        /// The identifiers of the subnets where the directory resides.
+        /// Identifiers of the subnets where the directory resides.
         /// </summary>
         [Output("subnetIds")]
         public Output<ImmutableArray<string>> SubnetIds { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -476,15 +478,13 @@ namespace Pulumi.Aws.Workspaces
         public Output<string> Tenancy { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-        /// 
-        /// &gt; **Note:** When `WorkspaceType` is set to `POOLS`, the `DirectoryId` is automatically generated and cannot be manually set.
+        /// User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
         /// </summary>
         [Output("userIdentityType")]
         public Output<string> UserIdentityType { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+        /// Devices and operating systems that users can use to access their WorkSpaces. Defined below.
         /// </summary>
         [Output("workspaceAccessProperties")]
         public Output<Outputs.DirectoryWorkspaceAccessProperties> WorkspaceAccessProperties { get; private set; } = null!;
@@ -496,25 +496,27 @@ namespace Pulumi.Aws.Workspaces
         public Output<Outputs.DirectoryWorkspaceCreationProperties> WorkspaceCreationProperties { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Description of the WorkSpaces directory. Required when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         [Output("workspaceDirectoryDescription")]
         public Output<string?> WorkspaceDirectoryDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Name of the WorkSpaces directory. Required when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         [Output("workspaceDirectoryName")]
         public Output<string?> WorkspaceDirectoryName { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the security group that is assigned to new WorkSpaces.
+        /// Identifier of the security group that is assigned to new WorkSpaces.
         /// </summary>
         [Output("workspaceSecurityGroupId")]
         public Output<string> WorkspaceSecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        /// Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        /// 
+        /// &gt; **Note:** When `WorkspaceType` is set to `POOLS`, the `DirectoryId` is automatically generated and cannot be manually set.
         /// </summary>
         [Output("workspaceType")]
         public Output<string?> WorkspaceType { get; private set; } = null!;
@@ -578,7 +580,7 @@ namespace Pulumi.Aws.Workspaces
         public Input<Inputs.DirectoryCertificateBasedAuthPropertiesArgs>? CertificateBasedAuthProperties { get; set; }
 
         /// <summary>
-        /// The directory identifier for registration in WorkSpaces service.
+        /// Directory identifier for registration in WorkSpaces service.
         /// </summary>
         [Input("directoryId")]
         public Input<string>? DirectoryId { get; set; }
@@ -587,7 +589,7 @@ namespace Pulumi.Aws.Workspaces
         private InputList<string>? _ipGroupIds;
 
         /// <summary>
-        /// The identifiers of the IP access control groups associated with the directory.
+        /// Identifiers of the IP access control groups associated with the directory.
         /// </summary>
         public InputList<string> IpGroupIds
         {
@@ -608,7 +610,7 @@ namespace Pulumi.Aws.Workspaces
         public Input<Inputs.DirectorySamlPropertiesArgs>? SamlProperties { get; set; }
 
         /// <summary>
-        /// Permissions to enable or disable self-service capabilities when `WorkspaceType` is set to `PERSONAL`.. Defined below.
+        /// Permissions to enable or disable self-service capabilities when `WorkspaceType` is set to `PERSONAL`. Defined below.
         /// </summary>
         [Input("selfServicePermissions")]
         public Input<Inputs.DirectorySelfServicePermissionsArgs>? SelfServicePermissions { get; set; }
@@ -617,7 +619,7 @@ namespace Pulumi.Aws.Workspaces
         private InputList<string>? _subnetIds;
 
         /// <summary>
-        /// The identifiers of the subnets where the directory resides.
+        /// Identifiers of the subnets where the directory resides.
         /// </summary>
         public InputList<string> SubnetIds
         {
@@ -629,7 +631,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -644,15 +646,13 @@ namespace Pulumi.Aws.Workspaces
         public Input<string>? Tenancy { get; set; }
 
         /// <summary>
-        /// Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-        /// 
-        /// &gt; **Note:** When `WorkspaceType` is set to `POOLS`, the `DirectoryId` is automatically generated and cannot be manually set.
+        /// User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
         /// </summary>
         [Input("userIdentityType")]
         public Input<string>? UserIdentityType { get; set; }
 
         /// <summary>
-        /// Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+        /// Devices and operating systems that users can use to access their WorkSpaces. Defined below.
         /// </summary>
         [Input("workspaceAccessProperties")]
         public Input<Inputs.DirectoryWorkspaceAccessPropertiesArgs>? WorkspaceAccessProperties { get; set; }
@@ -664,19 +664,21 @@ namespace Pulumi.Aws.Workspaces
         public Input<Inputs.DirectoryWorkspaceCreationPropertiesArgs>? WorkspaceCreationProperties { get; set; }
 
         /// <summary>
-        /// The description of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Description of the WorkSpaces directory. Required when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         [Input("workspaceDirectoryDescription")]
         public Input<string>? WorkspaceDirectoryDescription { get; set; }
 
         /// <summary>
-        /// The name of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Name of the WorkSpaces directory. Required when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         [Input("workspaceDirectoryName")]
         public Input<string>? WorkspaceDirectoryName { get; set; }
 
         /// <summary>
-        /// Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        /// Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        /// 
+        /// &gt; **Note:** When `WorkspaceType` is set to `POOLS`, the `DirectoryId` is automatically generated and cannot be manually set.
         /// </summary>
         [Input("workspaceType")]
         public Input<string>? WorkspaceType { get; set; }
@@ -696,7 +698,7 @@ namespace Pulumi.Aws.Workspaces
         public Input<Inputs.DirectoryActiveDirectoryConfigGetArgs>? ActiveDirectoryConfig { get; set; }
 
         /// <summary>
-        /// The directory alias.
+        /// Directory alias.
         /// </summary>
         [Input("alias")]
         public Input<string>? Alias { get; set; }
@@ -708,25 +710,25 @@ namespace Pulumi.Aws.Workspaces
         public Input<Inputs.DirectoryCertificateBasedAuthPropertiesGetArgs>? CertificateBasedAuthProperties { get; set; }
 
         /// <summary>
-        /// The user name for the service account.
+        /// User name for the service account.
         /// </summary>
         [Input("customerUserName")]
         public Input<string>? CustomerUserName { get; set; }
 
         /// <summary>
-        /// The directory identifier for registration in WorkSpaces service.
+        /// Directory identifier for registration in WorkSpaces service.
         /// </summary>
         [Input("directoryId")]
         public Input<string>? DirectoryId { get; set; }
 
         /// <summary>
-        /// The name of the directory.
+        /// Name of the directory.
         /// </summary>
         [Input("directoryName")]
         public Input<string>? DirectoryName { get; set; }
 
         /// <summary>
-        /// The directory type.
+        /// Directory type.
         /// </summary>
         [Input("directoryType")]
         public Input<string>? DirectoryType { get; set; }
@@ -735,7 +737,7 @@ namespace Pulumi.Aws.Workspaces
         private InputList<string>? _dnsIpAddresses;
 
         /// <summary>
-        /// The IP addresses of the DNS servers for the directory.
+        /// IP addresses of the DNS servers for the directory.
         /// </summary>
         public InputList<string> DnsIpAddresses
         {
@@ -744,7 +746,7 @@ namespace Pulumi.Aws.Workspaces
         }
 
         /// <summary>
-        /// The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+        /// Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
         /// </summary>
         [Input("iamRoleId")]
         public Input<string>? IamRoleId { get; set; }
@@ -753,7 +755,7 @@ namespace Pulumi.Aws.Workspaces
         private InputList<string>? _ipGroupIds;
 
         /// <summary>
-        /// The identifiers of the IP access control groups associated with the directory.
+        /// Identifiers of the IP access control groups associated with the directory.
         /// </summary>
         public InputList<string> IpGroupIds
         {
@@ -768,7 +770,7 @@ namespace Pulumi.Aws.Workspaces
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+        /// Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
         /// </summary>
         [Input("registrationCode")]
         public Input<string>? RegistrationCode { get; set; }
@@ -780,7 +782,7 @@ namespace Pulumi.Aws.Workspaces
         public Input<Inputs.DirectorySamlPropertiesGetArgs>? SamlProperties { get; set; }
 
         /// <summary>
-        /// Permissions to enable or disable self-service capabilities when `WorkspaceType` is set to `PERSONAL`.. Defined below.
+        /// Permissions to enable or disable self-service capabilities when `WorkspaceType` is set to `PERSONAL`. Defined below.
         /// </summary>
         [Input("selfServicePermissions")]
         public Input<Inputs.DirectorySelfServicePermissionsGetArgs>? SelfServicePermissions { get; set; }
@@ -789,7 +791,7 @@ namespace Pulumi.Aws.Workspaces
         private InputList<string>? _subnetIds;
 
         /// <summary>
-        /// The identifiers of the subnets where the directory resides.
+        /// Identifiers of the subnets where the directory resides.
         /// </summary>
         public InputList<string> SubnetIds
         {
@@ -801,7 +803,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -813,7 +815,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -828,15 +830,13 @@ namespace Pulumi.Aws.Workspaces
         public Input<string>? Tenancy { get; set; }
 
         /// <summary>
-        /// Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-        /// 
-        /// &gt; **Note:** When `WorkspaceType` is set to `POOLS`, the `DirectoryId` is automatically generated and cannot be manually set.
+        /// User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
         /// </summary>
         [Input("userIdentityType")]
         public Input<string>? UserIdentityType { get; set; }
 
         /// <summary>
-        /// Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+        /// Devices and operating systems that users can use to access their WorkSpaces. Defined below.
         /// </summary>
         [Input("workspaceAccessProperties")]
         public Input<Inputs.DirectoryWorkspaceAccessPropertiesGetArgs>? WorkspaceAccessProperties { get; set; }
@@ -848,25 +848,27 @@ namespace Pulumi.Aws.Workspaces
         public Input<Inputs.DirectoryWorkspaceCreationPropertiesGetArgs>? WorkspaceCreationProperties { get; set; }
 
         /// <summary>
-        /// The description of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Description of the WorkSpaces directory. Required when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         [Input("workspaceDirectoryDescription")]
         public Input<string>? WorkspaceDirectoryDescription { get; set; }
 
         /// <summary>
-        /// The name of the WorkSpaces directory when `WorkspaceType` is set to `POOLS`.
+        /// Name of the WorkSpaces directory. Required when `WorkspaceType` is set to `POOLS`.
         /// </summary>
         [Input("workspaceDirectoryName")]
         public Input<string>? WorkspaceDirectoryName { get; set; }
 
         /// <summary>
-        /// The identifier of the security group that is assigned to new WorkSpaces.
+        /// Identifier of the security group that is assigned to new WorkSpaces.
         /// </summary>
         [Input("workspaceSecurityGroupId")]
         public Input<string>? WorkspaceSecurityGroupId { get; set; }
 
         /// <summary>
-        /// Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        /// Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        /// 
+        /// &gt; **Note:** When `WorkspaceType` is set to `POOLS`, the `DirectoryId` is automatically generated and cannot be manually set.
         /// </summary>
         [Input("workspaceType")]
         public Input<string>? WorkspaceType { get; set; }

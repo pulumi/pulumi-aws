@@ -6,6 +6,7 @@ package com.pulumi.aws.ec2;
 import com.pulumi.aws.Utilities;
 import com.pulumi.aws.ec2.VpcArgs;
 import com.pulumi.aws.ec2.inputs.VpcState;
+import com.pulumi.aws.ec2.outputs.VpcNetworkFirewallAssociation;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -13,6 +14,7 @@ import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -445,6 +447,20 @@ public class Vpc extends com.pulumi.resources.CustomResource {
      */
     public Output<String> mainRouteTableId() {
         return this.mainRouteTableId;
+    }
+    /**
+     * Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+     * 
+     */
+    @Export(name="networkFirewallAssociations", refs={List.class,VpcNetworkFirewallAssociation.class}, tree="[0,1]")
+    private Output<List<VpcNetworkFirewallAssociation>> networkFirewallAssociations;
+
+    /**
+     * @return Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn&#39;t have one. See `networkFirewallAssociation` below.
+     * 
+     */
+    public Output<List<VpcNetworkFirewallAssociation>> networkFirewallAssociations() {
+        return this.networkFirewallAssociations;
     }
     /**
      * ID of the AWS account that owns the VPC.

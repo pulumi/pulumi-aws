@@ -189,13 +189,13 @@ type DataProtectionSettings struct {
 	CustomerManagedKey pulumi.StringPtrOutput `pulumi:"customerManagedKey"`
 	// ARN of the data protection settings resource.
 	DataProtectionSettingsArn pulumi.StringOutput `pulumi:"dataProtectionSettingsArn"`
-	// The description of the data protection settings.
+	// Description of the data protection settings.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The display name of the data protection settings.
+	// Display name of the data protection settings.
 	//
 	// The following arguments are optional:
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
-	// The inline redaction configuration of the data protection settings. Detailed below.
+	// Inline redaction configuration of the data protection settings. Detailed below.
 	InlineRedactionConfiguration DataProtectionSettingsInlineRedactionConfigurationPtrOutput `pulumi:"inlineRedactionConfiguration"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -246,13 +246,13 @@ type dataProtectionSettingsState struct {
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
 	// ARN of the data protection settings resource.
 	DataProtectionSettingsArn *string `pulumi:"dataProtectionSettingsArn"`
-	// The description of the data protection settings.
+	// Description of the data protection settings.
 	Description *string `pulumi:"description"`
-	// The display name of the data protection settings.
+	// Display name of the data protection settings.
 	//
 	// The following arguments are optional:
 	DisplayName *string `pulumi:"displayName"`
-	// The inline redaction configuration of the data protection settings. Detailed below.
+	// Inline redaction configuration of the data protection settings. Detailed below.
 	InlineRedactionConfiguration *DataProtectionSettingsInlineRedactionConfiguration `pulumi:"inlineRedactionConfiguration"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -271,13 +271,13 @@ type DataProtectionSettingsState struct {
 	CustomerManagedKey pulumi.StringPtrInput
 	// ARN of the data protection settings resource.
 	DataProtectionSettingsArn pulumi.StringPtrInput
-	// The description of the data protection settings.
+	// Description of the data protection settings.
 	Description pulumi.StringPtrInput
-	// The display name of the data protection settings.
+	// Display name of the data protection settings.
 	//
 	// The following arguments are optional:
 	DisplayName pulumi.StringPtrInput
-	// The inline redaction configuration of the data protection settings. Detailed below.
+	// Inline redaction configuration of the data protection settings. Detailed below.
 	InlineRedactionConfiguration DataProtectionSettingsInlineRedactionConfigurationPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -302,13 +302,13 @@ type dataProtectionSettingsArgs struct {
 	AdditionalEncryptionContext map[string]string `pulumi:"additionalEncryptionContext"`
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
-	// The description of the data protection settings.
+	// Description of the data protection settings.
 	Description *string `pulumi:"description"`
-	// The display name of the data protection settings.
+	// Display name of the data protection settings.
 	//
 	// The following arguments are optional:
 	DisplayName string `pulumi:"displayName"`
-	// The inline redaction configuration of the data protection settings. Detailed below.
+	// Inline redaction configuration of the data protection settings. Detailed below.
 	InlineRedactionConfiguration *DataProtectionSettingsInlineRedactionConfiguration `pulumi:"inlineRedactionConfiguration"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -322,13 +322,13 @@ type DataProtectionSettingsArgs struct {
 	AdditionalEncryptionContext pulumi.StringMapInput
 	// ARN of the customer managed KMS key.
 	CustomerManagedKey pulumi.StringPtrInput
-	// The description of the data protection settings.
+	// Description of the data protection settings.
 	Description pulumi.StringPtrInput
-	// The display name of the data protection settings.
+	// Display name of the data protection settings.
 	//
 	// The following arguments are optional:
 	DisplayName pulumi.StringInput
-	// The inline redaction configuration of the data protection settings. Detailed below.
+	// Inline redaction configuration of the data protection settings. Detailed below.
 	InlineRedactionConfiguration DataProtectionSettingsInlineRedactionConfigurationPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -443,19 +443,19 @@ func (o DataProtectionSettingsOutput) DataProtectionSettingsArn() pulumi.StringO
 	return o.ApplyT(func(v *DataProtectionSettings) pulumi.StringOutput { return v.DataProtectionSettingsArn }).(pulumi.StringOutput)
 }
 
-// The description of the data protection settings.
+// Description of the data protection settings.
 func (o DataProtectionSettingsOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataProtectionSettings) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The display name of the data protection settings.
+// Display name of the data protection settings.
 //
 // The following arguments are optional:
 func (o DataProtectionSettingsOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataProtectionSettings) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// The inline redaction configuration of the data protection settings. Detailed below.
+// Inline redaction configuration of the data protection settings. Detailed below.
 func (o DataProtectionSettingsOutput) InlineRedactionConfiguration() DataProtectionSettingsInlineRedactionConfigurationPtrOutput {
 	return o.ApplyT(func(v *DataProtectionSettings) DataProtectionSettingsInlineRedactionConfigurationPtrOutput {
 		return v.InlineRedactionConfiguration

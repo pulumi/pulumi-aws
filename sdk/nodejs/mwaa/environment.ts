@@ -170,7 +170,7 @@ export class Environment extends pulumi.CustomResource {
      */
     declare public readonly airflowConfigurationOptions: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+     * Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
      */
     declare public readonly airflowVersion: pulumi.Output<string>;
     /**
@@ -426,7 +426,7 @@ export interface EnvironmentState {
      */
     airflowConfigurationOptions?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+     * Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
      */
     airflowVersion?: pulumi.Input<string | undefined>;
     /**
@@ -576,7 +576,7 @@ export interface EnvironmentArgs {
      */
     airflowConfigurationOptions?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+     * Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
      */
     airflowVersion?: pulumi.Input<string | undefined>;
     /**

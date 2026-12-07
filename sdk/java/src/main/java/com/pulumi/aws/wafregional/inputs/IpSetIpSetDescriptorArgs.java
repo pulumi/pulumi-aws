@@ -15,14 +15,14 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
     public static final IpSetIpSetDescriptorArgs Empty = new IpSetIpSetDescriptorArgs();
 
     /**
-     * The string like IPV4 or IPV6.
+     * Type of the IP address, either `IPV4` or `IPV6`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The string like IPV4 or IPV6.
+     * @return Type of the IP address, either `IPV4` or `IPV6`.
      * 
      */
     public Output<String> type() {
@@ -30,14 +30,14 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The CIDR notation.
+     * CIDR notation of the IP address range from which web requests originate.
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return The CIDR notation.
+     * @return CIDR notation of the IP address range from which web requests originate.
      * 
      */
     public Output<String> value() {
@@ -70,7 +70,7 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The string like IPV4 or IPV6.
+         * @param type Type of the IP address, either `IPV4` or `IPV6`.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The string like IPV4 or IPV6.
+         * @param type Type of the IP address, either `IPV4` or `IPV6`.
          * 
          * @return builder
          * 
@@ -91,7 +91,7 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param value The CIDR notation.
+         * @param value CIDR notation of the IP address range from which web requests originate.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class IpSetIpSetDescriptorArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param value The CIDR notation.
+         * @param value CIDR notation of the IP address range from which web requests originate.
          * 
          * @return builder
          * 

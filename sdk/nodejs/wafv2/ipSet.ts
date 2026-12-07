@@ -90,7 +90,7 @@ export class IpSet extends pulumi.CustomResource {
     }
 
     /**
-     * Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+     * Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
      */
     declare public readonly addresses: pulumi.Output<string[] | undefined>;
     /**
@@ -98,16 +98,19 @@ export class IpSet extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * A friendly description of the IP set.
+     * Friendly description of the IP set.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
      * Specify IPV4 or IPV6. Valid values are `IPV4` or `IPV6`.
      */
     declare public readonly ipAddressVersion: pulumi.Output<string>;
+    /**
+     * Token used for optimistic locking of the IP set.
+     */
     declare public /*out*/ readonly lockToken: pulumi.Output<string>;
     /**
-     * A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -119,15 +122,15 @@ export class IpSet extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
      */
     declare public readonly scope: pulumi.Output<string>;
     /**
-     * An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -185,7 +188,7 @@ export class IpSet extends pulumi.CustomResource {
  */
 export interface IpSetState {
     /**
-     * Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+     * Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
      */
     addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -193,16 +196,19 @@ export interface IpSetState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * A friendly description of the IP set.
+     * Friendly description of the IP set.
      */
     description?: pulumi.Input<string | undefined>;
     /**
      * Specify IPV4 or IPV6. Valid values are `IPV4` or `IPV6`.
      */
     ipAddressVersion?: pulumi.Input<string | undefined>;
+    /**
+     * Token used for optimistic locking of the IP set.
+     */
     lockToken?: pulumi.Input<string | undefined>;
     /**
-     * A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -214,15 +220,15 @@ export interface IpSetState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
      */
     scope?: pulumi.Input<string | undefined>;
     /**
-     * An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -232,11 +238,11 @@ export interface IpSetState {
  */
 export interface IpSetArgs {
     /**
-     * Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+     * Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
      */
     addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A friendly description of the IP set.
+     * Friendly description of the IP set.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -244,7 +250,7 @@ export interface IpSetArgs {
      */
     ipAddressVersion: pulumi.Input<string>;
     /**
-     * A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -256,11 +262,11 @@ export interface IpSetArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
      */
     scope: pulumi.Input<string>;
     /**
-     * An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

@@ -192,7 +192,7 @@ namespace Pulumi.Aws.AppStream
         /// </summary>
         public readonly string AppstreamAgentVersion;
         /// <summary>
-        /// ARN of the image.
+        /// ARN of the application.
         /// </summary>
         public readonly string Arn;
         /// <summary>

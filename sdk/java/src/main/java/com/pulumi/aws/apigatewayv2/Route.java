@@ -117,15 +117,6 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * ## Import
- * 
- * ### Identity Schema
- * 
- * #### Required
- * 
- * * `apiId` (String) API identifier.
- * * `id` (String) Route identifier.
- * 
  * #### Optional
  * 
  * * `accountId` (String) AWS Account where this resource is managed.
