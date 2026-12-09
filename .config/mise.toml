@@ -29,6 +29,11 @@ golangci-lint = "2.15.0" # See note about about overrides if you need to customi
 # after mise-action because hook failures only produce warnings.
 postinstall = "mise deps install"
 
+[deps.pulumi-yaml]
+# Tests and example conversion need YAML even without a YAML SDK.
+# Explicit Bash also works on Windows, where mise defaults to cmd.exe.
+run = 'bash "{{config_root}}/.config/install-pulumi-yaml.sh"'
+
 [deps.pulumi-java]
 # Let the selected CLI choose Java's version. With no sources or outputs this
 # also checks warm caches, without running before every mise exec or mise run.
