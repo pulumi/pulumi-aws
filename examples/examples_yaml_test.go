@@ -16,6 +16,8 @@ package examples
 
 import (
 	"bytes"
+	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"maps"
@@ -30,6 +32,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation"
 	"github.com/pulumi/providertest/optproviderupgrade"
 	"github.com/pulumi/providertest/pulumitest"
 	"github.com/pulumi/providertest/pulumitest/assertpreview"
@@ -1255,4 +1260,64 @@ func TestSecurityGroupPreviewWarning(t *testing.T) {
 
 	assert.NotContains(t, prev.StdOut, "warning: Failed to calculate preview for element")
 	assert.NotContains(t, prev.StdErr, "warning: Failed to calculate preview for element")
+}
+
+func TestAccCloudFormationStackDeleteFailsWithTerminationProtection(t *testing.T) {
+	skipIfShort(t)
+	t.Parallel()
+
+	ctx := context.Background()
+	region := getEnvRegion(t)
+	cwd := getCwd(t)
+	test := pulumitest.NewPulumiTest(t,
+		filepath.Join(cwd, "test-programs", "cloudformation-stack-termination-protection"),
+		opttest.SkipInstall(),
+		opttest.LocalProviderPath("aws", filepath.Join(cwd, "..", "bin")),
+	)
+	test.SetConfig(t, "aws:region", region)
+
+	up := test.Up(t)
+	stackID, ok := up.Outputs["stackId"].Value.(string)
+	require.Truef(t, ok, "stackId output is not a string: %#v", up.Outputs["stackId"].Value)
+
+	cfg, err := config.LoadDefaultConfig(ctx, config.WithRegion(region))
+	require.NoError(t, err)
+	conn := cloudformation.NewFromConfig(cfg)
+	setTerminationProtection := func(enabled bool) error {
+		_, err := conn.UpdateTerminationProtection(ctx, &cloudformation.UpdateTerminationProtectionInput{
+			EnableTerminationProtection: aws.Bool(enabled),
+			StackName:                   aws.String(stackID),
+		})
+		return err
+	}
+
+	require.NoError(t, setTerminationProtection(true))
+	// Registered after NewPulumiTest, so it runs before the automatic stack
+	// destroy and lets that destroy succeed if an assertion below fails. The
+	// explicit delete covers a regression where the failed destroy already
+	// dropped the stack from Pulumi state.
+	t.Cleanup(func() {
+		if err := setTerminationProtection(false); err != nil {
+			t.Logf("disabling termination protection on %s: %v", stackID, err)
+		}
+		_, _ = conn.DeleteStack(ctx, &cloudformation.DeleteStackInput{StackName: aws.String(stackID)})
+	})
+
+	_, err = test.DestroyErr(t)
+	require.ErrorContains(t, err, "TerminationProtection is enabled",
+		"destroying a termination-protected CloudFormation stack should fail")
+
+	state := test.ExportStack(t)
+	var deployment apitype.DeploymentV3
+	require.NoError(t, json.Unmarshal(state.Deployment, &deployment))
+	stacksInState := 0
+	for _, res := range deployment.Resources {
+		if res.Type == "aws:cloudformation/stack:Stack" {
+			stacksInState++
+		}
+	}
+	assert.Equalf(t, 1, stacksInState, "the CloudFormation stack should stay in Pulumi state after a failed delete")
+
+	require.NoError(t, setTerminationProtection(false))
+	test.Destroy(t)
 }
