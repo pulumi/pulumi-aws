@@ -53,7 +53,7 @@ jobs:
           - cloudformation
         include:
           - service: ec2
-            tests: 'TestAccEC2KeyPair_publicKey|TestAccVPCRoute_timeoutsOnlyChange'
+            tests: 'TestAccEC2KeyPair_publicKey|TestAccVPCRoute_timeoutsOnlyChange|TestAccVPCRoute_upgradeNoRefresh'
           - service: rds
             tests: TestAccRDSCluster_storageTypeUpdateNonAurora
           - service: cognitoidp

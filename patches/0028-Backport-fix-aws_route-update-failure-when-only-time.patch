@@ -6,27 +6,28 @@ Subject: [PATCH] Backport fix aws_route update failure when only timeouts
 
 
 diff --git a/internal/service/ec2/vpc_route.go b/internal/service/ec2/vpc_route.go
-index 8171af69f6c0..8dc467a32272 100644
+index 8171af69f6c0..d823645f5bad 100644
 --- a/internal/service/ec2/vpc_route.go
 +++ b/internal/service/ec2/vpc_route.go
-@@ -417,6 +417,12 @@ func resourceRouteFlatten(d *schema.ResourceData, route *awstypes.Route) diag.Di
+@@ -417,6 +417,13 @@ func resourceRouteFlatten(d *schema.ResourceData, route *awstypes.Route) diag.Di
  
  func resourceRouteUpdate(ctx context.Context, d *schema.ResourceData, meta any) diag.Diagnostics {
  	var diags diag.Diagnostics
 +
-+	// If no route target attributes changed, there is nothing to update via the API.
++	// If no route target attributes changed, skip ReplaceRoute and refresh state via Read
++	// so computed attributes (e.g. igw_firewall) are populated.
 +	if !d.HasChanges(routeValidTargets...) {
-+		return diags
++		return append(diags, resourceRouteRead(ctx, d, meta)...)
 +	}
 +
  	conn := meta.(*conns.AWSClient).EC2Client(ctx)
  
  	destinationAttributeKey, destination, err := routeDestinationAttribute(d)
 diff --git a/internal/service/ec2/vpc_route_test.go b/internal/service/ec2/vpc_route_test.go
-index e655f89b1c18..1f8513df5819 100644
+index e655f89b1c18..0f4760a8589c 100644
 --- a/internal/service/ec2/vpc_route_test.go
 +++ b/internal/service/ec2/vpc_route_test.go
-@@ -1532,6 +1532,37 @@ func TestAccVPCRoute_IPv6Update_target(t *testing.T) {
+@@ -1532,6 +1532,84 @@ func TestAccVPCRoute_IPv6Update_target(t *testing.T) {
  	})
  }
  
@@ -61,10 +62,57 @@ index e655f89b1c18..1f8513df5819 100644
 +	})
 +}
 +
++func TestAccVPCRoute_upgradeNoRefresh(t *testing.T) {
++	ctx := acctest.Context(t)
++	var route awstypes.Route
++	resourceName := "aws_route.test"
++	rName := acctest.RandomWithPrefix(t, acctest.ResourcePrefix)
++	destinationCidr := "10.3.0.0/16"
++
++	acctest.ParallelTest(ctx, t, resource.TestCase{
++		PreCheck:     func() { acctest.PreCheck(ctx, t) },
++		ErrorCheck:   acctest.ErrorCheck(t, names.EC2ServiceID),
++		CheckDestroy: testAccCheckRouteDestroy(ctx, t),
++		AdditionalCLIOptions: &resource.AdditionalCLIOptions{
++			Plan: resource.PlanOptions{
++				NoRefresh: true,
++			},
++		},
++		Steps: []resource.TestStep{
++			{
++				ExternalProviders: map[string]resource.ExternalProvider{
++					"aws": {
++						Source:            "hashicorp/aws",
++						VersionConstraint: "6.73.0",
++					},
++				},
++				Config: testAccVPCRouteConfig_ipv4InternetGateway(rName, destinationCidr),
++				Check:  testAccCheckRouteExists(ctx, t, resourceName, &route),
++			},
++			{
++				ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories,
++				Config:                   testAccVPCRouteConfig_ipv4InternetGateway(rName, destinationCidr),
++				ConfigPlanChecks: resource.ConfigPlanChecks{
++					PreApply: []plancheck.PlanCheck{
++						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionUpdate),
++					},
++					PostApplyPreRefresh: []plancheck.PlanCheck{
++						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionNoop),
++					},
++				},
++				Check: resource.ComposeAggregateTestCheckFunc(
++					testAccCheckRouteExists(ctx, t, resourceName, &route),
++					resource.TestCheckResourceAttr(resourceName, "igw_firewall.#", "0"),
++				),
++			},
++		},
++	})
++}
++
  func TestAccVPCRoute_ipv4ToVPCEndpoint(t *testing.T) {
  	ctx := acctest.Context(t)
  	if testing.Short() {
-@@ -2728,6 +2759,45 @@ resource "aws_route" "test" {
+@@ -2728,6 +2806,45 @@ resource "aws_route" "test" {
  `, rName, destinationCidr)
  }
  

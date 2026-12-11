@@ -37,11 +37,14 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/cloudformation"
 	"github.com/pulumi/providertest/optproviderupgrade"
 	"github.com/pulumi/providertest/pulumitest"
+	"github.com/pulumi/providertest/pulumitest/assertdiff"
 	"github.com/pulumi/providertest/pulumitest/assertpreview"
 	"github.com/pulumi/providertest/pulumitest/optnewstack"
 	"github.com/pulumi/providertest/pulumitest/opttest"
+	"github.com/pulumi/providertest/pulumitest/plandiff"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optpreview"
+	"github.com/pulumi/pulumi/sdk/v3/go/auto/optup"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/apitype"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -1320,4 +1323,38 @@ func TestAccCloudFormationStackDeleteFailsWithTerminationProtection(t *testing.T
 
 	require.NoError(t, setTerminationProtection(false))
 	test.Destroy(t)
+}
+
+// Regress aws.ec2.Route perpetual igwFirewalls diff after upgrading from pre-7.56.0
+// without --refresh, caused by patch 0028 skipping resourceRouteRead on no-target-change
+// updates. See pulumi/pulumi-aws#6817.
+func TestRegress6817(t *testing.T) {
+	test, _ := testProviderUpgrade(t, filepath.Join("test-programs", "regress-6817"),
+		&testProviderUpgradeOptions{
+			baselineVersion:        "7.55.0",
+			skipDefaultPreviewTest: true,
+			skipCache:              true,
+			region:                 "us-west-2",
+		},
+	)
+
+	// Confirm the 7.55.0 -> HEAD upgrade triggers the exact igwFirewalls diff on route.
+	test.Preview(t, optpreview.Diff())
+	assertdiff.HasNoReplacements(t, test.LastDiff())
+	assertdiff.HasExactPropertyDiffs(t, test.LastDiff(), "route", plandiff.Expect{
+		Adds: map[string]any{
+			"igwFirewalls": plandiff.Unknown(),
+		},
+	})
+
+	// Apply the one-time upgrade update in place; patch 0028 calls resourceRouteRead
+	// so igwFirewalls is populated in state.
+	test.Up(t, optup.Diff())
+	assertdiff.HasNoReplacements(t, test.LastDiff())
+	assertdiff.ResourceOp(t, test.LastDiff(), "route", apitype.OpUpdate)
+
+	// Follow-up preview must be completely clean (no perpetual igwFirewalls diff).
+	test.Preview(t, optpreview.Diff())
+	assertdiff.HasNoChanges(t, test.LastDiff())
+	assertdiff.PropertyUnchanged(t, test.LastDiff(), "route", "igwFirewalls")
 }
