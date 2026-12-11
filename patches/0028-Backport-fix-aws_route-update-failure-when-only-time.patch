@@ -6,17 +6,18 @@ Subject: [PATCH] Backport fix aws_route update failure when only timeouts
 
 
 diff --git a/internal/service/ec2/vpc_route.go b/internal/service/ec2/vpc_route.go
-index 8171af69f6c0..8dc467a32272 100644
+index 8171af69f6c0..d823645f5bad 100644
 --- a/internal/service/ec2/vpc_route.go
 +++ b/internal/service/ec2/vpc_route.go
-@@ -417,6 +417,12 @@ func resourceRouteFlatten(d *schema.ResourceData, route *awstypes.Route) diag.Di
+@@ -417,6 +417,13 @@ func resourceRouteFlatten(d *schema.ResourceData, route *awstypes.Route) diag.Di
  
  func resourceRouteUpdate(ctx context.Context, d *schema.ResourceData, meta any) diag.Diagnostics {
  	var diags diag.Diagnostics
 +
-+	// If no route target attributes changed, there is nothing to update via the API.
++	// If no route target attributes changed, skip ReplaceRoute and refresh state via Read
++	// so computed attributes (e.g. igw_firewall) are populated.
 +	if !d.HasChanges(routeValidTargets...) {
-+		return diags
++		return append(diags, resourceRouteRead(ctx, d, meta)...)
 +	}
 +
  	conn := meta.(*conns.AWSClient).EC2Client(ctx)
