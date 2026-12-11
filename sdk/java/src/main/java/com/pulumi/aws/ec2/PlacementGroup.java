@@ -46,7 +46,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var web = new PlacementGroup("web", PlacementGroupArgs.builder()
  *             .name("hunky-dory-pg")
- *             .strategy(com.pulumi.aws.ec2_PlacementStrategy.enums.PlacementStrategy.Cluster)
+ *             .strategy(com.pulumi.aws.ec2.enums.PlacementStrategy.Cluster)
  *             .build());
  * 
  *     }

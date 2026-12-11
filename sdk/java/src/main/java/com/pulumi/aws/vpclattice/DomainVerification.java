@@ -56,7 +56,7 @@ import javax.annotation.Nullable;
  *         var exampleRecord = new Record("exampleRecord", RecordArgs.builder()
  *             .zoneId(exampleAwsRoute53Zone.get("zoneId"))
  *             .name(example.txtRecordName())
- *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.TXT)
+ *             .type(com.pulumi.aws.route53.enums.RecordType.TXT)
  *             .ttl(300)
  *             .records(example.txtRecordValue())
  *             .build());

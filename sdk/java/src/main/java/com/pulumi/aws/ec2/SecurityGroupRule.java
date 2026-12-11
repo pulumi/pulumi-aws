@@ -58,7 +58,7 @@ import javax.annotation.Nullable;
  *             .type("ingress")
  *             .fromPort(0)
  *             .toPort(65535)
- *             .protocol(com.pulumi.aws.ec2_ProtocolType.enums.ProtocolType.TCP)
+ *             .protocol(com.pulumi.aws.ec2.enums.ProtocolType.TCP)
  *             .cidrBlocks(exampleAwsVpc.get("cidrBlock"))
  *             .ipv6CidrBlocks(exampleAwsVpc.get("ipv6CidrBlock"))
  *             .securityGroupId("sg-123456")
@@ -159,7 +159,7 @@ import javax.annotation.Nullable;
  *             .securityGroupId("sg-123456")
  *             .fromPort(443)
  *             .toPort(443)
- *             .protocol(com.pulumi.aws.ec2_ProtocolType.enums.ProtocolType.TCP)
+ *             .protocol(com.pulumi.aws.ec2.enums.ProtocolType.TCP)
  *             .prefixListIds(s3.id())
  *             .build());
  * 

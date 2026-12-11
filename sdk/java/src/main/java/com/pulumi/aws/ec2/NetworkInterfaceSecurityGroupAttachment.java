@@ -72,7 +72,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var instance = new Instance("instance", InstanceArgs.builder()
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
  *             .ami(ami.id())
  *             .tags(Map.of("type", "test-instance"))
  *             .build());

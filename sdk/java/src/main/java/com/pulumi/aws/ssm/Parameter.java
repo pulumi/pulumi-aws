@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var foo = new Parameter("foo", ParameterArgs.builder()
  *             .name("foo")
- *             .type(com.pulumi.aws.ssm_ParameterType.enums.ParameterType.String)
+ *             .type(com.pulumi.aws.ssm.enums.ParameterType.String)
  *             .value("bar")
  *             .build());
  * 
@@ -88,10 +88,10 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var default_ = new Instance("default", InstanceArgs.builder()
  *             .allocatedStorage(10)
- *             .storageType(com.pulumi.aws.rds_StorageType.enums.StorageType.GP2)
+ *             .storageType(com.pulumi.aws.rds.enums.StorageType.GP2)
  *             .engine("mysql")
  *             .engineVersion("5.7.16")
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
  *             .dbName("mydb")
  *             .username("foo")
  *             .password(databaseMasterPassword)
@@ -102,7 +102,7 @@ import javax.annotation.Nullable;
  *         var secret = new Parameter("secret", ParameterArgs.builder()
  *             .name("/production/database/password/master")
  *             .description("The parameter description")
- *             .type(com.pulumi.aws.ssm_ParameterType.enums.ParameterType.SecureString)
+ *             .type(com.pulumi.aws.ssm.enums.ParameterType.SecureString)
  *             .value(databaseMasterPassword)
  *             .tags(Map.of("environment", "production"))
  *             .build());

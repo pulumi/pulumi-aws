@@ -80,7 +80,7 @@ import javax.annotation.Nullable;
  *             .name("example")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d14)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.Python3d14)
  *             .memorySize(32768)
  *             .publish(true)
  *             .publishTo("LATEST_PUBLISHED")

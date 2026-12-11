@@ -60,7 +60,7 @@ import javax.annotation.Nullable;
  *             .name("data_processor")
  *             .role(lambdaRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.Python3d12)
  *             .build());
  * 
  *         // Invoke the function once during resource creation

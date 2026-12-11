@@ -91,7 +91,7 @@ import javax.annotation.Nullable;
  *             .name("Example")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build());
  * 
  *         var exampleIntegration = new Integration("exampleIntegration", IntegrationArgs.builder()

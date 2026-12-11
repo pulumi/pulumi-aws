@@ -109,7 +109,7 @@ import javax.annotation.Nullable;
  *                 .evaluateTargetHealth(false)
  *                 .build())
  *             .name(example.domainName())
- *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+ *             .type(com.pulumi.aws.route53.enums.RecordType.A)
  *             .zoneId(exampleAwsRoute53Zone.get("zoneId"))
  *             .build());
  * 
