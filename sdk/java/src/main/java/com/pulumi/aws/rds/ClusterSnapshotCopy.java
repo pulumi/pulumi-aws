@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *         var example = new Cluster("example", ClusterArgs.builder()
  *             .clusterIdentifier("aurora-cluster-demo")
  *             .databaseName("test")
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.AuroraMysql)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.AuroraMysql)
  *             .masterUsername("tfacctest")
  *             .masterPassword("avoid-plaintext-passwords")
  *             .skipFinalSnapshot(true)

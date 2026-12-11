@@ -798,7 +798,7 @@ public final class RdsFunctions {
      * 
      *         var auroraClusterInstance = new ClusterInstance("auroraClusterInstance", ClusterInstanceArgs.builder()
      *             .clusterIdentifier(aurora.id())
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T2_Small)
      *             .dbSubnetGroupName("my_db_subnet_group")
      *             .build());
      * 
@@ -863,7 +863,7 @@ public final class RdsFunctions {
      * 
      *         var auroraClusterInstance = new ClusterInstance("auroraClusterInstance", ClusterInstanceArgs.builder()
      *             .clusterIdentifier(aurora.id())
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T2_Small)
      *             .dbSubnetGroupName("my_db_subnet_group")
      *             .build());
      * 
@@ -928,7 +928,7 @@ public final class RdsFunctions {
      * 
      *         var auroraClusterInstance = new ClusterInstance("auroraClusterInstance", ClusterInstanceArgs.builder()
      *             .clusterIdentifier(aurora.id())
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T2_Small)
      *             .dbSubnetGroupName("my_db_subnet_group")
      *             .build());
      * 
@@ -993,7 +993,7 @@ public final class RdsFunctions {
      * 
      *         var auroraClusterInstance = new ClusterInstance("auroraClusterInstance", ClusterInstanceArgs.builder()
      *             .clusterIdentifier(aurora.id())
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T2_Small)
      *             .dbSubnetGroupName("my_db_subnet_group")
      *             .build());
      * 
@@ -1058,7 +1058,7 @@ public final class RdsFunctions {
      * 
      *         var auroraClusterInstance = new ClusterInstance("auroraClusterInstance", ClusterInstanceArgs.builder()
      *             .clusterIdentifier(aurora.id())
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T2_Small)
      *             .dbSubnetGroupName("my_db_subnet_group")
      *             .build());
      * 
@@ -1123,7 +1123,7 @@ public final class RdsFunctions {
      * 
      *         var auroraClusterInstance = new ClusterInstance("auroraClusterInstance", ClusterInstanceArgs.builder()
      *             .clusterIdentifier(aurora.id())
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T2_Small)
      *             .dbSubnetGroupName("my_db_subnet_group")
      *             .build());
      * 
@@ -1188,7 +1188,7 @@ public final class RdsFunctions {
      * 
      *         var auroraClusterInstance = new ClusterInstance("auroraClusterInstance", ClusterInstanceArgs.builder()
      *             .clusterIdentifier(aurora.id())
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T2_Small)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T2_Small)
      *             .dbSubnetGroupName("my_db_subnet_group")
      *             .build());
      * 
@@ -5010,7 +5010,7 @@ public final class RdsFunctions {
      *             .allocatedStorage(10)
      *             .engine("mysql")
      *             .engineVersion("5.6.17")
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydb")
      *             .username("foo")
      *             .password("bar")
@@ -5025,7 +5025,7 @@ public final class RdsFunctions {
      * 
      *         // Use the latest production snapshot to create a dev instance.
      *         var dev = new Instance("dev", InstanceArgs.builder()
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydbdev")
      *             .snapshotIdentifier(latestProdSnapshot.applyValue(_latestProdSnapshot -> _latestProdSnapshot.id()))
      *             .build(), CustomResourceOptions.builder()
@@ -5078,7 +5078,7 @@ public final class RdsFunctions {
      *             .allocatedStorage(10)
      *             .engine("mysql")
      *             .engineVersion("5.6.17")
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydb")
      *             .username("foo")
      *             .password("bar")
@@ -5093,7 +5093,7 @@ public final class RdsFunctions {
      * 
      *         // Use the latest production snapshot to create a dev instance.
      *         var dev = new Instance("dev", InstanceArgs.builder()
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydbdev")
      *             .snapshotIdentifier(latestProdSnapshot.applyValue(_latestProdSnapshot -> _latestProdSnapshot.id()))
      *             .build(), CustomResourceOptions.builder()
@@ -5146,7 +5146,7 @@ public final class RdsFunctions {
      *             .allocatedStorage(10)
      *             .engine("mysql")
      *             .engineVersion("5.6.17")
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydb")
      *             .username("foo")
      *             .password("bar")
@@ -5161,7 +5161,7 @@ public final class RdsFunctions {
      * 
      *         // Use the latest production snapshot to create a dev instance.
      *         var dev = new Instance("dev", InstanceArgs.builder()
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydbdev")
      *             .snapshotIdentifier(latestProdSnapshot.applyValue(_latestProdSnapshot -> _latestProdSnapshot.id()))
      *             .build(), CustomResourceOptions.builder()
@@ -5214,7 +5214,7 @@ public final class RdsFunctions {
      *             .allocatedStorage(10)
      *             .engine("mysql")
      *             .engineVersion("5.6.17")
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydb")
      *             .username("foo")
      *             .password("bar")
@@ -5229,7 +5229,7 @@ public final class RdsFunctions {
      * 
      *         // Use the latest production snapshot to create a dev instance.
      *         var dev = new Instance("dev", InstanceArgs.builder()
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydbdev")
      *             .snapshotIdentifier(latestProdSnapshot.applyValue(_latestProdSnapshot -> _latestProdSnapshot.id()))
      *             .build(), CustomResourceOptions.builder()
@@ -5282,7 +5282,7 @@ public final class RdsFunctions {
      *             .allocatedStorage(10)
      *             .engine("mysql")
      *             .engineVersion("5.6.17")
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydb")
      *             .username("foo")
      *             .password("bar")
@@ -5297,7 +5297,7 @@ public final class RdsFunctions {
      * 
      *         // Use the latest production snapshot to create a dev instance.
      *         var dev = new Instance("dev", InstanceArgs.builder()
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydbdev")
      *             .snapshotIdentifier(latestProdSnapshot.applyValue(_latestProdSnapshot -> _latestProdSnapshot.id()))
      *             .build(), CustomResourceOptions.builder()
@@ -5350,7 +5350,7 @@ public final class RdsFunctions {
      *             .allocatedStorage(10)
      *             .engine("mysql")
      *             .engineVersion("5.6.17")
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydb")
      *             .username("foo")
      *             .password("bar")
@@ -5365,7 +5365,7 @@ public final class RdsFunctions {
      * 
      *         // Use the latest production snapshot to create a dev instance.
      *         var dev = new Instance("dev", InstanceArgs.builder()
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydbdev")
      *             .snapshotIdentifier(latestProdSnapshot.applyValue(_latestProdSnapshot -> _latestProdSnapshot.id()))
      *             .build(), CustomResourceOptions.builder()
@@ -5418,7 +5418,7 @@ public final class RdsFunctions {
      *             .allocatedStorage(10)
      *             .engine("mysql")
      *             .engineVersion("5.6.17")
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydb")
      *             .username("foo")
      *             .password("bar")
@@ -5433,7 +5433,7 @@ public final class RdsFunctions {
      * 
      *         // Use the latest production snapshot to create a dev instance.
      *         var dev = new Instance("dev", InstanceArgs.builder()
-     *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+     *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
      *             .dbName("mydbdev")
      *             .snapshotIdentifier(latestProdSnapshot.applyValue(_latestProdSnapshot -> _latestProdSnapshot.id()))
      *             .build(), CustomResourceOptions.builder()

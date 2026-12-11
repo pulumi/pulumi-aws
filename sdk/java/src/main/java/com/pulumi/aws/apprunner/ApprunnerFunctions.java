@@ -57,7 +57,7 @@ public final class ApprunnerFunctions {
      *                 .build())
      *             .zoneId(primary.get("zoneId"))
      *             .name("example.com")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -111,7 +111,7 @@ public final class ApprunnerFunctions {
      *                 .build())
      *             .zoneId(primary.get("zoneId"))
      *             .name("example.com")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -165,7 +165,7 @@ public final class ApprunnerFunctions {
      *                 .build())
      *             .zoneId(primary.get("zoneId"))
      *             .name("example.com")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -219,7 +219,7 @@ public final class ApprunnerFunctions {
      *                 .build())
      *             .zoneId(primary.get("zoneId"))
      *             .name("example.com")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -273,7 +273,7 @@ public final class ApprunnerFunctions {
      *                 .build())
      *             .zoneId(primary.get("zoneId"))
      *             .name("example.com")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -327,7 +327,7 @@ public final class ApprunnerFunctions {
      *                 .build())
      *             .zoneId(primary.get("zoneId"))
      *             .name("example.com")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -381,7 +381,7 @@ public final class ApprunnerFunctions {
      *                 .build())
      *             .zoneId(primary.get("zoneId"))
      *             .name("example.com")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }

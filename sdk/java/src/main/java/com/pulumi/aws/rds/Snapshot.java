@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  *             .allocatedStorage(10)
  *             .engine("mysql")
  *             .engineVersion("5.6.21")
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T4G_Micro)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T4G_Micro)
  *             .dbName("baz")
  *             .password("barbarbarbar")
  *             .username("foo")

@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
  * 
  *         var example = new Instance("example", InstanceArgs.builder()
  *             .ami(ubuntu.id())
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T3_Micro)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T3_Micro)
  *             .tags(Map.of("Name", "HelloWorld"))
  *             .build());
  * 
@@ -118,7 +118,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var example = new Instance("example", InstanceArgs.builder()
  *             .ami("resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64")
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T3_Micro)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T3_Micro)
  *             .tags(Map.of("Name", "HelloWorld"))
  *             .build());
  * 
@@ -178,7 +178,7 @@ import javax.annotation.Nullable;
  *                 .marketType("spot")
  *                 .build())
  *             .ami(example.id())
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T4g_Nano)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T4g_Nano)
  *             .tags(Map.of("Name", "test-spot"))
  *             .build());
  * 
@@ -245,7 +245,7 @@ import javax.annotation.Nullable;
  *                 .cpuCredits("unlimited")
  *                 .build())
  *             .ami("ami-005e54dee72cc1d00")
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
  *             .build());
  * 
  *     }
@@ -312,7 +312,7 @@ import javax.annotation.Nullable;
  *                 .threadsPerCore(2)
  *                 .build())
  *             .ami(amzn_linux_2023_ami.id())
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.C6a_2XLarge)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.C6a_2XLarge)
  *             .subnetId(exampleSubnet.id())
  *             .tags(Map.of("Name", "tf-example"))
  *             .build());
@@ -352,7 +352,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var this_ = new Instance("this", InstanceArgs.builder()
  *             .ami("ami-0dcc1e21636832c5d")
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.M5_Large)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.M5_Large)
  *             .hostResourceGroupArn("arn:aws:resource-groups:us-west-2:123456789012:group/win-testhost")
  *             .tenancy("host")
  *             .build());

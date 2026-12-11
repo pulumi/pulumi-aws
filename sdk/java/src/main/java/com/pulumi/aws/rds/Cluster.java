@@ -67,7 +67,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var default_ = new Cluster("default", ClusterArgs.builder()
  *             .clusterIdentifier("aurora-cluster-demo")
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.AuroraMysql)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.AuroraMysql)
  *             .engineVersion("5.7.mysql_aurora.2.03.2")
  *             .availabilityZones(            
  *                 "us-west-2a",
@@ -153,7 +153,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var postgresql = new Cluster("postgresql", ClusterArgs.builder()
  *             .clusterIdentifier("aurora-cluster-demo")
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.AuroraPostgresql)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.AuroraPostgresql)
  *             .availabilityZones(            
  *                 "us-west-2a",
  *                 "us-west-2b",
@@ -204,7 +204,7 @@ import javax.annotation.Nullable;
  *                 "us-west-2a",
  *                 "us-west-2b",
  *                 "us-west-2c")
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.Mysql)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.Mysql)
  *             .dbClusterInstanceClass("db.r6gd.xlarge")
  *             .storageType("io1")
  *             .allocatedStorage(100)
@@ -259,8 +259,8 @@ import javax.annotation.Nullable;
  *                 .secondsUntilAutoPause(3600)
  *                 .build())
  *             .clusterIdentifier("example")
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.AuroraPostgresql)
- *             .engineMode(com.pulumi.aws.rds_EngineMode.enums.EngineMode.Provisioned)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.AuroraPostgresql)
+ *             .engineMode(com.pulumi.aws.rds.enums.EngineMode.Provisioned)
  *             .engineVersion("13.6")
  *             .databaseName("test")
  *             .masterUsername("test")
@@ -410,7 +410,7 @@ import javax.annotation.Nullable;
  *         var testClusterInstance = new ClusterInstance("testClusterInstance", ClusterInstanceArgs.builder()
  *             .clusterIdentifier(test.id())
  *             .identifier("example-1")
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R6G_Large)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R6G_Large)
  *             .engine(test.engine())
  *             .engineVersion(test.engineVersion())
  *             .build());
@@ -462,7 +462,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleCluster = new Cluster("exampleCluster", ClusterArgs.builder()
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.Aurora)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.Aurora)
  *             .engineVersion("5.6.mysql_aurora.1.22.4")
  *             .clusterIdentifier("example")
  *             .snapshotIdentifier(example.id())
@@ -518,7 +518,7 @@ import javax.annotation.Nullable;
  *                 .bucketPrefix("backups")
  *                 .ingestionRole("arn:aws:iam::1234567890:role/role-xtrabackup-rds-restore")
  *                 .build())
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.Aurora)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.Aurora)
  *             .build());
  * 
  *     }
@@ -598,7 +598,7 @@ import javax.annotation.Nullable;
  *                 .secondsUntilAutoPause(300)
  *                 .timeoutAction("ForceApplyCapacityChange")
  *                 .build())
- *             .engineMode(com.pulumi.aws.rds_EngineMode.enums.EngineMode.Serverless)
+ *             .engineMode(com.pulumi.aws.rds.enums.EngineMode.Serverless)
  *             .build());
  * 
  *     }

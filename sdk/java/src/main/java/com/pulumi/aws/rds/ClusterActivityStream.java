@@ -66,7 +66,7 @@ import javax.annotation.Nullable;
  *             .databaseName("mydb")
  *             .masterUsername("foo")
  *             .masterPassword("mustbeeightcharaters")
- *             .engine(com.pulumi.aws.rds_EngineType.enums.EngineType.AuroraPostgresql)
+ *             .engine(com.pulumi.aws.rds.enums.EngineType.AuroraPostgresql)
  *             .engineVersion("13.4")
  *             .build());
  * 
@@ -74,7 +74,7 @@ import javax.annotation.Nullable;
  *             .identifier("aurora-instance-demo")
  *             .clusterIdentifier(default_.clusterIdentifier())
  *             .engine(default_.engine())
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R6G_Large)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R6G_Large)
  *             .build());
  * 
  *         var defaultKey = new Key("defaultKey", KeyArgs.builder()

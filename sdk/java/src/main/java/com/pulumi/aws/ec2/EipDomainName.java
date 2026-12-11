@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *         var exampleRecord = new Record("exampleRecord", RecordArgs.builder()
  *             .zoneId(main.get("zoneId"))
  *             .name("reverse")
- *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+ *             .type(com.pulumi.aws.route53.enums.RecordType.A)
  *             .records(example.publicIp())
  *             .build());
  * 

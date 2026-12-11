@@ -590,7 +590,7 @@ public final class S3Functions {
      *                 .build())
      *             .zoneId(testZone.id())
      *             .name("bucket")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -697,7 +697,7 @@ public final class S3Functions {
      *                 .build())
      *             .zoneId(testZone.id())
      *             .name("bucket")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -804,7 +804,7 @@ public final class S3Functions {
      *                 .build())
      *             .zoneId(testZone.id())
      *             .name("bucket")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -911,7 +911,7 @@ public final class S3Functions {
      *                 .build())
      *             .zoneId(testZone.id())
      *             .name("bucket")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -1018,7 +1018,7 @@ public final class S3Functions {
      *                 .build())
      *             .zoneId(testZone.id())
      *             .name("bucket")
-     *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+     *             .type(com.pulumi.aws.route53.enums.RecordType.A)
      *             .build());
      * 
      *     }
@@ -1859,7 +1859,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -1978,7 +1978,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -2097,7 +2097,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -2216,7 +2216,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -2335,7 +2335,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -5108,7 +5108,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -5226,7 +5226,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -5344,7 +5344,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -5462,7 +5462,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());
@@ -5580,7 +5580,7 @@ public final class S3Functions {
      *             .build());
      * 
      *         var example = new Instance("example", InstanceArgs.builder()
-     *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+     *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
      *             .ami("ami-2757f631")
      *             .userData(bootstrapScript.body())
      *             .build());

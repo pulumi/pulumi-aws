@@ -130,7 +130,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         var test = new PlacementGroup("test", PlacementGroupArgs.builder()
  *             .name("test")
- *             .strategy(com.pulumi.aws.ec2_PlacementStrategy.enums.PlacementStrategy.Cluster)
+ *             .strategy(com.pulumi.aws.ec2.enums.PlacementStrategy.Cluster)
  *             .build());
  * 
  *         var bar = new Group("bar", GroupArgs.builder()

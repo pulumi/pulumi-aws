@@ -61,7 +61,7 @@ import javax.annotation.Nullable;
  *             .engineVersion("19.0.0.0.ru-2026-07.rur-2026-07.r1")
  *             .finalSnapshotIdentifier("example-final")
  *             .identifier("example")
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T3_Small)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T3_Small)
  *             .licenseModel("bring-your-own-license")
  *             .multiTenant(true)
  *             .passwordWo(masterPassword)

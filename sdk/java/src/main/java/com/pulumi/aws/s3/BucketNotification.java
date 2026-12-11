@@ -236,7 +236,7 @@ import javax.annotation.Nullable;
  *             .name("example_lambda_name")
  *             .role(iamForLambda.arn())
  *             .handler("exports.example")
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build());
  * 
  *         var bucket = new Bucket("bucket", BucketArgs.builder()
@@ -328,7 +328,7 @@ import javax.annotation.Nullable;
  *             .name("example_lambda_name1")
  *             .role(iamForLambda.arn())
  *             .handler("exports.example")
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build());
  * 
  *         var bucket = new Bucket("bucket", BucketArgs.builder()
