@@ -50,6 +50,7 @@ jobs:
           - ec2
           - cognitoidp
           - rds
+          - cloudformation
         include:
           - service: ec2
             tests: 'TestAccEC2KeyPair_publicKey|TestAccVPCRoute_timeoutsOnlyChange'
@@ -57,6 +58,8 @@ jobs:
             tests: TestAccRDSCluster_storageTypeUpdateNonAurora
           - service: cognitoidp
             tests: 'TestAccCognitoIDPIdentityProvider_(defaultProviderDetails|samlDefaultProviderDetails)'
+          - service: cloudformation
+            tests: TestAccCloudFormationStack_deleteFailsWithTerminationProtection
           # TODO[pulumi/pulumi-aws#5388] route53resolver tests flaky
           # - service: route53resolver
           #   tests: TestAccRoute53Resolver
