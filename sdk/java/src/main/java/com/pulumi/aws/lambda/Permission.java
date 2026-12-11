@@ -73,7 +73,7 @@ import javax.annotation.Nullable;
  *             .name("lambda_function_name")
  *             .role(iamForLambda.arn())
  *             .handler("exports.handler")
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.NodeJS24dX)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build());
  * 
  *         var testAlias = new Alias("testAlias", AliasArgs.builder()
@@ -156,7 +156,7 @@ import javax.annotation.Nullable;
  *             .name("lambda_called_from_sns")
  *             .role(defaultRole.arn())
  *             .handler("exports.handler")
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.Python3d12)
  *             .build());
  * 
  *         var withSns = new Permission("withSns", PermissionArgs.builder()
@@ -285,7 +285,7 @@ import javax.annotation.Nullable;
  *             .name("lambda_called_from_cloudwatch_logs")
  *             .handler("exports.handler")
  *             .role(defaultRole.arn())
- *             .runtime(com.pulumi.aws.lambda_Runtime.enums.Runtime.Python3d12)
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.Python3d12)
  *             .build());
  * 
  *         var logging = new Permission("logging", PermissionArgs.builder()

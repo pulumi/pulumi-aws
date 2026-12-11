@@ -52,7 +52,7 @@ import javax.annotation.Nullable;
  *         var web = new Instance("web", InstanceArgs.builder()
  *             .ami("ami-21f78e11")
  *             .availabilityZone("us-west-2a")
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T2_Micro)
  *             .tags(Map.of("Name", "HelloWorld"))
  *             .build());
  * 

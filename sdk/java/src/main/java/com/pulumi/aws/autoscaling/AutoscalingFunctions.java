@@ -64,10 +64,10 @@ public final class AutoscalingFunctions {
      *         var slackNotifications = new Notification("slackNotifications", NotificationArgs.builder()
      *             .groupNames(groups.names())
      *             .notifications(            
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunch,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminate,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunchError,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminateError)
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunch,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminate,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunchError,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminateError)
      *             .topicArn("TOPIC ARN")
      *             .build());
      * 
@@ -126,10 +126,10 @@ public final class AutoscalingFunctions {
      *         var slackNotifications = new Notification("slackNotifications", NotificationArgs.builder()
      *             .groupNames(groups.names())
      *             .notifications(            
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunch,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminate,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunchError,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminateError)
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunch,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminate,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunchError,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminateError)
      *             .topicArn("TOPIC ARN")
      *             .build());
      * 
@@ -188,10 +188,10 @@ public final class AutoscalingFunctions {
      *         var slackNotifications = new Notification("slackNotifications", NotificationArgs.builder()
      *             .groupNames(groups.names())
      *             .notifications(            
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunch,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminate,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunchError,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminateError)
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunch,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminate,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunchError,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminateError)
      *             .topicArn("TOPIC ARN")
      *             .build());
      * 
@@ -250,10 +250,10 @@ public final class AutoscalingFunctions {
      *         var slackNotifications = new Notification("slackNotifications", NotificationArgs.builder()
      *             .groupNames(groups.names())
      *             .notifications(            
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunch,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminate,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunchError,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminateError)
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunch,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminate,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunchError,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminateError)
      *             .topicArn("TOPIC ARN")
      *             .build());
      * 
@@ -312,10 +312,10 @@ public final class AutoscalingFunctions {
      *         var slackNotifications = new Notification("slackNotifications", NotificationArgs.builder()
      *             .groupNames(groups.names())
      *             .notifications(            
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunch,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminate,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunchError,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminateError)
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunch,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminate,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunchError,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminateError)
      *             .topicArn("TOPIC ARN")
      *             .build());
      * 
@@ -374,10 +374,10 @@ public final class AutoscalingFunctions {
      *         var slackNotifications = new Notification("slackNotifications", NotificationArgs.builder()
      *             .groupNames(groups.names())
      *             .notifications(            
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunch,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminate,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunchError,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminateError)
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunch,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminate,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunchError,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminateError)
      *             .topicArn("TOPIC ARN")
      *             .build());
      * 
@@ -436,10 +436,10 @@ public final class AutoscalingFunctions {
      *         var slackNotifications = new Notification("slackNotifications", NotificationArgs.builder()
      *             .groupNames(groups.names())
      *             .notifications(            
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunch,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminate,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceLaunchError,
-     *                 com.pulumi.aws.autoscaling_NotificationType.enums.NotificationType.InstanceTerminateError)
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunch,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminate,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceLaunchError,
+     *                 com.pulumi.aws.autoscaling.enums.NotificationType.InstanceTerminateError)
      *             .topicArn("TOPIC ARN")
      *             .build());
      * 

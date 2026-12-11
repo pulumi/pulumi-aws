@@ -65,7 +65,7 @@ import javax.annotation.Nullable;
  * 
  *         var test = new Instance("test", InstanceArgs.builder()
  *             .ami(ubuntu.id())
- *             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T3_Micro)
+ *             .instanceType(com.pulumi.aws.ec2.enums.InstanceType.T3_Micro)
  *             .tags(Map.of("Name", "HelloWorld"))
  *             .build());
  * 

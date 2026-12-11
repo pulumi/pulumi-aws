@@ -112,7 +112,7 @@ import javax.annotation.Nullable;
  *                 .zoneId(main.cloudfrontDistributionZoneId())
  *                 .build())
  *             .name(main.domain())
- *             .type(com.pulumi.aws.route53_RecordType.enums.RecordType.A)
+ *             .type(com.pulumi.aws.route53.enums.RecordType.A)
  *             .zoneId(example.zoneId())
  *             .build());
  * 

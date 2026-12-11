@@ -123,7 +123,7 @@ import javax.annotation.Nullable;
  *             .identifier("mydb")
  *             .engine("postgres")
  *             .engineVersion("13.4")
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.T3_Micro)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T3_Micro)
  *             .dbName("mydb")
  *             .username("masterusername")
  *             .password("mustbeeightcharacters")

@@ -79,7 +79,7 @@ import javax.annotation.Nullable;
  *             new ClusterInstance("clusterInstances-" + i, ClusterInstanceArgs.builder()
  *                 .identifier(String.format("aurora-cluster-demo-%s", range.value()))
  *                 .clusterIdentifier(default_.id())
- *                 .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R4_Large)
+ *                 .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R4_Large)
  *                 .engine(default_.engine())
  *                 .engineVersion(default_.engineVersion())
  *                 .build());

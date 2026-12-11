@@ -77,7 +77,7 @@ import javax.annotation.Nullable;
  *             .engineVersion(example.engineVersion())
  *             .identifier("test-primary-cluster-instance")
  *             .clusterIdentifier(primary.id())
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R4_Large)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R4_Large)
  *             .dbSubnetGroupName("default")
  *             .build());
  * 
@@ -97,7 +97,7 @@ import javax.annotation.Nullable;
  *             .engineVersion(example.engineVersion())
  *             .identifier("test-secondary-cluster-instance")
  *             .clusterIdentifier(secondary.id())
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R4_Large)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R4_Large)
  *             .dbSubnetGroupName("default")
  *             .build());
  * 
@@ -158,7 +158,7 @@ import javax.annotation.Nullable;
  *             .engineVersion(example.engineVersion())
  *             .identifier("test-primary-cluster-instance")
  *             .clusterIdentifier(primary.id())
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R4_Large)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R4_Large)
  *             .dbSubnetGroupName("default")
  *             .build());
  * 
@@ -179,7 +179,7 @@ import javax.annotation.Nullable;
  *             .engineVersion(example.engineVersion())
  *             .identifier("test-secondary-cluster-instance")
  *             .clusterIdentifier(secondary.id())
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R4_Large)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R4_Large)
  *             .dbSubnetGroupName("default")
  *             .build());
  * 
@@ -288,7 +288,7 @@ import javax.annotation.Nullable;
  *             .engine(primary.engine())
  *             .engineVersion(primary.engineVersion())
  *             .identifier("donetsklviv")
- *             .instanceClass(com.pulumi.aws.rds_InstanceType.enums.InstanceType.R4_Large)
+ *             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.R4_Large)
  *             .build());
  * 
  *     }
