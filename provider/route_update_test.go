@@ -76,9 +76,17 @@ func TestRouteNoTargetChangeUpdatePopulatesIgwFirewalls(t *testing.T) {
 	var ec2Actions []string
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		body, err := io.ReadAll(r.Body)
-		require.NoError(t, err)
+		if err != nil {
+			t.Errorf("reading request body: %v", err)
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		vals, err := url.ParseQuery(string(body))
-		require.NoError(t, err)
+		if err != nil {
+			t.Errorf("parsing request body: %v", err)
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		action := vals.Get("Action")
 
 		switch action {
@@ -159,7 +167,9 @@ func TestRouteNoTargetChangeUpdatePopulatesIgwFirewalls(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, []string{"DescribeRouteTables"}, ec2Actions)
 	require.Contains(t, updateResp.GetProperties().GetFields(), "igwFirewalls")
-	assert.Empty(t, updateResp.GetProperties().GetFields()["igwFirewalls"].GetListValue().GetValues())
+	igwFirewalls := updateResp.GetProperties().GetFields()["igwFirewalls"].GetListValue()
+	require.NotNil(t, igwFirewalls, "igwFirewalls should be a list, not null")
+	assert.Empty(t, igwFirewalls.GetValues())
 
 	// Step 3: Subsequent Diff must settle to DIFF_NONE (no perpetual loop).
 	diff2, err := prov.Diff(ctx, &pulumirpc.DiffRequest{
