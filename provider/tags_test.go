@@ -269,7 +269,9 @@ func TestComputedOnlyTagsAllSkipsApplyTags(t *testing.T) {
 			OldInputs: initialCheck.Inputs,
 			Olds: mustStruct(t, map[string]any{
 				"id":                             "grg-example",
+				"globalNodeGroups":               []any{},
 				"globalReplicationGroupIdSuffix": "example",
+				"numNodeGroups":                  1,
 				"primaryReplicationGroupId":      "primary-rg",
 				"region":                         "us-east-1",
 				"tagsAll":                        map[string]any{"env": "dev"},
@@ -279,10 +281,8 @@ func TestComputedOnlyTagsAllSkipsApplyTags(t *testing.T) {
 		require.NoError(t, err)
 		assert.Equal(t, pulumirpc.DiffResponse_DIFF_SOME, diffResp.Changes)
 		assert.Empty(t, diffResp.Replaces)
-		assert.Contains(t, diffResp.Diffs, "tagsAll")
-		for k := range diffResp.DetailedDiff {
-			assert.NotEqual(t, "tagsAll", k, "output-only tagsAll should be filtered from DetailedDiff")
-			assert.NotContains(t, k, "tagsAll.", "output-only tagsAll child %q should be filtered from DetailedDiff", k)
-		}
+		assert.Equal(t, []string{"tagsAll"}, diffResp.Diffs)
+		assert.True(t, diffResp.HasDetailedDiff)
+		assert.Empty(t, diffResp.DetailedDiff, "output-only tagsAll should be filtered from DetailedDiff")
 	})
 }

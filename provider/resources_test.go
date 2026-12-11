@@ -283,20 +283,19 @@ func TestTagsPreCheckCallbackAppliesOnlyToSDKV2Resources(t *testing.T) {
 	assert.Equal(t, "from-resource", tagsAll.ObjectValue()["explicit"].StringValue(), "%q", sdkv2Key)
 	assert.Equal(t, "from-resource", tagsAll.ObjectValue()["shared"].StringValue(), "%q", sdkv2Key)
 
-	pfKey := findProviderResource(t, p, "PF resource with tags", func(key string) bool {
-		if _, isSDKV2 := upstreamProvider.SDKV2Provider.ResourcesMap[key]; isSDKV2 {
-			return false
-		}
-		res := p.P.ResourcesMap().Get(key)
-		if res == nil {
-			return false
-		}
-		_, hasTags := res.Schema().GetOk("tags")
-		_, hasTagsAll := res.Schema().GetOk("tags_all")
-		return hasTags && hasTagsAll
-	})
+	const pfKey = "aws_appconfig_environment"
+	_, pfIsSDKV2 := upstreamProvider.SDKV2Provider.ResourcesMap[pfKey]
+	assert.False(t, pfIsSDKV2, "%q should be a Plugin Framework resource", pfKey)
+	pfSchemaRes := p.P.ResourcesMap().Get(pfKey)
+	assert.NotNil(t, pfSchemaRes, "%q", pfKey)
+	if pfSchemaRes != nil {
+		_, hasTags := pfSchemaRes.Schema().GetOk("tags")
+		_, hasTagsAll := pfSchemaRes.Schema().GetOk("tags_all")
+		assert.True(t, hasTags && hasTagsAll, "%q should have tags and tags_all", pfKey)
+	}
 	assert.False(t, awsResourceMetadatas[pfKey].HasTagsAndTagsAll, "%q", pfKey)
 	pfRes := p.Resources[pfKey]
+	assert.NotNil(t, pfRes, "%q", pfKey)
 	if fields := pfRes.GetFields(); fields != nil {
 		if tagsAllField := fields["tags_all"]; tagsAllField != nil && tagsAllField.MarkAsComputedOnly != nil {
 			assert.False(t, *tagsAllField.MarkAsComputedOnly, "%q", pfKey)
