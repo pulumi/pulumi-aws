@@ -87,7 +87,7 @@ public class App {
 
     private static void stack(Context ctx) {
         final var bucket = new Bucket("my-bucket");
-        ctx.export("bucketName", bucket.name());
+        ctx.export("bucketName", bucket.bucket());
   }
 }
 ```
@@ -101,7 +101,7 @@ resources:
   mybucket:
     type: aws:s3:Bucket
 outputs:
-  bucketName: ${mybucket.name}
+  bucketName: ${mybucket.bucket}
 ```
 
 {{% /choosable %}}
