@@ -334,7 +334,7 @@ class ContainerAssociationTimeoutsArgs:
 class FirewallAvailabilityZoneMappingArgsDict(TypedDict):
     availability_zone_id: pulumi.Input[_builtins.str]
     """
-    The ID of the Availability Zone where the firewall endpoint is located..
+    ID of the Availability Zone where the firewall endpoint is located.
     """
 
 @pulumi.input_type
@@ -342,7 +342,7 @@ class FirewallAvailabilityZoneMappingArgs:
     def __init__(__self__, *,
                  availability_zone_id: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] availability_zone_id: The ID of the Availability Zone where the firewall endpoint is located..
+        :param pulumi.Input[_builtins.str] availability_zone_id: ID of the Availability Zone where the firewall endpoint is located.
         """
         pulumi.set(__self__, "availability_zone_id", availability_zone_id)
 
@@ -350,7 +350,7 @@ class FirewallAvailabilityZoneMappingArgs:
     @pulumi.getter(name="availabilityZoneId")
     def availability_zone_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the Availability Zone where the firewall endpoint is located..
+        ID of the Availability Zone where the firewall endpoint is located.
         """
         return pulumi.get(self, "availability_zone_id")
 
@@ -362,11 +362,11 @@ class FirewallAvailabilityZoneMappingArgs:
 class FirewallEncryptionConfigurationArgsDict(TypedDict):
     type: pulumi.Input[_builtins.str]
     """
-    The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+    Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
     """
     key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+    ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
     """
 
 @pulumi.input_type
@@ -375,8 +375,8 @@ class FirewallEncryptionConfigurationArgs:
                  type: pulumi.Input[_builtins.str],
                  key_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
-        :param pulumi.Input[_builtins.str] key_id: The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+        :param pulumi.Input[_builtins.str] type: Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+        :param pulumi.Input[_builtins.str] key_id: ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
         """
         pulumi.set(__self__, "type", type)
         if key_id is not None:
@@ -386,7 +386,7 @@ class FirewallEncryptionConfigurationArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+        Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
         """
         return pulumi.get(self, "type")
 
@@ -398,7 +398,7 @@ class FirewallEncryptionConfigurationArgs:
     @pulumi.getter(name="keyId")
     def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+        ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
         """
         return pulumi.get(self, "key_id")
 
@@ -463,7 +463,7 @@ class FirewallFirewallStatusSyncStateArgsDict(TypedDict):
     """
     availability_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Availability Zone where the subnet is configured.
+    Availability Zone where the subnet is configured.
     """
 
 @pulumi.input_type
@@ -473,7 +473,7 @@ class FirewallFirewallStatusSyncStateArgs:
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['FirewallFirewallStatusSyncStateAttachmentArgs']]] attachments: Nested list describing the attachment status of the firewall's association with a single VPC subnet.
-        :param pulumi.Input[_builtins.str] availability_zone: The Availability Zone where the subnet is configured.
+        :param pulumi.Input[_builtins.str] availability_zone: Availability Zone where the subnet is configured.
         """
         if attachments is not None:
             pulumi.set(__self__, "attachments", attachments)
@@ -496,7 +496,7 @@ class FirewallFirewallStatusSyncStateArgs:
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Availability Zone where the subnet is configured.
+        Availability Zone where the subnet is configured.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -508,11 +508,11 @@ class FirewallFirewallStatusSyncStateArgs:
 class FirewallFirewallStatusSyncStateAttachmentArgsDict(TypedDict):
     endpoint_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+    Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
     """
     subnet_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The unique identifier of the subnet that you've specified to be used for a firewall endpoint.
+    Unique identifier of the subnet that you've specified to be used for a firewall endpoint.
     """
 
 @pulumi.input_type
@@ -521,8 +521,8 @@ class FirewallFirewallStatusSyncStateAttachmentArgs:
                  endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] endpoint_id: The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
-        :param pulumi.Input[_builtins.str] subnet_id: The unique identifier of the subnet that you've specified to be used for a firewall endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_id: Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+        :param pulumi.Input[_builtins.str] subnet_id: Unique identifier of the subnet that you've specified to be used for a firewall endpoint.
         """
         if endpoint_id is not None:
             pulumi.set(__self__, "endpoint_id", endpoint_id)
@@ -533,7 +533,7 @@ class FirewallFirewallStatusSyncStateAttachmentArgs:
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+        Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -545,7 +545,7 @@ class FirewallFirewallStatusSyncStateAttachmentArgs:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the subnet that you've specified to be used for a firewall endpoint.
+        Unique identifier of the subnet that you've specified to be used for a firewall endpoint.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -557,7 +557,7 @@ class FirewallFirewallStatusSyncStateAttachmentArgs:
 class FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgsDict(TypedDict):
     attachment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The unique identifier of the transit gateway attachment.
+    Unique identifier of the transit gateway attachment.
     """
 
 @pulumi.input_type
@@ -565,7 +565,7 @@ class FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs:
     def __init__(__self__, *,
                  attachment_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] attachment_id: The unique identifier of the transit gateway attachment.
+        :param pulumi.Input[_builtins.str] attachment_id: Unique identifier of the transit gateway attachment.
         """
         if attachment_id is not None:
             pulumi.set(__self__, "attachment_id", attachment_id)
@@ -574,7 +574,7 @@ class FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs:
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the transit gateway attachment.
+        Unique identifier of the transit gateway attachment.
         """
         return pulumi.get(self, "attachment_id")
 
@@ -586,11 +586,11 @@ class FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs:
 class FirewallPolicyEncryptionConfigurationArgsDict(TypedDict):
     type: pulumi.Input[_builtins.str]
     """
-    The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+    Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
     """
     key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+    ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
     """
 
 @pulumi.input_type
@@ -599,8 +599,8 @@ class FirewallPolicyEncryptionConfigurationArgs:
                  type: pulumi.Input[_builtins.str],
                  key_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
-        :param pulumi.Input[_builtins.str] key_id: The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+        :param pulumi.Input[_builtins.str] type: Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+        :param pulumi.Input[_builtins.str] key_id: ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
         """
         pulumi.set(__self__, "type", type)
         if key_id is not None:
@@ -610,7 +610,7 @@ class FirewallPolicyEncryptionConfigurationArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+        Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
         """
         return pulumi.get(self, "type")
 
@@ -622,7 +622,7 @@ class FirewallPolicyEncryptionConfigurationArgs:
     @pulumi.getter(name="keyId")
     def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+        ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
         """
         return pulumi.get(self, "key_id")
 
@@ -634,13 +634,11 @@ class FirewallPolicyEncryptionConfigurationArgs:
 class FirewallPolicyFirewallPolicyArgsDict(TypedDict):
     stateless_default_actions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-    In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+    Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
     """
     stateless_fragment_default_actions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-    In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+    Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
     """
     enable_tls_session_holding: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -648,11 +646,11 @@ class FirewallPolicyFirewallPolicyArgsDict(TypedDict):
     """
     policy_variables: NotRequired[pulumi.Input[Optional['FirewallPolicyFirewallPolicyPolicyVariablesArgsDict']]]
     """
-    . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+    Variables that you can use to override default Suricata settings in your firewall policy. See `rule_variables` Block for details.
     """
     route53_resolved_ip_validation: NotRequired[pulumi.Input[Optional['FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgsDict']]]
     """
-    Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+    Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53_resolved_ip_validation` Block below for details.
     """
     stateful_default_actions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -660,23 +658,23 @@ class FirewallPolicyFirewallPolicyArgsDict(TypedDict):
     """
     stateful_engine_options: NotRequired[pulumi.Input[Optional['FirewallPolicyFirewallPolicyStatefulEngineOptionsArgsDict']]]
     """
-    A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+    Configuration block that defines options on how the policy handles stateful rules. See `stateful_engine_options` Block below for details.
     """
     stateful_rule_group_references: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgsDict']]]]]
     """
-    Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+    Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `stateful_rule_group_reference` Block below for details.
     """
     stateless_custom_actions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionArgsDict']]]]]
     """
-    Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `stateless_default_actions`. See Stateless Custom Action below for details.
+    Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `stateless_default_actions`. See `stateless_custom_action` Block below for details.
     """
     stateless_rule_group_references: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgsDict']]]]]
     """
-    Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+    Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `stateless_rule_group_reference` Block below for details.
     """
     tls_inspection_configuration_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+    ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
     """
 
 @pulumi.input_type
@@ -694,19 +692,17 @@ class FirewallPolicyFirewallPolicyArgs:
                  stateless_rule_group_references: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs']]]] = None,
                  tls_inspection_configuration_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stateless_default_actions: Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-               In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stateless_fragment_default_actions: Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-               In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stateless_default_actions: Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stateless_fragment_default_actions: Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
         :param pulumi.Input[_builtins.bool] enable_tls_session_holding: Boolean indicating whether to prevent TCP and TLS packets from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules. If `true`, `tls_inspection_configuration_arn` is required. Default value: `false`.
-        :param pulumi.Input['FirewallPolicyFirewallPolicyPolicyVariablesArgs'] policy_variables: . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
-        :param pulumi.Input['FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs'] route53_resolved_ip_validation: Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyPolicyVariablesArgs'] policy_variables: Variables that you can use to override default Suricata settings in your firewall policy. See `rule_variables` Block for details.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs'] route53_resolved_ip_validation: Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53_resolved_ip_validation` Block below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stateful_default_actions: Set of actions to take on a packet if it does not match any stateful rules in the policy. This can only be specified if the policy has a `stateful_engine_options` block with a `rule_order` value of `STRICT_ORDER`. Value values: `aws:drop_strict`, `aws:drop_established`, `aws:drop_established_app_layer`, `aws:alert_strict`, ` aws:alert_established,  `aws:alert_established_app_layer`. For more information, see [Strict evaluation order](https://docs.aws.amazon.com/network-firewall/latest/developerguide/suricata-rule-evaluation-order.html#suricata-strict-rule-evaluation-order.html) in the AWS Network Firewall Developer Guide.
-        :param pulumi.Input['FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs'] stateful_engine_options: A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs']]] stateful_rule_group_references: Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionArgs']]] stateless_custom_actions: Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `stateless_default_actions`. See Stateless Custom Action below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs']]] stateless_rule_group_references: Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
-        :param pulumi.Input[_builtins.str] tls_inspection_configuration_arn: The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs'] stateful_engine_options: Configuration block that defines options on how the policy handles stateful rules. See `stateful_engine_options` Block below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs']]] stateful_rule_group_references: Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `stateful_rule_group_reference` Block below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionArgs']]] stateless_custom_actions: Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `stateless_default_actions`. See `stateless_custom_action` Block below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs']]] stateless_rule_group_references: Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `stateless_rule_group_reference` Block below for details.
+        :param pulumi.Input[_builtins.str] tls_inspection_configuration_arn: ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
         """
         pulumi.set(__self__, "stateless_default_actions", stateless_default_actions)
         pulumi.set(__self__, "stateless_fragment_default_actions", stateless_fragment_default_actions)
@@ -733,8 +729,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="statelessDefaultActions")
     def stateless_default_actions(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-        In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
         """
         return pulumi.get(self, "stateless_default_actions")
 
@@ -746,8 +741,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="statelessFragmentDefaultActions")
     def stateless_fragment_default_actions(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-        In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
         """
         return pulumi.get(self, "stateless_fragment_default_actions")
 
@@ -771,7 +765,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="policyVariables")
     def policy_variables(self) -> pulumi.Input[Optional['FirewallPolicyFirewallPolicyPolicyVariablesArgs']]:
         """
-        . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+        Variables that you can use to override default Suricata settings in your firewall policy. See `rule_variables` Block for details.
         """
         return pulumi.get(self, "policy_variables")
 
@@ -783,7 +777,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="route53ResolvedIpValidation")
     def route53_resolved_ip_validation(self) -> pulumi.Input[Optional['FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs']]:
         """
-        Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+        Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53_resolved_ip_validation` Block below for details.
         """
         return pulumi.get(self, "route53_resolved_ip_validation")
 
@@ -807,7 +801,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="statefulEngineOptions")
     def stateful_engine_options(self) -> pulumi.Input[Optional['FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs']]:
         """
-        A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+        Configuration block that defines options on how the policy handles stateful rules. See `stateful_engine_options` Block below for details.
         """
         return pulumi.get(self, "stateful_engine_options")
 
@@ -819,7 +813,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="statefulRuleGroupReferences")
     def stateful_rule_group_references(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs']]]]:
         """
-        Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+        Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `stateful_rule_group_reference` Block below for details.
         """
         return pulumi.get(self, "stateful_rule_group_references")
 
@@ -831,7 +825,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="statelessCustomActions")
     def stateless_custom_actions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionArgs']]]]:
         """
-        Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `stateless_default_actions`. See Stateless Custom Action below for details.
+        Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `stateless_default_actions`. See `stateless_custom_action` Block below for details.
         """
         return pulumi.get(self, "stateless_custom_actions")
 
@@ -843,7 +837,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="statelessRuleGroupReferences")
     def stateless_rule_group_references(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs']]]]:
         """
-        Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+        Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `stateless_rule_group_reference` Block below for details.
         """
         return pulumi.get(self, "stateless_rule_group_references")
 
@@ -855,7 +849,7 @@ class FirewallPolicyFirewallPolicyArgs:
     @pulumi.getter(name="tlsInspectionConfigurationArn")
     def tls_inspection_configuration_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+        ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
         """
         return pulumi.get(self, "tls_inspection_configuration_arn")
 
@@ -887,11 +881,11 @@ class FirewallPolicyFirewallPolicyPolicyVariablesArgs:
 class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgsDict(TypedDict):
     ip_set: pulumi.Input['FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgsDict']
     """
-    A configuration block that defines a set of IP addresses. See IP Set below for details.
+    Configuration block that defines a set of IP addresses. See `ip_set` Block below for details.
     """
     key: pulumi.Input[_builtins.str]
     """
-    An alphanumeric string to identify the `ip_set`. Valid values: `HOME_NET`
+    Alphanumeric string to identify the `ip_set`. Valid values: `HOME_NET`
     """
 
 @pulumi.input_type
@@ -900,8 +894,8 @@ class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs:
                  ip_set: pulumi.Input['FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgs'],
                  key: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input['FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgs'] ip_set: A configuration block that defines a set of IP addresses. See IP Set below for details.
-        :param pulumi.Input[_builtins.str] key: An alphanumeric string to identify the `ip_set`. Valid values: `HOME_NET`
+        :param pulumi.Input['FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgs'] ip_set: Configuration block that defines a set of IP addresses. See `ip_set` Block below for details.
+        :param pulumi.Input[_builtins.str] key: Alphanumeric string to identify the `ip_set`. Valid values: `HOME_NET`
         """
         pulumi.set(__self__, "ip_set", ip_set)
         pulumi.set(__self__, "key", key)
@@ -910,7 +904,7 @@ class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs:
     @pulumi.getter(name="ipSet")
     def ip_set(self) -> pulumi.Input['FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgs']:
         """
-        A configuration block that defines a set of IP addresses. See IP Set below for details.
+        Configuration block that defines a set of IP addresses. See `ip_set` Block below for details.
         """
         return pulumi.get(self, "ip_set")
 
@@ -922,7 +916,7 @@ class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[_builtins.str]:
         """
-        An alphanumeric string to identify the `ip_set`. Valid values: `HOME_NET`
+        Alphanumeric string to identify the `ip_set`. Valid values: `HOME_NET`
         """
         return pulumi.get(self, "key")
 
@@ -1080,15 +1074,15 @@ class FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs:
 class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgsDict(TypedDict):
     flow_timeouts: NotRequired[pulumi.Input[Optional['FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsArgsDict']]]
     """
-    Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+    Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flow_timeouts` Block below for details.
     """
     rule_order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+    How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
     """
     stream_exception_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+    How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
     """
 
 @pulumi.input_type
@@ -1098,9 +1092,9 @@ class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs:
                  rule_order: pulumi.Input[Optional[_builtins.str]] = None,
                  stream_exception_policy: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input['FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsArgs'] flow_timeouts: Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
-        :param pulumi.Input[_builtins.str] rule_order: Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
-        :param pulumi.Input[_builtins.str] stream_exception_policy: Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsArgs'] flow_timeouts: Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flow_timeouts` Block below for details.
+        :param pulumi.Input[_builtins.str] rule_order: How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+        :param pulumi.Input[_builtins.str] stream_exception_policy: How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
         """
         if flow_timeouts is not None:
             pulumi.set(__self__, "flow_timeouts", flow_timeouts)
@@ -1113,7 +1107,7 @@ class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs:
     @pulumi.getter(name="flowTimeouts")
     def flow_timeouts(self) -> pulumi.Input[Optional['FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsArgs']]:
         """
-        Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+        Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flow_timeouts` Block below for details.
         """
         return pulumi.get(self, "flow_timeouts")
 
@@ -1125,7 +1119,7 @@ class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs:
     @pulumi.getter(name="ruleOrder")
     def rule_order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+        How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
         """
         return pulumi.get(self, "rule_order")
 
@@ -1137,7 +1131,7 @@ class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs:
     @pulumi.getter(name="streamExceptionPolicy")
     def stream_exception_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+        How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
         """
         return pulumi.get(self, "stream_exception_policy")
 
@@ -1188,11 +1182,11 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgsDict(TypedDict):
     """
     override: NotRequired[pulumi.Input[Optional['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgsDict']]]
     """
-    Configuration block for override values
+    Configuration block for override values. See `override` Block below for details.
     """
     priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `stateful_engine_options` block with a `rule_order` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+    Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `stateful_engine_options` block with a `rule_order` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
     """
 
 @pulumi.input_type
@@ -1207,8 +1201,8 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs:
         :param pulumi.Input[_builtins.str] deep_threat_inspection: Whether to enable deep threat inspection, which allows AWS to analyze service logs of network traffic processed by these rule groups to identify threat indicators across customers. AWS will use these threat indicators to improve the active threat defense managed rule groups and protect the security of AWS customers and services. This only applies to active threat defense maanaged rule groups.
                
                For details, refer to [AWS active threat defense for AWS Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/aws-managed-rule-groups-atd.html) in the AWS Network Firewall Developer Guide.
-        :param pulumi.Input['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs'] override: Configuration block for override values
-        :param pulumi.Input[_builtins.int] priority: An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `stateful_engine_options` block with a `rule_order` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs'] override: Configuration block for override values. See `override` Block below for details.
+        :param pulumi.Input[_builtins.int] priority: Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `stateful_engine_options` block with a `rule_order` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
         """
         pulumi.set(__self__, "resource_arn", resource_arn)
         if deep_threat_inspection is not None:
@@ -1248,7 +1242,7 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs:
     @pulumi.getter
     def override(self) -> pulumi.Input[Optional['FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs']]:
         """
-        Configuration block for override values
+        Configuration block for override values. See `override` Block below for details.
         """
         return pulumi.get(self, "override")
 
@@ -1260,7 +1254,7 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `stateful_engine_options` block with a `rule_order` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+        Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `stateful_engine_options` block with a `rule_order` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
         """
         return pulumi.get(self, "priority")
 
@@ -1272,7 +1266,7 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs:
 class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgsDict(TypedDict):
     action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+    Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
     """
 
 @pulumi.input_type
@@ -1280,7 +1274,7 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] action: The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+        :param pulumi.Input[_builtins.str] action: Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -1289,7 +1283,7 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+        Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
         """
         return pulumi.get(self, "action")
 
@@ -1301,11 +1295,11 @@ class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs:
 class FirewallPolicyFirewallPolicyStatelessCustomActionArgsDict(TypedDict):
     action_definition: pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgsDict']
     """
-    A configuration block describing the custom action associated with the `action_name`. See Action Definition below for details.
+    Configuration block describing the custom action associated with the `action_name`. See `action_definition` Block below for details.
     """
     action_name: pulumi.Input[_builtins.str]
     """
-    A friendly name of the custom action.
+    Friendly name of the custom action.
     """
 
 @pulumi.input_type
@@ -1314,8 +1308,8 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionArgs:
                  action_definition: pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs'],
                  action_name: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs'] action_definition: A configuration block describing the custom action associated with the `action_name`. See Action Definition below for details.
-        :param pulumi.Input[_builtins.str] action_name: A friendly name of the custom action.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs'] action_definition: Configuration block describing the custom action associated with the `action_name`. See `action_definition` Block below for details.
+        :param pulumi.Input[_builtins.str] action_name: Friendly name of the custom action.
         """
         pulumi.set(__self__, "action_definition", action_definition)
         pulumi.set(__self__, "action_name", action_name)
@@ -1324,7 +1318,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionArgs:
     @pulumi.getter(name="actionDefinition")
     def action_definition(self) -> pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs']:
         """
-        A configuration block describing the custom action associated with the `action_name`. See Action Definition below for details.
+        Configuration block describing the custom action associated with the `action_name`. See `action_definition` Block below for details.
         """
         return pulumi.get(self, "action_definition")
 
@@ -1336,7 +1330,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionArgs:
     @pulumi.getter(name="actionName")
     def action_name(self) -> pulumi.Input[_builtins.str]:
         """
-        A friendly name of the custom action.
+        Friendly name of the custom action.
         """
         return pulumi.get(self, "action_name")
 
@@ -1348,7 +1342,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionArgs:
 class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgsDict(TypedDict):
     publish_metric_action: pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgsDict']
     """
-    A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+    Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publish_metric_action` Block below for details.
     """
 
 @pulumi.input_type
@@ -1356,7 +1350,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs:
     def __init__(__self__, *,
                  publish_metric_action: pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs']):
         """
-        :param pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs'] publish_metric_action: A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs'] publish_metric_action: Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publish_metric_action` Block below for details.
         """
         pulumi.set(__self__, "publish_metric_action", publish_metric_action)
 
@@ -1364,7 +1358,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs:
     @pulumi.getter(name="publishMetricAction")
     def publish_metric_action(self) -> pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs']:
         """
-        A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+        Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publish_metric_action` Block below for details.
         """
         return pulumi.get(self, "publish_metric_action")
 
@@ -1376,7 +1370,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs:
 class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgsDict(TypedDict):
     dimensions: pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgsDict']]]
     """
-    Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+    Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
     """
 
 @pulumi.input_type
@@ -1384,7 +1378,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMe
     def __init__(__self__, *,
                  dimensions: pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs']]]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs']]] dimensions: Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs']]] dimensions: Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
         """
         pulumi.set(__self__, "dimensions", dimensions)
 
@@ -1392,7 +1386,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMe
     @pulumi.getter
     def dimensions(self) -> pulumi.Input[Sequence[pulumi.Input['FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs']]]:
         """
-        Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+        Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
         """
         return pulumi.get(self, "dimensions")
 
@@ -1404,7 +1398,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMe
 class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgsDict(TypedDict):
     value: pulumi.Input[_builtins.str]
     """
-    The string value to use in the custom metric dimension.
+    String value to use in the custom metric dimension.
     """
 
 @pulumi.input_type
@@ -1412,7 +1406,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMe
     def __init__(__self__, *,
                  value: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] value: The string value to use in the custom metric dimension.
+        :param pulumi.Input[_builtins.str] value: String value to use in the custom metric dimension.
         """
         pulumi.set(__self__, "value", value)
 
@@ -1420,7 +1414,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMe
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
         """
-        The string value to use in the custom metric dimension.
+        String value to use in the custom metric dimension.
         """
         return pulumi.get(self, "value")
 
@@ -1432,7 +1426,7 @@ class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMe
 class FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgsDict(TypedDict):
     priority: pulumi.Input[_builtins.int]
     """
-    An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+    Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
     """
     resource_arn: pulumi.Input[_builtins.str]
     """
@@ -1445,7 +1439,7 @@ class FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs:
                  priority: pulumi.Input[_builtins.int],
                  resource_arn: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.int] priority: An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+        :param pulumi.Input[_builtins.int] priority: Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
         :param pulumi.Input[_builtins.str] resource_arn: ARN of the stateless rule group.
         """
         pulumi.set(__self__, "priority", priority)
@@ -1455,7 +1449,7 @@ class FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[_builtins.int]:
         """
-        An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+        Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
         """
         return pulumi.get(self, "priority")
 
@@ -1479,11 +1473,11 @@ class FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs:
 class FirewallSubnetMappingArgsDict(TypedDict):
     subnet_id: pulumi.Input[_builtins.str]
     """
-    The unique identifier for the subnet.
+    Unique identifier for the subnet.
     """
     ip_address_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+    Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
     """
 
 @pulumi.input_type
@@ -1492,8 +1486,8 @@ class FirewallSubnetMappingArgs:
                  subnet_id: pulumi.Input[_builtins.str],
                  ip_address_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] subnet_id: The unique identifier for the subnet.
-        :param pulumi.Input[_builtins.str] ip_address_type: The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+        :param pulumi.Input[_builtins.str] subnet_id: Unique identifier for the subnet.
+        :param pulumi.Input[_builtins.str] ip_address_type: Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
         """
         pulumi.set(__self__, "subnet_id", subnet_id)
         if ip_address_type is not None:
@@ -1503,7 +1497,7 @@ class FirewallSubnetMappingArgs:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier for the subnet.
+        Unique identifier for the subnet.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -1515,7 +1509,7 @@ class FirewallSubnetMappingArgs:
     @pulumi.getter(name="ipAddressType")
     def ip_address_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+        Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
         """
         return pulumi.get(self, "ip_address_type")
 
@@ -1576,7 +1570,7 @@ class FirewallTransitGatewayAttachmentAccepterTimeoutsArgs:
 class LoggingConfigurationLoggingConfigurationArgsDict(TypedDict):
     log_destination_configs: pulumi.Input[Sequence[pulumi.Input['LoggingConfigurationLoggingConfigurationLogDestinationConfigArgsDict']]]
     """
-    Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+    Set of configuration blocks describing the logging details for a firewall. See `log_destination_config` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
     """
 
 @pulumi.input_type
@@ -1584,7 +1578,7 @@ class LoggingConfigurationLoggingConfigurationArgs:
     def __init__(__self__, *,
                  log_destination_configs: pulumi.Input[Sequence[pulumi.Input['LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs']]]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs']]] log_destination_configs: Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+        :param pulumi.Input[Sequence[pulumi.Input['LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs']]] log_destination_configs: Set of configuration blocks describing the logging details for a firewall. See `log_destination_config` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
         """
         pulumi.set(__self__, "log_destination_configs", log_destination_configs)
 
@@ -1592,7 +1586,7 @@ class LoggingConfigurationLoggingConfigurationArgs:
     @pulumi.getter(name="logDestinationConfigs")
     def log_destination_configs(self) -> pulumi.Input[Sequence[pulumi.Input['LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs']]]:
         """
-        Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+        Set of configuration blocks describing the logging details for a firewall. See `log_destination_config` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
         """
         return pulumi.get(self, "log_destination_configs")
 
@@ -1604,18 +1598,15 @@ class LoggingConfigurationLoggingConfigurationArgs:
 class LoggingConfigurationLoggingConfigurationLogDestinationConfigArgsDict(TypedDict):
     log_destination: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
-    A map describing the logging destination for the chosen `log_destination_type`.
-    * For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (Do not add a leading / in the `prefix` as the configuration will have two // when applied).
-    * For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group.
-    * For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
+    Map describing the logging destination for the chosen `log_destination_type`. For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (do not add a leading / in the `prefix` as the configuration will have two // when applied). For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group. For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
     """
     log_destination_type: pulumi.Input[_builtins.str]
     """
-    The location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
+    Location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
     """
     log_type: pulumi.Input[_builtins.str]
     """
-    The type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
+    Type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
     """
 
 @pulumi.input_type
@@ -1625,12 +1616,9 @@ class LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs:
                  log_destination_type: pulumi.Input[_builtins.str],
                  log_type: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] log_destination: A map describing the logging destination for the chosen `log_destination_type`.
-               * For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (Do not add a leading / in the `prefix` as the configuration will have two // when applied).
-               * For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group.
-               * For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
-        :param pulumi.Input[_builtins.str] log_destination_type: The location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
-        :param pulumi.Input[_builtins.str] log_type: The type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] log_destination: Map describing the logging destination for the chosen `log_destination_type`. For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (do not add a leading / in the `prefix` as the configuration will have two // when applied). For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group. For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
+        :param pulumi.Input[_builtins.str] log_destination_type: Location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
+        :param pulumi.Input[_builtins.str] log_type: Type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
         """
         pulumi.set(__self__, "log_destination", log_destination)
         pulumi.set(__self__, "log_destination_type", log_destination_type)
@@ -1640,10 +1628,7 @@ class LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs:
     @pulumi.getter(name="logDestination")
     def log_destination(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
-        A map describing the logging destination for the chosen `log_destination_type`.
-        * For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (Do not add a leading / in the `prefix` as the configuration will have two // when applied).
-        * For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group.
-        * For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
+        Map describing the logging destination for the chosen `log_destination_type`. For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (do not add a leading / in the `prefix` as the configuration will have two // when applied). For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group. For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
         """
         return pulumi.get(self, "log_destination")
 
@@ -1655,7 +1640,7 @@ class LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs:
     @pulumi.getter(name="logDestinationType")
     def log_destination_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
+        Location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
         """
         return pulumi.get(self, "log_destination_type")
 
@@ -1667,7 +1652,7 @@ class LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs:
     @pulumi.getter(name="logType")
     def log_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
+        Type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
         """
         return pulumi.get(self, "log_type")
 
@@ -1679,11 +1664,11 @@ class LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs:
 class RuleGroupEncryptionConfigurationArgsDict(TypedDict):
     type: pulumi.Input[_builtins.str]
     """
-    The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+    Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
     """
     key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+    ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
     """
 
 @pulumi.input_type
@@ -1692,8 +1677,8 @@ class RuleGroupEncryptionConfigurationArgs:
                  type: pulumi.Input[_builtins.str],
                  key_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
-        :param pulumi.Input[_builtins.str] key_id: The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+        :param pulumi.Input[_builtins.str] type: Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+        :param pulumi.Input[_builtins.str] key_id: ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
         """
         pulumi.set(__self__, "type", type)
         if key_id is not None:
@@ -1703,7 +1688,7 @@ class RuleGroupEncryptionConfigurationArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+        Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
         """
         return pulumi.get(self, "type")
 
@@ -1715,7 +1700,7 @@ class RuleGroupEncryptionConfigurationArgs:
     @pulumi.getter(name="keyId")
     def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+        ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
         """
         return pulumi.get(self, "key_id")
 
@@ -1727,19 +1712,19 @@ class RuleGroupEncryptionConfigurationArgs:
 class RuleGroupRuleGroupArgsDict(TypedDict):
     rules_source: pulumi.Input['RuleGroupRuleGroupRulesSourceArgsDict']
     """
-    A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+    Configuration block that defines the stateful or stateless rules for the rule group. See `rules_source` below for details.
     """
     reference_sets: NotRequired[pulumi.Input[Optional['RuleGroupRuleGroupReferenceSetsArgsDict']]]
     """
-    A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `reference_sets` in a `rule_group`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+    Configuration block that defines the IP Set References for the rule group. See `reference_sets` below for details. Please note that there can only be a maximum of 5 `reference_sets` in a `rule_group`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
     """
     rule_variables: NotRequired[pulumi.Input[Optional['RuleGroupRuleGroupRuleVariablesArgsDict']]]
     """
-    A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+    Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `rule_variables` below for details.
     """
     stateful_rule_options: NotRequired[pulumi.Input[Optional['RuleGroupRuleGroupStatefulRuleOptionsArgsDict']]]
     """
-    A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+    Configuration block that defines stateful rule options for the rule group. See `stateful_rule_options` below for details.
     """
 
 @pulumi.input_type
@@ -1750,10 +1735,10 @@ class RuleGroupRuleGroupArgs:
                  rule_variables: pulumi.Input[Optional['RuleGroupRuleGroupRuleVariablesArgs']] = None,
                  stateful_rule_options: pulumi.Input[Optional['RuleGroupRuleGroupStatefulRuleOptionsArgs']] = None):
         """
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceArgs'] rules_source: A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
-        :param pulumi.Input['RuleGroupRuleGroupReferenceSetsArgs'] reference_sets: A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `reference_sets` in a `rule_group`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
-        :param pulumi.Input['RuleGroupRuleGroupRuleVariablesArgs'] rule_variables: A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
-        :param pulumi.Input['RuleGroupRuleGroupStatefulRuleOptionsArgs'] stateful_rule_options: A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceArgs'] rules_source: Configuration block that defines the stateful or stateless rules for the rule group. See `rules_source` below for details.
+        :param pulumi.Input['RuleGroupRuleGroupReferenceSetsArgs'] reference_sets: Configuration block that defines the IP Set References for the rule group. See `reference_sets` below for details. Please note that there can only be a maximum of 5 `reference_sets` in a `rule_group`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+        :param pulumi.Input['RuleGroupRuleGroupRuleVariablesArgs'] rule_variables: Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `rule_variables` below for details.
+        :param pulumi.Input['RuleGroupRuleGroupStatefulRuleOptionsArgs'] stateful_rule_options: Configuration block that defines stateful rule options for the rule group. See `stateful_rule_options` below for details.
         """
         pulumi.set(__self__, "rules_source", rules_source)
         if reference_sets is not None:
@@ -1767,7 +1752,7 @@ class RuleGroupRuleGroupArgs:
     @pulumi.getter(name="rulesSource")
     def rules_source(self) -> pulumi.Input['RuleGroupRuleGroupRulesSourceArgs']:
         """
-        A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+        Configuration block that defines the stateful or stateless rules for the rule group. See `rules_source` below for details.
         """
         return pulumi.get(self, "rules_source")
 
@@ -1779,7 +1764,7 @@ class RuleGroupRuleGroupArgs:
     @pulumi.getter(name="referenceSets")
     def reference_sets(self) -> pulumi.Input[Optional['RuleGroupRuleGroupReferenceSetsArgs']]:
         """
-        A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `reference_sets` in a `rule_group`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+        Configuration block that defines the IP Set References for the rule group. See `reference_sets` below for details. Please note that there can only be a maximum of 5 `reference_sets` in a `rule_group`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
         """
         return pulumi.get(self, "reference_sets")
 
@@ -1791,7 +1776,7 @@ class RuleGroupRuleGroupArgs:
     @pulumi.getter(name="ruleVariables")
     def rule_variables(self) -> pulumi.Input[Optional['RuleGroupRuleGroupRuleVariablesArgs']]:
         """
-        A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+        Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `rule_variables` below for details.
         """
         return pulumi.get(self, "rule_variables")
 
@@ -1803,7 +1788,7 @@ class RuleGroupRuleGroupArgs:
     @pulumi.getter(name="statefulRuleOptions")
     def stateful_rule_options(self) -> pulumi.Input[Optional['RuleGroupRuleGroupStatefulRuleOptionsArgs']]:
         """
-        A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+        Configuration block that defines stateful rule options for the rule group. See `stateful_rule_options` below for details.
         """
         return pulumi.get(self, "stateful_rule_options")
 
@@ -1814,17 +1799,26 @@ class RuleGroupRuleGroupArgs:
 
 class RuleGroupRuleGroupReferenceSetsArgsDict(TypedDict):
     ip_set_references: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceArgsDict']]]]]
+    """
+    Set of configuration blocks that define the IP Set Reference information. See `ip_set_references` below for details.
+    """
 
 @pulumi.input_type
 class RuleGroupRuleGroupReferenceSetsArgs:
     def __init__(__self__, *,
                  ip_set_references: pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs']]] ip_set_references: Set of configuration blocks that define the IP Set Reference information. See `ip_set_references` below for details.
+        """
         if ip_set_references is not None:
             pulumi.set(__self__, "ip_set_references", ip_set_references)
 
     @_builtins.property
     @pulumi.getter(name="ipSetReferences")
     def ip_set_references(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs']]]]:
+        """
+        Set of configuration blocks that define the IP Set Reference information. See `ip_set_references` below for details.
+        """
         return pulumi.get(self, "ip_set_references")
 
     @ip_set_references.setter
@@ -1835,9 +1829,12 @@ class RuleGroupRuleGroupReferenceSetsArgs:
 class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgsDict(TypedDict):
     ip_set_references: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgsDict']]]
     """
-    Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+    Configuration block that defines the IP Reference information. See `ip_set_reference` below for details.
     """
     key: pulumi.Input[_builtins.str]
+    """
+    Unique alphanumeric string to identify the `ip_set`.
+    """
 
 @pulumi.input_type
 class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs:
@@ -1845,7 +1842,8 @@ class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs:
                  ip_set_references: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs']]],
                  key: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs']]] ip_set_references: Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs']]] ip_set_references: Configuration block that defines the IP Reference information. See `ip_set_reference` below for details.
+        :param pulumi.Input[_builtins.str] key: Unique alphanumeric string to identify the `ip_set`.
         """
         pulumi.set(__self__, "ip_set_references", ip_set_references)
         pulumi.set(__self__, "key", key)
@@ -1854,7 +1852,7 @@ class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs:
     @pulumi.getter(name="ipSetReferences")
     def ip_set_references(self) -> pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs']]]:
         """
-        Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+        Configuration block that defines the IP Reference information. See `ip_set_reference` below for details.
         """
         return pulumi.get(self, "ip_set_references")
 
@@ -1865,6 +1863,9 @@ class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs:
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique alphanumeric string to identify the `ip_set`.
+        """
         return pulumi.get(self, "key")
 
     @key.setter
@@ -1903,11 +1904,11 @@ class RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs:
 class RuleGroupRuleGroupRuleVariablesArgsDict(TypedDict):
     ip_sets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetArgsDict']]]]]
     """
-    Set of configuration blocks that define IP address information. See IP Sets below for details.
+    Set of configuration blocks that define IP address information. See `ip_sets` below for details.
     """
     port_sets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetArgsDict']]]]]
     """
-    Set of configuration blocks that define port range information. See Port Sets below for details.
+    Set of configuration blocks that define port range information. See `port_sets` below for details.
     """
 
 @pulumi.input_type
@@ -1916,8 +1917,8 @@ class RuleGroupRuleGroupRuleVariablesArgs:
                  ip_sets: pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetArgs']]]] = None,
                  port_sets: pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetArgs']]] ip_sets: Set of configuration blocks that define IP address information. See IP Sets below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetArgs']]] port_sets: Set of configuration blocks that define port range information. See Port Sets below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetArgs']]] ip_sets: Set of configuration blocks that define IP address information. See `ip_sets` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetArgs']]] port_sets: Set of configuration blocks that define port range information. See `port_sets` below for details.
         """
         if ip_sets is not None:
             pulumi.set(__self__, "ip_sets", ip_sets)
@@ -1928,7 +1929,7 @@ class RuleGroupRuleGroupRuleVariablesArgs:
     @pulumi.getter(name="ipSets")
     def ip_sets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetArgs']]]]:
         """
-        Set of configuration blocks that define IP address information. See IP Sets below for details.
+        Set of configuration blocks that define IP address information. See `ip_sets` below for details.
         """
         return pulumi.get(self, "ip_sets")
 
@@ -1940,7 +1941,7 @@ class RuleGroupRuleGroupRuleVariablesArgs:
     @pulumi.getter(name="portSets")
     def port_sets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetArgs']]]]:
         """
-        Set of configuration blocks that define port range information. See Port Sets below for details.
+        Set of configuration blocks that define port range information. See `port_sets` below for details.
         """
         return pulumi.get(self, "port_sets")
 
@@ -1952,11 +1953,11 @@ class RuleGroupRuleGroupRuleVariablesArgs:
 class RuleGroupRuleGroupRuleVariablesIpSetArgsDict(TypedDict):
     ip_set: pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetIpSetArgsDict']
     """
-    A configuration block that defines a set of IP addresses. See IP Set below for details.
+    Configuration block that defines a set of IP addresses. See `ip_set` below for details.
     """
     key: pulumi.Input[_builtins.str]
     """
-    A unique alphanumeric string to identify the `ip_set`.
+    Unique alphanumeric string to identify the `ip_set`.
     """
 
 @pulumi.input_type
@@ -1965,8 +1966,8 @@ class RuleGroupRuleGroupRuleVariablesIpSetArgs:
                  ip_set: pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs'],
                  key: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs'] ip_set: A configuration block that defines a set of IP addresses. See IP Set below for details.
-        :param pulumi.Input[_builtins.str] key: A unique alphanumeric string to identify the `ip_set`.
+        :param pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs'] ip_set: Configuration block that defines a set of IP addresses. See `ip_set` below for details.
+        :param pulumi.Input[_builtins.str] key: Unique alphanumeric string to identify the `ip_set`.
         """
         pulumi.set(__self__, "ip_set", ip_set)
         pulumi.set(__self__, "key", key)
@@ -1975,7 +1976,7 @@ class RuleGroupRuleGroupRuleVariablesIpSetArgs:
     @pulumi.getter(name="ipSet")
     def ip_set(self) -> pulumi.Input['RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs']:
         """
-        A configuration block that defines a set of IP addresses. See IP Set below for details.
+        Configuration block that defines a set of IP addresses. See `ip_set` below for details.
         """
         return pulumi.get(self, "ip_set")
 
@@ -1987,7 +1988,7 @@ class RuleGroupRuleGroupRuleVariablesIpSetArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[_builtins.str]:
         """
-        A unique alphanumeric string to identify the `ip_set`.
+        Unique alphanumeric string to identify the `ip_set`.
         """
         return pulumi.get(self, "key")
 
@@ -2027,11 +2028,11 @@ class RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs:
 class RuleGroupRuleGroupRuleVariablesPortSetArgsDict(TypedDict):
     key: pulumi.Input[_builtins.str]
     """
-    An unique alphanumeric string to identify the `port_set`.
+    Unique alphanumeric string to identify the `port_set`.
     """
     port_set: pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetPortSetArgsDict']
     """
-    A configuration block that defines a set of port ranges. See Port Set below for details.
+    Configuration block that defines a set of port ranges. See `port_set` below for details.
     """
 
 @pulumi.input_type
@@ -2040,8 +2041,8 @@ class RuleGroupRuleGroupRuleVariablesPortSetArgs:
                  key: pulumi.Input[_builtins.str],
                  port_set: pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs']):
         """
-        :param pulumi.Input[_builtins.str] key: An unique alphanumeric string to identify the `port_set`.
-        :param pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs'] port_set: A configuration block that defines a set of port ranges. See Port Set below for details.
+        :param pulumi.Input[_builtins.str] key: Unique alphanumeric string to identify the `port_set`.
+        :param pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs'] port_set: Configuration block that defines a set of port ranges. See `port_set` below for details.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "port_set", port_set)
@@ -2050,7 +2051,7 @@ class RuleGroupRuleGroupRuleVariablesPortSetArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[_builtins.str]:
         """
-        An unique alphanumeric string to identify the `port_set`.
+        Unique alphanumeric string to identify the `port_set`.
         """
         return pulumi.get(self, "key")
 
@@ -2062,7 +2063,7 @@ class RuleGroupRuleGroupRuleVariablesPortSetArgs:
     @pulumi.getter(name="portSet")
     def port_set(self) -> pulumi.Input['RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs']:
         """
-        A configuration block that defines a set of port ranges. See Port Set below for details.
+        Configuration block that defines a set of port ranges. See `port_set` below for details.
         """
         return pulumi.get(self, "port_set")
 
@@ -2102,7 +2103,7 @@ class RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs:
 class RuleGroupRuleGroupRulesSourceArgsDict(TypedDict):
     rules_source_list: NotRequired[pulumi.Input[Optional['RuleGroupRuleGroupRulesSourceRulesSourceListArgsDict']]]
     """
-    A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+    Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rules_source_list` below for details.
     """
     rules_string: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2110,11 +2111,11 @@ class RuleGroupRuleGroupRulesSourceArgsDict(TypedDict):
     """
     stateful_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleArgsDict']]]]]
     """
-    Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+    Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `stateful_rule` below for details.
     """
     stateless_rules_and_custom_actions: NotRequired[pulumi.Input[Optional['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgsDict']]]
     """
-    A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+    Configuration block containing **stateless** inspection criteria for a stateless rule group. See `stateless_rules_and_custom_actions` below for details.
     """
 
 @pulumi.input_type
@@ -2125,10 +2126,10 @@ class RuleGroupRuleGroupRulesSourceArgs:
                  stateful_rules: pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleArgs']]]] = None,
                  stateless_rules_and_custom_actions: pulumi.Input[Optional['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs']] = None):
         """
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceRulesSourceListArgs'] rules_source_list: A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceRulesSourceListArgs'] rules_source_list: Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rules_source_list` below for details.
         :param pulumi.Input[_builtins.str] rules_string: Stateful inspection criteria, provided in Suricata compatible rules. These rules contain the inspection criteria and the action to take for traffic that matches the criteria, so this type of rule group doesn’t have a separate action setting.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleArgs']]] stateful_rules: Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs'] stateless_rules_and_custom_actions: A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleArgs']]] stateful_rules: Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `stateful_rule` below for details.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs'] stateless_rules_and_custom_actions: Configuration block containing **stateless** inspection criteria for a stateless rule group. See `stateless_rules_and_custom_actions` below for details.
         """
         if rules_source_list is not None:
             pulumi.set(__self__, "rules_source_list", rules_source_list)
@@ -2143,7 +2144,7 @@ class RuleGroupRuleGroupRulesSourceArgs:
     @pulumi.getter(name="rulesSourceList")
     def rules_source_list(self) -> pulumi.Input[Optional['RuleGroupRuleGroupRulesSourceRulesSourceListArgs']]:
         """
-        A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+        Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rules_source_list` below for details.
         """
         return pulumi.get(self, "rules_source_list")
 
@@ -2167,7 +2168,7 @@ class RuleGroupRuleGroupRulesSourceArgs:
     @pulumi.getter(name="statefulRules")
     def stateful_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleArgs']]]]:
         """
-        Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+        Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `stateful_rule` below for details.
         """
         return pulumi.get(self, "stateful_rules")
 
@@ -2179,7 +2180,7 @@ class RuleGroupRuleGroupRulesSourceArgs:
     @pulumi.getter(name="statelessRulesAndCustomActions")
     def stateless_rules_and_custom_actions(self) -> pulumi.Input[Optional['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs']]:
         """
-        A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+        Configuration block containing **stateless** inspection criteria for a stateless rule group. See `stateless_rules_and_custom_actions` below for details.
         """
         return pulumi.get(self, "stateless_rules_and_custom_actions")
 
@@ -2261,11 +2262,11 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleArgsDict(TypedDict):
     """
     header: pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgsDict']
     """
-    A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+    Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
     """
     rule_options: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgsDict']]]
     """
-    Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+    Set of configuration blocks containing additional settings for a stateful rule. See `rule_option` below for details.
     """
 
 @pulumi.input_type
@@ -2276,8 +2277,8 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleArgs:
                  rule_options: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs']]]):
         """
         :param pulumi.Input[_builtins.str] action: Action to take with packets in a traffic flow when the flow matches the stateful rule criteria. For all actions, AWS Network Firewall performs the specified action and discontinues stateful inspection of the traffic flow. Valid values: `ALERT`, `DROP`, `PASS`, or `REJECT`.
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs'] header: A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs']]] rule_options: Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs'] header: Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs']]] rule_options: Set of configuration blocks containing additional settings for a stateful rule. See `rule_option` below for details.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "header", header)
@@ -2299,7 +2300,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleArgs:
     @pulumi.getter
     def header(self) -> pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs']:
         """
-        A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+        Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
         """
         return pulumi.get(self, "header")
 
@@ -2311,7 +2312,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleArgs:
     @pulumi.getter(name="ruleOptions")
     def rule_options(self) -> pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs']]]:
         """
-        Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+        Set of configuration blocks containing additional settings for a stateful rule. See `rule_option` below for details.
         """
         return pulumi.get(self, "rule_options")
 
@@ -2323,27 +2324,27 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleArgs:
 class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgsDict(TypedDict):
     destination: pulumi.Input[_builtins.str]
     """
-    The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+    Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
     """
     destination_port: pulumi.Input[_builtins.str]
     """
-    The destination port to inspect for. To match with any address, specify `ANY`.
+    Destination port to inspect for. To match with any address, specify `ANY`.
     """
     direction: pulumi.Input[_builtins.str]
     """
-    The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+    Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
     """
     protocol: pulumi.Input[_builtins.str]
     """
-    The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+    Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
     """
     source: pulumi.Input[_builtins.str]
     """
-    The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+    Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
     """
     source_port: pulumi.Input[_builtins.str]
     """
-    The source port to inspect for. To match with any address, specify `ANY`.
+    Source port to inspect for. To match with any address, specify `ANY`.
     """
 
 @pulumi.input_type
@@ -2356,12 +2357,12 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
                  source: pulumi.Input[_builtins.str],
                  source_port: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] destination: The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
-        :param pulumi.Input[_builtins.str] destination_port: The destination port to inspect for. To match with any address, specify `ANY`.
-        :param pulumi.Input[_builtins.str] direction: The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
-        :param pulumi.Input[_builtins.str] protocol: The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
-        :param pulumi.Input[_builtins.str] source: The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
-        :param pulumi.Input[_builtins.str] source_port: The source port to inspect for. To match with any address, specify `ANY`.
+        :param pulumi.Input[_builtins.str] destination: Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+        :param pulumi.Input[_builtins.str] destination_port: Destination port to inspect for. To match with any address, specify `ANY`.
+        :param pulumi.Input[_builtins.str] direction: Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+        :param pulumi.Input[_builtins.str] protocol: Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+        :param pulumi.Input[_builtins.str] source: Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+        :param pulumi.Input[_builtins.str] source_port: Source port to inspect for. To match with any address, specify `ANY`.
         """
         pulumi.set(__self__, "destination", destination)
         pulumi.set(__self__, "destination_port", destination_port)
@@ -2374,7 +2375,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
     @pulumi.getter
     def destination(self) -> pulumi.Input[_builtins.str]:
         """
-        The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+        Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
         """
         return pulumi.get(self, "destination")
 
@@ -2386,7 +2387,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
     @pulumi.getter(name="destinationPort")
     def destination_port(self) -> pulumi.Input[_builtins.str]:
         """
-        The destination port to inspect for. To match with any address, specify `ANY`.
+        Destination port to inspect for. To match with any address, specify `ANY`.
         """
         return pulumi.get(self, "destination_port")
 
@@ -2398,7 +2399,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
     @pulumi.getter
     def direction(self) -> pulumi.Input[_builtins.str]:
         """
-        The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+        Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
         """
         return pulumi.get(self, "direction")
 
@@ -2410,7 +2411,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+        Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
         """
         return pulumi.get(self, "protocol")
 
@@ -2422,7 +2423,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
     @pulumi.getter
     def source(self) -> pulumi.Input[_builtins.str]:
         """
-        The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+        Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
         """
         return pulumi.get(self, "source")
 
@@ -2434,7 +2435,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
     @pulumi.getter(name="sourcePort")
     def source_port(self) -> pulumi.Input[_builtins.str]:
         """
-        The source port to inspect for. To match with any address, specify `ANY`.
+        Source port to inspect for. To match with any address, specify `ANY`.
         """
         return pulumi.get(self, "source_port")
 
@@ -2446,8 +2447,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs:
 class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgsDict(TypedDict):
     keyword: pulumi.Input[_builtins.str]
     """
-    Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-    See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+    Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
     """
     settings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -2460,8 +2460,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs:
                  keyword: pulumi.Input[_builtins.str],
                  settings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] keyword: Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-               See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+        :param pulumi.Input[_builtins.str] keyword: Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] settings: Set of strings for additional settings to use in stateful rule inspection.
         """
         pulumi.set(__self__, "keyword", keyword)
@@ -2472,8 +2471,7 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs:
     @pulumi.getter
     def keyword(self) -> pulumi.Input[_builtins.str]:
         """
-        Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-        See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+        Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
         """
         return pulumi.get(self, "keyword")
 
@@ -2497,11 +2495,11 @@ class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs:
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgsDict(TypedDict):
     stateless_rules: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgsDict']]]
     """
-    Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+    Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `stateless_rule` below for details.
     """
     custom_actions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgsDict']]]]]
     """
-    Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+    Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `custom_action` below for details.
     """
 
 @pulumi.input_type
@@ -2510,8 +2508,8 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs:
                  stateless_rules: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs']]],
                  custom_actions: pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs']]] stateless_rules: Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs']]] custom_actions: Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs']]] stateless_rules: Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `stateless_rule` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs']]] custom_actions: Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `custom_action` below for details.
         """
         pulumi.set(__self__, "stateless_rules", stateless_rules)
         if custom_actions is not None:
@@ -2521,7 +2519,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs:
     @pulumi.getter(name="statelessRules")
     def stateless_rules(self) -> pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs']]]:
         """
-        Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+        Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `stateless_rule` below for details.
         """
         return pulumi.get(self, "stateless_rules")
 
@@ -2533,7 +2531,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs:
     @pulumi.getter(name="customActions")
     def custom_actions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs']]]]:
         """
-        Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+        Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `custom_action` below for details.
         """
         return pulumi.get(self, "custom_actions")
 
@@ -2545,11 +2543,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs:
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgsDict(TypedDict):
     action_definition: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgsDict']
     """
-    A configuration block describing the custom action associated with the `action_name`. See Action Definition below for details.
+    Configuration block describing the custom action associated with the `action_name`. See `action_definition` below for details.
     """
     action_name: pulumi.Input[_builtins.str]
     """
-    A friendly name of the custom action.
+    Friendly name of the custom action.
     """
 
 @pulumi.input_type
@@ -2558,8 +2556,8 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArg
                  action_definition: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgs'],
                  action_name: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgs'] action_definition: A configuration block describing the custom action associated with the `action_name`. See Action Definition below for details.
-        :param pulumi.Input[_builtins.str] action_name: A friendly name of the custom action.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgs'] action_definition: Configuration block describing the custom action associated with the `action_name`. See `action_definition` below for details.
+        :param pulumi.Input[_builtins.str] action_name: Friendly name of the custom action.
         """
         pulumi.set(__self__, "action_definition", action_definition)
         pulumi.set(__self__, "action_name", action_name)
@@ -2568,7 +2566,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArg
     @pulumi.getter(name="actionDefinition")
     def action_definition(self) -> pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgs']:
         """
-        A configuration block describing the custom action associated with the `action_name`. See Action Definition below for details.
+        Configuration block describing the custom action associated with the `action_name`. See `action_definition` below for details.
         """
         return pulumi.get(self, "action_definition")
 
@@ -2580,7 +2578,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArg
     @pulumi.getter(name="actionName")
     def action_name(self) -> pulumi.Input[_builtins.str]:
         """
-        A friendly name of the custom action.
+        Friendly name of the custom action.
         """
         return pulumi.get(self, "action_name")
 
@@ -2592,7 +2590,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArg
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgsDict(TypedDict):
     publish_metric_action: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgsDict']
     """
-    A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+    Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publish_metric_action` below for details.
     """
 
 @pulumi.input_type
@@ -2600,7 +2598,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
     def __init__(__self__, *,
                  publish_metric_action: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs']):
         """
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs'] publish_metric_action: A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs'] publish_metric_action: Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publish_metric_action` below for details.
         """
         pulumi.set(__self__, "publish_metric_action", publish_metric_action)
 
@@ -2608,7 +2606,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
     @pulumi.getter(name="publishMetricAction")
     def publish_metric_action(self) -> pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs']:
         """
-        A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+        Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publish_metric_action` below for details.
         """
         return pulumi.get(self, "publish_metric_action")
 
@@ -2620,7 +2618,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgsDict(TypedDict):
     dimensions: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgsDict']]]
     """
-    Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+    Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
     """
 
 @pulumi.input_type
@@ -2628,7 +2626,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
     def __init__(__self__, *,
                  dimensions: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs']]]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs']]] dimensions: Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs']]] dimensions: Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
         """
         pulumi.set(__self__, "dimensions", dimensions)
 
@@ -2636,7 +2634,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
     @pulumi.getter
     def dimensions(self) -> pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs']]]:
         """
-        Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+        Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
         """
         return pulumi.get(self, "dimensions")
 
@@ -2648,7 +2646,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgsDict(TypedDict):
     value: pulumi.Input[_builtins.str]
     """
-    The value to use in the custom metric dimension.
+    Value to use in the custom metric dimension.
     """
 
 @pulumi.input_type
@@ -2656,7 +2654,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
     def __init__(__self__, *,
                  value: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] value: The value to use in the custom metric dimension.
+        :param pulumi.Input[_builtins.str] value: Value to use in the custom metric dimension.
         """
         pulumi.set(__self__, "value", value)
 
@@ -2664,7 +2662,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
         """
-        The value to use in the custom metric dimension.
+        Value to use in the custom metric dimension.
         """
         return pulumi.get(self, "value")
 
@@ -2676,11 +2674,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionAct
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgsDict(TypedDict):
     priority: pulumi.Input[_builtins.int]
     """
-    A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+    Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
     """
     rule_definition: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgsDict']
     """
-    A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+    Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `rule_definition` below for details.
     """
 
 @pulumi.input_type
@@ -2689,8 +2687,8 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleAr
                  priority: pulumi.Input[_builtins.int],
                  rule_definition: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgs']):
         """
-        :param pulumi.Input[_builtins.int] priority: A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgs'] rule_definition: A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+        :param pulumi.Input[_builtins.int] priority: Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgs'] rule_definition: Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `rule_definition` below for details.
         """
         pulumi.set(__self__, "priority", priority)
         pulumi.set(__self__, "rule_definition", rule_definition)
@@ -2699,7 +2697,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleAr
     @pulumi.getter
     def priority(self) -> pulumi.Input[_builtins.int]:
         """
-        A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+        Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
         """
         return pulumi.get(self, "priority")
 
@@ -2711,7 +2709,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleAr
     @pulumi.getter(name="ruleDefinition")
     def rule_definition(self) -> pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgs']:
         """
-        A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+        Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `rule_definition` below for details.
         """
         return pulumi.get(self, "rule_definition")
 
@@ -2727,7 +2725,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     """
     match_attributes: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgsDict']
     """
-    A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+    Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `match_attributes` below for details.
     """
 
 @pulumi.input_type
@@ -2737,7 +2735,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
                  match_attributes: pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgs']):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] actions: Set of actions to take on a packet that matches one of the stateless rule definition's `match_attributes`. For every rule you must specify 1 standard action, and you can add custom actions. Standard actions include: `aws:pass`, `aws:drop`, `aws:forward_to_sfe`.
-        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgs'] match_attributes: A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+        :param pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgs'] match_attributes: Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `match_attributes` below for details.
         """
         pulumi.set(__self__, "actions", actions)
         pulumi.set(__self__, "match_attributes", match_attributes)
@@ -2758,7 +2756,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="matchAttributes")
     def match_attributes(self) -> pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgs']:
         """
-        A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+        Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `match_attributes` below for details.
         """
         return pulumi.get(self, "match_attributes")
 
@@ -2770,11 +2768,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgsDict(TypedDict):
     destination_ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgsDict']]]]]
     """
-    Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+    Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destination_port` below for details.
     """
     destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgsDict']]]]]
     """
-    Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+    Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
     """
     protocols: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
@@ -2782,11 +2780,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     """
     source_ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgsDict']]]]]
     """
-    Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+    Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `source_port` below for details.
     """
     sources: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgsDict']]]]]
     """
-    Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+    Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
     """
     tcp_flags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagArgsDict']]]]]
     """
@@ -2803,11 +2801,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
                  sources: pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs']]]] = None,
                  tcp_flags: pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgs']]] destination_ports: Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgs']]] destinations: Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgs']]] destination_ports: Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destination_port` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgs']]] destinations: Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] protocols: Set of protocols to inspect for, specified using the protocol's assigned IP number (IANA). If not specified, this matches with any protocol.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs']]] source_ports: Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs']]] sources: Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs']]] source_ports: Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `source_port` below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs']]] sources: Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
         :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagArgs']]] tcp_flags: Set of configuration blocks containing the TCP flags and masks to inspect for. If not specified, this matches with any settings.
         """
         if destination_ports is not None:
@@ -2827,7 +2825,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="destinationPorts")
     def destination_ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgs']]]]:
         """
-        Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+        Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destination_port` below for details.
         """
         return pulumi.get(self, "destination_ports")
 
@@ -2839,7 +2837,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter
     def destinations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgs']]]]:
         """
-        Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+        Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
         """
         return pulumi.get(self, "destinations")
 
@@ -2863,7 +2861,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="sourcePorts")
     def source_ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs']]]]:
         """
-        Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+        Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `source_port` below for details.
         """
         return pulumi.get(self, "source_ports")
 
@@ -2875,7 +2873,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter
     def sources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs']]]]:
         """
-        Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+        Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
         """
         return pulumi.get(self, "sources")
 
@@ -2899,7 +2897,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgsDict(TypedDict):
     address_definition: pulumi.Input[_builtins.str]
     """
-    An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+    IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
     """
 
 @pulumi.input_type
@@ -2907,7 +2905,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     def __init__(__self__, *,
                  address_definition: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] address_definition: An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+        :param pulumi.Input[_builtins.str] address_definition: IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
         """
         pulumi.set(__self__, "address_definition", address_definition)
 
@@ -2915,7 +2913,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="addressDefinition")
     def address_definition(self) -> pulumi.Input[_builtins.str]:
         """
-        An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+        IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
         """
         return pulumi.get(self, "address_definition")
 
@@ -2927,11 +2925,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgsDict(TypedDict):
     from_port: pulumi.Input[_builtins.int]
     """
-    The lower limit of the port range. This must be less than or equal to the `to_port`.
+    Lower limit of the port range. This must be less than or equal to the `to_port`.
     """
     to_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The upper limit of the port range. This must be greater than or equal to the `from_port`.
+    Upper limit of the port range. This must be greater than or equal to the `from_port`.
     """
 
 @pulumi.input_type
@@ -2940,8 +2938,8 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
                  from_port: pulumi.Input[_builtins.int],
                  to_port: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] from_port: The lower limit of the port range. This must be less than or equal to the `to_port`.
-        :param pulumi.Input[_builtins.int] to_port: The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        :param pulumi.Input[_builtins.int] from_port: Lower limit of the port range. This must be less than or equal to the `to_port`.
+        :param pulumi.Input[_builtins.int] to_port: Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         pulumi.set(__self__, "from_port", from_port)
         if to_port is not None:
@@ -2951,7 +2949,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="fromPort")
     def from_port(self) -> pulumi.Input[_builtins.int]:
         """
-        The lower limit of the port range. This must be less than or equal to the `to_port`.
+        Lower limit of the port range. This must be less than or equal to the `to_port`.
         """
         return pulumi.get(self, "from_port")
 
@@ -2963,7 +2961,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="toPort")
     def to_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         return pulumi.get(self, "to_port")
 
@@ -2975,7 +2973,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgsDict(TypedDict):
     address_definition: pulumi.Input[_builtins.str]
     """
-    An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+    IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
     """
 
 @pulumi.input_type
@@ -2983,7 +2981,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     def __init__(__self__, *,
                  address_definition: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] address_definition: An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+        :param pulumi.Input[_builtins.str] address_definition: IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
         """
         pulumi.set(__self__, "address_definition", address_definition)
 
@@ -2991,7 +2989,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="addressDefinition")
     def address_definition(self) -> pulumi.Input[_builtins.str]:
         """
-        An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+        IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
         """
         return pulumi.get(self, "address_definition")
 
@@ -3003,11 +3001,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgsDict(TypedDict):
     from_port: pulumi.Input[_builtins.int]
     """
-    The lower limit of the port range. This must be less than or equal to the `to_port`.
+    Lower limit of the port range. This must be less than or equal to the `to_port`.
     """
     to_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The upper limit of the port range. This must be greater than or equal to the `from_port`.
+    Upper limit of the port range. This must be greater than or equal to the `from_port`.
     """
 
 @pulumi.input_type
@@ -3016,8 +3014,8 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
                  from_port: pulumi.Input[_builtins.int],
                  to_port: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] from_port: The lower limit of the port range. This must be less than or equal to the `to_port`.
-        :param pulumi.Input[_builtins.int] to_port: The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        :param pulumi.Input[_builtins.int] from_port: Lower limit of the port range. This must be less than or equal to the `to_port`.
+        :param pulumi.Input[_builtins.int] to_port: Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         pulumi.set(__self__, "from_port", from_port)
         if to_port is not None:
@@ -3027,7 +3025,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="fromPort")
     def from_port(self) -> pulumi.Input[_builtins.int]:
         """
-        The lower limit of the port range. This must be less than or equal to the `to_port`.
+        Lower limit of the port range. This must be less than or equal to the `to_port`.
         """
         return pulumi.get(self, "from_port")
 
@@ -3039,7 +3037,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter(name="toPort")
     def to_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         return pulumi.get(self, "to_port")
 
@@ -3051,13 +3049,11 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagArgsDict(TypedDict):
     flags: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`.
-    Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+    Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
     """
     masks: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-    Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+    Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
     """
 
 @pulumi.input_type
@@ -3066,10 +3062,8 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
                  flags: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  masks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] flags: Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`.
-               Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] masks: Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-               Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] flags: Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] masks: Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
         """
         pulumi.set(__self__, "flags", flags)
         if masks is not None:
@@ -3079,8 +3073,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter
     def flags(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`.
-        Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+        Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
         """
         return pulumi.get(self, "flags")
 
@@ -3092,8 +3085,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
     @pulumi.getter
     def masks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-        Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+        Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
         """
         return pulumi.get(self, "masks")
 
@@ -3105,7 +3097,7 @@ class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRu
 class RuleGroupRuleGroupStatefulRuleOptionsArgsDict(TypedDict):
     rule_order: pulumi.Input[_builtins.str]
     """
-    Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+    How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
     """
 
 @pulumi.input_type
@@ -3113,7 +3105,7 @@ class RuleGroupRuleGroupStatefulRuleOptionsArgs:
     def __init__(__self__, *,
                  rule_order: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] rule_order: Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+        :param pulumi.Input[_builtins.str] rule_order: How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
         """
         pulumi.set(__self__, "rule_order", rule_order)
 
@@ -3121,7 +3113,7 @@ class RuleGroupRuleGroupStatefulRuleOptionsArgs:
     @pulumi.getter(name="ruleOrder")
     def rule_order(self) -> pulumi.Input[_builtins.str]:
         """
-        Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+        How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
         """
         return pulumi.get(self, "rule_order")
 
@@ -3534,13 +3526,23 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
 
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusArgsDict(TypedDict):
     revoked_status_action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+    """
     unknown_status_action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+    """
 
 @pulumi.input_type
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusArgs:
     def __init__(__self__, *,
                  revoked_status_action: pulumi.Input[Optional[_builtins.str]] = None,
                  unknown_status_action: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] revoked_status_action: How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+        :param pulumi.Input[_builtins.str] unknown_status_action: How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+        """
         if revoked_status_action is not None:
             pulumi.set(__self__, "revoked_status_action", revoked_status_action)
         if unknown_status_action is not None:
@@ -3549,6 +3551,9 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @_builtins.property
     @pulumi.getter(name="revokedStatusAction")
     def revoked_status_action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+        """
         return pulumi.get(self, "revoked_status_action")
 
     @revoked_status_action.setter
@@ -3558,6 +3563,9 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @_builtins.property
     @pulumi.getter(name="unknownStatusAction")
     def unknown_status_action(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+        """
         return pulumi.get(self, "unknown_status_action")
 
     @unknown_status_action.setter
@@ -3568,7 +3576,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeArgsDict(TypedDict):
     destinations: pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgsDict']]]
     """
-    Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+    Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
     """
     protocols: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
     """
@@ -3576,15 +3584,15 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     """
     destination_ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgsDict']]]]]
     """
-    Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+    Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destination_ports` Block below for details.
     """
     source_ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgsDict']]]]]
     """
-    Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+    Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `source_ports` Block below for details.
     """
     sources: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgsDict']]]]]
     """
-    Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+    Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
     """
 
 @pulumi.input_type
@@ -3596,11 +3604,11 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
                  source_ports: pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs']]]] = None,
                  sources: pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs']]] destinations: Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs']]] destinations: Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] protocols: Set of protocols to inspect for, specified using the protocol's assigned IP number (IANA). Network Firewall currently supports TCP only. Valid values: `6`
-        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgs']]] destination_ports: Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs']]] source_ports: Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs']]] sources: Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgs']]] destination_ports: Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destination_ports` Block below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs']]] source_ports: Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `source_ports` Block below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs']]] sources: Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
         """
         pulumi.set(__self__, "destinations", destinations)
         pulumi.set(__self__, "protocols", protocols)
@@ -3615,7 +3623,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter
     def destinations(self) -> pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs']]]:
         """
-        Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+        Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
         """
         return pulumi.get(self, "destinations")
 
@@ -3639,7 +3647,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="destinationPorts")
     def destination_ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgs']]]]:
         """
-        Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+        Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destination_ports` Block below for details.
         """
         return pulumi.get(self, "destination_ports")
 
@@ -3651,7 +3659,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="sourcePorts")
     def source_ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs']]]]:
         """
-        Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+        Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `source_ports` Block below for details.
         """
         return pulumi.get(self, "source_ports")
 
@@ -3663,7 +3671,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter
     def sources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs']]]]:
         """
-        Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+        Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
         """
         return pulumi.get(self, "sources")
 
@@ -3675,7 +3683,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgsDict(TypedDict):
     address_definition: pulumi.Input[_builtins.str]
     """
-    An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+    IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
     """
 
 @pulumi.input_type
@@ -3683,7 +3691,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     def __init__(__self__, *,
                  address_definition: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] address_definition: An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+        :param pulumi.Input[_builtins.str] address_definition: IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
         """
         pulumi.set(__self__, "address_definition", address_definition)
 
@@ -3691,7 +3699,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="addressDefinition")
     def address_definition(self) -> pulumi.Input[_builtins.str]:
         """
-        An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+        IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
         """
         return pulumi.get(self, "address_definition")
 
@@ -3703,11 +3711,11 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgsDict(TypedDict):
     from_port: pulumi.Input[_builtins.int]
     """
-    The lower limit of the port range. This must be less than or equal to the `to_port`.
+    Lower limit of the port range. This must be less than or equal to the `to_port`.
     """
     to_port: pulumi.Input[_builtins.int]
     """
-    The upper limit of the port range. This must be greater than or equal to the `from_port`.
+    Upper limit of the port range. This must be greater than or equal to the `from_port`.
     """
 
 @pulumi.input_type
@@ -3716,8 +3724,8 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
                  from_port: pulumi.Input[_builtins.int],
                  to_port: pulumi.Input[_builtins.int]):
         """
-        :param pulumi.Input[_builtins.int] from_port: The lower limit of the port range. This must be less than or equal to the `to_port`.
-        :param pulumi.Input[_builtins.int] to_port: The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        :param pulumi.Input[_builtins.int] from_port: Lower limit of the port range. This must be less than or equal to the `to_port`.
+        :param pulumi.Input[_builtins.int] to_port: Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         pulumi.set(__self__, "from_port", from_port)
         pulumi.set(__self__, "to_port", to_port)
@@ -3726,7 +3734,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="fromPort")
     def from_port(self) -> pulumi.Input[_builtins.int]:
         """
-        The lower limit of the port range. This must be less than or equal to the `to_port`.
+        Lower limit of the port range. This must be less than or equal to the `to_port`.
         """
         return pulumi.get(self, "from_port")
 
@@ -3738,7 +3746,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="toPort")
     def to_port(self) -> pulumi.Input[_builtins.int]:
         """
-        The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         return pulumi.get(self, "to_port")
 
@@ -3750,7 +3758,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgsDict(TypedDict):
     address_definition: pulumi.Input[_builtins.str]
     """
-    An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+    IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
     """
 
 @pulumi.input_type
@@ -3758,7 +3766,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     def __init__(__self__, *,
                  address_definition: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] address_definition: An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+        :param pulumi.Input[_builtins.str] address_definition: IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
         """
         pulumi.set(__self__, "address_definition", address_definition)
 
@@ -3766,7 +3774,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="addressDefinition")
     def address_definition(self) -> pulumi.Input[_builtins.str]:
         """
-        An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+        IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
         """
         return pulumi.get(self, "address_definition")
 
@@ -3778,11 +3786,11 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgsDict(TypedDict):
     from_port: pulumi.Input[_builtins.int]
     """
-    The lower limit of the port range. This must be less than or equal to the `to_port`.
+    Lower limit of the port range. This must be less than or equal to the `to_port`.
     """
     to_port: pulumi.Input[_builtins.int]
     """
-    The upper limit of the port range. This must be greater than or equal to the `from_port`.
+    Upper limit of the port range. This must be greater than or equal to the `from_port`.
     """
 
 @pulumi.input_type
@@ -3791,8 +3799,8 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
                  from_port: pulumi.Input[_builtins.int],
                  to_port: pulumi.Input[_builtins.int]):
         """
-        :param pulumi.Input[_builtins.int] from_port: The lower limit of the port range. This must be less than or equal to the `to_port`.
-        :param pulumi.Input[_builtins.int] to_port: The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        :param pulumi.Input[_builtins.int] from_port: Lower limit of the port range. This must be less than or equal to the `to_port`.
+        :param pulumi.Input[_builtins.int] to_port: Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         pulumi.set(__self__, "from_port", from_port)
         pulumi.set(__self__, "to_port", to_port)
@@ -3801,7 +3809,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="fromPort")
     def from_port(self) -> pulumi.Input[_builtins.int]:
         """
-        The lower limit of the port range. This must be less than or equal to the `to_port`.
+        Lower limit of the port range. This must be less than or equal to the `to_port`.
         """
         return pulumi.get(self, "from_port")
 
@@ -3813,7 +3821,7 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
     @pulumi.getter(name="toPort")
     def to_port(self) -> pulumi.Input[_builtins.int]:
         """
-        The upper limit of the port range. This must be greater than or equal to the `from_port`.
+        Upper limit of the port range. This must be greater than or equal to the `from_port`.
         """
         return pulumi.get(self, "to_port")
 
@@ -3854,11 +3862,11 @@ class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfi
 class VpcEndpointAssociationSubnetMappingArgsDict(TypedDict):
     subnet_id: pulumi.Input[_builtins.str]
     """
-    The unique identifier for the subnet.
+    Unique identifier for the subnet.
     """
     ip_address_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+    Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
     """
 
 @pulumi.input_type
@@ -3867,8 +3875,8 @@ class VpcEndpointAssociationSubnetMappingArgs:
                  subnet_id: pulumi.Input[_builtins.str],
                  ip_address_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] subnet_id: The unique identifier for the subnet.
-        :param pulumi.Input[_builtins.str] ip_address_type: The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+        :param pulumi.Input[_builtins.str] subnet_id: Unique identifier for the subnet.
+        :param pulumi.Input[_builtins.str] ip_address_type: Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
         """
         pulumi.set(__self__, "subnet_id", subnet_id)
         if ip_address_type is not None:
@@ -3878,7 +3886,7 @@ class VpcEndpointAssociationSubnetMappingArgs:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier for the subnet.
+        Unique identifier for the subnet.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -3890,7 +3898,7 @@ class VpcEndpointAssociationSubnetMappingArgs:
     @pulumi.getter(name="ipAddressType")
     def ip_address_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+        Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
         """
         return pulumi.get(self, "ip_address_type")
 
@@ -3983,7 +3991,7 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateArgs
     """
     availability_zone: pulumi.Input[_builtins.str]
     """
-    The Availability Zone where the subnet is configured.
+    Availability Zone where the subnet is configured.
     """
 
 @pulumi.input_type
@@ -3993,7 +4001,7 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateArgs
                  availability_zone: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[Sequence[pulumi.Input['VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentArgs']]] attachments: Nested list describing the attachment status of the firewall's VPC Endpoint Association with a single VPC subnet.
-        :param pulumi.Input[_builtins.str] availability_zone: The Availability Zone where the subnet is configured.
+        :param pulumi.Input[_builtins.str] availability_zone: Availability Zone where the subnet is configured.
         """
         pulumi.set(__self__, "attachments", attachments)
         pulumi.set(__self__, "availability_zone", availability_zone)
@@ -4014,7 +4022,7 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateArgs
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> pulumi.Input[_builtins.str]:
         """
-        The Availability Zone where the subnet is configured.
+        Availability Zone where the subnet is configured.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -4026,13 +4034,19 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateArgs
 class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentArgsDict(TypedDict):
     endpoint_id: pulumi.Input[_builtins.str]
     """
-    The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+    Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
     """
     status: pulumi.Input[_builtins.str]
+    """
+    Current status of the VPC endpoint association attachment.
+    """
     status_message: pulumi.Input[_builtins.str]
+    """
+    Message providing additional information about the current status of the attachment.
+    """
     subnet_id: pulumi.Input[_builtins.str]
     """
-    The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+    Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
     """
 
 @pulumi.input_type
@@ -4043,8 +4057,10 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAtta
                  status_message: pulumi.Input[_builtins.str],
                  subnet_id: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] endpoint_id: The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
-        :param pulumi.Input[_builtins.str] subnet_id: The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_id: Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+        :param pulumi.Input[_builtins.str] status: Current status of the VPC endpoint association attachment.
+        :param pulumi.Input[_builtins.str] status_message: Message providing additional information about the current status of the attachment.
+        :param pulumi.Input[_builtins.str] subnet_id: Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
         """
         pulumi.set(__self__, "endpoint_id", endpoint_id)
         pulumi.set(__self__, "status", status)
@@ -4055,7 +4071,7 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAtta
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+        Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -4066,6 +4082,9 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAtta
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
+        """
+        Current status of the VPC endpoint association attachment.
+        """
         return pulumi.get(self, "status")
 
     @status.setter
@@ -4075,6 +4094,9 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAtta
     @_builtins.property
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[_builtins.str]:
+        """
+        Message providing additional information about the current status of the attachment.
+        """
         return pulumi.get(self, "status_message")
 
     @status_message.setter
@@ -4085,7 +4107,7 @@ class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAtta
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+        Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
         """
         return pulumi.get(self, "subnet_id")
 

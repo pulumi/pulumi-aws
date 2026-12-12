@@ -33,14 +33,14 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroupArgs extends 
     }
 
     /**
-     * This identifies the network function group container.
+     * Name of the network function group container.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return This identifies the network function group container.
+     * @return Name of the network function group container.
      * 
      */
     public Output<String> name() {
@@ -48,14 +48,14 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroupArgs extends 
     }
 
     /**
-     * This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+     * Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
      * 
      */
     @Import(name="requireAttachmentAcceptance", required=true)
     private Output<Boolean> requireAttachmentAcceptance;
 
     /**
-     * @return This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+     * @return Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
      * 
      */
     public Output<Boolean> requireAttachmentAcceptance() {
@@ -110,7 +110,7 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroupArgs extends 
         }
 
         /**
-         * @param name This identifies the network function group container.
+         * @param name Name of the network function group container.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroupArgs extends 
         }
 
         /**
-         * @param name This identifies the network function group container.
+         * @param name Name of the network function group container.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroupArgs extends 
         }
 
         /**
-         * @param requireAttachmentAcceptance This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+         * @param requireAttachmentAcceptance Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroupArgs extends 
         }
 
         /**
-         * @param requireAttachmentAcceptance This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+         * @param requireAttachmentAcceptance Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
          * 
          * @return builder
          * 

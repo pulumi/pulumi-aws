@@ -15,14 +15,14 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
     public static final AttachmentRoutingPolicyLabelArgs Empty = new AttachmentRoutingPolicyLabelArgs();
 
     /**
-     * The ID of the attachment to apply the routing policy label to.
+     * ID of the attachment to apply the routing policy label to.
      * 
      */
     @Import(name="attachmentId", required=true)
     private Output<String> attachmentId;
 
     /**
-     * @return The ID of the attachment to apply the routing policy label to.
+     * @return ID of the attachment to apply the routing policy label to.
      * 
      */
     public Output<String> attachmentId() {
@@ -30,14 +30,14 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
     }
 
     /**
-     * The ID of the core network containing the attachment.
+     * ID of the core network containing the attachment.
      * 
      */
     @Import(name="coreNetworkId", required=true)
     private Output<String> coreNetworkId;
 
     /**
-     * @return The ID of the core network containing the attachment.
+     * @return ID of the core network containing the attachment.
      * 
      */
     public Output<String> coreNetworkId() {
@@ -45,14 +45,14 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
     }
 
     /**
-     * The routing policy label to apply to the attachment.
+     * Routing policy label to apply to the attachment.
      * 
      */
     @Import(name="routingPolicyLabel", required=true)
     private Output<String> routingPolicyLabel;
 
     /**
-     * @return The routing policy label to apply to the attachment.
+     * @return Routing policy label to apply to the attachment.
      * 
      */
     public Output<String> routingPolicyLabel() {
@@ -86,7 +86,7 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
         }
 
         /**
-         * @param attachmentId The ID of the attachment to apply the routing policy label to.
+         * @param attachmentId ID of the attachment to apply the routing policy label to.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
         }
 
         /**
-         * @param attachmentId The ID of the attachment to apply the routing policy label to.
+         * @param attachmentId ID of the attachment to apply the routing policy label to.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
         }
 
         /**
-         * @param coreNetworkId The ID of the core network containing the attachment.
+         * @param coreNetworkId ID of the core network containing the attachment.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
         }
 
         /**
-         * @param coreNetworkId The ID of the core network containing the attachment.
+         * @param coreNetworkId ID of the core network containing the attachment.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
         }
 
         /**
-         * @param routingPolicyLabel The routing policy label to apply to the attachment.
+         * @param routingPolicyLabel Routing policy label to apply to the attachment.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class AttachmentRoutingPolicyLabelArgs extends com.pulumi.resources
         }
 
         /**
-         * @param routingPolicyLabel The routing policy label to apply to the attachment.
+         * @param routingPolicyLabel Routing policy label to apply to the attachment.
          * 
          * @return builder
          * 

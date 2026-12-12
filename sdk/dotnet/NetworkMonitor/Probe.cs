@@ -54,44 +54,50 @@ namespace Pulumi.Aws.NetworkMonitor
     [AwsResourceType("aws:networkmonitor/probe:Probe")]
     public partial class Probe : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Address family of the probe. Valid values are `IPV4` and `IPV6`.
+        /// </summary>
         [Output("addressFamily")]
         public Output<string> AddressFamily { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the attachment.
+        /// ARN of the attachment.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The destination IP address. This must be either IPV4 or IPV6.
+        /// Destination IP address. This must be either IPV4 or IPV6.
         /// </summary>
         [Output("destination")]
         public Output<string> Destination { get; private set; } = null!;
 
         /// <summary>
-        /// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        /// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
         /// </summary>
         [Output("destinationPort")]
         public Output<int?> DestinationPort { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the monitor.
+        /// Name of the monitor.
         /// </summary>
         [Output("monitorName")]
         public Output<string> MonitorName { get; private set; } = null!;
 
         /// <summary>
-        /// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        /// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
         /// </summary>
         [Output("packetSize")]
         public Output<int> PacketSize { get; private set; } = null!;
 
+        /// <summary>
+        /// ID of the probe.
+        /// </summary>
         [Output("probeId")]
         public Output<string> ProbeId { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        /// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         /// </summary>
         [Output("protocol")]
         public Output<string> Protocol { get; private set; } = null!;
@@ -103,7 +109,7 @@ namespace Pulumi.Aws.NetworkMonitor
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the subnet.
+        /// ARN of the subnet.
         /// </summary>
         [Output("sourceArn")]
         public Output<string> SourceArn { get; private set; } = null!;
@@ -115,11 +121,14 @@ namespace Pulumi.Aws.NetworkMonitor
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
 
+        /// <summary>
+        /// ID of the VPC associated with the probe's subnet.
+        /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
 
@@ -170,31 +179,31 @@ namespace Pulumi.Aws.NetworkMonitor
     public sealed class ProbeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The destination IP address. This must be either IPV4 or IPV6.
+        /// Destination IP address. This must be either IPV4 or IPV6.
         /// </summary>
         [Input("destination", required: true)]
         public Input<string> Destination { get; set; } = null!;
 
         /// <summary>
-        /// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        /// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
         /// </summary>
         [Input("destinationPort")]
         public Input<int>? DestinationPort { get; set; }
 
         /// <summary>
-        /// The name of the monitor.
+        /// Name of the monitor.
         /// </summary>
         [Input("monitorName", required: true)]
         public Input<string> MonitorName { get; set; } = null!;
 
         /// <summary>
-        /// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        /// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
         /// </summary>
         [Input("packetSize")]
         public Input<int>? PacketSize { get; set; }
 
         /// <summary>
-        /// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        /// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         /// </summary>
         [Input("protocol", required: true)]
         public Input<string> Protocol { get; set; } = null!;
@@ -206,7 +215,7 @@ namespace Pulumi.Aws.NetworkMonitor
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ARN of the subnet.
+        /// ARN of the subnet.
         /// </summary>
         [Input("sourceArn", required: true)]
         public Input<string> SourceArn { get; set; } = null!;
@@ -231,44 +240,50 @@ namespace Pulumi.Aws.NetworkMonitor
 
     public sealed class ProbeState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Address family of the probe. Valid values are `IPV4` and `IPV6`.
+        /// </summary>
         [Input("addressFamily")]
         public Input<string>? AddressFamily { get; set; }
 
         /// <summary>
-        /// The ARN of the attachment.
+        /// ARN of the attachment.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The destination IP address. This must be either IPV4 or IPV6.
+        /// Destination IP address. This must be either IPV4 or IPV6.
         /// </summary>
         [Input("destination")]
         public Input<string>? Destination { get; set; }
 
         /// <summary>
-        /// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        /// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
         /// </summary>
         [Input("destinationPort")]
         public Input<int>? DestinationPort { get; set; }
 
         /// <summary>
-        /// The name of the monitor.
+        /// Name of the monitor.
         /// </summary>
         [Input("monitorName")]
         public Input<string>? MonitorName { get; set; }
 
         /// <summary>
-        /// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        /// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
         /// </summary>
         [Input("packetSize")]
         public Input<int>? PacketSize { get; set; }
 
+        /// <summary>
+        /// ID of the probe.
+        /// </summary>
         [Input("probeId")]
         public Input<string>? ProbeId { get; set; }
 
         /// <summary>
-        /// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        /// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
@@ -280,7 +295,7 @@ namespace Pulumi.Aws.NetworkMonitor
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ARN of the subnet.
+        /// ARN of the subnet.
         /// </summary>
         [Input("sourceArn")]
         public Input<string>? SourceArn { get; set; }
@@ -301,7 +316,7 @@ namespace Pulumi.Aws.NetworkMonitor
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -309,6 +324,9 @@ namespace Pulumi.Aws.NetworkMonitor
             set => _tagsAll = value;
         }
 
+        /// <summary>
+        /// ID of the VPC associated with the probe's subnet.
+        /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 

@@ -22,15 +22,15 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string? ConditionLogic;
         /// <summary>
-        /// A block argument. Detailed Below.
+        /// Block argument. Detailed Below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCoreNetworkPolicyDocumentAttachmentPolicyConditionResult> Conditions;
         /// <summary>
-        /// A user-defined description that further helps identify the rule.
+        /// User-defined description that further helps identify the rule.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+        /// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
         /// </summary>
         public readonly int RuleNumber;
 

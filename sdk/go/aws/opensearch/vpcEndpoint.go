@@ -62,9 +62,9 @@ import (
 type VpcEndpoint struct {
 	pulumi.CustomResourceState
 
-	// ARN of the domain to create the endpoint for
+	// ARN of the domain to create the endpoint for.
 	DomainArn pulumi.StringOutput `pulumi:"domainArn"`
-	// The connection endpoint ID for connecting to the domain.
+	// Connection endpoint ID for connecting to the domain.
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -108,9 +108,9 @@ func GetVpcEndpoint(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpcEndpoint resources.
 type vpcEndpointState struct {
-	// ARN of the domain to create the endpoint for
+	// ARN of the domain to create the endpoint for.
 	DomainArn *string `pulumi:"domainArn"`
-	// The connection endpoint ID for connecting to the domain.
+	// Connection endpoint ID for connecting to the domain.
 	Endpoint *string `pulumi:"endpoint"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -119,9 +119,9 @@ type vpcEndpointState struct {
 }
 
 type VpcEndpointState struct {
-	// ARN of the domain to create the endpoint for
+	// ARN of the domain to create the endpoint for.
 	DomainArn pulumi.StringPtrInput
-	// The connection endpoint ID for connecting to the domain.
+	// Connection endpoint ID for connecting to the domain.
 	Endpoint pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -140,7 +140,7 @@ func VpcEndpointExists(ctx *pulumi.Context,
 }
 
 type vpcEndpointArgs struct {
-	// ARN of the domain to create the endpoint for
+	// ARN of the domain to create the endpoint for.
 	DomainArn string `pulumi:"domainArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -150,7 +150,7 @@ type vpcEndpointArgs struct {
 
 // The set of arguments for constructing a VpcEndpoint resource.
 type VpcEndpointArgs struct {
-	// ARN of the domain to create the endpoint for
+	// ARN of the domain to create the endpoint for.
 	DomainArn pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -245,12 +245,12 @@ func (o VpcEndpointOutput) ToVpcEndpointOutputWithContext(ctx context.Context) V
 	return o
 }
 
-// ARN of the domain to create the endpoint for
+// ARN of the domain to create the endpoint for.
 func (o VpcEndpointOutput) DomainArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.DomainArn }).(pulumi.StringOutput)
 }
 
-// The connection endpoint ID for connecting to the domain.
+// Connection endpoint ID for connecting to the domain.
 func (o VpcEndpointOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpoint) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }

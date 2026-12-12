@@ -31,11 +31,11 @@ class OutboundConnectionArgs:
         """
         The set of arguments for constructing a OutboundConnection resource.
 
-        :param pulumi.Input[_builtins.str] connection_alias: Specifies the connection alias that will be used by the customer for this connection.
+        :param pulumi.Input[_builtins.str] connection_alias: Connection alias that will be used by the customer for this connection.
         :param pulumi.Input['OutboundConnectionLocalDomainInfoArgs'] local_domain_info: Configuration block for the local Opensearch domain.
         :param pulumi.Input['OutboundConnectionRemoteDomainInfoArgs'] remote_domain_info: Configuration block for the remote Opensearch domain.
         :param pulumi.Input[_builtins.bool] accept_connection: Accepts the connection.
-        :param pulumi.Input[_builtins.str] connection_mode: Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        :param pulumi.Input[_builtins.str] connection_mode: Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         :param pulumi.Input['OutboundConnectionConnectionPropertiesArgs'] connection_properties: Configuration block for the outbound connection.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -55,7 +55,7 @@ class OutboundConnectionArgs:
     @pulumi.getter(name="connectionAlias")
     def connection_alias(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies the connection alias that will be used by the customer for this connection.
+        Connection alias that will be used by the customer for this connection.
         """
         return pulumi.get(self, "connection_alias")
 
@@ -103,7 +103,7 @@ class OutboundConnectionArgs:
     @pulumi.getter(name="connectionMode")
     def connection_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         """
         return pulumi.get(self, "connection_mode")
 
@@ -151,8 +151,8 @@ class _OutboundConnectionState:
         Input properties used for looking up and filtering OutboundConnection resources.
 
         :param pulumi.Input[_builtins.bool] accept_connection: Accepts the connection.
-        :param pulumi.Input[_builtins.str] connection_alias: Specifies the connection alias that will be used by the customer for this connection.
-        :param pulumi.Input[_builtins.str] connection_mode: Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        :param pulumi.Input[_builtins.str] connection_alias: Connection alias that will be used by the customer for this connection.
+        :param pulumi.Input[_builtins.str] connection_mode: Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         :param pulumi.Input['OutboundConnectionConnectionPropertiesArgs'] connection_properties: Configuration block for the outbound connection.
         :param pulumi.Input[_builtins.str] connection_status: Status of the connection request.
         :param pulumi.Input['OutboundConnectionLocalDomainInfoArgs'] local_domain_info: Configuration block for the local Opensearch domain.
@@ -192,7 +192,7 @@ class _OutboundConnectionState:
     @pulumi.getter(name="connectionAlias")
     def connection_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the connection alias that will be used by the customer for this connection.
+        Connection alias that will be used by the customer for this connection.
         """
         return pulumi.get(self, "connection_alias")
 
@@ -204,7 +204,7 @@ class _OutboundConnectionState:
     @pulumi.getter(name="connectionMode")
     def connection_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         """
         return pulumi.get(self, "connection_mode")
 
@@ -327,8 +327,8 @@ class OutboundConnection(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] accept_connection: Accepts the connection.
-        :param pulumi.Input[_builtins.str] connection_alias: Specifies the connection alias that will be used by the customer for this connection.
-        :param pulumi.Input[_builtins.str] connection_mode: Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        :param pulumi.Input[_builtins.str] connection_alias: Connection alias that will be used by the customer for this connection.
+        :param pulumi.Input[_builtins.str] connection_mode: Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         :param pulumi.Input[Union['OutboundConnectionConnectionPropertiesArgs', 'OutboundConnectionConnectionPropertiesArgsDict', 'outputs.OutboundConnectionConnectionProperties']] connection_properties: Configuration block for the outbound connection.
         :param pulumi.Input[Union['OutboundConnectionLocalDomainInfoArgs', 'OutboundConnectionLocalDomainInfoArgsDict', 'outputs.OutboundConnectionLocalDomainInfo']] local_domain_info: Configuration block for the local Opensearch domain.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -448,8 +448,8 @@ class OutboundConnection(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] accept_connection: Accepts the connection.
-        :param pulumi.Input[_builtins.str] connection_alias: Specifies the connection alias that will be used by the customer for this connection.
-        :param pulumi.Input[_builtins.str] connection_mode: Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        :param pulumi.Input[_builtins.str] connection_alias: Connection alias that will be used by the customer for this connection.
+        :param pulumi.Input[_builtins.str] connection_mode: Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         :param pulumi.Input[Union['OutboundConnectionConnectionPropertiesArgs', 'OutboundConnectionConnectionPropertiesArgsDict', 'outputs.OutboundConnectionConnectionProperties']] connection_properties: Configuration block for the outbound connection.
         :param pulumi.Input[_builtins.str] connection_status: Status of the connection request.
         :param pulumi.Input[Union['OutboundConnectionLocalDomainInfoArgs', 'OutboundConnectionLocalDomainInfoArgsDict', 'outputs.OutboundConnectionLocalDomainInfo']] local_domain_info: Configuration block for the local Opensearch domain.
@@ -504,7 +504,7 @@ class OutboundConnection(pulumi.CustomResource):
     @pulumi.getter(name="connectionAlias")
     def connection_alias(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies the connection alias that will be used by the customer for this connection.
+        Connection alias that will be used by the customer for this connection.
         """
         return pulumi.get(self, "connection_alias")
 
@@ -512,7 +512,7 @@ class OutboundConnection(pulumi.CustomResource):
     @pulumi.getter(name="connectionMode")
     def connection_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         """
         return pulumi.get(self, "connection_mode")
 

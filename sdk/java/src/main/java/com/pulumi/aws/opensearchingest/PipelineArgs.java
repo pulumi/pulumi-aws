@@ -69,14 +69,14 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     @Import(name="maxUnits", required=true)
     private Output<Integer> maxUnits;
 
     /**
-     * @return The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * @return Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     public Output<Integer> maxUnits() {
@@ -84,14 +84,14 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     @Import(name="minUnits", required=true)
     private Output<Integer> minUnits;
 
     /**
-     * @return The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * @return Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     public Output<Integer> minUnits() {
@@ -99,14 +99,14 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+     * Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
      * 
      */
     @Import(name="pipelineConfigurationBody", required=true)
     private Output<String> pipelineConfigurationBody;
 
     /**
-     * @return The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+     * @return Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
      * 
      */
     public Output<String> pipelineConfigurationBody() {
@@ -163,14 +163,14 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -298,7 +298,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxUnits The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+         * @param maxUnits Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maxUnits The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+         * @param maxUnits Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minUnits The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+         * @param minUnits Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param minUnits The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+         * @param minUnits Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pipelineConfigurationBody The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+         * @param pipelineConfigurationBody Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pipelineConfigurationBody The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+         * @param pipelineConfigurationBody Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
          * 
          * @return builder
          * 
@@ -428,7 +428,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -439,7 +439,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 

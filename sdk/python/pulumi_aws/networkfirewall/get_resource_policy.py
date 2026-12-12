@@ -52,7 +52,7 @@ class GetResourcePolicyResult:
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The policy for the resource.
+        Policy for the resource.
         """
         return pulumi.get(self, "policy")
 

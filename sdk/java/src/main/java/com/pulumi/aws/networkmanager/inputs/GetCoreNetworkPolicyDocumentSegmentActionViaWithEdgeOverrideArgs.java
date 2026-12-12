@@ -17,14 +17,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
     public static final GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs Empty = new GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs();
 
     /**
-     * A list of a list of strings. The list of edges associated with the network function group.
+     * List of lists of strings. The list of edges associated with the network function group.
      * 
      */
     @Import(name="edgeSets")
     private @Nullable Output<List<List<String>>> edgeSets;
 
     /**
-     * @return A list of a list of strings. The list of edges associated with the network function group.
+     * @return List of lists of strings. The list of edges associated with the network function group.
      * 
      */
     public Optional<Output<List<List<String>>>> edgeSets() {
@@ -32,7 +32,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
     }
 
     /**
-     * The preferred edge to use.
+     * Preferred edge to use.
      * 
      * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
      * 
@@ -42,7 +42,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
     private @Nullable Output<String> useEdge;
 
     /**
-     * @return The preferred edge to use.
+     * @return Preferred edge to use.
      * 
      * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
      * 
@@ -53,14 +53,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
     }
 
     /**
-     * The preferred edge to use.
+     * Preferred edge to use.
      * 
      */
     @Import(name="useEdgeLocation")
     private @Nullable Output<String> useEdgeLocation;
 
     /**
-     * @return The preferred edge to use.
+     * @return Preferred edge to use.
      * 
      */
     public Optional<Output<String>> useEdgeLocation() {
@@ -94,7 +94,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
         }
 
         /**
-         * @param edgeSets A list of a list of strings. The list of edges associated with the network function group.
+         * @param edgeSets List of lists of strings. The list of edges associated with the network function group.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
         }
 
         /**
-         * @param edgeSets A list of a list of strings. The list of edges associated with the network function group.
+         * @param edgeSets List of lists of strings. The list of edges associated with the network function group.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
         }
 
         /**
-         * @param edgeSets A list of a list of strings. The list of edges associated with the network function group.
+         * @param edgeSets List of lists of strings. The list of edges associated with the network function group.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
         }
 
         /**
-         * @param useEdge The preferred edge to use.
+         * @param useEdge Preferred edge to use.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
         }
 
         /**
-         * @param useEdge The preferred edge to use.
+         * @param useEdge Preferred edge to use.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
         }
 
         /**
-         * @param useEdgeLocation The preferred edge to use.
+         * @param useEdgeLocation Preferred edge to use.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideA
         }
 
         /**
-         * @param useEdgeLocation The preferred edge to use.
+         * @param useEdgeLocation Preferred edge to use.
          * 
          * @return builder
          * 

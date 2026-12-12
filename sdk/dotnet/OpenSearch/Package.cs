@@ -67,7 +67,7 @@ namespace Pulumi.Aws.OpenSearch
     public partial class Package : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The current version of the package.
+        /// Current version of the package.
         /// </summary>
         [Output("availablePackageVersion")]
         public Output<string> AvailablePackageVersion { get; private set; } = null!;
@@ -84,6 +84,9 @@ namespace Pulumi.Aws.OpenSearch
         [Output("packageDescription")]
         public Output<string?> PackageDescription { get; private set; } = null!;
 
+        /// <summary>
+        /// ID of the package.
+        /// </summary>
         [Output("packageId")]
         public Output<string> PackageId { get; private set; } = null!;
 
@@ -100,7 +103,7 @@ namespace Pulumi.Aws.OpenSearch
         public Output<Outputs.PackagePackageSource> PackageSource { get; private set; } = null!;
 
         /// <summary>
-        /// The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        /// Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         /// </summary>
         [Output("packageType")]
         public Output<string> PackageType { get; private set; } = null!;
@@ -182,7 +185,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<Inputs.PackagePackageSourceArgs> PackageSource { get; set; } = null!;
 
         /// <summary>
-        /// The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        /// Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         /// </summary>
         [Input("packageType", required: true)]
         public Input<string> PackageType { get; set; } = null!;
@@ -202,7 +205,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class PackageState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The current version of the package.
+        /// Current version of the package.
         /// </summary>
         [Input("availablePackageVersion")]
         public Input<string>? AvailablePackageVersion { get; set; }
@@ -219,6 +222,9 @@ namespace Pulumi.Aws.OpenSearch
         [Input("packageDescription")]
         public Input<string>? PackageDescription { get; set; }
 
+        /// <summary>
+        /// ID of the package.
+        /// </summary>
         [Input("packageId")]
         public Input<string>? PackageId { get; set; }
 
@@ -235,7 +241,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<Inputs.PackagePackageSourceGetArgs>? PackageSource { get; set; }
 
         /// <summary>
-        /// The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        /// Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         /// </summary>
         [Input("packageType")]
         public Input<string>? PackageType { get; set; }

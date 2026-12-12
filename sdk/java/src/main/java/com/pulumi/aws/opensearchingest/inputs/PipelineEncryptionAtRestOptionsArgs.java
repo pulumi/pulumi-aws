@@ -15,14 +15,14 @@ public final class PipelineEncryptionAtRestOptionsArgs extends com.pulumi.resour
     public static final PipelineEncryptionAtRestOptionsArgs Empty = new PipelineEncryptionAtRestOptionsArgs();
 
     /**
-     * The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+     * ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
      * 
      */
     @Import(name="kmsKeyArn", required=true)
     private Output<String> kmsKeyArn;
 
     /**
-     * @return The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+     * @return ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
      * 
      */
     public Output<String> kmsKeyArn() {
@@ -54,7 +54,7 @@ public final class PipelineEncryptionAtRestOptionsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param kmsKeyArn The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+         * @param kmsKeyArn ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class PipelineEncryptionAtRestOptionsArgs extends com.pulumi.resour
         }
 
         /**
-         * @param kmsKeyArn The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+         * @param kmsKeyArn ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
          * 
          * @return builder
          * 

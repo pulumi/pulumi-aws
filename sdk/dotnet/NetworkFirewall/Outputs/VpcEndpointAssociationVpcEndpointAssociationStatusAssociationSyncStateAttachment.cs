@@ -14,13 +14,19 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment
     {
         /// <summary>
-        /// The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+        /// Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
         /// </summary>
         public readonly string EndpointId;
+        /// <summary>
+        /// Current status of the VPC endpoint association attachment.
+        /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// Message providing additional information about the current status of the attachment.
+        /// </summary>
         public readonly string StatusMessage;
         /// <summary>
-        /// The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+        /// Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
         /// </summary>
         public readonly string SubnetId;
 

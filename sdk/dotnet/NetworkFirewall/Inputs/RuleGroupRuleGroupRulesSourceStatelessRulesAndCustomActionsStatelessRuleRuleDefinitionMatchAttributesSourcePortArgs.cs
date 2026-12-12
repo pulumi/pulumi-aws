@@ -13,13 +13,13 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
     public sealed class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The lower limit of the port range. This must be less than or equal to the `ToPort`.
+        /// Lower limit of the port range. This must be less than or equal to the `ToPort`.
         /// </summary>
         [Input("fromPort", required: true)]
         public Input<int> FromPort { get; set; } = null!;
 
         /// <summary>
-        /// The upper limit of the port range. This must be greater than or equal to the `FromPort`.
+        /// Upper limit of the port range. This must be greater than or equal to the `FromPort`.
         /// </summary>
         [Input("toPort")]
         public Input<int>? ToPort { get; set; }

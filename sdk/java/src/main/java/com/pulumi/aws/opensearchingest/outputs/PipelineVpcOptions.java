@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PipelineVpcOptions {
     /**
-     * @return A list of security groups associated with the VPC endpoint.
+     * @return List of security groups associated with the VPC endpoint.
      * 
      */
     private @Nullable List<String> securityGroupIds;
     /**
-     * @return A list of subnet IDs associated with the VPC endpoint.
+     * @return List of subnet IDs associated with the VPC endpoint.
      * 
      */
     private List<String> subnetIds;
@@ -31,14 +31,14 @@ public final class PipelineVpcOptions {
 
     private PipelineVpcOptions() {}
     /**
-     * @return A list of security groups associated with the VPC endpoint.
+     * @return List of security groups associated with the VPC endpoint.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds == null ? List.of() : this.securityGroupIds;
     }
     /**
-     * @return A list of subnet IDs associated with the VPC endpoint.
+     * @return List of subnet IDs associated with the VPC endpoint.
      * 
      */
     public List<String> subnetIds() {

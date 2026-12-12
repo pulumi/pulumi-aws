@@ -50,7 +50,7 @@ class OrganizationAccountArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Name of the policy type.
+    Name of the root.
     """
     state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -78,7 +78,7 @@ class OrganizationAccountArgs:
         :param pulumi.Input[_builtins.str] id: Identifier of the root.
         :param pulumi.Input[_builtins.str] joined_method: Method by which the account joined the organization.
         :param pulumi.Input[_builtins.str] joined_timestamp: Date the account became a part of the organization.
-        :param pulumi.Input[_builtins.str] name: Name of the policy type.
+        :param pulumi.Input[_builtins.str] name: Name of the root.
         :param pulumi.Input[_builtins.str] state: State of the account.
         :param pulumi.Input[_builtins.str] status: Status of the policy type as it relates to the associated root.
         """
@@ -166,7 +166,7 @@ class OrganizationAccountArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -223,7 +223,7 @@ class OrganizationNonMasterAccountArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Name of the policy type.
+    Name of the root.
     """
     state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -251,7 +251,7 @@ class OrganizationNonMasterAccountArgs:
         :param pulumi.Input[_builtins.str] id: Identifier of the root.
         :param pulumi.Input[_builtins.str] joined_method: Method by which the account joined the organization.
         :param pulumi.Input[_builtins.str] joined_timestamp: Date the account became a part of the organization.
-        :param pulumi.Input[_builtins.str] name: Name of the policy type.
+        :param pulumi.Input[_builtins.str] name: Name of the root.
         :param pulumi.Input[_builtins.str] state: State of the account.
         :param pulumi.Input[_builtins.str] status: Status of the policy type as it relates to the associated root.
         """
@@ -339,7 +339,7 @@ class OrganizationNonMasterAccountArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -384,7 +384,7 @@ class OrganizationRootArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Name of the policy type.
+    Name of the root.
     """
     policy_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationRootPolicyTypeArgsDict']]]]]
     """
@@ -401,7 +401,7 @@ class OrganizationRootArgs:
         """
         :param pulumi.Input[_builtins.str] arn: ARN of the root.
         :param pulumi.Input[_builtins.str] id: Identifier of the root.
-        :param pulumi.Input[_builtins.str] name: Name of the policy type.
+        :param pulumi.Input[_builtins.str] name: Name of the root.
         :param pulumi.Input[Sequence[pulumi.Input['OrganizationRootPolicyTypeArgs']]] policy_types: List of policy types enabled for this root. All elements have these attributes:
         """
         if arn is not None:
@@ -441,7 +441,7 @@ class OrganizationRootArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -468,6 +468,9 @@ class OrganizationRootPolicyTypeArgsDict(TypedDict):
     Status of the policy type as it relates to the associated root.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the policy.
+    """
 
 @pulumi.input_type
 class OrganizationRootPolicyTypeArgs:
@@ -476,6 +479,7 @@ class OrganizationRootPolicyTypeArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] status: Status of the policy type as it relates to the associated root.
+        :param pulumi.Input[_builtins.str] type: Type of the policy.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -497,6 +501,9 @@ class OrganizationRootPolicyTypeArgs:
     @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the policy.
+        """
         return pulumi.get(self, "type")
 
     @type.setter
@@ -519,7 +526,7 @@ class OrganizationalUnitAccountArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name for the organizational unit
+    Name for the organizational unit
     """
 
 @pulumi.input_type
@@ -533,7 +540,7 @@ class OrganizationalUnitAccountArgs:
         :param pulumi.Input[_builtins.str] arn: ARN of the organizational unit
         :param pulumi.Input[_builtins.str] email: Email of the account
         :param pulumi.Input[_builtins.str] id: Identifier of the organization unit
-        :param pulumi.Input[_builtins.str] name: The name for the organizational unit
+        :param pulumi.Input[_builtins.str] name: Name for the organizational unit
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -584,7 +591,7 @@ class OrganizationalUnitAccountArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name for the organizational unit
+        Name for the organizational unit
         """
         return pulumi.get(self, "name")
 

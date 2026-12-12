@@ -341,21 +341,21 @@ type FirewallPolicy struct {
 
 	// ARN that identifies the firewall policy.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// A friendly description of the firewall policy.
+	// Friendly description of the firewall policy.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration FirewallPolicyEncryptionConfigurationPtrOutput `pulumi:"encryptionConfiguration"`
-	// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+	// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
 	FirewallPolicy FirewallPolicyFirewallPolicyOutput `pulumi:"firewallPolicy"`
-	// A friendly name of the firewall policy.
+	// Friendly name of the firewall policy.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
-	// A string token used when updating a firewall policy.
+	// String token used when updating a firewall policy.
 	UpdateToken pulumi.StringOutput `pulumi:"updateToken"`
 }
 
@@ -394,42 +394,42 @@ func GetFirewallPolicy(ctx *pulumi.Context,
 type firewallPolicyState struct {
 	// ARN that identifies the firewall policy.
 	Arn *string `pulumi:"arn"`
-	// A friendly description of the firewall policy.
+	// Friendly description of the firewall policy.
 	Description *string `pulumi:"description"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration *FirewallPolicyEncryptionConfiguration `pulumi:"encryptionConfiguration"`
-	// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+	// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
 	FirewallPolicy *FirewallPolicyFirewallPolicy `pulumi:"firewallPolicy"`
-	// A friendly name of the firewall policy.
+	// Friendly name of the firewall policy.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
-	// A string token used when updating a firewall policy.
+	// String token used when updating a firewall policy.
 	UpdateToken *string `pulumi:"updateToken"`
 }
 
 type FirewallPolicyState struct {
 	// ARN that identifies the firewall policy.
 	Arn pulumi.StringPtrInput
-	// A friendly description of the firewall policy.
+	// Friendly description of the firewall policy.
 	Description pulumi.StringPtrInput
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration FirewallPolicyEncryptionConfigurationPtrInput
-	// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+	// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
 	FirewallPolicy FirewallPolicyFirewallPolicyPtrInput
-	// A friendly name of the firewall policy.
+	// Friendly name of the firewall policy.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
-	// A string token used when updating a firewall policy.
+	// String token used when updating a firewall policy.
 	UpdateToken pulumi.StringPtrInput
 }
 
@@ -444,13 +444,13 @@ func FirewallPolicyExists(ctx *pulumi.Context,
 }
 
 type firewallPolicyArgs struct {
-	// A friendly description of the firewall policy.
+	// Friendly description of the firewall policy.
 	Description *string `pulumi:"description"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration *FirewallPolicyEncryptionConfiguration `pulumi:"encryptionConfiguration"`
-	// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+	// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
 	FirewallPolicy FirewallPolicyFirewallPolicy `pulumi:"firewallPolicy"`
-	// A friendly name of the firewall policy.
+	// Friendly name of the firewall policy.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -460,13 +460,13 @@ type firewallPolicyArgs struct {
 
 // The set of arguments for constructing a FirewallPolicy resource.
 type FirewallPolicyArgs struct {
-	// A friendly description of the firewall policy.
+	// Friendly description of the firewall policy.
 	Description pulumi.StringPtrInput
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration FirewallPolicyEncryptionConfigurationPtrInput
-	// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+	// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
 	FirewallPolicy FirewallPolicyFirewallPolicyInput
-	// A friendly name of the firewall policy.
+	// Friendly name of the firewall policy.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -566,24 +566,24 @@ func (o FirewallPolicyOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallPolicy) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// A friendly description of the firewall policy.
+// Friendly description of the firewall policy.
 func (o FirewallPolicyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicy) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// KMS encryption configuration settings. See Encryption Configuration below for details.
+// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 func (o FirewallPolicyOutput) EncryptionConfiguration() FirewallPolicyEncryptionConfigurationPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicy) FirewallPolicyEncryptionConfigurationPtrOutput {
 		return v.EncryptionConfiguration
 	}).(FirewallPolicyEncryptionConfigurationPtrOutput)
 }
 
-// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
 func (o FirewallPolicyOutput) FirewallPolicy() FirewallPolicyFirewallPolicyOutput {
 	return o.ApplyT(func(v *FirewallPolicy) FirewallPolicyFirewallPolicyOutput { return v.FirewallPolicy }).(FirewallPolicyFirewallPolicyOutput)
 }
 
-// A friendly name of the firewall policy.
+// Friendly name of the firewall policy.
 func (o FirewallPolicyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallPolicy) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -598,12 +598,12 @@ func (o FirewallPolicyOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *FirewallPolicy) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o FirewallPolicyOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *FirewallPolicy) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
 
-// A string token used when updating a firewall policy.
+// String token used when updating a firewall policy.
 func (o FirewallPolicyOutput) UpdateToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallPolicy) pulumi.StringOutput { return v.UpdateToken }).(pulumi.StringOutput)
 }

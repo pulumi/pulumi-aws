@@ -189,14 +189,14 @@ public class LoggingConfiguration extends com.pulumi.resources.CustomResource {
         return this.firewallArn;
     }
     /**
-     * A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      * 
      */
     @Export(name="loggingConfiguration", refs={LoggingConfigurationLoggingConfiguration.class}, tree="[0]")
     private Output<LoggingConfigurationLoggingConfiguration> loggingConfiguration;
 
     /**
-     * @return A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * @return Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      * 
      */
     public Output<LoggingConfigurationLoggingConfiguration> loggingConfiguration() {

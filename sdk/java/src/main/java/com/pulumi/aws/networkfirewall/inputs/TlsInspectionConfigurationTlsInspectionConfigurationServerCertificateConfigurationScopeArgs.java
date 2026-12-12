@@ -22,14 +22,14 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
     public static final TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeArgs Empty = new TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeArgs();
 
     /**
-     * Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+     * Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
      * 
      */
     @Import(name="destinationPorts")
     private @Nullable Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgs>> destinationPorts;
 
     /**
-     * @return Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+     * @return Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
      * 
      */
     public Optional<Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgs>>> destinationPorts() {
@@ -37,14 +37,14 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
     }
 
     /**
-     * Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+     * Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
      * 
      */
     @Import(name="destinations", required=true)
     private Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs>> destinations;
 
     /**
-     * @return Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+     * @return Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
      * 
      */
     public Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs>> destinations() {
@@ -67,14 +67,14 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
     }
 
     /**
-     * Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+     * Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
      * 
      */
     @Import(name="sourcePorts")
     private @Nullable Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs>> sourcePorts;
 
     /**
-     * @return Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+     * @return Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
      * 
      */
     public Optional<Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs>>> sourcePorts() {
@@ -82,14 +82,14 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
     }
 
     /**
-     * Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+     * Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
      * 
      */
     @Import(name="sources")
     private @Nullable Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs>> sources;
 
     /**
-     * @return Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+     * @return Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
      * 
      */
     public Optional<Output<List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs>>> sources() {
@@ -125,7 +125,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+         * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+         * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+         * @param destinationPorts Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+         * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+         * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+         * @param destinations Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+         * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+         * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+         * @param sourcePorts Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+         * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+         * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+         * @param sources Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
          * 
          * @return builder
          * 

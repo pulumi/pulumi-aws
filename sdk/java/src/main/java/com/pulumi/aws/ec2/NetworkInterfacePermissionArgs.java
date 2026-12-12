@@ -18,14 +18,14 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
     public static final NetworkInterfacePermissionArgs Empty = new NetworkInterfacePermissionArgs();
 
     /**
-     * The Amazon Web Services account ID.
+     * Amazon Web Services account ID.
      * 
      */
     @Import(name="awsAccountId", required=true)
     private Output<String> awsAccountId;
 
     /**
-     * @return The Amazon Web Services account ID.
+     * @return Amazon Web Services account ID.
      * 
      */
     public Output<String> awsAccountId() {
@@ -33,14 +33,14 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the network interface.
+     * ID of the network interface.
      * 
      */
     @Import(name="networkInterfaceId", required=true)
     private Output<String> networkInterfaceId;
 
     /**
-     * @return The ID of the network interface.
+     * @return ID of the network interface.
      * 
      */
     public Output<String> networkInterfaceId() {
@@ -48,14 +48,14 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+     * Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
      * 
      */
     @Import(name="permission", required=true)
     private Output<String> permission;
 
     /**
-     * @return The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+     * @return Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
      * 
      */
     public Output<String> permission() {
@@ -113,7 +113,7 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param awsAccountId The Amazon Web Services account ID.
+         * @param awsAccountId Amazon Web Services account ID.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param awsAccountId The Amazon Web Services account ID.
+         * @param awsAccountId Amazon Web Services account ID.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param networkInterfaceId The ID of the network interface.
+         * @param networkInterfaceId ID of the network interface.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param networkInterfaceId The ID of the network interface.
+         * @param networkInterfaceId ID of the network interface.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param permission The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+         * @param permission Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class NetworkInterfacePermissionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param permission The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+         * @param permission Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
          * 
          * @return builder
          * 

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RuleGroupRuleGroupRulesSource {
     /**
-     * @return A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+     * @return Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
      * 
      */
     private @Nullable RuleGroupRuleGroupRulesSourceRulesSourceList rulesSourceList;
@@ -26,19 +26,19 @@ public final class RuleGroupRuleGroupRulesSource {
      */
     private @Nullable String rulesString;
     /**
-     * @return Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+     * @return Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
      * 
      */
     private @Nullable List<RuleGroupRuleGroupRulesSourceStatefulRule> statefulRules;
     /**
-     * @return A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+     * @return Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
      * 
      */
     private @Nullable RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions statelessRulesAndCustomActions;
 
     private RuleGroupRuleGroupRulesSource() {}
     /**
-     * @return A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+     * @return Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
      * 
      */
     public Optional<RuleGroupRuleGroupRulesSourceRulesSourceList> rulesSourceList() {
@@ -52,14 +52,14 @@ public final class RuleGroupRuleGroupRulesSource {
         return Optional.ofNullable(this.rulesString);
     }
     /**
-     * @return Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+     * @return Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
      * 
      */
     public List<RuleGroupRuleGroupRulesSourceStatefulRule> statefulRules() {
         return this.statefulRules == null ? List.of() : this.statefulRules;
     }
     /**
-     * @return A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+     * @return Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
      * 
      */
     public Optional<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions> statelessRulesAndCustomActions() {

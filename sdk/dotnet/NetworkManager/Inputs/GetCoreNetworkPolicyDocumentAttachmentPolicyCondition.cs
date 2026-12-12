@@ -24,15 +24,9 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         [Input("operator")]
         public string? Operator { get; set; }
 
-        /// <summary>
-        /// Must be `routing-policy-label`.
-        /// </summary>
         [Input("type", required: true)]
         public string Type { get; set; } = null!;
 
-        /// <summary>
-        /// Routing policy label to match.
-        /// </summary>
         [Input("value")]
         public string? Value { get; set; }
 

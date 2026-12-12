@@ -336,18 +336,14 @@ public class CentralizationRuleForOrganization extends com.pulumi.resources.Cust
         return this.region;
     }
     /**
-     * Configuration block for the centralization rule. See `rule` below.
-     * 
-     * The following arguments are optional:
+     * Configuration block for the centralization rule. See `rule` Block below.
      * 
      */
     @Export(name="rule", refs={CentralizationRuleForOrganizationRule.class}, tree="[0]")
     private Output<CentralizationRuleForOrganizationRule> rule;
 
     /**
-     * @return Configuration block for the centralization rule. See `rule` below.
-     * 
-     * The following arguments are optional:
+     * @return Configuration block for the centralization rule. See `rule` Block below.
      * 
      */
     public Output<CentralizationRuleForOrganizationRule> rule() {

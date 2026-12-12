@@ -17,22 +17,30 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
 
     public static final ProbeState Empty = new ProbeState();
 
+    /**
+     * Address family of the probe. Valid values are `IPV4` and `IPV6`.
+     * 
+     */
     @Import(name="addressFamily")
     private @Nullable Output<String> addressFamily;
 
+    /**
+     * @return Address family of the probe. Valid values are `IPV4` and `IPV6`.
+     * 
+     */
     public Optional<Output<String>> addressFamily() {
         return Optional.ofNullable(this.addressFamily);
     }
 
     /**
-     * The ARN of the attachment.
+     * ARN of the attachment.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The ARN of the attachment.
+     * @return ARN of the attachment.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -40,14 +48,14 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The destination IP address. This must be either IPV4 or IPV6.
+     * Destination IP address. This must be either IPV4 or IPV6.
      * 
      */
     @Import(name="destination")
     private @Nullable Output<String> destination;
 
     /**
-     * @return The destination IP address. This must be either IPV4 or IPV6.
+     * @return Destination IP address. This must be either IPV4 or IPV6.
      * 
      */
     public Optional<Output<String>> destination() {
@@ -55,14 +63,14 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      * 
      */
     @Import(name="destinationPort")
     private @Nullable Output<Integer> destinationPort;
 
     /**
-     * @return The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * @return Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      * 
      */
     public Optional<Output<Integer>> destinationPort() {
@@ -70,14 +78,14 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      * 
      */
     @Import(name="monitorName")
     private @Nullable Output<String> monitorName;
 
     /**
-     * @return The name of the monitor.
+     * @return Name of the monitor.
      * 
      */
     public Optional<Output<String>> monitorName() {
@@ -85,36 +93,44 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      * 
      */
     @Import(name="packetSize")
     private @Nullable Output<Integer> packetSize;
 
     /**
-     * @return The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * @return Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      * 
      */
     public Optional<Output<Integer>> packetSize() {
         return Optional.ofNullable(this.packetSize);
     }
 
+    /**
+     * ID of the probe.
+     * 
+     */
     @Import(name="probeId")
     private @Nullable Output<String> probeId;
 
+    /**
+     * @return ID of the probe.
+     * 
+     */
     public Optional<Output<String>> probeId() {
         return Optional.ofNullable(this.probeId);
     }
 
     /**
-     * The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * @return Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -137,14 +153,14 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of the subnet.
+     * ARN of the subnet.
      * 
      */
     @Import(name="sourceArn")
     private @Nullable Output<String> sourceArn;
 
     /**
-     * @return The ARN of the subnet.
+     * @return ARN of the subnet.
      * 
      */
     public Optional<Output<String>> sourceArn() {
@@ -167,23 +183,31 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
         return Optional.ofNullable(this.tagsAll);
     }
 
+    /**
+     * ID of the VPC associated with the probe&#39;s subnet.
+     * 
+     */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
+    /**
+     * @return ID of the VPC associated with the probe&#39;s subnet.
+     * 
+     */
     public Optional<Output<String>> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
@@ -224,17 +248,29 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
             $ = new ProbeState(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param addressFamily Address family of the probe. Valid values are `IPV4` and `IPV6`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder addressFamily(@Nullable Output<String> addressFamily) {
             $.addressFamily = addressFamily;
             return this;
         }
 
+        /**
+         * @param addressFamily Address family of the probe. Valid values are `IPV4` and `IPV6`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder addressFamily(String addressFamily) {
             return addressFamily(Output.of(addressFamily));
         }
 
         /**
-         * @param arn The ARN of the attachment.
+         * @param arn ARN of the attachment.
          * 
          * @return builder
          * 
@@ -245,7 +281,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the attachment.
+         * @param arn ARN of the attachment.
          * 
          * @return builder
          * 
@@ -255,7 +291,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destination The destination IP address. This must be either IPV4 or IPV6.
+         * @param destination Destination IP address. This must be either IPV4 or IPV6.
          * 
          * @return builder
          * 
@@ -266,7 +302,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destination The destination IP address. This must be either IPV4 or IPV6.
+         * @param destination Destination IP address. This must be either IPV4 or IPV6.
          * 
          * @return builder
          * 
@@ -276,7 +312,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationPort The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+         * @param destinationPort Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
          * 
          * @return builder
          * 
@@ -287,7 +323,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationPort The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+         * @param destinationPort Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
          * 
          * @return builder
          * 
@@ -297,7 +333,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * @return builder
          * 
@@ -308,7 +344,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * @return builder
          * 
@@ -318,7 +354,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param packetSize The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+         * @param packetSize Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
          * 
          * @return builder
          * 
@@ -329,7 +365,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param packetSize The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+         * @param packetSize Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
          * 
          * @return builder
          * 
@@ -338,17 +374,29 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
             return packetSize(Output.of(packetSize));
         }
 
+        /**
+         * @param probeId ID of the probe.
+         * 
+         * @return builder
+         * 
+         */
         public Builder probeId(@Nullable Output<String> probeId) {
             $.probeId = probeId;
             return this;
         }
 
+        /**
+         * @param probeId ID of the probe.
+         * 
+         * @return builder
+         * 
+         */
         public Builder probeId(String probeId) {
             return probeId(Output.of(probeId));
         }
 
         /**
-         * @param protocol The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+         * @param protocol Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
          * 
          * @return builder
          * 
@@ -359,7 +407,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+         * @param protocol Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
          * 
          * @return builder
          * 
@@ -390,7 +438,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceArn The ARN of the subnet.
+         * @param sourceArn ARN of the subnet.
          * 
          * @return builder
          * 
@@ -401,7 +449,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceArn The ARN of the subnet.
+         * @param sourceArn ARN of the subnet.
          * 
          * @return builder
          * 
@@ -432,7 +480,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -443,7 +491,7 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -452,11 +500,23 @@ public final class ProbeState extends com.pulumi.resources.ResourceArgs {
             return tagsAll(Output.of(tagsAll));
         }
 
+        /**
+         * @param vpcId ID of the VPC associated with the probe&#39;s subnet.
+         * 
+         * @return builder
+         * 
+         */
         public Builder vpcId(@Nullable Output<String> vpcId) {
             $.vpcId = vpcId;
             return this;
         }
 
+        /**
+         * @param vpcId ID of the VPC associated with the probe&#39;s subnet.
+         * 
+         * @return builder
+         * 
+         */
         public Builder vpcId(String vpcId) {
             return vpcId(Output.of(vpcId));
         }

@@ -14,6 +14,10 @@ namespace Pulumi.Aws.Ec2
         /// <summary>
         /// Provides details about a specific VPC NAT Gateway.
         /// 
+        /// The arguments of this data source act as filters for querying the available
+        /// NAT Gateways in the current Region. The given filters must match exactly one
+        /// NAT Gateway whose data will be exported as attributes.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -60,6 +64,10 @@ namespace Pulumi.Aws.Ec2
         /// <summary>
         /// Provides details about a specific VPC NAT Gateway.
         /// 
+        /// The arguments of this data source act as filters for querying the available
+        /// NAT Gateways in the current Region. The given filters must match exactly one
+        /// NAT Gateway whose data will be exported as attributes.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -105,6 +113,10 @@ namespace Pulumi.Aws.Ec2
 
         /// <summary>
         /// Provides details about a specific VPC NAT Gateway.
+        /// 
+        /// The arguments of this data source act as filters for querying the available
+        /// NAT Gateways in the current Region. The given filters must match exactly one
+        /// NAT Gateway whose data will be exported as attributes.
         /// 
         /// ## Example Usage
         /// 
@@ -158,10 +170,6 @@ namespace Pulumi.Aws.Ec2
 
         /// <summary>
         /// Custom filter block as described below.
-        /// 
-        /// The arguments of this data source act as filters for querying the available
-        /// NAT Gateways in the current Region. The given filters must match exactly one
-        /// NAT Gateway whose data will be exported as attributes.
         /// </summary>
         public List<Inputs.GetNatGatewayFilterArgs> Filters
         {
@@ -197,8 +205,7 @@ namespace Pulumi.Aws.Ec2
         private Dictionary<string, string>? _tags;
 
         /// <summary>
-        /// Map of tags, each pair of which must exactly match
-        /// a pair on the desired NAT Gateway.
+        /// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
         /// </summary>
         public Dictionary<string, string> Tags
         {
@@ -225,10 +232,6 @@ namespace Pulumi.Aws.Ec2
 
         /// <summary>
         /// Custom filter block as described below.
-        /// 
-        /// The arguments of this data source act as filters for querying the available
-        /// NAT Gateways in the current Region. The given filters must match exactly one
-        /// NAT Gateway whose data will be exported as attributes.
         /// </summary>
         public InputList<Inputs.GetNatGatewayFilterInputArgs> Filters
         {
@@ -264,8 +267,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// Map of tags, each pair of which must exactly match
-        /// a pair on the desired NAT Gateway.
+        /// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -298,15 +300,15 @@ namespace Pulumi.Aws.Ec2
         /// </summary>
         public readonly string AssociationId;
         /// <summary>
-        /// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+        /// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
         /// </summary>
         public readonly string AutoProvisionZones;
         /// <summary>
-        /// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        /// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
         /// </summary>
         public readonly string AutoScalingIps;
         /// <summary>
-        /// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+        /// Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
         /// </summary>
         public readonly string AvailabilityMode;
         /// <summary>
@@ -345,7 +347,7 @@ namespace Pulumi.Aws.Ec2
         /// </summary>
         public readonly ImmutableArray<string> SecondaryAllocationIds;
         /// <summary>
-        /// (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+        /// (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
         /// </summary>
         public readonly int SecondaryPrivateIpAddressCount;
         /// <summary>

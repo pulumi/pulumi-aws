@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Ec2.Outputs
     public sealed class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification
     {
         /// <summary>
-        /// Indicates whether UDP traffic uses ENA Express. Requires `EnaSrdEnabled` to be `True`.
+        /// Whether UDP traffic uses ENA Express. Requires `EnaSrdEnabled` to be `True`.
         /// </summary>
         public readonly bool? EnaSrdUdpEnabled;
 

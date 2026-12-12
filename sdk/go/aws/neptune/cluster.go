@@ -56,6 +56,50 @@ import (
 // > **Note:** AWS Neptune does not support user name/password–based access control.
 // See the AWS [Docs](https://docs.aws.amazon.com/neptune/latest/userguide/limits.html) for more information.
 //
+// ### Neptune Serverless
+//
+// **Neptune serverless has some limitations. Please see the [limitations on the AWS documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html#neptune-serverless-limitations) before jumping into Neptune Serverless.**
+//
+// Neptune serverless requires that the `engineVersion` attribute must be `1.2.0.1` or above. Also, you need to provide a cluster parameter group compatible with the family `neptune1.2`. In the example below, the default cluster parameter group is used.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/neptune"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := neptune.NewCluster(ctx, "example", &neptune.ClusterArgs{
+//				ServerlessV2ScalingConfiguration: &neptune.ClusterServerlessV2ScalingConfigurationArgs{},
+//				ClusterIdentifier:                pulumi.String("neptune-cluster-development"),
+//				Engine:                           pulumi.String("neptune"),
+//				EngineVersion:                    pulumi.String("1.2.0.1"),
+//				NeptuneClusterParameterGroupName: pulumi.String("default.neptune1.2"),
+//				SkipFinalSnapshot:                pulumi.Bool(true),
+//				ApplyImmediately:                 pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = neptune.NewClusterInstance(ctx, "example", &neptune.ClusterInstanceArgs{
+//				ClusterIdentifier:         example.ClusterIdentifier,
+//				InstanceClass:             pulumi.String("db.serverless"),
+//				NeptuneParameterGroupName: pulumi.String("default.neptune1.2"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Using `pulumi import`, import `neptune.Cluster` using the cluster identifier. For example:
@@ -128,7 +172,7 @@ type Cluster struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
 	ReplicationSourceIdentifier pulumi.StringPtrOutput `pulumi:"replicationSourceIdentifier"`
-	// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+	// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
 	ServerlessV2ScalingConfiguration ClusterServerlessV2ScalingConfigurationPtrOutput `pulumi:"serverlessV2ScalingConfiguration"`
 	// Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
 	SkipFinalSnapshot pulumi.BoolPtrOutput `pulumi:"skipFinalSnapshot"`
@@ -238,7 +282,7 @@ type clusterState struct {
 	Region *string `pulumi:"region"`
 	// ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
 	ReplicationSourceIdentifier *string `pulumi:"replicationSourceIdentifier"`
-	// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+	// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
 	ServerlessV2ScalingConfiguration *ClusterServerlessV2ScalingConfiguration `pulumi:"serverlessV2ScalingConfiguration"`
 	// Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
 	SkipFinalSnapshot *bool `pulumi:"skipFinalSnapshot"`
@@ -319,7 +363,7 @@ type ClusterState struct {
 	Region pulumi.StringPtrInput
 	// ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
 	ReplicationSourceIdentifier pulumi.StringPtrInput
-	// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+	// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
 	ServerlessV2ScalingConfiguration ClusterServerlessV2ScalingConfigurationPtrInput
 	// Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
 	SkipFinalSnapshot pulumi.BoolPtrInput
@@ -398,7 +442,7 @@ type clusterArgs struct {
 	Region *string `pulumi:"region"`
 	// ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
 	ReplicationSourceIdentifier *string `pulumi:"replicationSourceIdentifier"`
-	// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+	// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
 	ServerlessV2ScalingConfiguration *ClusterServerlessV2ScalingConfiguration `pulumi:"serverlessV2ScalingConfiguration"`
 	// Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
 	SkipFinalSnapshot *bool `pulumi:"skipFinalSnapshot"`
@@ -466,7 +510,7 @@ type ClusterArgs struct {
 	Region pulumi.StringPtrInput
 	// ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
 	ReplicationSourceIdentifier pulumi.StringPtrInput
-	// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+	// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
 	ServerlessV2ScalingConfiguration ClusterServerlessV2ScalingConfigurationPtrInput
 	// Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
 	SkipFinalSnapshot pulumi.BoolPtrInput
@@ -724,7 +768,7 @@ func (o ClusterOutput) ReplicationSourceIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.ReplicationSourceIdentifier }).(pulumi.StringPtrOutput)
 }
 
-// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
 func (o ClusterOutput) ServerlessV2ScalingConfiguration() ClusterServerlessV2ScalingConfigurationPtrOutput {
 	return o.ApplyT(func(v *Cluster) ClusterServerlessV2ScalingConfigurationPtrOutput {
 		return v.ServerlessV2ScalingConfiguration

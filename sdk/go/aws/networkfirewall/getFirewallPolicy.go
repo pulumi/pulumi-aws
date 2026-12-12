@@ -109,11 +109,9 @@ func LookupFirewallPolicy(ctx *pulumi.Context, args *LookupFirewallPolicyArgs, o
 
 // A collection of arguments for invoking getFirewallPolicy.
 type LookupFirewallPolicyArgs struct {
-	// ARN of the firewall policy.
+	// ARN of the firewall policy. One or more of `arn` or `name` must be specified.
 	Arn *string `pulumi:"arn"`
-	// Descriptive name of the firewall policy.
-	//
-	// One or more of these arguments is required.
+	// Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -126,7 +124,7 @@ type LookupFirewallPolicyResult struct {
 	Arn *string `pulumi:"arn"`
 	// Description of the firewall policy.
 	Description string `pulumi:"description"`
-	// The policy for the specified firewall policy.
+	// Configuration block describing the rule groups and policy actions in the firewall policy. See `firewallPolicy` Block below.
 	FirewallPolicies []GetFirewallPolicyFirewallPolicy `pulumi:"firewallPolicies"`
 	// The provider-assigned unique ID for this managed resource.
 	Id     string  `pulumi:"id"`
@@ -145,11 +143,9 @@ func LookupFirewallPolicyOutput(ctx *pulumi.Context, args LookupFirewallPolicyOu
 
 // A collection of arguments for invoking getFirewallPolicy.
 type LookupFirewallPolicyOutputArgs struct {
-	// ARN of the firewall policy.
+	// ARN of the firewall policy. One or more of `arn` or `name` must be specified.
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
-	// Descriptive name of the firewall policy.
-	//
-	// One or more of these arguments is required.
+	// Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
@@ -185,7 +181,7 @@ func (o LookupFirewallPolicyResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallPolicyResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The policy for the specified firewall policy.
+// Configuration block describing the rule groups and policy actions in the firewall policy. See `firewallPolicy` Block below.
 func (o LookupFirewallPolicyResultOutput) FirewallPolicies() GetFirewallPolicyFirewallPolicyArrayOutput {
 	return o.ApplyT(func(v LookupFirewallPolicyResult) []GetFirewallPolicyFirewallPolicy { return v.FirewallPolicies }).(GetFirewallPolicyFirewallPolicyArrayOutput)
 }

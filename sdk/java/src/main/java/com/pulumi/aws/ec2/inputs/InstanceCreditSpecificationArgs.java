@@ -16,14 +16,14 @@ public final class InstanceCreditSpecificationArgs extends com.pulumi.resources.
     public static final InstanceCreditSpecificationArgs Empty = new InstanceCreditSpecificationArgs();
 
     /**
-     * Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+     * Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
      * 
      */
     @Import(name="cpuCredits")
     private @Nullable Output<String> cpuCredits;
 
     /**
-     * @return Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+     * @return Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
      * 
      */
     public Optional<Output<String>> cpuCredits() {
@@ -55,7 +55,7 @@ public final class InstanceCreditSpecificationArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param cpuCredits Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+         * @param cpuCredits Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class InstanceCreditSpecificationArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param cpuCredits Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+         * @param cpuCredits Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
          * 
          * @return builder
          * 

@@ -14,15 +14,15 @@ namespace Pulumi.Aws.OpenSearch.Outputs
     public sealed class OutboundConnectionRemoteDomainInfo
     {
         /// <summary>
-        /// The name of the remote domain.
+        /// Name of the remote domain.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The Account ID of the owner of the remote domain.
+        /// Account ID of the owner of the remote domain.
         /// </summary>
         public readonly string OwnerId;
         /// <summary>
-        /// The region of the remote domain.
+        /// Region of the remote domain.
         /// </summary>
         public readonly string Region;
 

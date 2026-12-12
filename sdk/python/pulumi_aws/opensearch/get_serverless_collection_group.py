@@ -118,7 +118,7 @@ class GetServerlessCollectionGroupResult:
     @pulumi.getter(name="standbyReplicas")
     def standby_replicas(self) -> _builtins.str:
         """
-        Indicates whether standby replicas should be used for collections in this group.
+        Whether standby replicas should be used for collections in this group.
         """
         return pulumi.get(self, "standby_replicas")
 
@@ -126,7 +126,7 @@ class GetServerlessCollectionGroupResult:
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A map of tags assigned to the collection group.
+        Map of tags assigned to the collection group.
         """
         return pulumi.get(self, "tags")
 

@@ -44,7 +44,7 @@ namespace Pulumi.Aws.Ec2
     public partial class NetworkInterfaceAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ENI Attachment ID.
+        /// ENI Attachment ID.
         /// </summary>
         [Output("attachmentId")]
         public Output<string> AttachmentId { get; private set; } = null!;
@@ -80,7 +80,7 @@ namespace Pulumi.Aws.Ec2
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Network Interface Attachment.
+        /// Status of the Network Interface Attachment.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -170,7 +170,7 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkInterfaceAttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ENI Attachment ID.
+        /// ENI Attachment ID.
         /// </summary>
         [Input("attachmentId")]
         public Input<string>? AttachmentId { get; set; }
@@ -206,7 +206,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The status of the Network Interface Attachment.
+        /// Status of the Network Interface Attachment.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

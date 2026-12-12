@@ -20,14 +20,14 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
     public static final RuleGroupRuleGroupArgs Empty = new RuleGroupRuleGroupArgs();
 
     /**
-     * A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+     * Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
      * 
      */
     @Import(name="referenceSets")
     private @Nullable Output<RuleGroupRuleGroupReferenceSetsArgs> referenceSets;
 
     /**
-     * @return A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+     * @return Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
      * 
      */
     public Optional<Output<RuleGroupRuleGroupReferenceSetsArgs>> referenceSets() {
@@ -35,14 +35,14 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+     * Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
      * 
      */
     @Import(name="ruleVariables")
     private @Nullable Output<RuleGroupRuleGroupRuleVariablesArgs> ruleVariables;
 
     /**
-     * @return A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+     * @return Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
      * 
      */
     public Optional<Output<RuleGroupRuleGroupRuleVariablesArgs>> ruleVariables() {
@@ -50,14 +50,14 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+     * Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
      * 
      */
     @Import(name="rulesSource", required=true)
     private Output<RuleGroupRuleGroupRulesSourceArgs> rulesSource;
 
     /**
-     * @return A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+     * @return Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
      * 
      */
     public Output<RuleGroupRuleGroupRulesSourceArgs> rulesSource() {
@@ -65,14 +65,14 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+     * Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
      * 
      */
     @Import(name="statefulRuleOptions")
     private @Nullable Output<RuleGroupRuleGroupStatefulRuleOptionsArgs> statefulRuleOptions;
 
     /**
-     * @return A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+     * @return Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
      * 
      */
     public Optional<Output<RuleGroupRuleGroupStatefulRuleOptionsArgs>> statefulRuleOptions() {
@@ -107,7 +107,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param referenceSets A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+         * @param referenceSets Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param referenceSets A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+         * @param referenceSets Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ruleVariables A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+         * @param ruleVariables Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ruleVariables A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+         * @param ruleVariables Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param rulesSource A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+         * @param rulesSource Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param rulesSource A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+         * @param rulesSource Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param statefulRuleOptions A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+         * @param statefulRuleOptions Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class RuleGroupRuleGroupArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param statefulRuleOptions A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+         * @param statefulRuleOptions Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
          * 
          * @return builder
          * 

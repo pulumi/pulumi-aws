@@ -168,6 +168,9 @@ export class GlobalCluster extends pulumi.CustomResource {
      * ARN to use as the primary DB Cluster of the Global Cluster on creation. Pulumi cannot perform drift detection of this value.
      */
     declare public readonly sourceDbClusterIdentifier: pulumi.Output<string>;
+    /**
+     * Status of the Neptune Global Cluster.
+     */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
      * Whether the DB cluster is encrypted. The default is `false` unless `sourceDbClusterIdentifier` is specified and encrypted. Pulumi will only perform drift detection if a configuration value is provided.
@@ -260,6 +263,9 @@ export interface GlobalClusterState {
      * ARN to use as the primary DB Cluster of the Global Cluster on creation. Pulumi cannot perform drift detection of this value.
      */
     sourceDbClusterIdentifier?: pulumi.Input<string | undefined>;
+    /**
+     * Status of the Neptune Global Cluster.
+     */
     status?: pulumi.Input<string | undefined>;
     /**
      * Whether the DB cluster is encrypted. The default is `false` unless `sourceDbClusterIdentifier` is specified and encrypted. Pulumi will only perform drift detection if a configuration value is provided.

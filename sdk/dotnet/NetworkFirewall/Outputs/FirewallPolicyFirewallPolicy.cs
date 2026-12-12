@@ -18,11 +18,11 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
         /// </summary>
         public readonly bool? EnableTlsSessionHolding;
         /// <summary>
-        /// . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+        /// Variables that you can use to override default Suricata settings in your firewall policy. See `RuleVariables` Block for details.
         /// </summary>
         public readonly Outputs.FirewallPolicyFirewallPolicyPolicyVariables? PolicyVariables;
         /// <summary>
-        /// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+        /// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `Route53ResolvedIpValidation` Block below for details.
         /// </summary>
         public readonly Outputs.FirewallPolicyFirewallPolicyRoute53ResolvedIpValidation? Route53ResolvedIpValidation;
         /// <summary>
@@ -30,33 +30,31 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<string> StatefulDefaultActions;
         /// <summary>
-        /// A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+        /// Configuration block that defines options on how the policy handles stateful rules. See `StatefulEngineOptions` Block below for details.
         /// </summary>
         public readonly Outputs.FirewallPolicyFirewallPolicyStatefulEngineOptions? StatefulEngineOptions;
         /// <summary>
-        /// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+        /// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `StatefulRuleGroupReference` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.FirewallPolicyFirewallPolicyStatefulRuleGroupReference> StatefulRuleGroupReferences;
         /// <summary>
-        /// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `StatelessDefaultActions`. See Stateless Custom Action below for details.
+        /// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `StatelessDefaultActions`. See `StatelessCustomAction` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.FirewallPolicyFirewallPolicyStatelessCustomAction> StatelessCustomActions;
         /// <summary>
-        /// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-        /// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        /// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
         /// </summary>
         public readonly ImmutableArray<string> StatelessDefaultActions;
         /// <summary>
-        /// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-        /// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        /// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
         /// </summary>
         public readonly ImmutableArray<string> StatelessFragmentDefaultActions;
         /// <summary>
-        /// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+        /// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `StatelessRuleGroupReference` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.FirewallPolicyFirewallPolicyStatelessRuleGroupReference> StatelessRuleGroupReferences;
         /// <summary>
-        /// The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+        /// ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
         /// </summary>
         public readonly string? TlsInspectionConfigurationArn;
 

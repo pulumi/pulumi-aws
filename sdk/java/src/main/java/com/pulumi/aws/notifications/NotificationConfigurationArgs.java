@@ -18,18 +18,14 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
     public static final NotificationConfigurationArgs Empty = new NotificationConfigurationArgs();
 
     /**
-     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-     * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate
-     * notifications). Default: `NONE`.
+     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate notifications). Default: `NONE`.
      * 
      */
     @Import(name="aggregationDuration")
     private @Nullable Output<String> aggregationDuration;
 
     /**
-     * @return Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-     * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate
-     * notifications). Default: `NONE`.
+     * @return Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate notifications). Default: `NONE`.
      * 
      */
     public Optional<Output<String>> aggregationDuration() {
@@ -37,16 +33,14 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-     * maximum length of 256.
+     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
      * 
      */
     @Import(name="description", required=true)
     private Output<String> description;
 
     /**
-     * @return Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-     * maximum length of 256.
+     * @return Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
      * 
      */
     public Output<String> description() {
@@ -54,8 +48,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length
-     * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
+     * Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
      * 
      * The following arguments are optional:
      * 
@@ -64,8 +57,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length
-     * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
+     * @return Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
      * 
      * The following arguments are optional:
      * 
@@ -75,18 +67,14 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-     * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-     * defined at the provider-level.
+     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-     * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-     * defined at the provider-level.
+     * @return Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -121,9 +109,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param aggregationDuration Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-         * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate
-         * notifications). Default: `NONE`.
+         * @param aggregationDuration Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate notifications). Default: `NONE`.
          * 
          * @return builder
          * 
@@ -134,9 +120,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param aggregationDuration Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-         * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate
-         * notifications). Default: `NONE`.
+         * @param aggregationDuration Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate notifications). Default: `NONE`.
          * 
          * @return builder
          * 
@@ -146,8 +130,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param description Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-         * maximum length of 256.
+         * @param description Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
          * 
          * @return builder
          * 
@@ -158,8 +141,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param description Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-         * maximum length of 256.
+         * @param description Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
          * 
          * @return builder
          * 
@@ -169,8 +151,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length
-         * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
+         * @param name Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
          * 
          * The following arguments are optional:
          * 
@@ -183,8 +164,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length
-         * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
+         * @param name Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
          * 
          * The following arguments are optional:
          * 
@@ -196,9 +176,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param tags Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-         * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-         * defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -209,9 +187,7 @@ public final class NotificationConfigurationArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param tags Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-         * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-         * defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 

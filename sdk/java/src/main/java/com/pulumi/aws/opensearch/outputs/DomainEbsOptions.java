@@ -25,12 +25,12 @@ public final class DomainEbsOptions {
      */
     private @Nullable Integer iops;
     /**
-     * @return Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+     * @return Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
      * 
      */
     private @Nullable Integer throughput;
     /**
-     * @return Size of EBS volumes attached to data nodes (in GiB).
+     * @return Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
      * 
      */
     private @Nullable Integer volumeSize;
@@ -56,14 +56,14 @@ public final class DomainEbsOptions {
         return Optional.ofNullable(this.iops);
     }
     /**
-     * @return Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+     * @return Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
      * 
      */
     public Optional<Integer> throughput() {
         return Optional.ofNullable(this.throughput);
     }
     /**
-     * @return Size of EBS volumes attached to data nodes (in GiB).
+     * @return Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
      * 
      */
     public Optional<Integer> volumeSize() {

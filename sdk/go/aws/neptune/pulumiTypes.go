@@ -16,9 +16,9 @@ var _ = internal.GetEnvOrDefault
 type ClusterParameterGroupParameter struct {
 	// Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
 	ApplyMethod *string `pulumi:"applyMethod"`
-	// The name of the neptune parameter.
+	// Name of the neptune parameter.
 	Name string `pulumi:"name"`
-	// The value of the neptune parameter.
+	// Value of the neptune parameter.
 	Value string `pulumi:"value"`
 }
 
@@ -36,9 +36,9 @@ type ClusterParameterGroupParameterInput interface {
 type ClusterParameterGroupParameterArgs struct {
 	// Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
 	ApplyMethod pulumi.StringPtrInput `pulumi:"applyMethod"`
-	// The name of the neptune parameter.
+	// Name of the neptune parameter.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The value of the neptune parameter.
+	// Value of the neptune parameter.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -98,12 +98,12 @@ func (o ClusterParameterGroupParameterOutput) ApplyMethod() pulumi.StringPtrOutp
 	return o.ApplyT(func(v ClusterParameterGroupParameter) *string { return v.ApplyMethod }).(pulumi.StringPtrOutput)
 }
 
-// The name of the neptune parameter.
+// Name of the neptune parameter.
 func (o ClusterParameterGroupParameterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterParameterGroupParameter) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The value of the neptune parameter.
+// Value of the neptune parameter.
 func (o ClusterParameterGroupParameterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterParameterGroupParameter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -129,9 +129,9 @@ func (o ClusterParameterGroupParameterArrayOutput) Index(i pulumi.IntInput) Clus
 }
 
 type ClusterServerlessV2ScalingConfiguration struct {
-	// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+	// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 	MaxCapacity *float64 `pulumi:"maxCapacity"`
-	// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+	// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 	MinCapacity *float64 `pulumi:"minCapacity"`
 }
 
@@ -147,9 +147,9 @@ type ClusterServerlessV2ScalingConfigurationInput interface {
 }
 
 type ClusterServerlessV2ScalingConfigurationArgs struct {
-	// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+	// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 	MaxCapacity pulumi.Float64PtrInput `pulumi:"maxCapacity"`
-	// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+	// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 	MinCapacity pulumi.Float64PtrInput `pulumi:"minCapacity"`
 }
 
@@ -230,12 +230,12 @@ func (o ClusterServerlessV2ScalingConfigurationOutput) ToClusterServerlessV2Scal
 	}).(ClusterServerlessV2ScalingConfigurationPtrOutput)
 }
 
-// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 func (o ClusterServerlessV2ScalingConfigurationOutput) MaxCapacity() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v ClusterServerlessV2ScalingConfiguration) *float64 { return v.MaxCapacity }).(pulumi.Float64PtrOutput)
 }
 
-// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 func (o ClusterServerlessV2ScalingConfigurationOutput) MinCapacity() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v ClusterServerlessV2ScalingConfiguration) *float64 { return v.MinCapacity }).(pulumi.Float64PtrOutput)
 }
@@ -264,7 +264,7 @@ func (o ClusterServerlessV2ScalingConfigurationPtrOutput) Elem() ClusterServerle
 	}).(ClusterServerlessV2ScalingConfigurationOutput)
 }
 
-// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+// Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 func (o ClusterServerlessV2ScalingConfigurationPtrOutput) MaxCapacity() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *ClusterServerlessV2ScalingConfiguration) *float64 {
 		if v == nil {
@@ -274,7 +274,7 @@ func (o ClusterServerlessV2ScalingConfigurationPtrOutput) MaxCapacity() pulumi.F
 	}).(pulumi.Float64PtrOutput)
 }
 
-// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+// Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
 func (o ClusterServerlessV2ScalingConfigurationPtrOutput) MinCapacity() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *ClusterServerlessV2ScalingConfiguration) *float64 {
 		if v == nil {
@@ -391,11 +391,11 @@ func (o GlobalClusterGlobalClusterMemberArrayOutput) Index(i pulumi.IntInput) Gl
 }
 
 type ParameterGroupParameter struct {
-	// The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+	// Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
 	ApplyMethod *string `pulumi:"applyMethod"`
-	// The name of the Neptune parameter.
+	// Name of the Neptune parameter.
 	Name string `pulumi:"name"`
-	// The value of the Neptune parameter.
+	// Value of the Neptune parameter.
 	Value string `pulumi:"value"`
 }
 
@@ -411,11 +411,11 @@ type ParameterGroupParameterInput interface {
 }
 
 type ParameterGroupParameterArgs struct {
-	// The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+	// Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
 	ApplyMethod pulumi.StringPtrInput `pulumi:"applyMethod"`
-	// The name of the Neptune parameter.
+	// Name of the Neptune parameter.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The value of the Neptune parameter.
+	// Value of the Neptune parameter.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -470,17 +470,17 @@ func (o ParameterGroupParameterOutput) ToParameterGroupParameterOutputWithContex
 	return o
 }
 
-// The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+// Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
 func (o ParameterGroupParameterOutput) ApplyMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ParameterGroupParameter) *string { return v.ApplyMethod }).(pulumi.StringPtrOutput)
 }
 
-// The name of the Neptune parameter.
+// Name of the Neptune parameter.
 func (o ParameterGroupParameterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v ParameterGroupParameter) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The value of the Neptune parameter.
+// Value of the Neptune parameter.
 func (o ParameterGroupParameterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v ParameterGroupParameter) string { return v.Value }).(pulumi.StringOutput)
 }

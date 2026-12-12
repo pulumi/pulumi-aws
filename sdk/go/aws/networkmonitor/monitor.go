@@ -53,11 +53,11 @@ import (
 type Monitor struct {
 	pulumi.CustomResourceState
 
-	// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+	// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
 	AggregationPeriod pulumi.IntOutput `pulumi:"aggregationPeriod"`
-	// The ARN of the monitor.
+	// ARN of the monitor.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name of the monitor.
+	// Name of the monitor.
 	//
 	// The following arguments are optional:
 	MonitorName pulumi.StringOutput `pulumi:"monitorName"`
@@ -65,7 +65,7 @@ type Monitor struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -102,11 +102,11 @@ func GetMonitor(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Monitor resources.
 type monitorState struct {
-	// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+	// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
 	AggregationPeriod *int `pulumi:"aggregationPeriod"`
-	// The ARN of the monitor.
+	// ARN of the monitor.
 	Arn *string `pulumi:"arn"`
-	// The name of the monitor.
+	// Name of the monitor.
 	//
 	// The following arguments are optional:
 	MonitorName *string `pulumi:"monitorName"`
@@ -114,16 +114,16 @@ type monitorState struct {
 	Region *string `pulumi:"region"`
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type MonitorState struct {
-	// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+	// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
 	AggregationPeriod pulumi.IntPtrInput
-	// The ARN of the monitor.
+	// ARN of the monitor.
 	Arn pulumi.StringPtrInput
-	// The name of the monitor.
+	// Name of the monitor.
 	//
 	// The following arguments are optional:
 	MonitorName pulumi.StringPtrInput
@@ -131,7 +131,7 @@ type MonitorState struct {
 	Region pulumi.StringPtrInput
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -146,9 +146,9 @@ func MonitorExists(ctx *pulumi.Context,
 }
 
 type monitorArgs struct {
-	// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+	// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
 	AggregationPeriod *int `pulumi:"aggregationPeriod"`
-	// The name of the monitor.
+	// Name of the monitor.
 	//
 	// The following arguments are optional:
 	MonitorName string `pulumi:"monitorName"`
@@ -160,9 +160,9 @@ type monitorArgs struct {
 
 // The set of arguments for constructing a Monitor resource.
 type MonitorArgs struct {
-	// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+	// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
 	AggregationPeriod pulumi.IntPtrInput
-	// The name of the monitor.
+	// Name of the monitor.
 	//
 	// The following arguments are optional:
 	MonitorName pulumi.StringInput
@@ -259,17 +259,17 @@ func (o MonitorOutput) ToMonitorOutputWithContext(ctx context.Context) MonitorOu
 	return o
 }
 
-// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
 func (o MonitorOutput) AggregationPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.IntOutput { return v.AggregationPeriod }).(pulumi.IntOutput)
 }
 
-// The ARN of the monitor.
+// ARN of the monitor.
 func (o MonitorOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name of the monitor.
+// Name of the monitor.
 //
 // The following arguments are optional:
 func (o MonitorOutput) MonitorName() pulumi.StringOutput {
@@ -286,7 +286,7 @@ func (o MonitorOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o MonitorOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

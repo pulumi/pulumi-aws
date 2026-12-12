@@ -166,6 +166,62 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### Post-Recovery Workflow
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const postRecovery = new aws.arcregionswitch.Plan("post_recovery", {
+ *     workflows: [
+ *         {
+ *             steps: [{
+ *                 ec2AsgCapacityIncreaseConfigs: [{
+ *                     asgs: [{
+ *                         arn: example.arn,
+ *                     }],
+ *                     capacityMonitoringApproach: "sampledMaxInLast24Hours",
+ *                     targetPercent: 100,
+ *                     waitElbTargetGroupHealthy: "enabled",
+ *                 }],
+ *                 name: "ec2-scaling",
+ *                 executionBlockType: "EC2AutoScaling",
+ *             }],
+ *             workflowTargetAction: "activate",
+ *             workflowTargetRegion: "us-west-2",
+ *         },
+ *         {
+ *             steps: [{
+ *                 customActionLambdaConfigs: [{
+ *                     lambdas: [{
+ *                         arn: exampleAwsLambdaFunction.arn,
+ *                         payload: JSON.stringify({
+ *                             action: "post-recovery",
+ *                         }),
+ *                     }],
+ *                     regionToRun: "activeRegion",
+ *                     retryIntervalMinutes: 5,
+ *                     timeoutMinutes: 30,
+ *                 }],
+ *                 name: "post-recovery-lambda",
+ *                 executionBlockType: "CustomActionLambda",
+ *             }],
+ *             workflowTargetAction: "postRecovery",
+ *             workflowDescription: "Restore cross-region read replicas after recovery",
+ *         },
+ *     ],
+ *     name: "post-recovery-plan",
+ *     executionRole: exampleAwsIamRole.arn,
+ *     recoveryApproach: "activePassive",
+ *     regions: [
+ *         "us-east-1",
+ *         "us-west-2",
+ *     ],
+ *     primaryRegion: "us-east-1",
+ *     serviceQuotaChecksEnabled: true,
+ * });
+ * ```
+ *
  * ## Import
  *
  * ### Identity Schema
@@ -266,6 +322,10 @@ export class Plan extends pulumi.CustomResource {
      */
     declare public readonly reportConfigurations: pulumi.Output<outputs.arcregionswitch.PlanReportConfiguration[] | undefined>;
     /**
+     * Whether to enable service quota checks for the plan.
+     */
+    declare public readonly serviceQuotaChecksEnabled: pulumi.Output<boolean>;
+    /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
@@ -309,6 +369,7 @@ export class Plan extends pulumi.CustomResource {
             resourceInputs["region"] = state?.region;
             resourceInputs["regions"] = state?.regions;
             resourceInputs["reportConfigurations"] = state?.reportConfigurations;
+            resourceInputs["serviceQuotaChecksEnabled"] = state?.serviceQuotaChecksEnabled;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["tagsAll"] = state?.tagsAll;
             resourceInputs["timeouts"] = state?.timeouts;
@@ -335,6 +396,7 @@ export class Plan extends pulumi.CustomResource {
             resourceInputs["region"] = args?.region;
             resourceInputs["regions"] = args?.regions;
             resourceInputs["reportConfigurations"] = args?.reportConfigurations;
+            resourceInputs["serviceQuotaChecksEnabled"] = args?.serviceQuotaChecksEnabled;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["timeouts"] = args?.timeouts;
             resourceInputs["triggers"] = args?.triggers;
@@ -397,6 +459,10 @@ export interface PlanState {
      * Configuration for automated execution reports. See `reportConfiguration` Block for details.
      */
     reportConfigurations?: pulumi.Input<pulumi.Input<inputs.arcregionswitch.PlanReportConfiguration>[] | undefined>;
+    /**
+     * Whether to enable service quota checks for the plan.
+     */
+    serviceQuotaChecksEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
@@ -464,6 +530,10 @@ export interface PlanArgs {
      * Configuration for automated execution reports. See `reportConfiguration` Block for details.
      */
     reportConfigurations?: pulumi.Input<pulumi.Input<inputs.arcregionswitch.PlanReportConfiguration>[] | undefined>;
+    /**
+     * Whether to enable service quota checks for the plan.
+     */
+    serviceQuotaChecksEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */

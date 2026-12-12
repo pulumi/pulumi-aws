@@ -17,14 +17,14 @@ public final class NetworkInterfaceSecurityGroupAttachmentArgs extends com.pulum
     public static final NetworkInterfaceSecurityGroupAttachmentArgs Empty = new NetworkInterfaceSecurityGroupAttachmentArgs();
 
     /**
-     * The ID of the network interface to attach to.
+     * ID of the network interface to attach to.
      * 
      */
     @Import(name="networkInterfaceId", required=true)
     private Output<String> networkInterfaceId;
 
     /**
-     * @return The ID of the network interface to attach to.
+     * @return ID of the network interface to attach to.
      * 
      */
     public Output<String> networkInterfaceId() {
@@ -47,14 +47,14 @@ public final class NetworkInterfaceSecurityGroupAttachmentArgs extends com.pulum
     }
 
     /**
-     * The ID of the security group.
+     * ID of the security group.
      * 
      */
     @Import(name="securityGroupId", required=true)
     private Output<String> securityGroupId;
 
     /**
-     * @return The ID of the security group.
+     * @return ID of the security group.
      * 
      */
     public Output<String> securityGroupId() {
@@ -88,7 +88,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentArgs extends com.pulum
         }
 
         /**
-         * @param networkInterfaceId The ID of the network interface to attach to.
+         * @param networkInterfaceId ID of the network interface to attach to.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentArgs extends com.pulum
         }
 
         /**
-         * @param networkInterfaceId The ID of the network interface to attach to.
+         * @param networkInterfaceId ID of the network interface to attach to.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentArgs extends com.pulum
         }
 
         /**
-         * @param securityGroupId The ID of the security group.
+         * @param securityGroupId ID of the security group.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentArgs extends com.pulum
         }
 
         /**
-         * @param securityGroupId The ID of the security group.
+         * @param securityGroupId ID of the security group.
          * 
          * @return builder
          * 

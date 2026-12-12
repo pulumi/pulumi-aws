@@ -107,56 +107,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/networkAcl:NetworkAcl")
 public class NetworkAcl extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the network ACL
+     * ARN of the network ACL
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the network ACL
+     * @return ARN of the network ACL
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * Specifies an egress rule. Parameters defined below.
+     * Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     @Export(name="egress", refs={List.class,NetworkAclEgress.class}, tree="[0,1]")
     private Output<List<NetworkAclEgress>> egress;
 
     /**
-     * @return Specifies an egress rule. Parameters defined below.
+     * @return Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     public Output<List<NetworkAclEgress>> egress() {
         return this.egress;
     }
     /**
-     * Specifies an ingress rule. Parameters defined below.
+     * Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     @Export(name="ingress", refs={List.class,NetworkAclIngress.class}, tree="[0,1]")
     private Output<List<NetworkAclIngress>> ingress;
 
     /**
-     * @return Specifies an ingress rule. Parameters defined below.
+     * @return Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     public Output<List<NetworkAclIngress>> ingress() {
         return this.ingress;
     }
     /**
-     * The ID of the AWS account that owns the network ACL.
+     * ID of the AWS account that owns the network ACL.
      * 
      */
     @Export(name="ownerId", refs={String.class}, tree="[0]")
     private Output<String> ownerId;
 
     /**
-     * @return The ID of the AWS account that owns the network ACL.
+     * @return ID of the AWS account that owns the network ACL.
      * 
      */
     public Output<String> ownerId() {
@@ -177,56 +177,56 @@ public class NetworkAcl extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * A list of Subnet IDs to apply the ACL to
+     * List of Subnet IDs to apply the ACL to.
      * 
      */
     @Export(name="subnetIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> subnetIds;
 
     /**
-     * @return A list of Subnet IDs to apply the ACL to
+     * @return List of Subnet IDs to apply the ACL to.
      * 
      */
     public Output<List<String>> subnetIds() {
         return this.subnetIds;
     }
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
         return this.tagsAll;
     }
     /**
-     * The ID of the associated VPC.
+     * ID of the associated VPC.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the associated VPC.
+     * @return ID of the associated VPC.
      * 
      */
     public Output<String> vpcId() {

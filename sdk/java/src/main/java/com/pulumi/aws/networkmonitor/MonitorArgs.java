@@ -19,14 +19,14 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     public static final MonitorArgs Empty = new MonitorArgs();
 
     /**
-     * The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      * 
      */
     @Import(name="aggregationPeriod")
     private @Nullable Output<Integer> aggregationPeriod;
 
     /**
-     * @return The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * @return Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      * 
      */
     public Optional<Output<Integer>> aggregationPeriod() {
@@ -34,7 +34,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      * 
      * The following arguments are optional:
      * 
@@ -43,7 +43,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> monitorName;
 
     /**
-     * @return The name of the monitor.
+     * @return Name of the monitor.
      * 
      * The following arguments are optional:
      * 
@@ -110,7 +110,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationPeriod The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+         * @param aggregationPeriod Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationPeriod The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+         * @param aggregationPeriod Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * The following arguments are optional:
          * 
@@ -144,7 +144,7 @@ public final class MonitorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * The following arguments are optional:
          * 

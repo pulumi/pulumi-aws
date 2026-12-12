@@ -18,7 +18,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly string DesiredState;
         /// <summary>
-        /// A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+        /// List of the nested configurations for the Auto-Tune maintenance windows of the domain.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainAutoTuneOptionMaintenanceScheduleResult> MaintenanceSchedules;
         /// <summary>

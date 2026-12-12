@@ -6,8 +6,10 @@ package com.pulumi.aws.timestreaminfluxdb;
 import com.pulumi.aws.Utilities;
 import com.pulumi.aws.timestreaminfluxdb.DbClusterArgs;
 import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterState;
+import com.pulumi.aws.timestreaminfluxdb.outputs.DbClusterDbBackupConfiguration;
 import com.pulumi.aws.timestreaminfluxdb.outputs.DbClusterLogDeliveryConfiguration;
 import com.pulumi.aws.timestreaminfluxdb.outputs.DbClusterMaintenanceSchedule;
+import com.pulumi.aws.timestreaminfluxdb.outputs.DbClusterRestore;
 import com.pulumi.aws.timestreaminfluxdb.outputs.DbClusterTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -271,6 +273,108 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Usage with Automated Backups
+ * 
+ * You can define up to four automated backup schedules for a DB cluster. Each schedule has its own type and retention period.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.timestreaminfluxdb.DbCluster;
+ * import com.pulumi.aws.timestreaminfluxdb.DbClusterArgs;
+ * import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterDbBackupConfigurationArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new DbCluster("example", DbClusterArgs.builder()
+ *             .dbBackupConfigurations(DbClusterDbBackupConfigurationArgs.builder()
+ *                 .enabled(true)
+ *                 .type("DAILY")
+ *                 .retentionDays(7)
+ *                 .build())
+ *             .allocatedStorage(20)
+ *             .bucket("example-bucket-name")
+ *             .dbInstanceType("db.influx.medium")
+ *             .username("admin")
+ *             .password("example-password")
+ *             .organization("organization")
+ *             .vpcSubnetIds(            
+ *                 example1.get("id"),
+ *                 example2.get("id"))
+ *             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
+ *             .name("example-db-cluster")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Usage with Restore
+ * 
+ * You can create a DB cluster by restoring an existing backup that was taken from a cluster. When the `restore` block is configured, the source configuration is inherited from the backup and must be omitted when the DB cluster is created.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.timestreaminfluxdb.DbBackup;
+ * import com.pulumi.aws.timestreaminfluxdb.DbBackupArgs;
+ * import com.pulumi.aws.timestreaminfluxdb.DbCluster;
+ * import com.pulumi.aws.timestreaminfluxdb.DbClusterArgs;
+ * import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterRestoreArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new DbBackup("example", DbBackupArgs.builder()
+ *             .dbResourceId(source.get("id"))
+ *             .name("example-backup")
+ *             .build());
+ * 
+ *         var exampleDbCluster = new DbCluster("exampleDbCluster", DbClusterArgs.builder()
+ *             .restore(DbClusterRestoreArgs.builder()
+ *                 .sourceDbBackupId(example.id())
+ *                 .restoreMode("NEW_RESOURCE")
+ *                 .build())
+ *             .name("example-db-cluster-restored")
+ *             .vpcSubnetIds(            
+ *                 example1.get("id"),
+ *                 example2.get("id"))
+ *             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ### Cluster Type Requirements
  * 
  * #### InfluxDB V2 Clusters (default)
@@ -324,14 +428,14 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="allocatedStorage", refs={Integer.class}, tree="[0]")
-    private Output</* @Nullable */ Integer> allocatedStorage;
+    private Output<Integer> allocatedStorage;
 
     /**
      * @return Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `dbStorageType` places restrictions on this argument&#39;s minimum value. The following is a list of `dbStorageType` values and the corresponding minimum value for `allocatedStorage`: ` &#34;InfluxIOIncludedT1&#34;:  `20` ,  `&#34;InfluxIOIncludedT2&#34; and ` &#34;InfluxIOIncludedT3&#34;:  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
      * 
      */
-    public Output<Optional<Integer>> allocatedStorage() {
-        return Codegen.optional(this.allocatedStorage);
+    public Output<Integer> allocatedStorage() {
+        return this.allocatedStorage;
     }
     /**
      * ARN of the Timestream for InfluxDB cluster.
@@ -360,6 +464,20 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> bucket() {
         return Codegen.optional(this.bucket);
+    }
+    /**
+     * Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+     * 
+     */
+    @Export(name="dbBackupConfigurations", refs={List.class,DbClusterDbBackupConfiguration.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<DbClusterDbBackupConfiguration>> dbBackupConfigurations;
+
+    /**
+     * @return Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+     * 
+     */
+    public Output<Optional<List<DbClusterDbBackupConfiguration>>> dbBackupConfigurations() {
+        return Codegen.optional(this.dbBackupConfigurations);
     }
     /**
      * Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `&#34;db.influx.medium&#34;`, `&#34;db.influx.large&#34;`, `&#34;db.influx.xlarge&#34;`, `&#34;db.influx.2xlarge&#34;`, `&#34;db.influx.4xlarge&#34;`, `&#34;db.influx.8xlarge&#34;`, `&#34;db.influx.12xlarge&#34;`, and `&#34;db.influx.16xlarge&#34;`. This argument is updatable.
@@ -504,12 +622,20 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
     /**
      * Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
      * 
+     * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+     * 
+     * The following arguments are optional:
+     * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
      * @return Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+     * 
+     * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> name() {
@@ -614,6 +740,34 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
+     * Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+     * 
+     */
+    @Export(name="restore", refs={DbClusterRestore.class}, tree="[0]")
+    private Output</* @Nullable */ DbClusterRestore> restore;
+
+    /**
+     * @return Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+     * 
+     */
+    public Output<Optional<DbClusterRestore>> restore() {
+        return Codegen.optional(this.restore);
+    }
+    /**
+     * ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+     * 
+     */
+    @Export(name="restoredFromDbBackupId", refs={String.class}, tree="[0]")
+    private Output<String> restoredFromDbBackupId;
+
+    /**
+     * @return ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+     * 
+     */
+    public Output<String> restoredFromDbBackupId() {
+        return this.restoredFromDbBackupId;
+    }
+    /**
      * Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
@@ -678,16 +832,12 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
     /**
      * List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
      * 
-     * The following arguments are optional:
-     * 
      */
     @Export(name="vpcSubnetIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> vpcSubnetIds;
 
     /**
      * @return List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-     * 
-     * The following arguments are optional:
      * 
      */
     public Output<List<String>> vpcSubnetIds() {
@@ -706,7 +856,7 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public DbCluster(java.lang.String name, DbClusterArgs args) {
+    public DbCluster(java.lang.String name, @Nullable DbClusterArgs args) {
         this(name, args, null);
     }
     /**
@@ -715,7 +865,7 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public DbCluster(java.lang.String name, DbClusterArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public DbCluster(java.lang.String name, @Nullable DbClusterArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("aws:timestreaminfluxdb/dbCluster:DbCluster", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -723,7 +873,7 @@ public class DbCluster extends com.pulumi.resources.CustomResource {
         super("aws:timestreaminfluxdb/dbCluster:DbCluster", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static DbClusterArgs makeArgs(DbClusterArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static DbClusterArgs makeArgs(@Nullable DbClusterArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

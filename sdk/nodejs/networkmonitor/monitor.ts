@@ -69,15 +69,15 @@ export class Monitor extends pulumi.CustomResource {
     }
 
     /**
-     * The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      */
     declare public readonly aggregationPeriod: pulumi.Output<number>;
     /**
-     * The ARN of the monitor.
+     * ARN of the monitor.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      *
      * The following arguments are optional:
      */
@@ -91,7 +91,7 @@ export class Monitor extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -136,15 +136,15 @@ export class Monitor extends pulumi.CustomResource {
  */
 export interface MonitorState {
     /**
-     * The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      */
     aggregationPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The ARN of the monitor.
+     * ARN of the monitor.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      *
      * The following arguments are optional:
      */
@@ -158,7 +158,7 @@ export interface MonitorState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -168,11 +168,11 @@ export interface MonitorState {
  */
 export interface MonitorArgs {
     /**
-     * The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      */
     aggregationPeriod?: pulumi.Input<number | undefined>;
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      *
      * The following arguments are optional:
      */

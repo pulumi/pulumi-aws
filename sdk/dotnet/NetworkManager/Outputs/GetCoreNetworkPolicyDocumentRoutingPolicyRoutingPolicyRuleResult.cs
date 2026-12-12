@@ -14,7 +14,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
     public sealed class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleResult
     {
         /// <summary>
-        /// Defines the match conditions and actions for the rule. Detailed below.
+        /// Match conditions and actions for the rule. Detailed below.
         /// </summary>
         public readonly Outputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionResult RuleDefinition;
         /// <summary>

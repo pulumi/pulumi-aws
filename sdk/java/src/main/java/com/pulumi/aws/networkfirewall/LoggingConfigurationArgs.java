@@ -49,14 +49,14 @@ public final class LoggingConfigurationArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      * 
      */
     @Import(name="loggingConfiguration", required=true)
     private Output<LoggingConfigurationLoggingConfigurationArgs> loggingConfiguration;
 
     /**
-     * @return A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * @return Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      * 
      */
     public Output<LoggingConfigurationLoggingConfigurationArgs> loggingConfiguration() {
@@ -148,7 +148,7 @@ public final class LoggingConfigurationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param loggingConfiguration A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+         * @param loggingConfiguration Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class LoggingConfigurationArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param loggingConfiguration A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+         * @param loggingConfiguration Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
          * 
          * @return builder
          * 

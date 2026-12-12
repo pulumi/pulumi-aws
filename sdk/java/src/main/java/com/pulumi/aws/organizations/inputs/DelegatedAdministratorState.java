@@ -16,14 +16,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     public static final DelegatedAdministratorState Empty = new DelegatedAdministratorState();
 
     /**
-     * The account ID number of the member account in the organization to register as a delegated administrator.
+     * Account ID number of the member account in the organization to register as a delegated administrator.
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<String> accountId;
 
     /**
-     * @return The account ID number of the member account in the organization to register as a delegated administrator.
+     * @return Account ID number of the member account in the organization to register as a delegated administrator.
      * 
      */
     public Optional<Output<String>> accountId() {
@@ -46,14 +46,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The date when the account was made a delegated administrator.
+     * Date when the account was made a delegated administrator.
      * 
      */
     @Import(name="delegationEnabledDate")
     private @Nullable Output<String> delegationEnabledDate;
 
     /**
-     * @return The date when the account was made a delegated administrator.
+     * @return Date when the account was made a delegated administrator.
      * 
      */
     public Optional<Output<String>> delegationEnabledDate() {
@@ -61,14 +61,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The email address that is associated with the delegated administrator&#39;s AWS account.
+     * Email address that is associated with the delegated administrator&#39;s AWS account.
      * 
      */
     @Import(name="email")
     private @Nullable Output<String> email;
 
     /**
-     * @return The email address that is associated with the delegated administrator&#39;s AWS account.
+     * @return Email address that is associated with the delegated administrator&#39;s AWS account.
      * 
      */
     public Optional<Output<String>> email() {
@@ -76,14 +76,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The method by which the delegated administrator&#39;s account joined the organization.
+     * Method by which the delegated administrator&#39;s account joined the organization.
      * 
      */
     @Import(name="joinedMethod")
     private @Nullable Output<String> joinedMethod;
 
     /**
-     * @return The method by which the delegated administrator&#39;s account joined the organization.
+     * @return Method by which the delegated administrator&#39;s account joined the organization.
      * 
      */
     public Optional<Output<String>> joinedMethod() {
@@ -91,14 +91,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The date when the delegated administrator&#39;s account became a part of the organization.
+     * Date when the delegated administrator&#39;s account became a part of the organization.
      * 
      */
     @Import(name="joinedTimestamp")
     private @Nullable Output<String> joinedTimestamp;
 
     /**
-     * @return The date when the delegated administrator&#39;s account became a part of the organization.
+     * @return Date when the delegated administrator&#39;s account became a part of the organization.
      * 
      */
     public Optional<Output<String>> joinedTimestamp() {
@@ -106,14 +106,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The friendly name of the delegated administrator&#39;s account.
+     * Friendly name of the delegated administrator&#39;s account.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The friendly name of the delegated administrator&#39;s account.
+     * @return Friendly name of the delegated administrator&#39;s account.
      * 
      */
     public Optional<Output<String>> name() {
@@ -121,14 +121,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * Service principal of the AWS service for which you want to make the member account a delegated administrator.
      * 
      */
     @Import(name="servicePrincipal")
     private @Nullable Output<String> servicePrincipal;
 
     /**
-     * @return The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * @return Service principal of the AWS service for which you want to make the member account a delegated administrator.
      * 
      */
     public Optional<Output<String>> servicePrincipal() {
@@ -136,14 +136,14 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The status of the delegated administrator&#39;s account in the organization.
+     * Status of the delegated administrator&#39;s account in the organization.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the delegated administrator&#39;s account in the organization.
+     * @return Status of the delegated administrator&#39;s account in the organization.
      * 
      */
     public Optional<Output<String>> status() {
@@ -183,7 +183,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param accountId The account ID number of the member account in the organization to register as a delegated administrator.
+         * @param accountId Account ID number of the member account in the organization to register as a delegated administrator.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param accountId The account ID number of the member account in the organization to register as a delegated administrator.
+         * @param accountId Account ID number of the member account in the organization to register as a delegated administrator.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param delegationEnabledDate The date when the account was made a delegated administrator.
+         * @param delegationEnabledDate Date when the account was made a delegated administrator.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param delegationEnabledDate The date when the account was made a delegated administrator.
+         * @param delegationEnabledDate Date when the account was made a delegated administrator.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param email The email address that is associated with the delegated administrator&#39;s AWS account.
+         * @param email Email address that is associated with the delegated administrator&#39;s AWS account.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param email The email address that is associated with the delegated administrator&#39;s AWS account.
+         * @param email Email address that is associated with the delegated administrator&#39;s AWS account.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param joinedMethod The method by which the delegated administrator&#39;s account joined the organization.
+         * @param joinedMethod Method by which the delegated administrator&#39;s account joined the organization.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param joinedMethod The method by which the delegated administrator&#39;s account joined the organization.
+         * @param joinedMethod Method by which the delegated administrator&#39;s account joined the organization.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param joinedTimestamp The date when the delegated administrator&#39;s account became a part of the organization.
+         * @param joinedTimestamp Date when the delegated administrator&#39;s account became a part of the organization.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param joinedTimestamp The date when the delegated administrator&#39;s account became a part of the organization.
+         * @param joinedTimestamp Date when the delegated administrator&#39;s account became a part of the organization.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name The friendly name of the delegated administrator&#39;s account.
+         * @param name Friendly name of the delegated administrator&#39;s account.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name The friendly name of the delegated administrator&#39;s account.
+         * @param name Friendly name of the delegated administrator&#39;s account.
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param servicePrincipal The service principal of the AWS service for which you want to make the member account a delegated administrator.
+         * @param servicePrincipal Service principal of the AWS service for which you want to make the member account a delegated administrator.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param servicePrincipal The service principal of the AWS service for which you want to make the member account a delegated administrator.
+         * @param servicePrincipal Service principal of the AWS service for which you want to make the member account a delegated administrator.
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the delegated administrator&#39;s account in the organization.
+         * @param status Status of the delegated administrator&#39;s account in the organization.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class DelegatedAdministratorState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the delegated administrator&#39;s account in the organization.
+         * @param status Status of the delegated administrator&#39;s account in the organization.
          * 
          * @return builder
          * 

@@ -53,7 +53,7 @@ export interface GetServerlessLifecyclePolicyArgs {
  */
 export interface GetServerlessLifecyclePolicyResult {
     /**
-     * The date the lifecycle policy was created.
+     * Date the lifecycle policy was created.
      */
     readonly createdDate: string;
     /**
@@ -62,7 +62,7 @@ export interface GetServerlessLifecyclePolicyResult {
     readonly description: string;
     readonly id: string;
     /**
-     * The date the lifecycle policy was last modified.
+     * Date the lifecycle policy was last modified.
      */
     readonly lastModifiedDate: string;
     readonly name: string;

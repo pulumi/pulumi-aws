@@ -65,13 +65,13 @@ type LookupCoreNetworkResult struct {
 	CreatedAt string `pulumi:"createdAt"`
 	// Description of the core network.
 	Description string `pulumi:"description"`
-	// Edges within a core network. See `edges` Attribute Reference for details.
+	// Edges within a core network. See `edges` Block for details.
 	Edges []GetCoreNetworkEdge `pulumi:"edges"`
 	// ID of the global network that the core network is a part of.
 	GlobalNetworkId string `pulumi:"globalNetworkId"`
-	// Network function groups associated with the core network. See `networkFunctionGroups` Attribute Reference for details.
+	// Network function groups associated with the core network. See `networkFunctionGroups` Block for details.
 	NetworkFunctionGroups []GetCoreNetworkNetworkFunctionGroup `pulumi:"networkFunctionGroups"`
-	// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+	// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
 	Segments []GetCoreNetworkSegment `pulumi:"segments"`
 	// Current state of the core network.
 	State string `pulumi:"state"`
@@ -128,7 +128,7 @@ func (o LookupCoreNetworkResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCoreNetworkResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Edges within a core network. See `edges` Attribute Reference for details.
+// Edges within a core network. See `edges` Block for details.
 func (o LookupCoreNetworkResultOutput) Edges() GetCoreNetworkEdgeArrayOutput {
 	return o.ApplyT(func(v LookupCoreNetworkResult) []GetCoreNetworkEdge { return v.Edges }).(GetCoreNetworkEdgeArrayOutput)
 }
@@ -138,12 +138,12 @@ func (o LookupCoreNetworkResultOutput) GlobalNetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCoreNetworkResult) string { return v.GlobalNetworkId }).(pulumi.StringOutput)
 }
 
-// Network function groups associated with the core network. See `networkFunctionGroups` Attribute Reference for details.
+// Network function groups associated with the core network. See `networkFunctionGroups` Block for details.
 func (o LookupCoreNetworkResultOutput) NetworkFunctionGroups() GetCoreNetworkNetworkFunctionGroupArrayOutput {
 	return o.ApplyT(func(v LookupCoreNetworkResult) []GetCoreNetworkNetworkFunctionGroup { return v.NetworkFunctionGroups }).(GetCoreNetworkNetworkFunctionGroupArrayOutput)
 }
 
-// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
 func (o LookupCoreNetworkResultOutput) Segments() GetCoreNetworkSegmentArrayOutput {
 	return o.ApplyT(func(v LookupCoreNetworkResult) []GetCoreNetworkSegment { return v.Segments }).(GetCoreNetworkSegmentArrayOutput)
 }

@@ -336,25 +336,25 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly description of the firewall policy.
+        /// Friendly description of the firewall policy.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// KMS encryption configuration settings. See Encryption Configuration below for details.
+        /// KMS encryption configuration settings. See `EncryptionConfiguration` Block below for details.
         /// </summary>
         [Output("encryptionConfiguration")]
         public Output<Outputs.FirewallPolicyEncryptionConfiguration?> EncryptionConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+        /// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `FirewallPolicy` Block below for details.
         /// </summary>
         [Output("firewallPolicy")]
         public Output<Outputs.FirewallPolicyFirewallPolicy> FirewallPolicyConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly name of the firewall policy.
+        /// Friendly name of the firewall policy.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -372,13 +372,13 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
 
         /// <summary>
-        /// A string token used when updating a firewall policy.
+        /// String token used when updating a firewall policy.
         /// </summary>
         [Output("updateToken")]
         public Output<string> UpdateToken { get; private set; } = null!;
@@ -430,25 +430,25 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class FirewallPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A friendly description of the firewall policy.
+        /// Friendly description of the firewall policy.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// KMS encryption configuration settings. See Encryption Configuration below for details.
+        /// KMS encryption configuration settings. See `EncryptionConfiguration` Block below for details.
         /// </summary>
         [Input("encryptionConfiguration")]
         public Input<Inputs.FirewallPolicyEncryptionConfigurationArgs>? EncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+        /// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `FirewallPolicy` Block below for details.
         /// </summary>
         [Input("firewallPolicy", required: true)]
         public Input<Inputs.FirewallPolicyFirewallPolicyArgs> FirewallPolicyConfiguration { get; set; } = null!;
 
         /// <summary>
-        /// A friendly name of the firewall policy.
+        /// Friendly name of the firewall policy.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -486,25 +486,25 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// A friendly description of the firewall policy.
+        /// Friendly description of the firewall policy.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// KMS encryption configuration settings. See Encryption Configuration below for details.
+        /// KMS encryption configuration settings. See `EncryptionConfiguration` Block below for details.
         /// </summary>
         [Input("encryptionConfiguration")]
         public Input<Inputs.FirewallPolicyEncryptionConfigurationGetArgs>? EncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+        /// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `FirewallPolicy` Block below for details.
         /// </summary>
         [Input("firewallPolicy")]
         public Input<Inputs.FirewallPolicyFirewallPolicyGetArgs>? FirewallPolicyConfiguration { get; set; }
 
         /// <summary>
-        /// A friendly name of the firewall policy.
+        /// Friendly name of the firewall policy.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -531,7 +531,7 @@ namespace Pulumi.Aws.NetworkFirewall
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -540,7 +540,7 @@ namespace Pulumi.Aws.NetworkFirewall
         }
 
         /// <summary>
-        /// A string token used when updating a firewall policy.
+        /// String token used when updating a firewall policy.
         /// </summary>
         [Input("updateToken")]
         public Input<string>? UpdateToken { get; set; }

@@ -16,14 +16,14 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleArgs extends com.pulu
     public static final DomainAutoTuneOptionsMaintenanceScheduleArgs Empty = new DomainAutoTuneOptionsMaintenanceScheduleArgs();
 
     /**
-     * A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+     * Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
      * 
      */
     @Import(name="cronExpressionForRecurrence", required=true)
     private Output<String> cronExpressionForRecurrence;
 
     /**
-     * @return A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+     * @return Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
      * 
      */
     public Output<String> cronExpressionForRecurrence() {
@@ -87,7 +87,7 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleArgs extends com.pulu
         }
 
         /**
-         * @param cronExpressionForRecurrence A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+         * @param cronExpressionForRecurrence Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleArgs extends com.pulu
         }
 
         /**
-         * @param cronExpressionForRecurrence A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+         * @param cronExpressionForRecurrence Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
          * 
          * @return builder
          * 

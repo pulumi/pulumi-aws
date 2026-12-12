@@ -14,29 +14,77 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCloudAutonomousVmClusterMaintenanceWindow {
+    /**
+     * @return Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+     * 
+     */
     private List<GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek> daysOfWeeks;
+    /**
+     * @return Hours of the day when maintenance can be performed.
+     * 
+     */
     private List<Integer> hoursOfDays;
+    /**
+     * @return Lead time in weeks before the maintenance window.
+     * 
+     */
     private Integer leadTimeInWeeks;
+    /**
+     * @return Months when maintenance can be performed. See `months` Block below.
+     * 
+     */
     private List<GetCloudAutonomousVmClusterMaintenanceWindowMonth> months;
+    /**
+     * @return Preference for the maintenance window scheduling.
+     * 
+     */
     private String preference;
+    /**
+     * @return Weeks of the month when maintenance can be performed.
+     * 
+     */
     private List<Integer> weeksOfMonths;
 
     private GetCloudAutonomousVmClusterMaintenanceWindow() {}
+    /**
+     * @return Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+     * 
+     */
     public List<GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek> daysOfWeeks() {
         return this.daysOfWeeks;
     }
+    /**
+     * @return Hours of the day when maintenance can be performed.
+     * 
+     */
     public List<Integer> hoursOfDays() {
         return this.hoursOfDays;
     }
+    /**
+     * @return Lead time in weeks before the maintenance window.
+     * 
+     */
     public Integer leadTimeInWeeks() {
         return this.leadTimeInWeeks;
     }
+    /**
+     * @return Months when maintenance can be performed. See `months` Block below.
+     * 
+     */
     public List<GetCloudAutonomousVmClusterMaintenanceWindowMonth> months() {
         return this.months;
     }
+    /**
+     * @return Preference for the maintenance window scheduling.
+     * 
+     */
     public String preference() {
         return this.preference;
     }
+    /**
+     * @return Weeks of the month when maintenance can be performed.
+     * 
+     */
     public List<Integer> weeksOfMonths() {
         return this.weeksOfMonths;
     }

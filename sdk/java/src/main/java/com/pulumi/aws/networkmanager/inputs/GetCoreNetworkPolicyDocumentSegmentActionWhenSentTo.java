@@ -16,14 +16,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo extends c
     public static final GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo Empty = new GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo();
 
     /**
-     * A list of strings. The list of segments that the `send-via` `action` uses.
+     * List of strings. The list of segments that the `send-via` `action` uses.
      * 
      */
     @Import(name="segments")
     private @Nullable List<String> segments;
 
     /**
-     * @return A list of strings. The list of segments that the `send-via` `action` uses.
+     * @return List of strings. The list of segments that the `send-via` `action` uses.
      * 
      */
     public Optional<List<String>> segments() {
@@ -55,7 +55,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo extends c
         }
 
         /**
-         * @param segments A list of strings. The list of segments that the `send-via` `action` uses.
+         * @param segments List of strings. The list of segments that the `send-via` `action` uses.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo extends c
         }
 
         /**
-         * @param segments A list of strings. The list of segments that the `send-via` `action` uses.
+         * @param segments List of strings. The list of segments that the `send-via` `action` uses.
          * 
          * @return builder
          * 

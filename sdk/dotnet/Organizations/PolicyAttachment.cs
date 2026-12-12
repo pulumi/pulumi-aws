@@ -96,7 +96,7 @@ namespace Pulumi.Aws.Organizations
     public partial class PolicyAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The unique identifier (ID) of the policy that you want to attach to the target.
+        /// Unique identifier (ID) of the policy that you want to attach to the target.
         /// </summary>
         [Output("policyId")]
         public Output<string> PolicyId { get; private set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.Aws.Organizations
         public Output<bool?> SkipDestroy { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        /// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         /// </summary>
         [Output("targetId")]
         public Output<string> TargetId { get; private set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.Aws.Organizations
     public sealed class PolicyAttachmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The unique identifier (ID) of the policy that you want to attach to the target.
+        /// Unique identifier (ID) of the policy that you want to attach to the target.
         /// </summary>
         [Input("policyId", required: true)]
         public Input<string> PolicyId { get; set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.Aws.Organizations
         public Input<bool>? SkipDestroy { get; set; }
 
         /// <summary>
-        /// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        /// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         /// </summary>
         [Input("targetId", required: true)]
         public Input<string> TargetId { get; set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.Aws.Organizations
     public sealed class PolicyAttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The unique identifier (ID) of the policy that you want to attach to the target.
+        /// Unique identifier (ID) of the policy that you want to attach to the target.
         /// </summary>
         [Input("policyId")]
         public Input<string>? PolicyId { get; set; }
@@ -198,7 +198,7 @@ namespace Pulumi.Aws.Organizations
         public Input<bool>? SkipDestroy { get; set; }
 
         /// <summary>
-        /// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        /// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         /// </summary>
         [Input("targetId")]
         public Input<string>? TargetId { get; set; }

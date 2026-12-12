@@ -13,14 +13,41 @@ namespace Pulumi.Aws.Odb.Outputs
     [OutputType]
     public sealed class GetCloudExadataInfrastructureMaintenanceWindowResult
     {
+        /// <summary>
+        /// Custom action timeout in minutes for the maintenance window.
+        /// </summary>
         public readonly int CustomActionTimeoutInMins;
+        /// <summary>
+        /// Days of the week when maintenance can be performed. See `DaysOfWeek` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekResult> DaysOfWeeks;
+        /// <summary>
+        /// Hours of the day when maintenance can be performed.
+        /// </summary>
         public readonly ImmutableArray<int> HoursOfDays;
+        /// <summary>
+        /// Whether custom action timeout is enabled for the maintenance window.
+        /// </summary>
         public readonly bool IsCustomActionTimeoutEnabled;
+        /// <summary>
+        /// Lead time in weeks before the maintenance window.
+        /// </summary>
         public readonly int LeadTimeInWeeks;
+        /// <summary>
+        /// Months when maintenance can be performed. See `Months` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetCloudExadataInfrastructureMaintenanceWindowMonthResult> Months;
+        /// <summary>
+        /// Patching mode for the maintenance window.
+        /// </summary>
         public readonly string PatchingMode;
+        /// <summary>
+        /// Preference for the maintenance window scheduling.
+        /// </summary>
         public readonly string Preference;
+        /// <summary>
+        /// Weeks of the month when maintenance can be performed.
+        /// </summary>
         public readonly ImmutableArray<int> WeeksOfMonths;
 
         [OutputConstructor]

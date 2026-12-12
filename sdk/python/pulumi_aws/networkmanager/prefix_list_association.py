@@ -25,9 +25,9 @@ class PrefixListAssociationArgs:
         """
         The set of arguments for constructing a PrefixListAssociation resource.
 
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network to associate the prefix list with.
-        :param pulumi.Input[_builtins.str] prefix_list_alias: An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
-        :param pulumi.Input[_builtins.str] prefix_list_arn: The ARN of the EC2 managed prefix list to associate with the core network.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network to associate the prefix list with.
+        :param pulumi.Input[_builtins.str] prefix_list_alias: Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        :param pulumi.Input[_builtins.str] prefix_list_arn: ARN of the EC2 managed prefix list to associate with the core network.
         """
         pulumi.set(__self__, "core_network_id", core_network_id)
         pulumi.set(__self__, "prefix_list_alias", prefix_list_alias)
@@ -37,7 +37,7 @@ class PrefixListAssociationArgs:
     @pulumi.getter(name="coreNetworkId")
     def core_network_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the core network to associate the prefix list with.
+        ID of the core network to associate the prefix list with.
         """
         return pulumi.get(self, "core_network_id")
 
@@ -49,7 +49,7 @@ class PrefixListAssociationArgs:
     @pulumi.getter(name="prefixListAlias")
     def prefix_list_alias(self) -> pulumi.Input[_builtins.str]:
         """
-        An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
         """
         return pulumi.get(self, "prefix_list_alias")
 
@@ -61,7 +61,7 @@ class PrefixListAssociationArgs:
     @pulumi.getter(name="prefixListArn")
     def prefix_list_arn(self) -> pulumi.Input[_builtins.str]:
         """
-        The ARN of the EC2 managed prefix list to associate with the core network.
+        ARN of the EC2 managed prefix list to associate with the core network.
         """
         return pulumi.get(self, "prefix_list_arn")
 
@@ -79,9 +79,9 @@ class _PrefixListAssociationState:
         """
         Input properties used for looking up and filtering PrefixListAssociation resources.
 
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network to associate the prefix list with.
-        :param pulumi.Input[_builtins.str] prefix_list_alias: An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
-        :param pulumi.Input[_builtins.str] prefix_list_arn: The ARN of the EC2 managed prefix list to associate with the core network.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network to associate the prefix list with.
+        :param pulumi.Input[_builtins.str] prefix_list_alias: Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        :param pulumi.Input[_builtins.str] prefix_list_arn: ARN of the EC2 managed prefix list to associate with the core network.
         """
         if core_network_id is not None:
             pulumi.set(__self__, "core_network_id", core_network_id)
@@ -94,7 +94,7 @@ class _PrefixListAssociationState:
     @pulumi.getter(name="coreNetworkId")
     def core_network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the core network to associate the prefix list with.
+        ID of the core network to associate the prefix list with.
         """
         return pulumi.get(self, "core_network_id")
 
@@ -106,7 +106,7 @@ class _PrefixListAssociationState:
     @pulumi.getter(name="prefixListAlias")
     def prefix_list_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
         """
         return pulumi.get(self, "prefix_list_alias")
 
@@ -118,7 +118,7 @@ class _PrefixListAssociationState:
     @pulumi.getter(name="prefixListArn")
     def prefix_list_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the EC2 managed prefix list to associate with the core network.
+        ARN of the EC2 managed prefix list to associate with the core network.
         """
         return pulumi.get(self, "prefix_list_arn")
 
@@ -184,9 +184,9 @@ class PrefixListAssociation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network to associate the prefix list with.
-        :param pulumi.Input[_builtins.str] prefix_list_alias: An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
-        :param pulumi.Input[_builtins.str] prefix_list_arn: The ARN of the EC2 managed prefix list to associate with the core network.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network to associate the prefix list with.
+        :param pulumi.Input[_builtins.str] prefix_list_alias: Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        :param pulumi.Input[_builtins.str] prefix_list_arn: ARN of the EC2 managed prefix list to associate with the core network.
         """
         ...
     @overload
@@ -295,9 +295,9 @@ class PrefixListAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network to associate the prefix list with.
-        :param pulumi.Input[_builtins.str] prefix_list_alias: An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
-        :param pulumi.Input[_builtins.str] prefix_list_arn: The ARN of the EC2 managed prefix list to associate with the core network.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network to associate the prefix list with.
+        :param pulumi.Input[_builtins.str] prefix_list_alias: Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        :param pulumi.Input[_builtins.str] prefix_list_arn: ARN of the EC2 managed prefix list to associate with the core network.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -324,7 +324,7 @@ class PrefixListAssociation(pulumi.CustomResource):
     @pulumi.getter(name="coreNetworkId")
     def core_network_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the core network to associate the prefix list with.
+        ID of the core network to associate the prefix list with.
         """
         return pulumi.get(self, "core_network_id")
 
@@ -332,7 +332,7 @@ class PrefixListAssociation(pulumi.CustomResource):
     @pulumi.getter(name="prefixListAlias")
     def prefix_list_alias(self) -> pulumi.Output[_builtins.str]:
         """
-        An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
         """
         return pulumi.get(self, "prefix_list_alias")
 
@@ -340,7 +340,7 @@ class PrefixListAssociation(pulumi.CustomResource):
     @pulumi.getter(name="prefixListArn")
     def prefix_list_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the EC2 managed prefix list to associate with the core network.
+        ARN of the EC2 managed prefix list to associate with the core network.
         """
         return pulumi.get(self, "prefix_list_arn")
 

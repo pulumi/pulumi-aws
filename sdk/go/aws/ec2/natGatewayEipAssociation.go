@@ -55,10 +55,11 @@ import (
 type NatGatewayEipAssociation struct {
 	pulumi.CustomResourceState
 
-	// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-	AllocationId  pulumi.StringOutput `pulumi:"allocationId"`
+	// ID of the Elastic IP Allocation to associate with the NAT Gateway.
+	AllocationId pulumi.StringOutput `pulumi:"allocationId"`
+	// ID of the association between the Elastic IP address and the NAT Gateway.
 	AssociationId pulumi.StringOutput `pulumi:"associationId"`
-	// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+	// ID of the NAT Gateway to associate the Elastic IP Allocation to.
 	//
 	// The following arguments are optional:
 	NatGatewayId pulumi.StringOutput `pulumi:"natGatewayId"`
@@ -103,10 +104,11 @@ func GetNatGatewayEipAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NatGatewayEipAssociation resources.
 type natGatewayEipAssociationState struct {
-	// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-	AllocationId  *string `pulumi:"allocationId"`
+	// ID of the Elastic IP Allocation to associate with the NAT Gateway.
+	AllocationId *string `pulumi:"allocationId"`
+	// ID of the association between the Elastic IP address and the NAT Gateway.
 	AssociationId *string `pulumi:"associationId"`
-	// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+	// ID of the NAT Gateway to associate the Elastic IP Allocation to.
 	//
 	// The following arguments are optional:
 	NatGatewayId *string `pulumi:"natGatewayId"`
@@ -116,10 +118,11 @@ type natGatewayEipAssociationState struct {
 }
 
 type NatGatewayEipAssociationState struct {
-	// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-	AllocationId  pulumi.StringPtrInput
+	// ID of the Elastic IP Allocation to associate with the NAT Gateway.
+	AllocationId pulumi.StringPtrInput
+	// ID of the association between the Elastic IP address and the NAT Gateway.
 	AssociationId pulumi.StringPtrInput
-	// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+	// ID of the NAT Gateway to associate the Elastic IP Allocation to.
 	//
 	// The following arguments are optional:
 	NatGatewayId pulumi.StringPtrInput
@@ -139,9 +142,9 @@ func NatGatewayEipAssociationExists(ctx *pulumi.Context,
 }
 
 type natGatewayEipAssociationArgs struct {
-	// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+	// ID of the Elastic IP Allocation to associate with the NAT Gateway.
 	AllocationId string `pulumi:"allocationId"`
-	// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+	// ID of the NAT Gateway to associate the Elastic IP Allocation to.
 	//
 	// The following arguments are optional:
 	NatGatewayId string `pulumi:"natGatewayId"`
@@ -152,9 +155,9 @@ type natGatewayEipAssociationArgs struct {
 
 // The set of arguments for constructing a NatGatewayEipAssociation resource.
 type NatGatewayEipAssociationArgs struct {
-	// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+	// ID of the Elastic IP Allocation to associate with the NAT Gateway.
 	AllocationId pulumi.StringInput
-	// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+	// ID of the NAT Gateway to associate the Elastic IP Allocation to.
 	//
 	// The following arguments are optional:
 	NatGatewayId pulumi.StringInput
@@ -250,16 +253,17 @@ func (o NatGatewayEipAssociationOutput) ToNatGatewayEipAssociationOutputWithCont
 	return o
 }
 
-// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+// ID of the Elastic IP Allocation to associate with the NAT Gateway.
 func (o NatGatewayEipAssociationOutput) AllocationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGatewayEipAssociation) pulumi.StringOutput { return v.AllocationId }).(pulumi.StringOutput)
 }
 
+// ID of the association between the Elastic IP address and the NAT Gateway.
 func (o NatGatewayEipAssociationOutput) AssociationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatGatewayEipAssociation) pulumi.StringOutput { return v.AssociationId }).(pulumi.StringOutput)
 }
 
-// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+// ID of the NAT Gateway to associate the Elastic IP Allocation to.
 //
 // The following arguments are optional:
 func (o NatGatewayEipAssociationOutput) NatGatewayId() pulumi.StringOutput {

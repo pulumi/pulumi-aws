@@ -17,14 +17,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     public static final VpcEndpointState Empty = new VpcEndpointState();
 
     /**
-     * ARN of the domain to create the endpoint for
+     * ARN of the domain to create the endpoint for.
      * 
      */
     @Import(name="domainArn")
     private @Nullable Output<String> domainArn;
 
     /**
-     * @return ARN of the domain to create the endpoint for
+     * @return ARN of the domain to create the endpoint for.
      * 
      */
     public Optional<Output<String>> domainArn() {
@@ -32,14 +32,14 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The connection endpoint ID for connecting to the domain.
+     * Connection endpoint ID for connecting to the domain.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return The connection endpoint ID for connecting to the domain.
+     * @return Connection endpoint ID for connecting to the domain.
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -104,7 +104,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainArn ARN of the domain to create the endpoint for
+         * @param domainArn ARN of the domain to create the endpoint for.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainArn ARN of the domain to create the endpoint for
+         * @param domainArn ARN of the domain to create the endpoint for.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint The connection endpoint ID for connecting to the domain.
+         * @param endpoint Connection endpoint ID for connecting to the domain.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class VpcEndpointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint The connection endpoint ID for connecting to the domain.
+         * @param endpoint Connection endpoint ID for connecting to the domain.
          * 
          * @return builder
          * 

@@ -13,25 +13,25 @@ namespace Pulumi.Aws.Observabilityadmin.Inputs
     public sealed class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration block for backup settings. See `BackupConfiguration` below.
+        /// Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
         /// </summary>
         [Input("backupConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs>? BackupConfiguration { get; set; }
 
         /// <summary>
-        /// Configuration block for a naming pattern for destination log groups created during centralization. See `LogGroupNameConfiguration` below.
+        /// Configuration block for a naming pattern for destination log groups created during centralization. See `LogGroupNameConfiguration` Block below.
         /// </summary>
         [Input("logGroupNameConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgs>? LogGroupNameConfiguration { get; set; }
 
         /// <summary>
-        /// Configuration block for logs encryption settings. See `LogsEncryptionConfiguration` below.
+        /// Configuration block for logs encryption settings. See `LogsEncryptionConfiguration` Block below.
         /// </summary>
         [Input("logsEncryptionConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs>? LogsEncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// Configuration block for propagating source resource tags to centralized destination log groups. See `TagPropagationConfiguration` below.
+        /// Configuration block for propagating source resource tags to centralized destination log groups. See `TagPropagationConfiguration` Block below.
         /// </summary>
         [Input("tagPropagationConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs>? TagPropagationConfiguration { get; set; }

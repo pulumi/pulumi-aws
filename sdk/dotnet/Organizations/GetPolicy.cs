@@ -40,7 +40,7 @@ namespace Pulumi.Aws.Organizations
     public sealed class GetPolicyArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+        /// Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
         /// </summary>
         [Input("policyId", required: true)]
         public string PolicyId { get; set; } = null!;
@@ -54,7 +54,7 @@ namespace Pulumi.Aws.Organizations
     public sealed class GetPolicyInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+        /// Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
         /// </summary>
         [Input("policyId", required: true)]
         public Input<string> PolicyId { get; set; } = null!;
@@ -74,15 +74,15 @@ namespace Pulumi.Aws.Organizations
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// Indicates if a policy is an AWS managed policy.
+        /// Whether the policy is an AWS managed policy.
         /// </summary>
         public readonly bool AwsManaged;
         /// <summary>
-        /// The text content of the policy.
+        /// Text content of the policy.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The description of the policy.
+        /// Description of the policy.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -90,12 +90,12 @@ namespace Pulumi.Aws.Organizations
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The friendly name of the policy.
+        /// Friendly name of the policy.
         /// </summary>
         public readonly string Name;
         public readonly string PolicyId;
         /// <summary>
-        /// The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+        /// Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
         /// </summary>
         public readonly string Type;
 

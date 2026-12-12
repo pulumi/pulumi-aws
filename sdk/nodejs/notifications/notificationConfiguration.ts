@@ -90,9 +90,7 @@ export class NotificationConfiguration extends pulumi.CustomResource {
     }
 
     /**
-     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-     * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-     * notifications). Default: `NONE`.
+     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
      */
     declare public readonly aggregationDuration: pulumi.Output<string>;
     /**
@@ -100,26 +98,21 @@ export class NotificationConfiguration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-     * maximum length of 256.
+     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-     * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
+     * Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
      *
      * The following arguments are optional:
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-     * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-     * defined at the provider-level.
+     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags`
-     * configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -164,9 +157,7 @@ export class NotificationConfiguration extends pulumi.CustomResource {
  */
 export interface NotificationConfigurationState {
     /**
-     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-     * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-     * notifications). Default: `NONE`.
+     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
      */
     aggregationDuration?: pulumi.Input<string | undefined>;
     /**
@@ -174,26 +165,21 @@ export interface NotificationConfigurationState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-     * maximum length of 256.
+     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-     * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
+     * Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
      *
      * The following arguments are optional:
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-     * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-     * defined at the provider-level.
+     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags`
-     * configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -203,27 +189,21 @@ export interface NotificationConfigurationState {
  */
 export interface NotificationConfigurationArgs {
     /**
-     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-     * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-     * notifications). Default: `NONE`.
+     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
      */
     aggregationDuration?: pulumi.Input<string | undefined>;
     /**
-     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-     * maximum length of 256.
+     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
      */
     description: pulumi.Input<string>;
     /**
-     * Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-     * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
+     * Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
      *
      * The following arguments are optional:
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-     * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-     * defined at the provider-level.
+     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

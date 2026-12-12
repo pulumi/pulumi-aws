@@ -78,28 +78,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/networkInterfacePermission:NetworkInterfacePermission")
 public class NetworkInterfacePermission extends com.pulumi.resources.CustomResource {
     /**
-     * The Amazon Web Services account ID.
+     * Amazon Web Services account ID.
      * 
      */
     @Export(name="awsAccountId", refs={String.class}, tree="[0]")
     private Output<String> awsAccountId;
 
     /**
-     * @return The Amazon Web Services account ID.
+     * @return Amazon Web Services account ID.
      * 
      */
     public Output<String> awsAccountId() {
         return this.awsAccountId;
     }
     /**
-     * The ID of the network interface.
+     * ID of the network interface.
      * 
      */
     @Export(name="networkInterfaceId", refs={String.class}, tree="[0]")
     private Output<String> networkInterfaceId;
 
     /**
-     * @return The ID of the network interface.
+     * @return ID of the network interface.
      * 
      */
     public Output<String> networkInterfaceId() {
@@ -120,14 +120,14 @@ public class NetworkInterfacePermission extends com.pulumi.resources.CustomResou
         return this.networkInterfacePermissionId;
     }
     /**
-     * The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+     * Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
      * 
      */
     @Export(name="permission", refs={String.class}, tree="[0]")
     private Output<String> permission;
 
     /**
-     * @return The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+     * @return Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
      * 
      */
     public Output<String> permission() {

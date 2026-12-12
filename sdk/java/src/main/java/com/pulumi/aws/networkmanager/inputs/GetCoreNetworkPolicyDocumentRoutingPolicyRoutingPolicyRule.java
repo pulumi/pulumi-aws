@@ -15,14 +15,14 @@ public final class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule ex
     public static final GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule Empty = new GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule();
 
     /**
-     * Defines the match conditions and actions for the rule. Detailed below.
+     * Match conditions and actions for the rule. Detailed below.
      * 
      */
     @Import(name="ruleDefinition", required=true)
     private GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition ruleDefinition;
 
     /**
-     * @return Defines the match conditions and actions for the rule. Detailed below.
+     * @return Match conditions and actions for the rule. Detailed below.
      * 
      */
     public GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition ruleDefinition() {
@@ -70,7 +70,7 @@ public final class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule ex
         }
 
         /**
-         * @param ruleDefinition Defines the match conditions and actions for the rule. Detailed below.
+         * @param ruleDefinition Match conditions and actions for the rule. Detailed below.
          * 
          * @return builder
          * 

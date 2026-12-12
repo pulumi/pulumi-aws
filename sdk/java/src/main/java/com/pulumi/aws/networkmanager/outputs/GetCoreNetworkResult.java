@@ -32,7 +32,7 @@ public final class GetCoreNetworkResult {
      */
     private String description;
     /**
-     * @return Edges within a core network. See `edges` Attribute Reference for details.
+     * @return Edges within a core network. See `edges` Block for details.
      * 
      */
     private List<GetCoreNetworkEdge> edges;
@@ -42,12 +42,12 @@ public final class GetCoreNetworkResult {
      */
     private String globalNetworkId;
     /**
-     * @return Network function groups associated with the core network. See `networkFunctionGroups` Attribute Reference for details.
+     * @return Network function groups associated with the core network. See `networkFunctionGroups` Block for details.
      * 
      */
     private List<GetCoreNetworkNetworkFunctionGroup> networkFunctionGroups;
     /**
-     * @return Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+     * @return Segments associated with the network function group. See `network_function_groups.segments` Block for details.
      * 
      */
     private List<GetCoreNetworkSegment> segments;
@@ -88,7 +88,7 @@ public final class GetCoreNetworkResult {
         return this.description;
     }
     /**
-     * @return Edges within a core network. See `edges` Attribute Reference for details.
+     * @return Edges within a core network. See `edges` Block for details.
      * 
      */
     public List<GetCoreNetworkEdge> edges() {
@@ -102,14 +102,14 @@ public final class GetCoreNetworkResult {
         return this.globalNetworkId;
     }
     /**
-     * @return Network function groups associated with the core network. See `networkFunctionGroups` Attribute Reference for details.
+     * @return Network function groups associated with the core network. See `networkFunctionGroups` Block for details.
      * 
      */
     public List<GetCoreNetworkNetworkFunctionGroup> networkFunctionGroups() {
         return this.networkFunctionGroups;
     }
     /**
-     * @return Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+     * @return Segments associated with the network function group. See `network_function_groups.segments` Block for details.
      * 
      */
     public List<GetCoreNetworkSegment> segments() {

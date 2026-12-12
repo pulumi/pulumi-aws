@@ -58,20 +58,15 @@ type ContactsEmailContact struct {
 
 	// ARN of the Email Contact.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Email address for the contact. Must be between 6 and 254 characters and match an email
-	// pattern.
+	// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
 	EmailAddress pulumi.StringOutput `pulumi:"emailAddress"`
-	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-	// characters, underscores, tildes, periods, and hyphens.
+	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 	//
 	// The following arguments are optional:
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Map of tags to assign to the resource. If configured with a provider
-	// `defaultTags` configuration block
-	// present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Map of tags assigned to the resource, including those inherited from the provider
-	// `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -110,40 +105,30 @@ func GetContactsEmailContact(ctx *pulumi.Context,
 type contactsEmailContactState struct {
 	// ARN of the Email Contact.
 	Arn *string `pulumi:"arn"`
-	// Email address for the contact. Must be between 6 and 254 characters and match an email
-	// pattern.
+	// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
 	EmailAddress *string `pulumi:"emailAddress"`
-	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-	// characters, underscores, tildes, periods, and hyphens.
+	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 	//
 	// The following arguments are optional:
 	Name *string `pulumi:"name"`
-	// Map of tags to assign to the resource. If configured with a provider
-	// `defaultTags` configuration block
-	// present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// Map of tags assigned to the resource, including those inherited from the provider
-	// `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type ContactsEmailContactState struct {
 	// ARN of the Email Contact.
 	Arn pulumi.StringPtrInput
-	// Email address for the contact. Must be between 6 and 254 characters and match an email
-	// pattern.
+	// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
 	EmailAddress pulumi.StringPtrInput
-	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-	// characters, underscores, tildes, periods, and hyphens.
+	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 	//
 	// The following arguments are optional:
 	Name pulumi.StringPtrInput
-	// Map of tags to assign to the resource. If configured with a provider
-	// `defaultTags` configuration block
-	// present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// Map of tags assigned to the resource, including those inherited from the provider
-	// `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -158,33 +143,25 @@ func ContactsEmailContactExists(ctx *pulumi.Context,
 }
 
 type contactsEmailContactArgs struct {
-	// Email address for the contact. Must be between 6 and 254 characters and match an email
-	// pattern.
+	// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
 	EmailAddress string `pulumi:"emailAddress"`
-	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-	// characters, underscores, tildes, periods, and hyphens.
+	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 	//
 	// The following arguments are optional:
 	Name *string `pulumi:"name"`
-	// Map of tags to assign to the resource. If configured with a provider
-	// `defaultTags` configuration block
-	// present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a ContactsEmailContact resource.
 type ContactsEmailContactArgs struct {
-	// Email address for the contact. Must be between 6 and 254 characters and match an email
-	// pattern.
+	// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
 	EmailAddress pulumi.StringInput
-	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-	// characters, underscores, tildes, periods, and hyphens.
+	// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 	//
 	// The following arguments are optional:
 	Name pulumi.StringPtrInput
-	// Map of tags to assign to the resource. If configured with a provider
-	// `defaultTags` configuration block
-	// present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 }
 
@@ -280,29 +257,24 @@ func (o ContactsEmailContactOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContactsEmailContact) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Email address for the contact. Must be between 6 and 254 characters and match an email
-// pattern.
+// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
 func (o ContactsEmailContactOutput) EmailAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContactsEmailContact) pulumi.StringOutput { return v.EmailAddress }).(pulumi.StringOutput)
 }
 
-// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-// characters, underscores, tildes, periods, and hyphens.
+// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 //
 // The following arguments are optional:
 func (o ContactsEmailContactOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ContactsEmailContact) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Map of tags to assign to the resource. If configured with a provider
-// `defaultTags` configuration block
-// present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o ContactsEmailContactOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ContactsEmailContact) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Map of tags assigned to the resource, including those inherited from the provider
-// `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o ContactsEmailContactOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ContactsEmailContact) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

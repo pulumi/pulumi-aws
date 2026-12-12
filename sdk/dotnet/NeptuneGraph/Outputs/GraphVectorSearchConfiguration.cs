@@ -14,7 +14,7 @@ namespace Pulumi.Aws.NeptuneGraph.Outputs
     public sealed class GraphVectorSearchConfiguration
     {
         /// <summary>
-        /// Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+        /// Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
         /// </summary>
         public readonly int? VectorSearchDimension;
 

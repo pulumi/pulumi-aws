@@ -11,9 +11,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet {
+    /**
+     * @return Set of IPv4 or IPv6 addresses in CIDR notation used for the Suricata `HOME_NET` variable.
+     * 
+     */
     private List<String> definitions;
 
     private GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet() {}
+    /**
+     * @return Set of IPv4 or IPv6 addresses in CIDR notation used for the Suricata `HOME_NET` variable.
+     * 
+     */
     public List<String> definitions() {
         return this.definitions;
     }

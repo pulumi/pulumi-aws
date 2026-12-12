@@ -67,13 +67,13 @@ namespace Pulumi.Aws.OpenSearch
         public Output<bool?> AcceptConnection { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the connection alias that will be used by the customer for this connection.
+        /// Connection alias that will be used by the customer for this connection.
         /// </summary>
         [Output("connectionAlias")]
         public Output<string> ConnectionAlias { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        /// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         /// </summary>
         [Output("connectionMode")]
         public Output<string> ConnectionMode { get; private set; } = null!;
@@ -161,13 +161,13 @@ namespace Pulumi.Aws.OpenSearch
         public Input<bool>? AcceptConnection { get; set; }
 
         /// <summary>
-        /// Specifies the connection alias that will be used by the customer for this connection.
+        /// Connection alias that will be used by the customer for this connection.
         /// </summary>
         [Input("connectionAlias", required: true)]
         public Input<string> ConnectionAlias { get; set; } = null!;
 
         /// <summary>
-        /// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        /// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         /// </summary>
         [Input("connectionMode")]
         public Input<string>? ConnectionMode { get; set; }
@@ -211,13 +211,13 @@ namespace Pulumi.Aws.OpenSearch
         public Input<bool>? AcceptConnection { get; set; }
 
         /// <summary>
-        /// Specifies the connection alias that will be used by the customer for this connection.
+        /// Connection alias that will be used by the customer for this connection.
         /// </summary>
         [Input("connectionAlias")]
         public Input<string>? ConnectionAlias { get; set; }
 
         /// <summary>
-        /// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+        /// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
         /// </summary>
         [Input("connectionMode")]
         public Input<string>? ConnectionMode { get; set; }

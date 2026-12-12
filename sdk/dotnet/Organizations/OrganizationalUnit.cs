@@ -65,7 +65,7 @@ namespace Pulumi.Aws.Organizations
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The name for the organizational unit
+        /// Name for the organizational unit
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -83,7 +83,7 @@ namespace Pulumi.Aws.Organizations
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.Aws.Organizations
     public sealed class OrganizationalUnitArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name for the organizational unit
+        /// Name for the organizational unit
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -185,7 +185,7 @@ namespace Pulumi.Aws.Organizations
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The name for the organizational unit
+        /// Name for the organizational unit
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -212,7 +212,7 @@ namespace Pulumi.Aws.Organizations
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

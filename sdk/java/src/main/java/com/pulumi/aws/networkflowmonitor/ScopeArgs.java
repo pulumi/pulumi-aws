@@ -36,14 +36,14 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -51,7 +51,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+     * Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
      * 
      * The following arguments are optional:
      * 
@@ -60,7 +60,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
     private Output<List<ScopeTargetArgs>> targets;
 
     /**
-     * @return The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+     * @return Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
      * 
      * The following arguments are optional:
      * 
@@ -125,7 +125,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+         * @param targets Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
          * 
          * The following arguments are optional:
          * 
@@ -159,7 +159,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+         * @param targets Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
          * 
          * The following arguments are optional:
          * 
@@ -171,7 +171,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+         * @param targets Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
          * 
          * The following arguments are optional:
          * 

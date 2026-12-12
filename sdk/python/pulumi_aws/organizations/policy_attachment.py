@@ -25,8 +25,8 @@ class PolicyAttachmentArgs:
         """
         The set of arguments for constructing a PolicyAttachment resource.
 
-        :param pulumi.Input[_builtins.str] policy_id: The unique identifier (ID) of the policy that you want to attach to the target.
-        :param pulumi.Input[_builtins.str] target_id: The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        :param pulumi.Input[_builtins.str] policy_id: Unique identifier (ID) of the policy that you want to attach to the target.
+        :param pulumi.Input[_builtins.str] target_id: Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         :param pulumi.Input[_builtins.bool] skip_destroy: If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
         """
         pulumi.set(__self__, "policy_id", policy_id)
@@ -38,7 +38,7 @@ class PolicyAttachmentArgs:
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier (ID) of the policy that you want to attach to the target.
+        Unique identifier (ID) of the policy that you want to attach to the target.
         """
         return pulumi.get(self, "policy_id")
 
@@ -50,7 +50,7 @@ class PolicyAttachmentArgs:
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         """
         return pulumi.get(self, "target_id")
 
@@ -80,9 +80,9 @@ class _PolicyAttachmentState:
         """
         Input properties used for looking up and filtering PolicyAttachment resources.
 
-        :param pulumi.Input[_builtins.str] policy_id: The unique identifier (ID) of the policy that you want to attach to the target.
+        :param pulumi.Input[_builtins.str] policy_id: Unique identifier (ID) of the policy that you want to attach to the target.
         :param pulumi.Input[_builtins.bool] skip_destroy: If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
-        :param pulumi.Input[_builtins.str] target_id: The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        :param pulumi.Input[_builtins.str] target_id: Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         """
         if policy_id is not None:
             pulumi.set(__self__, "policy_id", policy_id)
@@ -95,7 +95,7 @@ class _PolicyAttachmentState:
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier (ID) of the policy that you want to attach to the target.
+        Unique identifier (ID) of the policy that you want to attach to the target.
         """
         return pulumi.get(self, "policy_id")
 
@@ -119,7 +119,7 @@ class _PolicyAttachmentState:
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         """
         return pulumi.get(self, "target_id")
 
@@ -200,9 +200,9 @@ class PolicyAttachment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy_id: The unique identifier (ID) of the policy that you want to attach to the target.
+        :param pulumi.Input[_builtins.str] policy_id: Unique identifier (ID) of the policy that you want to attach to the target.
         :param pulumi.Input[_builtins.bool] skip_destroy: If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
-        :param pulumi.Input[_builtins.str] target_id: The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        :param pulumi.Input[_builtins.str] target_id: Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         """
         ...
     @overload
@@ -324,9 +324,9 @@ class PolicyAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] policy_id: The unique identifier (ID) of the policy that you want to attach to the target.
+        :param pulumi.Input[_builtins.str] policy_id: Unique identifier (ID) of the policy that you want to attach to the target.
         :param pulumi.Input[_builtins.bool] skip_destroy: If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
-        :param pulumi.Input[_builtins.str] target_id: The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        :param pulumi.Input[_builtins.str] target_id: Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -353,7 +353,7 @@ class PolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier (ID) of the policy that you want to attach to the target.
+        Unique identifier (ID) of the policy that you want to attach to the target.
         """
         return pulumi.get(self, "policy_id")
 
@@ -369,7 +369,7 @@ class PolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+        Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
         """
         return pulumi.get(self, "target_id")
 

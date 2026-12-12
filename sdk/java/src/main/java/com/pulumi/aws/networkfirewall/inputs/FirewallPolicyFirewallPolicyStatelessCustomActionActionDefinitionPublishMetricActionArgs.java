@@ -16,14 +16,14 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefini
     public static final FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs Empty = new FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs();
 
     /**
-     * Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+     * Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
      * 
      */
     @Import(name="dimensions", required=true)
     private Output<List<FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs>> dimensions;
 
     /**
-     * @return Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+     * @return Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
      * 
      */
     public Output<List<FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs>> dimensions() {
@@ -55,7 +55,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefini
         }
 
         /**
-         * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+         * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefini
         }
 
         /**
-         * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+         * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
          * 
          * @return builder
          * 
@@ -76,7 +76,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefini
         }
 
         /**
-         * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+         * @param dimensions Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
          * 
          * @return builder
          * 

@@ -77,45 +77,43 @@ import (
 type ClusterInstance struct {
 	pulumi.CustomResourceState
 
-	// The hostname of the instance. See also `endpoint` and `port`.
+	// Hostname of the instance. See also `endpoint` and `port`.
 	Address pulumi.StringOutput `pulumi:"address"`
-	// Specifies whether any instance modifications
-	// are applied immediately, or during the next maintenance window. Default is`false`.
+	// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
 	ApplyImmediately pulumi.BoolOutput `pulumi:"applyImmediately"`
 	// ARN of neptune instance
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+	// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
 	AutoMinorVersionUpgrade pulumi.BoolPtrOutput `pulumi:"autoMinorVersionUpgrade"`
-	// The EC2 Availability Zone that the neptune instance is created in.
+	// EC2 Availability Zone that the neptune instance is created in.
 	AvailabilityZone pulumi.StringOutput `pulumi:"availabilityZone"`
-	// The identifier of the `neptune.Cluster` in which to launch this instance.
+	// Identifier of the `neptune.Cluster` in which to launch this instance.
 	ClusterIdentifier pulumi.StringOutput `pulumi:"clusterIdentifier"`
-	// The region-unique, immutable identifier for the neptune instance.
+	// Region-unique, immutable identifier for the neptune instance.
 	DbiResourceId pulumi.StringOutput `pulumi:"dbiResourceId"`
-	// The connection endpoint in `address:port` format.
+	// Connection endpoint in `address:port` format.
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
-	// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+	// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
 	Engine pulumi.StringPtrOutput `pulumi:"engine"`
-	// The neptune engine version. Currently configuring this argument has no effect.
+	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
 	Identifier pulumi.StringOutput `pulumi:"identifier"`
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix pulumi.StringOutput `pulumi:"identifierPrefix"`
-	// The instance class to use.
+	// Instance class to use.
 	InstanceClass pulumi.StringOutput `pulumi:"instanceClass"`
-	// The ARN for the KMS encryption key if one is set to the neptune cluster.
+	// ARN for the KMS encryption key if one is set to the neptune cluster.
 	KmsKeyArn pulumi.StringOutput `pulumi:"kmsKeyArn"`
-	// The name of the neptune parameter group to associate with this instance.
+	// Name of the neptune parameter group to associate with this instance.
 	NeptuneParameterGroupName pulumi.StringOutput `pulumi:"neptuneParameterGroupName"`
-	// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
+	// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
 	NeptuneSubnetGroupName pulumi.StringOutput `pulumi:"neptuneSubnetGroupName"`
-	// The port on which the DB accepts connections. Defaults to `8182`.
+	// Port on which the DB accepts connections. Defaults to `8182`.
 	Port pulumi.IntPtrOutput `pulumi:"port"`
-	// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+	// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
 	PreferredBackupWindow pulumi.StringOutput `pulumi:"preferredBackupWindow"`
-	// The window to perform maintenance in.
-	// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+	// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
 	PreferredMaintenanceWindow pulumi.StringOutput `pulumi:"preferredMaintenanceWindow"`
 	// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
 	PromotionTier pulumi.IntPtrOutput `pulumi:"promotionTier"`
@@ -123,15 +121,15 @@ type ClusterInstance struct {
 	PubliclyAccessible pulumi.BoolPtrOutput `pulumi:"publiclyAccessible"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// Determines whether a final DB snapshot is created before the DB instance is deleted.
+	// Whether a final DB snapshot is created before the DB instance is deleted.
 	SkipFinalSnapshot pulumi.BoolPtrOutput `pulumi:"skipFinalSnapshot"`
-	// Specifies whether the neptune cluster is encrypted.
+	// Whether the neptune cluster is encrypted.
 	StorageEncrypted pulumi.BoolOutput `pulumi:"storageEncrypted"`
 	// Storage type associated with the cluster `standard/iopt1`.
 	StorageType pulumi.StringOutput `pulumi:"storageType"`
-	// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 	// Boolean indicating if this instance is writable. `False` indicates this instance is a read replica.
 	Writer pulumi.BoolOutput `pulumi:"writer"`
@@ -173,45 +171,43 @@ func GetClusterInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ClusterInstance resources.
 type clusterInstanceState struct {
-	// The hostname of the instance. See also `endpoint` and `port`.
+	// Hostname of the instance. See also `endpoint` and `port`.
 	Address *string `pulumi:"address"`
-	// Specifies whether any instance modifications
-	// are applied immediately, or during the next maintenance window. Default is`false`.
+	// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
 	ApplyImmediately *bool `pulumi:"applyImmediately"`
 	// ARN of neptune instance
 	Arn *string `pulumi:"arn"`
-	// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+	// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
 	AutoMinorVersionUpgrade *bool `pulumi:"autoMinorVersionUpgrade"`
-	// The EC2 Availability Zone that the neptune instance is created in.
+	// EC2 Availability Zone that the neptune instance is created in.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// The identifier of the `neptune.Cluster` in which to launch this instance.
+	// Identifier of the `neptune.Cluster` in which to launch this instance.
 	ClusterIdentifier *string `pulumi:"clusterIdentifier"`
-	// The region-unique, immutable identifier for the neptune instance.
+	// Region-unique, immutable identifier for the neptune instance.
 	DbiResourceId *string `pulumi:"dbiResourceId"`
-	// The connection endpoint in `address:port` format.
+	// Connection endpoint in `address:port` format.
 	Endpoint *string `pulumi:"endpoint"`
-	// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+	// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
 	Engine *string `pulumi:"engine"`
-	// The neptune engine version. Currently configuring this argument has no effect.
+	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
 	Identifier *string `pulumi:"identifier"`
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix *string `pulumi:"identifierPrefix"`
-	// The instance class to use.
+	// Instance class to use.
 	InstanceClass *string `pulumi:"instanceClass"`
-	// The ARN for the KMS encryption key if one is set to the neptune cluster.
+	// ARN for the KMS encryption key if one is set to the neptune cluster.
 	KmsKeyArn *string `pulumi:"kmsKeyArn"`
-	// The name of the neptune parameter group to associate with this instance.
+	// Name of the neptune parameter group to associate with this instance.
 	NeptuneParameterGroupName *string `pulumi:"neptuneParameterGroupName"`
-	// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
+	// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
 	NeptuneSubnetGroupName *string `pulumi:"neptuneSubnetGroupName"`
-	// The port on which the DB accepts connections. Defaults to `8182`.
+	// Port on which the DB accepts connections. Defaults to `8182`.
 	Port *int `pulumi:"port"`
-	// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+	// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
 	PreferredBackupWindow *string `pulumi:"preferredBackupWindow"`
-	// The window to perform maintenance in.
-	// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+	// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
 	PreferredMaintenanceWindow *string `pulumi:"preferredMaintenanceWindow"`
 	// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
 	PromotionTier *int `pulumi:"promotionTier"`
@@ -219,60 +215,58 @@ type clusterInstanceState struct {
 	PubliclyAccessible *bool `pulumi:"publiclyAccessible"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Determines whether a final DB snapshot is created before the DB instance is deleted.
+	// Whether a final DB snapshot is created before the DB instance is deleted.
 	SkipFinalSnapshot *bool `pulumi:"skipFinalSnapshot"`
-	// Specifies whether the neptune cluster is encrypted.
+	// Whether the neptune cluster is encrypted.
 	StorageEncrypted *bool `pulumi:"storageEncrypted"`
 	// Storage type associated with the cluster `standard/iopt1`.
 	StorageType *string `pulumi:"storageType"`
-	// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 	// Boolean indicating if this instance is writable. `False` indicates this instance is a read replica.
 	Writer *bool `pulumi:"writer"`
 }
 
 type ClusterInstanceState struct {
-	// The hostname of the instance. See also `endpoint` and `port`.
+	// Hostname of the instance. See also `endpoint` and `port`.
 	Address pulumi.StringPtrInput
-	// Specifies whether any instance modifications
-	// are applied immediately, or during the next maintenance window. Default is`false`.
+	// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
 	ApplyImmediately pulumi.BoolPtrInput
 	// ARN of neptune instance
 	Arn pulumi.StringPtrInput
-	// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+	// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
 	AutoMinorVersionUpgrade pulumi.BoolPtrInput
-	// The EC2 Availability Zone that the neptune instance is created in.
+	// EC2 Availability Zone that the neptune instance is created in.
 	AvailabilityZone pulumi.StringPtrInput
-	// The identifier of the `neptune.Cluster` in which to launch this instance.
+	// Identifier of the `neptune.Cluster` in which to launch this instance.
 	ClusterIdentifier pulumi.StringPtrInput
-	// The region-unique, immutable identifier for the neptune instance.
+	// Region-unique, immutable identifier for the neptune instance.
 	DbiResourceId pulumi.StringPtrInput
-	// The connection endpoint in `address:port` format.
+	// Connection endpoint in `address:port` format.
 	Endpoint pulumi.StringPtrInput
-	// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+	// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
 	Engine pulumi.StringPtrInput
-	// The neptune engine version. Currently configuring this argument has no effect.
+	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion pulumi.StringPtrInput
-	// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
 	Identifier pulumi.StringPtrInput
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix pulumi.StringPtrInput
-	// The instance class to use.
+	// Instance class to use.
 	InstanceClass pulumi.StringPtrInput
-	// The ARN for the KMS encryption key if one is set to the neptune cluster.
+	// ARN for the KMS encryption key if one is set to the neptune cluster.
 	KmsKeyArn pulumi.StringPtrInput
-	// The name of the neptune parameter group to associate with this instance.
+	// Name of the neptune parameter group to associate with this instance.
 	NeptuneParameterGroupName pulumi.StringPtrInput
-	// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
+	// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
 	NeptuneSubnetGroupName pulumi.StringPtrInput
-	// The port on which the DB accepts connections. Defaults to `8182`.
+	// Port on which the DB accepts connections. Defaults to `8182`.
 	Port pulumi.IntPtrInput
-	// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+	// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
 	PreferredBackupWindow pulumi.StringPtrInput
-	// The window to perform maintenance in.
-	// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+	// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
 	PreferredMaintenanceWindow pulumi.StringPtrInput
 	// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
 	PromotionTier pulumi.IntPtrInput
@@ -280,15 +274,15 @@ type ClusterInstanceState struct {
 	PubliclyAccessible pulumi.BoolPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Determines whether a final DB snapshot is created before the DB instance is deleted.
+	// Whether a final DB snapshot is created before the DB instance is deleted.
 	SkipFinalSnapshot pulumi.BoolPtrInput
-	// Specifies whether the neptune cluster is encrypted.
+	// Whether the neptune cluster is encrypted.
 	StorageEncrypted pulumi.BoolPtrInput
 	// Storage type associated with the cluster `standard/iopt1`.
 	StorageType pulumi.StringPtrInput
-	// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 	// Boolean indicating if this instance is writable. `False` indicates this instance is a read replica.
 	Writer pulumi.BoolPtrInput
@@ -305,35 +299,33 @@ func ClusterInstanceExists(ctx *pulumi.Context,
 }
 
 type clusterInstanceArgs struct {
-	// Specifies whether any instance modifications
-	// are applied immediately, or during the next maintenance window. Default is`false`.
+	// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
 	ApplyImmediately *bool `pulumi:"applyImmediately"`
-	// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+	// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
 	AutoMinorVersionUpgrade *bool `pulumi:"autoMinorVersionUpgrade"`
-	// The EC2 Availability Zone that the neptune instance is created in.
+	// EC2 Availability Zone that the neptune instance is created in.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// The identifier of the `neptune.Cluster` in which to launch this instance.
+	// Identifier of the `neptune.Cluster` in which to launch this instance.
 	ClusterIdentifier string `pulumi:"clusterIdentifier"`
-	// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+	// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
 	Engine *string `pulumi:"engine"`
-	// The neptune engine version. Currently configuring this argument has no effect.
+	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
 	Identifier *string `pulumi:"identifier"`
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix *string `pulumi:"identifierPrefix"`
-	// The instance class to use.
+	// Instance class to use.
 	InstanceClass string `pulumi:"instanceClass"`
-	// The name of the neptune parameter group to associate with this instance.
+	// Name of the neptune parameter group to associate with this instance.
 	NeptuneParameterGroupName *string `pulumi:"neptuneParameterGroupName"`
-	// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
+	// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
 	NeptuneSubnetGroupName *string `pulumi:"neptuneSubnetGroupName"`
-	// The port on which the DB accepts connections. Defaults to `8182`.
+	// Port on which the DB accepts connections. Defaults to `8182`.
 	Port *int `pulumi:"port"`
-	// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+	// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
 	PreferredBackupWindow *string `pulumi:"preferredBackupWindow"`
-	// The window to perform maintenance in.
-	// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+	// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
 	PreferredMaintenanceWindow *string `pulumi:"preferredMaintenanceWindow"`
 	// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
 	PromotionTier *int `pulumi:"promotionTier"`
@@ -341,43 +333,41 @@ type clusterInstanceArgs struct {
 	PubliclyAccessible *bool `pulumi:"publiclyAccessible"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Determines whether a final DB snapshot is created before the DB instance is deleted.
+	// Whether a final DB snapshot is created before the DB instance is deleted.
 	SkipFinalSnapshot *bool `pulumi:"skipFinalSnapshot"`
-	// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a ClusterInstance resource.
 type ClusterInstanceArgs struct {
-	// Specifies whether any instance modifications
-	// are applied immediately, or during the next maintenance window. Default is`false`.
+	// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
 	ApplyImmediately pulumi.BoolPtrInput
-	// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+	// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
 	AutoMinorVersionUpgrade pulumi.BoolPtrInput
-	// The EC2 Availability Zone that the neptune instance is created in.
+	// EC2 Availability Zone that the neptune instance is created in.
 	AvailabilityZone pulumi.StringPtrInput
-	// The identifier of the `neptune.Cluster` in which to launch this instance.
+	// Identifier of the `neptune.Cluster` in which to launch this instance.
 	ClusterIdentifier pulumi.StringInput
-	// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+	// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
 	Engine pulumi.StringPtrInput
-	// The neptune engine version. Currently configuring this argument has no effect.
+	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion pulumi.StringPtrInput
-	// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
 	Identifier pulumi.StringPtrInput
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix pulumi.StringPtrInput
-	// The instance class to use.
+	// Instance class to use.
 	InstanceClass pulumi.StringInput
-	// The name of the neptune parameter group to associate with this instance.
+	// Name of the neptune parameter group to associate with this instance.
 	NeptuneParameterGroupName pulumi.StringPtrInput
-	// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
+	// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
 	NeptuneSubnetGroupName pulumi.StringPtrInput
-	// The port on which the DB accepts connections. Defaults to `8182`.
+	// Port on which the DB accepts connections. Defaults to `8182`.
 	Port pulumi.IntPtrInput
-	// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+	// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
 	PreferredBackupWindow pulumi.StringPtrInput
-	// The window to perform maintenance in.
-	// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+	// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
 	PreferredMaintenanceWindow pulumi.StringPtrInput
 	// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
 	PromotionTier pulumi.IntPtrInput
@@ -385,9 +375,9 @@ type ClusterInstanceArgs struct {
 	PubliclyAccessible pulumi.BoolPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Determines whether a final DB snapshot is created before the DB instance is deleted.
+	// Whether a final DB snapshot is created before the DB instance is deleted.
 	SkipFinalSnapshot pulumi.BoolPtrInput
-	// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 }
 
@@ -478,13 +468,12 @@ func (o ClusterInstanceOutput) ToClusterInstanceOutputWithContext(ctx context.Co
 	return o
 }
 
-// The hostname of the instance. See also `endpoint` and `port`.
+// Hostname of the instance. See also `endpoint` and `port`.
 func (o ClusterInstanceOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
 }
 
-// Specifies whether any instance modifications
-// are applied immediately, or during the next maintenance window. Default is`false`.
+// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
 func (o ClusterInstanceOutput) ApplyImmediately() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.BoolOutput { return v.ApplyImmediately }).(pulumi.BoolOutput)
 }
@@ -494,42 +483,42 @@ func (o ClusterInstanceOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
 func (o ClusterInstanceOutput) AutoMinorVersionUpgrade() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.BoolPtrOutput { return v.AutoMinorVersionUpgrade }).(pulumi.BoolPtrOutput)
 }
 
-// The EC2 Availability Zone that the neptune instance is created in.
+// EC2 Availability Zone that the neptune instance is created in.
 func (o ClusterInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// The identifier of the `neptune.Cluster` in which to launch this instance.
+// Identifier of the `neptune.Cluster` in which to launch this instance.
 func (o ClusterInstanceOutput) ClusterIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.ClusterIdentifier }).(pulumi.StringOutput)
 }
 
-// The region-unique, immutable identifier for the neptune instance.
+// Region-unique, immutable identifier for the neptune instance.
 func (o ClusterInstanceOutput) DbiResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.DbiResourceId }).(pulumi.StringOutput)
 }
 
-// The connection endpoint in `address:port` format.
+// Connection endpoint in `address:port` format.
 func (o ClusterInstanceOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
 func (o ClusterInstanceOutput) Engine() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringPtrOutput { return v.Engine }).(pulumi.StringPtrOutput)
 }
 
-// The neptune engine version. Currently configuring this argument has no effect.
+// Neptune engine version. Currently configuring this argument has no effect.
 func (o ClusterInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
 func (o ClusterInstanceOutput) Identifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.Identifier }).(pulumi.StringOutput)
 }
@@ -539,38 +528,37 @@ func (o ClusterInstanceOutput) IdentifierPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.IdentifierPrefix }).(pulumi.StringOutput)
 }
 
-// The instance class to use.
+// Instance class to use.
 func (o ClusterInstanceOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.InstanceClass }).(pulumi.StringOutput)
 }
 
-// The ARN for the KMS encryption key if one is set to the neptune cluster.
+// ARN for the KMS encryption key if one is set to the neptune cluster.
 func (o ClusterInstanceOutput) KmsKeyArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.KmsKeyArn }).(pulumi.StringOutput)
 }
 
-// The name of the neptune parameter group to associate with this instance.
+// Name of the neptune parameter group to associate with this instance.
 func (o ClusterInstanceOutput) NeptuneParameterGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.NeptuneParameterGroupName }).(pulumi.StringOutput)
 }
 
-// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
+// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `neptune.Cluster`.
 func (o ClusterInstanceOutput) NeptuneSubnetGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.NeptuneSubnetGroupName }).(pulumi.StringOutput)
 }
 
-// The port on which the DB accepts connections. Defaults to `8182`.
+// Port on which the DB accepts connections. Defaults to `8182`.
 func (o ClusterInstanceOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.IntPtrOutput { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
 func (o ClusterInstanceOutput) PreferredBackupWindow() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.PreferredBackupWindow }).(pulumi.StringOutput)
 }
 
-// The window to perform maintenance in.
-// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
 func (o ClusterInstanceOutput) PreferredMaintenanceWindow() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.PreferredMaintenanceWindow }).(pulumi.StringOutput)
 }
@@ -590,12 +578,12 @@ func (o ClusterInstanceOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// Determines whether a final DB snapshot is created before the DB instance is deleted.
+// Whether a final DB snapshot is created before the DB instance is deleted.
 func (o ClusterInstanceOutput) SkipFinalSnapshot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.BoolPtrOutput { return v.SkipFinalSnapshot }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether the neptune cluster is encrypted.
+// Whether the neptune cluster is encrypted.
 func (o ClusterInstanceOutput) StorageEncrypted() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.BoolOutput { return v.StorageEncrypted }).(pulumi.BoolOutput)
 }
@@ -605,12 +593,12 @@ func (o ClusterInstanceOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o ClusterInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o ClusterInstanceOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

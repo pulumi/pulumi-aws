@@ -30,9 +30,17 @@ public final class OrganizationRootPolicyTypeArgs extends com.pulumi.resources.R
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * Type of the policy.
+     * 
+     */
     @Import(name="type")
     private @Nullable Output<String> type;
 
+    /**
+     * @return Type of the policy.
+     * 
+     */
     public Optional<Output<String>> type() {
         return Optional.ofNullable(this.type);
     }
@@ -83,11 +91,23 @@ public final class OrganizationRootPolicyTypeArgs extends com.pulumi.resources.R
             return status(Output.of(status));
         }
 
+        /**
+         * @param type Type of the policy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder type(@Nullable Output<String> type) {
             $.type = type;
             return this;
         }
 
+        /**
+         * @param type Type of the policy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder type(String type) {
             return type(Output.of(type));
         }

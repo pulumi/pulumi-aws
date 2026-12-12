@@ -80,11 +80,11 @@ export class VpcEndpointAssociation extends pulumi.CustomResource {
     }
 
     /**
-     * A description of the VPC endpoint association.
+     * Description of the VPC endpoint association.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ARN that identifies the firewall.
+     * ARN that identifies the firewall.
      */
     declare public readonly firewallArn: pulumi.Output<string>;
     /**
@@ -92,7 +92,7 @@ export class VpcEndpointAssociation extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+     * ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
      */
     declare public readonly subnetMapping: pulumi.Output<outputs.networkfirewall.VpcEndpointAssociationSubnetMapping>;
     /**
@@ -100,7 +100,7 @@ export class VpcEndpointAssociation extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     declare public readonly timeouts: pulumi.Output<outputs.networkfirewall.VpcEndpointAssociationTimeouts | undefined>;
@@ -109,7 +109,7 @@ export class VpcEndpointAssociation extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly vpcEndpointAssociationArn: pulumi.Output<string>;
     /**
-     * The unique identifier of the VPC endpoint association.
+     * Unique identifier of the VPC endpoint association.
      */
     declare public /*out*/ readonly vpcEndpointAssociationId: pulumi.Output<string>;
     /**
@@ -117,7 +117,7 @@ export class VpcEndpointAssociation extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly vpcEndpointAssociationStatuses: pulumi.Output<outputs.networkfirewall.VpcEndpointAssociationVpcEndpointAssociationStatus[]>;
     /**
-     * The unique identifier of the VPC for the endpoint association.
+     * Unique identifier of the VPC for the endpoint association.
      */
     declare public readonly vpcId: pulumi.Output<string>;
 
@@ -178,11 +178,11 @@ export class VpcEndpointAssociation extends pulumi.CustomResource {
  */
 export interface VpcEndpointAssociationState {
     /**
-     * A description of the VPC endpoint association.
+     * Description of the VPC endpoint association.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ARN that identifies the firewall.
+     * ARN that identifies the firewall.
      */
     firewallArn?: pulumi.Input<string | undefined>;
     /**
@@ -190,7 +190,7 @@ export interface VpcEndpointAssociationState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+     * ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
      */
     subnetMapping?: pulumi.Input<inputs.networkfirewall.VpcEndpointAssociationSubnetMapping | undefined>;
     /**
@@ -198,7 +198,7 @@ export interface VpcEndpointAssociationState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.VpcEndpointAssociationTimeouts | undefined>;
@@ -207,7 +207,7 @@ export interface VpcEndpointAssociationState {
      */
     vpcEndpointAssociationArn?: pulumi.Input<string | undefined>;
     /**
-     * The unique identifier of the VPC endpoint association.
+     * Unique identifier of the VPC endpoint association.
      */
     vpcEndpointAssociationId?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +215,7 @@ export interface VpcEndpointAssociationState {
      */
     vpcEndpointAssociationStatuses?: pulumi.Input<pulumi.Input<inputs.networkfirewall.VpcEndpointAssociationVpcEndpointAssociationStatus>[] | undefined>;
     /**
-     * The unique identifier of the VPC for the endpoint association.
+     * Unique identifier of the VPC for the endpoint association.
      */
     vpcId?: pulumi.Input<string | undefined>;
 }
@@ -225,11 +225,11 @@ export interface VpcEndpointAssociationState {
  */
 export interface VpcEndpointAssociationArgs {
     /**
-     * A description of the VPC endpoint association.
+     * Description of the VPC endpoint association.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ARN that identifies the firewall.
+     * ARN that identifies the firewall.
      */
     firewallArn: pulumi.Input<string>;
     /**
@@ -237,7 +237,7 @@ export interface VpcEndpointAssociationArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+     * ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
      */
     subnetMapping: pulumi.Input<inputs.networkfirewall.VpcEndpointAssociationSubnetMapping>;
     /**
@@ -246,7 +246,7 @@ export interface VpcEndpointAssociationArgs {
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.VpcEndpointAssociationTimeouts | undefined>;
     /**
-     * The unique identifier of the VPC for the endpoint association.
+     * Unique identifier of the VPC for the endpoint association.
      */
     vpcId: pulumi.Input<string>;
 }

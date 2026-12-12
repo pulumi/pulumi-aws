@@ -31,9 +31,17 @@ public final class ConnectPeerConfigurationBgpConfigurationArgs extends com.pulu
         return Optional.ofNullable(this.coreNetworkAddress);
     }
 
+    /**
+     * Core network ASN.
+     * 
+     */
     @Import(name="coreNetworkAsn")
     private @Nullable Output<Integer> coreNetworkAsn;
 
+    /**
+     * @return Core network ASN.
+     * 
+     */
     public Optional<Output<Integer>> coreNetworkAsn() {
         return Optional.ofNullable(this.coreNetworkAsn);
     }
@@ -58,14 +66,14 @@ public final class ConnectPeerConfigurationBgpConfigurationArgs extends com.pulu
     }
 
     /**
-     * Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+     * Peer ASN.
      * 
      */
     @Import(name="peerAsn")
     private @Nullable Output<String> peerAsn;
 
     /**
-     * @return Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+     * @return Peer ASN.
      * 
      */
     public Optional<Output<String>> peerAsn() {
@@ -120,11 +128,23 @@ public final class ConnectPeerConfigurationBgpConfigurationArgs extends com.pulu
             return coreNetworkAddress(Output.of(coreNetworkAddress));
         }
 
+        /**
+         * @param coreNetworkAsn Core network ASN.
+         * 
+         * @return builder
+         * 
+         */
         public Builder coreNetworkAsn(@Nullable Output<Integer> coreNetworkAsn) {
             $.coreNetworkAsn = coreNetworkAsn;
             return this;
         }
 
+        /**
+         * @param coreNetworkAsn Core network ASN.
+         * 
+         * @return builder
+         * 
+         */
         public Builder coreNetworkAsn(Integer coreNetworkAsn) {
             return coreNetworkAsn(Output.of(coreNetworkAsn));
         }
@@ -155,7 +175,7 @@ public final class ConnectPeerConfigurationBgpConfigurationArgs extends com.pulu
         }
 
         /**
-         * @param peerAsn Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+         * @param peerAsn Peer ASN.
          * 
          * @return builder
          * 
@@ -166,7 +186,7 @@ public final class ConnectPeerConfigurationBgpConfigurationArgs extends com.pulu
         }
 
         /**
-         * @param peerAsn Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+         * @param peerAsn Peer ASN.
          * 
          * @return builder
          * 

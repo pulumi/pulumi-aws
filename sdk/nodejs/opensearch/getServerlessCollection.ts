@@ -40,12 +40,12 @@ export interface GetServerlessCollectionArgs {
     id?: string;
     /**
      * Name of the collection.
-     *
-     * > Exactly one of `id` or `name` is required.
      */
     name?: string;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+     *
+     * > Exactly one of `id` or `name` is required.
      */
     region?: string;
 }
@@ -75,13 +75,16 @@ export interface GetServerlessCollectionResult {
      */
     readonly description: string;
     /**
-     * A failure code associated with the collection.
+     * Failure code associated with the collection.
      */
     readonly failureCode: string;
+    /**
+     * Failure message associated with the collection.
+     */
     readonly failureMessage: string;
     readonly id: string;
     /**
-     * The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+     * ARN of the Amazon Web Services KMS key used to encrypt the collection.
      */
     readonly kmsKeyArn: string;
     /**
@@ -91,11 +94,11 @@ export interface GetServerlessCollectionResult {
     readonly name: string;
     readonly region: string;
     /**
-     * Indicates whether standby replicas should be used for a collection.
+     * Whether standby replicas should be used for a collection.
      */
     readonly standbyReplicas: string;
     /**
-     * A map of tags to assign to the collection.
+     * Map of tags assigned to the collection.
      */
     readonly tags: {[key: string]: string};
     /**
@@ -139,12 +142,12 @@ export interface GetServerlessCollectionOutputArgs {
     id?: pulumi.Input<string | undefined>;
     /**
      * Name of the collection.
-     *
-     * > Exactly one of `id` or `name` is required.
      */
     name?: pulumi.Input<string | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+     *
+     * > Exactly one of `id` or `name` is required.
      */
     region?: pulumi.Input<string | undefined>;
 }

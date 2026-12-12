@@ -13,12 +13,21 @@ namespace Pulumi.Aws.Odb.Outputs
     [OutputType]
     public sealed class GetNetworkManagedServiceStsAccessResult
     {
+        /// <summary>
+        /// Domain name for which the DNS queries are forwarded.
+        /// </summary>
         public readonly string DomainName;
+        /// <summary>
+        /// List of IPv4 addresses for the Amazon STS access.
+        /// </summary>
         public readonly ImmutableArray<string> Ipv4Addresses;
         /// <summary>
-        /// Status of the network resource.
+        /// Status of the Zero-ETL access.
         /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// Endpoint policy for the Amazon STS access.
+        /// </summary>
         public readonly string StsPolicyDocument;
 
         [OutputConstructor]

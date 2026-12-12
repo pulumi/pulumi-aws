@@ -18,7 +18,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string Action;
         /// <summary>
-        /// A user-defined string describing the segment action.
+        /// User-defined string describing the segment action.
         /// </summary>
         public readonly string? Description;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly ImmutableArray<string> DestinationCidrBlocks;
         /// <summary>
-        /// A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+        /// List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
         /// </summary>
         public readonly ImmutableArray<string> Destinations;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string? Mode;
         /// <summary>
-        /// A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `Action` is `Share`. Available in policy version `2025.11` and later.
+        /// List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `Action` is `Share`. Available in policy version `2025.11` and later.
         /// </summary>
         public readonly ImmutableArray<string> RoutingPolicyNames;
         /// <summary>
@@ -46,19 +46,19 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string Segment;
         /// <summary>
-        /// A set subtraction of segments to not share with.
+        /// Set subtraction of segments to not share with.
         /// </summary>
         public readonly ImmutableArray<string> ShareWithExcepts;
         /// <summary>
-        /// A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["&lt;segment-names&gt;"]`.
+        /// List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["&lt;segment-names&gt;"]`.
         /// </summary>
         public readonly ImmutableArray<string> ShareWiths;
         /// <summary>
-        /// The network function groups and any edge overrides associated with the action.
+        /// Network function groups and any edge overrides associated with the action. Detailed below.
         /// </summary>
         public readonly Outputs.GetCoreNetworkPolicyDocumentSegmentActionViaResult? Via;
         /// <summary>
-        /// The destination segments for the `send-via` or `send-to` `Action`.
+        /// Destination segments for the `send-via` or `send-to` `Action`. Detailed below.
         /// </summary>
         public readonly Outputs.GetCoreNetworkPolicyDocumentSegmentActionWhenSentToResult? WhenSentTo;
 

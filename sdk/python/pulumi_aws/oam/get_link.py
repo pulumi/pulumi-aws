@@ -139,6 +139,9 @@ class GetLinkResult:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        Map of tags assigned to the resource.
+        """
         return pulumi.get(self, "tags")
 
 
@@ -182,6 +185,7 @@ def get_link(link_identifier: Optional[_builtins.str] = None,
 
     :param _builtins.str link_identifier: ARN of the link.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+    :param Mapping[str, _builtins.str] tags: Map of tags assigned to the resource.
     """
     __args__ = dict()
     __args__['linkIdentifier'] = link_identifier
@@ -223,6 +227,7 @@ def get_link_output(link_identifier: pulumi.Input[Optional[_builtins.str]] = Non
 
     :param _builtins.str link_identifier: ARN of the link.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+    :param Mapping[str, _builtins.str] tags: Map of tags assigned to the resource.
     """
     __args__ = dict()
     __args__['linkIdentifier'] = link_identifier

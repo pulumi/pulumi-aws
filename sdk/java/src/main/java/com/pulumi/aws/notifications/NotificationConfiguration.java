@@ -109,18 +109,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:notifications/notificationConfiguration:NotificationConfiguration")
 public class NotificationConfiguration extends com.pulumi.resources.CustomResource {
     /**
-     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-     * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate
-     * notifications). Default: `NONE`.
+     * Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate notifications). Default: `NONE`.
      * 
      */
     @Export(name="aggregationDuration", refs={String.class}, tree="[0]")
     private Output<String> aggregationDuration;
 
     /**
-     * @return Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-     * aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate
-     * notifications). Default: `NONE`.
+     * @return Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don&#39;t aggregate notifications). Default: `NONE`.
      * 
      */
     public Output<String> aggregationDuration() {
@@ -141,24 +137,21 @@ public class NotificationConfiguration extends com.pulumi.resources.CustomResour
         return this.arn;
     }
     /**
-     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-     * maximum length of 256.
+     * Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output<String> description;
 
     /**
-     * @return Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-     * maximum length of 256.
+     * @return Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
      * 
      */
     public Output<String> description() {
         return this.description;
     }
     /**
-     * Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length
-     * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
+     * Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
      * 
      * The following arguments are optional:
      * 
@@ -167,8 +160,7 @@ public class NotificationConfiguration extends com.pulumi.resources.CustomResour
     private Output<String> name;
 
     /**
-     * @return Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length
-     * constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
+     * @return Name of the NotificationConfiguration. Supports RFC 3986&#39;s unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_&#92;-]+`.
      * 
      * The following arguments are optional:
      * 
@@ -177,34 +169,28 @@ public class NotificationConfiguration extends com.pulumi.resources.CustomResour
         return this.name;
     }
     /**
-     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-     * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-     * defined at the provider-level.
+     * Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-     * configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-     * defined at the provider-level.
+     * @return Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags`
-     * configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags`
-     * configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionResult
     {
+        /// <summary>
+        /// String value used in the custom metric dimension.
+        /// </summary>
         public readonly string Value;
 
         [OutputConstructor]

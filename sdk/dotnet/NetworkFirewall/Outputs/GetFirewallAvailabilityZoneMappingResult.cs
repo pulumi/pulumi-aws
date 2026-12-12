@@ -14,7 +14,7 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class GetFirewallAvailabilityZoneMappingResult
     {
         /// <summary>
-        /// The ID of the Availability Zone where the firewall endpoint is located.
+        /// ID of the Availability Zone where the firewall endpoint is located.
         /// </summary>
         public readonly string AvailabilityZoneId;
 

@@ -55,15 +55,13 @@ namespace Pulumi.Aws.Notifications
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Email address for the contact. Must be between 6 and 254 characters and match an email
-        /// pattern.
+        /// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
         /// </summary>
         [Output("emailAddress")]
         public Output<string> EmailAddress { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-        /// characters, underscores, tildes, periods, and hyphens.
+        /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -71,16 +69,13 @@ namespace Pulumi.Aws.Notifications
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Map of tags to assign to the resource. If configured with a provider
-        /// `DefaultTags` configuration block
-        /// present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Map of tags assigned to the resource, including those inherited from the provider
-        /// `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -132,15 +127,13 @@ namespace Pulumi.Aws.Notifications
     public sealed class ContactsEmailContactArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Email address for the contact. Must be between 6 and 254 characters and match an email
-        /// pattern.
+        /// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
         /// </summary>
         [Input("emailAddress", required: true)]
         public Input<string> EmailAddress { get; set; } = null!;
 
         /// <summary>
-        /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-        /// characters, underscores, tildes, periods, and hyphens.
+        /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -151,9 +144,7 @@ namespace Pulumi.Aws.Notifications
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// Map of tags to assign to the resource. If configured with a provider
-        /// `DefaultTags` configuration block
-        /// present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -176,15 +167,13 @@ namespace Pulumi.Aws.Notifications
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Email address for the contact. Must be between 6 and 254 characters and match an email
-        /// pattern.
+        /// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
         /// </summary>
         [Input("emailAddress")]
         public Input<string>? EmailAddress { get; set; }
 
         /// <summary>
-        /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-        /// characters, underscores, tildes, periods, and hyphens.
+        /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -195,9 +184,7 @@ namespace Pulumi.Aws.Notifications
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// Map of tags to assign to the resource. If configured with a provider
-        /// `DefaultTags` configuration block
-        /// present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -209,8 +196,7 @@ namespace Pulumi.Aws.Notifications
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// Map of tags assigned to the resource, including those inherited from the provider
-        /// `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

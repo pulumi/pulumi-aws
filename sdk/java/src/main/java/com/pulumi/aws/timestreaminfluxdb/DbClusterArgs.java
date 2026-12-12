@@ -3,12 +3,13 @@
 
 package com.pulumi.aws.timestreaminfluxdb;
 
+import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterDbBackupConfigurationArgs;
 import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterLogDeliveryConfigurationArgs;
 import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterMaintenanceScheduleArgs;
+import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterRestoreArgs;
 import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -54,18 +55,33 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+     * 
+     */
+    @Import(name="dbBackupConfigurations")
+    private @Nullable Output<List<DbClusterDbBackupConfigurationArgs>> dbBackupConfigurations;
+
+    /**
+     * @return Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+     * 
+     */
+    public Optional<Output<List<DbClusterDbBackupConfigurationArgs>>> dbBackupConfigurations() {
+        return Optional.ofNullable(this.dbBackupConfigurations);
+    }
+
+    /**
      * Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `&#34;db.influx.medium&#34;`, `&#34;db.influx.large&#34;`, `&#34;db.influx.xlarge&#34;`, `&#34;db.influx.2xlarge&#34;`, `&#34;db.influx.4xlarge&#34;`, `&#34;db.influx.8xlarge&#34;`, `&#34;db.influx.12xlarge&#34;`, and `&#34;db.influx.16xlarge&#34;`. This argument is updatable.
      * 
      */
-    @Import(name="dbInstanceType", required=true)
-    private Output<String> dbInstanceType;
+    @Import(name="dbInstanceType")
+    private @Nullable Output<String> dbInstanceType;
 
     /**
      * @return Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `&#34;db.influx.medium&#34;`, `&#34;db.influx.large&#34;`, `&#34;db.influx.xlarge&#34;`, `&#34;db.influx.2xlarge&#34;`, `&#34;db.influx.4xlarge&#34;`, `&#34;db.influx.8xlarge&#34;`, `&#34;db.influx.12xlarge&#34;`, and `&#34;db.influx.16xlarge&#34;`. This argument is updatable.
      * 
      */
-    public Output<String> dbInstanceType() {
-        return this.dbInstanceType;
+    public Optional<Output<String>> dbInstanceType() {
+        return Optional.ofNullable(this.dbInstanceType);
     }
 
     /**
@@ -161,12 +177,20 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
      * 
+     * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+     * 
+     * The following arguments are optional:
+     * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
      * @return Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+     * 
+     * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Optional<Output<String>> name() {
@@ -264,6 +288,21 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+     * 
+     */
+    @Import(name="restore")
+    private @Nullable Output<DbClusterRestoreArgs> restore;
+
+    /**
+     * @return Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+     * 
+     */
+    public Optional<Output<DbClusterRestoreArgs>> restore() {
+        return Optional.ofNullable(this.restore);
+    }
+
+    /**
      * Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
@@ -304,34 +343,30 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
      * List of VPC security group IDs to associate with the cluster.
      * 
      */
-    @Import(name="vpcSecurityGroupIds", required=true)
-    private Output<List<String>> vpcSecurityGroupIds;
+    @Import(name="vpcSecurityGroupIds")
+    private @Nullable Output<List<String>> vpcSecurityGroupIds;
 
     /**
      * @return List of VPC security group IDs to associate with the cluster.
      * 
      */
-    public Output<List<String>> vpcSecurityGroupIds() {
-        return this.vpcSecurityGroupIds;
+    public Optional<Output<List<String>>> vpcSecurityGroupIds() {
+        return Optional.ofNullable(this.vpcSecurityGroupIds);
     }
 
     /**
      * List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
      * 
-     * The following arguments are optional:
-     * 
      */
-    @Import(name="vpcSubnetIds", required=true)
-    private Output<List<String>> vpcSubnetIds;
+    @Import(name="vpcSubnetIds")
+    private @Nullable Output<List<String>> vpcSubnetIds;
 
     /**
      * @return List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
      * 
-     * The following arguments are optional:
-     * 
      */
-    public Output<List<String>> vpcSubnetIds() {
-        return this.vpcSubnetIds;
+    public Optional<Output<List<String>>> vpcSubnetIds() {
+        return Optional.ofNullable(this.vpcSubnetIds);
     }
 
     private DbClusterArgs() {}
@@ -339,6 +374,7 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
     private DbClusterArgs(DbClusterArgs $) {
         this.allocatedStorage = $.allocatedStorage;
         this.bucket = $.bucket;
+        this.dbBackupConfigurations = $.dbBackupConfigurations;
         this.dbInstanceType = $.dbInstanceType;
         this.dbParameterGroupIdentifier = $.dbParameterGroupIdentifier;
         this.dbStorageType = $.dbStorageType;
@@ -353,6 +389,7 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         this.port = $.port;
         this.publiclyAccessible = $.publiclyAccessible;
         this.region = $.region;
+        this.restore = $.restore;
         this.tags = $.tags;
         this.timeouts = $.timeouts;
         this.username = $.username;
@@ -421,12 +458,43 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param dbBackupConfigurations Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dbBackupConfigurations(@Nullable Output<List<DbClusterDbBackupConfigurationArgs>> dbBackupConfigurations) {
+            $.dbBackupConfigurations = dbBackupConfigurations;
+            return this;
+        }
+
+        /**
+         * @param dbBackupConfigurations Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dbBackupConfigurations(List<DbClusterDbBackupConfigurationArgs> dbBackupConfigurations) {
+            return dbBackupConfigurations(Output.of(dbBackupConfigurations));
+        }
+
+        /**
+         * @param dbBackupConfigurations Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dbBackupConfigurations(DbClusterDbBackupConfigurationArgs... dbBackupConfigurations) {
+            return dbBackupConfigurations(List.of(dbBackupConfigurations));
+        }
+
+        /**
          * @param dbInstanceType Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `&#34;db.influx.medium&#34;`, `&#34;db.influx.large&#34;`, `&#34;db.influx.xlarge&#34;`, `&#34;db.influx.2xlarge&#34;`, `&#34;db.influx.4xlarge&#34;`, `&#34;db.influx.8xlarge&#34;`, `&#34;db.influx.12xlarge&#34;`, and `&#34;db.influx.16xlarge&#34;`. This argument is updatable.
          * 
          * @return builder
          * 
          */
-        public Builder dbInstanceType(Output<String> dbInstanceType) {
+        public Builder dbInstanceType(@Nullable Output<String> dbInstanceType) {
             $.dbInstanceType = dbInstanceType;
             return this;
         }
@@ -570,6 +638,10 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param name Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
          * 
+         * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+         * 
+         * The following arguments are optional:
+         * 
          * @return builder
          * 
          */
@@ -580,6 +652,10 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param name Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+         * 
+         * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+         * 
+         * The following arguments are optional:
          * 
          * @return builder
          * 
@@ -715,6 +791,27 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param restore Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder restore(@Nullable Output<DbClusterRestoreArgs> restore) {
+            $.restore = restore;
+            return this;
+        }
+
+        /**
+         * @param restore Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder restore(DbClusterRestoreArgs restore) {
+            return restore(Output.of(restore));
+        }
+
+        /**
          * @param tags Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
@@ -771,7 +868,7 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder vpcSecurityGroupIds(Output<List<String>> vpcSecurityGroupIds) {
+        public Builder vpcSecurityGroupIds(@Nullable Output<List<String>> vpcSecurityGroupIds) {
             $.vpcSecurityGroupIds = vpcSecurityGroupIds;
             return this;
         }
@@ -799,20 +896,16 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param vpcSubnetIds List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
          * 
-         * The following arguments are optional:
-         * 
          * @return builder
          * 
          */
-        public Builder vpcSubnetIds(Output<List<String>> vpcSubnetIds) {
+        public Builder vpcSubnetIds(@Nullable Output<List<String>> vpcSubnetIds) {
             $.vpcSubnetIds = vpcSubnetIds;
             return this;
         }
 
         /**
          * @param vpcSubnetIds List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-         * 
-         * The following arguments are optional:
          * 
          * @return builder
          * 
@@ -824,8 +917,6 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param vpcSubnetIds List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
          * 
-         * The following arguments are optional:
-         * 
          * @return builder
          * 
          */
@@ -834,15 +925,6 @@ public final class DbClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public DbClusterArgs build() {
-            if ($.dbInstanceType == null) {
-                throw new MissingRequiredPropertyException("DbClusterArgs", "dbInstanceType");
-            }
-            if ($.vpcSecurityGroupIds == null) {
-                throw new MissingRequiredPropertyException("DbClusterArgs", "vpcSecurityGroupIds");
-            }
-            if ($.vpcSubnetIds == null) {
-                throw new MissingRequiredPropertyException("DbClusterArgs", "vpcSubnetIds");
-            }
             return $;
         }
     }

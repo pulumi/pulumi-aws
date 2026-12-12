@@ -68,15 +68,15 @@ export class AttachmentRoutingPolicyLabel extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the attachment to apply the routing policy label to.
+     * ID of the attachment to apply the routing policy label to.
      */
     declare public readonly attachmentId: pulumi.Output<string>;
     /**
-     * The ID of the core network containing the attachment.
+     * ID of the core network containing the attachment.
      */
     declare public readonly coreNetworkId: pulumi.Output<string>;
     /**
-     * The routing policy label to apply to the attachment.
+     * Routing policy label to apply to the attachment.
      */
     declare public readonly routingPolicyLabel: pulumi.Output<string>;
 
@@ -121,15 +121,15 @@ export class AttachmentRoutingPolicyLabel extends pulumi.CustomResource {
  */
 export interface AttachmentRoutingPolicyLabelState {
     /**
-     * The ID of the attachment to apply the routing policy label to.
+     * ID of the attachment to apply the routing policy label to.
      */
     attachmentId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the core network containing the attachment.
+     * ID of the core network containing the attachment.
      */
     coreNetworkId?: pulumi.Input<string | undefined>;
     /**
-     * The routing policy label to apply to the attachment.
+     * Routing policy label to apply to the attachment.
      */
     routingPolicyLabel?: pulumi.Input<string | undefined>;
 }
@@ -139,15 +139,15 @@ export interface AttachmentRoutingPolicyLabelState {
  */
 export interface AttachmentRoutingPolicyLabelArgs {
     /**
-     * The ID of the attachment to apply the routing policy label to.
+     * ID of the attachment to apply the routing policy label to.
      */
     attachmentId: pulumi.Input<string>;
     /**
-     * The ID of the core network containing the attachment.
+     * ID of the core network containing the attachment.
      */
     coreNetworkId: pulumi.Input<string>;
     /**
-     * The routing policy label to apply to the attachment.
+     * Routing policy label to apply to the attachment.
      */
     routingPolicyLabel: pulumi.Input<string>;
 }

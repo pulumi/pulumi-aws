@@ -25,8 +25,8 @@ class NetworkAclAssociationArgs:
         """
         The set of arguments for constructing a NetworkAclAssociation resource.
 
-        :param pulumi.Input[_builtins.str] network_acl_id: The ID of the network ACL.
-        :param pulumi.Input[_builtins.str] subnet_id: The ID of the associated Subnet.
+        :param pulumi.Input[_builtins.str] network_acl_id: ID of the network ACL.
+        :param pulumi.Input[_builtins.str] subnet_id: ID of the associated Subnet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "network_acl_id", network_acl_id)
@@ -38,7 +38,7 @@ class NetworkAclAssociationArgs:
     @pulumi.getter(name="networkAclId")
     def network_acl_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the network ACL.
+        ID of the network ACL.
         """
         return pulumi.get(self, "network_acl_id")
 
@@ -50,7 +50,7 @@ class NetworkAclAssociationArgs:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the associated Subnet.
+        ID of the associated Subnet.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -80,9 +80,9 @@ class _NetworkAclAssociationState:
         """
         Input properties used for looking up and filtering NetworkAclAssociation resources.
 
-        :param pulumi.Input[_builtins.str] network_acl_id: The ID of the network ACL.
+        :param pulumi.Input[_builtins.str] network_acl_id: ID of the network ACL.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] subnet_id: The ID of the associated Subnet.
+        :param pulumi.Input[_builtins.str] subnet_id: ID of the associated Subnet.
         """
         if network_acl_id is not None:
             pulumi.set(__self__, "network_acl_id", network_acl_id)
@@ -95,7 +95,7 @@ class _NetworkAclAssociationState:
     @pulumi.getter(name="networkAclId")
     def network_acl_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the network ACL.
+        ID of the network ACL.
         """
         return pulumi.get(self, "network_acl_id")
 
@@ -119,7 +119,7 @@ class _NetworkAclAssociationState:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the associated Subnet.
+        ID of the associated Subnet.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -167,9 +167,9 @@ class NetworkAclAssociation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] network_acl_id: The ID of the network ACL.
+        :param pulumi.Input[_builtins.str] network_acl_id: ID of the network ACL.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] subnet_id: The ID of the associated Subnet.
+        :param pulumi.Input[_builtins.str] subnet_id: ID of the associated Subnet.
         """
         ...
     @overload
@@ -258,9 +258,9 @@ class NetworkAclAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] network_acl_id: The ID of the network ACL.
+        :param pulumi.Input[_builtins.str] network_acl_id: ID of the network ACL.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] subnet_id: The ID of the associated Subnet.
+        :param pulumi.Input[_builtins.str] subnet_id: ID of the associated Subnet.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -287,7 +287,7 @@ class NetworkAclAssociation(pulumi.CustomResource):
     @pulumi.getter(name="networkAclId")
     def network_acl_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the network ACL.
+        ID of the network ACL.
         """
         return pulumi.get(self, "network_acl_id")
 
@@ -303,7 +303,7 @@ class NetworkAclAssociation(pulumi.CustomResource):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the associated Subnet.
+        ID of the associated Subnet.
         """
         return pulumi.get(self, "subnet_id")
 

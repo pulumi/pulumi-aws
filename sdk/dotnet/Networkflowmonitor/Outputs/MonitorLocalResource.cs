@@ -14,11 +14,11 @@ namespace Pulumi.Aws.Networkflowmonitor.Outputs
     public sealed class MonitorLocalResource
     {
         /// <summary>
-        /// The identifier of the resource. For VPC resources, this is the VPC ARN.
+        /// Identifier of the resource. For VPC resources, this is the VPC ARN.
         /// </summary>
         public readonly string Identifier;
         /// <summary>
-        /// The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+        /// Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
         /// </summary>
         public readonly string Type;
 

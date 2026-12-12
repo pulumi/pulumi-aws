@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class FirewallPolicyFirewallPolicyStatelessRuleGroupReference {
     /**
-     * @return An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+     * @return Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
      * 
      */
     private Integer priority;
@@ -24,7 +24,7 @@ public final class FirewallPolicyFirewallPolicyStatelessRuleGroupReference {
 
     private FirewallPolicyFirewallPolicyStatelessRuleGroupReference() {}
     /**
-     * @return An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+     * @return Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
      * 
      */
     public Integer priority() {

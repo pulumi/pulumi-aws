@@ -20,20 +20,12 @@ public final class GetNatGatewayPlainArgs extends com.pulumi.resources.InvokeArg
     /**
      * Custom filter block as described below.
      * 
-     * The arguments of this data source act as filters for querying the available
-     * NAT Gateways in the current Region. The given filters must match exactly one
-     * NAT Gateway whose data will be exported as attributes.
-     * 
      */
     @Import(name="filters")
     private @Nullable List<GetNatGatewayFilter> filters;
 
     /**
      * @return Custom filter block as described below.
-     * 
-     * The arguments of this data source act as filters for querying the available
-     * NAT Gateways in the current Region. The given filters must match exactly one
-     * NAT Gateway whose data will be exported as attributes.
      * 
      */
     public Optional<List<GetNatGatewayFilter>> filters() {
@@ -101,16 +93,14 @@ public final class GetNatGatewayPlainArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired NAT Gateway.
+     * Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
      * 
      */
     @Import(name="tags")
     private @Nullable Map<String,String> tags;
 
     /**
-     * @return Map of tags, each pair of which must exactly match
-     * a pair on the desired NAT Gateway.
+     * @return Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
      * 
      */
     public Optional<Map<String,String>> tags() {
@@ -165,10 +155,6 @@ public final class GetNatGatewayPlainArgs extends com.pulumi.resources.InvokeArg
         /**
          * @param filters Custom filter block as described below.
          * 
-         * The arguments of this data source act as filters for querying the available
-         * NAT Gateways in the current Region. The given filters must match exactly one
-         * NAT Gateway whose data will be exported as attributes.
-         * 
          * @return builder
          * 
          */
@@ -179,10 +165,6 @@ public final class GetNatGatewayPlainArgs extends com.pulumi.resources.InvokeArg
 
         /**
          * @param filters Custom filter block as described below.
-         * 
-         * The arguments of this data source act as filters for querying the available
-         * NAT Gateways in the current Region. The given filters must match exactly one
-         * NAT Gateway whose data will be exported as attributes.
          * 
          * @return builder
          * 
@@ -236,8 +218,7 @@ public final class GetNatGatewayPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param tags Map of tags, each pair of which must exactly match
-         * a pair on the desired NAT Gateway.
+         * @param tags Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
          * 
          * @return builder
          * 

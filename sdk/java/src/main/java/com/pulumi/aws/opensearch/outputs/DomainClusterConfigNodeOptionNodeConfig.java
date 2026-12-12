@@ -24,7 +24,7 @@ public final class DomainClusterConfigNodeOptionNodeConfig {
      */
     private @Nullable Boolean enabled;
     /**
-     * @return The instance type of a particular node type in the cluster.
+     * @return Instance type of a particular node type in the cluster.
      * 
      */
     private @Nullable String type;
@@ -45,7 +45,7 @@ public final class DomainClusterConfigNodeOptionNodeConfig {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return The instance type of a particular node type in the cluster.
+     * @return Instance type of a particular node type in the cluster.
      * 
      */
     public Optional<String> type() {

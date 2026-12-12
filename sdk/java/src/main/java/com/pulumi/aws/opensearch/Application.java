@@ -309,14 +309,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:opensearch/application:Application")
 public class Application extends com.pulumi.resources.CustomResource {
     /**
-     * Configuration block(s) for OpenSearch application settings. See App Config below.
+     * Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      * 
      */
     @Export(name="appConfigs", refs={List.class,ApplicationAppConfig.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ApplicationAppConfig>> appConfigs;
 
     /**
-     * @return Configuration block(s) for OpenSearch application settings. See App Config below.
+     * @return Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      * 
      */
     public Output<Optional<List<ApplicationAppConfig>>> appConfigs() {
@@ -337,14 +337,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      * 
      */
     @Export(name="dataSources", refs={List.class,ApplicationDataSource.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ApplicationDataSource>> dataSources;
 
     /**
-     * @return Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * @return Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      * 
      */
     public Output<Optional<List<ApplicationDataSource>>> dataSources() {
@@ -365,14 +365,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.endpoint;
     }
     /**
-     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      * 
      */
     @Export(name="iamIdentityCenterOptions", refs={ApplicationIamIdentityCenterOptions.class}, tree="[0]")
     private Output</* @Nullable */ ApplicationIamIdentityCenterOptions> iamIdentityCenterOptions;
 
     /**
-     * @return Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * @return Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      * 
      */
     public Output<Optional<ApplicationIamIdentityCenterOptions>> iamIdentityCenterOptions() {
@@ -393,14 +393,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsKeyArn);
     }
     /**
-     * The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+     * Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+     * @return Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
      * 
      */
     public Output<String> name() {
@@ -421,28 +421,28 @@ public class Application extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

@@ -29,7 +29,7 @@ class DefaultCreditSpecificationArgs:
         The set of arguments for constructing a DefaultCreditSpecification resource.
 
         :param pulumi.Input[_builtins.str] cpu_credits: Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
-        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "cpu_credits", cpu_credits)
@@ -55,7 +55,7 @@ class DefaultCreditSpecificationArgs:
     @pulumi.getter(name="instanceFamily")
     def instance_family(self) -> pulumi.Input[_builtins.str]:
         """
-        Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+        Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
         """
         return pulumi.get(self, "instance_family")
 
@@ -96,7 +96,7 @@ class _DefaultCreditSpecificationState:
         Input properties used for looking up and filtering DefaultCreditSpecification resources.
 
         :param pulumi.Input[_builtins.str] cpu_credits: Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
-        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if cpu_credits is not None:
@@ -124,7 +124,7 @@ class _DefaultCreditSpecificationState:
     @pulumi.getter(name="instanceFamily")
     def instance_family(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+        Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
         """
         return pulumi.get(self, "instance_family")
 
@@ -188,7 +188,7 @@ class DefaultCreditSpecification(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cpu_credits: Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
-        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -275,7 +275,7 @@ class DefaultCreditSpecification(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cpu_credits: Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
-        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+        :param pulumi.Input[_builtins.str] instance_family: Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -314,7 +314,7 @@ class DefaultCreditSpecification(pulumi.CustomResource):
     @pulumi.getter(name="instanceFamily")
     def instance_family(self) -> pulumi.Output[_builtins.str]:
         """
-        Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+        Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
         """
         return pulumi.get(self, "instance_family")
 

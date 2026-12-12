@@ -25,7 +25,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         }
 
         /// <summary>
-        /// The Availability Zone where the subnet is configured.
+        /// Availability Zone where the subnet is configured.
         /// </summary>
         [Input("availabilityZone", required: true)]
         public Input<string> AvailabilityZone { get; set; } = null!;

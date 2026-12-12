@@ -85,7 +85,7 @@ class GraphVectorSearchConfiguration(dict):
     def __init__(__self__, *,
                  vector_search_dimension: Optional[_builtins.int] = None):
         """
-        :param _builtins.int vector_search_dimension: Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+        :param _builtins.int vector_search_dimension: Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
         """
         if vector_search_dimension is not None:
             pulumi.set(__self__, "vector_search_dimension", vector_search_dimension)
@@ -94,7 +94,7 @@ class GraphVectorSearchConfiguration(dict):
     @pulumi.getter(name="vectorSearchDimension")
     def vector_search_dimension(self) -> Optional[_builtins.int]:
         """
-        Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+        Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
         """
         return pulumi.get(self, "vector_search_dimension")
 

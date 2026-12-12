@@ -31,14 +31,14 @@ public final class GetServerlessVpcEndpointPlainArgs extends com.pulumi.resource
     }
 
     /**
-     * The unique identifier of the endpoint.
+     * Unique identifier of the endpoint.
      * 
      */
     @Import(name="vpcEndpointId", required=true)
     private String vpcEndpointId;
 
     /**
-     * @return The unique identifier of the endpoint.
+     * @return Unique identifier of the endpoint.
      * 
      */
     public String vpcEndpointId() {
@@ -82,7 +82,7 @@ public final class GetServerlessVpcEndpointPlainArgs extends com.pulumi.resource
         }
 
         /**
-         * @param vpcEndpointId The unique identifier of the endpoint.
+         * @param vpcEndpointId Unique identifier of the endpoint.
          * 
          * @return builder
          * 

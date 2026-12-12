@@ -27,7 +27,7 @@ public final class OrganizationalUnitAccount {
      */
     private @Nullable String id;
     /**
-     * @return The name for the organizational unit
+     * @return Name for the organizational unit
      * 
      */
     private @Nullable String name;
@@ -55,7 +55,7 @@ public final class OrganizationalUnitAccount {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return The name for the organizational unit
+     * @return Name for the organizational unit
      * 
      */
     public Optional<String> name() {

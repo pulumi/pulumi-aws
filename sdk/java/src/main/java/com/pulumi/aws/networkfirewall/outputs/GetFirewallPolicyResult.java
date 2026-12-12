@@ -22,7 +22,7 @@ public final class GetFirewallPolicyResult {
      */
     private String description;
     /**
-     * @return The policy for the specified firewall policy.
+     * @return Configuration block describing the rule groups and policy actions in the firewall policy. See `firewallPolicy` Block below.
      * 
      */
     private List<GetFirewallPolicyFirewallPolicy> firewallPolicies;
@@ -56,7 +56,7 @@ public final class GetFirewallPolicyResult {
         return this.description;
     }
     /**
-     * @return The policy for the specified firewall policy.
+     * @return Configuration block describing the rule groups and policy actions in the firewall policy. See `firewallPolicy` Block below.
      * 
      */
     public List<GetFirewallPolicyFirewallPolicy> firewallPolicies() {

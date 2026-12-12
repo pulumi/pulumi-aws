@@ -17,22 +17,30 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
 
     public static final VpcEndpointVpcOptionsArgs Empty = new VpcEndpointVpcOptionsArgs();
 
+    /**
+     * Availability Zones associated with the VPC endpoint.
+     * 
+     */
     @Import(name="availabilityZones")
     private @Nullable Output<List<String>> availabilityZones;
 
+    /**
+     * @return Availability Zones associated with the VPC endpoint.
+     * 
+     */
     public Optional<Output<List<String>>> availabilityZones() {
         return Optional.ofNullable(this.availabilityZones);
     }
 
     /**
-     * The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+     * List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
      * 
      */
     @Import(name="securityGroupIds")
     private @Nullable Output<List<String>> securityGroupIds;
 
     /**
-     * @return The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+     * @return List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
      * 
      */
     public Optional<Output<List<String>>> securityGroupIds() {
@@ -40,23 +48,31 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+     * List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
      * 
      */
     @Import(name="subnetIds", required=true)
     private Output<List<String>> subnetIds;
 
     /**
-     * @return A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+     * @return List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
      * 
      */
     public Output<List<String>> subnetIds() {
         return this.subnetIds;
     }
 
+    /**
+     * ID of the VPC associated with the endpoint.
+     * 
+     */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
+    /**
+     * @return ID of the VPC associated with the endpoint.
+     * 
+     */
     public Optional<Output<String>> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
@@ -88,21 +104,39 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
             $ = new VpcEndpointVpcOptionsArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param availabilityZones Availability Zones associated with the VPC endpoint.
+         * 
+         * @return builder
+         * 
+         */
         public Builder availabilityZones(@Nullable Output<List<String>> availabilityZones) {
             $.availabilityZones = availabilityZones;
             return this;
         }
 
+        /**
+         * @param availabilityZones Availability Zones associated with the VPC endpoint.
+         * 
+         * @return builder
+         * 
+         */
         public Builder availabilityZones(List<String> availabilityZones) {
             return availabilityZones(Output.of(availabilityZones));
         }
 
+        /**
+         * @param availabilityZones Availability Zones associated with the VPC endpoint.
+         * 
+         * @return builder
+         * 
+         */
         public Builder availabilityZones(String... availabilityZones) {
             return availabilityZones(List.of(availabilityZones));
         }
 
         /**
-         * @param securityGroupIds The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+         * @param securityGroupIds List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
          * 
          * @return builder
          * 
@@ -113,7 +147,7 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param securityGroupIds The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+         * @param securityGroupIds List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
          * 
          * @return builder
          * 
@@ -123,7 +157,7 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param securityGroupIds The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+         * @param securityGroupIds List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
          * 
          * @return builder
          * 
@@ -133,7 +167,7 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param subnetIds A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+         * @param subnetIds List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
          * 
          * @return builder
          * 
@@ -144,7 +178,7 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param subnetIds A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+         * @param subnetIds List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
          * 
          * @return builder
          * 
@@ -154,7 +188,7 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param subnetIds A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+         * @param subnetIds List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
          * 
          * @return builder
          * 
@@ -163,11 +197,23 @@ public final class VpcEndpointVpcOptionsArgs extends com.pulumi.resources.Resour
             return subnetIds(List.of(subnetIds));
         }
 
+        /**
+         * @param vpcId ID of the VPC associated with the endpoint.
+         * 
+         * @return builder
+         * 
+         */
         public Builder vpcId(@Nullable Output<String> vpcId) {
             $.vpcId = vpcId;
             return this;
         }
 
+        /**
+         * @param vpcId ID of the VPC associated with the endpoint.
+         * 
+         * @return builder
+         * 
+         */
         public Builder vpcId(String vpcId) {
             return vpcId(Output.of(vpcId));
         }

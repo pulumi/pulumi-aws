@@ -120,7 +120,7 @@ export class NetworkInterfaceSecurityGroupAttachment extends pulumi.CustomResour
     }
 
     /**
-     * The ID of the network interface to attach to.
+     * ID of the network interface to attach to.
      */
     declare public readonly networkInterfaceId: pulumi.Output<string>;
     /**
@@ -128,7 +128,7 @@ export class NetworkInterfaceSecurityGroupAttachment extends pulumi.CustomResour
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The ID of the security group.
+     * ID of the security group.
      */
     declare public readonly securityGroupId: pulumi.Output<string>;
 
@@ -170,7 +170,7 @@ export class NetworkInterfaceSecurityGroupAttachment extends pulumi.CustomResour
  */
 export interface NetworkInterfaceSecurityGroupAttachmentState {
     /**
-     * The ID of the network interface to attach to.
+     * ID of the network interface to attach to.
      */
     networkInterfaceId?: pulumi.Input<string | undefined>;
     /**
@@ -178,7 +178,7 @@ export interface NetworkInterfaceSecurityGroupAttachmentState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the security group.
+     * ID of the security group.
      */
     securityGroupId?: pulumi.Input<string | undefined>;
 }
@@ -188,7 +188,7 @@ export interface NetworkInterfaceSecurityGroupAttachmentState {
  */
 export interface NetworkInterfaceSecurityGroupAttachmentArgs {
     /**
-     * The ID of the network interface to attach to.
+     * ID of the network interface to attach to.
      */
     networkInterfaceId: pulumi.Input<string>;
     /**
@@ -196,7 +196,7 @@ export interface NetworkInterfaceSecurityGroupAttachmentArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the security group.
+     * ID of the security group.
      */
     securityGroupId: pulumi.Input<string>;
 }

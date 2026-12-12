@@ -51,10 +51,10 @@ class NetworkInterfaceArgs:
         :param pulumi.Input[_builtins.str] subnet_id: Subnet ID to create the ENI in.
                
                The following arguments are optional:
-        :param pulumi.Input[Sequence[pulumi.Input['NetworkInterfaceAttachmentArgs']]] attachments: Configuration block to define the attachment of the ENI. See Attachment below for more details!
-        :param pulumi.Input['NetworkInterfaceConnectionTrackingSpecificationArgs'] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        :param pulumi.Input[Sequence[pulumi.Input['NetworkInterfaceAttachmentArgs']]] attachments: Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
+        :param pulumi.Input['NetworkInterfaceConnectionTrackingSpecificationArgs'] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connection_tracking_specification` Block below for more details.
         :param pulumi.Input[_builtins.str] description: Description for the network interface.
-        :param pulumi.Input['NetworkInterfaceEnaSrdSpecificationArgs'] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        :param pulumi.Input['NetworkInterfaceEnaSrdSpecificationArgs'] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `ena_srd_specification` Block below for more details.
         :param pulumi.Input[_builtins.bool] enable_primary_ipv6: Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
         :param pulumi.Input[_builtins.str] interface_type: Type of network interface to create. Set to `efa` for Elastic Fabric Adapter. Changing `interface_type` will cause the resource to be destroyed and re-created.
         :param pulumi.Input[_builtins.int] ipv4_prefix_count: Number of IPv4 prefixes that AWS automatically assigns to the network interface.
@@ -65,6 +65,7 @@ class NetworkInterfaceArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: One or more specific IPv6 addresses from the IPv6 CIDR block range of your subnet. Addresses are assigned without regard to order. You can't use this option if you're specifying `ipv6_address_count`.
         :param pulumi.Input[_builtins.int] ipv6_prefix_count: Number of IPv6 prefixes that AWS automatically assigns to the network interface.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_prefixes: One or more IPv6 prefixes assigned to the network interface.
+        :param pulumi.Input[_builtins.str] private_ip: Primary private IP address of the network interface within the subnet.
         :param pulumi.Input[_builtins.bool] private_ip_list_enabled: Whether `private_ip_list` is allowed and controls the IPs to assign to the ENI and `private_ips` and `private_ips_count` become read-only. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_lists: List of private IPs to assign to the ENI in sequential order. Requires setting `private_ip_list_enabled` to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: List of private IPs to assign to the ENI without regard to order.
@@ -140,7 +141,7 @@ class NetworkInterfaceArgs:
     @pulumi.getter
     def attachments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NetworkInterfaceAttachmentArgs']]]]:
         """
-        Configuration block to define the attachment of the ENI. See Attachment below for more details!
+        Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
         """
         return pulumi.get(self, "attachments")
 
@@ -152,7 +153,7 @@ class NetworkInterfaceArgs:
     @pulumi.getter(name="connectionTrackingSpecification")
     def connection_tracking_specification(self) -> pulumi.Input[Optional['NetworkInterfaceConnectionTrackingSpecificationArgs']]:
         """
-        Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connection_tracking_specification` Block below for more details.
         """
         return pulumi.get(self, "connection_tracking_specification")
 
@@ -176,7 +177,7 @@ class NetworkInterfaceArgs:
     @pulumi.getter(name="enaSrdSpecification")
     def ena_srd_specification(self) -> pulumi.Input[Optional['NetworkInterfaceEnaSrdSpecificationArgs']]:
         """
-        Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `ena_srd_specification` Block below for more details.
         """
         return pulumi.get(self, "ena_srd_specification")
 
@@ -307,6 +308,9 @@ class NetworkInterfaceArgs:
     @_builtins.property
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Primary private IP address of the network interface within the subnet.
+        """
         return pulumi.get(self, "private_ip")
 
     @private_ip.setter
@@ -447,10 +451,10 @@ class _NetworkInterfaceState:
         Input properties used for looking up and filtering NetworkInterface resources.
 
         :param pulumi.Input[_builtins.str] arn: ARN of the network interface.
-        :param pulumi.Input[Sequence[pulumi.Input['NetworkInterfaceAttachmentArgs']]] attachments: Configuration block to define the attachment of the ENI. See Attachment below for more details!
-        :param pulumi.Input['NetworkInterfaceConnectionTrackingSpecificationArgs'] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        :param pulumi.Input[Sequence[pulumi.Input['NetworkInterfaceAttachmentArgs']]] attachments: Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
+        :param pulumi.Input['NetworkInterfaceConnectionTrackingSpecificationArgs'] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connection_tracking_specification` Block below for more details.
         :param pulumi.Input[_builtins.str] description: Description for the network interface.
-        :param pulumi.Input['NetworkInterfaceEnaSrdSpecificationArgs'] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        :param pulumi.Input['NetworkInterfaceEnaSrdSpecificationArgs'] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `ena_srd_specification` Block below for more details.
         :param pulumi.Input[_builtins.bool] enable_primary_ipv6: Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
         :param pulumi.Input[_builtins.str] interface_type: Type of network interface to create. Set to `efa` for Elastic Fabric Adapter. Changing `interface_type` will cause the resource to be destroyed and re-created.
         :param pulumi.Input[_builtins.int] ipv4_prefix_count: Number of IPv4 prefixes that AWS automatically assigns to the network interface.
@@ -462,8 +466,10 @@ class _NetworkInterfaceState:
         :param pulumi.Input[_builtins.int] ipv6_prefix_count: Number of IPv6 prefixes that AWS automatically assigns to the network interface.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_prefixes: One or more IPv6 prefixes assigned to the network interface.
         :param pulumi.Input[_builtins.str] mac_address: MAC address of the network interface.
+        :param pulumi.Input[_builtins.str] outpost_arn: ARN of the Outpost.
         :param pulumi.Input[_builtins.str] owner_id: AWS account ID of the owner of the network interface.
         :param pulumi.Input[_builtins.str] private_dns_name: Private DNS name of the network interface (IPv4).
+        :param pulumi.Input[_builtins.str] private_ip: Primary private IP address of the network interface within the subnet.
         :param pulumi.Input[_builtins.bool] private_ip_list_enabled: Whether `private_ip_list` is allowed and controls the IPs to assign to the ENI and `private_ips` and `private_ips_count` become read-only. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_lists: List of private IPs to assign to the ENI in sequential order. Requires setting `private_ip_list_enabled` to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: List of private IPs to assign to the ENI without regard to order.
@@ -554,7 +560,7 @@ class _NetworkInterfaceState:
     @pulumi.getter
     def attachments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NetworkInterfaceAttachmentArgs']]]]:
         """
-        Configuration block to define the attachment of the ENI. See Attachment below for more details!
+        Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
         """
         return pulumi.get(self, "attachments")
 
@@ -566,7 +572,7 @@ class _NetworkInterfaceState:
     @pulumi.getter(name="connectionTrackingSpecification")
     def connection_tracking_specification(self) -> pulumi.Input[Optional['NetworkInterfaceConnectionTrackingSpecificationArgs']]:
         """
-        Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connection_tracking_specification` Block below for more details.
         """
         return pulumi.get(self, "connection_tracking_specification")
 
@@ -590,7 +596,7 @@ class _NetworkInterfaceState:
     @pulumi.getter(name="enaSrdSpecification")
     def ena_srd_specification(self) -> pulumi.Input[Optional['NetworkInterfaceEnaSrdSpecificationArgs']]:
         """
-        Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `ena_srd_specification` Block below for more details.
         """
         return pulumi.get(self, "ena_srd_specification")
 
@@ -733,6 +739,9 @@ class _NetworkInterfaceState:
     @_builtins.property
     @pulumi.getter(name="outpostArn")
     def outpost_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ARN of the Outpost.
+        """
         return pulumi.get(self, "outpost_arn")
 
     @outpost_arn.setter
@@ -766,6 +775,9 @@ class _NetworkInterfaceState:
     @_builtins.property
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Primary private IP address of the network interface within the subnet.
+        """
         return pulumi.get(self, "private_ip")
 
     @private_ip.setter
@@ -984,10 +996,10 @@ class NetworkInterface(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkInterfaceAttachmentArgs', 'NetworkInterfaceAttachmentArgsDict', 'outputs.NetworkInterfaceAttachment']]]] attachments: Configuration block to define the attachment of the ENI. See Attachment below for more details!
-        :param pulumi.Input[Union['NetworkInterfaceConnectionTrackingSpecificationArgs', 'NetworkInterfaceConnectionTrackingSpecificationArgsDict', 'outputs.NetworkInterfaceConnectionTrackingSpecification']] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkInterfaceAttachmentArgs', 'NetworkInterfaceAttachmentArgsDict', 'outputs.NetworkInterfaceAttachment']]]] attachments: Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
+        :param pulumi.Input[Union['NetworkInterfaceConnectionTrackingSpecificationArgs', 'NetworkInterfaceConnectionTrackingSpecificationArgsDict', 'outputs.NetworkInterfaceConnectionTrackingSpecification']] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connection_tracking_specification` Block below for more details.
         :param pulumi.Input[_builtins.str] description: Description for the network interface.
-        :param pulumi.Input[Union['NetworkInterfaceEnaSrdSpecificationArgs', 'NetworkInterfaceEnaSrdSpecificationArgsDict', 'outputs.NetworkInterfaceEnaSrdSpecification']] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        :param pulumi.Input[Union['NetworkInterfaceEnaSrdSpecificationArgs', 'NetworkInterfaceEnaSrdSpecificationArgsDict', 'outputs.NetworkInterfaceEnaSrdSpecification']] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `ena_srd_specification` Block below for more details.
         :param pulumi.Input[_builtins.bool] enable_primary_ipv6: Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
         :param pulumi.Input[_builtins.str] interface_type: Type of network interface to create. Set to `efa` for Elastic Fabric Adapter. Changing `interface_type` will cause the resource to be destroyed and re-created.
         :param pulumi.Input[_builtins.int] ipv4_prefix_count: Number of IPv4 prefixes that AWS automatically assigns to the network interface.
@@ -998,6 +1010,7 @@ class NetworkInterface(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: One or more specific IPv6 addresses from the IPv6 CIDR block range of your subnet. Addresses are assigned without regard to order. You can't use this option if you're specifying `ipv6_address_count`.
         :param pulumi.Input[_builtins.int] ipv6_prefix_count: Number of IPv6 prefixes that AWS automatically assigns to the network interface.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_prefixes: One or more IPv6 prefixes assigned to the network interface.
+        :param pulumi.Input[_builtins.str] private_ip: Primary private IP address of the network interface within the subnet.
         :param pulumi.Input[_builtins.bool] private_ip_list_enabled: Whether `private_ip_list` is allowed and controls the IPs to assign to the ENI and `private_ips` and `private_ips_count` become read-only. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_lists: List of private IPs to assign to the ENI in sequential order. Requires setting `private_ip_list_enabled` to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: List of private IPs to assign to the ENI without regard to order.
@@ -1200,10 +1213,10 @@ class NetworkInterface(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN of the network interface.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkInterfaceAttachmentArgs', 'NetworkInterfaceAttachmentArgsDict', 'outputs.NetworkInterfaceAttachment']]]] attachments: Configuration block to define the attachment of the ENI. See Attachment below for more details!
-        :param pulumi.Input[Union['NetworkInterfaceConnectionTrackingSpecificationArgs', 'NetworkInterfaceConnectionTrackingSpecificationArgsDict', 'outputs.NetworkInterfaceConnectionTrackingSpecification']] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkInterfaceAttachmentArgs', 'NetworkInterfaceAttachmentArgsDict', 'outputs.NetworkInterfaceAttachment']]]] attachments: Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
+        :param pulumi.Input[Union['NetworkInterfaceConnectionTrackingSpecificationArgs', 'NetworkInterfaceConnectionTrackingSpecificationArgsDict', 'outputs.NetworkInterfaceConnectionTrackingSpecification']] connection_tracking_specification: Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connection_tracking_specification` Block below for more details.
         :param pulumi.Input[_builtins.str] description: Description for the network interface.
-        :param pulumi.Input[Union['NetworkInterfaceEnaSrdSpecificationArgs', 'NetworkInterfaceEnaSrdSpecificationArgsDict', 'outputs.NetworkInterfaceEnaSrdSpecification']] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        :param pulumi.Input[Union['NetworkInterfaceEnaSrdSpecificationArgs', 'NetworkInterfaceEnaSrdSpecificationArgsDict', 'outputs.NetworkInterfaceEnaSrdSpecification']] ena_srd_specification: Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `ena_srd_specification` Block below for more details.
         :param pulumi.Input[_builtins.bool] enable_primary_ipv6: Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
         :param pulumi.Input[_builtins.str] interface_type: Type of network interface to create. Set to `efa` for Elastic Fabric Adapter. Changing `interface_type` will cause the resource to be destroyed and re-created.
         :param pulumi.Input[_builtins.int] ipv4_prefix_count: Number of IPv4 prefixes that AWS automatically assigns to the network interface.
@@ -1215,8 +1228,10 @@ class NetworkInterface(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] ipv6_prefix_count: Number of IPv6 prefixes that AWS automatically assigns to the network interface.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_prefixes: One or more IPv6 prefixes assigned to the network interface.
         :param pulumi.Input[_builtins.str] mac_address: MAC address of the network interface.
+        :param pulumi.Input[_builtins.str] outpost_arn: ARN of the Outpost.
         :param pulumi.Input[_builtins.str] owner_id: AWS account ID of the owner of the network interface.
         :param pulumi.Input[_builtins.str] private_dns_name: Private DNS name of the network interface (IPv4).
+        :param pulumi.Input[_builtins.str] private_ip: Primary private IP address of the network interface within the subnet.
         :param pulumi.Input[_builtins.bool] private_ip_list_enabled: Whether `private_ip_list` is allowed and controls the IPs to assign to the ENI and `private_ips` and `private_ips_count` become read-only. Default is `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_lists: List of private IPs to assign to the ENI in sequential order. Requires setting `private_ip_list_enabled` to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ips: List of private IPs to assign to the ENI without regard to order.
@@ -1344,7 +1359,7 @@ class NetworkInterface(pulumi.CustomResource):
     @pulumi.getter
     def attachments(self) -> pulumi.Output[Sequence['outputs.NetworkInterfaceAttachment']]:
         """
-        Configuration block to define the attachment of the ENI. See Attachment below for more details!
+        Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
         """
         return pulumi.get(self, "attachments")
 
@@ -1352,7 +1367,7 @@ class NetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="connectionTrackingSpecification")
     def connection_tracking_specification(self) -> pulumi.Output['outputs.NetworkInterfaceConnectionTrackingSpecification']:
         """
-        Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connection_tracking_specification` Block below for more details.
         """
         return pulumi.get(self, "connection_tracking_specification")
 
@@ -1368,7 +1383,7 @@ class NetworkInterface(pulumi.CustomResource):
     @pulumi.getter(name="enaSrdSpecification")
     def ena_srd_specification(self) -> pulumi.Output[Optional['outputs.NetworkInterfaceEnaSrdSpecification']]:
         """
-        Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `ena_srd_specification` Block below for more details.
         """
         return pulumi.get(self, "ena_srd_specification")
 
@@ -1463,6 +1478,9 @@ class NetworkInterface(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="outpostArn")
     def outpost_arn(self) -> pulumi.Output[_builtins.str]:
+        """
+        ARN of the Outpost.
+        """
         return pulumi.get(self, "outpost_arn")
 
     @_builtins.property
@@ -1484,6 +1502,9 @@ class NetworkInterface(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Output[_builtins.str]:
+        """
+        Primary private IP address of the network interface within the subnet.
+        """
         return pulumi.get(self, "private_ip")
 
     @_builtins.property

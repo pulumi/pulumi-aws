@@ -18,6 +18,9 @@ namespace Pulumi.Aws.Organizations.Inputs
         [Input("status")]
         public Input<string>? Status { get; set; }
 
+        /// <summary>
+        /// Type of the policy.
+        /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 

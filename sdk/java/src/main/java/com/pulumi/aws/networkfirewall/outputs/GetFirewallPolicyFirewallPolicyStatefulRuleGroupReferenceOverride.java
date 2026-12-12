@@ -10,9 +10,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride {
+    /**
+     * @return Action that changes the rule group from `DROP` to `ALERT`.
+     * 
+     */
     private String action;
 
     private GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride() {}
+    /**
+     * @return Action that changes the rule group from `DROP` to `ALERT`.
+     * 
+     */
     public String action() {
         return this.action;
     }

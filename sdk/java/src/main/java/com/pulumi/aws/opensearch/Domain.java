@@ -755,18 +755,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return this.endpointV2;
     }
     /**
-     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-     * See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-     * Defaults to the lastest version of OpenSearch.
+     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-     * See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-     * Defaults to the lastest version of OpenSearch.
+     * @return Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
      * 
      */
     public Output<String> engineVersion() {
@@ -787,14 +783,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.identityCenterOptions);
     }
     /**
-     * The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+     * IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
      * 
      */
     @Export(name="ipAddressType", refs={String.class}, tree="[0]")
     private Output<String> ipAddressType;
 
     /**
-     * @return The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+     * @return IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
      * 
      */
     public Output<String> ipAddressType() {

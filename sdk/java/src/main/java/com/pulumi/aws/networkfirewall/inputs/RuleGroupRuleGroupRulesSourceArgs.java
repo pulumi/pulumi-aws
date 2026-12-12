@@ -20,14 +20,14 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
     public static final RuleGroupRuleGroupRulesSourceArgs Empty = new RuleGroupRuleGroupRulesSourceArgs();
 
     /**
-     * A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+     * Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
      * 
      */
     @Import(name="rulesSourceList")
     private @Nullable Output<RuleGroupRuleGroupRulesSourceRulesSourceListArgs> rulesSourceList;
 
     /**
-     * @return A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+     * @return Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
      * 
      */
     public Optional<Output<RuleGroupRuleGroupRulesSourceRulesSourceListArgs>> rulesSourceList() {
@@ -50,14 +50,14 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
     }
 
     /**
-     * Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+     * Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
      * 
      */
     @Import(name="statefulRules")
     private @Nullable Output<List<RuleGroupRuleGroupRulesSourceStatefulRuleArgs>> statefulRules;
 
     /**
-     * @return Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+     * @return Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
      * 
      */
     public Optional<Output<List<RuleGroupRuleGroupRulesSourceStatefulRuleArgs>>> statefulRules() {
@@ -65,14 +65,14 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
     }
 
     /**
-     * A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+     * Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
      * 
      */
     @Import(name="statelessRulesAndCustomActions")
     private @Nullable Output<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs> statelessRulesAndCustomActions;
 
     /**
-     * @return A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+     * @return Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
      * 
      */
     public Optional<Output<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs>> statelessRulesAndCustomActions() {
@@ -107,7 +107,7 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param rulesSourceList A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+         * @param rulesSourceList Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param rulesSourceList A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+         * @param rulesSourceList Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+         * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+         * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+         * @param statefulRules Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param statelessRulesAndCustomActions A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+         * @param statelessRulesAndCustomActions Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class RuleGroupRuleGroupRulesSourceArgs extends com.pulumi.resource
         }
 
         /**
-         * @param statelessRulesAndCustomActions A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+         * @param statelessRulesAndCustomActions Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
          * 
          * @return builder
          * 

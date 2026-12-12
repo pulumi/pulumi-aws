@@ -316,14 +316,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/natGateway:NatGateway")
 public class NatGateway extends com.pulumi.resources.CustomResource {
     /**
-     * The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+     * Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
      * 
      */
     @Export(name="allocationId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> allocationId;
 
     /**
-     * @return The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+     * @return Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
      * 
      */
     public Output<Optional<String>> allocationId() {
@@ -344,42 +344,42 @@ public class NatGateway extends com.pulumi.resources.CustomResource {
         return this.associationId;
     }
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+     * (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
      * 
      */
     @Export(name="autoProvisionZones", refs={String.class}, tree="[0]")
     private Output<String> autoProvisionZones;
 
     /**
-     * @return (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+     * @return (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
      * 
      */
     public Output<String> autoProvisionZones() {
         return this.autoProvisionZones;
     }
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+     * (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
      * 
      */
     @Export(name="autoScalingIps", refs={String.class}, tree="[0]")
     private Output<String> autoScalingIps;
 
     /**
-     * @return (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+     * @return (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
      * 
      */
     public Output<String> autoScalingIps() {
         return this.autoScalingIps;
     }
     /**
-     * Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+     * Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
      * 
      */
     @Export(name="availabilityMode", refs={String.class}, tree="[0]")
     private Output<String> availabilityMode;
 
     /**
-     * @return Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+     * @return Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
      * 
      */
     public Output<String> availabilityMode() {
@@ -428,14 +428,14 @@ public class NatGateway extends com.pulumi.resources.CustomResource {
         return this.networkInterfaceId;
     }
     /**
-     * The private IPv4 address to assign to the NAT Gateway. If you don&#39;t provide an address, a private IPv4 address will be automatically assigned.
+     * Private IPv4 address to assign to the NAT Gateway. If you don&#39;t provide an address, a private IPv4 address will be automatically assigned.
      * 
      */
     @Export(name="privateIp", refs={String.class}, tree="[0]")
     private Output<String> privateIp;
 
     /**
-     * @return The private IPv4 address to assign to the NAT Gateway. If you don&#39;t provide an address, a private IPv4 address will be automatically assigned.
+     * @return Private IPv4 address to assign to the NAT Gateway. If you don&#39;t provide an address, a private IPv4 address will be automatically assigned.
      * 
      */
     public Output<String> privateIp() {
@@ -483,9 +483,17 @@ public class NatGateway extends com.pulumi.resources.CustomResource {
     public Output<List<NatGatewayRegionalNatGatewayAddress>> regionalNatGatewayAddresses() {
         return this.regionalNatGatewayAddresses;
     }
+    /**
+     * (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+     * 
+     */
     @Export(name="regionalNatGatewayAutoMode", refs={String.class}, tree="[0]")
     private Output<String> regionalNatGatewayAutoMode;
 
+    /**
+     * @return (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+     * 
+     */
     public Output<String> regionalNatGatewayAutoMode() {
         return this.regionalNatGatewayAutoMode;
     }
@@ -504,84 +512,84 @@ public class NatGateway extends com.pulumi.resources.CustomResource {
         return this.routeTableId;
     }
     /**
-     * A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+     * List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
      * 
      */
     @Export(name="secondaryAllocationIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> secondaryAllocationIds;
 
     /**
-     * @return A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+     * @return List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
      * 
      */
     public Output<List<String>> secondaryAllocationIds() {
         return this.secondaryAllocationIds;
     }
     /**
-     * The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+     * Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
      * 
      */
     @Export(name="secondaryPrivateIpAddressCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> secondaryPrivateIpAddressCount;
 
     /**
-     * @return The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+     * @return Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
      * 
      */
     public Output<Integer> secondaryPrivateIpAddressCount() {
         return this.secondaryPrivateIpAddressCount;
     }
     /**
-     * A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+     * List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
      * 
      */
     @Export(name="secondaryPrivateIpAddresses", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> secondaryPrivateIpAddresses;
 
     /**
-     * @return A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+     * @return List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
      * 
      */
     public Output<List<String>> secondaryPrivateIpAddresses() {
         return this.secondaryPrivateIpAddresses;
     }
     /**
-     * The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+     * Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
      * 
      */
     @Export(name="subnetId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> subnetId;
 
     /**
-     * @return The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+     * @return Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
      * 
      */
     public Output<Optional<String>> subnetId() {
         return Codegen.optional(this.subnetId);
     }
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

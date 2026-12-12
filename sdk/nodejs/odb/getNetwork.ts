@@ -91,16 +91,13 @@ export interface GetNetworkResult {
      * List of EC2 placement group IDs associated with the ODB network.
      */
     readonly ec2PlacementGroupIds: string[];
-    /**
-     * Unique identifier of the odb network resource.
-     */
     readonly id: string;
     /**
-     * Managed services configuration for the ODB network.
+     * Managed services configuration for the ODB network. See `managedServices` Block below.
      */
     readonly managedServices: outputs.odb.GetNetworkManagedService[];
     /**
-     * DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+     * DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `ociDnsForwardingConfigs` Block below.
      */
     readonly ociDnsForwardingConfigs: outputs.odb.GetNetworkOciDnsForwardingConfig[];
     /**
@@ -131,9 +128,12 @@ export interface GetNetworkResult {
      * Amount of progress made on the current operation on the ODB network, expressed as a percentage.
      */
     readonly percentProgress: number;
+    /**
+     * Region enabled for cross-region S3 restore.
+     */
     readonly region: string;
     /**
-     * Status of the network resource.
+     * Status of the Zero-ETL access.
      */
     readonly status: string;
     /**

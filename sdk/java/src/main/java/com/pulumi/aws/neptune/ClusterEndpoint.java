@@ -80,56 +80,56 @@ public class ClusterEndpoint extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * The identifier of the endpoint.
+     * Identifier of the endpoint.
      * 
      */
     @Export(name="clusterEndpointIdentifier", refs={String.class}, tree="[0]")
     private Output<String> clusterEndpointIdentifier;
 
     /**
-     * @return The identifier of the endpoint.
+     * @return Identifier of the endpoint.
      * 
      */
     public Output<String> clusterEndpointIdentifier() {
         return this.clusterEndpointIdentifier;
     }
     /**
-     * The DB cluster identifier of the DB cluster associated with the endpoint.
+     * DB cluster identifier of the DB cluster associated with the endpoint.
      * 
      */
     @Export(name="clusterIdentifier", refs={String.class}, tree="[0]")
     private Output<String> clusterIdentifier;
 
     /**
-     * @return The DB cluster identifier of the DB cluster associated with the endpoint.
+     * @return DB cluster identifier of the DB cluster associated with the endpoint.
      * 
      */
     public Output<String> clusterIdentifier() {
         return this.clusterIdentifier;
     }
     /**
-     * The DNS address of the endpoint.
+     * DNS address of the endpoint.
      * 
      */
     @Export(name="endpoint", refs={String.class}, tree="[0]")
     private Output<String> endpoint;
 
     /**
-     * @return The DNS address of the endpoint.
+     * @return DNS address of the endpoint.
      * 
      */
     public Output<String> endpoint() {
         return this.endpoint;
     }
     /**
-     * The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      * 
      */
     @Export(name="endpointType", refs={String.class}, tree="[0]")
     private Output<String> endpointType;
 
     /**
-     * @return The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * @return Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      * 
      */
     public Output<String> endpointType() {
@@ -178,28 +178,28 @@ public class ClusterEndpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.staticMembers);
     }
     /**
-     * A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

@@ -4514,7 +4514,7 @@ class InstanceCreditSpecification(dict):
     def __init__(__self__, *,
                  cpu_credits: Optional[_builtins.str] = None):
         """
-        :param _builtins.str cpu_credits: Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+        :param _builtins.str cpu_credits: Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
         """
         if cpu_credits is not None:
             pulumi.set(__self__, "cpu_credits", cpu_credits)
@@ -4523,7 +4523,7 @@ class InstanceCreditSpecification(dict):
     @pulumi.getter(name="cpuCredits")
     def cpu_credits(self) -> Optional[_builtins.str]:
         """
-        Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+        Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
         """
         return pulumi.get(self, "cpu_credits")
 
@@ -6453,7 +6453,7 @@ class LaunchTemplateCreditSpecification(dict):
         """
         :param _builtins.str cpu_credits: The credit option for CPU usage.
                Can be `standard` or `unlimited`.
-               T3 instances are launched as `unlimited` by default.
+               T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
                T2 instances are launched as `standard` by default.
         """
         if cpu_credits is not None:
@@ -6465,7 +6465,7 @@ class LaunchTemplateCreditSpecification(dict):
         """
         The credit option for CPU usage.
         Can be `standard` or `unlimited`.
-        T3 instances are launched as `unlimited` by default.
+        T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
         T2 instances are launched as `standard` by default.
         """
         return pulumi.get(self, "cpu_credits")
@@ -8718,7 +8718,7 @@ class NatGatewayRegionalNatGatewayAddress(dict):
                  public_ip: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str allocation_id: The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        :param _builtins.str allocation_id: Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
         :param _builtins.str association_id: Association ID of the Elastic IP address.
         :param _builtins.str availability_zone: Availability Zone where this specific NAT gateway configuration is active.
         :param _builtins.str availability_zone_id: Availability Zone ID where this specific NAT gateway configuration is active
@@ -8745,7 +8745,7 @@ class NatGatewayRegionalNatGatewayAddress(dict):
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> Optional[_builtins.str]:
         """
-        The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -8840,19 +8840,17 @@ class NetworkAclEgress(dict):
                  icmp_type: Optional[_builtins.int] = None,
                  ipv6_cidr_block: Optional[_builtins.str] = None):
         """
-        :param _builtins.str action: The action to take.
-        :param _builtins.int from_port: The from port to match.
-        :param _builtins.str protocol: The protocol to match. If using the -1 'all'
-               protocol, you must specify a from and to port of 0.
-        :param _builtins.int rule_no: The rule number. Used for ordering.
-        :param _builtins.int to_port: The to port to match.
-        :param _builtins.str cidr_block: The CIDR block to match. This must be a
-               valid network mask.
-        :param _builtins.int icmp_code: The ICMP type code to be used. Default 0.
+        :param _builtins.str action: Action to take.
+        :param _builtins.int from_port: From port to match.
+        :param _builtins.str protocol: Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+        :param _builtins.int rule_no: Rule number. Used for ordering.
+        :param _builtins.int to_port: To port to match.
                
                > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-        :param _builtins.int icmp_type: The ICMP type to be used. Default 0.
-        :param _builtins.str ipv6_cidr_block: The IPv6 CIDR block.
+        :param _builtins.str cidr_block: CIDR block to match. This must be a valid network mask.
+        :param _builtins.int icmp_code: ICMP type code to be used. Default 0.
+        :param _builtins.int icmp_type: ICMP type to be used. Default 0.
+        :param _builtins.str ipv6_cidr_block: IPv6 CIDR block.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "from_port", from_port)
@@ -8872,7 +8870,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter
     def action(self) -> _builtins.str:
         """
-        The action to take.
+        Action to take.
         """
         return pulumi.get(self, "action")
 
@@ -8880,7 +8878,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter(name="fromPort")
     def from_port(self) -> _builtins.int:
         """
-        The from port to match.
+        From port to match.
         """
         return pulumi.get(self, "from_port")
 
@@ -8888,8 +8886,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol to match. If using the -1 'all'
-        protocol, you must specify a from and to port of 0.
+        Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
         """
         return pulumi.get(self, "protocol")
 
@@ -8897,7 +8894,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter(name="ruleNo")
     def rule_no(self) -> _builtins.int:
         """
-        The rule number. Used for ordering.
+        Rule number. Used for ordering.
         """
         return pulumi.get(self, "rule_no")
 
@@ -8905,7 +8902,9 @@ class NetworkAclEgress(dict):
     @pulumi.getter(name="toPort")
     def to_port(self) -> _builtins.int:
         """
-        The to port to match.
+        To port to match.
+
+        > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
         """
         return pulumi.get(self, "to_port")
 
@@ -8913,8 +8912,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> Optional[_builtins.str]:
         """
-        The CIDR block to match. This must be a
-        valid network mask.
+        CIDR block to match. This must be a valid network mask.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -8922,9 +8920,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter(name="icmpCode")
     def icmp_code(self) -> Optional[_builtins.int]:
         """
-        The ICMP type code to be used. Default 0.
-
-        > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+        ICMP type code to be used. Default 0.
         """
         return pulumi.get(self, "icmp_code")
 
@@ -8932,7 +8928,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter(name="icmpType")
     def icmp_type(self) -> Optional[_builtins.int]:
         """
-        The ICMP type to be used. Default 0.
+        ICMP type to be used. Default 0.
         """
         return pulumi.get(self, "icmp_type")
 
@@ -8940,7 +8936,7 @@ class NetworkAclEgress(dict):
     @pulumi.getter(name="ipv6CidrBlock")
     def ipv6_cidr_block(self) -> Optional[_builtins.str]:
         """
-        The IPv6 CIDR block.
+        IPv6 CIDR block.
         """
         return pulumi.get(self, "ipv6_cidr_block")
 
@@ -8987,19 +8983,17 @@ class NetworkAclIngress(dict):
                  icmp_type: Optional[_builtins.int] = None,
                  ipv6_cidr_block: Optional[_builtins.str] = None):
         """
-        :param _builtins.str action: The action to take.
-        :param _builtins.int from_port: The from port to match.
-        :param _builtins.str protocol: The protocol to match. If using the -1 'all'
-               protocol, you must specify a from and to port of 0.
-        :param _builtins.int rule_no: The rule number. Used for ordering.
-        :param _builtins.int to_port: The to port to match.
-        :param _builtins.str cidr_block: The CIDR block to match. This must be a
-               valid network mask.
-        :param _builtins.int icmp_code: The ICMP type code to be used. Default 0.
+        :param _builtins.str action: Action to take.
+        :param _builtins.int from_port: From port to match.
+        :param _builtins.str protocol: Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+        :param _builtins.int rule_no: Rule number. Used for ordering.
+        :param _builtins.int to_port: To port to match.
                
                > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-        :param _builtins.int icmp_type: The ICMP type to be used. Default 0.
-        :param _builtins.str ipv6_cidr_block: The IPv6 CIDR block.
+        :param _builtins.str cidr_block: CIDR block to match. This must be a valid network mask.
+        :param _builtins.int icmp_code: ICMP type code to be used. Default 0.
+        :param _builtins.int icmp_type: ICMP type to be used. Default 0.
+        :param _builtins.str ipv6_cidr_block: IPv6 CIDR block.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "from_port", from_port)
@@ -9019,7 +9013,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter
     def action(self) -> _builtins.str:
         """
-        The action to take.
+        Action to take.
         """
         return pulumi.get(self, "action")
 
@@ -9027,7 +9021,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter(name="fromPort")
     def from_port(self) -> _builtins.int:
         """
-        The from port to match.
+        From port to match.
         """
         return pulumi.get(self, "from_port")
 
@@ -9035,8 +9029,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol to match. If using the -1 'all'
-        protocol, you must specify a from and to port of 0.
+        Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
         """
         return pulumi.get(self, "protocol")
 
@@ -9044,7 +9037,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter(name="ruleNo")
     def rule_no(self) -> _builtins.int:
         """
-        The rule number. Used for ordering.
+        Rule number. Used for ordering.
         """
         return pulumi.get(self, "rule_no")
 
@@ -9052,7 +9045,9 @@ class NetworkAclIngress(dict):
     @pulumi.getter(name="toPort")
     def to_port(self) -> _builtins.int:
         """
-        The to port to match.
+        To port to match.
+
+        > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
         """
         return pulumi.get(self, "to_port")
 
@@ -9060,8 +9055,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> Optional[_builtins.str]:
         """
-        The CIDR block to match. This must be a
-        valid network mask.
+        CIDR block to match. This must be a valid network mask.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -9069,9 +9063,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter(name="icmpCode")
     def icmp_code(self) -> Optional[_builtins.int]:
         """
-        The ICMP type code to be used. Default 0.
-
-        > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+        ICMP type code to be used. Default 0.
         """
         return pulumi.get(self, "icmp_code")
 
@@ -9079,7 +9071,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter(name="icmpType")
     def icmp_type(self) -> Optional[_builtins.int]:
         """
-        The ICMP type to be used. Default 0.
+        ICMP type to be used. Default 0.
         """
         return pulumi.get(self, "icmp_type")
 
@@ -9087,7 +9079,7 @@ class NetworkAclIngress(dict):
     @pulumi.getter(name="ipv6CidrBlock")
     def ipv6_cidr_block(self) -> Optional[_builtins.str]:
         """
-        The IPv6 CIDR block.
+        IPv6 CIDR block.
         """
         return pulumi.get(self, "ipv6_cidr_block")
 
@@ -15080,6 +15072,7 @@ class NetworkInterfaceAttachment(dict):
         """
         :param _builtins.int device_index: Integer to define the devices index.
         :param _builtins.str instance: ID of the instance to attach to.
+        :param _builtins.str attachment_id: ID of the network interface attachment.
         :param _builtins.int network_card_index: Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
         """
         pulumi.set(__self__, "device_index", device_index)
@@ -15108,6 +15101,9 @@ class NetworkInterfaceAttachment(dict):
     @_builtins.property
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> Optional[_builtins.str]:
+        """
+        ID of the network interface attachment.
+        """
         return pulumi.get(self, "attachment_id")
 
     @_builtins.property
@@ -15208,8 +15204,8 @@ class NetworkInterfaceEnaSrdSpecification(dict):
                  ena_srd_enabled: Optional[_builtins.bool] = None,
                  ena_srd_udp_specification: Optional['outputs.NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification'] = None):
         """
-        :param _builtins.bool ena_srd_enabled: Indicates whether ENA Express is enabled for the network interface.
-        :param 'NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs' ena_srd_udp_specification: Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+        :param _builtins.bool ena_srd_enabled: Whether ENA Express is enabled for the network interface.
+        :param 'NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs' ena_srd_udp_specification: Configures ENA Express for UDP network traffic. See `ena_srd_udp_specification` Block below for more details.
         """
         if ena_srd_enabled is not None:
             pulumi.set(__self__, "ena_srd_enabled", ena_srd_enabled)
@@ -15220,7 +15216,7 @@ class NetworkInterfaceEnaSrdSpecification(dict):
     @pulumi.getter(name="enaSrdEnabled")
     def ena_srd_enabled(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether ENA Express is enabled for the network interface.
+        Whether ENA Express is enabled for the network interface.
         """
         return pulumi.get(self, "ena_srd_enabled")
 
@@ -15228,7 +15224,7 @@ class NetworkInterfaceEnaSrdSpecification(dict):
     @pulumi.getter(name="enaSrdUdpSpecification")
     def ena_srd_udp_specification(self) -> Optional['outputs.NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification']:
         """
-        Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+        Configures ENA Express for UDP network traffic. See `ena_srd_udp_specification` Block below for more details.
         """
         return pulumi.get(self, "ena_srd_udp_specification")
 
@@ -15255,7 +15251,7 @@ class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification(dict):
     def __init__(__self__, *,
                  ena_srd_udp_enabled: Optional[_builtins.bool] = None):
         """
-        :param _builtins.bool ena_srd_udp_enabled: Indicates whether UDP traffic uses ENA Express. Requires `ena_srd_enabled` to be `true`.
+        :param _builtins.bool ena_srd_udp_enabled: Whether UDP traffic uses ENA Express. Requires `ena_srd_enabled` to be `true`.
         """
         if ena_srd_udp_enabled is not None:
             pulumi.set(__self__, "ena_srd_udp_enabled", ena_srd_udp_enabled)
@@ -15264,7 +15260,7 @@ class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification(dict):
     @pulumi.getter(name="enaSrdUdpEnabled")
     def ena_srd_udp_enabled(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether UDP traffic uses ENA Express. Requires `ena_srd_enabled` to be `true`.
+        Whether UDP traffic uses ENA Express. Requires `ena_srd_enabled` to be `true`.
         """
         return pulumi.get(self, "ena_srd_udp_enabled")
 
@@ -17836,7 +17832,7 @@ class SpotInstanceRequestCreditSpecification(dict):
     def __init__(__self__, *,
                  cpu_credits: Optional[_builtins.str] = None):
         """
-        :param _builtins.str cpu_credits: Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+        :param _builtins.str cpu_credits: Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
         """
         if cpu_credits is not None:
             pulumi.set(__self__, "cpu_credits", cpu_credits)
@@ -17845,7 +17841,7 @@ class SpotInstanceRequestCreditSpecification(dict):
     @pulumi.getter(name="cpuCredits")
     def cpu_credits(self) -> Optional[_builtins.str]:
         """
-        Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+        Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
         """
         return pulumi.get(self, "cpu_credits")
 
@@ -23877,10 +23873,8 @@ class GetNatGatewayFilterResult(dict):
                  name: _builtins.str,
                  values: Sequence[_builtins.str]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
-               [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
-               An Nat Gateway will be selected if any one of the given values matches.
+        :param _builtins.str name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -23889,8 +23883,7 @@ class GetNatGatewayFilterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the field to filter by, as defined by
-        [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+        Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
         """
         return pulumi.get(self, "name")
 
@@ -23898,8 +23891,7 @@ class GetNatGatewayFilterResult(dict):
     @pulumi.getter
     def values(self) -> Sequence[_builtins.str]:
         """
-        Set of values that are accepted for the given field.
-        An Nat Gateway will be selected if any one of the given values matches.
+        Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
         """
         return pulumi.get(self, "values")
 
@@ -23994,10 +23986,8 @@ class GetNatGatewaysFilterResult(dict):
                  name: _builtins.str,
                  values: Sequence[_builtins.str]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
-               [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
-               A Nat Gateway will be selected if any one of the given values matches.
+        :param _builtins.str name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -24006,8 +23996,7 @@ class GetNatGatewaysFilterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the field to filter by, as defined by
-        [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+        Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
         """
         return pulumi.get(self, "name")
 
@@ -24015,8 +24004,7 @@ class GetNatGatewaysFilterResult(dict):
     @pulumi.getter
     def values(self) -> Sequence[_builtins.str]:
         """
-        Set of values that are accepted for the given field.
-        A Nat Gateway will be selected if any one of the given values matches.
+        Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
         """
         return pulumi.get(self, "values")
 
@@ -24027,10 +24015,8 @@ class GetNetworkAclsFilterResult(dict):
                  name: _builtins.str,
                  values: Sequence[_builtins.str]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
-               [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
-               A VPC will be selected if any one of the given values matches.
+        :param _builtins.str name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
+        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field. A VPC will be selected if any one of the given values matches.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -24039,8 +24025,7 @@ class GetNetworkAclsFilterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the field to filter by, as defined by
-        [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
+        Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
         """
         return pulumi.get(self, "name")
 
@@ -24048,8 +24033,7 @@ class GetNetworkAclsFilterResult(dict):
     @pulumi.getter
     def values(self) -> Sequence[_builtins.str]:
         """
-        Set of values that are accepted for the given field.
-        A VPC will be selected if any one of the given values matches.
+        Set of values that are accepted for the given field. A VPC will be selected if any one of the given values matches.
         """
         return pulumi.get(self, "values")
 
@@ -27715,28 +27699,8 @@ class GetNetworkInterfaceFilterResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
                  values: Sequence[_builtins.str]):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-
-@pulumi.output_type
-class GetNetworkInterfacesFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
-               [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+        :param _builtins.str name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
         :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
         """
         pulumi.set(__self__, "name", name)
@@ -27746,8 +27710,36 @@ class GetNetworkInterfacesFilterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the field to filter by, as defined by
-        [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+        Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Set of values that are accepted for the given field.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetNetworkInterfacesFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
         """
         return pulumi.get(self, "name")
 

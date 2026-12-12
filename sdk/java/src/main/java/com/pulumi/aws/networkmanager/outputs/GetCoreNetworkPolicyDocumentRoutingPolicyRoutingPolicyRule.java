@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule {
     /**
-     * @return Defines the match conditions and actions for the rule. Detailed below.
+     * @return Match conditions and actions for the rule. Detailed below.
      * 
      */
     private GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition ruleDefinition;
@@ -24,7 +24,7 @@ public final class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule {
 
     private GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule() {}
     /**
-     * @return Defines the match conditions and actions for the rule. Detailed below.
+     * @return Match conditions and actions for the rule. Detailed below.
      * 
      */
     public GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition ruleDefinition() {

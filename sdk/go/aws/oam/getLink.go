@@ -55,8 +55,9 @@ type LookupLinkArgs struct {
 	// ARN of the link.
 	LinkIdentifier string `pulumi:"linkIdentifier"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region *string           `pulumi:"region"`
-	Tags   map[string]string `pulumi:"tags"`
+	Region *string `pulumi:"region"`
+	// Map of tags assigned to the resource.
+	Tags map[string]string `pulumi:"tags"`
 }
 
 // A collection of values returned by getLink.
@@ -78,8 +79,9 @@ type LookupLinkResult struct {
 	// Types of data that the source account shares with the monitoring account.
 	ResourceTypes []string `pulumi:"resourceTypes"`
 	// ARN of the sink that is used for this link.
-	SinkArn string            `pulumi:"sinkArn"`
-	Tags    map[string]string `pulumi:"tags"`
+	SinkArn string `pulumi:"sinkArn"`
+	// Map of tags assigned to the resource.
+	Tags map[string]string `pulumi:"tags"`
 }
 
 func LookupLinkOutput(ctx *pulumi.Context, args LookupLinkOutputArgs, opts ...pulumi.InvokeOption) LookupLinkResultOutput {
@@ -93,7 +95,8 @@ type LookupLinkOutputArgs struct {
 	LinkIdentifier pulumi.StringInput `pulumi:"linkIdentifier"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	Tags   pulumi.StringMapInput `pulumi:"tags"`
+	// Map of tags assigned to the resource.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
 func (LookupLinkOutputArgs) ElementType() reflect.Type {
@@ -163,6 +166,7 @@ func (o LookupLinkResultOutput) SinkArn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLinkResult) string { return v.SinkArn }).(pulumi.StringOutput)
 }
 
+// Map of tags assigned to the resource.
 func (o LookupLinkResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupLinkResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

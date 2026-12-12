@@ -19,13 +19,13 @@ namespace Pulumi.Aws.Neptune.Inputs
         public Input<string>? ApplyMethod { get; set; }
 
         /// <summary>
-        /// The name of the neptune parameter.
+        /// Name of the neptune parameter.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The value of the neptune parameter.
+        /// Value of the neptune parameter.
         /// </summary>
         [Input("value", required: true)]
         public Input<string> Value { get; set; } = null!;

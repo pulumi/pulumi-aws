@@ -17,14 +17,14 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
     public static final FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs Empty = new FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs();
 
     /**
-     * Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+     * Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
      * 
      */
     @Import(name="flowTimeouts")
     private @Nullable Output<FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsArgs> flowTimeouts;
 
     /**
-     * @return Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+     * @return Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
      * 
      */
     public Optional<Output<FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsArgs>> flowTimeouts() {
@@ -32,14 +32,14 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
     }
 
     /**
-     * Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+     * How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
      * 
      */
     @Import(name="ruleOrder")
     private @Nullable Output<String> ruleOrder;
 
     /**
-     * @return Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+     * @return How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
      * 
      */
     public Optional<Output<String>> ruleOrder() {
@@ -47,14 +47,14 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
     }
 
     /**
-     * Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+     * How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
      * 
      */
     @Import(name="streamExceptionPolicy")
     private @Nullable Output<String> streamExceptionPolicy;
 
     /**
-     * @return Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+     * @return How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
      * 
      */
     public Optional<Output<String>> streamExceptionPolicy() {
@@ -88,7 +88,7 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
         }
 
         /**
-         * @param flowTimeouts Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+         * @param flowTimeouts Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
         }
 
         /**
-         * @param flowTimeouts Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+         * @param flowTimeouts Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
         }
 
         /**
-         * @param ruleOrder Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+         * @param ruleOrder How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
         }
 
         /**
-         * @param ruleOrder Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+         * @param ruleOrder How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
         }
 
         /**
-         * @param streamExceptionPolicy Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+         * @param streamExceptionPolicy How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs extends
         }
 
         /**
-         * @param streamExceptionPolicy Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+         * @param streamExceptionPolicy How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
          * 
          * @return builder
          * 

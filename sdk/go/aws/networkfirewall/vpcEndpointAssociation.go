@@ -61,26 +61,26 @@ import (
 type VpcEndpointAssociation struct {
 	pulumi.CustomResourceState
 
-	// A description of the VPC endpoint association.
+	// Description of the VPC endpoint association.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ARN that identifies the firewall.
+	// ARN that identifies the firewall.
 	FirewallArn pulumi.StringOutput `pulumi:"firewallArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+	// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
 	SubnetMapping VpcEndpointAssociationSubnetMappingOutput `pulumi:"subnetMapping"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapOutput                  `pulumi:"tagsAll"`
 	Timeouts VpcEndpointAssociationTimeoutsPtrOutput `pulumi:"timeouts"`
 	// ARN of the VPC Endpoint Association.
 	VpcEndpointAssociationArn pulumi.StringOutput `pulumi:"vpcEndpointAssociationArn"`
-	// The unique identifier of the VPC endpoint association.
+	// Unique identifier of the VPC endpoint association.
 	VpcEndpointAssociationId pulumi.StringOutput `pulumi:"vpcEndpointAssociationId"`
 	// Nested list of information about the current status of the VPC Endpoint Association.
 	VpcEndpointAssociationStatuses VpcEndpointAssociationVpcEndpointAssociationStatusArrayOutput `pulumi:"vpcEndpointAssociationStatuses"`
-	// The unique identifier of the VPC for the endpoint association.
+	// Unique identifier of the VPC for the endpoint association.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 }
 
@@ -123,50 +123,50 @@ func GetVpcEndpointAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpcEndpointAssociation resources.
 type vpcEndpointAssociationState struct {
-	// A description of the VPC endpoint association.
+	// Description of the VPC endpoint association.
 	Description *string `pulumi:"description"`
-	// The ARN that identifies the firewall.
+	// ARN that identifies the firewall.
 	FirewallArn *string `pulumi:"firewallArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+	// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
 	SubnetMapping *VpcEndpointAssociationSubnetMapping `pulumi:"subnetMapping"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  map[string]string               `pulumi:"tagsAll"`
 	Timeouts *VpcEndpointAssociationTimeouts `pulumi:"timeouts"`
 	// ARN of the VPC Endpoint Association.
 	VpcEndpointAssociationArn *string `pulumi:"vpcEndpointAssociationArn"`
-	// The unique identifier of the VPC endpoint association.
+	// Unique identifier of the VPC endpoint association.
 	VpcEndpointAssociationId *string `pulumi:"vpcEndpointAssociationId"`
 	// Nested list of information about the current status of the VPC Endpoint Association.
 	VpcEndpointAssociationStatuses []VpcEndpointAssociationVpcEndpointAssociationStatus `pulumi:"vpcEndpointAssociationStatuses"`
-	// The unique identifier of the VPC for the endpoint association.
+	// Unique identifier of the VPC for the endpoint association.
 	VpcId *string `pulumi:"vpcId"`
 }
 
 type VpcEndpointAssociationState struct {
-	// A description of the VPC endpoint association.
+	// Description of the VPC endpoint association.
 	Description pulumi.StringPtrInput
-	// The ARN that identifies the firewall.
+	// ARN that identifies the firewall.
 	FirewallArn pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+	// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
 	SubnetMapping VpcEndpointAssociationSubnetMappingPtrInput
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapInput
 	Timeouts VpcEndpointAssociationTimeoutsPtrInput
 	// ARN of the VPC Endpoint Association.
 	VpcEndpointAssociationArn pulumi.StringPtrInput
-	// The unique identifier of the VPC endpoint association.
+	// Unique identifier of the VPC endpoint association.
 	VpcEndpointAssociationId pulumi.StringPtrInput
 	// Nested list of information about the current status of the VPC Endpoint Association.
 	VpcEndpointAssociationStatuses VpcEndpointAssociationVpcEndpointAssociationStatusArrayInput
-	// The unique identifier of the VPC for the endpoint association.
+	// Unique identifier of the VPC for the endpoint association.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -181,35 +181,35 @@ func VpcEndpointAssociationExists(ctx *pulumi.Context,
 }
 
 type vpcEndpointAssociationArgs struct {
-	// A description of the VPC endpoint association.
+	// Description of the VPC endpoint association.
 	Description *string `pulumi:"description"`
-	// The ARN that identifies the firewall.
+	// ARN that identifies the firewall.
 	FirewallArn string `pulumi:"firewallArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+	// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
 	SubnetMapping VpcEndpointAssociationSubnetMapping `pulumi:"subnetMapping"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string               `pulumi:"tags"`
 	Timeouts *VpcEndpointAssociationTimeouts `pulumi:"timeouts"`
-	// The unique identifier of the VPC for the endpoint association.
+	// Unique identifier of the VPC for the endpoint association.
 	VpcId string `pulumi:"vpcId"`
 }
 
 // The set of arguments for constructing a VpcEndpointAssociation resource.
 type VpcEndpointAssociationArgs struct {
-	// A description of the VPC endpoint association.
+	// Description of the VPC endpoint association.
 	Description pulumi.StringPtrInput
-	// The ARN that identifies the firewall.
+	// ARN that identifies the firewall.
 	FirewallArn pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+	// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
 	SubnetMapping VpcEndpointAssociationSubnetMappingInput
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts VpcEndpointAssociationTimeoutsPtrInput
-	// The unique identifier of the VPC for the endpoint association.
+	// Unique identifier of the VPC for the endpoint association.
 	VpcId pulumi.StringInput
 }
 
@@ -300,12 +300,12 @@ func (o VpcEndpointAssociationOutput) ToVpcEndpointAssociationOutputWithContext(
 	return o
 }
 
-// A description of the VPC endpoint association.
+// Description of the VPC endpoint association.
 func (o VpcEndpointAssociationOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ARN that identifies the firewall.
+// ARN that identifies the firewall.
 func (o VpcEndpointAssociationOutput) FirewallArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringOutput { return v.FirewallArn }).(pulumi.StringOutput)
 }
@@ -315,7 +315,7 @@ func (o VpcEndpointAssociationOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
 func (o VpcEndpointAssociationOutput) SubnetMapping() VpcEndpointAssociationSubnetMappingOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) VpcEndpointAssociationSubnetMappingOutput { return v.SubnetMapping }).(VpcEndpointAssociationSubnetMappingOutput)
 }
@@ -325,7 +325,7 @@ func (o VpcEndpointAssociationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o VpcEndpointAssociationOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
@@ -339,7 +339,7 @@ func (o VpcEndpointAssociationOutput) VpcEndpointAssociationArn() pulumi.StringO
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringOutput { return v.VpcEndpointAssociationArn }).(pulumi.StringOutput)
 }
 
-// The unique identifier of the VPC endpoint association.
+// Unique identifier of the VPC endpoint association.
 func (o VpcEndpointAssociationOutput) VpcEndpointAssociationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringOutput { return v.VpcEndpointAssociationId }).(pulumi.StringOutput)
 }
@@ -351,7 +351,7 @@ func (o VpcEndpointAssociationOutput) VpcEndpointAssociationStatuses() VpcEndpoi
 	}).(VpcEndpointAssociationVpcEndpointAssociationStatusArrayOutput)
 }
 
-// The unique identifier of the VPC for the endpoint association.
+// Unique identifier of the VPC for the endpoint association.
 func (o VpcEndpointAssociationOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociation) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

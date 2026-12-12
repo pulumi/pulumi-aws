@@ -19,7 +19,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         public Input<string>? DataSourceArn { get; set; }
 
         /// <summary>
-        /// A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+        /// Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
         /// </summary>
         [Input("dataSourceDescription")]
         public Input<string>? DataSourceDescription { get; set; }

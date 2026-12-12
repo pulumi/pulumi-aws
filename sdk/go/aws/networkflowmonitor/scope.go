@@ -74,13 +74,13 @@ type Scope struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// ARN of the scope.
 	ScopeArn pulumi.StringOutput `pulumi:"scopeArn"`
-	// The identifier for the scope that includes the resources you want to get data results for.
+	// Identifier for the scope that includes the resources you want to get data results for.
 	ScopeId pulumi.StringOutput `pulumi:"scopeId"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
-	// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+	// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 	//
 	// The following arguments are optional:
 	Targets  ScopeTargetArrayOutput `pulumi:"targets"`
@@ -124,13 +124,13 @@ type scopeState struct {
 	Region *string `pulumi:"region"`
 	// ARN of the scope.
 	ScopeArn *string `pulumi:"scopeArn"`
-	// The identifier for the scope that includes the resources you want to get data results for.
+	// Identifier for the scope that includes the resources you want to get data results for.
 	ScopeId *string `pulumi:"scopeId"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
-	// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+	// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 	//
 	// The following arguments are optional:
 	Targets  []ScopeTarget  `pulumi:"targets"`
@@ -142,13 +142,13 @@ type ScopeState struct {
 	Region pulumi.StringPtrInput
 	// ARN of the scope.
 	ScopeArn pulumi.StringPtrInput
-	// The identifier for the scope that includes the resources you want to get data results for.
+	// Identifier for the scope that includes the resources you want to get data results for.
 	ScopeId pulumi.StringPtrInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
-	// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+	// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 	//
 	// The following arguments are optional:
 	Targets  ScopeTargetArrayInput
@@ -168,9 +168,9 @@ func ScopeExists(ctx *pulumi.Context,
 type scopeArgs struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+	// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 	//
 	// The following arguments are optional:
 	Targets  []ScopeTarget  `pulumi:"targets"`
@@ -181,9 +181,9 @@ type scopeArgs struct {
 type ScopeArgs struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+	// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 	//
 	// The following arguments are optional:
 	Targets  ScopeTargetArrayInput
@@ -287,22 +287,22 @@ func (o ScopeOutput) ScopeArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Scope) pulumi.StringOutput { return v.ScopeArn }).(pulumi.StringOutput)
 }
 
-// The identifier for the scope that includes the resources you want to get data results for.
+// Identifier for the scope that includes the resources you want to get data results for.
 func (o ScopeOutput) ScopeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Scope) pulumi.StringOutput { return v.ScopeId }).(pulumi.StringOutput)
 }
 
-// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o ScopeOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Scope) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o ScopeOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Scope) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
 
-// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 //
 // The following arguments are optional:
 func (o ScopeOutput) Targets() ScopeTargetArrayOutput {

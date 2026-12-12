@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ApplicationAppConfig {
     /**
-     * @return The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+     * @return Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
      * 
      */
     private @Nullable String key;
     /**
-     * @return The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+     * @return Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
      * 
      */
     private @Nullable String value;
 
     private ApplicationAppConfig() {}
     /**
-     * @return The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+     * @return Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
      * 
      */
     public Optional<String> key() {
         return Optional.ofNullable(this.key);
     }
     /**
-     * @return The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+     * @return Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
      * 
      */
     public Optional<String> value() {

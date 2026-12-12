@@ -31,7 +31,7 @@ namespace Pulumi.Aws.Organizations.Inputs
         public Input<string>? Id { get; set; }
 
         /// <summary>
-        /// The name for the organizational unit
+        /// Name for the organizational unit
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

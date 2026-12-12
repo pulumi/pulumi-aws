@@ -22,11 +22,11 @@ namespace Pulumi.Aws.Observabilityadmin.Outputs
         /// </summary>
         public readonly string Scope;
         /// <summary>
-        /// Configuration block for source logs settings. See `SourceLogsConfiguration` below.
+        /// Configuration block for source logs settings. See `SourceLogsConfiguration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration? SourceLogsConfiguration;
         /// <summary>
-        /// Configuration block for source metrics settings. See `SourceMetricsConfiguration` below.
+        /// Configuration block for source metrics settings. See `SourceMetricsConfiguration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration? SourceMetricsConfiguration;
 

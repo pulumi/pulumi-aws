@@ -19,14 +19,14 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
     public static final ClusterEndpointArgs Empty = new ClusterEndpointArgs();
 
     /**
-     * The identifier of the endpoint.
+     * Identifier of the endpoint.
      * 
      */
     @Import(name="clusterEndpointIdentifier", required=true)
     private Output<String> clusterEndpointIdentifier;
 
     /**
-     * @return The identifier of the endpoint.
+     * @return Identifier of the endpoint.
      * 
      */
     public Output<String> clusterEndpointIdentifier() {
@@ -34,14 +34,14 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The DB cluster identifier of the DB cluster associated with the endpoint.
+     * DB cluster identifier of the DB cluster associated with the endpoint.
      * 
      */
     @Import(name="clusterIdentifier", required=true)
     private Output<String> clusterIdentifier;
 
     /**
-     * @return The DB cluster identifier of the DB cluster associated with the endpoint.
+     * @return DB cluster identifier of the DB cluster associated with the endpoint.
      * 
      */
     public Output<String> clusterIdentifier() {
@@ -49,14 +49,14 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      * 
      */
     @Import(name="endpointType", required=true)
     private Output<String> endpointType;
 
     /**
-     * @return The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * @return Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      * 
      */
     public Output<String> endpointType() {
@@ -109,14 +109,14 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -154,7 +154,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param clusterEndpointIdentifier The identifier of the endpoint.
+         * @param clusterEndpointIdentifier Identifier of the endpoint.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param clusterEndpointIdentifier The identifier of the endpoint.
+         * @param clusterEndpointIdentifier Identifier of the endpoint.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param clusterIdentifier The DB cluster identifier of the DB cluster associated with the endpoint.
+         * @param clusterIdentifier DB cluster identifier of the DB cluster associated with the endpoint.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param clusterIdentifier The DB cluster identifier of the DB cluster associated with the endpoint.
+         * @param clusterIdentifier DB cluster identifier of the DB cluster associated with the endpoint.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endpointType The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+         * @param endpointType Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endpointType The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+         * @param endpointType Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tags A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tags A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 

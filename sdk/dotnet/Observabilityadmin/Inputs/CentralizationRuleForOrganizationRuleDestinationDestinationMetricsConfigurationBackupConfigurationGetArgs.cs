@@ -13,7 +13,7 @@ namespace Pulumi.Aws.Observabilityadmin.Inputs
     public sealed class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AWS region for backup storage.
+        /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Input("region", required: true)]
         public Input<string> Region { get; set; } = null!;

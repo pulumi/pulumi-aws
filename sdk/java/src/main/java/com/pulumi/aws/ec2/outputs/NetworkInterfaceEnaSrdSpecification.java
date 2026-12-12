@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NetworkInterfaceEnaSrdSpecification {
     /**
-     * @return Indicates whether ENA Express is enabled for the network interface.
+     * @return Whether ENA Express is enabled for the network interface.
      * 
      */
     private @Nullable Boolean enaSrdEnabled;
     /**
-     * @return Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+     * @return Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
      * 
      */
     private @Nullable NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification enaSrdUdpSpecification;
 
     private NetworkInterfaceEnaSrdSpecification() {}
     /**
-     * @return Indicates whether ENA Express is enabled for the network interface.
+     * @return Whether ENA Express is enabled for the network interface.
      * 
      */
     public Optional<Boolean> enaSrdEnabled() {
         return Optional.ofNullable(this.enaSrdEnabled);
     }
     /**
-     * @return Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+     * @return Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
      * 
      */
     public Optional<NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification> enaSrdUdpSpecification() {

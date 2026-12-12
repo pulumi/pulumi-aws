@@ -78,23 +78,23 @@ import (
 type Monitor struct {
 	pulumi.CustomResourceState
 
-	// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+	// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
 	LocalResources MonitorLocalResourceArrayOutput `pulumi:"localResources"`
 	// ARN of the monitor.
 	MonitorArn pulumi.StringOutput `pulumi:"monitorArn"`
-	// The name of the monitor. Cannot be changed after creation.
+	// Name of the monitor. Cannot be changed after creation.
 	MonitorName pulumi.StringOutput `pulumi:"monitorName"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+	// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
 	RemoteResources MonitorRemoteResourceArrayOutput `pulumi:"remoteResources"`
 	// ARN of the scope for the monitor. Cannot be changed after creation.
 	//
 	// The following arguments are optional:
 	ScopeArn pulumi.StringOutput `pulumi:"scopeArn"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapOutput   `pulumi:"tagsAll"`
 	Timeouts MonitorTimeoutsPtrOutput `pulumi:"timeouts"`
 }
@@ -138,45 +138,45 @@ func GetMonitor(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Monitor resources.
 type monitorState struct {
-	// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+	// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
 	LocalResources []MonitorLocalResource `pulumi:"localResources"`
 	// ARN of the monitor.
 	MonitorArn *string `pulumi:"monitorArn"`
-	// The name of the monitor. Cannot be changed after creation.
+	// Name of the monitor. Cannot be changed after creation.
 	MonitorName *string `pulumi:"monitorName"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+	// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
 	RemoteResources []MonitorRemoteResource `pulumi:"remoteResources"`
 	// ARN of the scope for the monitor. Cannot be changed after creation.
 	//
 	// The following arguments are optional:
 	ScopeArn *string `pulumi:"scopeArn"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  map[string]string `pulumi:"tagsAll"`
 	Timeouts *MonitorTimeouts  `pulumi:"timeouts"`
 }
 
 type MonitorState struct {
-	// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+	// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
 	LocalResources MonitorLocalResourceArrayInput
 	// ARN of the monitor.
 	MonitorArn pulumi.StringPtrInput
-	// The name of the monitor. Cannot be changed after creation.
+	// Name of the monitor. Cannot be changed after creation.
 	MonitorName pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+	// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
 	RemoteResources MonitorRemoteResourceArrayInput
 	// ARN of the scope for the monitor. Cannot be changed after creation.
 	//
 	// The following arguments are optional:
 	ScopeArn pulumi.StringPtrInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapInput
 	Timeouts MonitorTimeoutsPtrInput
 }
@@ -192,38 +192,38 @@ func MonitorExists(ctx *pulumi.Context,
 }
 
 type monitorArgs struct {
-	// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+	// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
 	LocalResources []MonitorLocalResource `pulumi:"localResources"`
-	// The name of the monitor. Cannot be changed after creation.
+	// Name of the monitor. Cannot be changed after creation.
 	MonitorName string `pulumi:"monitorName"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+	// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
 	RemoteResources []MonitorRemoteResource `pulumi:"remoteResources"`
 	// ARN of the scope for the monitor. Cannot be changed after creation.
 	//
 	// The following arguments are optional:
 	ScopeArn string `pulumi:"scopeArn"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string `pulumi:"tags"`
 	Timeouts *MonitorTimeouts  `pulumi:"timeouts"`
 }
 
 // The set of arguments for constructing a Monitor resource.
 type MonitorArgs struct {
-	// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+	// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
 	LocalResources MonitorLocalResourceArrayInput
-	// The name of the monitor. Cannot be changed after creation.
+	// Name of the monitor. Cannot be changed after creation.
 	MonitorName pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+	// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
 	RemoteResources MonitorRemoteResourceArrayInput
 	// ARN of the scope for the monitor. Cannot be changed after creation.
 	//
 	// The following arguments are optional:
 	ScopeArn pulumi.StringInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts MonitorTimeoutsPtrInput
 }
@@ -315,7 +315,7 @@ func (o MonitorOutput) ToMonitorOutputWithContext(ctx context.Context) MonitorOu
 	return o
 }
 
-// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
 func (o MonitorOutput) LocalResources() MonitorLocalResourceArrayOutput {
 	return o.ApplyT(func(v *Monitor) MonitorLocalResourceArrayOutput { return v.LocalResources }).(MonitorLocalResourceArrayOutput)
 }
@@ -325,7 +325,7 @@ func (o MonitorOutput) MonitorArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.MonitorArn }).(pulumi.StringOutput)
 }
 
-// The name of the monitor. Cannot be changed after creation.
+// Name of the monitor. Cannot be changed after creation.
 func (o MonitorOutput) MonitorName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.MonitorName }).(pulumi.StringOutput)
 }
@@ -335,7 +335,7 @@ func (o MonitorOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
 func (o MonitorOutput) RemoteResources() MonitorRemoteResourceArrayOutput {
 	return o.ApplyT(func(v *Monitor) MonitorRemoteResourceArrayOutput { return v.RemoteResources }).(MonitorRemoteResourceArrayOutput)
 }
@@ -347,12 +347,12 @@ func (o MonitorOutput) ScopeArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringOutput { return v.ScopeArn }).(pulumi.StringOutput)
 }
 
-// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o MonitorOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o MonitorOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Monitor) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

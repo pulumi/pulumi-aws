@@ -16,14 +16,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationMe
     public static final CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs Empty = new CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs();
 
     /**
-     * Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+     * Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
      * 
      */
     @Import(name="backupConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs> backupConfiguration;
 
     /**
-     * @return Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+     * @return Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs>> backupConfiguration() {
@@ -55,7 +55,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationMe
         }
 
         /**
-         * @param backupConfiguration Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+         * @param backupConfiguration Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationMe
         }
 
         /**
-         * @param backupConfiguration Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+         * @param backupConfiguration Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
          * 
          * @return builder
          * 

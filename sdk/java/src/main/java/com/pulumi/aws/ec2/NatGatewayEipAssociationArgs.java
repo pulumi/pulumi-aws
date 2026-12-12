@@ -18,14 +18,14 @@ public final class NatGatewayEipAssociationArgs extends com.pulumi.resources.Res
     public static final NatGatewayEipAssociationArgs Empty = new NatGatewayEipAssociationArgs();
 
     /**
-     * The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * ID of the Elastic IP Allocation to associate with the NAT Gateway.
      * 
      */
     @Import(name="allocationId", required=true)
     private Output<String> allocationId;
 
     /**
-     * @return The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * @return ID of the Elastic IP Allocation to associate with the NAT Gateway.
      * 
      */
     public Output<String> allocationId() {
@@ -33,7 +33,7 @@ public final class NatGatewayEipAssociationArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * ID of the NAT Gateway to associate the Elastic IP Allocation to.
      * 
      * The following arguments are optional:
      * 
@@ -42,7 +42,7 @@ public final class NatGatewayEipAssociationArgs extends com.pulumi.resources.Res
     private Output<String> natGatewayId;
 
     /**
-     * @return The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * @return ID of the NAT Gateway to associate the Elastic IP Allocation to.
      * 
      * The following arguments are optional:
      * 
@@ -101,7 +101,7 @@ public final class NatGatewayEipAssociationArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param allocationId The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+         * @param allocationId ID of the Elastic IP Allocation to associate with the NAT Gateway.
          * 
          * @return builder
          * 
@@ -112,7 +112,7 @@ public final class NatGatewayEipAssociationArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param allocationId The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+         * @param allocationId ID of the Elastic IP Allocation to associate with the NAT Gateway.
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class NatGatewayEipAssociationArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param natGatewayId The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+         * @param natGatewayId ID of the NAT Gateway to associate the Elastic IP Allocation to.
          * 
          * The following arguments are optional:
          * 
@@ -135,7 +135,7 @@ public final class NatGatewayEipAssociationArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param natGatewayId The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+         * @param natGatewayId ID of the NAT Gateway to associate the Elastic IP Allocation to.
          * 
          * The following arguments are optional:
          * 

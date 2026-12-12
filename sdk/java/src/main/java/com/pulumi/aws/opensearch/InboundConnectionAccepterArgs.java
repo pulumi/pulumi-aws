@@ -17,14 +17,14 @@ public final class InboundConnectionAccepterArgs extends com.pulumi.resources.Re
     public static final InboundConnectionAccepterArgs Empty = new InboundConnectionAccepterArgs();
 
     /**
-     * Specifies the ID of the connection to accept.
+     * ID of the connection to accept.
      * 
      */
     @Import(name="connectionId", required=true)
     private Output<String> connectionId;
 
     /**
-     * @return Specifies the ID of the connection to accept.
+     * @return ID of the connection to accept.
      * 
      */
     public Output<String> connectionId() {
@@ -72,7 +72,7 @@ public final class InboundConnectionAccepterArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param connectionId Specifies the ID of the connection to accept.
+         * @param connectionId ID of the connection to accept.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class InboundConnectionAccepterArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param connectionId Specifies the ID of the connection to accept.
+         * @param connectionId ID of the connection to accept.
          * 
          * @return builder
          * 

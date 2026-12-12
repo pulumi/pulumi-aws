@@ -129,7 +129,7 @@ export class LoggingConfiguration extends pulumi.CustomResource {
      */
     declare public readonly firewallArn: pulumi.Output<string>;
     /**
-     * A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      */
     declare public readonly loggingConfiguration: pulumi.Output<outputs.networkfirewall.LoggingConfigurationLoggingConfiguration>;
     /**
@@ -185,7 +185,7 @@ export interface LoggingConfigurationState {
      */
     firewallArn?: pulumi.Input<string | undefined>;
     /**
-     * A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      */
     loggingConfiguration?: pulumi.Input<inputs.networkfirewall.LoggingConfigurationLoggingConfiguration | undefined>;
     /**
@@ -207,7 +207,7 @@ export interface LoggingConfigurationArgs {
      */
     firewallArn: pulumi.Input<string>;
     /**
-     * A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+     * Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
      */
     loggingConfiguration: pulumi.Input<inputs.networkfirewall.LoggingConfigurationLoggingConfiguration>;
     /**

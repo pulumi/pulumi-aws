@@ -38,14 +38,14 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs ex
     }
 
     /**
-     * Configuration block for override values
+     * Configuration block for override values. See `override` Block below for details.
      * 
      */
     @Import(name="override")
     private @Nullable Output<FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs> override;
 
     /**
-     * @return Configuration block for override values
+     * @return Configuration block for override values. See `override` Block below for details.
      * 
      */
     public Optional<Output<FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs>> override() {
@@ -53,14 +53,14 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs ex
     }
 
     /**
-     * An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+     * Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+     * @return Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -135,7 +135,7 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs ex
         }
 
         /**
-         * @param override Configuration block for override values
+         * @param override Configuration block for override values. See `override` Block below for details.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs ex
         }
 
         /**
-         * @param override Configuration block for override values
+         * @param override Configuration block for override values. See `override` Block below for details.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs ex
         }
 
         /**
-         * @param priority An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+         * @param priority Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs ex
         }
 
         /**
-         * @param priority An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+         * @param priority Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
          * 
          * @return builder
          * 

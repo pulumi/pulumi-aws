@@ -35,14 +35,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+     * Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
      * 
      */
     @Import(name="capacity")
     private @Nullable Output<Integer> capacity;
 
     /**
-     * @return The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+     * @return Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
      * 
      */
     public Optional<Output<Integer>> capacity() {
@@ -50,14 +50,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A friendly description of the rule group.
+     * Friendly description of the rule group.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A friendly description of the rule group.
+     * @return Friendly description of the rule group.
      * 
      */
     public Optional<Output<String>> description() {
@@ -65,14 +65,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      * 
      */
     @Import(name="encryptionConfiguration")
     private @Nullable Output<RuleGroupEncryptionConfigurationArgs> encryptionConfiguration;
 
     /**
-     * @return KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @return KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      * 
      */
     public Optional<Output<RuleGroupEncryptionConfigurationArgs>> encryptionConfiguration() {
@@ -80,14 +80,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A friendly name of the rule group.
+     * Friendly name of the rule group.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return A friendly name of the rule group.
+     * @return Friendly name of the rule group.
      * 
      */
     public Optional<Output<String>> name() {
@@ -110,14 +110,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      * 
      */
     @Import(name="ruleGroup")
     private @Nullable Output<RuleGroupRuleGroupArgs> ruleGroup;
 
     /**
-     * @return A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * @return Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      * 
      */
     public Optional<Output<RuleGroupRuleGroupArgs>> ruleGroup() {
@@ -125,14 +125,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+     * Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
      * 
      */
     @Import(name="rules")
     private @Nullable Output<String> rules;
 
     /**
-     * @return The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+     * @return Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
      * 
      */
     public Optional<Output<String>> rules() {
@@ -140,14 +140,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -155,14 +155,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -185,14 +185,14 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A string token used when updating the rule group.
+     * String token used when updating the rule group.
      * 
      */
     @Import(name="updateToken")
     private @Nullable Output<String> updateToken;
 
     /**
-     * @return A string token used when updating the rule group.
+     * @return String token used when updating the rule group.
      * 
      */
     public Optional<Output<String>> updateToken() {
@@ -256,7 +256,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacity The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+         * @param capacity Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacity The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+         * @param capacity Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description A friendly description of the rule group.
+         * @param description Friendly description of the rule group.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description A friendly description of the rule group.
+         * @param description Friendly description of the rule group.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+         * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` below for details.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+         * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` below for details.
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name A friendly name of the rule group.
+         * @param name Friendly name of the rule group.
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name A friendly name of the rule group.
+         * @param name Friendly name of the rule group.
          * 
          * @return builder
          * 
@@ -361,7 +361,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleGroup A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+         * @param ruleGroup Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
          * 
          * @return builder
          * 
@@ -372,7 +372,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ruleGroup A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+         * @param ruleGroup Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+         * @param rules Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
          * 
          * @return builder
          * 
@@ -393,7 +393,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+         * @param rules Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
          * 
          * @return builder
          * 
@@ -403,7 +403,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -414,7 +414,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -435,7 +435,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateToken A string token used when updating the rule group.
+         * @param updateToken String token used when updating the rule group.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class RuleGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateToken A string token used when updating the rule group.
+         * @param updateToken String token used when updating the rule group.
          * 
          * @return builder
          * 

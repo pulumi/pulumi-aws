@@ -74,9 +74,9 @@ type OutboundConnection struct {
 
 	// Accepts the connection.
 	AcceptConnection pulumi.BoolPtrOutput `pulumi:"acceptConnection"`
-	// Specifies the connection alias that will be used by the customer for this connection.
+	// Connection alias that will be used by the customer for this connection.
 	ConnectionAlias pulumi.StringOutput `pulumi:"connectionAlias"`
-	// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+	// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
 	ConnectionMode pulumi.StringOutput `pulumi:"connectionMode"`
 	// Configuration block for the outbound connection.
 	ConnectionProperties OutboundConnectionConnectionPropertiesOutput `pulumi:"connectionProperties"`
@@ -131,9 +131,9 @@ func GetOutboundConnection(ctx *pulumi.Context,
 type outboundConnectionState struct {
 	// Accepts the connection.
 	AcceptConnection *bool `pulumi:"acceptConnection"`
-	// Specifies the connection alias that will be used by the customer for this connection.
+	// Connection alias that will be used by the customer for this connection.
 	ConnectionAlias *string `pulumi:"connectionAlias"`
-	// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+	// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
 	ConnectionMode *string `pulumi:"connectionMode"`
 	// Configuration block for the outbound connection.
 	ConnectionProperties *OutboundConnectionConnectionProperties `pulumi:"connectionProperties"`
@@ -150,9 +150,9 @@ type outboundConnectionState struct {
 type OutboundConnectionState struct {
 	// Accepts the connection.
 	AcceptConnection pulumi.BoolPtrInput
-	// Specifies the connection alias that will be used by the customer for this connection.
+	// Connection alias that will be used by the customer for this connection.
 	ConnectionAlias pulumi.StringPtrInput
-	// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+	// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
 	ConnectionMode pulumi.StringPtrInput
 	// Configuration block for the outbound connection.
 	ConnectionProperties OutboundConnectionConnectionPropertiesPtrInput
@@ -179,9 +179,9 @@ func OutboundConnectionExists(ctx *pulumi.Context,
 type outboundConnectionArgs struct {
 	// Accepts the connection.
 	AcceptConnection *bool `pulumi:"acceptConnection"`
-	// Specifies the connection alias that will be used by the customer for this connection.
+	// Connection alias that will be used by the customer for this connection.
 	ConnectionAlias string `pulumi:"connectionAlias"`
-	// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+	// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
 	ConnectionMode *string `pulumi:"connectionMode"`
 	// Configuration block for the outbound connection.
 	ConnectionProperties *OutboundConnectionConnectionProperties `pulumi:"connectionProperties"`
@@ -197,9 +197,9 @@ type outboundConnectionArgs struct {
 type OutboundConnectionArgs struct {
 	// Accepts the connection.
 	AcceptConnection pulumi.BoolPtrInput
-	// Specifies the connection alias that will be used by the customer for this connection.
+	// Connection alias that will be used by the customer for this connection.
 	ConnectionAlias pulumi.StringInput
-	// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+	// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
 	ConnectionMode pulumi.StringPtrInput
 	// Configuration block for the outbound connection.
 	ConnectionProperties OutboundConnectionConnectionPropertiesPtrInput
@@ -303,12 +303,12 @@ func (o OutboundConnectionOutput) AcceptConnection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OutboundConnection) pulumi.BoolPtrOutput { return v.AcceptConnection }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies the connection alias that will be used by the customer for this connection.
+// Connection alias that will be used by the customer for this connection.
 func (o OutboundConnectionOutput) ConnectionAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v *OutboundConnection) pulumi.StringOutput { return v.ConnectionAlias }).(pulumi.StringOutput)
 }
 
-// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
 func (o OutboundConnectionOutput) ConnectionMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *OutboundConnection) pulumi.StringOutput { return v.ConnectionMode }).(pulumi.StringOutput)
 }

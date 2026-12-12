@@ -312,9 +312,17 @@ public class GlobalCluster extends com.pulumi.resources.CustomResource {
     public Output<String> sourceDbClusterIdentifier() {
         return this.sourceDbClusterIdentifier;
     }
+    /**
+     * Status of the Neptune Global Cluster.
+     * 
+     */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
+    /**
+     * @return Status of the Neptune Global Cluster.
+     * 
+     */
     public Output<String> status() {
         return this.status;
     }

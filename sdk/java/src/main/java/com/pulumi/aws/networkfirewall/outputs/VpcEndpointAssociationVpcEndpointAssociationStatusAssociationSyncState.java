@@ -18,7 +18,7 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
      */
     private List<VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment> attachments;
     /**
-     * @return The Availability Zone where the subnet is configured.
+     * @return Availability Zone where the subnet is configured.
      * 
      */
     private String availabilityZone;
@@ -32,7 +32,7 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
         return this.attachments;
     }
     /**
-     * @return The Availability Zone where the subnet is configured.
+     * @return Availability Zone where the subnet is configured.
      * 
      */
     public String availabilityZone() {

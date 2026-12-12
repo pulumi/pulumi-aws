@@ -13,12 +13,9 @@ namespace Pulumi.Aws.Observabilityadmin.Outputs
     [OutputType]
     public sealed class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration
     {
-        /// <summary>
-        /// ARN of the KMS key to use for backup encryption.
-        /// </summary>
         public readonly string? KmsKeyArn;
         /// <summary>
-        /// AWS region for backup storage.
+        /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         public readonly string? Region;
 

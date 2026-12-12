@@ -18,7 +18,7 @@ public final class LaunchTemplateCreditSpecificationArgs extends com.pulumi.reso
     /**
      * The credit option for CPU usage.
      * Can be `standard` or `unlimited`.
-     * T3 instances are launched as `unlimited` by default.
+     * T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
      * T2 instances are launched as `standard` by default.
      * 
      */
@@ -28,7 +28,7 @@ public final class LaunchTemplateCreditSpecificationArgs extends com.pulumi.reso
     /**
      * @return The credit option for CPU usage.
      * Can be `standard` or `unlimited`.
-     * T3 instances are launched as `unlimited` by default.
+     * T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
      * T2 instances are launched as `standard` by default.
      * 
      */
@@ -63,7 +63,7 @@ public final class LaunchTemplateCreditSpecificationArgs extends com.pulumi.reso
         /**
          * @param cpuCredits The credit option for CPU usage.
          * Can be `standard` or `unlimited`.
-         * T3 instances are launched as `unlimited` by default.
+         * T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
          * T2 instances are launched as `standard` by default.
          * 
          * @return builder
@@ -77,7 +77,7 @@ public final class LaunchTemplateCreditSpecificationArgs extends com.pulumi.reso
         /**
          * @param cpuCredits The credit option for CPU usage.
          * Can be `standard` or `unlimited`.
-         * T3 instances are launched as `unlimited` by default.
+         * T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
          * T2 instances are launched as `standard` by default.
          * 
          * @return builder

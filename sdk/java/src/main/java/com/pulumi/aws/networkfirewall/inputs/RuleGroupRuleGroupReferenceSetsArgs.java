@@ -16,9 +16,17 @@ public final class RuleGroupRuleGroupReferenceSetsArgs extends com.pulumi.resour
 
     public static final RuleGroupRuleGroupReferenceSetsArgs Empty = new RuleGroupRuleGroupReferenceSetsArgs();
 
+    /**
+     * Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+     * 
+     */
     @Import(name="ipSetReferences")
     private @Nullable Output<List<RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs>> ipSetReferences;
 
+    /**
+     * @return Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+     * 
+     */
     public Optional<Output<List<RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs>>> ipSetReferences() {
         return Optional.ofNullable(this.ipSetReferences);
     }
@@ -47,15 +55,33 @@ public final class RuleGroupRuleGroupReferenceSetsArgs extends com.pulumi.resour
             $ = new RuleGroupRuleGroupReferenceSetsArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param ipSetReferences Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ipSetReferences(@Nullable Output<List<RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs>> ipSetReferences) {
             $.ipSetReferences = ipSetReferences;
             return this;
         }
 
+        /**
+         * @param ipSetReferences Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ipSetReferences(List<RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs> ipSetReferences) {
             return ipSetReferences(Output.of(ipSetReferences));
         }
 
+        /**
+         * @param ipSetReferences Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder ipSetReferences(RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs... ipSetReferences) {
             return ipSetReferences(List.of(ipSetReferences));
         }

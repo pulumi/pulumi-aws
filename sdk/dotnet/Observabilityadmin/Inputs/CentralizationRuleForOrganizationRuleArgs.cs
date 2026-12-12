@@ -13,13 +13,13 @@ namespace Pulumi.Aws.Observabilityadmin.Inputs
     public sealed class CentralizationRuleForOrganizationRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration block for the destination where telemetry will be centralized. See `Destination` below.
+        /// Configuration block for the destination where telemetry will be centralized. See `Destination` Block below.
         /// </summary>
         [Input("destination", required: true)]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationArgs> Destination { get; set; } = null!;
 
         /// <summary>
-        /// Configuration block for the source of logs to be centralized. See `Source` below.
+        /// Configuration block for the source of logs to be centralized. See `Source` Block below.
         /// </summary>
         [Input("source", required: true)]
         public Input<Inputs.CentralizationRuleForOrganizationRuleSourceArgs> Source { get; set; } = null!;

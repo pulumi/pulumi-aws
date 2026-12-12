@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { DbBackupArgs, DbBackupState } from "./dbBackup";
+export type DbBackup = import("./dbBackup").DbBackup;
+export const DbBackup: typeof import("./dbBackup").DbBackup = null as any;
+utilities.lazyLoad(exports, ["DbBackup"], () => require("./dbBackup"));
+
 export { DbClusterArgs, DbClusterState } from "./dbCluster";
 export type DbCluster = import("./dbCluster").DbCluster;
 export const DbCluster: typeof import("./dbCluster").DbCluster = null as any;
@@ -15,11 +20,18 @@ export type DbInstance = import("./dbInstance").DbInstance;
 export const DbInstance: typeof import("./dbInstance").DbInstance = null as any;
 utilities.lazyLoad(exports, ["DbInstance"], () => require("./dbInstance"));
 
+export { GetDbBackupsArgs, GetDbBackupsResult, GetDbBackupsOutputArgs } from "./getDbBackups";
+export const getDbBackups: typeof import("./getDbBackups").getDbBackups = null as any;
+export const getDbBackupsOutput: typeof import("./getDbBackups").getDbBackupsOutput = null as any;
+utilities.lazyLoad(exports, ["getDbBackups","getDbBackupsOutput"], () => require("./getDbBackups"));
+
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "aws:timestreaminfluxdb/dbBackup:DbBackup":
+                return new DbBackup(name, <any>undefined, { urn })
             case "aws:timestreaminfluxdb/dbCluster:DbCluster":
                 return new DbCluster(name, <any>undefined, { urn })
             case "aws:timestreaminfluxdb/dbInstance:DbInstance":
@@ -29,5 +41,6 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("aws", "timestreaminfluxdb/dbBackup", _module)
 pulumi.runtime.registerResourceModule("aws", "timestreaminfluxdb/dbCluster", _module)
 pulumi.runtime.registerResourceModule("aws", "timestreaminfluxdb/dbInstance", _module)

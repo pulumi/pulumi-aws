@@ -14,11 +14,11 @@ namespace Pulumi.Aws.Observabilityadmin.Outputs
     public sealed class CentralizationRuleForOrganizationRule
     {
         /// <summary>
-        /// Configuration block for the destination where telemetry will be centralized. See `Destination` below.
+        /// Configuration block for the destination where telemetry will be centralized. See `Destination` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestination Destination;
         /// <summary>
-        /// Configuration block for the source of logs to be centralized. See `Source` below.
+        /// Configuration block for the source of logs to be centralized. See `Source` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleSource Source;
 

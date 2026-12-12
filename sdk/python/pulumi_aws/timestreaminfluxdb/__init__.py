@@ -6,7 +6,9 @@ import builtins as _builtins
 from .. import _utilities
 import typing
 # Export this package's modules as members:
+from .db_backup import *
 from .db_cluster import *
 from .db_instance import *
+from .get_db_backups import *
 from ._inputs import *
 from . import outputs

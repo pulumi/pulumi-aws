@@ -147,14 +147,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:organizations/policyAttachment:PolicyAttachment")
 public class PolicyAttachment extends com.pulumi.resources.CustomResource {
     /**
-     * The unique identifier (ID) of the policy that you want to attach to the target.
+     * Unique identifier (ID) of the policy that you want to attach to the target.
      * 
      */
     @Export(name="policyId", refs={String.class}, tree="[0]")
     private Output<String> policyId;
 
     /**
-     * @return The unique identifier (ID) of the policy that you want to attach to the target.
+     * @return Unique identifier (ID) of the policy that you want to attach to the target.
      * 
      */
     public Output<String> policyId() {
@@ -175,14 +175,14 @@ public class PolicyAttachment extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.skipDestroy);
     }
     /**
-     * The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+     * Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
      * 
      */
     @Export(name="targetId", refs={String.class}, tree="[0]")
     private Output<String> targetId;
 
     /**
-     * @return The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+     * @return Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
      * 
      */
     public Output<String> targetId() {

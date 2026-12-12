@@ -81,7 +81,7 @@ class ClusterArgs:
         :param pulumi.Input[_builtins.str] preferred_maintenance_window: Weekly time range during which system maintenance can occur, in (UTC) e.g., wed:04:00-wed:04:30
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] replication_source_identifier: ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
-        :param pulumi.Input['ClusterServerlessV2ScalingConfigurationArgs'] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        :param pulumi.Input['ClusterServerlessV2ScalingConfigurationArgs'] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See `serverless_v2_scaling_configuration` Block below.
         :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `final_snapshot_identifier`. Default is `false`.
         :param pulumi.Input[_builtins.str] snapshot_identifier: Whether or not to create this cluster from a snapshot. You can use either the name or ARN when specifying a Neptune cluster snapshot, or the ARN when specifying a Neptune snapshot. Automated snapshots **should not** be used for this attribute, unless from a different cluster. Automated snapshots are deleted as part of cluster destruction when the resource is replaced.
         :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the Neptune cluster is encrypted. The default is `false` if not specified.
@@ -458,7 +458,7 @@ class ClusterArgs:
     @pulumi.getter(name="serverlessV2ScalingConfiguration")
     def serverless_v2_scaling_configuration(self) -> pulumi.Input[Optional['ClusterServerlessV2ScalingConfigurationArgs']]:
         """
-        If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        If set, create the Neptune cluster as a serverless one. See `serverless_v2_scaling_configuration` Block below.
         """
         return pulumi.get(self, "serverless_v2_scaling_configuration")
 
@@ -615,7 +615,7 @@ class _ClusterState:
         :param pulumi.Input[_builtins.str] reader_endpoint: Read-only endpoint for the Neptune cluster, automatically load-balanced across replicas
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] replication_source_identifier: ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
-        :param pulumi.Input['ClusterServerlessV2ScalingConfigurationArgs'] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        :param pulumi.Input['ClusterServerlessV2ScalingConfigurationArgs'] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See `serverless_v2_scaling_configuration` Block below.
         :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `final_snapshot_identifier`. Default is `false`.
         :param pulumi.Input[_builtins.str] snapshot_identifier: Whether or not to create this cluster from a snapshot. You can use either the name or ARN when specifying a Neptune cluster snapshot, or the ARN when specifying a Neptune snapshot. Automated snapshots **should not** be used for this attribute, unless from a different cluster. Automated snapshots are deleted as part of cluster destruction when the resource is replaced.
         :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the Neptune cluster is encrypted. The default is `false` if not specified.
@@ -1079,7 +1079,7 @@ class _ClusterState:
     @pulumi.getter(name="serverlessV2ScalingConfiguration")
     def serverless_v2_scaling_configuration(self) -> pulumi.Input[Optional['ClusterServerlessV2ScalingConfigurationArgs']]:
         """
-        If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        If set, create the Neptune cluster as a serverless one. See `serverless_v2_scaling_configuration` Block below.
         """
         return pulumi.get(self, "serverless_v2_scaling_configuration")
 
@@ -1241,6 +1241,30 @@ class Cluster(pulumi.CustomResource):
         > **Note:** AWS Neptune does not support user name/password–based access control.
         See the AWS [Docs](https://docs.aws.amazon.com/neptune/latest/userguide/limits.html) for more information.
 
+        ### Neptune Serverless
+
+        **Neptune serverless has some limitations. Please see the [limitations on the AWS documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html#neptune-serverless-limitations) before jumping into Neptune Serverless.**
+
+        Neptune serverless requires that the `engine_version` attribute must be `1.2.0.1` or above. Also, you need to provide a cluster parameter group compatible with the family `neptune1.2`. In the example below, the default cluster parameter group is used.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.neptune.Cluster("example",
+            serverless_v2_scaling_configuration={},
+            cluster_identifier="neptune-cluster-development",
+            engine="neptune",
+            engine_version="1.2.0.1",
+            neptune_cluster_parameter_group_name="default.neptune1.2",
+            skip_final_snapshot=True,
+            apply_immediately=True)
+        example_cluster_instance = aws.neptune.ClusterInstance("example",
+            cluster_identifier=example.cluster_identifier,
+            instance_class="db.serverless",
+            neptune_parameter_group_name="default.neptune1.2")
+        ```
+
         ## Import
 
         Using `pulumi import`, import `neptune.Cluster` using the cluster identifier. For example:
@@ -1277,7 +1301,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] preferred_maintenance_window: Weekly time range during which system maintenance can occur, in (UTC) e.g., wed:04:00-wed:04:30
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] replication_source_identifier: ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
-        :param pulumi.Input[Union['ClusterServerlessV2ScalingConfigurationArgs', 'ClusterServerlessV2ScalingConfigurationArgsDict', 'outputs.ClusterServerlessV2ScalingConfiguration']] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        :param pulumi.Input[Union['ClusterServerlessV2ScalingConfigurationArgs', 'ClusterServerlessV2ScalingConfigurationArgsDict', 'outputs.ClusterServerlessV2ScalingConfiguration']] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See `serverless_v2_scaling_configuration` Block below.
         :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `final_snapshot_identifier`. Default is `false`.
         :param pulumi.Input[_builtins.str] snapshot_identifier: Whether or not to create this cluster from a snapshot. You can use either the name or ARN when specifying a Neptune cluster snapshot, or the ARN when specifying a Neptune snapshot. Automated snapshots **should not** be used for this attribute, unless from a different cluster. Automated snapshots are deleted as part of cluster destruction when the resource is replaced.
         :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the Neptune cluster is encrypted. The default is `false` if not specified.
@@ -1320,6 +1344,30 @@ class Cluster(pulumi.CustomResource):
 
         > **Note:** AWS Neptune does not support user name/password–based access control.
         See the AWS [Docs](https://docs.aws.amazon.com/neptune/latest/userguide/limits.html) for more information.
+
+        ### Neptune Serverless
+
+        **Neptune serverless has some limitations. Please see the [limitations on the AWS documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html#neptune-serverless-limitations) before jumping into Neptune Serverless.**
+
+        Neptune serverless requires that the `engine_version` attribute must be `1.2.0.1` or above. Also, you need to provide a cluster parameter group compatible with the family `neptune1.2`. In the example below, the default cluster parameter group is used.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.neptune.Cluster("example",
+            serverless_v2_scaling_configuration={},
+            cluster_identifier="neptune-cluster-development",
+            engine="neptune",
+            engine_version="1.2.0.1",
+            neptune_cluster_parameter_group_name="default.neptune1.2",
+            skip_final_snapshot=True,
+            apply_immediately=True)
+        example_cluster_instance = aws.neptune.ClusterInstance("example",
+            cluster_identifier=example.cluster_identifier,
+            instance_class="db.serverless",
+            neptune_parameter_group_name="default.neptune1.2")
+        ```
 
         ## Import
 
@@ -1512,7 +1560,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] reader_endpoint: Read-only endpoint for the Neptune cluster, automatically load-balanced across replicas
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] replication_source_identifier: ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
-        :param pulumi.Input[Union['ClusterServerlessV2ScalingConfigurationArgs', 'ClusterServerlessV2ScalingConfigurationArgsDict', 'outputs.ClusterServerlessV2ScalingConfiguration']] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        :param pulumi.Input[Union['ClusterServerlessV2ScalingConfigurationArgs', 'ClusterServerlessV2ScalingConfigurationArgsDict', 'outputs.ClusterServerlessV2ScalingConfiguration']] serverless_v2_scaling_configuration: If set, create the Neptune cluster as a serverless one. See `serverless_v2_scaling_configuration` Block below.
         :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `final_snapshot_identifier`. Default is `false`.
         :param pulumi.Input[_builtins.str] snapshot_identifier: Whether or not to create this cluster from a snapshot. You can use either the name or ARN when specifying a Neptune cluster snapshot, or the ARN when specifying a Neptune snapshot. Automated snapshots **should not** be used for this attribute, unless from a different cluster. Automated snapshots are deleted as part of cluster destruction when the resource is replaced.
         :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the Neptune cluster is encrypted. The default is `false` if not specified.
@@ -1902,7 +1950,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="serverlessV2ScalingConfiguration")
     def serverless_v2_scaling_configuration(self) -> pulumi.Output[Optional['outputs.ClusterServerlessV2ScalingConfiguration']]:
         """
-        If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        If set, create the Neptune cluster as a serverless one. See `serverless_v2_scaling_configuration` Block below.
         """
         return pulumi.get(self, "serverless_v2_scaling_configuration")
 

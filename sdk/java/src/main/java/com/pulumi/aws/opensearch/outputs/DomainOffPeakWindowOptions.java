@@ -17,6 +17,10 @@ public final class DomainOffPeakWindowOptions {
      * 
      */
     private @Nullable Boolean enabled;
+    /**
+     * @return Configuration block for the off-peak window. Detailed below.
+     * 
+     */
     private @Nullable DomainOffPeakWindowOptionsOffPeakWindow offPeakWindow;
 
     private DomainOffPeakWindowOptions() {}
@@ -27,6 +31,10 @@ public final class DomainOffPeakWindowOptions {
     public Optional<Boolean> enabled() {
         return Optional.ofNullable(this.enabled);
     }
+    /**
+     * @return Configuration block for the off-peak window. Detailed below.
+     * 
+     */
     public Optional<DomainOffPeakWindowOptionsOffPeakWindow> offPeakWindow() {
         return Optional.ofNullable(this.offPeakWindow);
     }

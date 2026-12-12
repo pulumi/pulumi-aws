@@ -179,16 +179,13 @@ namespace Pulumi.Aws.Odb
         /// List of EC2 placement group IDs associated with the ODB network.
         /// </summary>
         public readonly ImmutableArray<string> Ec2PlacementGroupIds;
-        /// <summary>
-        /// Unique identifier of the odb network resource.
-        /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Managed services configuration for the ODB network.
+        /// Managed services configuration for the ODB network. See `ManagedServices` Block below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceResult> ManagedServices;
         /// <summary>
-        /// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+        /// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `OciDnsForwardingConfigs` Block below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkOciDnsForwardingConfigResult> OciDnsForwardingConfigs;
         /// <summary>
@@ -219,9 +216,12 @@ namespace Pulumi.Aws.Odb
         /// Amount of progress made on the current operation on the ODB network, expressed as a percentage.
         /// </summary>
         public readonly double PercentProgress;
+        /// <summary>
+        /// Region enabled for cross-region S3 restore.
+        /// </summary>
         public readonly string Region;
         /// <summary>
-        /// Status of the network resource.
+        /// Status of the Zero-ETL access.
         /// </summary>
         public readonly string Status;
         /// <summary>

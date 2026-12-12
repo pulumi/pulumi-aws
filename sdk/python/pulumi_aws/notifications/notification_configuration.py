@@ -26,18 +26,12 @@ class NotificationConfigurationArgs:
         """
         The set of arguments for constructing a NotificationConfiguration resource.
 
-        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-               maximum length of 256.
-        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-               aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-               notifications). Default: `NONE`.
-        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-               constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
+        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
+        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
+        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-               configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those
-               defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "description", description)
         if aggregation_duration is not None:
@@ -51,8 +45,7 @@ class NotificationConfigurationArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[_builtins.str]:
         """
-        Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-        maximum length of 256.
+        Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
         """
         return pulumi.get(self, "description")
 
@@ -64,9 +57,7 @@ class NotificationConfigurationArgs:
     @pulumi.getter(name="aggregationDuration")
     def aggregation_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-        aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-        notifications). Default: `NONE`.
+        Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
         """
         return pulumi.get(self, "aggregation_duration")
 
@@ -78,8 +69,7 @@ class NotificationConfigurationArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-        constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
+        Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
 
         The following arguments are optional:
         """
@@ -93,9 +83,7 @@ class NotificationConfigurationArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-        configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those
-        defined at the provider-level.
+        Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -116,21 +104,14 @@ class _NotificationConfigurationState:
         """
         Input properties used for looking up and filtering NotificationConfiguration resources.
 
-        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-               aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-               notifications). Default: `NONE`.
+        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
         :param pulumi.Input[_builtins.str] arn: ARN of the NotificationConfiguration.
-        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-               maximum length of 256.
-        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-               constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
+        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
+        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-               configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those
-               defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags`
-               configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if aggregation_duration is not None:
             pulumi.set(__self__, "aggregation_duration", aggregation_duration)
@@ -149,9 +130,7 @@ class _NotificationConfigurationState:
     @pulumi.getter(name="aggregationDuration")
     def aggregation_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-        aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-        notifications). Default: `NONE`.
+        Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
         """
         return pulumi.get(self, "aggregation_duration")
 
@@ -175,8 +154,7 @@ class _NotificationConfigurationState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-        maximum length of 256.
+        Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
         """
         return pulumi.get(self, "description")
 
@@ -188,8 +166,7 @@ class _NotificationConfigurationState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-        constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
+        Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
 
         The following arguments are optional:
         """
@@ -203,9 +180,7 @@ class _NotificationConfigurationState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-        configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those
-        defined at the provider-level.
+        Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -217,8 +192,7 @@ class _NotificationConfigurationState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of tags assigned to the resource, including those inherited from the provider `default_tags`
-        configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -285,18 +259,12 @@ class NotificationConfiguration(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-               aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-               notifications). Default: `NONE`.
-        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-               maximum length of 256.
-        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-               constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
+        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
+        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
+        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-               configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those
-               defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
     @overload
@@ -408,21 +376,14 @@ class NotificationConfiguration(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-               aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-               notifications). Default: `NONE`.
+        :param pulumi.Input[_builtins.str] aggregation_duration: Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
         :param pulumi.Input[_builtins.str] arn: ARN of the NotificationConfiguration.
-        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-               maximum length of 256.
-        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-               constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
+        :param pulumi.Input[_builtins.str] description: Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
+        :param pulumi.Input[_builtins.str] name: Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-               configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those
-               defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags`
-               configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -458,9 +419,7 @@ class NotificationConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="aggregationDuration")
     def aggregation_duration(self) -> pulumi.Output[_builtins.str]:
         """
-        Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-        aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-        notifications). Default: `NONE`.
+        Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
         """
         return pulumi.get(self, "aggregation_duration")
 
@@ -476,8 +435,7 @@ class NotificationConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
-        Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-        maximum length of 256.
+        Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
         """
         return pulumi.get(self, "description")
 
@@ -485,8 +443,7 @@ class NotificationConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-        constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
+        Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\\-]+`.
 
         The following arguments are optional:
         """
@@ -496,9 +453,7 @@ class NotificationConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-        configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those
-        defined at the provider-level.
+        Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -506,8 +461,7 @@ class NotificationConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Map of tags assigned to the resource, including those inherited from the provider `default_tags`
-        configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

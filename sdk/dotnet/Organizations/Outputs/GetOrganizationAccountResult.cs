@@ -34,7 +34,7 @@ namespace Pulumi.Aws.Organizations.Outputs
         /// </summary>
         public readonly string JoinedTimestamp;
         /// <summary>
-        /// Name of the policy type.
+        /// Name of the root.
         /// </summary>
         public readonly string Name;
         /// <summary>

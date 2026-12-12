@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkManager.Outputs
     [OutputType]
     public sealed class ConnectPeerConfiguration
     {
+        /// <summary>
+        /// BGP configurations of the Connect peer. See `BgpConfigurations` Block for details.
+        /// </summary>
         public readonly ImmutableArray<Outputs.ConnectPeerConfigurationBgpConfiguration> BgpConfigurations;
         /// <summary>
         /// Connect peer core network address.
@@ -28,6 +31,9 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// The following arguments are optional:
         /// </summary>
         public readonly string? PeerAddress;
+        /// <summary>
+        /// Tunnel protocol used for the Connect peer.
+        /// </summary>
         public readonly string? Protocol;
 
         [OutputConstructor]

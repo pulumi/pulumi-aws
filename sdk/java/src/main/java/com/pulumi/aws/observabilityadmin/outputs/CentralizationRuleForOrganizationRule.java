@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class CentralizationRuleForOrganizationRule {
     /**
-     * @return Configuration block for the destination where telemetry will be centralized. See `destination` below.
+     * @return Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
      * 
      */
     private CentralizationRuleForOrganizationRuleDestination destination;
     /**
-     * @return Configuration block for the source of logs to be centralized. See `source` below.
+     * @return Configuration block for the source of logs to be centralized. See `source` Block below.
      * 
      */
     private CentralizationRuleForOrganizationRuleSource source;
 
     private CentralizationRuleForOrganizationRule() {}
     /**
-     * @return Configuration block for the destination where telemetry will be centralized. See `destination` below.
+     * @return Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
      * 
      */
     public CentralizationRuleForOrganizationRuleDestination destination() {
         return this.destination;
     }
     /**
-     * @return Configuration block for the source of logs to be centralized. See `source` below.
+     * @return Configuration block for the source of logs to be centralized. See `source` Block below.
      * 
      */
     public CentralizationRuleForOrganizationRuleSource source() {

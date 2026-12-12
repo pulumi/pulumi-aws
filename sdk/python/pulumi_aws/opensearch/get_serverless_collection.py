@@ -117,13 +117,16 @@ class GetServerlessCollectionResult:
     @pulumi.getter(name="failureCode")
     def failure_code(self) -> _builtins.str:
         """
-        A failure code associated with the collection.
+        Failure code associated with the collection.
         """
         return pulumi.get(self, "failure_code")
 
     @_builtins.property
     @pulumi.getter(name="failureMessage")
     def failure_message(self) -> _builtins.str:
+        """
+        Failure message associated with the collection.
+        """
         return pulumi.get(self, "failure_message")
 
     @_builtins.property
@@ -135,7 +138,7 @@ class GetServerlessCollectionResult:
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> _builtins.str:
         """
-        The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+        ARN of the Amazon Web Services KMS key used to encrypt the collection.
         """
         return pulumi.get(self, "kms_key_arn")
 
@@ -161,7 +164,7 @@ class GetServerlessCollectionResult:
     @pulumi.getter(name="standbyReplicas")
     def standby_replicas(self) -> _builtins.str:
         """
-        Indicates whether standby replicas should be used for a collection.
+        Whether standby replicas should be used for a collection.
         """
         return pulumi.get(self, "standby_replicas")
 
@@ -169,7 +172,7 @@ class GetServerlessCollectionResult:
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A map of tags to assign to the collection.
+        Map of tags assigned to the collection.
         """
         return pulumi.get(self, "tags")
 
@@ -226,9 +229,9 @@ def get_serverless_collection(id: Optional[_builtins.str] = None,
 
     :param _builtins.str id: ID of the collection.
     :param _builtins.str name: Name of the collection.
+    :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
            
            > Exactly one of `id` or `name` is required.
-    :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -274,9 +277,9 @@ def get_serverless_collection_output(id: pulumi.Input[Optional[Optional[_builtin
 
     :param _builtins.str id: ID of the collection.
     :param _builtins.str name: Name of the collection.
+    :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
            
            > Exactly one of `id` or `name` is required.
-    :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     """
     __args__ = dict()
     __args__['id'] = id

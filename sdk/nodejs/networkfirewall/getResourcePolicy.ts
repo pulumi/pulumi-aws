@@ -49,7 +49,7 @@ export interface GetResourcePolicyResult {
      */
     readonly id: string;
     /**
-     * The policy for the resource.
+     * Policy for the resource.
      */
     readonly policy: string;
     readonly region: string;

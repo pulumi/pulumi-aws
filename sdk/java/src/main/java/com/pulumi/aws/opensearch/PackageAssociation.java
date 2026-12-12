@@ -114,9 +114,17 @@ public class PackageAssociation extends com.pulumi.resources.CustomResource {
     public Output<String> packageId() {
         return this.packageId;
     }
+    /**
+     * Reference path for the package.
+     * 
+     */
     @Export(name="referencePath", refs={String.class}, tree="[0]")
     private Output<String> referencePath;
 
+    /**
+     * @return Reference path for the package.
+     * 
+     */
     public Output<String> referencePath() {
         return this.referencePath;
     }

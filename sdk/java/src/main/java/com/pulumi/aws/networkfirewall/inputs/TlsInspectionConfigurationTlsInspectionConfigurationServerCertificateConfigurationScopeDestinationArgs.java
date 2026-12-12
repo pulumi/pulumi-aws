@@ -15,14 +15,14 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
     public static final TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs Empty = new TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs();
 
     /**
-     * An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+     * IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
      * 
      */
     @Import(name="addressDefinition", required=true)
     private Output<String> addressDefinition;
 
     /**
-     * @return An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+     * @return IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
      * 
      */
     public Output<String> addressDefinition() {
@@ -54,7 +54,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param addressDefinition An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+         * @param addressDefinition IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         }
 
         /**
-         * @param addressDefinition An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+         * @param addressDefinition IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
          * 
          * @return builder
          * 

@@ -27,7 +27,7 @@ class FirewallTransitGatewayAttachmentAccepterArgs:
         """
         The set of arguments for constructing a FirewallTransitGatewayAttachmentAccepter resource.
 
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "transit_gateway_attachment_id", transit_gateway_attachment_id)
@@ -40,7 +40,7 @@ class FirewallTransitGatewayAttachmentAccepterArgs:
     @pulumi.getter(name="transitGatewayAttachmentId")
     def transit_gateway_attachment_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         return pulumi.get(self, "transit_gateway_attachment_id")
 
@@ -80,7 +80,7 @@ class _FirewallTransitGatewayAttachmentAccepterState:
         Input properties used for looking up and filtering FirewallTransitGatewayAttachmentAccepter resources.
 
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         if region is not None:
             pulumi.set(__self__, "region", region)
@@ -114,7 +114,7 @@ class _FirewallTransitGatewayAttachmentAccepterState:
     @pulumi.getter(name="transitGatewayAttachmentId")
     def transit_gateway_attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         return pulumi.get(self, "transit_gateway_attachment_id")
 
@@ -166,7 +166,7 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         ...
     @overload
@@ -257,7 +257,7 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -297,7 +297,7 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
     @pulumi.getter(name="transitGatewayAttachmentId")
     def transit_gateway_attachment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         return pulumi.get(self, "transit_gateway_attachment_id")
 

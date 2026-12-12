@@ -44,19 +44,19 @@ namespace Pulumi.Aws.NetworkManager
     public partial class AttachmentRoutingPolicyLabel : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the attachment to apply the routing policy label to.
+        /// ID of the attachment to apply the routing policy label to.
         /// </summary>
         [Output("attachmentId")]
         public Output<string> AttachmentId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the core network containing the attachment.
+        /// ID of the core network containing the attachment.
         /// </summary>
         [Output("coreNetworkId")]
         public Output<string> CoreNetworkId { get; private set; } = null!;
 
         /// <summary>
-        /// The routing policy label to apply to the attachment.
+        /// Routing policy label to apply to the attachment.
         /// </summary>
         [Output("routingPolicyLabel")]
         public Output<string> RoutingPolicyLabel { get; private set; } = null!;
@@ -108,19 +108,19 @@ namespace Pulumi.Aws.NetworkManager
     public sealed class AttachmentRoutingPolicyLabelArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the attachment to apply the routing policy label to.
+        /// ID of the attachment to apply the routing policy label to.
         /// </summary>
         [Input("attachmentId", required: true)]
         public Input<string> AttachmentId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the core network containing the attachment.
+        /// ID of the core network containing the attachment.
         /// </summary>
         [Input("coreNetworkId", required: true)]
         public Input<string> CoreNetworkId { get; set; } = null!;
 
         /// <summary>
-        /// The routing policy label to apply to the attachment.
+        /// Routing policy label to apply to the attachment.
         /// </summary>
         [Input("routingPolicyLabel", required: true)]
         public Input<string> RoutingPolicyLabel { get; set; } = null!;
@@ -134,19 +134,19 @@ namespace Pulumi.Aws.NetworkManager
     public sealed class AttachmentRoutingPolicyLabelState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the attachment to apply the routing policy label to.
+        /// ID of the attachment to apply the routing policy label to.
         /// </summary>
         [Input("attachmentId")]
         public Input<string>? AttachmentId { get; set; }
 
         /// <summary>
-        /// The ID of the core network containing the attachment.
+        /// ID of the core network containing the attachment.
         /// </summary>
         [Input("coreNetworkId")]
         public Input<string>? CoreNetworkId { get; set; }
 
         /// <summary>
-        /// The routing policy label to apply to the attachment.
+        /// Routing policy label to apply to the attachment.
         /// </summary>
         [Input("routingPolicyLabel")]
         public Input<string>? RoutingPolicyLabel { get; set; }

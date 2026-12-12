@@ -96,10 +96,6 @@ public final class GetCloudExadataInfrastructureResult {
      * 
      */
     private String displayName;
-    /**
-     * @return Unique identifier of the Exadata infrastructure.
-     * 
-     */
     private String id;
     /**
      * @return Oracle Cloud Identifier (OCID) of the last maintenance run for the Exadata infrastructure.
@@ -326,10 +322,6 @@ public final class GetCloudExadataInfrastructureResult {
     public String displayName() {
         return this.displayName;
     }
-    /**
-     * @return Unique identifier of the Exadata infrastructure.
-     * 
-     */
     public String id() {
         return this.id;
     }

@@ -10,9 +10,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout {
+    /**
+     * @return Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
+     * 
+     */
     private Integer tcpIdleTimeoutSeconds;
 
     private GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout() {}
+    /**
+     * @return Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
+     * 
+     */
     public Integer tcpIdleTimeoutSeconds() {
         return this.tcpIdleTimeoutSeconds;
     }

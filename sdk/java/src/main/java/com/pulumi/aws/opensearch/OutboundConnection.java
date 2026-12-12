@@ -104,28 +104,28 @@ public class OutboundConnection extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.acceptConnection);
     }
     /**
-     * Specifies the connection alias that will be used by the customer for this connection.
+     * Connection alias that will be used by the customer for this connection.
      * 
      */
     @Export(name="connectionAlias", refs={String.class}, tree="[0]")
     private Output<String> connectionAlias;
 
     /**
-     * @return Specifies the connection alias that will be used by the customer for this connection.
+     * @return Connection alias that will be used by the customer for this connection.
      * 
      */
     public Output<String> connectionAlias() {
         return this.connectionAlias;
     }
     /**
-     * Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+     * Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
      * 
      */
     @Export(name="connectionMode", refs={String.class}, tree="[0]")
     private Output<String> connectionMode;
 
     /**
-     * @return Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+     * @return Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
      * 
      */
     public Output<String> connectionMode() {

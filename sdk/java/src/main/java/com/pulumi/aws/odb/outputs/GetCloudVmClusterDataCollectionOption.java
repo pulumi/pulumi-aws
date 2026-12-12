@@ -10,17 +10,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCloudVmClusterDataCollectionOption {
+    /**
+     * @return Whether diagnostic events are enabled for the VM cluster.
+     * 
+     */
     private Boolean isDiagnosticsEventsEnabled;
+    /**
+     * @return Whether health monitoring is enabled for the VM cluster.
+     * 
+     */
     private Boolean isHealthMonitoringEnabled;
+    /**
+     * @return Whether incident logs are enabled for the VM cluster.
+     * 
+     */
     private Boolean isIncidentLogsEnabled;
 
     private GetCloudVmClusterDataCollectionOption() {}
+    /**
+     * @return Whether diagnostic events are enabled for the VM cluster.
+     * 
+     */
     public Boolean isDiagnosticsEventsEnabled() {
         return this.isDiagnosticsEventsEnabled;
     }
+    /**
+     * @return Whether health monitoring is enabled for the VM cluster.
+     * 
+     */
     public Boolean isHealthMonitoringEnabled() {
         return this.isHealthMonitoringEnabled;
     }
+    /**
+     * @return Whether incident logs are enabled for the VM cluster.
+     * 
+     */
     public Boolean isIncidentLogsEnabled() {
         return this.isIncidentLogsEnabled;
     }

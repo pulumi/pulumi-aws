@@ -47,7 +47,7 @@ namespace Pulumi.Aws.Ec2
     public partial class NetworkAclAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the network ACL.
+        /// ID of the network ACL.
         /// </summary>
         [Output("networkAclId")]
         public Output<string> NetworkAclId { get; private set; } = null!;
@@ -59,7 +59,7 @@ namespace Pulumi.Aws.Ec2
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the associated Subnet.
+        /// ID of the associated Subnet.
         /// </summary>
         [Output("subnetId")]
         public Output<string> SubnetId { get; private set; } = null!;
@@ -111,7 +111,7 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkAclAssociationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the network ACL.
+        /// ID of the network ACL.
         /// </summary>
         [Input("networkAclId", required: true)]
         public Input<string> NetworkAclId { get; set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ID of the associated Subnet.
+        /// ID of the associated Subnet.
         /// </summary>
         [Input("subnetId", required: true)]
         public Input<string> SubnetId { get; set; } = null!;
@@ -137,7 +137,7 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkAclAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the network ACL.
+        /// ID of the network ACL.
         /// </summary>
         [Input("networkAclId")]
         public Input<string>? NetworkAclId { get; set; }
@@ -149,7 +149,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ID of the associated Subnet.
+        /// ID of the associated Subnet.
         /// </summary>
         [Input("subnetId")]
         public Input<string>? SubnetId { get; set; }

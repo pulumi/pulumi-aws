@@ -71,7 +71,7 @@ export class NetworkAclAssociation extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      */
     declare public readonly networkAclId: pulumi.Output<string>;
     /**
@@ -79,7 +79,7 @@ export class NetworkAclAssociation extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The ID of the associated Subnet.
+     * ID of the associated Subnet.
      */
     declare public readonly subnetId: pulumi.Output<string>;
 
@@ -121,7 +121,7 @@ export class NetworkAclAssociation extends pulumi.CustomResource {
  */
 export interface NetworkAclAssociationState {
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      */
     networkAclId?: pulumi.Input<string | undefined>;
     /**
@@ -129,7 +129,7 @@ export interface NetworkAclAssociationState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the associated Subnet.
+     * ID of the associated Subnet.
      */
     subnetId?: pulumi.Input<string | undefined>;
 }
@@ -139,7 +139,7 @@ export interface NetworkAclAssociationState {
  */
 export interface NetworkAclAssociationArgs {
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      */
     networkAclId: pulumi.Input<string>;
     /**
@@ -147,7 +147,7 @@ export interface NetworkAclAssociationArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the associated Subnet.
+     * ID of the associated Subnet.
      */
     subnetId: pulumi.Input<string>;
 }

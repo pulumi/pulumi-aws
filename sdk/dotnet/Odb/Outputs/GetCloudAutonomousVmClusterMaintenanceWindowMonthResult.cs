@@ -13,6 +13,9 @@ namespace Pulumi.Aws.Odb.Outputs
     [OutputType]
     public sealed class GetCloudAutonomousVmClusterMaintenanceWindowMonthResult
     {
+        /// <summary>
+        /// Name of the month.
+        /// </summary>
         public readonly string Name;
 
         [OutputConstructor]

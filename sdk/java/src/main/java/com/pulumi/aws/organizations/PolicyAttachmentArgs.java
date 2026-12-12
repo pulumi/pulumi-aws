@@ -18,14 +18,14 @@ public final class PolicyAttachmentArgs extends com.pulumi.resources.ResourceArg
     public static final PolicyAttachmentArgs Empty = new PolicyAttachmentArgs();
 
     /**
-     * The unique identifier (ID) of the policy that you want to attach to the target.
+     * Unique identifier (ID) of the policy that you want to attach to the target.
      * 
      */
     @Import(name="policyId", required=true)
     private Output<String> policyId;
 
     /**
-     * @return The unique identifier (ID) of the policy that you want to attach to the target.
+     * @return Unique identifier (ID) of the policy that you want to attach to the target.
      * 
      */
     public Output<String> policyId() {
@@ -48,14 +48,14 @@ public final class PolicyAttachmentArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+     * Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
      * 
      */
     @Import(name="targetId", required=true)
     private Output<String> targetId;
 
     /**
-     * @return The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+     * @return Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
      * 
      */
     public Output<String> targetId() {
@@ -89,7 +89,7 @@ public final class PolicyAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param policyId The unique identifier (ID) of the policy that you want to attach to the target.
+         * @param policyId Unique identifier (ID) of the policy that you want to attach to the target.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class PolicyAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param policyId The unique identifier (ID) of the policy that you want to attach to the target.
+         * @param policyId Unique identifier (ID) of the policy that you want to attach to the target.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class PolicyAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param targetId The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+         * @param targetId Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class PolicyAttachmentArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param targetId The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+         * @param targetId Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
          * 
          * @return builder
          * 

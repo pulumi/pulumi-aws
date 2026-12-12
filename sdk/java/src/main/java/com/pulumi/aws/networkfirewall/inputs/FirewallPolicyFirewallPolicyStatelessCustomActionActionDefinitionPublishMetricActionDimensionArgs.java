@@ -15,14 +15,14 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefini
     public static final FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs Empty = new FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs();
 
     /**
-     * The string value to use in the custom metric dimension.
+     * String value to use in the custom metric dimension.
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return The string value to use in the custom metric dimension.
+     * @return String value to use in the custom metric dimension.
      * 
      */
     public Output<String> value() {
@@ -54,7 +54,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefini
         }
 
         /**
-         * @param value The string value to use in the custom metric dimension.
+         * @param value String value to use in the custom metric dimension.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefini
         }
 
         /**
-         * @param value The string value to use in the custom metric dimension.
+         * @param value String value to use in the custom metric dimension.
          * 
          * @return builder
          * 

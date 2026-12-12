@@ -231,7 +231,7 @@ type ConnectPeer struct {
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// Connect peer BGP options. See bgpOptions for more information.
 	BgpOptions ConnectPeerBgpOptionsOutput `pulumi:"bgpOptions"`
-	// Configuration of the Connect peer.
+	// Configuration of the Connect peer. See `configuration` Block for details.
 	Configurations ConnectPeerConfigurationArrayOutput `pulumi:"configurations"`
 	// ID of the connection attachment.
 	ConnectAttachmentId pulumi.StringOutput `pulumi:"connectAttachmentId"`
@@ -301,7 +301,7 @@ type connectPeerState struct {
 	Arn *string `pulumi:"arn"`
 	// Connect peer BGP options. See bgpOptions for more information.
 	BgpOptions *ConnectPeerBgpOptions `pulumi:"bgpOptions"`
-	// Configuration of the Connect peer.
+	// Configuration of the Connect peer. See `configuration` Block for details.
 	Configurations []ConnectPeerConfiguration `pulumi:"configurations"`
 	// ID of the connection attachment.
 	ConnectAttachmentId *string `pulumi:"connectAttachmentId"`
@@ -336,7 +336,7 @@ type ConnectPeerState struct {
 	Arn pulumi.StringPtrInput
 	// Connect peer BGP options. See bgpOptions for more information.
 	BgpOptions ConnectPeerBgpOptionsPtrInput
-	// Configuration of the Connect peer.
+	// Configuration of the Connect peer. See `configuration` Block for details.
 	Configurations ConnectPeerConfigurationArrayInput
 	// ID of the connection attachment.
 	ConnectAttachmentId pulumi.StringPtrInput
@@ -512,7 +512,7 @@ func (o ConnectPeerOutput) BgpOptions() ConnectPeerBgpOptionsOutput {
 	return o.ApplyT(func(v *ConnectPeer) ConnectPeerBgpOptionsOutput { return v.BgpOptions }).(ConnectPeerBgpOptionsOutput)
 }
 
-// Configuration of the Connect peer.
+// Configuration of the Connect peer. See `configuration` Block for details.
 func (o ConnectPeerOutput) Configurations() ConnectPeerConfigurationArrayOutput {
 	return o.ApplyT(func(v *ConnectPeer) ConnectPeerConfigurationArrayOutput { return v.Configurations }).(ConnectPeerConfigurationArrayOutput)
 }

@@ -15,14 +15,14 @@ public final class DelegatedAdministratorArgs extends com.pulumi.resources.Resou
     public static final DelegatedAdministratorArgs Empty = new DelegatedAdministratorArgs();
 
     /**
-     * The account ID number of the member account in the organization to register as a delegated administrator.
+     * Account ID number of the member account in the organization to register as a delegated administrator.
      * 
      */
     @Import(name="accountId", required=true)
     private Output<String> accountId;
 
     /**
-     * @return The account ID number of the member account in the organization to register as a delegated administrator.
+     * @return Account ID number of the member account in the organization to register as a delegated administrator.
      * 
      */
     public Output<String> accountId() {
@@ -30,14 +30,14 @@ public final class DelegatedAdministratorArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * Service principal of the AWS service for which you want to make the member account a delegated administrator.
      * 
      */
     @Import(name="servicePrincipal", required=true)
     private Output<String> servicePrincipal;
 
     /**
-     * @return The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * @return Service principal of the AWS service for which you want to make the member account a delegated administrator.
      * 
      */
     public Output<String> servicePrincipal() {
@@ -70,7 +70,7 @@ public final class DelegatedAdministratorArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param accountId The account ID number of the member account in the organization to register as a delegated administrator.
+         * @param accountId Account ID number of the member account in the organization to register as a delegated administrator.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class DelegatedAdministratorArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param accountId The account ID number of the member account in the organization to register as a delegated administrator.
+         * @param accountId Account ID number of the member account in the organization to register as a delegated administrator.
          * 
          * @return builder
          * 
@@ -91,7 +91,7 @@ public final class DelegatedAdministratorArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param servicePrincipal The service principal of the AWS service for which you want to make the member account a delegated administrator.
+         * @param servicePrincipal Service principal of the AWS service for which you want to make the member account a delegated administrator.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class DelegatedAdministratorArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param servicePrincipal The service principal of the AWS service for which you want to make the member account a delegated administrator.
+         * @param servicePrincipal Service principal of the AWS service for which you want to make the member account a delegated administrator.
          * 
          * @return builder
          * 

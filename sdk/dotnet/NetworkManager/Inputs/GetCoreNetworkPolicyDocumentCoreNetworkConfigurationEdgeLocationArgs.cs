@@ -22,7 +22,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private InputList<string>? _insideCidrBlocks;
 
         /// <summary>
-        /// The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `InsideCidrBlocks`.
+        /// Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `InsideCidrBlocks`.
         /// </summary>
         public InputList<string> InsideCidrBlocks
         {
@@ -30,6 +30,9 @@ namespace Pulumi.Aws.NetworkManager.Inputs
             set => _insideCidrBlocks = value;
         }
 
+        /// <summary>
+        /// AWS Region code, such as `us-east-1`.
+        /// </summary>
         [Input("location", required: true)]
         public Input<string> Location { get; set; } = null!;
 

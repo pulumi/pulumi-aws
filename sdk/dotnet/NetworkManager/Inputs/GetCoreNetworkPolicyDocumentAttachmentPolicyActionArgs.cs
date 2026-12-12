@@ -13,26 +13,23 @@ namespace Pulumi.Aws.NetworkManager.Inputs
     public sealed class GetCoreNetworkPolicyDocumentAttachmentPolicyActionInputArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the network function group to attach to the attachment policy.
+        /// Name of the network function group to attach to the attachment policy.
         /// </summary>
         [Input("addToNetworkFunctionGroup")]
         public Input<string>? AddToNetworkFunctionGroup { get; set; }
 
         /// <summary>
-        /// Defines how a segment is mapped. Values can be `Constant` or `Tag`. `Constant` statically defines the segment to associate the attachment to. `Tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+        /// Method that defines how a segment is mapped. Values can be `Constant` or `Tag`. `Constant` statically defines the segment to associate the attachment to. `Tag` uses the value of a tag to dynamically try to map to a segment.
         /// </summary>
         [Input("associationMethod")]
         public Input<string>? AssociationMethod { get; set; }
 
         /// <summary>
-        /// Determines if this mapping should override the segment value for `RequireAttachmentAcceptance`. You can only set this to `True`, indicating that this setting applies only to segments that have `RequireAttachmentAcceptance` set to `False`. If the segment already has the default `RequireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+        /// Whether this mapping should override the segment value for `RequireAttachmentAcceptance`. You can only set this to `True`, indicating that this setting applies only to segments that have `RequireAttachmentAcceptance` set to `False`. If the segment already has the default `RequireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
         /// </summary>
         [Input("requireAcceptance")]
         public Input<bool>? RequireAcceptance { get; set; }
 
-        /// <summary>
-        /// Name of the `Segment` to share as defined in the `Segments` section. This is used only when the `AssociationMethod` is `Constant`.
-        /// </summary>
         [Input("segment")]
         public Input<string>? Segment { get; set; }
 

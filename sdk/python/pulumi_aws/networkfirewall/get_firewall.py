@@ -98,16 +98,13 @@ class GetFirewallResult:
     @_builtins.property
     @pulumi.getter
     def arn(self) -> _builtins.str:
-        """
-        ARN of the firewall.
-        """
         return pulumi.get(self, "arn")
 
     @_builtins.property
     @pulumi.getter(name="availabilityZoneChangeProtection")
     def availability_zone_change_protection(self) -> _builtins.bool:
         """
-        Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+        Whether the firewall is protected against changes to its Availability Zone configuration.
         """
         return pulumi.get(self, "availability_zone_change_protection")
 
@@ -123,7 +120,7 @@ class GetFirewallResult:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> _builtins.bool:
         """
-        A flag indicating whether the firewall is protected against deletion.
+        Whether the firewall is protected against deletion.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -163,7 +160,7 @@ class GetFirewallResult:
     @pulumi.getter(name="firewallPolicyChangeProtection")
     def firewall_policy_change_protection(self) -> _builtins.bool:
         """
-        A flag indicating whether the firewall is protected against a change to the firewall policy association.
+        Whether the firewall is protected against a change to the firewall policy association.
         """
         return pulumi.get(self, "firewall_policy_change_protection")
 
@@ -199,9 +196,6 @@ class GetFirewallResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        Descriptive name of the firewall.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
@@ -213,7 +207,7 @@ class GetFirewallResult:
     @pulumi.getter(name="subnetChangeProtection")
     def subnet_change_protection(self) -> _builtins.bool:
         """
-        A flag indicating whether the firewall is protected against changes to the subnet associations.
+        Whether the firewall is protected against changes to the subnet associations.
         """
         return pulumi.get(self, "subnet_change_protection")
 
@@ -237,7 +231,7 @@ class GetFirewallResult:
     @pulumi.getter(name="transitGatewayId")
     def transit_gateway_id(self) -> _builtins.str:
         """
-        The unique identifier of the transit gateway associated with this firewall.
+        Unique identifier of the transit gateway associated with this firewall.
         """
         return pulumi.get(self, "transit_gateway_id")
 
@@ -245,7 +239,7 @@ class GetFirewallResult:
     @pulumi.getter(name="transitGatewayOwnerAccountId")
     def transit_gateway_owner_account_id(self) -> _builtins.str:
         """
-        The AWS account ID that owns the transit gateway.
+        AWS account ID that owns the transit gateway.
         """
         return pulumi.get(self, "transit_gateway_owner_account_id")
 
@@ -348,11 +342,9 @@ def get_firewall(arn: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str arn: ARN of the firewall.
+    :param _builtins.str arn: ARN of the firewall. One or more of `arn` and `name` is required.
     :param _builtins.str firewall_type: Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
-    :param _builtins.str name: Descriptive name of the firewall.
-           
-           One or more of `arn` and `name` is required.
+    :param _builtins.str name: Descriptive name of the firewall. One or more of `arn` and `name` is required.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param Mapping[str, _builtins.str] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
     """
@@ -440,11 +432,9 @@ def get_firewall_output(arn: pulumi.Input[Optional[Optional[_builtins.str]]] = N
     ```
 
 
-    :param _builtins.str arn: ARN of the firewall.
+    :param _builtins.str arn: ARN of the firewall. One or more of `arn` and `name` is required.
     :param _builtins.str firewall_type: Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
-    :param _builtins.str name: Descriptive name of the firewall.
-           
-           One or more of `arn` and `name` is required.
+    :param _builtins.str name: Descriptive name of the firewall. One or more of `arn` and `name` is required.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param Mapping[str, _builtins.str] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
     """

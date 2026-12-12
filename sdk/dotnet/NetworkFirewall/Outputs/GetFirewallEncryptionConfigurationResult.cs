@@ -14,11 +14,11 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class GetFirewallEncryptionConfigurationResult
     {
         /// <summary>
-        /// The ID of the KMS customer managed key.
+        /// ID of the KMS customer managed key.
         /// </summary>
         public readonly string KeyId;
         /// <summary>
-        /// The type of the KMS key use by the firewall.
+        /// Type of the KMS key used by the firewall.
         /// </summary>
         public readonly string Type;
 

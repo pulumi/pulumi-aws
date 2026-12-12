@@ -11874,6 +11874,10 @@ public final class Ec2Functions {
     /**
      * Provides details about a specific VPC NAT Gateway.
      * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -11947,6 +11951,10 @@ public final class Ec2Functions {
     }
     /**
      * Provides details about a specific VPC NAT Gateway.
+     * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
      * 
      * ## Example Usage
      * 
@@ -12022,6 +12030,10 @@ public final class Ec2Functions {
     /**
      * Provides details about a specific VPC NAT Gateway.
      * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -12095,6 +12107,10 @@ public final class Ec2Functions {
     }
     /**
      * Provides details about a specific VPC NAT Gateway.
+     * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
      * 
      * ## Example Usage
      * 
@@ -12170,6 +12186,10 @@ public final class Ec2Functions {
     /**
      * Provides details about a specific VPC NAT Gateway.
      * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -12244,6 +12264,10 @@ public final class Ec2Functions {
     /**
      * Provides details about a specific VPC NAT Gateway.
      * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -12317,6 +12341,10 @@ public final class Ec2Functions {
     }
     /**
      * Provides details about a specific VPC NAT Gateway.
+     * 
+     * The arguments of this data source act as filters for querying the available
+     * NAT Gateways in the current Region. The given filters must match exactly one
+     * NAT Gateway whose data will be exported as attributes.
      * 
      * ## Example Usage
      * 

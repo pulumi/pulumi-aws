@@ -28,11 +28,11 @@ class ScopeArgs:
         """
         The set of arguments for constructing a Scope resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ScopeTargetArgs']]] targets: The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        :param pulumi.Input[Sequence[pulumi.Input['ScopeTargetArgs']]] targets: Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "targets", targets)
         if region is not None:
@@ -46,7 +46,7 @@ class ScopeArgs:
     @pulumi.getter
     def targets(self) -> pulumi.Input[Sequence[pulumi.Input['ScopeTargetArgs']]]:
         """
-        The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 
         The following arguments are optional:
         """
@@ -72,7 +72,7 @@ class ScopeArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -105,10 +105,10 @@ class _ScopeState:
 
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] scope_arn: ARN of the scope.
-        :param pulumi.Input[_builtins.str] scope_id: The identifier for the scope that includes the resources you want to get data results for.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[Sequence[pulumi.Input['ScopeTargetArgs']]] targets: The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        :param pulumi.Input[_builtins.str] scope_id: Identifier for the scope that includes the resources you want to get data results for.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Sequence[pulumi.Input['ScopeTargetArgs']]] targets: Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
                
                The following arguments are optional:
         """
@@ -155,7 +155,7 @@ class _ScopeState:
     @pulumi.getter(name="scopeId")
     def scope_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier for the scope that includes the resources you want to get data results for.
+        Identifier for the scope that includes the resources you want to get data results for.
         """
         return pulumi.get(self, "scope_id")
 
@@ -167,7 +167,7 @@ class _ScopeState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -179,7 +179,7 @@ class _ScopeState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -191,7 +191,7 @@ class _ScopeState:
     @pulumi.getter
     def targets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScopeTargetArgs']]]]:
         """
-        The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 
         The following arguments are optional:
         """
@@ -261,8 +261,8 @@ class Scope(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScopeTargetArgs', 'ScopeTargetArgsDict', 'outputs.ScopeTarget']]]] targets: The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScopeTargetArgs', 'ScopeTargetArgsDict', 'outputs.ScopeTarget']]]] targets: Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
                
                The following arguments are optional:
         """
@@ -371,10 +371,10 @@ class Scope(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] scope_arn: ARN of the scope.
-        :param pulumi.Input[_builtins.str] scope_id: The identifier for the scope that includes the resources you want to get data results for.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScopeTargetArgs', 'ScopeTargetArgsDict', 'outputs.ScopeTarget']]]] targets: The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        :param pulumi.Input[_builtins.str] scope_id: Identifier for the scope that includes the resources you want to get data results for.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScopeTargetArgs', 'ScopeTargetArgsDict', 'outputs.ScopeTarget']]]] targets: Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
                
                The following arguments are optional:
         """
@@ -431,7 +431,7 @@ class Scope(pulumi.CustomResource):
     @pulumi.getter(name="scopeId")
     def scope_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier for the scope that includes the resources you want to get data results for.
+        Identifier for the scope that includes the resources you want to get data results for.
         """
         return pulumi.get(self, "scope_id")
 
@@ -439,7 +439,7 @@ class Scope(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -447,7 +447,7 @@ class Scope(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -455,7 +455,7 @@ class Scope(pulumi.CustomResource):
     @pulumi.getter
     def targets(self) -> pulumi.Output[Sequence['outputs.ScopeTarget']]:
         """
-        The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
 
         The following arguments are optional:
         """

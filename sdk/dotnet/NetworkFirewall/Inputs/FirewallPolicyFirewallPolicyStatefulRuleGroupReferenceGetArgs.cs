@@ -21,13 +21,13 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         public Input<string>? DeepThreatInspection { get; set; }
 
         /// <summary>
-        /// Configuration block for override values
+        /// Configuration block for override values. See `Override` Block below for details.
         /// </summary>
         [Input("override")]
         public Input<Inputs.FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideGetArgs>? Override { get; set; }
 
         /// <summary>
-        /// An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `StatefulEngineOptions` block with a `RuleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+        /// Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `StatefulEngineOptions` block with a `RuleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }

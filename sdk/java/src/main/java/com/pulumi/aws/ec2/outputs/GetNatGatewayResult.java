@@ -28,17 +28,17 @@ public final class GetNatGatewayResult {
      */
     private String associationId;
     /**
-     * @return (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+     * @return (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
      * 
      */
     private String autoProvisionZones;
     /**
-     * @return (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+     * @return (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
      * 
      */
     private String autoScalingIps;
     /**
-     * @return Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+     * @return Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
      * 
      */
     private String availabilityMode;
@@ -86,7 +86,7 @@ public final class GetNatGatewayResult {
      */
     private List<String> secondaryAllocationIds;
     /**
-     * @return (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+     * @return (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
      * 
      */
     private Integer secondaryPrivateIpAddressCount;
@@ -116,21 +116,21 @@ public final class GetNatGatewayResult {
         return this.associationId;
     }
     /**
-     * @return (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+     * @return (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
      * 
      */
     public String autoProvisionZones() {
         return this.autoProvisionZones;
     }
     /**
-     * @return (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+     * @return (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
      * 
      */
     public String autoScalingIps() {
         return this.autoScalingIps;
     }
     /**
-     * @return Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+     * @return Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
      * 
      */
     public String availabilityMode() {
@@ -202,7 +202,7 @@ public final class GetNatGatewayResult {
         return this.secondaryAllocationIds;
     }
     /**
-     * @return (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+     * @return (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
      * 
      */
     public Integer secondaryPrivateIpAddressCount() {

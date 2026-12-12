@@ -16,14 +16,14 @@ public final class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs
     public static final NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs Empty = new NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs();
 
     /**
-     * Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+     * Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
      * 
      */
     @Import(name="enaSrdUdpEnabled")
     private @Nullable Output<Boolean> enaSrdUdpEnabled;
 
     /**
-     * @return Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+     * @return Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
      * 
      */
     public Optional<Output<Boolean>> enaSrdUdpEnabled() {
@@ -55,7 +55,7 @@ public final class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs
         }
 
         /**
-         * @param enaSrdUdpEnabled Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+         * @param enaSrdUdpEnabled Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs
         }
 
         /**
-         * @param enaSrdUdpEnabled Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+         * @param enaSrdUdpEnabled Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
          * 
          * @return builder
          * 

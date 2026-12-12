@@ -164,7 +164,7 @@ class _ConnectPeerState:
 
         :param pulumi.Input[_builtins.str] arn: ARN of the Connect peer.
         :param pulumi.Input['ConnectPeerBgpOptionsArgs'] bgp_options: Connect peer BGP options. See bgp_options for more information.
-        :param pulumi.Input[Sequence[pulumi.Input['ConnectPeerConfigurationArgs']]] configurations: Configuration of the Connect peer.
+        :param pulumi.Input[Sequence[pulumi.Input['ConnectPeerConfigurationArgs']]] configurations: Configuration of the Connect peer. See `configuration` Block for details.
         :param pulumi.Input[_builtins.str] connect_attachment_id: ID of the connection attachment.
         :param pulumi.Input[_builtins.str] connect_peer_id: ID of the Connect peer.
         :param pulumi.Input[_builtins.str] core_network_address: Connect peer core network address.
@@ -239,7 +239,7 @@ class _ConnectPeerState:
     @pulumi.getter
     def configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ConnectPeerConfigurationArgs']]]]:
         """
-        Configuration of the Connect peer.
+        Configuration of the Connect peer. See `configuration` Block for details.
         """
         return pulumi.get(self, "configurations")
 
@@ -714,7 +714,7 @@ class ConnectPeer(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN of the Connect peer.
         :param pulumi.Input[Union['ConnectPeerBgpOptionsArgs', 'ConnectPeerBgpOptionsArgsDict', 'outputs.ConnectPeerBgpOptions']] bgp_options: Connect peer BGP options. See bgp_options for more information.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectPeerConfigurationArgs', 'ConnectPeerConfigurationArgsDict', 'outputs.ConnectPeerConfiguration']]]] configurations: Configuration of the Connect peer.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ConnectPeerConfigurationArgs', 'ConnectPeerConfigurationArgsDict', 'outputs.ConnectPeerConfiguration']]]] configurations: Configuration of the Connect peer. See `configuration` Block for details.
         :param pulumi.Input[_builtins.str] connect_attachment_id: ID of the connection attachment.
         :param pulumi.Input[_builtins.str] connect_peer_id: ID of the Connect peer.
         :param pulumi.Input[_builtins.str] core_network_address: Connect peer core network address.
@@ -807,7 +807,7 @@ class ConnectPeer(pulumi.CustomResource):
     @pulumi.getter
     def configurations(self) -> pulumi.Output[Sequence['outputs.ConnectPeerConfiguration']]:
         """
-        Configuration of the Connect peer.
+        Configuration of the Connect peer. See `configuration` Block for details.
         """
         return pulumi.get(self, "configurations")
 

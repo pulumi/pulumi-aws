@@ -36,17 +36,17 @@ class NatGatewayArgs:
         """
         The set of arguments for constructing a NatGateway resource.
 
-        :param pulumi.Input[_builtins.str] allocation_id: The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
-        :param pulumi.Input[_builtins.str] availability_mode: Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+        :param pulumi.Input[_builtins.str] allocation_id: Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        :param pulumi.Input[_builtins.str] availability_mode: Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
         :param pulumi.Input[Sequence[pulumi.Input['NatGatewayAvailabilityZoneAddressArgs']]] availability_zone_addresses: Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availability_zone_address` below for details.
         :param pulumi.Input[_builtins.str] connectivity_type: Connectivity type for the NAT Gateway. Valid values are `private` and `public`. When `availability_mode` is set to `regional`, this must be set to `public`. Defaults to `public`.
-        :param pulumi.Input[_builtins.str] private_ip: The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        :param pulumi.Input[_builtins.str] private_ip: Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
-        :param pulumi.Input[_builtins.str] subnet_id: The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        :param pulumi.Input[_builtins.str] subnet_id: Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID where this NAT Gateway will be created. Required when `availability_mode` is set to `regional`.
         """
         if allocation_id is not None:
@@ -78,7 +78,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -90,7 +90,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="availabilityMode")
     def availability_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+        Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
         """
         return pulumi.get(self, "availability_mode")
 
@@ -126,7 +126,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         """
         return pulumi.get(self, "private_ip")
 
@@ -150,7 +150,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="secondaryAllocationIds")
     def secondary_allocation_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
         """
         return pulumi.get(self, "secondary_allocation_ids")
 
@@ -162,7 +162,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -174,7 +174,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="secondaryPrivateIpAddresses")
     def secondary_private_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
         """
         return pulumi.get(self, "secondary_private_ip_addresses")
 
@@ -186,7 +186,7 @@ class NatGatewayArgs:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
+        Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -198,7 +198,7 @@ class NatGatewayArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -246,25 +246,26 @@ class _NatGatewayState:
         """
         Input properties used for looking up and filtering NatGateway resources.
 
-        :param pulumi.Input[_builtins.str] allocation_id: The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        :param pulumi.Input[_builtins.str] allocation_id: Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
         :param pulumi.Input[_builtins.str] association_id: Association ID of the Elastic IP address.
-        :param pulumi.Input[_builtins.str] auto_provision_zones: (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
-        :param pulumi.Input[_builtins.str] auto_scaling_ips: (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
-        :param pulumi.Input[_builtins.str] availability_mode: Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+        :param pulumi.Input[_builtins.str] auto_provision_zones: (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
+        :param pulumi.Input[_builtins.str] auto_scaling_ips: (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        :param pulumi.Input[_builtins.str] availability_mode: Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
         :param pulumi.Input[Sequence[pulumi.Input['NatGatewayAvailabilityZoneAddressArgs']]] availability_zone_addresses: Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availability_zone_address` below for details.
         :param pulumi.Input[_builtins.str] connectivity_type: Connectivity type for the NAT Gateway. Valid values are `private` and `public`. When `availability_mode` is set to `regional`, this must be set to `public`. Defaults to `public`.
         :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface.
-        :param pulumi.Input[_builtins.str] private_ip: The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        :param pulumi.Input[_builtins.str] private_ip: Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         :param pulumi.Input[_builtins.str] public_ip: Public IP address.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input['NatGatewayRegionalNatGatewayAddressArgs']]] regional_nat_gateway_addresses: (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
+        :param pulumi.Input[_builtins.str] regional_nat_gateway_auto_mode: (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
         :param pulumi.Input[_builtins.str] route_table_id: (regional NAT gateways only) ID of the automatically created route table.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
-        :param pulumi.Input[_builtins.str] subnet_id: The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        :param pulumi.Input[_builtins.str] subnet_id: Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID where this NAT Gateway will be created. Required when `availability_mode` is set to `regional`.
         """
         if allocation_id is not None:
@@ -314,7 +315,7 @@ class _NatGatewayState:
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -338,7 +339,7 @@ class _NatGatewayState:
     @pulumi.getter(name="autoProvisionZones")
     def auto_provision_zones(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+        (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
         """
         return pulumi.get(self, "auto_provision_zones")
 
@@ -350,7 +351,7 @@ class _NatGatewayState:
     @pulumi.getter(name="autoScalingIps")
     def auto_scaling_ips(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
         """
         return pulumi.get(self, "auto_scaling_ips")
 
@@ -362,7 +363,7 @@ class _NatGatewayState:
     @pulumi.getter(name="availabilityMode")
     def availability_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+        Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
         """
         return pulumi.get(self, "availability_mode")
 
@@ -410,7 +411,7 @@ class _NatGatewayState:
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         """
         return pulumi.get(self, "private_ip")
 
@@ -457,6 +458,9 @@ class _NatGatewayState:
     @_builtins.property
     @pulumi.getter(name="regionalNatGatewayAutoMode")
     def regional_nat_gateway_auto_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+        """
         return pulumi.get(self, "regional_nat_gateway_auto_mode")
 
     @regional_nat_gateway_auto_mode.setter
@@ -479,7 +483,7 @@ class _NatGatewayState:
     @pulumi.getter(name="secondaryAllocationIds")
     def secondary_allocation_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
         """
         return pulumi.get(self, "secondary_allocation_ids")
 
@@ -491,7 +495,7 @@ class _NatGatewayState:
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -503,7 +507,7 @@ class _NatGatewayState:
     @pulumi.getter(name="secondaryPrivateIpAddresses")
     def secondary_private_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
         """
         return pulumi.get(self, "secondary_private_ip_addresses")
 
@@ -515,7 +519,7 @@ class _NatGatewayState:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
+        Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -527,7 +531,7 @@ class _NatGatewayState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -539,7 +543,7 @@ class _NatGatewayState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -704,17 +708,17 @@ class NatGateway(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] allocation_id: The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
-        :param pulumi.Input[_builtins.str] availability_mode: Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+        :param pulumi.Input[_builtins.str] allocation_id: Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        :param pulumi.Input[_builtins.str] availability_mode: Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NatGatewayAvailabilityZoneAddressArgs', 'NatGatewayAvailabilityZoneAddressArgsDict', 'outputs.NatGatewayAvailabilityZoneAddress']]]] availability_zone_addresses: Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availability_zone_address` below for details.
         :param pulumi.Input[_builtins.str] connectivity_type: Connectivity type for the NAT Gateway. Valid values are `private` and `public`. When `availability_mode` is set to `regional`, this must be set to `public`. Defaults to `public`.
-        :param pulumi.Input[_builtins.str] private_ip: The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        :param pulumi.Input[_builtins.str] private_ip: Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
-        :param pulumi.Input[_builtins.str] subnet_id: The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        :param pulumi.Input[_builtins.str] subnet_id: Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID where this NAT Gateway will be created. Required when `availability_mode` is set to `regional`.
         """
         ...
@@ -941,25 +945,26 @@ class NatGateway(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] allocation_id: The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        :param pulumi.Input[_builtins.str] allocation_id: Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
         :param pulumi.Input[_builtins.str] association_id: Association ID of the Elastic IP address.
-        :param pulumi.Input[_builtins.str] auto_provision_zones: (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
-        :param pulumi.Input[_builtins.str] auto_scaling_ips: (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
-        :param pulumi.Input[_builtins.str] availability_mode: Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+        :param pulumi.Input[_builtins.str] auto_provision_zones: (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
+        :param pulumi.Input[_builtins.str] auto_scaling_ips: (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        :param pulumi.Input[_builtins.str] availability_mode: Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NatGatewayAvailabilityZoneAddressArgs', 'NatGatewayAvailabilityZoneAddressArgsDict', 'outputs.NatGatewayAvailabilityZoneAddress']]]] availability_zone_addresses: Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availability_zone_address` below for details.
         :param pulumi.Input[_builtins.str] connectivity_type: Connectivity type for the NAT Gateway. Valid values are `private` and `public`. When `availability_mode` is set to `regional`, this must be set to `public`. Defaults to `public`.
         :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface.
-        :param pulumi.Input[_builtins.str] private_ip: The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        :param pulumi.Input[_builtins.str] private_ip: Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         :param pulumi.Input[_builtins.str] public_ip: Public IP address.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NatGatewayRegionalNatGatewayAddressArgs', 'NatGatewayRegionalNatGatewayAddressArgsDict', 'outputs.NatGatewayRegionalNatGatewayAddress']]]] regional_nat_gateway_addresses: (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
+        :param pulumi.Input[_builtins.str] regional_nat_gateway_auto_mode: (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
         :param pulumi.Input[_builtins.str] route_table_id: (regional NAT gateways only) ID of the automatically created route table.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
-        :param pulumi.Input[_builtins.str] subnet_id: The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_allocation_ids: List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ip_addresses: List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        :param pulumi.Input[_builtins.str] subnet_id: Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID where this NAT Gateway will be created. Required when `availability_mode` is set to `regional`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1041,7 +1046,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
+        Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivity_type` is set to `public` and `availability_mode` is set to `zonal`. When `availability_mode` is set to `regional`, this must not be set; instead, use the `availability_zone_address` block to specify EIPs for each AZ.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -1057,7 +1062,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="autoProvisionZones")
     def auto_provision_zones(self) -> pulumi.Output[_builtins.str]:
         """
-        (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+        (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
         """
         return pulumi.get(self, "auto_provision_zones")
 
@@ -1065,7 +1070,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="autoScalingIps")
     def auto_scaling_ips(self) -> pulumi.Output[_builtins.str]:
         """
-        (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
         """
         return pulumi.get(self, "auto_scaling_ips")
 
@@ -1073,7 +1078,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="availabilityMode")
     def availability_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+        Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
         """
         return pulumi.get(self, "availability_mode")
 
@@ -1105,7 +1110,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         """
         return pulumi.get(self, "private_ip")
 
@@ -1136,6 +1141,9 @@ class NatGateway(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="regionalNatGatewayAutoMode")
     def regional_nat_gateway_auto_mode(self) -> pulumi.Output[_builtins.str]:
+        """
+        (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+        """
         return pulumi.get(self, "regional_nat_gateway_auto_mode")
 
     @_builtins.property
@@ -1150,7 +1158,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="secondaryAllocationIds")
     def secondary_allocation_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
         """
         return pulumi.get(self, "secondary_allocation_ids")
 
@@ -1158,7 +1166,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -1166,7 +1174,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="secondaryPrivateIpAddresses")
     def secondary_private_ip_addresses(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
         """
         return pulumi.get(self, "secondary_private_ip_addresses")
 
@@ -1174,7 +1182,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
+        Subnet ID of the subnet in which to place the NAT Gateway. Required when `availability_mode` is set to `zonal`. Must not be set when `availability_mode` is set to `regional`.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -1182,7 +1190,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -1190,7 +1198,7 @@ class NatGateway(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

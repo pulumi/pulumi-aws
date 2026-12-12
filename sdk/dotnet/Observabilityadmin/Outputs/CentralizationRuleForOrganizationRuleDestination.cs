@@ -18,11 +18,11 @@ namespace Pulumi.Aws.Observabilityadmin.Outputs
         /// </summary>
         public readonly string Account;
         /// <summary>
-        /// Configuration block for destination logs settings. See `DestinationLogsConfiguration` below.
+        /// Configuration block for destination logs settings. See `DestinationLogsConfiguration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration? DestinationLogsConfiguration;
         /// <summary>
-        /// Configuration block for destination metrics settings. See `DestinationMetricsConfiguration` below.
+        /// Configuration block for destination metrics settings. See `DestinationMetricsConfiguration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration? DestinationMetricsConfiguration;
         /// <summary>

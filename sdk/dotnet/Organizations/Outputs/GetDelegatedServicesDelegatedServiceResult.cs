@@ -14,11 +14,11 @@ namespace Pulumi.Aws.Organizations.Outputs
     public sealed class GetDelegatedServicesDelegatedServiceResult
     {
         /// <summary>
-        /// The date that the account became a delegated administrator for this service.
+        /// Date that the account became a delegated administrator for this service.
         /// </summary>
         public readonly string DelegationEnabledDate;
         /// <summary>
-        /// The name of an AWS service that can request an operation for the specified service.
+        /// Name of an AWS service that can request an operation for the specified service.
         /// </summary>
         public readonly string ServicePrincipal;
 

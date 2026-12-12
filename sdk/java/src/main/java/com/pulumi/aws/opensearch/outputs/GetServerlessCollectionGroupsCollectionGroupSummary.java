@@ -44,7 +44,7 @@ public final class GetServerlessCollectionGroupsCollectionGroupSummary {
      */
     private Integer numberOfCollections;
     /**
-     * @return Indicates whether standby replicas are used for collections in the group.
+     * @return Whether standby replicas are used for collections in the group.
      * 
      */
     private String standbyReplicas;
@@ -93,7 +93,7 @@ public final class GetServerlessCollectionGroupsCollectionGroupSummary {
         return this.numberOfCollections;
     }
     /**
-     * @return Indicates whether standby replicas are used for collections in the group.
+     * @return Whether standby replicas are used for collections in the group.
      * 
      */
     public String standbyReplicas() {

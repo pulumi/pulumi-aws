@@ -14,11 +14,11 @@ namespace Pulumi.Aws.Ec2.Outputs
     public sealed class NetworkInterfaceEnaSrdSpecification
     {
         /// <summary>
-        /// Indicates whether ENA Express is enabled for the network interface.
+        /// Whether ENA Express is enabled for the network interface.
         /// </summary>
         public readonly bool? EnaSrdEnabled;
         /// <summary>
-        /// Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+        /// Configures ENA Express for UDP network traffic. See `EnaSrdUdpSpecification` Block below for more details.
         /// </summary>
         public readonly Outputs.NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification? EnaSrdUdpSpecification;
 

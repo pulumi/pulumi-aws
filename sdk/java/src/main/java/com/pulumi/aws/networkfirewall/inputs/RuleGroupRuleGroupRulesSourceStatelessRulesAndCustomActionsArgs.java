@@ -19,14 +19,14 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
     public static final RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs Empty = new RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs();
 
     /**
-     * Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+     * Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
      * 
      */
     @Import(name="customActions")
     private @Nullable Output<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs>> customActions;
 
     /**
-     * @return Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+     * @return Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
      * 
      */
     public Optional<Output<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs>>> customActions() {
@@ -34,14 +34,14 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
     }
 
     /**
-     * Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+     * Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
      * 
      */
     @Import(name="statelessRules", required=true)
     private Output<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs>> statelessRules;
 
     /**
-     * @return Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+     * @return Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
      * 
      */
     public Output<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs>> statelessRules() {
@@ -74,7 +74,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
         }
 
         /**
-         * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+         * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
          * 
          * @return builder
          * 
@@ -85,7 +85,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
         }
 
         /**
-         * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+         * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
          * 
          * @return builder
          * 
@@ -95,7 +95,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
         }
 
         /**
-         * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+         * @param customActions Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
         }
 
         /**
-         * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+         * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
         }
 
         /**
-         * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+         * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsAr
         }
 
         /**
-         * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+         * @param statelessRules Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
          * 
          * @return builder
          * 

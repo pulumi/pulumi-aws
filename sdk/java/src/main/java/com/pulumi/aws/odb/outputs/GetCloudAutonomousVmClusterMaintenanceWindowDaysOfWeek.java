@@ -10,9 +10,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek {
+    /**
+     * @return Name of the month.
+     * 
+     */
     private String name;
 
     private GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek() {}
+    /**
+     * @return Name of the month.
+     * 
+     */
     public String name() {
         return this.name;
     }

@@ -28,7 +28,7 @@ class OrganizationalUnitArgs:
         The set of arguments for constructing a OrganizationalUnit resource.
 
         :param pulumi.Input[_builtins.str] parent_id: ID of the parent organizational unit, which may be the root
-        :param pulumi.Input[_builtins.str] name: The name for the organizational unit
+        :param pulumi.Input[_builtins.str] name: Name for the organizational unit
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "parent_id", parent_id)
@@ -53,7 +53,7 @@ class OrganizationalUnitArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name for the organizational unit
+        Name for the organizational unit
         """
         return pulumi.get(self, "name")
 
@@ -88,10 +88,10 @@ class _OrganizationalUnitState:
 
         :param pulumi.Input[Sequence[pulumi.Input['OrganizationalUnitAccountArgs']]] accounts: List of child accounts for this Organizational Unit. Does not return account information for child Organizational Units. All elements have these attributes:
         :param pulumi.Input[_builtins.str] arn: ARN of the organizational unit
-        :param pulumi.Input[_builtins.str] name: The name for the organizational unit
+        :param pulumi.Input[_builtins.str] name: Name for the organizational unit
         :param pulumi.Input[_builtins.str] parent_id: ID of the parent organizational unit, which may be the root
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if accounts is not None:
             pulumi.set(__self__, "accounts", accounts)
@@ -134,7 +134,7 @@ class _OrganizationalUnitState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name for the organizational unit
+        Name for the organizational unit
         """
         return pulumi.get(self, "name")
 
@@ -170,7 +170,7 @@ class _OrganizationalUnitState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -224,7 +224,7 @@ class OrganizationalUnit(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name for the organizational unit
+        :param pulumi.Input[_builtins.str] name: Name for the organizational unit
         :param pulumi.Input[_builtins.str] parent_id: ID of the parent organizational unit, which may be the root
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -327,10 +327,10 @@ class OrganizationalUnit(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationalUnitAccountArgs', 'OrganizationalUnitAccountArgsDict', 'outputs.OrganizationalUnitAccount']]]] accounts: List of child accounts for this Organizational Unit. Does not return account information for child Organizational Units. All elements have these attributes:
         :param pulumi.Input[_builtins.str] arn: ARN of the organizational unit
-        :param pulumi.Input[_builtins.str] name: The name for the organizational unit
+        :param pulumi.Input[_builtins.str] name: Name for the organizational unit
         :param pulumi.Input[_builtins.str] parent_id: ID of the parent organizational unit, which may be the root
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -382,7 +382,7 @@ class OrganizationalUnit(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name for the organizational unit
+        Name for the organizational unit
         """
         return pulumi.get(self, "name")
 
@@ -406,7 +406,7 @@ class OrganizationalUnit(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

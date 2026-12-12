@@ -82,11 +82,10 @@ type LookupNetworkResult struct {
 	DisplayName string `pulumi:"displayName"`
 	// List of EC2 placement group IDs associated with the ODB network.
 	Ec2PlacementGroupIds []string `pulumi:"ec2PlacementGroupIds"`
-	// Unique identifier of the odb network resource.
-	Id string `pulumi:"id"`
-	// Managed services configuration for the ODB network.
+	Id                   string   `pulumi:"id"`
+	// Managed services configuration for the ODB network. See `managedServices` Block below.
 	ManagedServices []GetNetworkManagedService `pulumi:"managedServices"`
-	// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+	// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `ociDnsForwardingConfigs` Block below.
 	OciDnsForwardingConfigs []GetNetworkOciDnsForwardingConfig `pulumi:"ociDnsForwardingConfigs"`
 	// Unique identifier of the OCI network anchor for the ODB network.
 	OciNetworkAnchorId string `pulumi:"ociNetworkAnchorId"`
@@ -102,8 +101,9 @@ type LookupNetworkResult struct {
 	PeeredCidrs []string `pulumi:"peeredCidrs"`
 	// Amount of progress made on the current operation on the ODB network, expressed as a percentage.
 	PercentProgress float64 `pulumi:"percentProgress"`
-	Region          string  `pulumi:"region"`
-	// Status of the network resource.
+	// Region enabled for cross-region S3 restore.
+	Region string `pulumi:"region"`
+	// Status of the Zero-ETL access.
 	Status string `pulumi:"status"`
 	// Additional information about the current status of the ODB network.
 	StatusReason string `pulumi:"statusReason"`
@@ -195,17 +195,16 @@ func (o LookupNetworkResultOutput) Ec2PlacementGroupIds() pulumi.StringArrayOutp
 	return o.ApplyT(func(v LookupNetworkResult) []string { return v.Ec2PlacementGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// Unique identifier of the odb network resource.
 func (o LookupNetworkResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNetworkResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Managed services configuration for the ODB network.
+// Managed services configuration for the ODB network. See `managedServices` Block below.
 func (o LookupNetworkResultOutput) ManagedServices() GetNetworkManagedServiceArrayOutput {
 	return o.ApplyT(func(v LookupNetworkResult) []GetNetworkManagedService { return v.ManagedServices }).(GetNetworkManagedServiceArrayOutput)
 }
 
-// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `ociDnsForwardingConfigs` Block below.
 func (o LookupNetworkResultOutput) OciDnsForwardingConfigs() GetNetworkOciDnsForwardingConfigArrayOutput {
 	return o.ApplyT(func(v LookupNetworkResult) []GetNetworkOciDnsForwardingConfig { return v.OciDnsForwardingConfigs }).(GetNetworkOciDnsForwardingConfigArrayOutput)
 }
@@ -245,11 +244,12 @@ func (o LookupNetworkResultOutput) PercentProgress() pulumi.Float64Output {
 	return o.ApplyT(func(v LookupNetworkResult) float64 { return v.PercentProgress }).(pulumi.Float64Output)
 }
 
+// Region enabled for cross-region S3 restore.
 func (o LookupNetworkResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNetworkResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Status of the network resource.
+// Status of the Zero-ETL access.
 func (o LookupNetworkResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNetworkResult) string { return v.Status }).(pulumi.StringOutput)
 }

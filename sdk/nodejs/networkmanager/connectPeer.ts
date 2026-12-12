@@ -169,7 +169,7 @@ export class ConnectPeer extends pulumi.CustomResource {
      */
     declare public readonly bgpOptions: pulumi.Output<outputs.networkmanager.ConnectPeerBgpOptions>;
     /**
-     * Configuration of the Connect peer.
+     * Configuration of the Connect peer. See `configuration` Block for details.
      */
     declare public /*out*/ readonly configurations: pulumi.Output<outputs.networkmanager.ConnectPeerConfiguration[]>;
     /**
@@ -293,7 +293,7 @@ export interface ConnectPeerState {
      */
     bgpOptions?: pulumi.Input<inputs.networkmanager.ConnectPeerBgpOptions | undefined>;
     /**
-     * Configuration of the Connect peer.
+     * Configuration of the Connect peer. See `configuration` Block for details.
      */
     configurations?: pulumi.Input<pulumi.Input<inputs.networkmanager.ConnectPeerConfiguration>[] | undefined>;
     /**

@@ -31,14 +31,14 @@ public final class ApplicationDataSourceArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
+     * Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
      * 
      */
     @Import(name="dataSourceDescription")
     private @Nullable Output<String> dataSourceDescription;
 
     /**
-     * @return A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
+     * @return Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
      * 
      */
     public Optional<Output<String>> dataSourceDescription() {
@@ -92,7 +92,7 @@ public final class ApplicationDataSourceArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param dataSourceDescription A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
+         * @param dataSourceDescription Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ApplicationDataSourceArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param dataSourceDescription A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
+         * @param dataSourceDescription Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
          * 
          * @return builder
          * 

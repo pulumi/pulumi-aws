@@ -16,14 +16,14 @@ public final class FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs e
     public static final FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs Empty = new FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs();
 
     /**
-     * An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+     * Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
      * 
      */
     @Import(name="priority", required=true)
     private Output<Integer> priority;
 
     /**
-     * @return An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+     * @return Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
      * 
      */
     public Output<Integer> priority() {
@@ -71,7 +71,7 @@ public final class FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs e
         }
 
         /**
-         * @param priority An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+         * @param priority Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs e
         }
 
         /**
-         * @param priority An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+         * @param priority Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
          * 
          * @return builder
          * 

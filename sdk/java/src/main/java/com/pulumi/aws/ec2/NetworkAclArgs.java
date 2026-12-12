@@ -21,14 +21,14 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
     public static final NetworkAclArgs Empty = new NetworkAclArgs();
 
     /**
-     * Specifies an egress rule. Parameters defined below.
+     * Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     @Import(name="egress")
     private @Nullable Output<List<NetworkAclEgressArgs>> egress;
 
     /**
-     * @return Specifies an egress rule. Parameters defined below.
+     * @return Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     public Optional<Output<List<NetworkAclEgressArgs>>> egress() {
@@ -36,14 +36,14 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies an ingress rule. Parameters defined below.
+     * Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     @Import(name="ingress")
     private @Nullable Output<List<NetworkAclIngressArgs>> ingress;
 
     /**
-     * @return Specifies an ingress rule. Parameters defined below.
+     * @return Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      * 
      */
     public Optional<Output<List<NetworkAclIngressArgs>>> ingress() {
@@ -66,14 +66,14 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A list of Subnet IDs to apply the ACL to
+     * List of Subnet IDs to apply the ACL to.
      * 
      */
     @Import(name="subnetIds")
     private @Nullable Output<List<String>> subnetIds;
 
     /**
-     * @return A list of Subnet IDs to apply the ACL to
+     * @return List of Subnet IDs to apply the ACL to.
      * 
      */
     public Optional<Output<List<String>>> subnetIds() {
@@ -81,14 +81,14 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -96,14 +96,14 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the associated VPC.
+     * ID of the associated VPC.
      * 
      */
     @Import(name="vpcId", required=true)
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the associated VPC.
+     * @return ID of the associated VPC.
      * 
      */
     public Output<String> vpcId() {
@@ -140,7 +140,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param egress Specifies an egress rule. Parameters defined below.
+         * @param egress Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param egress Specifies an egress rule. Parameters defined below.
+         * @param egress Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param egress Specifies an egress rule. Parameters defined below.
+         * @param egress Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ingress Specifies an ingress rule. Parameters defined below.
+         * @param ingress Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ingress Specifies an ingress rule. Parameters defined below.
+         * @param ingress Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ingress Specifies an ingress rule. Parameters defined below.
+         * @param ingress Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetIds A list of Subnet IDs to apply the ACL to
+         * @param subnetIds List of Subnet IDs to apply the ACL to.
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetIds A list of Subnet IDs to apply the ACL to
+         * @param subnetIds List of Subnet IDs to apply the ACL to.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetIds A list of Subnet IDs to apply the ACL to
+         * @param subnetIds List of Subnet IDs to apply the ACL to.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the associated VPC.
+         * @param vpcId ID of the associated VPC.
          * 
          * @return builder
          * 
@@ -286,7 +286,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the associated VPC.
+         * @param vpcId ID of the associated VPC.
          * 
          * @return builder
          * 

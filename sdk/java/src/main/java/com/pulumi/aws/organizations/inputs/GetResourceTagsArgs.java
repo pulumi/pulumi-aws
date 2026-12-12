@@ -18,14 +18,14 @@ public final class GetResourceTagsArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetResourceTagsArgs Empty = new GetResourceTagsArgs();
 
     /**
-     * ID of the resource with the tags to list. See details below.
+     * ID of the resource with the tags to list. You can specify any of the following taggable resources: an AWS account (specify the account ID number); an organizational unit (specify the OU ID that begins with `ou-` and looks similar to `ou-1a2b-34uvwxyz`); a root (specify the root ID that begins with `r-` and looks similar to `r-1a2b`); or a policy (specify the policy ID that begins with `p-` and looks similar to `p-12abcdefg3`).
      * 
      */
     @Import(name="resourceId", required=true)
     private Output<String> resourceId;
 
     /**
-     * @return ID of the resource with the tags to list. See details below.
+     * @return ID of the resource with the tags to list. You can specify any of the following taggable resources: an AWS account (specify the account ID number); an organizational unit (specify the OU ID that begins with `ou-` and looks similar to `ou-1a2b-34uvwxyz`); a root (specify the root ID that begins with `r-` and looks similar to `r-1a2b`); or a policy (specify the policy ID that begins with `p-` and looks similar to `p-12abcdefg3`).
      * 
      */
     public Output<String> resourceId() {
@@ -73,7 +73,7 @@ public final class GetResourceTagsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param resourceId ID of the resource with the tags to list. See details below.
+         * @param resourceId ID of the resource with the tags to list. You can specify any of the following taggable resources: an AWS account (specify the account ID number); an organizational unit (specify the OU ID that begins with `ou-` and looks similar to `ou-1a2b-34uvwxyz`); a root (specify the root ID that begins with `r-` and looks similar to `r-1a2b`); or a policy (specify the policy ID that begins with `p-` and looks similar to `p-12abcdefg3`).
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class GetResourceTagsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param resourceId ID of the resource with the tags to list. See details below.
+         * @param resourceId ID of the resource with the tags to list. You can specify any of the following taggable resources: an AWS account (specify the account ID number); an organizational unit (specify the OU ID that begins with `ou-` and looks similar to `ou-1a2b-34uvwxyz`); a root (specify the root ID that begins with `r-` and looks similar to `r-1a2b`); or a policy (specify the policy ID that begins with `p-` and looks similar to `p-12abcdefg3`).
          * 
          * @return builder
          * 

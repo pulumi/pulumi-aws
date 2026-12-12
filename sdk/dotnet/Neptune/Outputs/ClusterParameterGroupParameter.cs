@@ -18,11 +18,11 @@ namespace Pulumi.Aws.Neptune.Outputs
         /// </summary>
         public readonly string? ApplyMethod;
         /// <summary>
-        /// The name of the neptune parameter.
+        /// Name of the neptune parameter.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The value of the neptune parameter.
+        /// Value of the neptune parameter.
         /// </summary>
         public readonly string Value;
 

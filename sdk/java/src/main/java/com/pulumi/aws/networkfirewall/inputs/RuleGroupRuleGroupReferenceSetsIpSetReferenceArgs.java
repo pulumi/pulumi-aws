@@ -17,23 +17,31 @@ public final class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs extends com
     public static final RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs Empty = new RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs();
 
     /**
-     * Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+     * Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
      * 
      */
     @Import(name="ipSetReferences", required=true)
     private Output<List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs>> ipSetReferences;
 
     /**
-     * @return Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+     * @return Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
      * 
      */
     public Output<List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArgs>> ipSetReferences() {
         return this.ipSetReferences;
     }
 
+    /**
+     * Unique alphanumeric string to identify the `ipSet`.
+     * 
+     */
     @Import(name="key", required=true)
     private Output<String> key;
 
+    /**
+     * @return Unique alphanumeric string to identify the `ipSet`.
+     * 
+     */
     public Output<String> key() {
         return this.key;
     }
@@ -64,7 +72,7 @@ public final class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs extends com
         }
 
         /**
-         * @param ipSetReferences Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+         * @param ipSetReferences Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
          * 
          * @return builder
          * 
@@ -75,7 +83,7 @@ public final class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs extends com
         }
 
         /**
-         * @param ipSetReferences Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+         * @param ipSetReferences Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
          * 
          * @return builder
          * 
@@ -85,7 +93,7 @@ public final class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs extends com
         }
 
         /**
-         * @param ipSetReferences Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+         * @param ipSetReferences Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
          * 
          * @return builder
          * 
@@ -94,11 +102,23 @@ public final class RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs extends com
             return ipSetReferences(List.of(ipSetReferences));
         }
 
+        /**
+         * @param key Unique alphanumeric string to identify the `ipSet`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder key(Output<String> key) {
             $.key = key;
             return this;
         }
 
+        /**
+         * @param key Unique alphanumeric string to identify the `ipSet`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder key(String key) {
             return key(Output.of(key));
         }

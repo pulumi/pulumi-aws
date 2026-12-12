@@ -14,11 +14,11 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class FirewallPolicyFirewallPolicyStatelessCustomAction
     {
         /// <summary>
-        /// A configuration block describing the custom action associated with the `ActionName`. See Action Definition below for details.
+        /// Configuration block describing the custom action associated with the `ActionName`. See `ActionDefinition` Block below for details.
         /// </summary>
         public readonly Outputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition ActionDefinition;
         /// <summary>
-        /// A friendly name of the custom action.
+        /// Friendly name of the custom action.
         /// </summary>
         public readonly string ActionName;
 

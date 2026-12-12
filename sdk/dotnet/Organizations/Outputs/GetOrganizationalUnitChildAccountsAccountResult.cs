@@ -14,11 +14,11 @@ namespace Pulumi.Aws.Organizations.Outputs
     public sealed class GetOrganizationalUnitChildAccountsAccountResult
     {
         /// <summary>
-        /// The ARN of the account.
+        /// ARN of the account.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// The email address associated with the AWS account.
+        /// Email address associated with the AWS account.
         /// </summary>
         public readonly string Email;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.Aws.Organizations.Outputs
         /// </summary>
         public readonly string JoinedTimestamp;
         /// <summary>
-        /// The friendly name of the account.
+        /// Friendly name of the account.
         /// </summary>
         public readonly string Name;
         /// <summary>

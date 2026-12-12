@@ -184,16 +184,13 @@ class GetNetworkResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        Unique identifier of the odb network resource.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="managedServices")
     def managed_services(self) -> Sequence['outputs.GetNetworkManagedServiceResult']:
         """
-        Managed services configuration for the ODB network.
+        Managed services configuration for the ODB network. See `managed_services` Block below.
         """
         return pulumi.get(self, "managed_services")
 
@@ -201,7 +198,7 @@ class GetNetworkResult:
     @pulumi.getter(name="ociDnsForwardingConfigs")
     def oci_dns_forwarding_configs(self) -> Sequence['outputs.GetNetworkOciDnsForwardingConfigResult']:
         """
-        DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+        DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `oci_dns_forwarding_configs` Block below.
         """
         return pulumi.get(self, "oci_dns_forwarding_configs")
 
@@ -264,13 +261,16 @@ class GetNetworkResult:
     @_builtins.property
     @pulumi.getter
     def region(self) -> _builtins.str:
+        """
+        Region enabled for cross-region S3 restore.
+        """
         return pulumi.get(self, "region")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the network resource.
+        Status of the Zero-ETL access.
         """
         return pulumi.get(self, "status")
 

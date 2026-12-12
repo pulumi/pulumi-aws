@@ -54,7 +54,7 @@ func GetOrganizationalUnitChildAccounts(ctx *pulumi.Context, args *GetOrganizati
 
 // A collection of arguments for invoking getOrganizationalUnitChildAccounts.
 type GetOrganizationalUnitChildAccountsArgs struct {
-	// The parent ID of the accounts.
+	// Parent ID of the accounts.
 	ParentId string `pulumi:"parentId"`
 }
 
@@ -74,7 +74,7 @@ func GetOrganizationalUnitChildAccountsOutput(ctx *pulumi.Context, args GetOrgan
 
 // A collection of arguments for invoking getOrganizationalUnitChildAccounts.
 type GetOrganizationalUnitChildAccountsOutputArgs struct {
-	// The parent ID of the accounts.
+	// Parent ID of the accounts.
 	ParentId pulumi.StringInput `pulumi:"parentId"`
 }
 

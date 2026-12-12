@@ -81,8 +81,7 @@ export interface GetNetworkInterfacesArgs {
      */
     region?: string;
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired network interfaces.
+     * Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
      */
     tags?: {[key: string]: string};
 }
@@ -177,8 +176,7 @@ export interface GetNetworkInterfacesOutputArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired network interfaces.
+     * Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

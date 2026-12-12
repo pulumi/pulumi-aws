@@ -13,11 +13,29 @@ namespace Pulumi.Aws.Odb.Outputs
     [OutputType]
     public sealed class GetCloudAutonomousVmClusterMaintenanceWindowResult
     {
+        /// <summary>
+        /// Days of the week when maintenance can be performed. See `DaysOfWeek` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekResult> DaysOfWeeks;
+        /// <summary>
+        /// Hours of the day when maintenance can be performed.
+        /// </summary>
         public readonly ImmutableArray<int> HoursOfDays;
+        /// <summary>
+        /// Lead time in weeks before the maintenance window.
+        /// </summary>
         public readonly int LeadTimeInWeeks;
+        /// <summary>
+        /// Months when maintenance can be performed. See `Months` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetCloudAutonomousVmClusterMaintenanceWindowMonthResult> Months;
+        /// <summary>
+        /// Preference for the maintenance window scheduling.
+        /// </summary>
         public readonly string Preference;
+        /// <summary>
+        /// Weeks of the month when maintenance can be performed.
+        /// </summary>
         public readonly ImmutableArray<int> WeeksOfMonths;
 
         [OutputConstructor]

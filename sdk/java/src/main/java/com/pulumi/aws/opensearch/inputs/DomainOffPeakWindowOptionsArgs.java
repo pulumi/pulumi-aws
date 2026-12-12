@@ -31,9 +31,17 @@ public final class DomainOffPeakWindowOptionsArgs extends com.pulumi.resources.R
         return Optional.ofNullable(this.enabled);
     }
 
+    /**
+     * Configuration block for the off-peak window. Detailed below.
+     * 
+     */
     @Import(name="offPeakWindow")
     private @Nullable Output<DomainOffPeakWindowOptionsOffPeakWindowArgs> offPeakWindow;
 
+    /**
+     * @return Configuration block for the off-peak window. Detailed below.
+     * 
+     */
     public Optional<Output<DomainOffPeakWindowOptionsOffPeakWindowArgs>> offPeakWindow() {
         return Optional.ofNullable(this.offPeakWindow);
     }
@@ -84,11 +92,23 @@ public final class DomainOffPeakWindowOptionsArgs extends com.pulumi.resources.R
             return enabled(Output.of(enabled));
         }
 
+        /**
+         * @param offPeakWindow Configuration block for the off-peak window. Detailed below.
+         * 
+         * @return builder
+         * 
+         */
         public Builder offPeakWindow(@Nullable Output<DomainOffPeakWindowOptionsOffPeakWindowArgs> offPeakWindow) {
             $.offPeakWindow = offPeakWindow;
             return this;
         }
 
+        /**
+         * @param offPeakWindow Configuration block for the off-peak window. Detailed below.
+         * 
+         * @return builder
+         * 
+         */
         public Builder offPeakWindow(DomainOffPeakWindowOptionsOffPeakWindowArgs offPeakWindow) {
             return offPeakWindow(Output.of(offPeakWindow));
         }

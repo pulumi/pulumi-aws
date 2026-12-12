@@ -14,14 +14,14 @@ public final class GetOrganizationalUnitDescendantAccountsPlainArgs extends com.
     public static final GetOrganizationalUnitDescendantAccountsPlainArgs Empty = new GetOrganizationalUnitDescendantAccountsPlainArgs();
 
     /**
-     * The parent ID of the accounts.
+     * Parent ID of the accounts.
      * 
      */
     @Import(name="parentId", required=true)
     private String parentId;
 
     /**
-     * @return The parent ID of the accounts.
+     * @return Parent ID of the accounts.
      * 
      */
     public String parentId() {
@@ -53,7 +53,7 @@ public final class GetOrganizationalUnitDescendantAccountsPlainArgs extends com.
         }
 
         /**
-         * @param parentId The parent ID of the accounts.
+         * @param parentId Parent ID of the accounts.
          * 
          * @return builder
          * 

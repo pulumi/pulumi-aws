@@ -74,12 +74,15 @@ export class NatGatewayEipAssociation extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * ID of the Elastic IP Allocation to associate with the NAT Gateway.
      */
     declare public readonly allocationId: pulumi.Output<string>;
+    /**
+     * ID of the association between the Elastic IP address and the NAT Gateway.
+     */
     declare public /*out*/ readonly associationId: pulumi.Output<string>;
     /**
-     * The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * ID of the NAT Gateway to associate the Elastic IP Allocation to.
      *
      * The following arguments are optional:
      */
@@ -132,12 +135,15 @@ export class NatGatewayEipAssociation extends pulumi.CustomResource {
  */
 export interface NatGatewayEipAssociationState {
     /**
-     * The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * ID of the Elastic IP Allocation to associate with the NAT Gateway.
      */
     allocationId?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the association between the Elastic IP address and the NAT Gateway.
+     */
     associationId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * ID of the NAT Gateway to associate the Elastic IP Allocation to.
      *
      * The following arguments are optional:
      */
@@ -154,11 +160,11 @@ export interface NatGatewayEipAssociationState {
  */
 export interface NatGatewayEipAssociationArgs {
     /**
-     * The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * ID of the Elastic IP Allocation to associate with the NAT Gateway.
      */
     allocationId: pulumi.Input<string>;
     /**
-     * The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * ID of the NAT Gateway to associate the Elastic IP Allocation to.
      *
      * The following arguments are optional:
      */

@@ -59,7 +59,7 @@ class GetServerlessLifecyclePolicyResult:
     @pulumi.getter(name="createdDate")
     def created_date(self) -> _builtins.str:
         """
-        The date the lifecycle policy was created.
+        Date the lifecycle policy was created.
         """
         return pulumi.get(self, "created_date")
 
@@ -80,7 +80,7 @@ class GetServerlessLifecyclePolicyResult:
     @pulumi.getter(name="lastModifiedDate")
     def last_modified_date(self) -> _builtins.str:
         """
-        The date the lifecycle policy was last modified.
+        Date the lifecycle policy was last modified.
         """
         return pulumi.get(self, "last_modified_date")
 

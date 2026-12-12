@@ -13,7 +13,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
     public sealed class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleInputArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Defines the match conditions and actions for the rule. Detailed below.
+        /// Match conditions and actions for the rule. Detailed below.
         /// </summary>
         [Input("ruleDefinition", required: true)]
         public Input<Inputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionInputArgs> RuleDefinition { get; set; } = null!;

@@ -13,7 +13,7 @@ namespace Pulumi.Aws.Observabilityadmin.Inputs
     public sealed class TelemetryPipelineConfigurationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+        /// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
         /// </summary>
         [Input("body", required: true)]
         public Input<string> Body { get; set; } = null!;

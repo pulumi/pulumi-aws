@@ -65,18 +65,14 @@ public final class GetNetworkResult {
      * 
      */
     private List<String> ec2PlacementGroupIds;
-    /**
-     * @return Unique identifier of the odb network resource.
-     * 
-     */
     private String id;
     /**
-     * @return Managed services configuration for the ODB network.
+     * @return Managed services configuration for the ODB network. See `managedServices` Block below.
      * 
      */
     private List<GetNetworkManagedService> managedServices;
     /**
-     * @return DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+     * @return DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `ociDnsForwardingConfigs` Block below.
      * 
      */
     private List<GetNetworkOciDnsForwardingConfig> ociDnsForwardingConfigs;
@@ -115,9 +111,13 @@ public final class GetNetworkResult {
      * 
      */
     private Double percentProgress;
+    /**
+     * @return Region enabled for cross-region S3 restore.
+     * 
+     */
     private String region;
     /**
-     * @return Status of the network resource.
+     * @return Status of the Zero-ETL access.
      * 
      */
     private String status;
@@ -203,22 +203,18 @@ public final class GetNetworkResult {
     public List<String> ec2PlacementGroupIds() {
         return this.ec2PlacementGroupIds;
     }
-    /**
-     * @return Unique identifier of the odb network resource.
-     * 
-     */
     public String id() {
         return this.id;
     }
     /**
-     * @return Managed services configuration for the ODB network.
+     * @return Managed services configuration for the ODB network. See `managedServices` Block below.
      * 
      */
     public List<GetNetworkManagedService> managedServices() {
         return this.managedServices;
     }
     /**
-     * @return DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+     * @return DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `ociDnsForwardingConfigs` Block below.
      * 
      */
     public List<GetNetworkOciDnsForwardingConfig> ociDnsForwardingConfigs() {
@@ -273,11 +269,15 @@ public final class GetNetworkResult {
     public Double percentProgress() {
         return this.percentProgress;
     }
+    /**
+     * @return Region enabled for cross-region S3 restore.
+     * 
+     */
     public String region() {
         return this.region;
     }
     /**
-     * @return Status of the network resource.
+     * @return Status of the Zero-ETL access.
      * 
      */
     public String status() {

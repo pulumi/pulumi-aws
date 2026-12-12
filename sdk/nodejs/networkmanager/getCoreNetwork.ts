@@ -58,7 +58,7 @@ export interface GetCoreNetworkResult {
      */
     readonly description: string;
     /**
-     * Edges within a core network. See `edges` Attribute Reference for details.
+     * Edges within a core network. See `edges` Block for details.
      */
     readonly edges: outputs.networkmanager.GetCoreNetworkEdge[];
     /**
@@ -66,11 +66,11 @@ export interface GetCoreNetworkResult {
      */
     readonly globalNetworkId: string;
     /**
-     * Network function groups associated with the core network. See `networkFunctionGroups` Attribute Reference for details.
+     * Network function groups associated with the core network. See `networkFunctionGroups` Block for details.
      */
     readonly networkFunctionGroups: outputs.networkmanager.GetCoreNetworkNetworkFunctionGroup[];
     /**
-     * Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+     * Segments associated with the network function group. See `network_function_groups.segments` Block for details.
      */
     readonly segments: outputs.networkmanager.GetCoreNetworkSegment[];
     /**

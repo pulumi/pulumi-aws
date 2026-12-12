@@ -48,16 +48,14 @@ public final class GetNatGatewaysPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired NAT Gateways.
+     * Map of tags, each pair of which must exactly match a pair on the desired NAT Gateways.
      * 
      */
     @Import(name="tags")
     private @Nullable Map<String,String> tags;
 
     /**
-     * @return Map of tags, each pair of which must exactly match
-     * a pair on the desired NAT Gateways.
+     * @return Map of tags, each pair of which must exactly match a pair on the desired NAT Gateways.
      * 
      */
     public Optional<Map<String,String>> tags() {
@@ -139,8 +137,7 @@ public final class GetNatGatewaysPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param tags Map of tags, each pair of which must exactly match
-         * a pair on the desired NAT Gateways.
+         * @param tags Map of tags, each pair of which must exactly match a pair on the desired NAT Gateways.
          * 
          * @return builder
          * 

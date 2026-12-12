@@ -32,14 +32,14 @@ public final class OutboundConnectionConnectionPropertiesArgs extends com.pulumi
     }
 
     /**
-     * The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+     * Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+     * @return Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -93,7 +93,7 @@ public final class OutboundConnectionConnectionPropertiesArgs extends com.pulumi
         }
 
         /**
-         * @param endpoint The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+         * @param endpoint Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class OutboundConnectionConnectionPropertiesArgs extends com.pulumi
         }
 
         /**
-         * @param endpoint The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+         * @param endpoint Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
          * 
          * @return builder
          * 

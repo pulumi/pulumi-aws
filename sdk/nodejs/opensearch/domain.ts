@@ -380,9 +380,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly endpointV2: pulumi.Output<string>;
     /**
-     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-     * See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-     * Defaults to the lastest version of OpenSearch.
+     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -390,7 +388,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly identityCenterOptions: pulumi.Output<outputs.opensearch.DomainIdentityCenterOptions | undefined>;
     /**
-     * The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+     * IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
      */
     declare public readonly ipAddressType: pulumi.Output<string>;
     /**
@@ -596,9 +594,7 @@ export interface DomainState {
      */
     endpointV2?: pulumi.Input<string | undefined>;
     /**
-     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-     * See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-     * Defaults to the lastest version of OpenSearch.
+     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -606,7 +602,7 @@ export interface DomainState {
      */
     identityCenterOptions?: pulumi.Input<inputs.opensearch.DomainIdentityCenterOptions | undefined>;
     /**
-     * The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+     * IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
      */
     ipAddressType?: pulumi.Input<string | undefined>;
     /**
@@ -702,9 +698,7 @@ export interface DomainArgs {
      */
     encryptAtRest?: pulumi.Input<inputs.opensearch.DomainEncryptAtRest | undefined>;
     /**
-     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-     * See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-     * Defaults to the lastest version of OpenSearch.
+     * Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -712,7 +706,7 @@ export interface DomainArgs {
      */
     identityCenterOptions?: pulumi.Input<inputs.opensearch.DomainIdentityCenterOptions | undefined>;
     /**
-     * The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+     * IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
      */
     ipAddressType?: pulumi.Input<string | undefined>;
     /**

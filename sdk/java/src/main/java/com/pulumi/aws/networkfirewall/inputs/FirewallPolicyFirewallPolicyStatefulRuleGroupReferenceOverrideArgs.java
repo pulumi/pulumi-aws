@@ -16,14 +16,14 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrid
     public static final FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs Empty = new FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs();
 
     /**
-     * The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+     * Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+     * @return Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
      * 
      */
     public Optional<Output<String>> action() {
@@ -55,7 +55,7 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrid
         }
 
         /**
-         * @param action The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+         * @param action Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrid
         }
 
         /**
-         * @param action The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+         * @param action Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
          * 
          * @return builder
          * 

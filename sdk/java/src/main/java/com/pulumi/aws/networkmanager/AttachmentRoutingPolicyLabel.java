@@ -63,42 +63,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:networkmanager/attachmentRoutingPolicyLabel:AttachmentRoutingPolicyLabel")
 public class AttachmentRoutingPolicyLabel extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the attachment to apply the routing policy label to.
+     * ID of the attachment to apply the routing policy label to.
      * 
      */
     @Export(name="attachmentId", refs={String.class}, tree="[0]")
     private Output<String> attachmentId;
 
     /**
-     * @return The ID of the attachment to apply the routing policy label to.
+     * @return ID of the attachment to apply the routing policy label to.
      * 
      */
     public Output<String> attachmentId() {
         return this.attachmentId;
     }
     /**
-     * The ID of the core network containing the attachment.
+     * ID of the core network containing the attachment.
      * 
      */
     @Export(name="coreNetworkId", refs={String.class}, tree="[0]")
     private Output<String> coreNetworkId;
 
     /**
-     * @return The ID of the core network containing the attachment.
+     * @return ID of the core network containing the attachment.
      * 
      */
     public Output<String> coreNetworkId() {
         return this.coreNetworkId;
     }
     /**
-     * The routing policy label to apply to the attachment.
+     * Routing policy label to apply to the attachment.
      * 
      */
     @Export(name="routingPolicyLabel", refs={String.class}, tree="[0]")
     private Output<String> routingPolicyLabel;
 
     /**
-     * @return The routing policy label to apply to the attachment.
+     * @return Routing policy label to apply to the attachment.
      * 
      */
     public Output<String> routingPolicyLabel() {

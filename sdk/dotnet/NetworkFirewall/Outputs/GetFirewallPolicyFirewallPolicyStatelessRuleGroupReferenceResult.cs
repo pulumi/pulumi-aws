@@ -13,7 +13,13 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceResult
     {
+        /// <summary>
+        /// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+        /// </summary>
         public readonly int Priority;
+        /// <summary>
+        /// ARN of the stateless rule group.
+        /// </summary>
         public readonly string ResourceArn;
 
         [OutputConstructor]

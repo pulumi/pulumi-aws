@@ -78,7 +78,7 @@ export class DelegatedAdministrator extends pulumi.CustomResource {
     }
 
     /**
-     * The account ID number of the member account in the organization to register as a delegated administrator.
+     * Account ID number of the member account in the organization to register as a delegated administrator.
      */
     declare public readonly accountId: pulumi.Output<string>;
     /**
@@ -86,31 +86,31 @@ export class DelegatedAdministrator extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The date when the account was made a delegated administrator.
+     * Date when the account was made a delegated administrator.
      */
     declare public /*out*/ readonly delegationEnabledDate: pulumi.Output<string>;
     /**
-     * The email address that is associated with the delegated administrator's AWS account.
+     * Email address that is associated with the delegated administrator's AWS account.
      */
     declare public /*out*/ readonly email: pulumi.Output<string>;
     /**
-     * The method by which the delegated administrator's account joined the organization.
+     * Method by which the delegated administrator's account joined the organization.
      */
     declare public /*out*/ readonly joinedMethod: pulumi.Output<string>;
     /**
-     * The date when the delegated administrator's account became a part of the organization.
+     * Date when the delegated administrator's account became a part of the organization.
      */
     declare public /*out*/ readonly joinedTimestamp: pulumi.Output<string>;
     /**
-     * The friendly name of the delegated administrator's account.
+     * Friendly name of the delegated administrator's account.
      */
     declare public /*out*/ readonly name: pulumi.Output<string>;
     /**
-     * The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * Service principal of the AWS service for which you want to make the member account a delegated administrator.
      */
     declare public readonly servicePrincipal: pulumi.Output<string>;
     /**
-     * The status of the delegated administrator's account in the organization.
+     * Status of the delegated administrator's account in the organization.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -164,7 +164,7 @@ export class DelegatedAdministrator extends pulumi.CustomResource {
  */
 export interface DelegatedAdministratorState {
     /**
-     * The account ID number of the member account in the organization to register as a delegated administrator.
+     * Account ID number of the member account in the organization to register as a delegated administrator.
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
@@ -172,31 +172,31 @@ export interface DelegatedAdministratorState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The date when the account was made a delegated administrator.
+     * Date when the account was made a delegated administrator.
      */
     delegationEnabledDate?: pulumi.Input<string | undefined>;
     /**
-     * The email address that is associated with the delegated administrator's AWS account.
+     * Email address that is associated with the delegated administrator's AWS account.
      */
     email?: pulumi.Input<string | undefined>;
     /**
-     * The method by which the delegated administrator's account joined the organization.
+     * Method by which the delegated administrator's account joined the organization.
      */
     joinedMethod?: pulumi.Input<string | undefined>;
     /**
-     * The date when the delegated administrator's account became a part of the organization.
+     * Date when the delegated administrator's account became a part of the organization.
      */
     joinedTimestamp?: pulumi.Input<string | undefined>;
     /**
-     * The friendly name of the delegated administrator's account.
+     * Friendly name of the delegated administrator's account.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * Service principal of the AWS service for which you want to make the member account a delegated administrator.
      */
     servicePrincipal?: pulumi.Input<string | undefined>;
     /**
-     * The status of the delegated administrator's account in the organization.
+     * Status of the delegated administrator's account in the organization.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -206,11 +206,11 @@ export interface DelegatedAdministratorState {
  */
 export interface DelegatedAdministratorArgs {
     /**
-     * The account ID number of the member account in the organization to register as a delegated administrator.
+     * Account ID number of the member account in the organization to register as a delegated administrator.
      */
     accountId: pulumi.Input<string>;
     /**
-     * The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * Service principal of the AWS service for which you want to make the member account a delegated administrator.
      */
     servicePrincipal: pulumi.Input<string>;
 }

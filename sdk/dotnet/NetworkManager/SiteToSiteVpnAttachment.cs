@@ -227,7 +227,7 @@ namespace Pulumi.Aws.NetworkManager
         public Output<string> ResourceArn { get; private set; } = null!;
 
         /// <summary>
-        /// The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+        /// Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
         /// </summary>
         [Output("routingPolicyLabel")]
         public Output<string?> RoutingPolicyLabel { get; private set; } = null!;
@@ -317,7 +317,7 @@ namespace Pulumi.Aws.NetworkManager
         public Input<string> CoreNetworkId { get; set; } = null!;
 
         /// <summary>
-        /// The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+        /// Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
         /// </summary>
         [Input("routingPolicyLabel")]
         public Input<string>? RoutingPolicyLabel { get; set; }
@@ -399,7 +399,7 @@ namespace Pulumi.Aws.NetworkManager
         public Input<string>? ResourceArn { get; set; }
 
         /// <summary>
-        /// The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+        /// Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
         /// </summary>
         [Input("routingPolicyLabel")]
         public Input<string>? RoutingPolicyLabel { get; set; }

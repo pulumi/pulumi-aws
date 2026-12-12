@@ -197,6 +197,9 @@ namespace Pulumi.Aws.Neptune
         [Output("sourceDbClusterIdentifier")]
         public Output<string> SourceDbClusterIdentifier { get; private set; } = null!;
 
+        /// <summary>
+        /// Status of the Neptune Global Cluster.
+        /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
@@ -362,6 +365,9 @@ namespace Pulumi.Aws.Neptune
         [Input("sourceDbClusterIdentifier")]
         public Input<string>? SourceDbClusterIdentifier { get; set; }
 
+        /// <summary>
+        /// Status of the Neptune Global Cluster.
+        /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 

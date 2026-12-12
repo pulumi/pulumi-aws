@@ -24,14 +24,14 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
     public static final NetworkInterfaceArgs Empty = new NetworkInterfaceArgs();
 
     /**
-     * Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      * 
      */
     @Import(name="attachments")
     private @Nullable Output<List<NetworkInterfaceAttachmentArgs>> attachments;
 
     /**
-     * @return Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * @return Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      * 
      */
     public Optional<Output<List<NetworkInterfaceAttachmentArgs>>> attachments() {
@@ -39,14 +39,14 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      * 
      */
     @Import(name="connectionTrackingSpecification")
     private @Nullable Output<NetworkInterfaceConnectionTrackingSpecificationArgs> connectionTrackingSpecification;
 
     /**
-     * @return Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * @return Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      * 
      */
     public Optional<Output<NetworkInterfaceConnectionTrackingSpecificationArgs>> connectionTrackingSpecification() {
@@ -69,14 +69,14 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      * 
      */
     @Import(name="enaSrdSpecification")
     private @Nullable Output<NetworkInterfaceEnaSrdSpecificationArgs> enaSrdSpecification;
 
     /**
-     * @return Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * @return Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      * 
      */
     public Optional<Output<NetworkInterfaceEnaSrdSpecificationArgs>> enaSrdSpecification() {
@@ -233,9 +233,17 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         return Optional.ofNullable(this.ipv6Prefixes);
     }
 
+    /**
+     * Primary private IP address of the network interface within the subnet.
+     * 
+     */
     @Import(name="privateIp")
     private @Nullable Output<String> privateIp;
 
+    /**
+     * @return Primary private IP address of the network interface within the subnet.
+     * 
+     */
     public Optional<Output<String>> privateIp() {
         return Optional.ofNullable(this.privateIp);
     }
@@ -427,7 +435,7 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param attachments Configuration block to define the attachment of the ENI. See Attachment below for more details!
+         * @param attachments Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
          * 
          * @return builder
          * 
@@ -438,7 +446,7 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param attachments Configuration block to define the attachment of the ENI. See Attachment below for more details!
+         * @param attachments Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
          * 
          * @return builder
          * 
@@ -448,7 +456,7 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param attachments Configuration block to define the attachment of the ENI. See Attachment below for more details!
+         * @param attachments Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
          * 
          * @return builder
          * 
@@ -458,7 +466,7 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+         * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
          * 
          * @return builder
          * 
@@ -469,7 +477,7 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+         * @param connectionTrackingSpecification Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
          * 
          * @return builder
          * 
@@ -500,7 +508,7 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+         * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
          * 
          * @return builder
          * 
@@ -511,7 +519,7 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+         * @param enaSrdSpecification Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
          * 
          * @return builder
          * 
@@ -770,11 +778,23 @@ public final class NetworkInterfaceArgs extends com.pulumi.resources.ResourceArg
             return ipv6Prefixes(List.of(ipv6Prefixes));
         }
 
+        /**
+         * @param privateIp Primary private IP address of the network interface within the subnet.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privateIp(@Nullable Output<String> privateIp) {
             $.privateIp = privateIp;
             return this;
         }
 
+        /**
+         * @param privateIp Primary private IP address of the network interface within the subnet.
+         * 
+         * @return builder
+         * 
+         */
         public Builder privateIp(String privateIp) {
             return privateIp(Output.of(privateIp));
         }

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration {
     /**
-     * @return Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+     * @return Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration backupConfiguration;
 
     private CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration() {}
     /**
-     * @return Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+     * @return Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration> backupConfiguration() {

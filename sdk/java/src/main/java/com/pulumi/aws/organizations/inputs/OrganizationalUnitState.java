@@ -49,14 +49,14 @@ public final class OrganizationalUnitState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The name for the organizational unit
+     * Name for the organizational unit
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name for the organizational unit
+     * @return Name for the organizational unit
      * 
      */
     public Optional<Output<String>> name() {
@@ -94,14 +94,14 @@ public final class OrganizationalUnitState extends com.pulumi.resources.Resource
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -190,7 +190,7 @@ public final class OrganizationalUnitState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name The name for the organizational unit
+         * @param name Name for the organizational unit
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class OrganizationalUnitState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name The name for the organizational unit
+         * @param name Name for the organizational unit
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class OrganizationalUnitState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class OrganizationalUnitState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

@@ -34,7 +34,7 @@ export function getDelegatedAdministrators(args?: GetDelegatedAdministratorsArgs
  */
 export interface GetDelegatedAdministratorsArgs {
     /**
-     * Specifies a service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
+     * Service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
      */
     servicePrincipal?: string;
 }
@@ -44,7 +44,7 @@ export interface GetDelegatedAdministratorsArgs {
  */
 export interface GetDelegatedAdministratorsResult {
     /**
-     * The list of delegated administrators in your organization, which have the following attributes:
+     * List of delegated administrators in your organization, which have the following attributes:
      */
     readonly delegatedAdministrators: outputs.organizations.GetDelegatedAdministratorsDelegatedAdministrator[];
     /**
@@ -80,7 +80,7 @@ export function getDelegatedAdministratorsOutput(args?: GetDelegatedAdministrato
  */
 export interface GetDelegatedAdministratorsOutputArgs {
     /**
-     * Specifies a service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
+     * Service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
      */
     servicePrincipal?: pulumi.Input<string | undefined>;
 }

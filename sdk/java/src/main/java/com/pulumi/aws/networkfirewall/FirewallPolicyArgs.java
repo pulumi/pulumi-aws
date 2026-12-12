@@ -20,14 +20,14 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
     public static final FirewallPolicyArgs Empty = new FirewallPolicyArgs();
 
     /**
-     * A friendly description of the firewall policy.
+     * Friendly description of the firewall policy.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A friendly description of the firewall policy.
+     * @return Friendly description of the firewall policy.
      * 
      */
     public Optional<Output<String>> description() {
@@ -35,14 +35,14 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     @Import(name="encryptionConfiguration")
     private @Nullable Output<FirewallPolicyEncryptionConfigurationArgs> encryptionConfiguration;
 
     /**
-     * @return KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @return KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     public Optional<Output<FirewallPolicyEncryptionConfigurationArgs>> encryptionConfiguration() {
@@ -50,14 +50,14 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * 
      */
     @Import(name="firewallPolicy", required=true)
     private Output<FirewallPolicyFirewallPolicyArgs> firewallPolicy;
 
     /**
-     * @return A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * @return Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * 
      */
     public Output<FirewallPolicyFirewallPolicyArgs> firewallPolicy() {
@@ -65,14 +65,14 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * A friendly name of the firewall policy.
+     * Friendly name of the firewall policy.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return A friendly name of the firewall policy.
+     * @return Friendly name of the firewall policy.
      * 
      */
     public Optional<Output<String>> name() {
@@ -139,7 +139,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param description A friendly description of the firewall policy.
+         * @param description Friendly description of the firewall policy.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param description A friendly description of the firewall policy.
+         * @param description Friendly description of the firewall policy.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+         * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+         * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param firewallPolicy A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+         * @param firewallPolicy Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param firewallPolicy A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+         * @param firewallPolicy Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name A friendly name of the firewall policy.
+         * @param name Friendly name of the firewall policy.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class FirewallPolicyArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name A friendly name of the firewall policy.
+         * @param name Friendly name of the firewall policy.
          * 
          * @return builder
          * 

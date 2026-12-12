@@ -35,14 +35,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
     }
 
     /**
-     * A user-defined string describing the segment action.
+     * User-defined string describing the segment action.
      * 
      */
     @Import(name="description")
     private @Nullable String description;
 
     /**
-     * @return A user-defined string describing the segment action.
+     * @return User-defined string describing the segment action.
      * 
      */
     public Optional<String> description() {
@@ -65,14 +65,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
     }
 
     /**
-     * A list of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
+     * List of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
      * 
      */
     @Import(name="destinations")
     private @Nullable List<String> destinations;
 
     /**
-     * @return A list of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
+     * @return List of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
      * 
      */
     public Optional<List<String>> destinations() {
@@ -110,14 +110,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
     }
 
     /**
-     * A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+     * List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
      * 
      */
     @Import(name="routingPolicyNames")
     private @Nullable List<String> routingPolicyNames;
 
     /**
-     * @return A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+     * @return List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
      * 
      */
     public Optional<List<String>> routingPolicyNames() {
@@ -140,14 +140,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
     }
 
     /**
-     * A set subtraction of segments to not share with.
+     * Set subtraction of segments to not share with.
      * 
      */
     @Import(name="shareWithExcepts")
     private @Nullable List<String> shareWithExcepts;
 
     /**
-     * @return A set subtraction of segments to not share with.
+     * @return Set subtraction of segments to not share with.
      * 
      */
     public Optional<List<String>> shareWithExcepts() {
@@ -155,14 +155,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
     }
 
     /**
-     * A list of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
+     * List of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
      * 
      */
     @Import(name="shareWiths")
     private @Nullable List<String> shareWiths;
 
     /**
-     * @return A list of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
+     * @return List of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
      * 
      */
     public Optional<List<String>> shareWiths() {
@@ -170,14 +170,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
     }
 
     /**
-     * The network function groups and any edge overrides associated with the action.
+     * Network function groups and any edge overrides associated with the action. Detailed below.
      * 
      */
     @Import(name="via")
     private @Nullable GetCoreNetworkPolicyDocumentSegmentActionVia via;
 
     /**
-     * @return The network function groups and any edge overrides associated with the action.
+     * @return Network function groups and any edge overrides associated with the action. Detailed below.
      * 
      */
     public Optional<GetCoreNetworkPolicyDocumentSegmentActionVia> via() {
@@ -185,14 +185,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
     }
 
     /**
-     * The destination segments for the `send-via` or `send-to` `action`.
+     * Destination segments for the `send-via` or `send-to` `action`. Detailed below.
      * 
      */
     @Import(name="whenSentTo")
     private @Nullable GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo whenSentTo;
 
     /**
-     * @return The destination segments for the `send-via` or `send-to` `action`.
+     * @return Destination segments for the `send-via` or `send-to` `action`. Detailed below.
      * 
      */
     public Optional<GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo> whenSentTo() {
@@ -246,7 +246,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param description A user-defined string describing the segment action.
+         * @param description User-defined string describing the segment action.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param destinations A list of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
+         * @param destinations List of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param destinations A list of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
+         * @param destinations List of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param routingPolicyNames A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+         * @param routingPolicyNames List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param routingPolicyNames A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+         * @param routingPolicyNames List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param shareWithExcepts A set subtraction of segments to not share with.
+         * @param shareWithExcepts Set subtraction of segments to not share with.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param shareWithExcepts A set subtraction of segments to not share with.
+         * @param shareWithExcepts Set subtraction of segments to not share with.
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param shareWiths A list of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
+         * @param shareWiths List of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param shareWiths A list of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
+         * @param shareWiths List of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param via The network function groups and any edge overrides associated with the action.
+         * @param via Network function groups and any edge overrides associated with the action. Detailed below.
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction extends com.pulumi.
         }
 
         /**
-         * @param whenSentTo The destination segments for the `send-via` or `send-to` `action`.
+         * @param whenSentTo Destination segments for the `send-via` or `send-to` `action`. Detailed below.
          * 
          * @return builder
          * 

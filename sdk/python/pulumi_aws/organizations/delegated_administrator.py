@@ -24,8 +24,8 @@ class DelegatedAdministratorArgs:
         """
         The set of arguments for constructing a DelegatedAdministrator resource.
 
-        :param pulumi.Input[_builtins.str] account_id: The account ID number of the member account in the organization to register as a delegated administrator.
-        :param pulumi.Input[_builtins.str] service_principal: The service principal of the AWS service for which you want to make the member account a delegated administrator.
+        :param pulumi.Input[_builtins.str] account_id: Account ID number of the member account in the organization to register as a delegated administrator.
+        :param pulumi.Input[_builtins.str] service_principal: Service principal of the AWS service for which you want to make the member account a delegated administrator.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "service_principal", service_principal)
@@ -34,7 +34,7 @@ class DelegatedAdministratorArgs:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The account ID number of the member account in the organization to register as a delegated administrator.
+        Account ID number of the member account in the organization to register as a delegated administrator.
         """
         return pulumi.get(self, "account_id")
 
@@ -46,7 +46,7 @@ class DelegatedAdministratorArgs:
     @pulumi.getter(name="servicePrincipal")
     def service_principal(self) -> pulumi.Input[_builtins.str]:
         """
-        The service principal of the AWS service for which you want to make the member account a delegated administrator.
+        Service principal of the AWS service for which you want to make the member account a delegated administrator.
         """
         return pulumi.get(self, "service_principal")
 
@@ -70,15 +70,15 @@ class _DelegatedAdministratorState:
         """
         Input properties used for looking up and filtering DelegatedAdministrator resources.
 
-        :param pulumi.Input[_builtins.str] account_id: The account ID number of the member account in the organization to register as a delegated administrator.
+        :param pulumi.Input[_builtins.str] account_id: Account ID number of the member account in the organization to register as a delegated administrator.
         :param pulumi.Input[_builtins.str] arn: ARN of the delegated administrator's account.
-        :param pulumi.Input[_builtins.str] delegation_enabled_date: The date when the account was made a delegated administrator.
-        :param pulumi.Input[_builtins.str] email: The email address that is associated with the delegated administrator's AWS account.
-        :param pulumi.Input[_builtins.str] joined_method: The method by which the delegated administrator's account joined the organization.
-        :param pulumi.Input[_builtins.str] joined_timestamp: The date when the delegated administrator's account became a part of the organization.
-        :param pulumi.Input[_builtins.str] name: The friendly name of the delegated administrator's account.
-        :param pulumi.Input[_builtins.str] service_principal: The service principal of the AWS service for which you want to make the member account a delegated administrator.
-        :param pulumi.Input[_builtins.str] status: The status of the delegated administrator's account in the organization.
+        :param pulumi.Input[_builtins.str] delegation_enabled_date: Date when the account was made a delegated administrator.
+        :param pulumi.Input[_builtins.str] email: Email address that is associated with the delegated administrator's AWS account.
+        :param pulumi.Input[_builtins.str] joined_method: Method by which the delegated administrator's account joined the organization.
+        :param pulumi.Input[_builtins.str] joined_timestamp: Date when the delegated administrator's account became a part of the organization.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the delegated administrator's account.
+        :param pulumi.Input[_builtins.str] service_principal: Service principal of the AWS service for which you want to make the member account a delegated administrator.
+        :param pulumi.Input[_builtins.str] status: Status of the delegated administrator's account in the organization.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -103,7 +103,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The account ID number of the member account in the organization to register as a delegated administrator.
+        Account ID number of the member account in the organization to register as a delegated administrator.
         """
         return pulumi.get(self, "account_id")
 
@@ -127,7 +127,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter(name="delegationEnabledDate")
     def delegation_enabled_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date when the account was made a delegated administrator.
+        Date when the account was made a delegated administrator.
         """
         return pulumi.get(self, "delegation_enabled_date")
 
@@ -139,7 +139,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter
     def email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The email address that is associated with the delegated administrator's AWS account.
+        Email address that is associated with the delegated administrator's AWS account.
         """
         return pulumi.get(self, "email")
 
@@ -151,7 +151,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter(name="joinedMethod")
     def joined_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The method by which the delegated administrator's account joined the organization.
+        Method by which the delegated administrator's account joined the organization.
         """
         return pulumi.get(self, "joined_method")
 
@@ -163,7 +163,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter(name="joinedTimestamp")
     def joined_timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date when the delegated administrator's account became a part of the organization.
+        Date when the delegated administrator's account became a part of the organization.
         """
         return pulumi.get(self, "joined_timestamp")
 
@@ -175,7 +175,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The friendly name of the delegated administrator's account.
+        Friendly name of the delegated administrator's account.
         """
         return pulumi.get(self, "name")
 
@@ -187,7 +187,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter(name="servicePrincipal")
     def service_principal(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The service principal of the AWS service for which you want to make the member account a delegated administrator.
+        Service principal of the AWS service for which you want to make the member account a delegated administrator.
         """
         return pulumi.get(self, "service_principal")
 
@@ -199,7 +199,7 @@ class _DelegatedAdministratorState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the delegated administrator's account in the organization.
+        Status of the delegated administrator's account in the organization.
         """
         return pulumi.get(self, "status")
 
@@ -253,8 +253,8 @@ class DelegatedAdministrator(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_id: The account ID number of the member account in the organization to register as a delegated administrator.
-        :param pulumi.Input[_builtins.str] service_principal: The service principal of the AWS service for which you want to make the member account a delegated administrator.
+        :param pulumi.Input[_builtins.str] account_id: Account ID number of the member account in the organization to register as a delegated administrator.
+        :param pulumi.Input[_builtins.str] service_principal: Service principal of the AWS service for which you want to make the member account a delegated administrator.
         """
         ...
     @overload
@@ -361,15 +361,15 @@ class DelegatedAdministrator(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_id: The account ID number of the member account in the organization to register as a delegated administrator.
+        :param pulumi.Input[_builtins.str] account_id: Account ID number of the member account in the organization to register as a delegated administrator.
         :param pulumi.Input[_builtins.str] arn: ARN of the delegated administrator's account.
-        :param pulumi.Input[_builtins.str] delegation_enabled_date: The date when the account was made a delegated administrator.
-        :param pulumi.Input[_builtins.str] email: The email address that is associated with the delegated administrator's AWS account.
-        :param pulumi.Input[_builtins.str] joined_method: The method by which the delegated administrator's account joined the organization.
-        :param pulumi.Input[_builtins.str] joined_timestamp: The date when the delegated administrator's account became a part of the organization.
-        :param pulumi.Input[_builtins.str] name: The friendly name of the delegated administrator's account.
-        :param pulumi.Input[_builtins.str] service_principal: The service principal of the AWS service for which you want to make the member account a delegated administrator.
-        :param pulumi.Input[_builtins.str] status: The status of the delegated administrator's account in the organization.
+        :param pulumi.Input[_builtins.str] delegation_enabled_date: Date when the account was made a delegated administrator.
+        :param pulumi.Input[_builtins.str] email: Email address that is associated with the delegated administrator's AWS account.
+        :param pulumi.Input[_builtins.str] joined_method: Method by which the delegated administrator's account joined the organization.
+        :param pulumi.Input[_builtins.str] joined_timestamp: Date when the delegated administrator's account became a part of the organization.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the delegated administrator's account.
+        :param pulumi.Input[_builtins.str] service_principal: Service principal of the AWS service for which you want to make the member account a delegated administrator.
+        :param pulumi.Input[_builtins.str] status: Status of the delegated administrator's account in the organization.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -414,7 +414,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The account ID number of the member account in the organization to register as a delegated administrator.
+        Account ID number of the member account in the organization to register as a delegated administrator.
         """
         return pulumi.get(self, "account_id")
 
@@ -430,7 +430,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter(name="delegationEnabledDate")
     def delegation_enabled_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The date when the account was made a delegated administrator.
+        Date when the account was made a delegated administrator.
         """
         return pulumi.get(self, "delegation_enabled_date")
 
@@ -438,7 +438,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter
     def email(self) -> pulumi.Output[_builtins.str]:
         """
-        The email address that is associated with the delegated administrator's AWS account.
+        Email address that is associated with the delegated administrator's AWS account.
         """
         return pulumi.get(self, "email")
 
@@ -446,7 +446,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter(name="joinedMethod")
     def joined_method(self) -> pulumi.Output[_builtins.str]:
         """
-        The method by which the delegated administrator's account joined the organization.
+        Method by which the delegated administrator's account joined the organization.
         """
         return pulumi.get(self, "joined_method")
 
@@ -454,7 +454,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter(name="joinedTimestamp")
     def joined_timestamp(self) -> pulumi.Output[_builtins.str]:
         """
-        The date when the delegated administrator's account became a part of the organization.
+        Date when the delegated administrator's account became a part of the organization.
         """
         return pulumi.get(self, "joined_timestamp")
 
@@ -462,7 +462,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The friendly name of the delegated administrator's account.
+        Friendly name of the delegated administrator's account.
         """
         return pulumi.get(self, "name")
 
@@ -470,7 +470,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter(name="servicePrincipal")
     def service_principal(self) -> pulumi.Output[_builtins.str]:
         """
-        The service principal of the AWS service for which you want to make the member account a delegated administrator.
+        Service principal of the AWS service for which you want to make the member account a delegated administrator.
         """
         return pulumi.get(self, "service_principal")
 
@@ -478,7 +478,7 @@ class DelegatedAdministrator(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the delegated administrator's account in the organization.
+        Status of the delegated administrator's account in the organization.
         """
         return pulumi.get(self, "status")
 

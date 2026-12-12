@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetResult
     {
+        /// <summary>
+        /// Set of IPv4 or IPv6 addresses in CIDR notation used for the Suricata `HOME_NET` variable.
+        /// </summary>
         public readonly ImmutableArray<string> Definitions;
 
         [OutputConstructor]

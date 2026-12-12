@@ -2814,6 +2814,14 @@ class GetCloudAutonomousVmClusterMaintenanceWindowResult(dict):
                  months: Sequence['outputs.GetCloudAutonomousVmClusterMaintenanceWindowMonthResult'],
                  preference: _builtins.str,
                  weeks_of_months: Sequence[_builtins.int]):
+        """
+        :param Sequence['GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs'] days_of_weeks: Days of the week when maintenance can be performed. See `days_of_week` Block below.
+        :param Sequence[_builtins.int] hours_of_days: Hours of the day when maintenance can be performed.
+        :param _builtins.int lead_time_in_weeks: Lead time in weeks before the maintenance window.
+        :param Sequence['GetCloudAutonomousVmClusterMaintenanceWindowMonthArgs'] months: Months when maintenance can be performed. See `months` Block below.
+        :param _builtins.str preference: Preference for the maintenance window scheduling.
+        :param Sequence[_builtins.int] weeks_of_months: Weeks of the month when maintenance can be performed.
+        """
         pulumi.set(__self__, "days_of_weeks", days_of_weeks)
         pulumi.set(__self__, "hours_of_days", hours_of_days)
         pulumi.set(__self__, "lead_time_in_weeks", lead_time_in_weeks)
@@ -2824,31 +2832,49 @@ class GetCloudAutonomousVmClusterMaintenanceWindowResult(dict):
     @_builtins.property
     @pulumi.getter(name="daysOfWeeks")
     def days_of_weeks(self) -> Sequence['outputs.GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekResult']:
+        """
+        Days of the week when maintenance can be performed. See `days_of_week` Block below.
+        """
         return pulumi.get(self, "days_of_weeks")
 
     @_builtins.property
     @pulumi.getter(name="hoursOfDays")
     def hours_of_days(self) -> Sequence[_builtins.int]:
+        """
+        Hours of the day when maintenance can be performed.
+        """
         return pulumi.get(self, "hours_of_days")
 
     @_builtins.property
     @pulumi.getter(name="leadTimeInWeeks")
     def lead_time_in_weeks(self) -> _builtins.int:
+        """
+        Lead time in weeks before the maintenance window.
+        """
         return pulumi.get(self, "lead_time_in_weeks")
 
     @_builtins.property
     @pulumi.getter
     def months(self) -> Sequence['outputs.GetCloudAutonomousVmClusterMaintenanceWindowMonthResult']:
+        """
+        Months when maintenance can be performed. See `months` Block below.
+        """
         return pulumi.get(self, "months")
 
     @_builtins.property
     @pulumi.getter
     def preference(self) -> _builtins.str:
+        """
+        Preference for the maintenance window scheduling.
+        """
         return pulumi.get(self, "preference")
 
     @_builtins.property
     @pulumi.getter(name="weeksOfMonths")
     def weeks_of_months(self) -> Sequence[_builtins.int]:
+        """
+        Weeks of the month when maintenance can be performed.
+        """
         return pulumi.get(self, "weeks_of_months")
 
 
@@ -2856,11 +2882,17 @@ class GetCloudAutonomousVmClusterMaintenanceWindowResult(dict):
 class GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str):
+        """
+        :param _builtins.str name: Name of the month.
+        """
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the month.
+        """
         return pulumi.get(self, "name")
 
 
@@ -2868,11 +2900,17 @@ class GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekResult(dict):
 class GetCloudAutonomousVmClusterMaintenanceWindowMonthResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str):
+        """
+        :param _builtins.str name: Name of the month.
+        """
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the month.
+        """
         return pulumi.get(self, "name")
 
 
@@ -2975,11 +3013,17 @@ class GetCloudAutonomousVmClustersCloudAutonomousVmClusterResult(dict):
 class GetCloudExadataInfrastructureCustomerContactsToSendToOciResult(dict):
     def __init__(__self__, *,
                  email: _builtins.str):
+        """
+        :param _builtins.str email: Email address of the contact.
+        """
         pulumi.set(__self__, "email", email)
 
     @_builtins.property
     @pulumi.getter
     def email(self) -> _builtins.str:
+        """
+        Email address of the contact.
+        """
         return pulumi.get(self, "email")
 
 
@@ -2995,6 +3039,17 @@ class GetCloudExadataInfrastructureMaintenanceWindowResult(dict):
                  patching_mode: _builtins.str,
                  preference: _builtins.str,
                  weeks_of_months: Sequence[_builtins.int]):
+        """
+        :param _builtins.int custom_action_timeout_in_mins: Custom action timeout in minutes for the maintenance window.
+        :param Sequence['GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekArgs'] days_of_weeks: Days of the week when maintenance can be performed. See `days_of_week` Block below.
+        :param Sequence[_builtins.int] hours_of_days: Hours of the day when maintenance can be performed.
+        :param _builtins.bool is_custom_action_timeout_enabled: Whether custom action timeout is enabled for the maintenance window.
+        :param _builtins.int lead_time_in_weeks: Lead time in weeks before the maintenance window.
+        :param Sequence['GetCloudExadataInfrastructureMaintenanceWindowMonthArgs'] months: Months when maintenance can be performed. See `months` Block below.
+        :param _builtins.str patching_mode: Patching mode for the maintenance window.
+        :param _builtins.str preference: Preference for the maintenance window scheduling.
+        :param Sequence[_builtins.int] weeks_of_months: Weeks of the month when maintenance can be performed.
+        """
         pulumi.set(__self__, "custom_action_timeout_in_mins", custom_action_timeout_in_mins)
         pulumi.set(__self__, "days_of_weeks", days_of_weeks)
         pulumi.set(__self__, "hours_of_days", hours_of_days)
@@ -3008,46 +3063,73 @@ class GetCloudExadataInfrastructureMaintenanceWindowResult(dict):
     @_builtins.property
     @pulumi.getter(name="customActionTimeoutInMins")
     def custom_action_timeout_in_mins(self) -> _builtins.int:
+        """
+        Custom action timeout in minutes for the maintenance window.
+        """
         return pulumi.get(self, "custom_action_timeout_in_mins")
 
     @_builtins.property
     @pulumi.getter(name="daysOfWeeks")
     def days_of_weeks(self) -> Sequence['outputs.GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekResult']:
+        """
+        Days of the week when maintenance can be performed. See `days_of_week` Block below.
+        """
         return pulumi.get(self, "days_of_weeks")
 
     @_builtins.property
     @pulumi.getter(name="hoursOfDays")
     def hours_of_days(self) -> Sequence[_builtins.int]:
+        """
+        Hours of the day when maintenance can be performed.
+        """
         return pulumi.get(self, "hours_of_days")
 
     @_builtins.property
     @pulumi.getter(name="isCustomActionTimeoutEnabled")
     def is_custom_action_timeout_enabled(self) -> _builtins.bool:
+        """
+        Whether custom action timeout is enabled for the maintenance window.
+        """
         return pulumi.get(self, "is_custom_action_timeout_enabled")
 
     @_builtins.property
     @pulumi.getter(name="leadTimeInWeeks")
     def lead_time_in_weeks(self) -> _builtins.int:
+        """
+        Lead time in weeks before the maintenance window.
+        """
         return pulumi.get(self, "lead_time_in_weeks")
 
     @_builtins.property
     @pulumi.getter
     def months(self) -> Sequence['outputs.GetCloudExadataInfrastructureMaintenanceWindowMonthResult']:
+        """
+        Months when maintenance can be performed. See `months` Block below.
+        """
         return pulumi.get(self, "months")
 
     @_builtins.property
     @pulumi.getter(name="patchingMode")
     def patching_mode(self) -> _builtins.str:
+        """
+        Patching mode for the maintenance window.
+        """
         return pulumi.get(self, "patching_mode")
 
     @_builtins.property
     @pulumi.getter
     def preference(self) -> _builtins.str:
+        """
+        Preference for the maintenance window scheduling.
+        """
         return pulumi.get(self, "preference")
 
     @_builtins.property
     @pulumi.getter(name="weeksOfMonths")
     def weeks_of_months(self) -> Sequence[_builtins.int]:
+        """
+        Weeks of the month when maintenance can be performed.
+        """
         return pulumi.get(self, "weeks_of_months")
 
 
@@ -3055,11 +3137,17 @@ class GetCloudExadataInfrastructureMaintenanceWindowResult(dict):
 class GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str):
+        """
+        :param _builtins.str name: Name of the month.
+        """
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the month.
+        """
         return pulumi.get(self, "name")
 
 
@@ -3067,11 +3155,17 @@ class GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekResult(dict):
 class GetCloudExadataInfrastructureMaintenanceWindowMonthResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str):
+        """
+        :param _builtins.str name: Name of the month.
+        """
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the month.
+        """
         return pulumi.get(self, "name")
 
 
@@ -3154,6 +3248,11 @@ class GetCloudVmClusterDataCollectionOptionResult(dict):
                  is_diagnostics_events_enabled: _builtins.bool,
                  is_health_monitoring_enabled: _builtins.bool,
                  is_incident_logs_enabled: _builtins.bool):
+        """
+        :param _builtins.bool is_diagnostics_events_enabled: Whether diagnostic events are enabled for the VM cluster.
+        :param _builtins.bool is_health_monitoring_enabled: Whether health monitoring is enabled for the VM cluster.
+        :param _builtins.bool is_incident_logs_enabled: Whether incident logs are enabled for the VM cluster.
+        """
         pulumi.set(__self__, "is_diagnostics_events_enabled", is_diagnostics_events_enabled)
         pulumi.set(__self__, "is_health_monitoring_enabled", is_health_monitoring_enabled)
         pulumi.set(__self__, "is_incident_logs_enabled", is_incident_logs_enabled)
@@ -3161,16 +3260,25 @@ class GetCloudVmClusterDataCollectionOptionResult(dict):
     @_builtins.property
     @pulumi.getter(name="isDiagnosticsEventsEnabled")
     def is_diagnostics_events_enabled(self) -> _builtins.bool:
+        """
+        Whether diagnostic events are enabled for the VM cluster.
+        """
         return pulumi.get(self, "is_diagnostics_events_enabled")
 
     @_builtins.property
     @pulumi.getter(name="isHealthMonitoringEnabled")
     def is_health_monitoring_enabled(self) -> _builtins.bool:
+        """
+        Whether health monitoring is enabled for the VM cluster.
+        """
         return pulumi.get(self, "is_health_monitoring_enabled")
 
     @_builtins.property
     @pulumi.getter(name="isIncidentLogsEnabled")
     def is_incident_logs_enabled(self) -> _builtins.bool:
+        """
+        Whether incident logs are enabled for the VM cluster.
+        """
         return pulumi.get(self, "is_incident_logs_enabled")
 
 
@@ -3181,6 +3289,12 @@ class GetCloudVmClusterIormConfigCacheResult(dict):
                  lifecycle_details: _builtins.str,
                  lifecycle_state: _builtins.str,
                  objective: _builtins.str):
+        """
+        :param Sequence['GetCloudVmClusterIormConfigCacheDbPlanArgs'] db_plans: List of IORM (I/O Resource Manager) database plans for the VM cluster. See `db_plans` Block below.
+        :param _builtins.str lifecycle_details: Additional information about the current lifecycle state of the IORM configuration.
+        :param _builtins.str lifecycle_state: Current lifecycle state of the IORM configuration.
+        :param _builtins.str objective: Current value for the IORM objective.
+        """
         pulumi.set(__self__, "db_plans", db_plans)
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
         pulumi.set(__self__, "lifecycle_state", lifecycle_state)
@@ -3189,21 +3303,33 @@ class GetCloudVmClusterIormConfigCacheResult(dict):
     @_builtins.property
     @pulumi.getter(name="dbPlans")
     def db_plans(self) -> Sequence['outputs.GetCloudVmClusterIormConfigCacheDbPlanResult']:
+        """
+        List of IORM (I/O Resource Manager) database plans for the VM cluster. See `db_plans` Block below.
+        """
         return pulumi.get(self, "db_plans")
 
     @_builtins.property
     @pulumi.getter(name="lifecycleDetails")
     def lifecycle_details(self) -> _builtins.str:
+        """
+        Additional information about the current lifecycle state of the IORM configuration.
+        """
         return pulumi.get(self, "lifecycle_details")
 
     @_builtins.property
     @pulumi.getter(name="lifecycleState")
     def lifecycle_state(self) -> _builtins.str:
+        """
+        Current lifecycle state of the IORM configuration.
+        """
         return pulumi.get(self, "lifecycle_state")
 
     @_builtins.property
     @pulumi.getter
     def objective(self) -> _builtins.str:
+        """
+        Current value for the IORM objective.
+        """
         return pulumi.get(self, "objective")
 
 
@@ -3213,6 +3339,11 @@ class GetCloudVmClusterIormConfigCacheDbPlanResult(dict):
                  db_name: _builtins.str,
                  flash_cache_limit: _builtins.str,
                  share: _builtins.int):
+        """
+        :param _builtins.str db_name: Database name to which the IORM plan applies.
+        :param _builtins.str flash_cache_limit: Flash cache limit for the database plan.
+        :param _builtins.int share: Relative priority of the database in the IORM plan.
+        """
         pulumi.set(__self__, "db_name", db_name)
         pulumi.set(__self__, "flash_cache_limit", flash_cache_limit)
         pulumi.set(__self__, "share", share)
@@ -3220,16 +3351,25 @@ class GetCloudVmClusterIormConfigCacheDbPlanResult(dict):
     @_builtins.property
     @pulumi.getter(name="dbName")
     def db_name(self) -> _builtins.str:
+        """
+        Database name to which the IORM plan applies.
+        """
         return pulumi.get(self, "db_name")
 
     @_builtins.property
     @pulumi.getter(name="flashCacheLimit")
     def flash_cache_limit(self) -> _builtins.str:
+        """
+        Flash cache limit for the database plan.
+        """
         return pulumi.get(self, "flash_cache_limit")
 
     @_builtins.property
     @pulumi.getter
     def share(self) -> _builtins.int:
+        """
+        Relative priority of the database in the IORM plan.
+        """
         return pulumi.get(self, "share")
 
 
@@ -4230,6 +4370,18 @@ class GetNetworkManagedServiceResult(dict):
                  service_network_endpoints: Sequence['outputs.GetNetworkManagedServiceServiceNetworkEndpointResult'],
                  sts_accesses: Sequence['outputs.GetNetworkManagedServiceStsAccessResult'],
                  zero_tl_accesses: Sequence['outputs.GetNetworkManagedServiceZeroTlAccessResult']):
+        """
+        :param Sequence['GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessArgs'] cross_region_s3_restore_sources_accesses: Cross-region S3 restore sources access configuration. See `cross_region_s3_restore_sources_access` Block below.
+        :param Sequence['GetNetworkManagedServiceKmsAccessArgs'] kms_accesses: Amazon KMS access configuration. See `kms_access` Block below.
+        :param Sequence['GetNetworkManagedServiceManagedS3BackupAccessArgs'] managed_s3_backup_accesses: Managed S3 backup access configuration. See `managed_s3_backup_access` Block below.
+        :param Sequence[_builtins.str] managed_service_ipv4_cidrs: List of IPv4 CIDR ranges used by the managed services.
+        :param _builtins.str resource_gateway_arn: ARN of the resource gateway.
+        :param Sequence['GetNetworkManagedServiceS3AccessArgs'] s3_accesses: Amazon S3 access configuration. See `s3_access` Block below.
+        :param _builtins.str service_network_arn: ARN of the service network.
+        :param Sequence['GetNetworkManagedServiceServiceNetworkEndpointArgs'] service_network_endpoints: Service network endpoint configuration. See `service_network_endpoint` Block below.
+        :param Sequence['GetNetworkManagedServiceStsAccessArgs'] sts_accesses: Amazon STS access configuration. See `sts_access` Block below.
+        :param Sequence['GetNetworkManagedServiceZeroTlAccessArgs'] zero_tl_accesses: Zero-ETL access configuration. See `zero_tl_access` Block below.
+        """
         pulumi.set(__self__, "cross_region_s3_restore_sources_accesses", cross_region_s3_restore_sources_accesses)
         pulumi.set(__self__, "kms_accesses", kms_accesses)
         pulumi.set(__self__, "managed_s3_backup_accesses", managed_s3_backup_accesses)
@@ -4244,51 +4396,81 @@ class GetNetworkManagedServiceResult(dict):
     @_builtins.property
     @pulumi.getter(name="crossRegionS3RestoreSourcesAccesses")
     def cross_region_s3_restore_sources_accesses(self) -> Sequence['outputs.GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessResult']:
+        """
+        Cross-region S3 restore sources access configuration. See `cross_region_s3_restore_sources_access` Block below.
+        """
         return pulumi.get(self, "cross_region_s3_restore_sources_accesses")
 
     @_builtins.property
     @pulumi.getter(name="kmsAccesses")
     def kms_accesses(self) -> Sequence['outputs.GetNetworkManagedServiceKmsAccessResult']:
+        """
+        Amazon KMS access configuration. See `kms_access` Block below.
+        """
         return pulumi.get(self, "kms_accesses")
 
     @_builtins.property
     @pulumi.getter(name="managedS3BackupAccesses")
     def managed_s3_backup_accesses(self) -> Sequence['outputs.GetNetworkManagedServiceManagedS3BackupAccessResult']:
+        """
+        Managed S3 backup access configuration. See `managed_s3_backup_access` Block below.
+        """
         return pulumi.get(self, "managed_s3_backup_accesses")
 
     @_builtins.property
     @pulumi.getter(name="managedServiceIpv4Cidrs")
     def managed_service_ipv4_cidrs(self) -> Sequence[_builtins.str]:
+        """
+        List of IPv4 CIDR ranges used by the managed services.
+        """
         return pulumi.get(self, "managed_service_ipv4_cidrs")
 
     @_builtins.property
     @pulumi.getter(name="resourceGatewayArn")
     def resource_gateway_arn(self) -> _builtins.str:
+        """
+        ARN of the resource gateway.
+        """
         return pulumi.get(self, "resource_gateway_arn")
 
     @_builtins.property
     @pulumi.getter(name="s3Accesses")
     def s3_accesses(self) -> Sequence['outputs.GetNetworkManagedServiceS3AccessResult']:
+        """
+        Amazon S3 access configuration. See `s3_access` Block below.
+        """
         return pulumi.get(self, "s3_accesses")
 
     @_builtins.property
     @pulumi.getter(name="serviceNetworkArn")
     def service_network_arn(self) -> _builtins.str:
+        """
+        ARN of the service network.
+        """
         return pulumi.get(self, "service_network_arn")
 
     @_builtins.property
     @pulumi.getter(name="serviceNetworkEndpoints")
     def service_network_endpoints(self) -> Sequence['outputs.GetNetworkManagedServiceServiceNetworkEndpointResult']:
+        """
+        Service network endpoint configuration. See `service_network_endpoint` Block below.
+        """
         return pulumi.get(self, "service_network_endpoints")
 
     @_builtins.property
     @pulumi.getter(name="stsAccesses")
     def sts_accesses(self) -> Sequence['outputs.GetNetworkManagedServiceStsAccessResult']:
+        """
+        Amazon STS access configuration. See `sts_access` Block below.
+        """
         return pulumi.get(self, "sts_accesses")
 
     @_builtins.property
     @pulumi.getter(name="zeroTlAccesses")
     def zero_tl_accesses(self) -> Sequence['outputs.GetNetworkManagedServiceZeroTlAccessResult']:
+        """
+        Zero-ETL access configuration. See `zero_tl_access` Block below.
+        """
         return pulumi.get(self, "zero_tl_accesses")
 
 
@@ -4299,8 +4481,9 @@ class GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessResult(dict):
                  region: _builtins.str,
                  status: _builtins.str):
         """
+        :param Sequence[_builtins.str] ipv4_addresses: List of IPv4 addresses for the Amazon STS access.
         :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param _builtins.str status: Status of the network resource.
+        :param _builtins.str status: Status of the Zero-ETL access.
         """
         pulumi.set(__self__, "ipv4_addresses", ipv4_addresses)
         pulumi.set(__self__, "region", region)
@@ -4309,6 +4492,9 @@ class GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessResult(dict):
     @_builtins.property
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> Sequence[_builtins.str]:
+        """
+        List of IPv4 addresses for the Amazon STS access.
+        """
         return pulumi.get(self, "ipv4_addresses")
 
     @_builtins.property
@@ -4323,7 +4509,7 @@ class GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the network resource.
+        Status of the Zero-ETL access.
         """
         return pulumi.get(self, "status")
 
@@ -4336,7 +4522,10 @@ class GetNetworkManagedServiceKmsAccessResult(dict):
                  kms_policy_document: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str status: Status of the network resource.
+        :param _builtins.str domain_name: Domain name for which the DNS queries are forwarded.
+        :param Sequence[_builtins.str] ipv4_addresses: List of IPv4 addresses for the Amazon STS access.
+        :param _builtins.str kms_policy_document: Endpoint policy for the Amazon KMS access.
+        :param _builtins.str status: Status of the Zero-ETL access.
         """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "ipv4_addresses", ipv4_addresses)
@@ -4346,23 +4535,32 @@ class GetNetworkManagedServiceKmsAccessResult(dict):
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
+        """
+        Domain name for which the DNS queries are forwarded.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> Sequence[_builtins.str]:
+        """
+        List of IPv4 addresses for the Amazon STS access.
+        """
         return pulumi.get(self, "ipv4_addresses")
 
     @_builtins.property
     @pulumi.getter(name="kmsPolicyDocument")
     def kms_policy_document(self) -> _builtins.str:
+        """
+        Endpoint policy for the Amazon KMS access.
+        """
         return pulumi.get(self, "kms_policy_document")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the network resource.
+        Status of the Zero-ETL access.
         """
         return pulumi.get(self, "status")
 
@@ -4373,7 +4571,8 @@ class GetNetworkManagedServiceManagedS3BackupAccessResult(dict):
                  ipv4_addresses: Sequence[_builtins.str],
                  status: _builtins.str):
         """
-        :param _builtins.str status: Status of the network resource.
+        :param Sequence[_builtins.str] ipv4_addresses: List of IPv4 addresses for the Amazon STS access.
+        :param _builtins.str status: Status of the Zero-ETL access.
         """
         pulumi.set(__self__, "ipv4_addresses", ipv4_addresses)
         pulumi.set(__self__, "status", status)
@@ -4381,13 +4580,16 @@ class GetNetworkManagedServiceManagedS3BackupAccessResult(dict):
     @_builtins.property
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> Sequence[_builtins.str]:
+        """
+        List of IPv4 addresses for the Amazon STS access.
+        """
         return pulumi.get(self, "ipv4_addresses")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the network resource.
+        Status of the Zero-ETL access.
         """
         return pulumi.get(self, "status")
 
@@ -4400,7 +4602,10 @@ class GetNetworkManagedServiceS3AccessResult(dict):
                  s3_policy_document: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str status: Status of the network resource.
+        :param _builtins.str domain_name: Domain name for which the DNS queries are forwarded.
+        :param Sequence[_builtins.str] ipv4_addresses: List of IPv4 addresses for the Amazon STS access.
+        :param _builtins.str s3_policy_document: Endpoint policy for the Amazon S3 access.
+        :param _builtins.str status: Status of the Zero-ETL access.
         """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "ipv4_addresses", ipv4_addresses)
@@ -4410,23 +4615,32 @@ class GetNetworkManagedServiceS3AccessResult(dict):
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
+        """
+        Domain name for which the DNS queries are forwarded.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> Sequence[_builtins.str]:
+        """
+        List of IPv4 addresses for the Amazon STS access.
+        """
         return pulumi.get(self, "ipv4_addresses")
 
     @_builtins.property
     @pulumi.getter(name="s3PolicyDocument")
     def s3_policy_document(self) -> _builtins.str:
+        """
+        Endpoint policy for the Amazon S3 access.
+        """
         return pulumi.get(self, "s3_policy_document")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the network resource.
+        Status of the Zero-ETL access.
         """
         return pulumi.get(self, "status")
 
@@ -4436,17 +4650,27 @@ class GetNetworkManagedServiceServiceNetworkEndpointResult(dict):
     def __init__(__self__, *,
                  vpc_endpoint_id: _builtins.str,
                  vpc_endpoint_type: _builtins.str):
+        """
+        :param _builtins.str vpc_endpoint_id: Unique identifier of the VPC endpoint.
+        :param _builtins.str vpc_endpoint_type: Type of the VPC endpoint.
+        """
         pulumi.set(__self__, "vpc_endpoint_id", vpc_endpoint_id)
         pulumi.set(__self__, "vpc_endpoint_type", vpc_endpoint_type)
 
     @_builtins.property
     @pulumi.getter(name="vpcEndpointId")
     def vpc_endpoint_id(self) -> _builtins.str:
+        """
+        Unique identifier of the VPC endpoint.
+        """
         return pulumi.get(self, "vpc_endpoint_id")
 
     @_builtins.property
     @pulumi.getter(name="vpcEndpointType")
     def vpc_endpoint_type(self) -> _builtins.str:
+        """
+        Type of the VPC endpoint.
+        """
         return pulumi.get(self, "vpc_endpoint_type")
 
 
@@ -4458,7 +4682,10 @@ class GetNetworkManagedServiceStsAccessResult(dict):
                  status: _builtins.str,
                  sts_policy_document: _builtins.str):
         """
-        :param _builtins.str status: Status of the network resource.
+        :param _builtins.str domain_name: Domain name for which the DNS queries are forwarded.
+        :param Sequence[_builtins.str] ipv4_addresses: List of IPv4 addresses for the Amazon STS access.
+        :param _builtins.str status: Status of the Zero-ETL access.
+        :param _builtins.str sts_policy_document: Endpoint policy for the Amazon STS access.
         """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "ipv4_addresses", ipv4_addresses)
@@ -4468,24 +4695,33 @@ class GetNetworkManagedServiceStsAccessResult(dict):
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
+        """
+        Domain name for which the DNS queries are forwarded.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> Sequence[_builtins.str]:
+        """
+        List of IPv4 addresses for the Amazon STS access.
+        """
         return pulumi.get(self, "ipv4_addresses")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the network resource.
+        Status of the Zero-ETL access.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="stsPolicyDocument")
     def sts_policy_document(self) -> _builtins.str:
+        """
+        Endpoint policy for the Amazon STS access.
+        """
         return pulumi.get(self, "sts_policy_document")
 
 
@@ -4495,7 +4731,8 @@ class GetNetworkManagedServiceZeroTlAccessResult(dict):
                  cidr: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str status: Status of the network resource.
+        :param _builtins.str cidr: CIDR range for the Zero-ETL access.
+        :param _builtins.str status: Status of the Zero-ETL access.
         """
         pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "status", status)
@@ -4503,13 +4740,16 @@ class GetNetworkManagedServiceZeroTlAccessResult(dict):
     @_builtins.property
     @pulumi.getter
     def cidr(self) -> _builtins.str:
+        """
+        CIDR range for the Zero-ETL access.
+        """
         return pulumi.get(self, "cidr")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the network resource.
+        Status of the Zero-ETL access.
         """
         return pulumi.get(self, "status")
 
@@ -4519,17 +4759,27 @@ class GetNetworkOciDnsForwardingConfigResult(dict):
     def __init__(__self__, *,
                  domain_name: _builtins.str,
                  oci_dns_listener_ip: _builtins.str):
+        """
+        :param _builtins.str domain_name: Domain name for which the DNS queries are forwarded.
+        :param _builtins.str oci_dns_listener_ip: IP address of the OCI DNS listener.
+        """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "oci_dns_listener_ip", oci_dns_listener_ip)
 
     @_builtins.property
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
+        """
+        Domain name for which the DNS queries are forwarded.
+        """
         return pulumi.get(self, "domain_name")
 
     @_builtins.property
     @pulumi.getter(name="ociDnsListenerIp")
     def oci_dns_listener_ip(self) -> _builtins.str:
+        """
+        IP address of the OCI DNS listener.
+        """
         return pulumi.get(self, "oci_dns_listener_ip")
 
 

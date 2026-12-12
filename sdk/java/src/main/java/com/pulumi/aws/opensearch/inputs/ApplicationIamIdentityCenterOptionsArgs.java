@@ -17,14 +17,14 @@ public final class ApplicationIamIdentityCenterOptionsArgs extends com.pulumi.re
     public static final ApplicationIamIdentityCenterOptionsArgs Empty = new ApplicationIamIdentityCenterOptionsArgs();
 
     /**
-     * Specifies whether IAM Identity Center is enabled or disabled.
+     * Whether IAM Identity Center is enabled or disabled.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Specifies whether IAM Identity Center is enabled or disabled.
+     * @return Whether IAM Identity Center is enabled or disabled.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -54,14 +54,14 @@ public final class ApplicationIamIdentityCenterOptionsArgs extends com.pulumi.re
     }
 
     /**
-     * The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+     * ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
      * 
      */
     @Import(name="iamRoleForIdentityCenterApplicationArn")
     private @Nullable Output<String> iamRoleForIdentityCenterApplicationArn;
 
     /**
-     * @return The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+     * @return ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
      * 
      */
     public Optional<Output<String>> iamRoleForIdentityCenterApplicationArn() {
@@ -96,7 +96,7 @@ public final class ApplicationIamIdentityCenterOptionsArgs extends com.pulumi.re
         }
 
         /**
-         * @param enabled Specifies whether IAM Identity Center is enabled or disabled.
+         * @param enabled Whether IAM Identity Center is enabled or disabled.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class ApplicationIamIdentityCenterOptionsArgs extends com.pulumi.re
         }
 
         /**
-         * @param enabled Specifies whether IAM Identity Center is enabled or disabled.
+         * @param enabled Whether IAM Identity Center is enabled or disabled.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class ApplicationIamIdentityCenterOptionsArgs extends com.pulumi.re
         }
 
         /**
-         * @param iamRoleForIdentityCenterApplicationArn The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+         * @param iamRoleForIdentityCenterApplicationArn ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ApplicationIamIdentityCenterOptionsArgs extends com.pulumi.re
         }
 
         /**
-         * @param iamRoleForIdentityCenterApplicationArn The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+         * @param iamRoleForIdentityCenterApplicationArn ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
          * 
          * @return builder
          * 

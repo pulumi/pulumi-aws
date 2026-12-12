@@ -18,16 +18,14 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs exten
     public static final RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs Empty = new RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs();
 
     /**
-     * Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-     * See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+     * Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
      * 
      */
     @Import(name="keyword", required=true)
     private Output<String> keyword;
 
     /**
-     * @return Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-     * See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+     * @return Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
      * 
      */
     public Output<String> keyword() {
@@ -75,8 +73,7 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs exten
         }
 
         /**
-         * @param keyword Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-         * See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+         * @param keyword Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
          * 
          * @return builder
          * 
@@ -87,8 +84,7 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs exten
         }
 
         /**
-         * @param keyword Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-         * See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+         * @param keyword Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
          * 
          * @return builder
          * 

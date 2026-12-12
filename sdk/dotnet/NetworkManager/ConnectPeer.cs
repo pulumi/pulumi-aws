@@ -196,7 +196,7 @@ namespace Pulumi.Aws.NetworkManager
         public Output<Outputs.ConnectPeerBgpOptions> BgpOptions { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration of the Connect peer.
+        /// Configuration of the Connect peer. See `Configuration` Block for details.
         /// </summary>
         [Output("configurations")]
         public Output<ImmutableArray<Outputs.ConnectPeerConfiguration>> Configurations { get; private set; } = null!;
@@ -401,7 +401,7 @@ namespace Pulumi.Aws.NetworkManager
         private InputList<Inputs.ConnectPeerConfigurationGetArgs>? _configurations;
 
         /// <summary>
-        /// Configuration of the Connect peer.
+        /// Configuration of the Connect peer. See `Configuration` Block for details.
         /// </summary>
         public InputList<Inputs.ConnectPeerConfigurationGetArgs> Configurations
         {

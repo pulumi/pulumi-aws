@@ -30,12 +30,12 @@ class ProbeArgs:
         """
         The set of arguments for constructing a Probe resource.
 
-        :param pulumi.Input[_builtins.str] destination: The destination IP address. This must be either IPV4 or IPV6.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
-        :param pulumi.Input[_builtins.str] protocol: The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
-        :param pulumi.Input[_builtins.str] source_arn: The ARN of the subnet.
-        :param pulumi.Input[_builtins.int] destination_port: The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
-        :param pulumi.Input[_builtins.int] packet_size: The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        :param pulumi.Input[_builtins.str] destination: Destination IP address. This must be either IPV4 or IPV6.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
+        :param pulumi.Input[_builtins.str] protocol: Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        :param pulumi.Input[_builtins.str] source_arn: ARN of the subnet.
+        :param pulumi.Input[_builtins.int] destination_port: Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        :param pulumi.Input[_builtins.int] packet_size: Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value tags for the monitor. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -56,7 +56,7 @@ class ProbeArgs:
     @pulumi.getter
     def destination(self) -> pulumi.Input[_builtins.str]:
         """
-        The destination IP address. This must be either IPV4 or IPV6.
+        Destination IP address. This must be either IPV4 or IPV6.
         """
         return pulumi.get(self, "destination")
 
@@ -68,7 +68,7 @@ class ProbeArgs:
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the monitor.
+        Name of the monitor.
         """
         return pulumi.get(self, "monitor_name")
 
@@ -80,7 +80,7 @@ class ProbeArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         """
         return pulumi.get(self, "protocol")
 
@@ -92,7 +92,7 @@ class ProbeArgs:
     @pulumi.getter(name="sourceArn")
     def source_arn(self) -> pulumi.Input[_builtins.str]:
         """
-        The ARN of the subnet.
+        ARN of the subnet.
         """
         return pulumi.get(self, "source_arn")
 
@@ -104,7 +104,7 @@ class ProbeArgs:
     @pulumi.getter(name="destinationPort")
     def destination_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
         """
         return pulumi.get(self, "destination_port")
 
@@ -116,7 +116,7 @@ class ProbeArgs:
     @pulumi.getter(name="packetSize")
     def packet_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
         """
         return pulumi.get(self, "packet_size")
 
@@ -168,16 +168,19 @@ class _ProbeState:
         """
         Input properties used for looking up and filtering Probe resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the attachment.
-        :param pulumi.Input[_builtins.str] destination: The destination IP address. This must be either IPV4 or IPV6.
-        :param pulumi.Input[_builtins.int] destination_port: The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
-        :param pulumi.Input[_builtins.int] packet_size: The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
-        :param pulumi.Input[_builtins.str] protocol: The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        :param pulumi.Input[_builtins.str] address_family: Address family of the probe. Valid values are `IPV4` and `IPV6`.
+        :param pulumi.Input[_builtins.str] arn: ARN of the attachment.
+        :param pulumi.Input[_builtins.str] destination: Destination IP address. This must be either IPV4 or IPV6.
+        :param pulumi.Input[_builtins.int] destination_port: Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
+        :param pulumi.Input[_builtins.int] packet_size: Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        :param pulumi.Input[_builtins.str] probe_id: ID of the probe.
+        :param pulumi.Input[_builtins.str] protocol: Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] source_arn: The ARN of the subnet.
+        :param pulumi.Input[_builtins.str] source_arn: ARN of the subnet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value tags for the monitor. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] vpc_id: ID of the VPC associated with the probe's subnet.
         """
         if address_family is not None:
             pulumi.set(__self__, "address_family", address_family)
@@ -209,6 +212,9 @@ class _ProbeState:
     @_builtins.property
     @pulumi.getter(name="addressFamily")
     def address_family(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Address family of the probe. Valid values are `IPV4` and `IPV6`.
+        """
         return pulumi.get(self, "address_family")
 
     @address_family.setter
@@ -219,7 +225,7 @@ class _ProbeState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the attachment.
+        ARN of the attachment.
         """
         return pulumi.get(self, "arn")
 
@@ -231,7 +237,7 @@ class _ProbeState:
     @pulumi.getter
     def destination(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The destination IP address. This must be either IPV4 or IPV6.
+        Destination IP address. This must be either IPV4 or IPV6.
         """
         return pulumi.get(self, "destination")
 
@@ -243,7 +249,7 @@ class _ProbeState:
     @pulumi.getter(name="destinationPort")
     def destination_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
         """
         return pulumi.get(self, "destination_port")
 
@@ -255,7 +261,7 @@ class _ProbeState:
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the monitor.
+        Name of the monitor.
         """
         return pulumi.get(self, "monitor_name")
 
@@ -267,7 +273,7 @@ class _ProbeState:
     @pulumi.getter(name="packetSize")
     def packet_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
         """
         return pulumi.get(self, "packet_size")
 
@@ -278,6 +284,9 @@ class _ProbeState:
     @_builtins.property
     @pulumi.getter(name="probeId")
     def probe_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the probe.
+        """
         return pulumi.get(self, "probe_id")
 
     @probe_id.setter
@@ -288,7 +297,7 @@ class _ProbeState:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         """
         return pulumi.get(self, "protocol")
 
@@ -312,7 +321,7 @@ class _ProbeState:
     @pulumi.getter(name="sourceArn")
     def source_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the subnet.
+        ARN of the subnet.
         """
         return pulumi.get(self, "source_arn")
 
@@ -336,7 +345,7 @@ class _ProbeState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -347,6 +356,9 @@ class _ProbeState:
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the VPC associated with the probe's subnet.
+        """
         return pulumi.get(self, "vpc_id")
 
     @vpc_id.setter
@@ -403,13 +415,13 @@ class Probe(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] destination: The destination IP address. This must be either IPV4 or IPV6.
-        :param pulumi.Input[_builtins.int] destination_port: The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
-        :param pulumi.Input[_builtins.int] packet_size: The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
-        :param pulumi.Input[_builtins.str] protocol: The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        :param pulumi.Input[_builtins.str] destination: Destination IP address. This must be either IPV4 or IPV6.
+        :param pulumi.Input[_builtins.int] destination_port: Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
+        :param pulumi.Input[_builtins.int] packet_size: Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        :param pulumi.Input[_builtins.str] protocol: Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] source_arn: The ARN of the subnet.
+        :param pulumi.Input[_builtins.str] source_arn: ARN of the subnet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value tags for the monitor. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
@@ -533,16 +545,19 @@ class Probe(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the attachment.
-        :param pulumi.Input[_builtins.str] destination: The destination IP address. This must be either IPV4 or IPV6.
-        :param pulumi.Input[_builtins.int] destination_port: The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
-        :param pulumi.Input[_builtins.int] packet_size: The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
-        :param pulumi.Input[_builtins.str] protocol: The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        :param pulumi.Input[_builtins.str] address_family: Address family of the probe. Valid values are `IPV4` and `IPV6`.
+        :param pulumi.Input[_builtins.str] arn: ARN of the attachment.
+        :param pulumi.Input[_builtins.str] destination: Destination IP address. This must be either IPV4 or IPV6.
+        :param pulumi.Input[_builtins.int] destination_port: Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
+        :param pulumi.Input[_builtins.int] packet_size: Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        :param pulumi.Input[_builtins.str] probe_id: ID of the probe.
+        :param pulumi.Input[_builtins.str] protocol: Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] source_arn: The ARN of the subnet.
+        :param pulumi.Input[_builtins.str] source_arn: ARN of the subnet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value tags for the monitor. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] vpc_id: ID of the VPC associated with the probe's subnet.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -598,13 +613,16 @@ class Probe(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="addressFamily")
     def address_family(self) -> pulumi.Output[_builtins.str]:
+        """
+        Address family of the probe. Valid values are `IPV4` and `IPV6`.
+        """
         return pulumi.get(self, "address_family")
 
     @_builtins.property
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the attachment.
+        ARN of the attachment.
         """
         return pulumi.get(self, "arn")
 
@@ -612,7 +630,7 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter
     def destination(self) -> pulumi.Output[_builtins.str]:
         """
-        The destination IP address. This must be either IPV4 or IPV6.
+        Destination IP address. This must be either IPV4 or IPV6.
         """
         return pulumi.get(self, "destination")
 
@@ -620,7 +638,7 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter(name="destinationPort")
     def destination_port(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+        Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
         """
         return pulumi.get(self, "destination_port")
 
@@ -628,7 +646,7 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the monitor.
+        Name of the monitor.
         """
         return pulumi.get(self, "monitor_name")
 
@@ -636,20 +654,23 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter(name="packetSize")
     def packet_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+        Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
         """
         return pulumi.get(self, "packet_size")
 
     @_builtins.property
     @pulumi.getter(name="probeId")
     def probe_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the probe.
+        """
         return pulumi.get(self, "probe_id")
 
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+        Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
         """
         return pulumi.get(self, "protocol")
 
@@ -665,7 +686,7 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter(name="sourceArn")
     def source_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the subnet.
+        ARN of the subnet.
         """
         return pulumi.get(self, "source_arn")
 
@@ -681,12 +702,15 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the VPC associated with the probe's subnet.
+        """
         return pulumi.get(self, "vpc_id")
 

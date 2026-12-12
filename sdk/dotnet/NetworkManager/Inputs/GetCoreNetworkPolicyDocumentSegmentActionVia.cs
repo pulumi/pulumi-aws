@@ -16,7 +16,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private List<string>? _networkFunctionGroups;
 
         /// <summary>
-        /// A list of strings. The network function group to use for the service insertion action.
+        /// List of strings. The network function group to use for the service insertion action.
         /// </summary>
         public List<string> NetworkFunctionGroups
         {
@@ -28,7 +28,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private List<Inputs.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs>? _withEdgeOverrides;
 
         /// <summary>
-        /// Any edge overrides and the preferred edge to use.
+        /// Any edge overrides and the preferred edge to use. Detailed below.
         /// </summary>
         public List<Inputs.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs> WithEdgeOverrides
         {

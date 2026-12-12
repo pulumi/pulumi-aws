@@ -19,13 +19,13 @@ namespace Pulumi.Aws.Observabilityadmin.Inputs
         public Input<string> Account { get; set; } = null!;
 
         /// <summary>
-        /// Configuration block for destination logs settings. See `DestinationLogsConfiguration` below.
+        /// Configuration block for destination logs settings. See `DestinationLogsConfiguration` Block below.
         /// </summary>
         [Input("destinationLogsConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationGetArgs>? DestinationLogsConfiguration { get; set; }
 
         /// <summary>
-        /// Configuration block for destination metrics settings. See `DestinationMetricsConfiguration` below.
+        /// Configuration block for destination metrics settings. See `DestinationMetricsConfiguration` Block below.
         /// </summary>
         [Input("destinationMetricsConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationGetArgs>? DestinationMetricsConfiguration { get; set; }

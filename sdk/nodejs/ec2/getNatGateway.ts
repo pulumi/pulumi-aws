@@ -10,6 +10,10 @@ import * as utilities from "../utilities";
 /**
  * Provides details about a specific VPC NAT Gateway.
  *
+ * The arguments of this data source act as filters for querying the available
+ * NAT Gateways in the current Region. The given filters must match exactly one
+ * NAT Gateway whose data will be exported as attributes.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -55,10 +59,6 @@ export function getNatGateway(args?: GetNatGatewayArgs, opts?: pulumi.InvokeOpti
 export interface GetNatGatewayArgs {
     /**
      * Custom filter block as described below.
-     *
-     * The arguments of this data source act as filters for querying the available
-     * NAT Gateways in the current Region. The given filters must match exactly one
-     * NAT Gateway whose data will be exported as attributes.
      */
     filters?: inputs.ec2.GetNatGatewayFilter[];
     /**
@@ -78,8 +78,7 @@ export interface GetNatGatewayArgs {
      */
     subnetId?: string;
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired NAT Gateway.
+     * Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
      */
     tags?: {[key: string]: string};
     /**
@@ -101,15 +100,15 @@ export interface GetNatGatewayResult {
      */
     readonly associationId: string;
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+     * (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
      */
     readonly autoProvisionZones: string;
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+     * (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
      */
     readonly autoScalingIps: string;
     /**
-     * Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+     * Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
      */
     readonly availabilityMode: string;
     /**
@@ -148,7 +147,7 @@ export interface GetNatGatewayResult {
      */
     readonly secondaryAllocationIds: string[];
     /**
-     * (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+     * (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
      */
     readonly secondaryPrivateIpAddressCount: number;
     /**
@@ -162,6 +161,10 @@ export interface GetNatGatewayResult {
 }
 /**
  * Provides details about a specific VPC NAT Gateway.
+ *
+ * The arguments of this data source act as filters for querying the available
+ * NAT Gateways in the current Region. The given filters must match exactly one
+ * NAT Gateway whose data will be exported as attributes.
  *
  * ## Example Usage
  *
@@ -208,10 +211,6 @@ export function getNatGatewayOutput(args?: GetNatGatewayOutputArgs, opts?: pulum
 export interface GetNatGatewayOutputArgs {
     /**
      * Custom filter block as described below.
-     *
-     * The arguments of this data source act as filters for querying the available
-     * NAT Gateways in the current Region. The given filters must match exactly one
-     * NAT Gateway whose data will be exported as attributes.
      */
     filters?: pulumi.Input<pulumi.Input<inputs.ec2.GetNatGatewayFilterArgs>[] | undefined>;
     /**
@@ -231,8 +230,7 @@ export interface GetNatGatewayOutputArgs {
      */
     subnetId?: pulumi.Input<string | undefined>;
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired NAT Gateway.
+     * Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**

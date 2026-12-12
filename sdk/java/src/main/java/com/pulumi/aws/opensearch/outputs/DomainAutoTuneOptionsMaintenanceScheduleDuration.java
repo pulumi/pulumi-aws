@@ -17,7 +17,7 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleDuration {
      */
     private String unit;
     /**
-     * @return An integer specifying the value of the duration of an Auto-Tune maintenance window.
+     * @return Integer specifying the value of the duration of an Auto-Tune maintenance window.
      * 
      */
     private Integer value;
@@ -31,7 +31,7 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleDuration {
         return this.unit;
     }
     /**
-     * @return An integer specifying the value of the duration of an Auto-Tune maintenance window.
+     * @return Integer specifying the value of the duration of an Auto-Tune maintenance window.
      * 
      */
     public Integer value() {

@@ -24,7 +24,7 @@ class InboundConnectionAccepterArgs:
         """
         The set of arguments for constructing a InboundConnectionAccepter resource.
 
-        :param pulumi.Input[_builtins.str] connection_id: Specifies the ID of the connection to accept.
+        :param pulumi.Input[_builtins.str] connection_id: ID of the connection to accept.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "connection_id", connection_id)
@@ -35,7 +35,7 @@ class InboundConnectionAccepterArgs:
     @pulumi.getter(name="connectionId")
     def connection_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies the ID of the connection to accept.
+        ID of the connection to accept.
         """
         return pulumi.get(self, "connection_id")
 
@@ -65,7 +65,7 @@ class _InboundConnectionAccepterState:
         """
         Input properties used for looking up and filtering InboundConnectionAccepter resources.
 
-        :param pulumi.Input[_builtins.str] connection_id: Specifies the ID of the connection to accept.
+        :param pulumi.Input[_builtins.str] connection_id: ID of the connection to accept.
         :param pulumi.Input[_builtins.str] connection_status: Status of the connection request.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -80,7 +80,7 @@ class _InboundConnectionAccepterState:
     @pulumi.getter(name="connectionId")
     def connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the ID of the connection to accept.
+        ID of the connection to accept.
         """
         return pulumi.get(self, "connection_id")
 
@@ -161,7 +161,7 @@ class InboundConnectionAccepter(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_id: Specifies the ID of the connection to accept.
+        :param pulumi.Input[_builtins.str] connection_id: ID of the connection to accept.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -258,7 +258,7 @@ class InboundConnectionAccepter(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_id: Specifies the ID of the connection to accept.
+        :param pulumi.Input[_builtins.str] connection_id: ID of the connection to accept.
         :param pulumi.Input[_builtins.str] connection_status: Status of the connection request.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -287,7 +287,7 @@ class InboundConnectionAccepter(pulumi.CustomResource):
     @pulumi.getter(name="connectionId")
     def connection_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies the ID of the connection to accept.
+        ID of the connection to accept.
         """
         return pulumi.get(self, "connection_id")
 

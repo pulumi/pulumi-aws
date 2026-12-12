@@ -462,13 +462,13 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Certificate Manager certificate block. See Certificate Authority below for details.
+        /// Certificate Manager certificate block. See `CertificateAuthority` Block below for details.
         /// </summary>
         [Output("certificateAuthorities")]
         public Output<ImmutableArray<Outputs.TlsInspectionConfigurationCertificateAuthority>> CertificateAuthorities { get; private set; } = null!;
 
         /// <summary>
-        /// List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+        /// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `Certificates` Block below for details.
         /// </summary>
         [Output("certificates")]
         public Output<ImmutableArray<Outputs.TlsInspectionConfigurationCertificate>> Certificates { get; private set; } = null!;
@@ -503,6 +503,9 @@ namespace Pulumi.Aws.NetworkFirewall
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
 
+        /// <summary>
+        /// Map of resource tags to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
@@ -521,7 +524,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<Outputs.TlsInspectionConfigurationTlsInspectionConfiguration> TlsInspectionConfig { get; private set; } = null!;
 
         /// <summary>
-        /// A unique identifier for the TLS inspection configuration.
+        /// Unique identifier for the TLS inspection configuration.
         /// </summary>
         [Output("tlsInspectionConfigurationId")]
         public Output<string> TlsInspectionConfigurationId { get; private set; } = null!;
@@ -610,6 +613,10 @@ namespace Pulumi.Aws.NetworkFirewall
 
         [Input("tags")]
         private InputMap<string>? _tags;
+
+        /// <summary>
+        /// Map of resource tags to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// </summary>
         public InputMap<string> Tags
         {
             get => _tags ?? (_tags = new InputMap<string>());
@@ -645,7 +652,7 @@ namespace Pulumi.Aws.NetworkFirewall
         private InputList<Inputs.TlsInspectionConfigurationCertificateAuthorityGetArgs>? _certificateAuthorities;
 
         /// <summary>
-        /// Certificate Manager certificate block. See Certificate Authority below for details.
+        /// Certificate Manager certificate block. See `CertificateAuthority` Block below for details.
         /// </summary>
         public InputList<Inputs.TlsInspectionConfigurationCertificateAuthorityGetArgs> CertificateAuthorities
         {
@@ -657,7 +664,7 @@ namespace Pulumi.Aws.NetworkFirewall
         private InputList<Inputs.TlsInspectionConfigurationCertificateGetArgs>? _certificates;
 
         /// <summary>
-        /// List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+        /// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `Certificates` Block below for details.
         /// </summary>
         public InputList<Inputs.TlsInspectionConfigurationCertificateGetArgs> Certificates
         {
@@ -703,6 +710,10 @@ namespace Pulumi.Aws.NetworkFirewall
 
         [Input("tags")]
         private InputMap<string>? _tags;
+
+        /// <summary>
+        /// Map of resource tags to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// </summary>
         public InputMap<string> Tags
         {
             get => _tags ?? (_tags = new InputMap<string>());
@@ -729,7 +740,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<Inputs.TlsInspectionConfigurationTlsInspectionConfigurationGetArgs>? TlsInspectionConfig { get; set; }
 
         /// <summary>
-        /// A unique identifier for the TLS inspection configuration.
+        /// Unique identifier for the TLS inspection configuration.
         /// </summary>
         [Input("tlsInspectionConfigurationId")]
         public Input<string>? TlsInspectionConfigurationId { get; set; }

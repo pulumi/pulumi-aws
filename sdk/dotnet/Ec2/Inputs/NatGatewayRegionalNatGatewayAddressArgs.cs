@@ -13,7 +13,7 @@ namespace Pulumi.Aws.Ec2.Inputs
     public sealed class NatGatewayRegionalNatGatewayAddressArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
+        /// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
         /// </summary>
         [Input("allocationId")]
         public Input<string>? AllocationId { get; set; }

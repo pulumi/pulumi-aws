@@ -81,8 +81,7 @@ export interface GetNetworkAclsArgs {
      */
     region?: string;
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired network ACLs.
+     * Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
      */
     tags?: {[key: string]: string};
     /**
@@ -182,8 +181,7 @@ export interface GetNetworkAclsOutputArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired network ACLs.
+     * Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**

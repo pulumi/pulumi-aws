@@ -91,14 +91,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:opensearch/package:Package")
 public class Package extends com.pulumi.resources.CustomResource {
     /**
-     * The current version of the package.
+     * Current version of the package.
      * 
      */
     @Export(name="availablePackageVersion", refs={String.class}, tree="[0]")
     private Output<String> availablePackageVersion;
 
     /**
-     * @return The current version of the package.
+     * @return Current version of the package.
      * 
      */
     public Output<String> availablePackageVersion() {
@@ -132,9 +132,17 @@ public class Package extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> packageDescription() {
         return Codegen.optional(this.packageDescription);
     }
+    /**
+     * ID of the package.
+     * 
+     */
     @Export(name="packageId", refs={String.class}, tree="[0]")
     private Output<String> packageId;
 
+    /**
+     * @return ID of the package.
+     * 
+     */
     public Output<String> packageId() {
         return this.packageId;
     }
@@ -167,14 +175,14 @@ public class Package extends com.pulumi.resources.CustomResource {
         return this.packageSource;
     }
     /**
-     * The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+     * Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
      * 
      */
     @Export(name="packageType", refs={String.class}, tree="[0]")
     private Output<String> packageType;
 
     /**
-     * @return The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+     * @return Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
      * 
      */
     public Output<String> packageType() {

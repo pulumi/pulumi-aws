@@ -22,7 +22,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly int DedicatedMasterCount;
         /// <summary>
-        /// Indicates whether dedicated master nodes are enabled for the cluster.
+        /// Whether dedicated master nodes are enabled for the cluster.
         /// </summary>
         public readonly bool DedicatedMasterEnabled;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainClusterConfigZoneAwarenessConfigResult> ZoneAwarenessConfigs;
         /// <summary>
-        /// Indicates whether zone awareness is enabled.
+        /// Whether zone awareness is enabled.
         /// </summary>
         public readonly bool ZoneAwarenessEnabled;
 

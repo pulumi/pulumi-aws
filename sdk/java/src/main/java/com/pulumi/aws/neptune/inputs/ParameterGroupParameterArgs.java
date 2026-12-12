@@ -17,14 +17,14 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
     public static final ParameterGroupParameterArgs Empty = new ParameterGroupParameterArgs();
 
     /**
-     * The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+     * Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
      * 
      */
     @Import(name="applyMethod")
     private @Nullable Output<String> applyMethod;
 
     /**
-     * @return The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+     * @return Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
      * 
      */
     public Optional<Output<String>> applyMethod() {
@@ -32,14 +32,14 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The name of the Neptune parameter.
+     * Name of the Neptune parameter.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The name of the Neptune parameter.
+     * @return Name of the Neptune parameter.
      * 
      */
     public Output<String> name() {
@@ -47,14 +47,14 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The value of the Neptune parameter.
+     * Value of the Neptune parameter.
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return The value of the Neptune parameter.
+     * @return Value of the Neptune parameter.
      * 
      */
     public Output<String> value() {
@@ -88,7 +88,7 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param applyMethod The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+         * @param applyMethod Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param applyMethod The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+         * @param applyMethod Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name The name of the Neptune parameter.
+         * @param name Name of the Neptune parameter.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name The name of the Neptune parameter.
+         * @param name Name of the Neptune parameter.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param value The value of the Neptune parameter.
+         * @param value Value of the Neptune parameter.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class ParameterGroupParameterArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param value The value of the Neptune parameter.
+         * @param value Value of the Neptune parameter.
          * 
          * @return builder
          * 

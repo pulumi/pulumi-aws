@@ -29,7 +29,7 @@ class LoggingConfigurationArgs:
         The set of arguments for constructing a LoggingConfiguration resource.
 
         :param pulumi.Input[_builtins.str] firewall_arn: ARN of the Network Firewall firewall.
-        :param pulumi.Input['LoggingConfigurationLoggingConfigurationArgs'] logging_configuration: A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        :param pulumi.Input['LoggingConfigurationLoggingConfigurationArgs'] logging_configuration: Configuration block describing how AWS Network Firewall performs logging for a firewall. See `logging_configuration` Block below for details.
         :param pulumi.Input[_builtins.bool] enable_monitoring_dashboard: Whether to enable the detailed firewall monitoring dashboard on the firewall. Defaults to `false`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -56,7 +56,7 @@ class LoggingConfigurationArgs:
     @pulumi.getter(name="loggingConfiguration")
     def logging_configuration(self) -> pulumi.Input['LoggingConfigurationLoggingConfigurationArgs']:
         """
-        A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        Configuration block describing how AWS Network Firewall performs logging for a firewall. See `logging_configuration` Block below for details.
         """
         return pulumi.get(self, "logging_configuration")
 
@@ -101,7 +101,7 @@ class _LoggingConfigurationState:
 
         :param pulumi.Input[_builtins.bool] enable_monitoring_dashboard: Whether to enable the detailed firewall monitoring dashboard on the firewall. Defaults to `false`.
         :param pulumi.Input[_builtins.str] firewall_arn: ARN of the Network Firewall firewall.
-        :param pulumi.Input['LoggingConfigurationLoggingConfigurationArgs'] logging_configuration: A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        :param pulumi.Input['LoggingConfigurationLoggingConfigurationArgs'] logging_configuration: Configuration block describing how AWS Network Firewall performs logging for a firewall. See `logging_configuration` Block below for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if enable_monitoring_dashboard is not None:
@@ -141,7 +141,7 @@ class _LoggingConfigurationState:
     @pulumi.getter(name="loggingConfiguration")
     def logging_configuration(self) -> pulumi.Input[Optional['LoggingConfigurationLoggingConfigurationArgs']]:
         """
-        A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        Configuration block describing how AWS Network Firewall performs logging for a firewall. See `logging_configuration` Block below for details.
         """
         return pulumi.get(self, "logging_configuration")
 
@@ -249,7 +249,7 @@ class LoggingConfiguration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_monitoring_dashboard: Whether to enable the detailed firewall monitoring dashboard on the firewall. Defaults to `false`.
         :param pulumi.Input[_builtins.str] firewall_arn: ARN of the Network Firewall firewall.
-        :param pulumi.Input[Union['LoggingConfigurationLoggingConfigurationArgs', 'LoggingConfigurationLoggingConfigurationArgsDict', 'outputs.LoggingConfigurationLoggingConfiguration']] logging_configuration: A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        :param pulumi.Input[Union['LoggingConfigurationLoggingConfigurationArgs', 'LoggingConfigurationLoggingConfigurationArgsDict', 'outputs.LoggingConfigurationLoggingConfiguration']] logging_configuration: Configuration block describing how AWS Network Firewall performs logging for a firewall. See `logging_configuration` Block below for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -389,7 +389,7 @@ class LoggingConfiguration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_monitoring_dashboard: Whether to enable the detailed firewall monitoring dashboard on the firewall. Defaults to `false`.
         :param pulumi.Input[_builtins.str] firewall_arn: ARN of the Network Firewall firewall.
-        :param pulumi.Input[Union['LoggingConfigurationLoggingConfigurationArgs', 'LoggingConfigurationLoggingConfigurationArgsDict', 'outputs.LoggingConfigurationLoggingConfiguration']] logging_configuration: A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        :param pulumi.Input[Union['LoggingConfigurationLoggingConfigurationArgs', 'LoggingConfigurationLoggingConfigurationArgsDict', 'outputs.LoggingConfigurationLoggingConfiguration']] logging_configuration: Configuration block describing how AWS Network Firewall performs logging for a firewall. See `logging_configuration` Block below for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -436,7 +436,7 @@ class LoggingConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="loggingConfiguration")
     def logging_configuration(self) -> pulumi.Output['outputs.LoggingConfigurationLoggingConfiguration']:
         """
-        A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        Configuration block describing how AWS Network Firewall performs logging for a firewall. See `logging_configuration` Block below for details.
         """
         return pulumi.get(self, "logging_configuration")
 

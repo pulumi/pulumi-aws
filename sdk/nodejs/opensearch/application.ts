@@ -216,7 +216,7 @@ export class Application extends pulumi.CustomResource {
     }
 
     /**
-     * Configuration block(s) for OpenSearch application settings. See App Config below.
+     * Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      */
     declare public readonly appConfigs: pulumi.Output<outputs.opensearch.ApplicationAppConfig[] | undefined>;
     /**
@@ -224,7 +224,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      */
     declare public readonly dataSources: pulumi.Output<outputs.opensearch.ApplicationDataSource[] | undefined>;
     /**
@@ -232,7 +232,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly endpoint: pulumi.Output<string>;
     /**
-     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      */
     declare public readonly iamIdentityCenterOptions: pulumi.Output<outputs.opensearch.ApplicationIamIdentityCenterOptions | undefined>;
     /**
@@ -240,7 +240,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly kmsKeyArn: pulumi.Output<string | undefined>;
     /**
-     * The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+     * Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -248,11 +248,11 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     declare public readonly timeouts: pulumi.Output<outputs.opensearch.ApplicationTimeouts | undefined>;
@@ -305,7 +305,7 @@ export class Application extends pulumi.CustomResource {
  */
 export interface ApplicationState {
     /**
-     * Configuration block(s) for OpenSearch application settings. See App Config below.
+     * Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      */
     appConfigs?: pulumi.Input<pulumi.Input<inputs.opensearch.ApplicationAppConfig>[] | undefined>;
     /**
@@ -313,7 +313,7 @@ export interface ApplicationState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      */
     dataSources?: pulumi.Input<pulumi.Input<inputs.opensearch.ApplicationDataSource>[] | undefined>;
     /**
@@ -321,7 +321,7 @@ export interface ApplicationState {
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      */
     iamIdentityCenterOptions?: pulumi.Input<inputs.opensearch.ApplicationIamIdentityCenterOptions | undefined>;
     /**
@@ -329,7 +329,7 @@ export interface ApplicationState {
      */
     kmsKeyArn?: pulumi.Input<string | undefined>;
     /**
-     * The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+     * Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -337,11 +337,11 @@ export interface ApplicationState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.opensearch.ApplicationTimeouts | undefined>;
@@ -352,15 +352,15 @@ export interface ApplicationState {
  */
 export interface ApplicationArgs {
     /**
-     * Configuration block(s) for OpenSearch application settings. See App Config below.
+     * Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      */
     appConfigs?: pulumi.Input<pulumi.Input<inputs.opensearch.ApplicationAppConfig>[] | undefined>;
     /**
-     * Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      */
     dataSources?: pulumi.Input<pulumi.Input<inputs.opensearch.ApplicationDataSource>[] | undefined>;
     /**
-     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      */
     iamIdentityCenterOptions?: pulumi.Input<inputs.opensearch.ApplicationIamIdentityCenterOptions | undefined>;
     /**
@@ -368,7 +368,7 @@ export interface ApplicationArgs {
      */
     kmsKeyArn?: pulumi.Input<string | undefined>;
     /**
-     * The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+     * Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -376,7 +376,7 @@ export interface ApplicationArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.opensearch.ApplicationTimeouts | undefined>;

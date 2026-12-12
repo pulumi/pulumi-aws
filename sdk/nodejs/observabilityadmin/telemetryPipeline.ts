@@ -72,13 +72,13 @@ export class TelemetryPipeline extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Configuration block for the telemetry pipeline. See `configuration` below.
-     *
-     * The following arguments are optional:
+     * Configuration block for the telemetry pipeline. See `configuration` Block below.
      */
     declare public readonly configuration: pulumi.Output<outputs.observabilityadmin.TelemetryPipelineConfiguration>;
     /**
      * Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+     *
+     * The following arguments are optional:
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -142,13 +142,13 @@ export interface TelemetryPipelineState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Configuration block for the telemetry pipeline. See `configuration` below.
-     *
-     * The following arguments are optional:
+     * Configuration block for the telemetry pipeline. See `configuration` Block below.
      */
     configuration?: pulumi.Input<inputs.observabilityadmin.TelemetryPipelineConfiguration | undefined>;
     /**
      * Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+     *
+     * The following arguments are optional:
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -171,13 +171,13 @@ export interface TelemetryPipelineState {
  */
 export interface TelemetryPipelineArgs {
     /**
-     * Configuration block for the telemetry pipeline. See `configuration` below.
-     *
-     * The following arguments are optional:
+     * Configuration block for the telemetry pipeline. See `configuration` Block below.
      */
     configuration: pulumi.Input<inputs.observabilityadmin.TelemetryPipelineConfiguration>;
     /**
      * Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+     *
+     * The following arguments are optional:
      */
     name?: pulumi.Input<string | undefined>;
     /**

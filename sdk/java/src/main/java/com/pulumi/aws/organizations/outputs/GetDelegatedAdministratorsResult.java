@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDelegatedAdministratorsResult {
     /**
-     * @return The list of delegated administrators in your organization, which have the following attributes:
+     * @return List of delegated administrators in your organization, which have the following attributes:
      * 
      */
     private List<GetDelegatedAdministratorsDelegatedAdministrator> delegatedAdministrators;
@@ -28,7 +28,7 @@ public final class GetDelegatedAdministratorsResult {
 
     private GetDelegatedAdministratorsResult() {}
     /**
-     * @return The list of delegated administrators in your organization, which have the following attributes:
+     * @return List of delegated administrators in your organization, which have the following attributes:
      * 
      */
     public List<GetDelegatedAdministratorsDelegatedAdministrator> delegatedAdministrators() {

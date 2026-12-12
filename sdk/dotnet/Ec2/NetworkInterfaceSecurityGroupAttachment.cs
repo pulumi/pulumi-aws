@@ -130,7 +130,7 @@ namespace Pulumi.Aws.Ec2
     public partial class NetworkInterfaceSecurityGroupAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the network interface to attach to.
+        /// ID of the network interface to attach to.
         /// </summary>
         [Output("networkInterfaceId")]
         public Output<string> NetworkInterfaceId { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.Aws.Ec2
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the security group.
+        /// ID of the security group.
         /// </summary>
         [Output("securityGroupId")]
         public Output<string> SecurityGroupId { get; private set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkInterfaceSecurityGroupAttachmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the network interface to attach to.
+        /// ID of the network interface to attach to.
         /// </summary>
         [Input("networkInterfaceId", required: true)]
         public Input<string> NetworkInterfaceId { get; set; } = null!;
@@ -206,7 +206,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ID of the security group.
+        /// ID of the security group.
         /// </summary>
         [Input("securityGroupId", required: true)]
         public Input<string> SecurityGroupId { get; set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkInterfaceSecurityGroupAttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the network interface to attach to.
+        /// ID of the network interface to attach to.
         /// </summary>
         [Input("networkInterfaceId")]
         public Input<string>? NetworkInterfaceId { get; set; }
@@ -232,7 +232,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ID of the security group.
+        /// ID of the security group.
         /// </summary>
         [Input("securityGroupId")]
         public Input<string>? SecurityGroupId { get; set; }

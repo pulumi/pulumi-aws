@@ -34,14 +34,14 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A friendly description of the firewall policy.
+     * Friendly description of the firewall policy.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A friendly description of the firewall policy.
+     * @return Friendly description of the firewall policy.
      * 
      */
     public Optional<Output<String>> description() {
@@ -49,14 +49,14 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     @Import(name="encryptionConfiguration")
     private @Nullable Output<FirewallPolicyEncryptionConfigurationArgs> encryptionConfiguration;
 
     /**
-     * @return KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @return KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     public Optional<Output<FirewallPolicyEncryptionConfigurationArgs>> encryptionConfiguration() {
@@ -64,14 +64,14 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * 
      */
     @Import(name="firewallPolicy")
     private @Nullable Output<FirewallPolicyFirewallPolicyArgs> firewallPolicy;
 
     /**
-     * @return A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * @return Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * 
      */
     public Optional<Output<FirewallPolicyFirewallPolicyArgs>> firewallPolicy() {
@@ -79,14 +79,14 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A friendly name of the firewall policy.
+     * Friendly name of the firewall policy.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return A friendly name of the firewall policy.
+     * @return Friendly name of the firewall policy.
      * 
      */
     public Optional<Output<String>> name() {
@@ -124,14 +124,14 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -139,14 +139,14 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A string token used when updating a firewall policy.
+     * String token used when updating a firewall policy.
      * 
      */
     @Import(name="updateToken")
     private @Nullable Output<String> updateToken;
 
     /**
-     * @return A string token used when updating a firewall policy.
+     * @return String token used when updating a firewall policy.
      * 
      */
     public Optional<Output<String>> updateToken() {
@@ -207,7 +207,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param description A friendly description of the firewall policy.
+         * @param description Friendly description of the firewall policy.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param description A friendly description of the firewall policy.
+         * @param description Friendly description of the firewall policy.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+         * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param encryptionConfiguration KMS encryption configuration settings. See Encryption Configuration below for details.
+         * @param encryptionConfiguration KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param firewallPolicy A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+         * @param firewallPolicy Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param firewallPolicy A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+         * @param firewallPolicy Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name A friendly name of the firewall policy.
+         * @param name Friendly name of the firewall policy.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name A friendly name of the firewall policy.
+         * @param name Friendly name of the firewall policy.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param updateToken A string token used when updating a firewall policy.
+         * @param updateToken String token used when updating a firewall policy.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class FirewallPolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param updateToken A string token used when updating a firewall policy.
+         * @param updateToken String token used when updating a firewall policy.
          * 
          * @return builder
          * 

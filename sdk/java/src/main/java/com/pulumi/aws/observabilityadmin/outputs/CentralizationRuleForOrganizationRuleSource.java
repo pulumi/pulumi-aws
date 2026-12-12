@@ -26,12 +26,12 @@ public final class CentralizationRuleForOrganizationRuleSource {
      */
     private String scope;
     /**
-     * @return Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+     * @return Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration sourceLogsConfiguration;
     /**
-     * @return Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+     * @return Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration sourceMetricsConfiguration;
@@ -52,14 +52,14 @@ public final class CentralizationRuleForOrganizationRuleSource {
         return this.scope;
     }
     /**
-     * @return Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+     * @return Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration> sourceLogsConfiguration() {
         return Optional.ofNullable(this.sourceLogsConfiguration);
     }
     /**
-     * @return Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+     * @return Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration> sourceMetricsConfiguration() {

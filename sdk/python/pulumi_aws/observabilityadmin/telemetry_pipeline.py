@@ -29,10 +29,10 @@ class TelemetryPipelineArgs:
         """
         The set of arguments for constructing a TelemetryPipeline resource.
 
-        :param pulumi.Input['TelemetryPipelineConfigurationArgs'] configuration: Configuration block for the telemetry pipeline. See `configuration` below.
+        :param pulumi.Input['TelemetryPipelineConfigurationArgs'] configuration: Configuration block for the telemetry pipeline. See `configuration` Block below.
+        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -50,9 +50,7 @@ class TelemetryPipelineArgs:
     @pulumi.getter
     def configuration(self) -> pulumi.Input['TelemetryPipelineConfigurationArgs']:
         """
-        Configuration block for the telemetry pipeline. See `configuration` below.
-
-        The following arguments are optional:
+        Configuration block for the telemetry pipeline. See `configuration` Block below.
         """
         return pulumi.get(self, "configuration")
 
@@ -65,6 +63,8 @@ class TelemetryPipelineArgs:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "name")
 
@@ -120,10 +120,10 @@ class _TelemetryPipelineState:
         Input properties used for looking up and filtering TelemetryPipeline resources.
 
         :param pulumi.Input[_builtins.str] arn: ARN of the telemetry pipeline.
-        :param pulumi.Input['TelemetryPipelineConfigurationArgs'] configuration: Configuration block for the telemetry pipeline. See `configuration` below.
+        :param pulumi.Input['TelemetryPipelineConfigurationArgs'] configuration: Configuration block for the telemetry pipeline. See `configuration` Block below.
+        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
@@ -159,9 +159,7 @@ class _TelemetryPipelineState:
     @pulumi.getter
     def configuration(self) -> pulumi.Input[Optional['TelemetryPipelineConfigurationArgs']]:
         """
-        Configuration block for the telemetry pipeline. See `configuration` below.
-
-        The following arguments are optional:
+        Configuration block for the telemetry pipeline. See `configuration` Block below.
         """
         return pulumi.get(self, "configuration")
 
@@ -174,6 +172,8 @@ class _TelemetryPipelineState:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "name")
 
@@ -263,10 +263,10 @@ class TelemetryPipeline(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['TelemetryPipelineConfigurationArgs', 'TelemetryPipelineConfigurationArgsDict', 'outputs.TelemetryPipelineConfiguration']] configuration: Configuration block for the telemetry pipeline. See `configuration` below.
+        :param pulumi.Input[Union['TelemetryPipelineConfigurationArgs', 'TelemetryPipelineConfigurationArgsDict', 'outputs.TelemetryPipelineConfiguration']] configuration: Configuration block for the telemetry pipeline. See `configuration` Block below.
+        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -361,10 +361,10 @@ class TelemetryPipeline(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN of the telemetry pipeline.
-        :param pulumi.Input[Union['TelemetryPipelineConfigurationArgs', 'TelemetryPipelineConfigurationArgsDict', 'outputs.TelemetryPipelineConfiguration']] configuration: Configuration block for the telemetry pipeline. See `configuration` below.
+        :param pulumi.Input[Union['TelemetryPipelineConfigurationArgs', 'TelemetryPipelineConfigurationArgsDict', 'outputs.TelemetryPipelineConfiguration']] configuration: Configuration block for the telemetry pipeline. See `configuration` Block below.
+        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.str] name: Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
@@ -414,9 +414,7 @@ class TelemetryPipeline(pulumi.CustomResource):
     @pulumi.getter
     def configuration(self) -> pulumi.Output['outputs.TelemetryPipelineConfiguration']:
         """
-        Configuration block for the telemetry pipeline. See `configuration` below.
-
-        The following arguments are optional:
+        Configuration block for the telemetry pipeline. See `configuration` Block below.
         """
         return pulumi.get(self, "configuration")
 
@@ -425,6 +423,8 @@ class TelemetryPipeline(pulumi.CustomResource):
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "name")
 

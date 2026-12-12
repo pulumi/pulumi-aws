@@ -22,14 +22,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     public static final ApplicationArgs Empty = new ApplicationArgs();
 
     /**
-     * Configuration block(s) for OpenSearch application settings. See App Config below.
+     * Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      * 
      */
     @Import(name="appConfigs")
     private @Nullable Output<List<ApplicationAppConfigArgs>> appConfigs;
 
     /**
-     * @return Configuration block(s) for OpenSearch application settings. See App Config below.
+     * @return Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
      * 
      */
     public Optional<Output<List<ApplicationAppConfigArgs>>> appConfigs() {
@@ -37,14 +37,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      * 
      */
     @Import(name="dataSources")
     private @Nullable Output<List<ApplicationDataSourceArgs>> dataSources;
 
     /**
-     * @return Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+     * @return Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
      * 
      */
     public Optional<Output<List<ApplicationDataSourceArgs>>> dataSources() {
@@ -52,14 +52,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      * 
      */
     @Import(name="iamIdentityCenterOptions")
     private @Nullable Output<ApplicationIamIdentityCenterOptionsArgs> iamIdentityCenterOptions;
 
     /**
-     * @return Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+     * @return Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
      * 
      */
     public Optional<Output<ApplicationIamIdentityCenterOptionsArgs>> iamIdentityCenterOptions() {
@@ -82,14 +82,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+     * Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+     * @return Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
      * 
      */
     public Optional<Output<String>> name() {
@@ -112,14 +112,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -165,7 +165,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appConfigs Configuration block(s) for OpenSearch application settings. See App Config below.
+         * @param appConfigs Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appConfigs Configuration block(s) for OpenSearch application settings. See App Config below.
+         * @param appConfigs Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appConfigs Configuration block(s) for OpenSearch application settings. See App Config below.
+         * @param appConfigs Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+         * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+         * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+         * @param dataSources Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+         * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+         * @param iamIdentityCenterOptions Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+         * @param name Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+         * @param name Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 

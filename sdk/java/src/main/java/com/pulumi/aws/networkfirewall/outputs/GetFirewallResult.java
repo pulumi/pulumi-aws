@@ -18,13 +18,9 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallResult {
-    /**
-     * @return ARN of the firewall.
-     * 
-     */
     private String arn;
     /**
-     * @return Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+     * @return Whether the firewall is protected against changes to its Availability Zone configuration.
      * 
      */
     private Boolean availabilityZoneChangeProtection;
@@ -34,7 +30,7 @@ public final class GetFirewallResult {
      */
     private List<GetFirewallAvailabilityZoneMapping> availabilityZoneMappings;
     /**
-     * @return A flag indicating whether the firewall is protected against deletion.
+     * @return Whether the firewall is protected against deletion.
      * 
      */
     private Boolean deleteProtection;
@@ -59,7 +55,7 @@ public final class GetFirewallResult {
      */
     private String firewallPolicyArn;
     /**
-     * @return A flag indicating whether the firewall is protected against a change to the firewall policy association.
+     * @return Whether the firewall is protected against a change to the firewall policy association.
      * 
      */
     private Boolean firewallPolicyChangeProtection;
@@ -79,14 +75,10 @@ public final class GetFirewallResult {
      * 
      */
     private List<GetFirewallIgwFirewallConfiguration> igwFirewallConfigurations;
-    /**
-     * @return Descriptive name of the firewall.
-     * 
-     */
     private String name;
     private String region;
     /**
-     * @return A flag indicating whether the firewall is protected against changes to the subnet associations.
+     * @return Whether the firewall is protected against changes to the subnet associations.
      * 
      */
     private Boolean subnetChangeProtection;
@@ -101,12 +93,12 @@ public final class GetFirewallResult {
      */
     private Map<String,String> tags;
     /**
-     * @return The unique identifier of the transit gateway associated with this firewall.
+     * @return Unique identifier of the transit gateway associated with this firewall.
      * 
      */
     private String transitGatewayId;
     /**
-     * @return The AWS account ID that owns the transit gateway.
+     * @return AWS account ID that owns the transit gateway.
      * 
      */
     private String transitGatewayOwnerAccountId;
@@ -122,15 +114,11 @@ public final class GetFirewallResult {
     private String vpcId;
 
     private GetFirewallResult() {}
-    /**
-     * @return ARN of the firewall.
-     * 
-     */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+     * @return Whether the firewall is protected against changes to its Availability Zone configuration.
      * 
      */
     public Boolean availabilityZoneChangeProtection() {
@@ -144,7 +132,7 @@ public final class GetFirewallResult {
         return this.availabilityZoneMappings;
     }
     /**
-     * @return A flag indicating whether the firewall is protected against deletion.
+     * @return Whether the firewall is protected against deletion.
      * 
      */
     public Boolean deleteProtection() {
@@ -179,7 +167,7 @@ public final class GetFirewallResult {
         return this.firewallPolicyArn;
     }
     /**
-     * @return A flag indicating whether the firewall is protected against a change to the firewall policy association.
+     * @return Whether the firewall is protected against a change to the firewall policy association.
      * 
      */
     public Boolean firewallPolicyChangeProtection() {
@@ -209,10 +197,6 @@ public final class GetFirewallResult {
     public List<GetFirewallIgwFirewallConfiguration> igwFirewallConfigurations() {
         return this.igwFirewallConfigurations;
     }
-    /**
-     * @return Descriptive name of the firewall.
-     * 
-     */
     public String name() {
         return this.name;
     }
@@ -220,7 +204,7 @@ public final class GetFirewallResult {
         return this.region;
     }
     /**
-     * @return A flag indicating whether the firewall is protected against changes to the subnet associations.
+     * @return Whether the firewall is protected against changes to the subnet associations.
      * 
      */
     public Boolean subnetChangeProtection() {
@@ -241,14 +225,14 @@ public final class GetFirewallResult {
         return this.tags;
     }
     /**
-     * @return The unique identifier of the transit gateway associated with this firewall.
+     * @return Unique identifier of the transit gateway associated with this firewall.
      * 
      */
     public String transitGatewayId() {
         return this.transitGatewayId;
     }
     /**
-     * @return The AWS account ID that owns the transit gateway.
+     * @return AWS account ID that owns the transit gateway.
      * 
      */
     public String transitGatewayOwnerAccountId() {

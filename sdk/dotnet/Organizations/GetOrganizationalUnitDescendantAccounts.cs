@@ -94,7 +94,7 @@ namespace Pulumi.Aws.Organizations
     public sealed class GetOrganizationalUnitDescendantAccountsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The parent ID of the accounts.
+        /// Parent ID of the accounts.
         /// </summary>
         [Input("parentId", required: true)]
         public string ParentId { get; set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.Aws.Organizations
     public sealed class GetOrganizationalUnitDescendantAccountsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The parent ID of the accounts.
+        /// Parent ID of the accounts.
         /// </summary>
         [Input("parentId", required: true)]
         public Input<string> ParentId { get; set; } = null!;

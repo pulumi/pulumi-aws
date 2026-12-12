@@ -81,11 +81,11 @@ export class VpcEndpoint extends pulumi.CustomResource {
     }
 
     /**
-     * ARN of the domain to create the endpoint for
+     * ARN of the domain to create the endpoint for.
      */
     declare public readonly domainArn: pulumi.Output<string>;
     /**
-     * The connection endpoint ID for connecting to the domain.
+     * Connection endpoint ID for connecting to the domain.
      */
     declare public /*out*/ readonly endpoint: pulumi.Output<string>;
     /**
@@ -137,11 +137,11 @@ export class VpcEndpoint extends pulumi.CustomResource {
  */
 export interface VpcEndpointState {
     /**
-     * ARN of the domain to create the endpoint for
+     * ARN of the domain to create the endpoint for.
      */
     domainArn?: pulumi.Input<string | undefined>;
     /**
-     * The connection endpoint ID for connecting to the domain.
+     * Connection endpoint ID for connecting to the domain.
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
@@ -159,7 +159,7 @@ export interface VpcEndpointState {
  */
 export interface VpcEndpointArgs {
     /**
-     * ARN of the domain to create the endpoint for
+     * ARN of the domain to create the endpoint for.
      */
     domainArn: pulumi.Input<string>;
     /**

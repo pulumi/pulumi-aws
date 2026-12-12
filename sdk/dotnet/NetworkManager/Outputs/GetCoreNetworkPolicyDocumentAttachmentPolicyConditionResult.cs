@@ -21,13 +21,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// Valid values include: `Equals`, `not-equals`, `Contains`, `begins-with`.
         /// </summary>
         public readonly string? Operator;
-        /// <summary>
-        /// Must be `routing-policy-label`.
-        /// </summary>
         public readonly string Type;
-        /// <summary>
-        /// Routing policy label to match.
-        /// </summary>
         public readonly string? Value;
 
         [OutputConstructor]

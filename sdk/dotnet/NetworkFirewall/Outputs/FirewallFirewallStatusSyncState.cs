@@ -18,7 +18,7 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.FirewallFirewallStatusSyncStateAttachment> Attachments;
         /// <summary>
-        /// The Availability Zone where the subnet is configured.
+        /// Availability Zone where the subnet is configured.
         /// </summary>
         public readonly string? AvailabilityZone;
 

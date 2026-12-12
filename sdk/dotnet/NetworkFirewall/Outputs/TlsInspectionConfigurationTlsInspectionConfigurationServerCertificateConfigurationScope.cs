@@ -14,11 +14,11 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope
     {
         /// <summary>
-        /// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+        /// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `DestinationPorts` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort> DestinationPorts;
         /// <summary>
-        /// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+        /// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `Destination` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination> Destinations;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<int> Protocols;
         /// <summary>
-        /// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+        /// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `SourcePorts` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort> SourcePorts;
         /// <summary>
-        /// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+        /// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `Source` Block below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource> Sources;
 

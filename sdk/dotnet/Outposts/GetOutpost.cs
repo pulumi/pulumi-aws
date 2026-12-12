@@ -121,7 +121,7 @@ namespace Pulumi.Aws.Outposts
         private Dictionary<string, string>? _tags;
 
         /// <summary>
-        /// The Outpost tags.
+        /// Outpost tags.
         /// </summary>
         public Dictionary<string, string> Tags
         {
@@ -171,7 +171,7 @@ namespace Pulumi.Aws.Outposts
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// The Outpost tags.
+        /// Outpost tags.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -199,12 +199,12 @@ namespace Pulumi.Aws.Outposts
         /// </summary>
         public readonly string AvailabilityZoneId;
         /// <summary>
-        /// The description of the Outpost.
+        /// Description of the Outpost.
         /// </summary>
         public readonly string Description;
         public readonly string Id;
         /// <summary>
-        /// The life cycle status.
+        /// Life cycle status.
         /// </summary>
         public readonly string LifecycleStatus;
         public readonly string Name;
@@ -215,15 +215,15 @@ namespace Pulumi.Aws.Outposts
         /// </summary>
         public readonly string SiteArn;
         /// <summary>
-        /// The ID of the site.
+        /// ID of the site.
         /// </summary>
         public readonly string SiteId;
         /// <summary>
-        /// The hardware type.
+        /// Hardware type.
         /// </summary>
         public readonly string SupportedHardwareType;
         /// <summary>
-        /// The Outpost tags.
+        /// Outpost tags.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
 

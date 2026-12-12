@@ -245,6 +245,96 @@ import (
 //
 // ```
 //
+// ### Post-Recovery Workflow
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/arcregionswitch"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"action": "post-recovery",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = arcregionswitch.NewPlan(ctx, "post_recovery", &arcregionswitch.PlanArgs{
+//				Workflows: arcregionswitch.PlanWorkflowArray{
+//					&arcregionswitch.PlanWorkflowArgs{
+//						Steps: arcregionswitch.PlanWorkflowStepArray{
+//							&arcregionswitch.PlanWorkflowStepArgs{
+//								Ec2AsgCapacityIncreaseConfigs: arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArray{
+//									&arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs{
+//										Asgs: arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArray{
+//											&arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs{
+//												Arn: pulumi.Any(example.Arn),
+//											},
+//										},
+//										CapacityMonitoringApproach: pulumi.String("sampledMaxInLast24Hours"),
+//										TargetPercent:              pulumi.Int(100),
+//										WaitElbTargetGroupHealthy:  pulumi.String("enabled"),
+//									},
+//								},
+//								Name:               pulumi.String("ec2-scaling"),
+//								ExecutionBlockType: pulumi.String("EC2AutoScaling"),
+//							},
+//						},
+//						WorkflowTargetAction: pulumi.String("activate"),
+//						WorkflowTargetRegion: pulumi.String("us-west-2"),
+//					},
+//					&arcregionswitch.PlanWorkflowArgs{
+//						Steps: arcregionswitch.PlanWorkflowStepArray{
+//							&arcregionswitch.PlanWorkflowStepArgs{
+//								CustomActionLambdaConfigs: arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigArray{
+//									&arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigArgs{
+//										Lambdas: arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigLambdaArray{
+//											&arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigLambdaArgs{
+//												Arn:     pulumi.Any(exampleAwsLambdaFunction.Arn),
+//												Payload: pulumi.String(json0),
+//											},
+//										},
+//										RegionToRun:          pulumi.String("activeRegion"),
+//										RetryIntervalMinutes: pulumi.Float64(5),
+//										TimeoutMinutes:       pulumi.Int(30),
+//									},
+//								},
+//								Name:               pulumi.String("post-recovery-lambda"),
+//								ExecutionBlockType: pulumi.String("CustomActionLambda"),
+//							},
+//						},
+//						WorkflowTargetAction: pulumi.String("postRecovery"),
+//						WorkflowDescription:  pulumi.String("Restore cross-region read replicas after recovery"),
+//					},
+//				},
+//				Name:             pulumi.String("post-recovery-plan"),
+//				ExecutionRole:    pulumi.Any(exampleAwsIamRole.Arn),
+//				RecoveryApproach: pulumi.String("activePassive"),
+//				Regions: pulumi.StringArray{
+//					pulumi.String("us-east-1"),
+//					pulumi.String("us-west-2"),
+//				},
+//				PrimaryRegion:             pulumi.String("us-east-1"),
+//				ServiceQuotaChecksEnabled: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // ### Identity Schema
@@ -285,6 +375,8 @@ type Plan struct {
 	Regions pulumi.StringArrayOutput `pulumi:"regions"`
 	// Configuration for automated execution reports. See `reportConfiguration` Block for details.
 	ReportConfigurations PlanReportConfigurationArrayOutput `pulumi:"reportConfigurations"`
+	// Whether to enable service quota checks for the plan.
+	ServiceQuotaChecksEnabled pulumi.BoolOutput `pulumi:"serviceQuotaChecksEnabled"`
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -361,6 +453,8 @@ type planState struct {
 	Regions []string `pulumi:"regions"`
 	// Configuration for automated execution reports. See `reportConfiguration` Block for details.
 	ReportConfigurations []PlanReportConfiguration `pulumi:"reportConfigurations"`
+	// Whether to enable service quota checks for the plan.
+	ServiceQuotaChecksEnabled *bool `pulumi:"serviceQuotaChecksEnabled"`
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -399,6 +493,8 @@ type PlanState struct {
 	Regions pulumi.StringArrayInput
 	// Configuration for automated execution reports. See `reportConfiguration` Block for details.
 	ReportConfigurations PlanReportConfigurationArrayInput
+	// Whether to enable service quota checks for the plan.
+	ServiceQuotaChecksEnabled pulumi.BoolPtrInput
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -445,6 +541,8 @@ type planArgs struct {
 	Regions []string `pulumi:"regions"`
 	// Configuration for automated execution reports. See `reportConfiguration` Block for details.
 	ReportConfigurations []PlanReportConfiguration `pulumi:"reportConfigurations"`
+	// Whether to enable service quota checks for the plan.
+	ServiceQuotaChecksEnabled *bool `pulumi:"serviceQuotaChecksEnabled"`
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string `pulumi:"tags"`
 	Timeouts *PlanTimeouts     `pulumi:"timeouts"`
@@ -480,6 +578,8 @@ type PlanArgs struct {
 	Regions pulumi.StringArrayInput
 	// Configuration for automated execution reports. See `reportConfiguration` Block for details.
 	ReportConfigurations PlanReportConfigurationArrayInput
+	// Whether to enable service quota checks for the plan.
+	ServiceQuotaChecksEnabled pulumi.BoolPtrInput
 	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts PlanTimeoutsPtrInput
@@ -633,6 +733,11 @@ func (o PlanOutput) Regions() pulumi.StringArrayOutput {
 // Configuration for automated execution reports. See `reportConfiguration` Block for details.
 func (o PlanOutput) ReportConfigurations() PlanReportConfigurationArrayOutput {
 	return o.ApplyT(func(v *Plan) PlanReportConfigurationArrayOutput { return v.ReportConfigurations }).(PlanReportConfigurationArrayOutput)
+}
+
+// Whether to enable service quota checks for the plan.
+func (o PlanOutput) ServiceQuotaChecksEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Plan) pulumi.BoolOutput { return v.ServiceQuotaChecksEnabled }).(pulumi.BoolOutput)
 }
 
 // Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

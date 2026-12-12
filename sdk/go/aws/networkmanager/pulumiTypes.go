@@ -288,6 +288,7 @@ func (o ConnectPeerBgpOptionsPtrOutput) PeerAsn() pulumi.StringPtrOutput {
 }
 
 type ConnectPeerConfiguration struct {
+	// BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
 	BgpConfigurations []ConnectPeerConfigurationBgpConfiguration `pulumi:"bgpConfigurations"`
 	// Connect peer core network address.
 	CoreNetworkAddress *string `pulumi:"coreNetworkAddress"`
@@ -297,7 +298,8 @@ type ConnectPeerConfiguration struct {
 	//
 	// The following arguments are optional:
 	PeerAddress *string `pulumi:"peerAddress"`
-	Protocol    *string `pulumi:"protocol"`
+	// Tunnel protocol used for the Connect peer.
+	Protocol *string `pulumi:"protocol"`
 }
 
 // ConnectPeerConfigurationInput is an input type that accepts ConnectPeerConfigurationArgs and ConnectPeerConfigurationOutput values.
@@ -312,6 +314,7 @@ type ConnectPeerConfigurationInput interface {
 }
 
 type ConnectPeerConfigurationArgs struct {
+	// BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
 	BgpConfigurations ConnectPeerConfigurationBgpConfigurationArrayInput `pulumi:"bgpConfigurations"`
 	// Connect peer core network address.
 	CoreNetworkAddress pulumi.StringPtrInput `pulumi:"coreNetworkAddress"`
@@ -321,7 +324,8 @@ type ConnectPeerConfigurationArgs struct {
 	//
 	// The following arguments are optional:
 	PeerAddress pulumi.StringPtrInput `pulumi:"peerAddress"`
-	Protocol    pulumi.StringPtrInput `pulumi:"protocol"`
+	// Tunnel protocol used for the Connect peer.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
 
 func (ConnectPeerConfigurationArgs) ElementType() reflect.Type {
@@ -375,6 +379,7 @@ func (o ConnectPeerConfigurationOutput) ToConnectPeerConfigurationOutputWithCont
 	return o
 }
 
+// BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
 func (o ConnectPeerConfigurationOutput) BgpConfigurations() ConnectPeerConfigurationBgpConfigurationArrayOutput {
 	return o.ApplyT(func(v ConnectPeerConfiguration) []ConnectPeerConfigurationBgpConfiguration {
 		return v.BgpConfigurations
@@ -398,6 +403,7 @@ func (o ConnectPeerConfigurationOutput) PeerAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectPeerConfiguration) *string { return v.PeerAddress }).(pulumi.StringPtrOutput)
 }
 
+// Tunnel protocol used for the Connect peer.
 func (o ConnectPeerConfigurationOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectPeerConfiguration) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
@@ -425,12 +431,13 @@ func (o ConnectPeerConfigurationArrayOutput) Index(i pulumi.IntInput) ConnectPee
 type ConnectPeerConfigurationBgpConfiguration struct {
 	// Connect peer core network address.
 	CoreNetworkAddress *string `pulumi:"coreNetworkAddress"`
-	CoreNetworkAsn     *int    `pulumi:"coreNetworkAsn"`
+	// Core network ASN.
+	CoreNetworkAsn *int `pulumi:"coreNetworkAsn"`
 	// Connect peer address.
 	//
 	// The following arguments are optional:
 	PeerAddress *string `pulumi:"peerAddress"`
-	// Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+	// Peer ASN.
 	PeerAsn *string `pulumi:"peerAsn"`
 }
 
@@ -448,12 +455,13 @@ type ConnectPeerConfigurationBgpConfigurationInput interface {
 type ConnectPeerConfigurationBgpConfigurationArgs struct {
 	// Connect peer core network address.
 	CoreNetworkAddress pulumi.StringPtrInput `pulumi:"coreNetworkAddress"`
-	CoreNetworkAsn     pulumi.IntPtrInput    `pulumi:"coreNetworkAsn"`
+	// Core network ASN.
+	CoreNetworkAsn pulumi.IntPtrInput `pulumi:"coreNetworkAsn"`
 	// Connect peer address.
 	//
 	// The following arguments are optional:
 	PeerAddress pulumi.StringPtrInput `pulumi:"peerAddress"`
-	// Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+	// Peer ASN.
 	PeerAsn pulumi.StringPtrInput `pulumi:"peerAsn"`
 }
 
@@ -513,6 +521,7 @@ func (o ConnectPeerConfigurationBgpConfigurationOutput) CoreNetworkAddress() pul
 	return o.ApplyT(func(v ConnectPeerConfigurationBgpConfiguration) *string { return v.CoreNetworkAddress }).(pulumi.StringPtrOutput)
 }
 
+// Core network ASN.
 func (o ConnectPeerConfigurationBgpConfigurationOutput) CoreNetworkAsn() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConnectPeerConfigurationBgpConfiguration) *int { return v.CoreNetworkAsn }).(pulumi.IntPtrOutput)
 }
@@ -524,7 +533,7 @@ func (o ConnectPeerConfigurationBgpConfigurationOutput) PeerAddress() pulumi.Str
 	return o.ApplyT(func(v ConnectPeerConfigurationBgpConfiguration) *string { return v.PeerAddress }).(pulumi.StringPtrOutput)
 }
 
-// Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+// Peer ASN.
 func (o ConnectPeerConfigurationBgpConfigurationOutput) PeerAsn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectPeerConfigurationBgpConfiguration) *string { return v.PeerAsn }).(pulumi.StringPtrOutput)
 }
@@ -1930,7 +1939,7 @@ type GetCoreNetworkNetworkFunctionGroup struct {
 	EdgeLocations []string `pulumi:"edgeLocations"`
 	// Name of the core network segment.
 	Name string `pulumi:"name"`
-	// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+	// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
 	Segments []GetCoreNetworkNetworkFunctionGroupSegment `pulumi:"segments"`
 }
 
@@ -1950,7 +1959,7 @@ type GetCoreNetworkNetworkFunctionGroupArgs struct {
 	EdgeLocations pulumi.StringArrayInput `pulumi:"edgeLocations"`
 	// Name of the core network segment.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+	// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
 	Segments GetCoreNetworkNetworkFunctionGroupSegmentArrayInput `pulumi:"segments"`
 }
 
@@ -2015,7 +2024,7 @@ func (o GetCoreNetworkNetworkFunctionGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkNetworkFunctionGroup) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
 func (o GetCoreNetworkNetworkFunctionGroupOutput) Segments() GetCoreNetworkNetworkFunctionGroupSegmentArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkNetworkFunctionGroup) []GetCoreNetworkNetworkFunctionGroupSegment {
 		return v.Segments
@@ -2153,11 +2162,11 @@ type GetCoreNetworkPolicyDocumentAttachmentPolicy struct {
 	Action GetCoreNetworkPolicyDocumentAttachmentPolicyAction `pulumi:"action"`
 	// Valid values include `and` or `or`. This is a mandatory parameter only if you have more than one condition. The `conditionLogic` apply to all of the conditions for a rule, which also means nested conditions of `and` or `or` are not supported. Use `or` if you want to associate the attachment with the segment by either the segment name or attachment tag value, or by the chosen conditions. Use `and` if you want to associate the attachment with the segment by either the segment name or attachment tag value and by the chosen conditions. Detailed Below.
 	ConditionLogic *string `pulumi:"conditionLogic"`
-	// A block argument. Detailed Below.
+	// Block argument. Detailed Below.
 	Conditions []GetCoreNetworkPolicyDocumentAttachmentPolicyCondition `pulumi:"conditions"`
-	// A user-defined description that further helps identify the rule.
+	// User-defined description that further helps identify the rule.
 	Description *string `pulumi:"description"`
-	// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+	// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
 	RuleNumber int `pulumi:"ruleNumber"`
 }
 
@@ -2177,11 +2186,11 @@ type GetCoreNetworkPolicyDocumentAttachmentPolicyArgs struct {
 	Action GetCoreNetworkPolicyDocumentAttachmentPolicyActionInput `pulumi:"action"`
 	// Valid values include `and` or `or`. This is a mandatory parameter only if you have more than one condition. The `conditionLogic` apply to all of the conditions for a rule, which also means nested conditions of `and` or `or` are not supported. Use `or` if you want to associate the attachment with the segment by either the segment name or attachment tag value, or by the chosen conditions. Use `and` if you want to associate the attachment with the segment by either the segment name or attachment tag value and by the chosen conditions. Detailed Below.
 	ConditionLogic pulumi.StringPtrInput `pulumi:"conditionLogic"`
-	// A block argument. Detailed Below.
+	// Block argument. Detailed Below.
 	Conditions GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArrayInput `pulumi:"conditions"`
-	// A user-defined description that further helps identify the rule.
+	// User-defined description that further helps identify the rule.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+	// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
 	RuleNumber pulumi.IntInput `pulumi:"ruleNumber"`
 }
 
@@ -2248,19 +2257,19 @@ func (o GetCoreNetworkPolicyDocumentAttachmentPolicyOutput) ConditionLogic() pul
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicy) *string { return v.ConditionLogic }).(pulumi.StringPtrOutput)
 }
 
-// A block argument. Detailed Below.
+// Block argument. Detailed Below.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyOutput) Conditions() GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicy) []GetCoreNetworkPolicyDocumentAttachmentPolicyCondition {
 		return v.Conditions
 	}).(GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArrayOutput)
 }
 
-// A user-defined description that further helps identify the rule.
+// User-defined description that further helps identify the rule.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicy) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyOutput) RuleNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicy) int { return v.RuleNumber }).(pulumi.IntOutput)
 }
@@ -2286,14 +2295,13 @@ func (o GetCoreNetworkPolicyDocumentAttachmentPolicyArrayOutput) Index(i pulumi.
 }
 
 type GetCoreNetworkPolicyDocumentAttachmentPolicyAction struct {
-	// The name of the network function group to attach to the attachment policy.
+	// Name of the network function group to attach to the attachment policy.
 	AddToNetworkFunctionGroup *string `pulumi:"addToNetworkFunctionGroup"`
-	// Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+	// Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
 	AssociationMethod *string `pulumi:"associationMethod"`
-	// Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
-	RequireAcceptance *bool `pulumi:"requireAcceptance"`
-	// Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
-	Segment *string `pulumi:"segment"`
+	// Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+	RequireAcceptance *bool   `pulumi:"requireAcceptance"`
+	Segment           *string `pulumi:"segment"`
 	// Maps the attachment to the value of a known key. This is used with the `associationMethod` is `tag`. For example a `tag` of `stage = “test”`, will map to a segment named `test`. The value must exactly match the name of a segment. This allows you to have many segments, but use only a single rule without having to define multiple nearly identical conditions. This prevents creating many similar conditions that all use the same keys to map to segments.
 	TagValueOfKey *string `pulumi:"tagValueOfKey"`
 }
@@ -2310,14 +2318,13 @@ type GetCoreNetworkPolicyDocumentAttachmentPolicyActionInput interface {
 }
 
 type GetCoreNetworkPolicyDocumentAttachmentPolicyActionArgs struct {
-	// The name of the network function group to attach to the attachment policy.
+	// Name of the network function group to attach to the attachment policy.
 	AddToNetworkFunctionGroup pulumi.StringPtrInput `pulumi:"addToNetworkFunctionGroup"`
-	// Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+	// Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
 	AssociationMethod pulumi.StringPtrInput `pulumi:"associationMethod"`
-	// Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
-	RequireAcceptance pulumi.BoolPtrInput `pulumi:"requireAcceptance"`
-	// Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
-	Segment pulumi.StringPtrInput `pulumi:"segment"`
+	// Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+	RequireAcceptance pulumi.BoolPtrInput   `pulumi:"requireAcceptance"`
+	Segment           pulumi.StringPtrInput `pulumi:"segment"`
 	// Maps the attachment to the value of a known key. This is used with the `associationMethod` is `tag`. For example a `tag` of `stage = “test”`, will map to a segment named `test`. The value must exactly match the name of a segment. This allows you to have many segments, but use only a single rule without having to define multiple nearly identical conditions. This prevents creating many similar conditions that all use the same keys to map to segments.
 	TagValueOfKey pulumi.StringPtrInput `pulumi:"tagValueOfKey"`
 }
@@ -2348,22 +2355,21 @@ func (o GetCoreNetworkPolicyDocumentAttachmentPolicyActionOutput) ToGetCoreNetwo
 	return o
 }
 
-// The name of the network function group to attach to the attachment policy.
+// Name of the network function group to attach to the attachment policy.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyActionOutput) AddToNetworkFunctionGroup() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicyAction) *string { return v.AddToNetworkFunctionGroup }).(pulumi.StringPtrOutput)
 }
 
-// Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+// Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyActionOutput) AssociationMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicyAction) *string { return v.AssociationMethod }).(pulumi.StringPtrOutput)
 }
 
-// Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+// Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyActionOutput) RequireAcceptance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicyAction) *bool { return v.RequireAcceptance }).(pulumi.BoolPtrOutput)
 }
 
-// Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyActionOutput) Segment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicyAction) *string { return v.Segment }).(pulumi.StringPtrOutput)
 }
@@ -2378,10 +2384,8 @@ type GetCoreNetworkPolicyDocumentAttachmentPolicyCondition struct {
 	Key *string `pulumi:"key"`
 	// Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
 	Operator *string `pulumi:"operator"`
-	// Must be `routing-policy-label`.
-	Type string `pulumi:"type"`
-	// Routing policy label to match.
-	Value *string `pulumi:"value"`
+	Type     string  `pulumi:"type"`
+	Value    *string `pulumi:"value"`
 }
 
 // GetCoreNetworkPolicyDocumentAttachmentPolicyConditionInput is an input type that accepts GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs and GetCoreNetworkPolicyDocumentAttachmentPolicyConditionOutput values.
@@ -2400,10 +2404,8 @@ type GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs struct {
 	Key pulumi.StringPtrInput `pulumi:"key"`
 	// Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
-	// Must be `routing-policy-label`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// Routing policy label to match.
-	Value pulumi.StringPtrInput `pulumi:"value"`
+	Type     pulumi.StringInput    `pulumi:"type"`
+	Value    pulumi.StringPtrInput `pulumi:"value"`
 }
 
 func (GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs) ElementType() reflect.Type {
@@ -2467,12 +2469,10 @@ func (o GetCoreNetworkPolicyDocumentAttachmentPolicyConditionOutput) Operator() 
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicyCondition) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
 
-// Must be `routing-policy-label`.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicyCondition) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Routing policy label to match.
 func (o GetCoreNetworkPolicyDocumentAttachmentPolicyConditionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentPolicyCondition) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -2500,13 +2500,13 @@ func (o GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArrayOutput) Index(
 type GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule struct {
 	// Block defining the action to take when conditions match. Detailed below.
 	Action GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction `pulumi:"action"`
-	// A block argument. Detailed below.
+	// Block argument. Detailed below.
 	Conditions []GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition `pulumi:"conditions"`
-	// A user-defined description that further helps identify the rule.
+	// User-defined description that further helps identify the rule.
 	Description *string `pulumi:"description"`
-	// A set of AWS Region codes where this rule applies.
+	// Set of AWS Region codes where this rule applies.
 	EdgeLocations []string `pulumi:"edgeLocations"`
-	// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+	// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
 	RuleNumber int `pulumi:"ruleNumber"`
 }
 
@@ -2524,13 +2524,13 @@ type GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleInput interface {
 type GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs struct {
 	// Block defining the action to take when conditions match. Detailed below.
 	Action GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleActionInput `pulumi:"action"`
-	// A block argument. Detailed below.
+	// Block argument. Detailed below.
 	Conditions GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArrayInput `pulumi:"conditions"`
-	// A user-defined description that further helps identify the rule.
+	// User-defined description that further helps identify the rule.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// A set of AWS Region codes where this rule applies.
+	// Set of AWS Region codes where this rule applies.
 	EdgeLocations pulumi.StringArrayInput `pulumi:"edgeLocations"`
-	// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+	// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
 	RuleNumber pulumi.IntInput `pulumi:"ruleNumber"`
 }
 
@@ -2592,24 +2592,24 @@ func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleOutput) Action() 
 	}).(GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleActionOutput)
 }
 
-// A block argument. Detailed below.
+// Block argument. Detailed below.
 func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleOutput) Conditions() GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule) []GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition {
 		return v.Conditions
 	}).(GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArrayOutput)
 }
 
-// A user-defined description that further helps identify the rule.
+// User-defined description that further helps identify the rule.
 func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A set of AWS Region codes where this rule applies.
+// Set of AWS Region codes where this rule applies.
 func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleOutput) EdgeLocations() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule) []string { return v.EdgeLocations }).(pulumi.StringArrayOutput)
 }
 
-// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
 func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleOutput) RuleNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule) int { return v.RuleNumber }).(pulumi.IntOutput)
 }
@@ -2689,9 +2689,7 @@ func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleActionOutput) Ass
 }
 
 type GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition struct {
-	// Must be `routing-policy-label`.
-	Type string `pulumi:"type"`
-	// Routing policy label to match.
+	Type  string `pulumi:"type"`
 	Value string `pulumi:"value"`
 }
 
@@ -2707,9 +2705,7 @@ type GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionInput inter
 }
 
 type GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs struct {
-	// Must be `routing-policy-label`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// Routing policy label to match.
+	Type  pulumi.StringInput `pulumi:"type"`
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2764,12 +2760,10 @@ func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionOutput) 
 	return o
 }
 
-// Must be `routing-policy-label`.
 func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Routing policy label to match.
 func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -2797,15 +2791,15 @@ func (o GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArrayOut
 type GetCoreNetworkPolicyDocumentCoreNetworkConfiguration struct {
 	// List of strings containing Autonomous System Numbers (ASNs) to assign to Core Network Edges. By default, the core network automatically assigns an ASN for each Core Network Edge but you can optionally define the ASN in the edge-locations for each Region. The ASN uses an array of integer ranges only from `64512` to `65534` and `4200000000` to `4294967294` expressed as a string like `"64512-65534"`. No other ASN ranges can be used.
 	AsnRanges []string `pulumi:"asnRanges"`
-	// Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
+	// Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
 	DnsSupport *bool `pulumi:"dnsSupport"`
-	// A block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
+	// Block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
 	EdgeLocations []GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation `pulumi:"edgeLocations"`
-	// The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+	// Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
 	InsideCidrBlocks []string `pulumi:"insideCidrBlocks"`
-	// — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+	// Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
 	SecurityGroupReferencingSupport *bool `pulumi:"securityGroupReferencingSupport"`
-	// Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+	// Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
 	VpnEcmpSupport *bool `pulumi:"vpnEcmpSupport"`
 }
 
@@ -2823,15 +2817,15 @@ type GetCoreNetworkPolicyDocumentCoreNetworkConfigurationInput interface {
 type GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs struct {
 	// List of strings containing Autonomous System Numbers (ASNs) to assign to Core Network Edges. By default, the core network automatically assigns an ASN for each Core Network Edge but you can optionally define the ASN in the edge-locations for each Region. The ASN uses an array of integer ranges only from `64512` to `65534` and `4200000000` to `4294967294` expressed as a string like `"64512-65534"`. No other ASN ranges can be used.
 	AsnRanges pulumi.StringArrayInput `pulumi:"asnRanges"`
-	// Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
+	// Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
 	DnsSupport pulumi.BoolPtrInput `pulumi:"dnsSupport"`
-	// A block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
+	// Block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
 	EdgeLocations GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArrayInput `pulumi:"edgeLocations"`
-	// The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+	// Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
 	InsideCidrBlocks pulumi.StringArrayInput `pulumi:"insideCidrBlocks"`
-	// — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+	// Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
 	SecurityGroupReferencingSupport pulumi.BoolPtrInput `pulumi:"securityGroupReferencingSupport"`
-	// Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+	// Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
 	VpnEcmpSupport pulumi.BoolPtrInput `pulumi:"vpnEcmpSupport"`
 }
 
@@ -2891,31 +2885,31 @@ func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationOutput) AsnRanges() 
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfiguration) []string { return v.AsnRanges }).(pulumi.StringArrayOutput)
 }
 
-// Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
+// Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
 func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationOutput) DnsSupport() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfiguration) *bool { return v.DnsSupport }).(pulumi.BoolPtrOutput)
 }
 
-// A block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
+// Block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
 func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationOutput) EdgeLocations() GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfiguration) []GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation {
 		return v.EdgeLocations
 	}).(GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArrayOutput)
 }
 
-// The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+// Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
 func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationOutput) InsideCidrBlocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfiguration) []string { return v.InsideCidrBlocks }).(pulumi.StringArrayOutput)
 }
 
-// — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+// Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
 func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationOutput) SecurityGroupReferencingSupport() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfiguration) *bool {
 		return v.SecurityGroupReferencingSupport
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+// Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
 func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationOutput) VpnEcmpSupport() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfiguration) *bool { return v.VpnEcmpSupport }).(pulumi.BoolPtrOutput)
 }
@@ -2943,9 +2937,10 @@ func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArrayOutput) Index(i
 type GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation struct {
 	// ASN of the Core Network Edge in an AWS Region. By default, the ASN will be a single integer automatically assigned from `asnRanges`
 	Asn *string `pulumi:"asn"`
-	// The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
+	// Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
 	InsideCidrBlocks []string `pulumi:"insideCidrBlocks"`
-	Location         string   `pulumi:"location"`
+	// AWS Region code, such as `us-east-1`.
+	Location string `pulumi:"location"`
 }
 
 // GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationInput is an input type that accepts GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs and GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationOutput values.
@@ -2962,9 +2957,10 @@ type GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationInput inter
 type GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs struct {
 	// ASN of the Core Network Edge in an AWS Region. By default, the ASN will be a single integer automatically assigned from `asnRanges`
 	Asn pulumi.StringPtrInput `pulumi:"asn"`
-	// The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
+	// Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
 	InsideCidrBlocks pulumi.StringArrayInput `pulumi:"insideCidrBlocks"`
-	Location         pulumi.StringInput      `pulumi:"location"`
+	// AWS Region code, such as `us-east-1`.
+	Location pulumi.StringInput `pulumi:"location"`
 }
 
 func (GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs) ElementType() reflect.Type {
@@ -3023,13 +3019,14 @@ func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationOutput) 
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation) *string { return v.Asn }).(pulumi.StringPtrOutput)
 }
 
-// The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
+// Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
 func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationOutput) InsideCidrBlocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation) []string {
 		return v.InsideCidrBlocks
 	}).(pulumi.StringArrayOutput)
 }
 
+// AWS Region code, such as `us-east-1`.
 func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation) string { return v.Location }).(pulumi.StringOutput)
 }
@@ -3057,9 +3054,9 @@ func (o GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArrayOut
 type GetCoreNetworkPolicyDocumentNetworkFunctionGroup struct {
 	// Optional description of the network function group.
 	Description *string `pulumi:"description"`
-	// This identifies the network function group container.
+	// Name of the network function group container.
 	Name string `pulumi:"name"`
-	// This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+	// Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
 	RequireAttachmentAcceptance bool `pulumi:"requireAttachmentAcceptance"`
 }
 
@@ -3077,9 +3074,9 @@ type GetCoreNetworkPolicyDocumentNetworkFunctionGroupInput interface {
 type GetCoreNetworkPolicyDocumentNetworkFunctionGroupArgs struct {
 	// Optional description of the network function group.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// This identifies the network function group container.
+	// Name of the network function group container.
 	Name pulumi.StringInput `pulumi:"name"`
-	// This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+	// Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
 	RequireAttachmentAcceptance pulumi.BoolInput `pulumi:"requireAttachmentAcceptance"`
 }
 
@@ -3139,12 +3136,12 @@ func (o GetCoreNetworkPolicyDocumentNetworkFunctionGroupOutput) Description() pu
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentNetworkFunctionGroup) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// This identifies the network function group container.
+// Name of the network function group container.
 func (o GetCoreNetworkPolicyDocumentNetworkFunctionGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentNetworkFunctionGroup) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+// Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
 func (o GetCoreNetworkPolicyDocumentNetworkFunctionGroupOutput) RequireAttachmentAcceptance() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentNetworkFunctionGroup) bool { return v.RequireAttachmentAcceptance }).(pulumi.BoolOutput)
 }
@@ -3305,7 +3302,7 @@ func (o GetCoreNetworkPolicyDocumentRoutingPolicyArrayOutput) Index(i pulumi.Int
 }
 
 type GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule struct {
-	// Defines the match conditions and actions for the rule. Detailed below.
+	// Match conditions and actions for the rule. Detailed below.
 	RuleDefinition GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition `pulumi:"ruleDefinition"`
 	// Priority number for the rule within the routing policy. Must be between 1 and 9999. Lower numbers are evaluated first.
 	RuleNumber int `pulumi:"ruleNumber"`
@@ -3323,7 +3320,7 @@ type GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleInput interface {
 }
 
 type GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleArgs struct {
-	// Defines the match conditions and actions for the rule. Detailed below.
+	// Match conditions and actions for the rule. Detailed below.
 	RuleDefinition GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionInput `pulumi:"ruleDefinition"`
 	// Priority number for the rule within the routing policy. Must be between 1 and 9999. Lower numbers are evaluated first.
 	RuleNumber pulumi.IntInput `pulumi:"ruleNumber"`
@@ -3380,7 +3377,7 @@ func (o GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleOutput) ToGetC
 	return o
 }
 
-// Defines the match conditions and actions for the rule. Detailed below.
+// Match conditions and actions for the rule. Detailed below.
 func (o GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleOutput) RuleDefinition() GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule) GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition {
 		return v.RuleDefinition
@@ -3489,9 +3486,7 @@ func (o GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition
 }
 
 type GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionAction struct {
-	// Type of action to perform. Valid values: `drop`, `allow`, `summarize`, `prepend-asn-list`, `remove-asn-list`, `replace-asn-list`, `add-community`, `remove-community`, `set-med`, `set-local-preference`.
-	Type string `pulumi:"type"`
-	// Value for the action, required for certain action types.
+	Type  string  `pulumi:"type"`
 	Value *string `pulumi:"value"`
 }
 
@@ -3507,9 +3502,7 @@ type GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionAct
 }
 
 type GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionActionArgs struct {
-	// Type of action to perform. Valid values: `drop`, `allow`, `summarize`, `prepend-asn-list`, `remove-asn-list`, `replace-asn-list`, `add-community`, `remove-community`, `set-med`, `set-local-preference`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// Value for the action, required for certain action types.
+	Type  pulumi.StringInput    `pulumi:"type"`
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -3539,14 +3532,12 @@ func (o GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition
 	return o
 }
 
-// Type of action to perform. Valid values: `drop`, `allow`, `summarize`, `prepend-asn-list`, `remove-asn-list`, `replace-asn-list`, `add-community`, `remove-community`, `set-med`, `set-local-preference`.
 func (o GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionActionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionAction) string {
 		return v.Type
 	}).(pulumi.StringOutput)
 }
 
-// Value for the action, required for certain action types.
 func (o GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionActionOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionAction) *string {
 		return v.Value
@@ -3666,17 +3657,17 @@ func (o GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition
 type GetCoreNetworkPolicyDocumentSegment struct {
 	// List of strings of segment names that explicitly allows only routes from the segments that are listed in the array. Use the `allowFilter` setting if a segment has a well-defined group of other segments that connectivity should be restricted to. It is applied after routes have been shared in `segmentActions`. If a segment is listed in `allowFilter`, attachments between the two segments will have routes if they are also shared in the segment-actions area. For example, you might have a segment named "video-producer" that should only ever share routes with a "video-distributor" segment, no matter how many other share statements are created.
 	AllowFilters []string `pulumi:"allowFilters"`
-	// An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+	// Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
 	DenyFilters []string `pulumi:"denyFilters"`
-	// A user-defined string describing the segment.
+	// User-defined string describing the segment.
 	Description *string `pulumi:"description"`
-	// A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+	// List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
 	EdgeLocations []string `pulumi:"edgeLocations"`
-	// This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+	// Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
 	IsolateAttachments *bool `pulumi:"isolateAttachments"`
 	// Unique name for a segment. The name is a string used in other parts of the policy document, as well as in the console for metrics and other reference points. Valid characters are a–z, and 0–9.
 	Name string `pulumi:"name"`
-	// This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+	// Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
 	RequireAttachmentAcceptance *bool `pulumi:"requireAttachmentAcceptance"`
 }
 
@@ -3694,17 +3685,17 @@ type GetCoreNetworkPolicyDocumentSegmentInput interface {
 type GetCoreNetworkPolicyDocumentSegmentArgs struct {
 	// List of strings of segment names that explicitly allows only routes from the segments that are listed in the array. Use the `allowFilter` setting if a segment has a well-defined group of other segments that connectivity should be restricted to. It is applied after routes have been shared in `segmentActions`. If a segment is listed in `allowFilter`, attachments between the two segments will have routes if they are also shared in the segment-actions area. For example, you might have a segment named "video-producer" that should only ever share routes with a "video-distributor" segment, no matter how many other share statements are created.
 	AllowFilters pulumi.StringArrayInput `pulumi:"allowFilters"`
-	// An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+	// Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
 	DenyFilters pulumi.StringArrayInput `pulumi:"denyFilters"`
-	// A user-defined string describing the segment.
+	// User-defined string describing the segment.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+	// List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
 	EdgeLocations pulumi.StringArrayInput `pulumi:"edgeLocations"`
-	// This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+	// Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
 	IsolateAttachments pulumi.BoolPtrInput `pulumi:"isolateAttachments"`
 	// Unique name for a segment. The name is a string used in other parts of the policy document, as well as in the console for metrics and other reference points. Valid characters are a–z, and 0–9.
 	Name pulumi.StringInput `pulumi:"name"`
-	// This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+	// Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
 	RequireAttachmentAcceptance pulumi.BoolPtrInput `pulumi:"requireAttachmentAcceptance"`
 }
 
@@ -3764,22 +3755,22 @@ func (o GetCoreNetworkPolicyDocumentSegmentOutput) AllowFilters() pulumi.StringA
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegment) []string { return v.AllowFilters }).(pulumi.StringArrayOutput)
 }
 
-// An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+// Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
 func (o GetCoreNetworkPolicyDocumentSegmentOutput) DenyFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegment) []string { return v.DenyFilters }).(pulumi.StringArrayOutput)
 }
 
-// A user-defined string describing the segment.
+// User-defined string describing the segment.
 func (o GetCoreNetworkPolicyDocumentSegmentOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegment) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+// List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
 func (o GetCoreNetworkPolicyDocumentSegmentOutput) EdgeLocations() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegment) []string { return v.EdgeLocations }).(pulumi.StringArrayOutput)
 }
 
-// This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+// Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
 func (o GetCoreNetworkPolicyDocumentSegmentOutput) IsolateAttachments() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegment) *bool { return v.IsolateAttachments }).(pulumi.BoolPtrOutput)
 }
@@ -3789,7 +3780,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegment) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+// Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
 func (o GetCoreNetworkPolicyDocumentSegmentOutput) RequireAttachmentAcceptance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegment) *bool { return v.RequireAttachmentAcceptance }).(pulumi.BoolPtrOutput)
 }
@@ -3817,27 +3808,27 @@ func (o GetCoreNetworkPolicyDocumentSegmentArrayOutput) Index(i pulumi.IntInput)
 type GetCoreNetworkPolicyDocumentSegmentAction struct {
 	// Action to take for the chosen segment. Valid values: `create-route`, `share`, `send-via`, `send-to`, and `associate-routing-policy` (available in policy version `2025.11` and later).
 	Action string `pulumi:"action"`
-	// A user-defined string describing the segment action.
+	// User-defined string describing the segment action.
 	Description *string `pulumi:"description"`
 	// List of strings containing CIDRs. You can define the IPv4 and IPv6 CIDR notation for each AWS Region. For example, `10.1.0.0/16` or `2001:db8::/56`. This is an array of CIDR notation strings.
 	DestinationCidrBlocks []string `pulumi:"destinationCidrBlocks"`
-	// A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+	// List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
 	Destinations []string `pulumi:"destinations"`
 	// Associates routing policies with specific edge location pairs. Available in policy version `2025.11` and later. Detailed below.
 	EdgeLocationAssociation *GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation `pulumi:"edgeLocationAssociation"`
 	// String. When `action` is `share`, a `mode` value of `attachment-route` places the attachment and return routes in each of the `shareWith` segments. When `action` is `send-via`, indicates the mode used for packets. Valid values: `attachment-route`, `single-hop`, `dual-hop`.
 	Mode *string `pulumi:"mode"`
-	// A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+	// List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
 	RoutingPolicyNames []string `pulumi:"routingPolicyNames"`
 	// Name of the segment.
 	Segment string `pulumi:"segment"`
-	// A set subtraction of segments to not share with.
+	// Set subtraction of segments to not share with.
 	ShareWithExcepts []string `pulumi:"shareWithExcepts"`
-	// A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
+	// List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
 	ShareWiths []string `pulumi:"shareWiths"`
-	// The network function groups and any edge overrides associated with the action.
+	// Network function groups and any edge overrides associated with the action. Detailed below.
 	Via *GetCoreNetworkPolicyDocumentSegmentActionVia `pulumi:"via"`
-	// The destination segments for the `send-via` or `send-to` `action`.
+	// Destination segments for the `send-via` or `send-to` `action`. Detailed below.
 	WhenSentTo *GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo `pulumi:"whenSentTo"`
 }
 
@@ -3855,27 +3846,27 @@ type GetCoreNetworkPolicyDocumentSegmentActionInput interface {
 type GetCoreNetworkPolicyDocumentSegmentActionArgs struct {
 	// Action to take for the chosen segment. Valid values: `create-route`, `share`, `send-via`, `send-to`, and `associate-routing-policy` (available in policy version `2025.11` and later).
 	Action pulumi.StringInput `pulumi:"action"`
-	// A user-defined string describing the segment action.
+	// User-defined string describing the segment action.
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// List of strings containing CIDRs. You can define the IPv4 and IPv6 CIDR notation for each AWS Region. For example, `10.1.0.0/16` or `2001:db8::/56`. This is an array of CIDR notation strings.
 	DestinationCidrBlocks pulumi.StringArrayInput `pulumi:"destinationCidrBlocks"`
-	// A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+	// List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
 	Destinations pulumi.StringArrayInput `pulumi:"destinations"`
 	// Associates routing policies with specific edge location pairs. Available in policy version `2025.11` and later. Detailed below.
 	EdgeLocationAssociation GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrInput `pulumi:"edgeLocationAssociation"`
 	// String. When `action` is `share`, a `mode` value of `attachment-route` places the attachment and return routes in each of the `shareWith` segments. When `action` is `send-via`, indicates the mode used for packets. Valid values: `attachment-route`, `single-hop`, `dual-hop`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
-	// A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+	// List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
 	RoutingPolicyNames pulumi.StringArrayInput `pulumi:"routingPolicyNames"`
 	// Name of the segment.
 	Segment pulumi.StringInput `pulumi:"segment"`
-	// A set subtraction of segments to not share with.
+	// Set subtraction of segments to not share with.
 	ShareWithExcepts pulumi.StringArrayInput `pulumi:"shareWithExcepts"`
-	// A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
+	// List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
 	ShareWiths pulumi.StringArrayInput `pulumi:"shareWiths"`
-	// The network function groups and any edge overrides associated with the action.
+	// Network function groups and any edge overrides associated with the action. Detailed below.
 	Via GetCoreNetworkPolicyDocumentSegmentActionViaPtrInput `pulumi:"via"`
-	// The destination segments for the `send-via` or `send-to` `action`.
+	// Destination segments for the `send-via` or `send-to` `action`. Detailed below.
 	WhenSentTo GetCoreNetworkPolicyDocumentSegmentActionWhenSentToPtrInput `pulumi:"whenSentTo"`
 }
 
@@ -3935,7 +3926,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) Action() pulumi.StringO
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) string { return v.Action }).(pulumi.StringOutput)
 }
 
-// A user-defined string describing the segment action.
+// User-defined string describing the segment action.
 func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -3945,7 +3936,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) DestinationCidrBlocks()
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) []string { return v.DestinationCidrBlocks }).(pulumi.StringArrayOutput)
 }
 
-// A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+// List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
 func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) Destinations() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) []string { return v.Destinations }).(pulumi.StringArrayOutput)
 }
@@ -3962,7 +3953,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) Mode() pulumi.StringPtr
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
 
-// A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+// List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
 func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) RoutingPolicyNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) []string { return v.RoutingPolicyNames }).(pulumi.StringArrayOutput)
 }
@@ -3972,24 +3963,24 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) Segment() pulumi.String
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) string { return v.Segment }).(pulumi.StringOutput)
 }
 
-// A set subtraction of segments to not share with.
+// Set subtraction of segments to not share with.
 func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) ShareWithExcepts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) []string { return v.ShareWithExcepts }).(pulumi.StringArrayOutput)
 }
 
-// A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
+// List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
 func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) ShareWiths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) []string { return v.ShareWiths }).(pulumi.StringArrayOutput)
 }
 
-// The network function groups and any edge overrides associated with the action.
+// Network function groups and any edge overrides associated with the action. Detailed below.
 func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) Via() GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) *GetCoreNetworkPolicyDocumentSegmentActionVia {
 		return v.Via
 	}).(GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput)
 }
 
-// The destination segments for the `send-via` or `send-to` `action`.
+// Destination segments for the `send-via` or `send-to` `action`. Detailed below.
 func (o GetCoreNetworkPolicyDocumentSegmentActionOutput) WhenSentTo() GetCoreNetworkPolicyDocumentSegmentActionWhenSentToPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentAction) *GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo {
 		return v.WhenSentTo
@@ -4017,11 +4008,11 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionArrayOutput) Index(i pulumi.Int
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation struct {
-	// The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+	// AWS Region code for the first edge location in the association (e.g., `us-east-1`).
 	EdgeLocation string `pulumi:"edgeLocation"`
-	// The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+	// AWS Region code for the second edge location in the association (e.g., `us-west-2`).
 	PeerEdgeLocation string `pulumi:"peerEdgeLocation"`
-	// A set of routing policy names to apply to this edge location pair.
+	// Set of routing policy names to apply to this edge location pair.
 	RoutingPolicyNames []string `pulumi:"routingPolicyNames"`
 }
 
@@ -4037,11 +4028,11 @@ type GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationInput inter
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationArgs struct {
-	// The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+	// AWS Region code for the first edge location in the association (e.g., `us-east-1`).
 	EdgeLocation pulumi.StringInput `pulumi:"edgeLocation"`
-	// The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+	// AWS Region code for the second edge location in the association (e.g., `us-west-2`).
 	PeerEdgeLocation pulumi.StringInput `pulumi:"peerEdgeLocation"`
-	// A set of routing policy names to apply to this edge location pair.
+	// Set of routing policy names to apply to this edge location pair.
 	RoutingPolicyNames pulumi.StringArrayInput `pulumi:"routingPolicyNames"`
 }
 
@@ -4122,19 +4113,19 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationOutput) 
 	}).(GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutput)
 }
 
-// The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+// AWS Region code for the first edge location in the association (e.g., `us-east-1`).
 func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationOutput) EdgeLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation) string { return v.EdgeLocation }).(pulumi.StringOutput)
 }
 
-// The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+// AWS Region code for the second edge location in the association (e.g., `us-west-2`).
 func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationOutput) PeerEdgeLocation() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation) string {
 		return v.PeerEdgeLocation
 	}).(pulumi.StringOutput)
 }
 
-// A set of routing policy names to apply to this edge location pair.
+// Set of routing policy names to apply to this edge location pair.
 func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationOutput) RoutingPolicyNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation) []string {
 		return v.RoutingPolicyNames
@@ -4165,7 +4156,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutpu
 	}).(GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationOutput)
 }
 
-// The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+// AWS Region code for the first edge location in the association (e.g., `us-east-1`).
 func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutput) EdgeLocation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation) *string {
 		if v == nil {
@@ -4175,7 +4166,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+// AWS Region code for the second edge location in the association (e.g., `us-west-2`).
 func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutput) PeerEdgeLocation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation) *string {
 		if v == nil {
@@ -4185,7 +4176,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// A set of routing policy names to apply to this edge location pair.
+// Set of routing policy names to apply to this edge location pair.
 func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutput) RoutingPolicyNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation) []string {
 		if v == nil {
@@ -4196,9 +4187,9 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationPtrOutpu
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionVia struct {
-	// A list of strings. The network function group to use for the service insertion action.
+	// List of strings. The network function group to use for the service insertion action.
 	NetworkFunctionGroups []string `pulumi:"networkFunctionGroups"`
-	// Any edge overrides and the preferred edge to use.
+	// Any edge overrides and the preferred edge to use. Detailed below.
 	WithEdgeOverrides []GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride `pulumi:"withEdgeOverrides"`
 }
 
@@ -4214,9 +4205,9 @@ type GetCoreNetworkPolicyDocumentSegmentActionViaInput interface {
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionViaArgs struct {
-	// A list of strings. The network function group to use for the service insertion action.
+	// List of strings. The network function group to use for the service insertion action.
 	NetworkFunctionGroups pulumi.StringArrayInput `pulumi:"networkFunctionGroups"`
-	// Any edge overrides and the preferred edge to use.
+	// Any edge overrides and the preferred edge to use. Detailed below.
 	WithEdgeOverrides GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArrayInput `pulumi:"withEdgeOverrides"`
 }
 
@@ -4297,12 +4288,12 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionViaOutput) ToGetCoreNetworkPoli
 	}).(GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput)
 }
 
-// A list of strings. The network function group to use for the service insertion action.
+// List of strings. The network function group to use for the service insertion action.
 func (o GetCoreNetworkPolicyDocumentSegmentActionViaOutput) NetworkFunctionGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionVia) []string { return v.NetworkFunctionGroups }).(pulumi.StringArrayOutput)
 }
 
-// Any edge overrides and the preferred edge to use.
+// Any edge overrides and the preferred edge to use. Detailed below.
 func (o GetCoreNetworkPolicyDocumentSegmentActionViaOutput) WithEdgeOverrides() GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionVia) []GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride {
 		return v.WithEdgeOverrides
@@ -4333,7 +4324,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput) Elem() GetCoreNet
 	}).(GetCoreNetworkPolicyDocumentSegmentActionViaOutput)
 }
 
-// A list of strings. The network function group to use for the service insertion action.
+// List of strings. The network function group to use for the service insertion action.
 func (o GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput) NetworkFunctionGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *GetCoreNetworkPolicyDocumentSegmentActionVia) []string {
 		if v == nil {
@@ -4343,7 +4334,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput) NetworkFunctionGr
 	}).(pulumi.StringArrayOutput)
 }
 
-// Any edge overrides and the preferred edge to use.
+// Any edge overrides and the preferred edge to use. Detailed below.
 func (o GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput) WithEdgeOverrides() GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArrayOutput {
 	return o.ApplyT(func(v *GetCoreNetworkPolicyDocumentSegmentActionVia) []GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride {
 		if v == nil {
@@ -4354,13 +4345,13 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionViaPtrOutput) WithEdgeOverrides
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride struct {
-	// A list of a list of strings. The list of edges associated with the network function group.
+	// List of lists of strings. The list of edges associated with the network function group.
 	EdgeSets [][]string `pulumi:"edgeSets"`
-	// The preferred edge to use.
+	// Preferred edge to use.
 	//
 	// Deprecated: use_edge is deprecated. Use useEdgeLocation instead.
 	UseEdge *string `pulumi:"useEdge"`
-	// The preferred edge to use.
+	// Preferred edge to use.
 	UseEdgeLocation *string `pulumi:"useEdgeLocation"`
 }
 
@@ -4376,13 +4367,13 @@ type GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideInput interface
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs struct {
-	// A list of a list of strings. The list of edges associated with the network function group.
+	// List of lists of strings. The list of edges associated with the network function group.
 	EdgeSets pulumi.StringArrayArrayInput `pulumi:"edgeSets"`
-	// The preferred edge to use.
+	// Preferred edge to use.
 	//
 	// Deprecated: use_edge is deprecated. Use useEdgeLocation instead.
 	UseEdge pulumi.StringPtrInput `pulumi:"useEdge"`
-	// The preferred edge to use.
+	// Preferred edge to use.
 	UseEdgeLocation pulumi.StringPtrInput `pulumi:"useEdgeLocation"`
 }
 
@@ -4437,19 +4428,19 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideOutput) ToGe
 	return o
 }
 
-// A list of a list of strings. The list of edges associated with the network function group.
+// List of lists of strings. The list of edges associated with the network function group.
 func (o GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideOutput) EdgeSets() pulumi.StringArrayArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride) [][]string { return v.EdgeSets }).(pulumi.StringArrayArrayOutput)
 }
 
-// The preferred edge to use.
+// Preferred edge to use.
 //
 // Deprecated: use_edge is deprecated. Use useEdgeLocation instead.
 func (o GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideOutput) UseEdge() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride) *string { return v.UseEdge }).(pulumi.StringPtrOutput)
 }
 
-// The preferred edge to use.
+// Preferred edge to use.
 func (o GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideOutput) UseEdgeLocation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride) *string { return v.UseEdgeLocation }).(pulumi.StringPtrOutput)
 }
@@ -4475,7 +4466,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArrayOutput)
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo struct {
-	// A list of strings. The list of segments that the `send-via` `action` uses.
+	// List of strings. The list of segments that the `send-via` `action` uses.
 	Segments []string `pulumi:"segments"`
 }
 
@@ -4491,7 +4482,7 @@ type GetCoreNetworkPolicyDocumentSegmentActionWhenSentToInput interface {
 }
 
 type GetCoreNetworkPolicyDocumentSegmentActionWhenSentToArgs struct {
-	// A list of strings. The list of segments that the `send-via` `action` uses.
+	// List of strings. The list of segments that the `send-via` `action` uses.
 	Segments pulumi.StringArrayInput `pulumi:"segments"`
 }
 
@@ -4572,7 +4563,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionWhenSentToOutput) ToGetCoreNetw
 	}).(GetCoreNetworkPolicyDocumentSegmentActionWhenSentToPtrOutput)
 }
 
-// A list of strings. The list of segments that the `send-via` `action` uses.
+// List of strings. The list of segments that the `send-via` `action` uses.
 func (o GetCoreNetworkPolicyDocumentSegmentActionWhenSentToOutput) Segments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo) []string { return v.Segments }).(pulumi.StringArrayOutput)
 }
@@ -4601,7 +4592,7 @@ func (o GetCoreNetworkPolicyDocumentSegmentActionWhenSentToPtrOutput) Elem() Get
 	}).(GetCoreNetworkPolicyDocumentSegmentActionWhenSentToOutput)
 }
 
-// A list of strings. The list of segments that the `send-via` `action` uses.
+// List of strings. The list of segments that the `send-via` `action` uses.
 func (o GetCoreNetworkPolicyDocumentSegmentActionWhenSentToPtrOutput) Segments() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo) []string {
 		if v == nil {

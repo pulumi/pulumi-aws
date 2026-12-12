@@ -89,7 +89,7 @@ export class Monitor extends pulumi.CustomResource {
     }
 
     /**
-     * The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+     * Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
      */
     declare public readonly localResources: pulumi.Output<outputs.networkflowmonitor.MonitorLocalResource[]>;
     /**
@@ -97,7 +97,7 @@ export class Monitor extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly monitorArn: pulumi.Output<string>;
     /**
-     * The name of the monitor. Cannot be changed after creation.
+     * Name of the monitor. Cannot be changed after creation.
      */
     declare public readonly monitorName: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class Monitor extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+     * Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
      */
     declare public readonly remoteResources: pulumi.Output<outputs.networkflowmonitor.MonitorRemoteResource[] | undefined>;
     /**
@@ -115,11 +115,11 @@ export class Monitor extends pulumi.CustomResource {
      */
     declare public readonly scopeArn: pulumi.Output<string>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     declare public readonly timeouts: pulumi.Output<outputs.networkflowmonitor.MonitorTimeouts | undefined>;
@@ -177,7 +177,7 @@ export class Monitor extends pulumi.CustomResource {
  */
 export interface MonitorState {
     /**
-     * The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+     * Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
      */
     localResources?: pulumi.Input<pulumi.Input<inputs.networkflowmonitor.MonitorLocalResource>[] | undefined>;
     /**
@@ -185,7 +185,7 @@ export interface MonitorState {
      */
     monitorArn?: pulumi.Input<string | undefined>;
     /**
-     * The name of the monitor. Cannot be changed after creation.
+     * Name of the monitor. Cannot be changed after creation.
      */
     monitorName?: pulumi.Input<string | undefined>;
     /**
@@ -193,7 +193,7 @@ export interface MonitorState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+     * Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
      */
     remoteResources?: pulumi.Input<pulumi.Input<inputs.networkflowmonitor.MonitorRemoteResource>[] | undefined>;
     /**
@@ -203,11 +203,11 @@ export interface MonitorState {
      */
     scopeArn?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.networkflowmonitor.MonitorTimeouts | undefined>;
@@ -218,11 +218,11 @@ export interface MonitorState {
  */
 export interface MonitorArgs {
     /**
-     * The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+     * Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
      */
     localResources: pulumi.Input<pulumi.Input<inputs.networkflowmonitor.MonitorLocalResource>[]>;
     /**
-     * The name of the monitor. Cannot be changed after creation.
+     * Name of the monitor. Cannot be changed after creation.
      */
     monitorName: pulumi.Input<string>;
     /**
@@ -230,7 +230,7 @@ export interface MonitorArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+     * Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
      */
     remoteResources?: pulumi.Input<pulumi.Input<inputs.networkflowmonitor.MonitorRemoteResource>[] | undefined>;
     /**
@@ -240,7 +240,7 @@ export interface MonitorArgs {
      */
     scopeArn: pulumi.Input<string>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.networkflowmonitor.MonitorTimeouts | undefined>;

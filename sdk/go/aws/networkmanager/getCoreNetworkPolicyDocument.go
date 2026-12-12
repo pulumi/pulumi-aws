@@ -133,13 +133,13 @@ type GetCoreNetworkPolicyDocumentArgs struct {
 	AttachmentPolicies []GetCoreNetworkPolicyDocumentAttachmentPolicy `pulumi:"attachmentPolicies"`
 	// Block argument that applies routing policies to attachments. Available in policy version `2025.11` and later. Detailed below.
 	AttachmentRoutingPolicyRules []GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule `pulumi:"attachmentRoutingPolicyRules"`
-	// The core network configuration section defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
+	// Core network configuration section that defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
 	CoreNetworkConfigurations []GetCoreNetworkPolicyDocumentCoreNetworkConfiguration `pulumi:"coreNetworkConfigurations"`
 	// Block argument that defines the service insertion actions you want to include. Detailed below.
 	NetworkFunctionGroups []GetCoreNetworkPolicyDocumentNetworkFunctionGroup `pulumi:"networkFunctionGroups"`
 	// Block argument that defines routing policies for controlling route propagation. Routing policies allow you to filter, modify, and control BGP routes advertised to and from your core network. Available in policy version `2025.11` and later. Detailed below.
 	RoutingPolicies []GetCoreNetworkPolicyDocumentRoutingPolicy `pulumi:"routingPolicies"`
-	// A block argument, `segmentActions` define how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
+	// Block argument that defines how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
 	SegmentActions []GetCoreNetworkPolicyDocumentSegmentAction `pulumi:"segmentActions"`
 	// Block argument that defines the different segments in the network. Here you can provide descriptions, change defaults, and provide explicit Regional operational and route filters. The names defined for each segment are used in the `segmentActions` and `attachmentPolicies` section. Each segment is created, and operates, as a completely separated routing domain. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
 	Segments []GetCoreNetworkPolicyDocumentSegment `pulumi:"segments"`
@@ -174,13 +174,13 @@ type GetCoreNetworkPolicyDocumentOutputArgs struct {
 	AttachmentPolicies GetCoreNetworkPolicyDocumentAttachmentPolicyArrayInput `pulumi:"attachmentPolicies"`
 	// Block argument that applies routing policies to attachments. Available in policy version `2025.11` and later. Detailed below.
 	AttachmentRoutingPolicyRules GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArrayInput `pulumi:"attachmentRoutingPolicyRules"`
-	// The core network configuration section defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
+	// Core network configuration section that defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
 	CoreNetworkConfigurations GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArrayInput `pulumi:"coreNetworkConfigurations"`
 	// Block argument that defines the service insertion actions you want to include. Detailed below.
 	NetworkFunctionGroups GetCoreNetworkPolicyDocumentNetworkFunctionGroupArrayInput `pulumi:"networkFunctionGroups"`
 	// Block argument that defines routing policies for controlling route propagation. Routing policies allow you to filter, modify, and control BGP routes advertised to and from your core network. Available in policy version `2025.11` and later. Detailed below.
 	RoutingPolicies GetCoreNetworkPolicyDocumentRoutingPolicyArrayInput `pulumi:"routingPolicies"`
-	// A block argument, `segmentActions` define how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
+	// Block argument that defines how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
 	SegmentActions GetCoreNetworkPolicyDocumentSegmentActionArrayInput `pulumi:"segmentActions"`
 	// Block argument that defines the different segments in the network. Here you can provide descriptions, change defaults, and provide explicit Regional operational and route filters. The names defined for each segment are used in the `segmentActions` and `attachmentPolicies` section. Each segment is created, and operates, as a completely separated routing domain. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
 	Segments GetCoreNetworkPolicyDocumentSegmentArrayInput `pulumi:"segments"`

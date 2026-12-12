@@ -18,19 +18,19 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly Outputs.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleActionResult Action;
         /// <summary>
-        /// A block argument. Detailed below.
+        /// Block argument. Detailed below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionResult> Conditions;
         /// <summary>
-        /// A user-defined description that further helps identify the rule.
+        /// User-defined description that further helps identify the rule.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// A set of AWS Region codes where this rule applies.
+        /// Set of AWS Region codes where this rule applies.
         /// </summary>
         public readonly ImmutableArray<string> EdgeLocations;
         /// <summary>
-        /// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+        /// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
         /// </summary>
         public readonly int RuleNumber;
 

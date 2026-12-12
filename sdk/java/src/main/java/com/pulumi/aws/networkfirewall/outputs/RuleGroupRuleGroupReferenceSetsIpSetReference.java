@@ -13,20 +13,28 @@ import java.util.Objects;
 @CustomType
 public final class RuleGroupRuleGroupReferenceSetsIpSetReference {
     /**
-     * @return Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+     * @return Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
      * 
      */
     private List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference> ipSetReferences;
+    /**
+     * @return Unique alphanumeric string to identify the `ipSet`.
+     * 
+     */
     private String key;
 
     private RuleGroupRuleGroupReferenceSetsIpSetReference() {}
     /**
-     * @return Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+     * @return Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
      * 
      */
     public List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference> ipSetReferences() {
         return this.ipSetReferences;
     }
+    /**
+     * @return Unique alphanumeric string to identify the `ipSet`.
+     * 
+     */
     public String key() {
         return this.key;
     }

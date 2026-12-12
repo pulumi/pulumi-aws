@@ -92,25 +92,25 @@ namespace Pulumi.Aws.Ec2
     public partial class NetworkAcl : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ARN of the network ACL
+        /// ARN of the network ACL
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies an egress rule. Parameters defined below.
+        /// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         /// </summary>
         [Output("egress")]
         public Output<ImmutableArray<Outputs.NetworkAclEgress>> Egress { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies an ingress rule. Parameters defined below.
+        /// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         /// </summary>
         [Output("ingress")]
         public Output<ImmutableArray<Outputs.NetworkAclIngress>> Ingress { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the AWS account that owns the network ACL.
+        /// ID of the AWS account that owns the network ACL.
         /// </summary>
         [Output("ownerId")]
         public Output<string> OwnerId { get; private set; } = null!;
@@ -122,25 +122,25 @@ namespace Pulumi.Aws.Ec2
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// A list of Subnet IDs to apply the ACL to
+        /// List of Subnet IDs to apply the ACL to.
         /// </summary>
         [Output("subnetIds")]
         public Output<ImmutableArray<string>> SubnetIds { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the associated VPC.
+        /// ID of the associated VPC.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -195,7 +195,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<Inputs.NetworkAclEgressArgs>? _egress;
 
         /// <summary>
-        /// Specifies an egress rule. Parameters defined below.
+        /// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         /// </summary>
         public InputList<Inputs.NetworkAclEgressArgs> Egress
         {
@@ -207,7 +207,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<Inputs.NetworkAclIngressArgs>? _ingress;
 
         /// <summary>
-        /// Specifies an ingress rule. Parameters defined below.
+        /// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         /// </summary>
         public InputList<Inputs.NetworkAclIngressArgs> Ingress
         {
@@ -225,7 +225,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<string>? _subnetIds;
 
         /// <summary>
-        /// A list of Subnet IDs to apply the ACL to
+        /// List of Subnet IDs to apply the ACL to.
         /// </summary>
         public InputList<string> SubnetIds
         {
@@ -237,7 +237,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -246,7 +246,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// The ID of the associated VPC.
+        /// ID of the associated VPC.
         /// </summary>
         [Input("vpcId", required: true)]
         public Input<string> VpcId { get; set; } = null!;
@@ -260,7 +260,7 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkAclState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ARN of the network ACL
+        /// ARN of the network ACL
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
@@ -269,7 +269,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<Inputs.NetworkAclEgressGetArgs>? _egress;
 
         /// <summary>
-        /// Specifies an egress rule. Parameters defined below.
+        /// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         /// </summary>
         public InputList<Inputs.NetworkAclEgressGetArgs> Egress
         {
@@ -281,7 +281,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<Inputs.NetworkAclIngressGetArgs>? _ingress;
 
         /// <summary>
-        /// Specifies an ingress rule. Parameters defined below.
+        /// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         /// </summary>
         public InputList<Inputs.NetworkAclIngressGetArgs> Ingress
         {
@@ -290,7 +290,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// The ID of the AWS account that owns the network ACL.
+        /// ID of the AWS account that owns the network ACL.
         /// </summary>
         [Input("ownerId")]
         public Input<string>? OwnerId { get; set; }
@@ -305,7 +305,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<string>? _subnetIds;
 
         /// <summary>
-        /// A list of Subnet IDs to apply the ACL to
+        /// List of Subnet IDs to apply the ACL to.
         /// </summary>
         public InputList<string> SubnetIds
         {
@@ -317,7 +317,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -329,7 +329,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -338,7 +338,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// The ID of the associated VPC.
+        /// ID of the associated VPC.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

@@ -11,34 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment {
     /**
-     * @return The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+     * @return Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
      * 
      */
     private String endpointId;
+    /**
+     * @return Current status of the VPC endpoint association attachment.
+     * 
+     */
     private String status;
+    /**
+     * @return Message providing additional information about the current status of the attachment.
+     * 
+     */
     private String statusMessage;
     /**
-     * @return The unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
+     * @return Unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
      * 
      */
     private String subnetId;
 
     private VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment() {}
     /**
-     * @return The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+     * @return Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
      * 
      */
     public String endpointId() {
         return this.endpointId;
     }
+    /**
+     * @return Current status of the VPC endpoint association attachment.
+     * 
+     */
     public String status() {
         return this.status;
     }
+    /**
+     * @return Message providing additional information about the current status of the attachment.
+     * 
+     */
     public String statusMessage() {
         return this.statusMessage;
     }
     /**
-     * @return The unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
+     * @return Unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
      * 
      */
     public String subnetId() {

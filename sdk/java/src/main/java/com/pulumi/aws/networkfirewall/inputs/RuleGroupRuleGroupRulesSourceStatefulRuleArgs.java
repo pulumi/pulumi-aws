@@ -33,14 +33,14 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleArgs extends com.pul
     }
 
     /**
-     * A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+     * Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
      * 
      */
     @Import(name="header", required=true)
     private Output<RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs> header;
 
     /**
-     * @return A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+     * @return Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
      * 
      */
     public Output<RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs> header() {
@@ -48,14 +48,14 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleArgs extends com.pul
     }
 
     /**
-     * Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+     * Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
      * 
      */
     @Import(name="ruleOptions", required=true)
     private Output<List<RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs>> ruleOptions;
 
     /**
-     * @return Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+     * @return Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
      * 
      */
     public Output<List<RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs>> ruleOptions() {
@@ -110,7 +110,7 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleArgs extends com.pul
         }
 
         /**
-         * @param header A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+         * @param header Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleArgs extends com.pul
         }
 
         /**
-         * @param header A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+         * @param header Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleArgs extends com.pul
         }
 
         /**
-         * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+         * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleArgs extends com.pul
         }
 
         /**
-         * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+         * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRuleArgs extends com.pul
         }
 
         /**
-         * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+         * @param ruleOptions Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
          * 
          * @return builder
          * 

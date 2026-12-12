@@ -10,9 +10,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek {
+    /**
+     * @return Name of the month.
+     * 
+     */
     private String name;
 
     private GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek() {}
+    /**
+     * @return Name of the month.
+     * 
+     */
     public String name() {
         return this.name;
     }

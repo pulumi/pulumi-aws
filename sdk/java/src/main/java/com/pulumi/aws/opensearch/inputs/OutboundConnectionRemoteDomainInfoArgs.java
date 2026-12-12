@@ -15,14 +15,14 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
     public static final OutboundConnectionRemoteDomainInfoArgs Empty = new OutboundConnectionRemoteDomainInfoArgs();
 
     /**
-     * The name of the remote domain.
+     * Name of the remote domain.
      * 
      */
     @Import(name="domainName", required=true)
     private Output<String> domainName;
 
     /**
-     * @return The name of the remote domain.
+     * @return Name of the remote domain.
      * 
      */
     public Output<String> domainName() {
@@ -30,14 +30,14 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
     }
 
     /**
-     * The Account ID of the owner of the remote domain.
+     * Account ID of the owner of the remote domain.
      * 
      */
     @Import(name="ownerId", required=true)
     private Output<String> ownerId;
 
     /**
-     * @return The Account ID of the owner of the remote domain.
+     * @return Account ID of the owner of the remote domain.
      * 
      */
     public Output<String> ownerId() {
@@ -45,14 +45,14 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
     }
 
     /**
-     * The region of the remote domain.
+     * Region of the remote domain.
      * 
      */
     @Import(name="region", required=true)
     private Output<String> region;
 
     /**
-     * @return The region of the remote domain.
+     * @return Region of the remote domain.
      * 
      */
     public Output<String> region() {
@@ -86,7 +86,7 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param domainName The name of the remote domain.
+         * @param domainName Name of the remote domain.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param domainName The name of the remote domain.
+         * @param domainName Name of the remote domain.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param ownerId The Account ID of the owner of the remote domain.
+         * @param ownerId Account ID of the owner of the remote domain.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param ownerId The Account ID of the owner of the remote domain.
+         * @param ownerId Account ID of the owner of the remote domain.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param region The region of the remote domain.
+         * @param region Region of the remote domain.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class OutboundConnectionRemoteDomainInfoArgs extends com.pulumi.res
         }
 
         /**
-         * @param region The region of the remote domain.
+         * @param region Region of the remote domain.
          * 
          * @return builder
          * 

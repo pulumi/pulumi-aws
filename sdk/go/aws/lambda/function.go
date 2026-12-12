@@ -1109,7 +1109,7 @@ type Function struct {
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 	// Configuration block for Tenancy. See below.
 	TenancyConfig FunctionTenancyConfigPtrOutput `pulumi:"tenancyConfig"`
-	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
 	Timeout pulumi.IntPtrOutput `pulumi:"timeout"`
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig FunctionTracingConfigOutput `pulumi:"tracingConfig"`
@@ -1252,7 +1252,7 @@ type functionState struct {
 	TagsAll map[string]string `pulumi:"tagsAll"`
 	// Configuration block for Tenancy. See below.
 	TenancyConfig *FunctionTenancyConfig `pulumi:"tenancyConfig"`
-	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
 	Timeout *int `pulumi:"timeout"`
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig *FunctionTracingConfig `pulumi:"tracingConfig"`
@@ -1363,7 +1363,7 @@ type FunctionState struct {
 	TagsAll pulumi.StringMapInput
 	// Configuration block for Tenancy. See below.
 	TenancyConfig FunctionTenancyConfigPtrInput
-	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
 	Timeout pulumi.IntPtrInput
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig FunctionTracingConfigPtrInput
@@ -1464,7 +1464,7 @@ type functionArgs struct {
 	Tags map[string]string `pulumi:"tags"`
 	// Configuration block for Tenancy. See below.
 	TenancyConfig *FunctionTenancyConfig `pulumi:"tenancyConfig"`
-	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
 	Timeout *int `pulumi:"timeout"`
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig *FunctionTracingConfig `pulumi:"tracingConfig"`
@@ -1554,7 +1554,7 @@ type FunctionArgs struct {
 	Tags pulumi.StringMapInput
 	// Configuration block for Tenancy. See below.
 	TenancyConfig FunctionTenancyConfigPtrInput
-	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+	// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
 	Timeout pulumi.IntPtrInput
 	// Configuration block for X-Ray tracing. See below.
 	TracingConfig FunctionTracingConfigPtrInput
@@ -1893,7 +1893,7 @@ func (o FunctionOutput) TenancyConfig() FunctionTenancyConfigPtrOutput {
 	return o.ApplyT(func(v *Function) FunctionTenancyConfigPtrOutput { return v.TenancyConfig }).(FunctionTenancyConfigPtrOutput)
 }
 
-// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
 func (o FunctionOutput) Timeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Function) pulumi.IntPtrOutput { return v.Timeout }).(pulumi.IntPtrOutput)
 }

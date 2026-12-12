@@ -76,26 +76,21 @@ export class ContactsEmailContact extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Email address for the contact. Must be between 6 and 254 characters and match an email
-     * pattern.
+     * Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
      */
     declare public readonly emailAddress: pulumi.Output<string>;
     /**
-     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-     * characters, underscores, tildes, periods, and hyphens.
+     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
      *
      * The following arguments are optional:
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Map of tags to assign to the resource. If configured with a provider
-     * `defaultTags` configuration block
-     * present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Map of tags assigned to the resource, including those inherited from the provider
-     * `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -142,26 +137,21 @@ export interface ContactsEmailContactState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Email address for the contact. Must be between 6 and 254 characters and match an email
-     * pattern.
+     * Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
      */
     emailAddress?: pulumi.Input<string | undefined>;
     /**
-     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-     * characters, underscores, tildes, periods, and hyphens.
+     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
      *
      * The following arguments are optional:
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Map of tags to assign to the resource. If configured with a provider
-     * `defaultTags` configuration block
-     * present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Map of tags assigned to the resource, including those inherited from the provider
-     * `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -171,21 +161,17 @@ export interface ContactsEmailContactState {
  */
 export interface ContactsEmailContactArgs {
     /**
-     * Email address for the contact. Must be between 6 and 254 characters and match an email
-     * pattern.
+     * Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
      */
     emailAddress: pulumi.Input<string>;
     /**
-     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-     * characters, underscores, tildes, periods, and hyphens.
+     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
      *
      * The following arguments are optional:
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Map of tags to assign to the resource. If configured with a provider
-     * `defaultTags` configuration block
-     * present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

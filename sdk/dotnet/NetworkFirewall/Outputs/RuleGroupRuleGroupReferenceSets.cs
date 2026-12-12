@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class RuleGroupRuleGroupReferenceSets
     {
+        /// <summary>
+        /// Set of configuration blocks that define the IP Set Reference information. See `IpSetReferences` below for details.
+        /// </summary>
         public readonly ImmutableArray<Outputs.RuleGroupRuleGroupReferenceSetsIpSetReference> IpSetReferences;
 
         [OutputConstructor]

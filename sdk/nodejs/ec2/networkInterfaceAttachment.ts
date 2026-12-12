@@ -68,7 +68,7 @@ export class NetworkInterfaceAttachment extends pulumi.CustomResource {
     }
 
     /**
-     * The ENI Attachment ID.
+     * ENI Attachment ID.
      */
     declare public /*out*/ readonly attachmentId: pulumi.Output<string>;
     /**
@@ -92,7 +92,7 @@ export class NetworkInterfaceAttachment extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The status of the Network Interface Attachment.
+     * Status of the Network Interface Attachment.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -145,7 +145,7 @@ export class NetworkInterfaceAttachment extends pulumi.CustomResource {
  */
 export interface NetworkInterfaceAttachmentState {
     /**
-     * The ENI Attachment ID.
+     * ENI Attachment ID.
      */
     attachmentId?: pulumi.Input<string | undefined>;
     /**
@@ -169,7 +169,7 @@ export interface NetworkInterfaceAttachmentState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Network Interface Attachment.
+     * Status of the Network Interface Attachment.
      */
     status?: pulumi.Input<string | undefined>;
 }

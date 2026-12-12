@@ -159,6 +159,7 @@ import * as comprehend from "./comprehend";
 import * as computeoptimizer from "./computeoptimizer";
 import * as config from "./config";
 import * as connect from "./connect";
+import * as continuum from "./continuum";
 import * as controltower from "./controltower";
 import * as costexplorer from "./costexplorer";
 import * as costoptimizationhub from "./costoptimizationhub";
@@ -199,6 +200,7 @@ import * as elb from "./elb";
 import * as emr from "./emr";
 import * as emrcontainers from "./emrcontainers";
 import * as emrserverless from "./emrserverless";
+import * as eventbridgev2 from "./eventbridgev2";
 import * as evidently from "./evidently";
 import * as finspace from "./finspace";
 import * as fis from "./fis";
@@ -405,6 +407,7 @@ export {
     computeoptimizer,
     config,
     connect,
+    continuum,
     controltower,
     costexplorer,
     costoptimizationhub,
@@ -445,6 +448,7 @@ export {
     emr,
     emrcontainers,
     emrserverless,
+    eventbridgev2,
     evidently,
     finspace,
     fis,

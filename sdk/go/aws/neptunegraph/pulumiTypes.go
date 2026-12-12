@@ -189,7 +189,7 @@ func (o GraphTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
 }
 
 type GraphVectorSearchConfiguration struct {
-	// Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+	// Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
 	VectorSearchDimension *int `pulumi:"vectorSearchDimension"`
 }
 
@@ -205,7 +205,7 @@ type GraphVectorSearchConfigurationInput interface {
 }
 
 type GraphVectorSearchConfigurationArgs struct {
-	// Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+	// Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
 	VectorSearchDimension pulumi.IntPtrInput `pulumi:"vectorSearchDimension"`
 }
 
@@ -286,7 +286,7 @@ func (o GraphVectorSearchConfigurationOutput) ToGraphVectorSearchConfigurationPt
 	}).(GraphVectorSearchConfigurationPtrOutput)
 }
 
-// Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+// Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
 func (o GraphVectorSearchConfigurationOutput) VectorSearchDimension() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GraphVectorSearchConfiguration) *int { return v.VectorSearchDimension }).(pulumi.IntPtrOutput)
 }
@@ -315,7 +315,7 @@ func (o GraphVectorSearchConfigurationPtrOutput) Elem() GraphVectorSearchConfigu
 	}).(GraphVectorSearchConfigurationOutput)
 }
 
-// Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+// Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
 func (o GraphVectorSearchConfigurationPtrOutput) VectorSearchDimension() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GraphVectorSearchConfiguration) *int {
 		if v == nil {

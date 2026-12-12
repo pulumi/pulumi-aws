@@ -55,6 +55,10 @@ public final class GetLinkResult {
      * 
      */
     private String sinkArn;
+    /**
+     * @return Map of tags assigned to the resource.
+     * 
+     */
     private Map<String,String> tags;
 
     private GetLinkResult() {}
@@ -120,6 +124,10 @@ public final class GetLinkResult {
     public String sinkArn() {
         return this.sinkArn;
     }
+    /**
+     * @return Map of tags assigned to the resource.
+     * 
+     */
     public Map<String,String> tags() {
         return this.tags;
     }

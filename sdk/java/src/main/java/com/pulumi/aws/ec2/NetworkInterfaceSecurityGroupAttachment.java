@@ -151,14 +151,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/networkInterfaceSecurityGroupAttachment:NetworkInterfaceSecurityGroupAttachment")
 public class NetworkInterfaceSecurityGroupAttachment extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the network interface to attach to.
+     * ID of the network interface to attach to.
      * 
      */
     @Export(name="networkInterfaceId", refs={String.class}, tree="[0]")
     private Output<String> networkInterfaceId;
 
     /**
-     * @return The ID of the network interface to attach to.
+     * @return ID of the network interface to attach to.
      * 
      */
     public Output<String> networkInterfaceId() {
@@ -179,14 +179,14 @@ public class NetworkInterfaceSecurityGroupAttachment extends com.pulumi.resource
         return this.region;
     }
     /**
-     * The ID of the security group.
+     * ID of the security group.
      * 
      */
     @Export(name="securityGroupId", refs={String.class}, tree="[0]")
     private Output<String> securityGroupId;
 
     /**
-     * @return The ID of the security group.
+     * @return ID of the security group.
      * 
      */
     public Output<String> securityGroupId() {

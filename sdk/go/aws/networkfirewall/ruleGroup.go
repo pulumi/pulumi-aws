@@ -546,27 +546,27 @@ type RuleGroup struct {
 
 	// ARN that identifies the rule group.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+	// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
 	Capacity pulumi.IntOutput `pulumi:"capacity"`
-	// A friendly description of the rule group.
+	// Friendly description of the rule group.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
 	EncryptionConfiguration RuleGroupEncryptionConfigurationPtrOutput `pulumi:"encryptionConfiguration"`
-	// A friendly name of the rule group.
+	// Friendly name of the rule group.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+	// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
 	RuleGroup RuleGroupRuleGroupOutput `pulumi:"ruleGroup"`
-	// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+	// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
 	Rules pulumi.StringPtrOutput `pulumi:"rules"`
-	// A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 	// Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// A string token used when updating the rule group.
+	// String token used when updating the rule group.
 	UpdateToken pulumi.StringOutput `pulumi:"updateToken"`
 }
 
@@ -608,54 +608,54 @@ func GetRuleGroup(ctx *pulumi.Context,
 type ruleGroupState struct {
 	// ARN that identifies the rule group.
 	Arn *string `pulumi:"arn"`
-	// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+	// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
 	Capacity *int `pulumi:"capacity"`
-	// A friendly description of the rule group.
+	// Friendly description of the rule group.
 	Description *string `pulumi:"description"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
 	EncryptionConfiguration *RuleGroupEncryptionConfiguration `pulumi:"encryptionConfiguration"`
-	// A friendly name of the rule group.
+	// Friendly name of the rule group.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+	// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
 	RuleGroup *RuleGroupRuleGroup `pulumi:"ruleGroup"`
-	// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+	// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
 	Rules *string `pulumi:"rules"`
-	// A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 	// Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
 	Type *string `pulumi:"type"`
-	// A string token used when updating the rule group.
+	// String token used when updating the rule group.
 	UpdateToken *string `pulumi:"updateToken"`
 }
 
 type RuleGroupState struct {
 	// ARN that identifies the rule group.
 	Arn pulumi.StringPtrInput
-	// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+	// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
 	Capacity pulumi.IntPtrInput
-	// A friendly description of the rule group.
+	// Friendly description of the rule group.
 	Description pulumi.StringPtrInput
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
 	EncryptionConfiguration RuleGroupEncryptionConfigurationPtrInput
-	// A friendly name of the rule group.
+	// Friendly name of the rule group.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+	// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
 	RuleGroup RuleGroupRuleGroupPtrInput
-	// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+	// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
 	Rules pulumi.StringPtrInput
-	// A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 	// Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
 	Type pulumi.StringPtrInput
-	// A string token used when updating the rule group.
+	// String token used when updating the rule group.
 	UpdateToken pulumi.StringPtrInput
 }
 
@@ -670,21 +670,21 @@ func RuleGroupExists(ctx *pulumi.Context,
 }
 
 type ruleGroupArgs struct {
-	// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+	// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
 	Capacity int `pulumi:"capacity"`
-	// A friendly description of the rule group.
+	// Friendly description of the rule group.
 	Description *string `pulumi:"description"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
 	EncryptionConfiguration *RuleGroupEncryptionConfiguration `pulumi:"encryptionConfiguration"`
-	// A friendly name of the rule group.
+	// Friendly name of the rule group.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+	// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
 	RuleGroup *RuleGroupRuleGroup `pulumi:"ruleGroup"`
-	// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+	// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
 	Rules *string `pulumi:"rules"`
-	// A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 	// Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
 	Type string `pulumi:"type"`
@@ -692,21 +692,21 @@ type ruleGroupArgs struct {
 
 // The set of arguments for constructing a RuleGroup resource.
 type RuleGroupArgs struct {
-	// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+	// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
 	Capacity pulumi.IntInput
-	// A friendly description of the rule group.
+	// Friendly description of the rule group.
 	Description pulumi.StringPtrInput
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
 	EncryptionConfiguration RuleGroupEncryptionConfigurationPtrInput
-	// A friendly name of the rule group.
+	// Friendly name of the rule group.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+	// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
 	RuleGroup RuleGroupRuleGroupPtrInput
-	// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+	// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
 	Rules pulumi.StringPtrInput
-	// A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 	// Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
 	Type pulumi.StringInput
@@ -804,22 +804,22 @@ func (o RuleGroupOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
 func (o RuleGroupOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.IntOutput { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// A friendly description of the rule group.
+// Friendly description of the rule group.
 func (o RuleGroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// KMS encryption configuration settings. See Encryption Configuration below for details.
+// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
 func (o RuleGroupOutput) EncryptionConfiguration() RuleGroupEncryptionConfigurationPtrOutput {
 	return o.ApplyT(func(v *RuleGroup) RuleGroupEncryptionConfigurationPtrOutput { return v.EncryptionConfiguration }).(RuleGroupEncryptionConfigurationPtrOutput)
 }
 
-// A friendly name of the rule group.
+// Friendly name of the rule group.
 func (o RuleGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -829,22 +829,22 @@ func (o RuleGroupOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
 func (o RuleGroupOutput) RuleGroup() RuleGroupRuleGroupOutput {
 	return o.ApplyT(func(v *RuleGroup) RuleGroupRuleGroupOutput { return v.RuleGroup }).(RuleGroupRuleGroupOutput)
 }
 
-// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
 func (o RuleGroupOutput) Rules() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringPtrOutput { return v.Rules }).(pulumi.StringPtrOutput)
 }
 
-// A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o RuleGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o RuleGroupOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
@@ -854,7 +854,7 @@ func (o RuleGroupOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// A string token used when updating the rule group.
+// String token used when updating the rule group.
 func (o RuleGroupOutput) UpdateToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.StringOutput { return v.UpdateToken }).(pulumi.StringOutput)
 }

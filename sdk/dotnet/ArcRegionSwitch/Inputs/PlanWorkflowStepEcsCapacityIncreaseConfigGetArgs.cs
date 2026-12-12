@@ -48,6 +48,12 @@ namespace Pulumi.Aws.ArcRegionSwitch.Inputs
         [Input("ungraceful")]
         public Input<Inputs.PlanWorkflowStepEcsCapacityIncreaseConfigUngracefulGetArgs>? Ungraceful { get; set; }
 
+        /// <summary>
+        /// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `Enabled`, `Disabled`.
+        /// </summary>
+        [Input("waitElbTargetGroupHealthy")]
+        public Input<string>? WaitElbTargetGroupHealthy { get; set; }
+
         public PlanWorkflowStepEcsCapacityIncreaseConfigGetArgs()
         {
         }

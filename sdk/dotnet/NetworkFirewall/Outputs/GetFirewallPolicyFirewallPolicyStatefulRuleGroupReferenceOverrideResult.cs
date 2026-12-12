@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideResult
     {
+        /// <summary>
+        /// Action that changes the rule group from `DROP` to `ALERT`.
+        /// </summary>
         public readonly string Action;
 
         [OutputConstructor]

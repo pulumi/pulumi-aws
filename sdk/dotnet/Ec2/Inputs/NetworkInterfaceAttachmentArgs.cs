@@ -12,6 +12,9 @@ namespace Pulumi.Aws.Ec2.Inputs
 
     public sealed class NetworkInterfaceAttachmentArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// ID of the network interface attachment.
+        /// </summary>
         [Input("attachmentId")]
         public Input<string>? AttachmentId { get; set; }
 

@@ -14,19 +14,19 @@ namespace Pulumi.Aws.Observabilityadmin.Outputs
     public sealed class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration
     {
         /// <summary>
-        /// Configuration block for backup settings. See `BackupConfiguration` below.
+        /// Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration? BackupConfiguration;
         /// <summary>
-        /// Configuration block for a naming pattern for destination log groups created during centralization. See `LogGroupNameConfiguration` below.
+        /// Configuration block for a naming pattern for destination log groups created during centralization. See `LogGroupNameConfiguration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration? LogGroupNameConfiguration;
         /// <summary>
-        /// Configuration block for logs encryption settings. See `LogsEncryptionConfiguration` below.
+        /// Configuration block for logs encryption settings. See `LogsEncryptionConfiguration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration? LogsEncryptionConfiguration;
         /// <summary>
-        /// Configuration block for propagating source resource tags to centralized destination log groups. See `TagPropagationConfiguration` below.
+        /// Configuration block for propagating source resource tags to centralized destination log groups. See `TagPropagationConfiguration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration? TagPropagationConfiguration;
 

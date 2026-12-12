@@ -1240,7 +1240,7 @@ namespace Pulumi.Aws.Lambda
         public Output<Outputs.FunctionTenancyConfig?> TenancyConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+        /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
         /// </summary>
         [Output("timeout")]
         public Output<int?> Timeout { get; private set; } = null!;
@@ -1570,7 +1570,7 @@ namespace Pulumi.Aws.Lambda
         public Input<Inputs.FunctionTenancyConfigArgs>? TenancyConfig { get; set; }
 
         /// <summary>
-        /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+        /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
         /// </summary>
         [Input("timeout")]
         public Input<int>? Timeout { get; set; }
@@ -1922,7 +1922,7 @@ namespace Pulumi.Aws.Lambda
         public Input<Inputs.FunctionTenancyConfigGetArgs>? TenancyConfig { get; set; }
 
         /// <summary>
-        /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+        /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
         /// </summary>
         [Input("timeout")]
         public Input<int>? Timeout { get; set; }

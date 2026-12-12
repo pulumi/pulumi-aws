@@ -16,14 +16,14 @@ public final class RuleGroupRuleGroupRuleVariablesIpSetArgs extends com.pulumi.r
     public static final RuleGroupRuleGroupRuleVariablesIpSetArgs Empty = new RuleGroupRuleGroupRuleVariablesIpSetArgs();
 
     /**
-     * A configuration block that defines a set of IP addresses. See IP Set below for details.
+     * Configuration block that defines a set of IP addresses. See `ipSet` below for details.
      * 
      */
     @Import(name="ipSet", required=true)
     private Output<RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs> ipSet;
 
     /**
-     * @return A configuration block that defines a set of IP addresses. See IP Set below for details.
+     * @return Configuration block that defines a set of IP addresses. See `ipSet` below for details.
      * 
      */
     public Output<RuleGroupRuleGroupRuleVariablesIpSetIpSetArgs> ipSet() {
@@ -31,14 +31,14 @@ public final class RuleGroupRuleGroupRuleVariablesIpSetArgs extends com.pulumi.r
     }
 
     /**
-     * A unique alphanumeric string to identify the `ipSet`.
+     * Unique alphanumeric string to identify the `ipSet`.
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return A unique alphanumeric string to identify the `ipSet`.
+     * @return Unique alphanumeric string to identify the `ipSet`.
      * 
      */
     public Output<String> key() {
@@ -71,7 +71,7 @@ public final class RuleGroupRuleGroupRuleVariablesIpSetArgs extends com.pulumi.r
         }
 
         /**
-         * @param ipSet A configuration block that defines a set of IP addresses. See IP Set below for details.
+         * @param ipSet Configuration block that defines a set of IP addresses. See `ipSet` below for details.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class RuleGroupRuleGroupRuleVariablesIpSetArgs extends com.pulumi.r
         }
 
         /**
-         * @param ipSet A configuration block that defines a set of IP addresses. See IP Set below for details.
+         * @param ipSet Configuration block that defines a set of IP addresses. See `ipSet` below for details.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class RuleGroupRuleGroupRuleVariablesIpSetArgs extends com.pulumi.r
         }
 
         /**
-         * @param key A unique alphanumeric string to identify the `ipSet`.
+         * @param key Unique alphanumeric string to identify the `ipSet`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class RuleGroupRuleGroupRuleVariablesIpSetArgs extends com.pulumi.r
         }
 
         /**
-         * @param key A unique alphanumeric string to identify the `ipSet`.
+         * @param key Unique alphanumeric string to identify the `ipSet`.
          * 
          * @return builder
          * 

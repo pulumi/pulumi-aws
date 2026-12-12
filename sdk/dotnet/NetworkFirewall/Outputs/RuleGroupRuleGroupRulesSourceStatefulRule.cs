@@ -18,11 +18,11 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
         /// </summary>
         public readonly string Action;
         /// <summary>
-        /// A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+        /// Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `Header` below for details.
         /// </summary>
         public readonly Outputs.RuleGroupRuleGroupRulesSourceStatefulRuleHeader Header;
         /// <summary>
-        /// Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+        /// Set of configuration blocks containing additional settings for a stateful rule. See `RuleOption` below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption> RuleOptions;
 

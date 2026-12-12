@@ -18,14 +18,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     public static final NetworkAclIngressArgs Empty = new NetworkAclIngressArgs();
 
     /**
-     * The action to take.
+     * Action to take.
      * 
      */
     @Import(name="action", required=true)
     private Output<String> action;
 
     /**
-     * @return The action to take.
+     * @return Action to take.
      * 
      */
     public Output<String> action() {
@@ -33,16 +33,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The CIDR block to match. This must be a
-     * valid network mask.
+     * CIDR block to match. This must be a valid network mask.
      * 
      */
     @Import(name="cidrBlock")
     private @Nullable Output<String> cidrBlock;
 
     /**
-     * @return The CIDR block to match. This must be a
-     * valid network mask.
+     * @return CIDR block to match. This must be a valid network mask.
      * 
      */
     public Optional<Output<String>> cidrBlock() {
@@ -50,14 +48,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The from port to match.
+     * From port to match.
      * 
      */
     @Import(name="fromPort", required=true)
     private Output<Integer> fromPort;
 
     /**
-     * @return The from port to match.
+     * @return From port to match.
      * 
      */
     public Output<Integer> fromPort() {
@@ -65,18 +63,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ICMP type code to be used. Default 0.
-     * 
-     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * ICMP type code to be used. Default 0.
      * 
      */
     @Import(name="icmpCode")
     private @Nullable Output<Integer> icmpCode;
 
     /**
-     * @return The ICMP type code to be used. Default 0.
-     * 
-     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * @return ICMP type code to be used. Default 0.
      * 
      */
     public Optional<Output<Integer>> icmpCode() {
@@ -84,14 +78,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The ICMP type to be used. Default 0.
+     * ICMP type to be used. Default 0.
      * 
      */
     @Import(name="icmpType")
     private @Nullable Output<Integer> icmpType;
 
     /**
-     * @return The ICMP type to be used. Default 0.
+     * @return ICMP type to be used. Default 0.
      * 
      */
     public Optional<Output<Integer>> icmpType() {
@@ -99,14 +93,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The IPv6 CIDR block.
+     * IPv6 CIDR block.
      * 
      */
     @Import(name="ipv6CidrBlock")
     private @Nullable Output<String> ipv6CidrBlock;
 
     /**
-     * @return The IPv6 CIDR block.
+     * @return IPv6 CIDR block.
      * 
      */
     public Optional<Output<String>> ipv6CidrBlock() {
@@ -114,16 +108,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The protocol to match. If using the -1 &#39;all&#39;
-     * protocol, you must specify a from and to port of 0.
+     * Protocol to match. If using the -1 &#39;all&#39; protocol, you must specify a from and to port of 0.
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return The protocol to match. If using the -1 &#39;all&#39;
-     * protocol, you must specify a from and to port of 0.
+     * @return Protocol to match. If using the -1 &#39;all&#39; protocol, you must specify a from and to port of 0.
      * 
      */
     public Output<String> protocol() {
@@ -131,14 +123,14 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The rule number. Used for ordering.
+     * Rule number. Used for ordering.
      * 
      */
     @Import(name="ruleNo", required=true)
     private Output<Integer> ruleNo;
 
     /**
-     * @return The rule number. Used for ordering.
+     * @return Rule number. Used for ordering.
      * 
      */
     public Output<Integer> ruleNo() {
@@ -146,14 +138,18 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The to port to match.
+     * To port to match.
+     * 
+     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      * 
      */
     @Import(name="toPort", required=true)
     private Output<Integer> toPort;
 
     /**
-     * @return The to port to match.
+     * @return To port to match.
+     * 
+     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      * 
      */
     public Output<Integer> toPort() {
@@ -193,7 +189,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param action The action to take.
+         * @param action Action to take.
          * 
          * @return builder
          * 
@@ -204,7 +200,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param action The action to take.
+         * @param action Action to take.
          * 
          * @return builder
          * 
@@ -214,8 +210,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param cidrBlock The CIDR block to match. This must be a
-         * valid network mask.
+         * @param cidrBlock CIDR block to match. This must be a valid network mask.
          * 
          * @return builder
          * 
@@ -226,8 +221,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param cidrBlock The CIDR block to match. This must be a
-         * valid network mask.
+         * @param cidrBlock CIDR block to match. This must be a valid network mask.
          * 
          * @return builder
          * 
@@ -237,7 +231,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fromPort The from port to match.
+         * @param fromPort From port to match.
          * 
          * @return builder
          * 
@@ -248,7 +242,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fromPort The from port to match.
+         * @param fromPort From port to match.
          * 
          * @return builder
          * 
@@ -258,9 +252,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param icmpCode The ICMP type code to be used. Default 0.
-         * 
-         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+         * @param icmpCode ICMP type code to be used. Default 0.
          * 
          * @return builder
          * 
@@ -271,9 +263,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param icmpCode The ICMP type code to be used. Default 0.
-         * 
-         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+         * @param icmpCode ICMP type code to be used. Default 0.
          * 
          * @return builder
          * 
@@ -283,7 +273,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param icmpType The ICMP type to be used. Default 0.
+         * @param icmpType ICMP type to be used. Default 0.
          * 
          * @return builder
          * 
@@ -294,7 +284,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param icmpType The ICMP type to be used. Default 0.
+         * @param icmpType ICMP type to be used. Default 0.
          * 
          * @return builder
          * 
@@ -304,7 +294,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipv6CidrBlock The IPv6 CIDR block.
+         * @param ipv6CidrBlock IPv6 CIDR block.
          * 
          * @return builder
          * 
@@ -315,7 +305,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipv6CidrBlock The IPv6 CIDR block.
+         * @param ipv6CidrBlock IPv6 CIDR block.
          * 
          * @return builder
          * 
@@ -325,8 +315,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param protocol The protocol to match. If using the -1 &#39;all&#39;
-         * protocol, you must specify a from and to port of 0.
+         * @param protocol Protocol to match. If using the -1 &#39;all&#39; protocol, you must specify a from and to port of 0.
          * 
          * @return builder
          * 
@@ -337,8 +326,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param protocol The protocol to match. If using the -1 &#39;all&#39;
-         * protocol, you must specify a from and to port of 0.
+         * @param protocol Protocol to match. If using the -1 &#39;all&#39; protocol, you must specify a from and to port of 0.
          * 
          * @return builder
          * 
@@ -348,7 +336,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ruleNo The rule number. Used for ordering.
+         * @param ruleNo Rule number. Used for ordering.
          * 
          * @return builder
          * 
@@ -359,7 +347,7 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ruleNo The rule number. Used for ordering.
+         * @param ruleNo Rule number. Used for ordering.
          * 
          * @return builder
          * 
@@ -369,7 +357,9 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param toPort The to port to match.
+         * @param toPort To port to match.
+         * 
+         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
          * 
          * @return builder
          * 
@@ -380,7 +370,9 @@ public final class NetworkAclIngressArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param toPort The to port to match.
+         * @param toPort To port to match.
+         * 
+         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
          * 
          * @return builder
          * 

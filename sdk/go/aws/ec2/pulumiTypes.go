@@ -9205,7 +9205,7 @@ func (o InstanceCpuOptionsPtrOutput) ThreadsPerCore() pulumi.IntPtrOutput {
 }
 
 type InstanceCreditSpecification struct {
-	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 	CpuCredits *string `pulumi:"cpuCredits"`
 }
 
@@ -9221,7 +9221,7 @@ type InstanceCreditSpecificationInput interface {
 }
 
 type InstanceCreditSpecificationArgs struct {
-	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 	CpuCredits pulumi.StringPtrInput `pulumi:"cpuCredits"`
 }
 
@@ -9302,7 +9302,7 @@ func (o InstanceCreditSpecificationOutput) ToInstanceCreditSpecificationPtrOutpu
 	}).(InstanceCreditSpecificationPtrOutput)
 }
 
-// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 func (o InstanceCreditSpecificationOutput) CpuCredits() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceCreditSpecification) *string { return v.CpuCredits }).(pulumi.StringPtrOutput)
 }
@@ -9331,7 +9331,7 @@ func (o InstanceCreditSpecificationPtrOutput) Elem() InstanceCreditSpecification
 	}).(InstanceCreditSpecificationOutput)
 }
 
-// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 func (o InstanceCreditSpecificationPtrOutput) CpuCredits() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceCreditSpecification) *string {
 		if v == nil {
@@ -13539,7 +13539,7 @@ func (o LaunchTemplateCpuOptionsPtrOutput) ThreadsPerCore() pulumi.IntPtrOutput 
 type LaunchTemplateCreditSpecification struct {
 	// The credit option for CPU usage.
 	// Can be `standard` or `unlimited`.
-	// T3 instances are launched as `unlimited` by default.
+	// T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
 	// T2 instances are launched as `standard` by default.
 	CpuCredits *string `pulumi:"cpuCredits"`
 }
@@ -13558,7 +13558,7 @@ type LaunchTemplateCreditSpecificationInput interface {
 type LaunchTemplateCreditSpecificationArgs struct {
 	// The credit option for CPU usage.
 	// Can be `standard` or `unlimited`.
-	// T3 instances are launched as `unlimited` by default.
+	// T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
 	// T2 instances are launched as `standard` by default.
 	CpuCredits pulumi.StringPtrInput `pulumi:"cpuCredits"`
 }
@@ -13642,7 +13642,7 @@ func (o LaunchTemplateCreditSpecificationOutput) ToLaunchTemplateCreditSpecifica
 
 // The credit option for CPU usage.
 // Can be `standard` or `unlimited`.
-// T3 instances are launched as `unlimited` by default.
+// T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
 // T2 instances are launched as `standard` by default.
 func (o LaunchTemplateCreditSpecificationOutput) CpuCredits() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LaunchTemplateCreditSpecification) *string { return v.CpuCredits }).(pulumi.StringPtrOutput)
@@ -13674,7 +13674,7 @@ func (o LaunchTemplateCreditSpecificationPtrOutput) Elem() LaunchTemplateCreditS
 
 // The credit option for CPU usage.
 // Can be `standard` or `unlimited`.
-// T3 instances are launched as `unlimited` by default.
+// T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
 // T2 instances are launched as `standard` by default.
 func (o LaunchTemplateCreditSpecificationPtrOutput) CpuCredits() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LaunchTemplateCreditSpecification) *string {
@@ -19504,7 +19504,7 @@ func (o NatGatewayFilterArrayOutput) Index(i pulumi.IntInput) NatGatewayFilterOu
 }
 
 type NatGatewayRegionalNatGatewayAddress struct {
-	// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+	// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
 	AllocationId *string `pulumi:"allocationId"`
 	// Association ID of the Elastic IP address.
 	AssociationId *string `pulumi:"associationId"`
@@ -19532,7 +19532,7 @@ type NatGatewayRegionalNatGatewayAddressInput interface {
 }
 
 type NatGatewayRegionalNatGatewayAddressArgs struct {
-	// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+	// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
 	AllocationId pulumi.StringPtrInput `pulumi:"allocationId"`
 	// Association ID of the Elastic IP address.
 	AssociationId pulumi.StringPtrInput `pulumi:"associationId"`
@@ -19599,7 +19599,7 @@ func (o NatGatewayRegionalNatGatewayAddressOutput) ToNatGatewayRegionalNatGatewa
 	return o
 }
 
-// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
 func (o NatGatewayRegionalNatGatewayAddressOutput) AllocationId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NatGatewayRegionalNatGatewayAddress) *string { return v.AllocationId }).(pulumi.StringPtrOutput)
 }
@@ -19655,27 +19655,25 @@ func (o NatGatewayRegionalNatGatewayAddressArrayOutput) Index(i pulumi.IntInput)
 }
 
 type NetworkAclEgress struct {
-	// The action to take.
+	// Action to take.
 	Action string `pulumi:"action"`
-	// The CIDR block to match. This must be a
-	// valid network mask.
+	// CIDR block to match. This must be a valid network mask.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// The from port to match.
+	// From port to match.
 	FromPort int `pulumi:"fromPort"`
-	// The ICMP type code to be used. Default 0.
+	// ICMP type code to be used. Default 0.
+	IcmpCode *int `pulumi:"icmpCode"`
+	// ICMP type to be used. Default 0.
+	IcmpType *int `pulumi:"icmpType"`
+	// IPv6 CIDR block.
+	Ipv6CidrBlock *string `pulumi:"ipv6CidrBlock"`
+	// Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+	Protocol string `pulumi:"protocol"`
+	// Rule number. Used for ordering.
+	RuleNo int `pulumi:"ruleNo"`
+	// To port to match.
 	//
 	// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-	IcmpCode *int `pulumi:"icmpCode"`
-	// The ICMP type to be used. Default 0.
-	IcmpType *int `pulumi:"icmpType"`
-	// The IPv6 CIDR block.
-	Ipv6CidrBlock *string `pulumi:"ipv6CidrBlock"`
-	// The protocol to match. If using the -1 'all'
-	// protocol, you must specify a from and to port of 0.
-	Protocol string `pulumi:"protocol"`
-	// The rule number. Used for ordering.
-	RuleNo int `pulumi:"ruleNo"`
-	// The to port to match.
 	ToPort int `pulumi:"toPort"`
 }
 
@@ -19691,27 +19689,25 @@ type NetworkAclEgressInput interface {
 }
 
 type NetworkAclEgressArgs struct {
-	// The action to take.
+	// Action to take.
 	Action pulumi.StringInput `pulumi:"action"`
-	// The CIDR block to match. This must be a
-	// valid network mask.
+	// CIDR block to match. This must be a valid network mask.
 	CidrBlock pulumi.StringPtrInput `pulumi:"cidrBlock"`
-	// The from port to match.
+	// From port to match.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The ICMP type code to be used. Default 0.
+	// ICMP type code to be used. Default 0.
+	IcmpCode pulumi.IntPtrInput `pulumi:"icmpCode"`
+	// ICMP type to be used. Default 0.
+	IcmpType pulumi.IntPtrInput `pulumi:"icmpType"`
+	// IPv6 CIDR block.
+	Ipv6CidrBlock pulumi.StringPtrInput `pulumi:"ipv6CidrBlock"`
+	// Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// Rule number. Used for ordering.
+	RuleNo pulumi.IntInput `pulumi:"ruleNo"`
+	// To port to match.
 	//
 	// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-	IcmpCode pulumi.IntPtrInput `pulumi:"icmpCode"`
-	// The ICMP type to be used. Default 0.
-	IcmpType pulumi.IntPtrInput `pulumi:"icmpType"`
-	// The IPv6 CIDR block.
-	Ipv6CidrBlock pulumi.StringPtrInput `pulumi:"ipv6CidrBlock"`
-	// The protocol to match. If using the -1 'all'
-	// protocol, you must specify a from and to port of 0.
-	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The rule number. Used for ordering.
-	RuleNo pulumi.IntInput `pulumi:"ruleNo"`
-	// The to port to match.
 	ToPort pulumi.IntInput `pulumi:"toPort"`
 }
 
@@ -19766,51 +19762,49 @@ func (o NetworkAclEgressOutput) ToNetworkAclEgressOutputWithContext(ctx context.
 	return o
 }
 
-// The action to take.
+// Action to take.
 func (o NetworkAclEgressOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v NetworkAclEgress) string { return v.Action }).(pulumi.StringOutput)
 }
 
-// The CIDR block to match. This must be a
-// valid network mask.
+// CIDR block to match. This must be a valid network mask.
 func (o NetworkAclEgressOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclEgress) *string { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
 
-// The from port to match.
+// From port to match.
 func (o NetworkAclEgressOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v NetworkAclEgress) int { return v.FromPort }).(pulumi.IntOutput)
 }
 
-// The ICMP type code to be used. Default 0.
-//
-// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+// ICMP type code to be used. Default 0.
 func (o NetworkAclEgressOutput) IcmpCode() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NetworkAclEgress) *int { return v.IcmpCode }).(pulumi.IntPtrOutput)
 }
 
-// The ICMP type to be used. Default 0.
+// ICMP type to be used. Default 0.
 func (o NetworkAclEgressOutput) IcmpType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NetworkAclEgress) *int { return v.IcmpType }).(pulumi.IntPtrOutput)
 }
 
-// The IPv6 CIDR block.
+// IPv6 CIDR block.
 func (o NetworkAclEgressOutput) Ipv6CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclEgress) *string { return v.Ipv6CidrBlock }).(pulumi.StringPtrOutput)
 }
 
-// The protocol to match. If using the -1 'all'
-// protocol, you must specify a from and to port of 0.
+// Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
 func (o NetworkAclEgressOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v NetworkAclEgress) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The rule number. Used for ordering.
+// Rule number. Used for ordering.
 func (o NetworkAclEgressOutput) RuleNo() pulumi.IntOutput {
 	return o.ApplyT(func(v NetworkAclEgress) int { return v.RuleNo }).(pulumi.IntOutput)
 }
 
-// The to port to match.
+// To port to match.
+//
+// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
 func (o NetworkAclEgressOutput) ToPort() pulumi.IntOutput {
 	return o.ApplyT(func(v NetworkAclEgress) int { return v.ToPort }).(pulumi.IntOutput)
 }
@@ -19936,27 +19930,25 @@ func (o NetworkAclFilterArrayOutput) Index(i pulumi.IntInput) NetworkAclFilterOu
 }
 
 type NetworkAclIngress struct {
-	// The action to take.
+	// Action to take.
 	Action string `pulumi:"action"`
-	// The CIDR block to match. This must be a
-	// valid network mask.
+	// CIDR block to match. This must be a valid network mask.
 	CidrBlock *string `pulumi:"cidrBlock"`
-	// The from port to match.
+	// From port to match.
 	FromPort int `pulumi:"fromPort"`
-	// The ICMP type code to be used. Default 0.
+	// ICMP type code to be used. Default 0.
+	IcmpCode *int `pulumi:"icmpCode"`
+	// ICMP type to be used. Default 0.
+	IcmpType *int `pulumi:"icmpType"`
+	// IPv6 CIDR block.
+	Ipv6CidrBlock *string `pulumi:"ipv6CidrBlock"`
+	// Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+	Protocol string `pulumi:"protocol"`
+	// Rule number. Used for ordering.
+	RuleNo int `pulumi:"ruleNo"`
+	// To port to match.
 	//
 	// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-	IcmpCode *int `pulumi:"icmpCode"`
-	// The ICMP type to be used. Default 0.
-	IcmpType *int `pulumi:"icmpType"`
-	// The IPv6 CIDR block.
-	Ipv6CidrBlock *string `pulumi:"ipv6CidrBlock"`
-	// The protocol to match. If using the -1 'all'
-	// protocol, you must specify a from and to port of 0.
-	Protocol string `pulumi:"protocol"`
-	// The rule number. Used for ordering.
-	RuleNo int `pulumi:"ruleNo"`
-	// The to port to match.
 	ToPort int `pulumi:"toPort"`
 }
 
@@ -19972,27 +19964,25 @@ type NetworkAclIngressInput interface {
 }
 
 type NetworkAclIngressArgs struct {
-	// The action to take.
+	// Action to take.
 	Action pulumi.StringInput `pulumi:"action"`
-	// The CIDR block to match. This must be a
-	// valid network mask.
+	// CIDR block to match. This must be a valid network mask.
 	CidrBlock pulumi.StringPtrInput `pulumi:"cidrBlock"`
-	// The from port to match.
+	// From port to match.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The ICMP type code to be used. Default 0.
+	// ICMP type code to be used. Default 0.
+	IcmpCode pulumi.IntPtrInput `pulumi:"icmpCode"`
+	// ICMP type to be used. Default 0.
+	IcmpType pulumi.IntPtrInput `pulumi:"icmpType"`
+	// IPv6 CIDR block.
+	Ipv6CidrBlock pulumi.StringPtrInput `pulumi:"ipv6CidrBlock"`
+	// Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// Rule number. Used for ordering.
+	RuleNo pulumi.IntInput `pulumi:"ruleNo"`
+	// To port to match.
 	//
 	// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-	IcmpCode pulumi.IntPtrInput `pulumi:"icmpCode"`
-	// The ICMP type to be used. Default 0.
-	IcmpType pulumi.IntPtrInput `pulumi:"icmpType"`
-	// The IPv6 CIDR block.
-	Ipv6CidrBlock pulumi.StringPtrInput `pulumi:"ipv6CidrBlock"`
-	// The protocol to match. If using the -1 'all'
-	// protocol, you must specify a from and to port of 0.
-	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The rule number. Used for ordering.
-	RuleNo pulumi.IntInput `pulumi:"ruleNo"`
-	// The to port to match.
 	ToPort pulumi.IntInput `pulumi:"toPort"`
 }
 
@@ -20047,51 +20037,49 @@ func (o NetworkAclIngressOutput) ToNetworkAclIngressOutputWithContext(ctx contex
 	return o
 }
 
-// The action to take.
+// Action to take.
 func (o NetworkAclIngressOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v NetworkAclIngress) string { return v.Action }).(pulumi.StringOutput)
 }
 
-// The CIDR block to match. This must be a
-// valid network mask.
+// CIDR block to match. This must be a valid network mask.
 func (o NetworkAclIngressOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclIngress) *string { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
 
-// The from port to match.
+// From port to match.
 func (o NetworkAclIngressOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v NetworkAclIngress) int { return v.FromPort }).(pulumi.IntOutput)
 }
 
-// The ICMP type code to be used. Default 0.
-//
-// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+// ICMP type code to be used. Default 0.
 func (o NetworkAclIngressOutput) IcmpCode() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NetworkAclIngress) *int { return v.IcmpCode }).(pulumi.IntPtrOutput)
 }
 
-// The ICMP type to be used. Default 0.
+// ICMP type to be used. Default 0.
 func (o NetworkAclIngressOutput) IcmpType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NetworkAclIngress) *int { return v.IcmpType }).(pulumi.IntPtrOutput)
 }
 
-// The IPv6 CIDR block.
+// IPv6 CIDR block.
 func (o NetworkAclIngressOutput) Ipv6CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclIngress) *string { return v.Ipv6CidrBlock }).(pulumi.StringPtrOutput)
 }
 
-// The protocol to match. If using the -1 'all'
-// protocol, you must specify a from and to port of 0.
+// Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
 func (o NetworkAclIngressOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v NetworkAclIngress) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The rule number. Used for ordering.
+// Rule number. Used for ordering.
 func (o NetworkAclIngressOutput) RuleNo() pulumi.IntOutput {
 	return o.ApplyT(func(v NetworkAclIngress) int { return v.RuleNo }).(pulumi.IntOutput)
 }
 
-// The to port to match.
+// To port to match.
+//
+// > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
 func (o NetworkAclIngressOutput) ToPort() pulumi.IntOutput {
 	return o.ApplyT(func(v NetworkAclIngress) int { return v.ToPort }).(pulumi.IntOutput)
 }
@@ -33662,6 +33650,7 @@ func (o NetworkInsightsPathFilterAtSourceSourcePortRangePtrOutput) ToPort() pulu
 }
 
 type NetworkInterfaceAttachmentType struct {
+	// ID of the network interface attachment.
 	AttachmentId *string `pulumi:"attachmentId"`
 	// Integer to define the devices index.
 	DeviceIndex int `pulumi:"deviceIndex"`
@@ -33683,6 +33672,7 @@ type NetworkInterfaceAttachmentTypeInput interface {
 }
 
 type NetworkInterfaceAttachmentTypeArgs struct {
+	// ID of the network interface attachment.
 	AttachmentId pulumi.StringPtrInput `pulumi:"attachmentId"`
 	// Integer to define the devices index.
 	DeviceIndex pulumi.IntInput `pulumi:"deviceIndex"`
@@ -33743,6 +33733,7 @@ func (o NetworkInterfaceAttachmentTypeOutput) ToNetworkInterfaceAttachmentTypeOu
 	return o
 }
 
+// ID of the network interface attachment.
 func (o NetworkInterfaceAttachmentTypeOutput) AttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkInterfaceAttachmentType) *string { return v.AttachmentId }).(pulumi.StringPtrOutput)
 }
@@ -33958,9 +33949,9 @@ func (o NetworkInterfaceConnectionTrackingSpecificationPtrOutput) UdpTimeout() p
 }
 
 type NetworkInterfaceEnaSrdSpecification struct {
-	// Indicates whether ENA Express is enabled for the network interface.
+	// Whether ENA Express is enabled for the network interface.
 	EnaSrdEnabled *bool `pulumi:"enaSrdEnabled"`
-	// Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+	// Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
 	EnaSrdUdpSpecification *NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification `pulumi:"enaSrdUdpSpecification"`
 }
 
@@ -33976,9 +33967,9 @@ type NetworkInterfaceEnaSrdSpecificationInput interface {
 }
 
 type NetworkInterfaceEnaSrdSpecificationArgs struct {
-	// Indicates whether ENA Express is enabled for the network interface.
+	// Whether ENA Express is enabled for the network interface.
 	EnaSrdEnabled pulumi.BoolPtrInput `pulumi:"enaSrdEnabled"`
-	// Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+	// Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
 	EnaSrdUdpSpecification NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationPtrInput `pulumi:"enaSrdUdpSpecification"`
 }
 
@@ -34059,12 +34050,12 @@ func (o NetworkInterfaceEnaSrdSpecificationOutput) ToNetworkInterfaceEnaSrdSpeci
 	}).(NetworkInterfaceEnaSrdSpecificationPtrOutput)
 }
 
-// Indicates whether ENA Express is enabled for the network interface.
+// Whether ENA Express is enabled for the network interface.
 func (o NetworkInterfaceEnaSrdSpecificationOutput) EnaSrdEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v NetworkInterfaceEnaSrdSpecification) *bool { return v.EnaSrdEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+// Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
 func (o NetworkInterfaceEnaSrdSpecificationOutput) EnaSrdUdpSpecification() NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationPtrOutput {
 	return o.ApplyT(func(v NetworkInterfaceEnaSrdSpecification) *NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification {
 		return v.EnaSrdUdpSpecification
@@ -34095,7 +34086,7 @@ func (o NetworkInterfaceEnaSrdSpecificationPtrOutput) Elem() NetworkInterfaceEna
 	}).(NetworkInterfaceEnaSrdSpecificationOutput)
 }
 
-// Indicates whether ENA Express is enabled for the network interface.
+// Whether ENA Express is enabled for the network interface.
 func (o NetworkInterfaceEnaSrdSpecificationPtrOutput) EnaSrdEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NetworkInterfaceEnaSrdSpecification) *bool {
 		if v == nil {
@@ -34105,7 +34096,7 @@ func (o NetworkInterfaceEnaSrdSpecificationPtrOutput) EnaSrdEnabled() pulumi.Boo
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+// Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
 func (o NetworkInterfaceEnaSrdSpecificationPtrOutput) EnaSrdUdpSpecification() NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationPtrOutput {
 	return o.ApplyT(func(v *NetworkInterfaceEnaSrdSpecification) *NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification {
 		if v == nil {
@@ -34116,7 +34107,7 @@ func (o NetworkInterfaceEnaSrdSpecificationPtrOutput) EnaSrdUdpSpecification() N
 }
 
 type NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification struct {
-	// Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+	// Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
 	EnaSrdUdpEnabled *bool `pulumi:"enaSrdUdpEnabled"`
 }
 
@@ -34132,7 +34123,7 @@ type NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationInput interface {
 }
 
 type NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs struct {
-	// Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+	// Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
 	EnaSrdUdpEnabled pulumi.BoolPtrInput `pulumi:"enaSrdUdpEnabled"`
 }
 
@@ -34213,7 +34204,7 @@ func (o NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationOutput) ToNetwo
 	}).(NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationPtrOutput)
 }
 
-// Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+// Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
 func (o NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationOutput) EnaSrdUdpEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification) *bool { return v.EnaSrdUdpEnabled }).(pulumi.BoolPtrOutput)
 }
@@ -34242,7 +34233,7 @@ func (o NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationPtrOutput) Elem
 	}).(NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationOutput)
 }
 
-// Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+// Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
 func (o NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationPtrOutput) EnaSrdUdpEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification) *bool {
 		if v == nil {
@@ -40188,7 +40179,7 @@ func (o SpotInstanceRequestCpuOptionsPtrOutput) ThreadsPerCore() pulumi.IntPtrOu
 }
 
 type SpotInstanceRequestCreditSpecification struct {
-	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 	CpuCredits *string `pulumi:"cpuCredits"`
 }
 
@@ -40204,7 +40195,7 @@ type SpotInstanceRequestCreditSpecificationInput interface {
 }
 
 type SpotInstanceRequestCreditSpecificationArgs struct {
-	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+	// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 	CpuCredits pulumi.StringPtrInput `pulumi:"cpuCredits"`
 }
 
@@ -40285,7 +40276,7 @@ func (o SpotInstanceRequestCreditSpecificationOutput) ToSpotInstanceRequestCredi
 	}).(SpotInstanceRequestCreditSpecificationPtrOutput)
 }
 
-// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 func (o SpotInstanceRequestCreditSpecificationOutput) CpuCredits() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SpotInstanceRequestCreditSpecification) *string { return v.CpuCredits }).(pulumi.StringPtrOutput)
 }
@@ -40314,7 +40305,7 @@ func (o SpotInstanceRequestCreditSpecificationPtrOutput) Elem() SpotInstanceRequ
 	}).(SpotInstanceRequestCreditSpecificationOutput)
 }
 
-// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+// Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
 func (o SpotInstanceRequestCreditSpecificationPtrOutput) CpuCredits() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SpotInstanceRequestCreditSpecification) *string {
 		if v == nil {
@@ -57739,11 +57730,9 @@ func (o GetNatGatewayAvailabilityZoneAddressArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetNatGatewayFilter struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
 	Name string `pulumi:"name"`
-	// Set of values that are accepted for the given field.
-	// An Nat Gateway will be selected if any one of the given values matches.
+	// Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
 	Values []string `pulumi:"values"`
 }
 
@@ -57759,11 +57748,9 @@ type GetNatGatewayFilterInput interface {
 }
 
 type GetNatGatewayFilterArgs struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
 	Name pulumi.StringInput `pulumi:"name"`
-	// Set of values that are accepted for the given field.
-	// An Nat Gateway will be selected if any one of the given values matches.
+	// Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -57818,14 +57805,12 @@ func (o GetNatGatewayFilterOutput) ToGetNatGatewayFilterOutputWithContext(ctx co
 	return o
 }
 
-// Name of the field to filter by, as defined by
-// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
 func (o GetNatGatewayFilterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewayFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Set of values that are accepted for the given field.
-// An Nat Gateway will be selected if any one of the given values matches.
+// Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
 func (o GetNatGatewayFilterOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatGatewayFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -58002,11 +57987,9 @@ func (o GetNatGatewayRegionalNatGatewayAddressArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetNatGatewaysFilter struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
 	Name string `pulumi:"name"`
-	// Set of values that are accepted for the given field.
-	// A Nat Gateway will be selected if any one of the given values matches.
+	// Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
 	Values []string `pulumi:"values"`
 }
 
@@ -58022,11 +58005,9 @@ type GetNatGatewaysFilterInput interface {
 }
 
 type GetNatGatewaysFilterArgs struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
 	Name pulumi.StringInput `pulumi:"name"`
-	// Set of values that are accepted for the given field.
-	// A Nat Gateway will be selected if any one of the given values matches.
+	// Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -58081,14 +58062,12 @@ func (o GetNatGatewaysFilterOutput) ToGetNatGatewaysFilterOutputWithContext(ctx 
 	return o
 }
 
-// Name of the field to filter by, as defined by
-// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
 func (o GetNatGatewaysFilterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Set of values that are accepted for the given field.
-// A Nat Gateway will be selected if any one of the given values matches.
+// Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
 func (o GetNatGatewaysFilterOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatGatewaysFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -58114,11 +58093,9 @@ func (o GetNatGatewaysFilterArrayOutput) Index(i pulumi.IntInput) GetNatGateways
 }
 
 type GetNetworkAclsFilter struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
 	Name string `pulumi:"name"`
-	// Set of values that are accepted for the given field.
-	// A VPC will be selected if any one of the given values matches.
+	// Set of values that are accepted for the given field. A VPC will be selected if any one of the given values matches.
 	Values []string `pulumi:"values"`
 }
 
@@ -58134,11 +58111,9 @@ type GetNetworkAclsFilterInput interface {
 }
 
 type GetNetworkAclsFilterArgs struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
 	Name pulumi.StringInput `pulumi:"name"`
-	// Set of values that are accepted for the given field.
-	// A VPC will be selected if any one of the given values matches.
+	// Set of values that are accepted for the given field. A VPC will be selected if any one of the given values matches.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -58193,14 +58168,12 @@ func (o GetNetworkAclsFilterOutput) ToGetNetworkAclsFilterOutputWithContext(ctx 
 	return o
 }
 
-// Name of the field to filter by, as defined by
-// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
+// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
 func (o GetNetworkAclsFilterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Set of values that are accepted for the given field.
-// A VPC will be selected if any one of the given values matches.
+// Set of values that are accepted for the given field. A VPC will be selected if any one of the given values matches.
 func (o GetNetworkAclsFilterOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkAclsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -69195,7 +69168,9 @@ func (o GetNetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArrayOutput)
 }
 
 type GetNetworkInterfaceFilter struct {
-	Name   string   `pulumi:"name"`
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+	Name string `pulumi:"name"`
+	// Set of values that are accepted for the given field.
 	Values []string `pulumi:"values"`
 }
 
@@ -69211,7 +69186,9 @@ type GetNetworkInterfaceFilterInput interface {
 }
 
 type GetNetworkInterfaceFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+	Name pulumi.StringInput `pulumi:"name"`
+	// Set of values that are accepted for the given field.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -69266,10 +69243,12 @@ func (o GetNetworkInterfaceFilterOutput) ToGetNetworkInterfaceFilterOutputWithCo
 	return o
 }
 
+// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
 func (o GetNetworkInterfaceFilterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfaceFilter) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Set of values that are accepted for the given field.
 func (o GetNetworkInterfaceFilterOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfaceFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
 }
@@ -69295,8 +69274,7 @@ func (o GetNetworkInterfaceFilterArrayOutput) Index(i pulumi.IntInput) GetNetwor
 }
 
 type GetNetworkInterfacesFilter struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
 	Name string `pulumi:"name"`
 	// Set of values that are accepted for the given field.
 	Values []string `pulumi:"values"`
@@ -69314,8 +69292,7 @@ type GetNetworkInterfacesFilterInput interface {
 }
 
 type GetNetworkInterfacesFilterArgs struct {
-	// Name of the field to filter by, as defined by
-	// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+	// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
 	Name pulumi.StringInput `pulumi:"name"`
 	// Set of values that are accepted for the given field.
 	Values pulumi.StringArrayInput `pulumi:"values"`
@@ -69372,8 +69349,7 @@ func (o GetNetworkInterfacesFilterOutput) ToGetNetworkInterfacesFilterOutputWith
 	return o
 }
 
-// Name of the field to filter by, as defined by
-// [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+// Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
 func (o GetNetworkInterfacesFilterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesFilter) string { return v.Name }).(pulumi.StringOutput)
 }

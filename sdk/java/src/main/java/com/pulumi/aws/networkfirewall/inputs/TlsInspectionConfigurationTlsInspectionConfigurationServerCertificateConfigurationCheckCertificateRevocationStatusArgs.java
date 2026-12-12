@@ -15,16 +15,32 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
 
     public static final TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusArgs Empty = new TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusArgs();
 
+    /**
+     * How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+     * 
+     */
     @Import(name="revokedStatusAction")
     private @Nullable Output<String> revokedStatusAction;
 
+    /**
+     * @return How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+     * 
+     */
     public Optional<Output<String>> revokedStatusAction() {
         return Optional.ofNullable(this.revokedStatusAction);
     }
 
+    /**
+     * How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+     * 
+     */
     @Import(name="unknownStatusAction")
     private @Nullable Output<String> unknownStatusAction;
 
+    /**
+     * @return How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+     * 
+     */
     public Optional<Output<String>> unknownStatusAction() {
         return Optional.ofNullable(this.unknownStatusAction);
     }
@@ -54,20 +70,44 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
             $ = new TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param revokedStatusAction How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder revokedStatusAction(@Nullable Output<String> revokedStatusAction) {
             $.revokedStatusAction = revokedStatusAction;
             return this;
         }
 
+        /**
+         * @param revokedStatusAction How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder revokedStatusAction(String revokedStatusAction) {
             return revokedStatusAction(Output.of(revokedStatusAction));
         }
 
+        /**
+         * @param unknownStatusAction How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder unknownStatusAction(@Nullable Output<String> unknownStatusAction) {
             $.unknownStatusAction = unknownStatusAction;
             return this;
         }
 
+        /**
+         * @param unknownStatusAction How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+         * 
+         * @return builder
+         * 
+         */
         public Builder unknownStatusAction(String unknownStatusAction) {
             return unknownStatusAction(Output.of(unknownStatusAction));
         }

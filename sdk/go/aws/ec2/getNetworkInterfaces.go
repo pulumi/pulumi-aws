@@ -117,8 +117,7 @@ type GetNetworkInterfacesArgs struct {
 	Filters []GetNetworkInterfacesFilter `pulumi:"filters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Map of tags, each pair of which must exactly match
-	// a pair on the desired network interfaces.
+	// Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -144,8 +143,7 @@ type GetNetworkInterfacesOutputArgs struct {
 	Filters GetNetworkInterfacesFilterArrayInput `pulumi:"filters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// Map of tags, each pair of which must exactly match
-	// a pair on the desired network interfaces.
+	// Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 

@@ -29,7 +29,7 @@ public final class GetDomainClusterConfig {
      */
     private Integer dedicatedMasterCount;
     /**
-     * @return Indicates whether dedicated master nodes are enabled for the cluster.
+     * @return Whether dedicated master nodes are enabled for the cluster.
      * 
      */
     private Boolean dedicatedMasterEnabled;
@@ -79,7 +79,7 @@ public final class GetDomainClusterConfig {
      */
     private List<GetDomainClusterConfigZoneAwarenessConfig> zoneAwarenessConfigs;
     /**
-     * @return Indicates whether zone awareness is enabled.
+     * @return Whether zone awareness is enabled.
      * 
      */
     private Boolean zoneAwarenessEnabled;
@@ -100,7 +100,7 @@ public final class GetDomainClusterConfig {
         return this.dedicatedMasterCount;
     }
     /**
-     * @return Indicates whether dedicated master nodes are enabled for the cluster.
+     * @return Whether dedicated master nodes are enabled for the cluster.
      * 
      */
     public Boolean dedicatedMasterEnabled() {
@@ -170,7 +170,7 @@ public final class GetDomainClusterConfig {
         return this.zoneAwarenessConfigs;
     }
     /**
-     * @return Indicates whether zone awareness is enabled.
+     * @return Whether zone awareness is enabled.
      * 
      */
     public Boolean zoneAwarenessEnabled() {

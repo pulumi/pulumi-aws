@@ -25,7 +25,7 @@ public final class PlanWorkflow {
      */
     private @Nullable String workflowDescription;
     /**
-     * @return Action to perform. Valid values: `activate`, `deactivate`.
+     * @return Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
      * 
      */
     private String workflowTargetAction;
@@ -51,7 +51,7 @@ public final class PlanWorkflow {
         return Optional.ofNullable(this.workflowDescription);
     }
     /**
-     * @return Action to perform. Valid values: `activate`, `deactivate`.
+     * @return Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
      * 
      */
     public String workflowTargetAction() {

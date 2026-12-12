@@ -17,6 +17,10 @@ public final class ConnectPeerConfigurationBgpConfiguration {
      * 
      */
     private @Nullable String coreNetworkAddress;
+    /**
+     * @return Core network ASN.
+     * 
+     */
     private @Nullable Integer coreNetworkAsn;
     /**
      * @return Connect peer address.
@@ -26,7 +30,7 @@ public final class ConnectPeerConfigurationBgpConfiguration {
      */
     private @Nullable String peerAddress;
     /**
-     * @return Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+     * @return Peer ASN.
      * 
      */
     private @Nullable String peerAsn;
@@ -39,6 +43,10 @@ public final class ConnectPeerConfigurationBgpConfiguration {
     public Optional<String> coreNetworkAddress() {
         return Optional.ofNullable(this.coreNetworkAddress);
     }
+    /**
+     * @return Core network ASN.
+     * 
+     */
     public Optional<Integer> coreNetworkAsn() {
         return Optional.ofNullable(this.coreNetworkAsn);
     }
@@ -52,7 +60,7 @@ public final class ConnectPeerConfigurationBgpConfiguration {
         return Optional.ofNullable(this.peerAddress);
     }
     /**
-     * @return Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+     * @return Peer ASN.
      * 
      */
     public Optional<String> peerAsn() {

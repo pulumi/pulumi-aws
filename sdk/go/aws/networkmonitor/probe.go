@@ -64,29 +64,32 @@ import (
 type Probe struct {
 	pulumi.CustomResourceState
 
+	// Address family of the probe. Valid values are `IPV4` and `IPV6`.
 	AddressFamily pulumi.StringOutput `pulumi:"addressFamily"`
-	// The ARN of the attachment.
+	// ARN of the attachment.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The destination IP address. This must be either IPV4 or IPV6.
+	// Destination IP address. This must be either IPV4 or IPV6.
 	Destination pulumi.StringOutput `pulumi:"destination"`
-	// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+	// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
 	DestinationPort pulumi.IntPtrOutput `pulumi:"destinationPort"`
-	// The name of the monitor.
+	// Name of the monitor.
 	MonitorName pulumi.StringOutput `pulumi:"monitorName"`
-	// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
-	PacketSize pulumi.IntOutput    `pulumi:"packetSize"`
-	ProbeId    pulumi.StringOutput `pulumi:"probeId"`
-	// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+	// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+	PacketSize pulumi.IntOutput `pulumi:"packetSize"`
+	// ID of the probe.
+	ProbeId pulumi.StringOutput `pulumi:"probeId"`
+	// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The ARN of the subnet.
+	// ARN of the subnet.
 	SourceArn pulumi.StringOutput `pulumi:"sourceArn"`
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
-	VpcId   pulumi.StringOutput    `pulumi:"vpcId"`
+	// ID of the VPC associated with the probe's subnet.
+	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 }
 
 // NewProbe registers a new resource with the given unique name, arguments, and options.
@@ -131,55 +134,61 @@ func GetProbe(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Probe resources.
 type probeState struct {
+	// Address family of the probe. Valid values are `IPV4` and `IPV6`.
 	AddressFamily *string `pulumi:"addressFamily"`
-	// The ARN of the attachment.
+	// ARN of the attachment.
 	Arn *string `pulumi:"arn"`
-	// The destination IP address. This must be either IPV4 or IPV6.
+	// Destination IP address. This must be either IPV4 or IPV6.
 	Destination *string `pulumi:"destination"`
-	// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+	// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
 	DestinationPort *int `pulumi:"destinationPort"`
-	// The name of the monitor.
+	// Name of the monitor.
 	MonitorName *string `pulumi:"monitorName"`
-	// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
-	PacketSize *int    `pulumi:"packetSize"`
-	ProbeId    *string `pulumi:"probeId"`
-	// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+	// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+	PacketSize *int `pulumi:"packetSize"`
+	// ID of the probe.
+	ProbeId *string `pulumi:"probeId"`
+	// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
 	Protocol *string `pulumi:"protocol"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ARN of the subnet.
+	// ARN of the subnet.
 	SourceArn *string `pulumi:"sourceArn"`
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
-	VpcId   *string           `pulumi:"vpcId"`
+	// ID of the VPC associated with the probe's subnet.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 type ProbeState struct {
+	// Address family of the probe. Valid values are `IPV4` and `IPV6`.
 	AddressFamily pulumi.StringPtrInput
-	// The ARN of the attachment.
+	// ARN of the attachment.
 	Arn pulumi.StringPtrInput
-	// The destination IP address. This must be either IPV4 or IPV6.
+	// Destination IP address. This must be either IPV4 or IPV6.
 	Destination pulumi.StringPtrInput
-	// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+	// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
 	DestinationPort pulumi.IntPtrInput
-	// The name of the monitor.
+	// Name of the monitor.
 	MonitorName pulumi.StringPtrInput
-	// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+	// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
 	PacketSize pulumi.IntPtrInput
-	ProbeId    pulumi.StringPtrInput
-	// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+	// ID of the probe.
+	ProbeId pulumi.StringPtrInput
+	// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
 	Protocol pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ARN of the subnet.
+	// ARN of the subnet.
 	SourceArn pulumi.StringPtrInput
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
-	VpcId   pulumi.StringPtrInput
+	// ID of the VPC associated with the probe's subnet.
+	VpcId pulumi.StringPtrInput
 }
 
 func (ProbeState) ElementType() reflect.Type {
@@ -193,19 +202,19 @@ func ProbeExists(ctx *pulumi.Context,
 }
 
 type probeArgs struct {
-	// The destination IP address. This must be either IPV4 or IPV6.
+	// Destination IP address. This must be either IPV4 or IPV6.
 	Destination string `pulumi:"destination"`
-	// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+	// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
 	DestinationPort *int `pulumi:"destinationPort"`
-	// The name of the monitor.
+	// Name of the monitor.
 	MonitorName string `pulumi:"monitorName"`
-	// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+	// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
 	PacketSize *int `pulumi:"packetSize"`
-	// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+	// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
 	Protocol string `pulumi:"protocol"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ARN of the subnet.
+	// ARN of the subnet.
 	SourceArn string `pulumi:"sourceArn"`
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
@@ -213,19 +222,19 @@ type probeArgs struct {
 
 // The set of arguments for constructing a Probe resource.
 type ProbeArgs struct {
-	// The destination IP address. This must be either IPV4 or IPV6.
+	// Destination IP address. This must be either IPV4 or IPV6.
 	Destination pulumi.StringInput
-	// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+	// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
 	DestinationPort pulumi.IntPtrInput
-	// The name of the monitor.
+	// Name of the monitor.
 	MonitorName pulumi.StringInput
-	// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+	// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
 	PacketSize pulumi.IntPtrInput
-	// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+	// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
 	Protocol pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ARN of the subnet.
+	// ARN of the subnet.
 	SourceArn pulumi.StringInput
 	// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
@@ -318,40 +327,42 @@ func (o ProbeOutput) ToProbeOutputWithContext(ctx context.Context) ProbeOutput {
 	return o
 }
 
+// Address family of the probe. Valid values are `IPV4` and `IPV6`.
 func (o ProbeOutput) AddressFamily() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.AddressFamily }).(pulumi.StringOutput)
 }
 
-// The ARN of the attachment.
+// ARN of the attachment.
 func (o ProbeOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The destination IP address. This must be either IPV4 or IPV6.
+// Destination IP address. This must be either IPV4 or IPV6.
 func (o ProbeOutput) Destination() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.Destination }).(pulumi.StringOutput)
 }
 
-// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
 func (o ProbeOutput) DestinationPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Probe) pulumi.IntPtrOutput { return v.DestinationPort }).(pulumi.IntPtrOutput)
 }
 
-// The name of the monitor.
+// Name of the monitor.
 func (o ProbeOutput) MonitorName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.MonitorName }).(pulumi.StringOutput)
 }
 
-// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
 func (o ProbeOutput) PacketSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *Probe) pulumi.IntOutput { return v.PacketSize }).(pulumi.IntOutput)
 }
 
+// ID of the probe.
 func (o ProbeOutput) ProbeId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.ProbeId }).(pulumi.StringOutput)
 }
 
-// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
 func (o ProbeOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -361,7 +372,7 @@ func (o ProbeOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ARN of the subnet.
+// ARN of the subnet.
 func (o ProbeOutput) SourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.SourceArn }).(pulumi.StringOutput)
 }
@@ -371,11 +382,12 @@ func (o ProbeOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o ProbeOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
 
+// ID of the VPC associated with the probe's subnet.
 func (o ProbeOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

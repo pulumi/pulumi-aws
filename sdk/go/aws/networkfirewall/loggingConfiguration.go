@@ -142,7 +142,7 @@ type LoggingConfiguration struct {
 	EnableMonitoringDashboard pulumi.BoolOutput `pulumi:"enableMonitoringDashboard"`
 	// ARN of the Network Firewall firewall.
 	FirewallArn pulumi.StringOutput `pulumi:"firewallArn"`
-	// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+	// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration LoggingConfigurationLoggingConfigurationOutput `pulumi:"loggingConfiguration"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -188,7 +188,7 @@ type loggingConfigurationState struct {
 	EnableMonitoringDashboard *bool `pulumi:"enableMonitoringDashboard"`
 	// ARN of the Network Firewall firewall.
 	FirewallArn *string `pulumi:"firewallArn"`
-	// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+	// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration *LoggingConfigurationLoggingConfiguration `pulumi:"loggingConfiguration"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -199,7 +199,7 @@ type LoggingConfigurationState struct {
 	EnableMonitoringDashboard pulumi.BoolPtrInput
 	// ARN of the Network Firewall firewall.
 	FirewallArn pulumi.StringPtrInput
-	// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+	// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration LoggingConfigurationLoggingConfigurationPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -220,7 +220,7 @@ type loggingConfigurationArgs struct {
 	EnableMonitoringDashboard *bool `pulumi:"enableMonitoringDashboard"`
 	// ARN of the Network Firewall firewall.
 	FirewallArn string `pulumi:"firewallArn"`
-	// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+	// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration LoggingConfigurationLoggingConfiguration `pulumi:"loggingConfiguration"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -232,7 +232,7 @@ type LoggingConfigurationArgs struct {
 	EnableMonitoringDashboard pulumi.BoolPtrInput
 	// ARN of the Network Firewall firewall.
 	FirewallArn pulumi.StringInput
-	// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+	// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration LoggingConfigurationLoggingConfigurationInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -335,7 +335,7 @@ func (o LoggingConfigurationOutput) FirewallArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoggingConfiguration) pulumi.StringOutput { return v.FirewallArn }).(pulumi.StringOutput)
 }
 
-// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
 func (o LoggingConfigurationOutput) LoggingConfiguration() LoggingConfigurationLoggingConfigurationOutput {
 	return o.ApplyT(func(v *LoggingConfiguration) LoggingConfigurationLoggingConfigurationOutput {
 		return v.LoggingConfiguration

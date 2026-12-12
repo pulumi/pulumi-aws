@@ -29,13 +29,13 @@ class ClusterEndpointArgs:
         """
         The set of arguments for constructing a ClusterEndpoint resource.
 
-        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: The identifier of the endpoint.
-        :param pulumi.Input[_builtins.str] cluster_identifier: The DB cluster identifier of the DB cluster associated with the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: Identifier of the endpoint.
+        :param pulumi.Input[_builtins.str] cluster_identifier: DB cluster identifier of the DB cluster associated with the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_members: List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] static_members: List of DB instance identifiers that are part of the custom endpoint group.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "cluster_endpoint_identifier", cluster_endpoint_identifier)
         pulumi.set(__self__, "cluster_identifier", cluster_identifier)
@@ -53,7 +53,7 @@ class ClusterEndpointArgs:
     @pulumi.getter(name="clusterEndpointIdentifier")
     def cluster_endpoint_identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the endpoint.
+        Identifier of the endpoint.
         """
         return pulumi.get(self, "cluster_endpoint_identifier")
 
@@ -65,7 +65,7 @@ class ClusterEndpointArgs:
     @pulumi.getter(name="clusterIdentifier")
     def cluster_identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The DB cluster identifier of the DB cluster associated with the endpoint.
+        DB cluster identifier of the DB cluster associated with the endpoint.
         """
         return pulumi.get(self, "cluster_identifier")
 
@@ -77,7 +77,7 @@ class ClusterEndpointArgs:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -125,7 +125,7 @@ class ClusterEndpointArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -151,15 +151,15 @@ class _ClusterEndpointState:
         Input properties used for looking up and filtering ClusterEndpoint resources.
 
         :param pulumi.Input[_builtins.str] arn: Neptune Cluster Endpoint ARN.
-        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: The identifier of the endpoint.
-        :param pulumi.Input[_builtins.str] cluster_identifier: The DB cluster identifier of the DB cluster associated with the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint: The DNS address of the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: Identifier of the endpoint.
+        :param pulumi.Input[_builtins.str] cluster_identifier: DB cluster identifier of the DB cluster associated with the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint: DNS address of the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_members: List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] static_members: List of DB instance identifiers that are part of the custom endpoint group.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -198,7 +198,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="clusterEndpointIdentifier")
     def cluster_endpoint_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier of the endpoint.
+        Identifier of the endpoint.
         """
         return pulumi.get(self, "cluster_endpoint_identifier")
 
@@ -210,7 +210,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="clusterIdentifier")
     def cluster_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DB cluster identifier of the DB cluster associated with the endpoint.
+        DB cluster identifier of the DB cluster associated with the endpoint.
         """
         return pulumi.get(self, "cluster_identifier")
 
@@ -222,7 +222,7 @@ class _ClusterEndpointState:
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DNS address of the endpoint.
+        DNS address of the endpoint.
         """
         return pulumi.get(self, "endpoint")
 
@@ -234,7 +234,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -282,7 +282,7 @@ class _ClusterEndpointState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -294,7 +294,7 @@ class _ClusterEndpointState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -343,13 +343,13 @@ class ClusterEndpoint(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: The identifier of the endpoint.
-        :param pulumi.Input[_builtins.str] cluster_identifier: The DB cluster identifier of the DB cluster associated with the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: Identifier of the endpoint.
+        :param pulumi.Input[_builtins.str] cluster_identifier: DB cluster identifier of the DB cluster associated with the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_members: List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] static_members: List of DB instance identifiers that are part of the custom endpoint group.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
     @overload
@@ -456,15 +456,15 @@ class ClusterEndpoint(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: Neptune Cluster Endpoint ARN.
-        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: The identifier of the endpoint.
-        :param pulumi.Input[_builtins.str] cluster_identifier: The DB cluster identifier of the DB cluster associated with the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint: The DNS address of the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        :param pulumi.Input[_builtins.str] cluster_endpoint_identifier: Identifier of the endpoint.
+        :param pulumi.Input[_builtins.str] cluster_identifier: DB cluster identifier of the DB cluster associated with the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint: DNS address of the endpoint.
+        :param pulumi.Input[_builtins.str] endpoint_type: Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_members: List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] static_members: List of DB instance identifiers that are part of the custom endpoint group.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -520,7 +520,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="clusterEndpointIdentifier")
     def cluster_endpoint_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the endpoint.
+        Identifier of the endpoint.
         """
         return pulumi.get(self, "cluster_endpoint_identifier")
 
@@ -528,7 +528,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="clusterIdentifier")
     def cluster_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The DB cluster identifier of the DB cluster associated with the endpoint.
+        DB cluster identifier of the DB cluster associated with the endpoint.
         """
         return pulumi.get(self, "cluster_identifier")
 
@@ -536,7 +536,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        The DNS address of the endpoint.
+        DNS address of the endpoint.
         """
         return pulumi.get(self, "endpoint")
 
@@ -544,7 +544,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -576,7 +576,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the Neptune cluster. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -584,7 +584,7 @@ class ClusterEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

@@ -13,9 +13,21 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceResult
     {
+        /// <summary>
+        /// Whether deep threat inspection is enabled for active threat defense managed rule groups.
+        /// </summary>
         public readonly string DeepThreatInspection;
+        /// <summary>
+        /// Override values applied to the rule group. See `Override` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideResult> Overrides;
+        /// <summary>
+        /// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+        /// </summary>
         public readonly int Priority;
+        /// <summary>
+        /// ARN of the stateless rule group.
+        /// </summary>
         public readonly string ResourceArn;
 
         [OutputConstructor]

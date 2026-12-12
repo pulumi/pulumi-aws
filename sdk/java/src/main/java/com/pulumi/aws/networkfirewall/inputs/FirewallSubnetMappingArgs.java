@@ -17,14 +17,14 @@ public final class FirewallSubnetMappingArgs extends com.pulumi.resources.Resour
     public static final FirewallSubnetMappingArgs Empty = new FirewallSubnetMappingArgs();
 
     /**
-     * The subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
+     * Subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
      * 
      */
     @Import(name="ipAddressType")
     private @Nullable Output<String> ipAddressType;
 
     /**
-     * @return The subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
+     * @return Subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
      * 
      */
     public Optional<Output<String>> ipAddressType() {
@@ -32,14 +32,14 @@ public final class FirewallSubnetMappingArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The unique identifier for the subnet.
+     * Unique identifier for the subnet.
      * 
      */
     @Import(name="subnetId", required=true)
     private Output<String> subnetId;
 
     /**
-     * @return The unique identifier for the subnet.
+     * @return Unique identifier for the subnet.
      * 
      */
     public Output<String> subnetId() {
@@ -72,7 +72,7 @@ public final class FirewallSubnetMappingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param ipAddressType The subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
+         * @param ipAddressType Subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class FirewallSubnetMappingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param ipAddressType The subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
+         * @param ipAddressType Subnet&#39;s IP address type. Valid values: `&#34;DUALSTACK&#34;`, `&#34;IPV4&#34;`.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class FirewallSubnetMappingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param subnetId The unique identifier for the subnet.
+         * @param subnetId Unique identifier for the subnet.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class FirewallSubnetMappingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param subnetId The unique identifier for the subnet.
+         * @param subnetId Unique identifier for the subnet.
          * 
          * @return builder
          * 

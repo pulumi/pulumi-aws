@@ -86,11 +86,11 @@ export interface GetOrganizationResult {
      */
     readonly arn: string;
     /**
-     * A list of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+     * List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
      */
     readonly awsServiceAccessPrincipals: string[];
     /**
-     * A list of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+     * List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
      */
     readonly enabledPolicyTypes: string[];
     /**
@@ -106,7 +106,7 @@ export interface GetOrganizationResult {
      */
     readonly masterAccountArn: string;
     /**
-     * The email address that is associated with the AWS account that is designated as the master account for the organization.
+     * Email address that is associated with the AWS account that is designated as the master account for the organization.
      */
     readonly masterAccountEmail: string;
     /**

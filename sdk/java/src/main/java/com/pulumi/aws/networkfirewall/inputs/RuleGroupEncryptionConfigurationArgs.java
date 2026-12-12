@@ -17,14 +17,14 @@ public final class RuleGroupEncryptionConfigurationArgs extends com.pulumi.resou
     public static final RuleGroupEncryptionConfigurationArgs Empty = new RuleGroupEncryptionConfigurationArgs();
 
     /**
-     * The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
+     * ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
      * 
      */
     @Import(name="keyId")
     private @Nullable Output<String> keyId;
 
     /**
-     * @return The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
+     * @return ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
      * 
      */
     public Optional<Output<String>> keyId() {
@@ -32,14 +32,14 @@ public final class RuleGroupEncryptionConfigurationArgs extends com.pulumi.resou
     }
 
     /**
-     * The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+     * Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+     * @return Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
      * 
      */
     public Output<String> type() {
@@ -72,7 +72,7 @@ public final class RuleGroupEncryptionConfigurationArgs extends com.pulumi.resou
         }
 
         /**
-         * @param keyId The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
+         * @param keyId ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class RuleGroupEncryptionConfigurationArgs extends com.pulumi.resou
         }
 
         /**
-         * @param keyId The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
+         * @param keyId ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you&#39;re using a key that&#39;s managed by another account. If you&#39;re using a key managed by another account, then specify the key ARN.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class RuleGroupEncryptionConfigurationArgs extends com.pulumi.resou
         }
 
         /**
-         * @param type The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+         * @param type Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class RuleGroupEncryptionConfigurationArgs extends com.pulumi.resou
         }
 
         /**
-         * @param type The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+         * @param type Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
          * 
          * @return builder
          * 

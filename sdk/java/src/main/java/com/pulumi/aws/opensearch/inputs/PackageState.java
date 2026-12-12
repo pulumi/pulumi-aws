@@ -17,14 +17,14 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
     public static final PackageState Empty = new PackageState();
 
     /**
-     * The current version of the package.
+     * Current version of the package.
      * 
      */
     @Import(name="availablePackageVersion")
     private @Nullable Output<String> availablePackageVersion;
 
     /**
-     * @return The current version of the package.
+     * @return Current version of the package.
      * 
      */
     public Optional<Output<String>> availablePackageVersion() {
@@ -61,9 +61,17 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.packageDescription);
     }
 
+    /**
+     * ID of the package.
+     * 
+     */
     @Import(name="packageId")
     private @Nullable Output<String> packageId;
 
+    /**
+     * @return ID of the package.
+     * 
+     */
     public Optional<Output<String>> packageId() {
         return Optional.ofNullable(this.packageId);
     }
@@ -99,14 +107,14 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+     * Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
      * 
      */
     @Import(name="packageType")
     private @Nullable Output<String> packageType;
 
     /**
-     * @return The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+     * @return Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
      * 
      */
     public Optional<Output<String>> packageType() {
@@ -160,7 +168,7 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availablePackageVersion The current version of the package.
+         * @param availablePackageVersion Current version of the package.
          * 
          * @return builder
          * 
@@ -171,7 +179,7 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availablePackageVersion The current version of the package.
+         * @param availablePackageVersion Current version of the package.
          * 
          * @return builder
          * 
@@ -222,11 +230,23 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
             return packageDescription(Output.of(packageDescription));
         }
 
+        /**
+         * @param packageId ID of the package.
+         * 
+         * @return builder
+         * 
+         */
         public Builder packageId(@Nullable Output<String> packageId) {
             $.packageId = packageId;
             return this;
         }
 
+        /**
+         * @param packageId ID of the package.
+         * 
+         * @return builder
+         * 
+         */
         public Builder packageId(String packageId) {
             return packageId(Output.of(packageId));
         }
@@ -274,7 +294,7 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param packageType The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+         * @param packageType Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
          * 
          * @return builder
          * 
@@ -285,7 +305,7 @@ public final class PackageState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param packageType The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+         * @param packageType Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
          * 
          * @return builder
          * 

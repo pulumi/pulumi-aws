@@ -42,12 +42,12 @@ public final class GetServerlessCollectionGroupResult {
     private String name;
     private String region;
     /**
-     * @return Indicates whether standby replicas should be used for collections in this group.
+     * @return Whether standby replicas should be used for collections in this group.
      * 
      */
     private String standbyReplicas;
     /**
-     * @return A map of tags assigned to the collection group.
+     * @return Map of tags assigned to the collection group.
      * 
      */
     private Map<String,String> tags;
@@ -98,14 +98,14 @@ public final class GetServerlessCollectionGroupResult {
         return this.region;
     }
     /**
-     * @return Indicates whether standby replicas should be used for collections in this group.
+     * @return Whether standby replicas should be used for collections in this group.
      * 
      */
     public String standbyReplicas() {
         return this.standbyReplicas;
     }
     /**
-     * @return A map of tags assigned to the collection group.
+     * @return Map of tags assigned to the collection group.
      * 
      */
     public Map<String,String> tags() {

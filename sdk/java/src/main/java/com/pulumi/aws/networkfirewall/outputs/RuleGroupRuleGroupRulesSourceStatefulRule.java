@@ -19,12 +19,12 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRule {
      */
     private String action;
     /**
-     * @return A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+     * @return Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
      * 
      */
     private RuleGroupRuleGroupRulesSourceStatefulRuleHeader header;
     /**
-     * @return Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+     * @return Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
      * 
      */
     private List<RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption> ruleOptions;
@@ -38,14 +38,14 @@ public final class RuleGroupRuleGroupRulesSourceStatefulRule {
         return this.action;
     }
     /**
-     * @return A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+     * @return Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
      * 
      */
     public RuleGroupRuleGroupRulesSourceStatefulRuleHeader header() {
         return this.header;
     }
     /**
-     * @return Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+     * @return Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
      * 
      */
     public List<RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption> ruleOptions() {

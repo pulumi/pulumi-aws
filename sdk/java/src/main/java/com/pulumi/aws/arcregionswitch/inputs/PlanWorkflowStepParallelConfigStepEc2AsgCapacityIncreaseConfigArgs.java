@@ -95,6 +95,21 @@ public final class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfi
         return Optional.ofNullable(this.ungraceful);
     }
 
+    /**
+     * Whether the step waits for instances to be healthy in the Auto Scaling group&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    @Import(name="waitElbTargetGroupHealthy")
+    private @Nullable Output<String> waitElbTargetGroupHealthy;
+
+    /**
+     * @return Whether the step waits for instances to be healthy in the Auto Scaling group&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    public Optional<Output<String>> waitElbTargetGroupHealthy() {
+        return Optional.ofNullable(this.waitElbTargetGroupHealthy);
+    }
+
     private PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs() {}
 
     private PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs(PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs $) {
@@ -103,6 +118,7 @@ public final class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfi
         this.targetPercent = $.targetPercent;
         this.timeoutMinutes = $.timeoutMinutes;
         this.ungraceful = $.ungraceful;
+        this.waitElbTargetGroupHealthy = $.waitElbTargetGroupHealthy;
     }
 
     public static Builder builder() {
@@ -236,6 +252,27 @@ public final class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfi
          */
         public Builder ungraceful(PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngracefulArgs ungraceful) {
             return ungraceful(Output.of(ungraceful));
+        }
+
+        /**
+         * @param waitElbTargetGroupHealthy Whether the step waits for instances to be healthy in the Auto Scaling group&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitElbTargetGroupHealthy(@Nullable Output<String> waitElbTargetGroupHealthy) {
+            $.waitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
+            return this;
+        }
+
+        /**
+         * @param waitElbTargetGroupHealthy Whether the step waits for instances to be healthy in the Auto Scaling group&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitElbTargetGroupHealthy(String waitElbTargetGroupHealthy) {
+            return waitElbTargetGroupHealthy(Output.of(waitElbTargetGroupHealthy));
         }
 
         public PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs build() {

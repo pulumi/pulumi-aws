@@ -17,14 +17,14 @@ public final class DomainPolicyArgs extends com.pulumi.resources.ResourceArgs {
     public static final DomainPolicyArgs Empty = new DomainPolicyArgs();
 
     /**
-     * IAM policy document specifying the access policies for the domain
+     * IAM policy document specifying the access policies for the domain.
      * 
      */
     @Import(name="accessPolicies", required=true)
     private Output<String> accessPolicies;
 
     /**
-     * @return IAM policy document specifying the access policies for the domain
+     * @return IAM policy document specifying the access policies for the domain.
      * 
      */
     public Output<String> accessPolicies() {
@@ -88,7 +88,7 @@ public final class DomainPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessPolicies IAM policy document specifying the access policies for the domain
+         * @param accessPolicies IAM policy document specifying the access policies for the domain.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class DomainPolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessPolicies IAM policy document specifying the access policies for the domain
+         * @param accessPolicies IAM policy document specifying the access policies for the domain.
          * 
          * @return builder
          * 

@@ -45,19 +45,19 @@ namespace Pulumi.Aws.NetworkMonitor
     public partial class Monitor : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        /// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
         /// </summary>
         [Output("aggregationPeriod")]
         public Output<int> AggregationPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the monitor.
+        /// ARN of the monitor.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the monitor.
+        /// Name of the monitor.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -77,7 +77,7 @@ namespace Pulumi.Aws.NetworkMonitor
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -129,13 +129,13 @@ namespace Pulumi.Aws.NetworkMonitor
     public sealed class MonitorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        /// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
         /// </summary>
         [Input("aggregationPeriod")]
         public Input<int>? AggregationPeriod { get; set; }
 
         /// <summary>
-        /// The name of the monitor.
+        /// Name of the monitor.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -169,19 +169,19 @@ namespace Pulumi.Aws.NetworkMonitor
     public sealed class MonitorState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        /// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
         /// </summary>
         [Input("aggregationPeriod")]
         public Input<int>? AggregationPeriod { get; set; }
 
         /// <summary>
-        /// The ARN of the monitor.
+        /// ARN of the monitor.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The name of the monitor.
+        /// Name of the monitor.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -210,7 +210,7 @@ namespace Pulumi.Aws.NetworkMonitor
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

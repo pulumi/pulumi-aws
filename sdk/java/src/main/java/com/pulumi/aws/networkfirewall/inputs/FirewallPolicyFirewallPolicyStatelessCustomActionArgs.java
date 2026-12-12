@@ -16,14 +16,14 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionArgs extends
     public static final FirewallPolicyFirewallPolicyStatelessCustomActionArgs Empty = new FirewallPolicyFirewallPolicyStatelessCustomActionArgs();
 
     /**
-     * A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+     * Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
      * 
      */
     @Import(name="actionDefinition", required=true)
     private Output<FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs> actionDefinition;
 
     /**
-     * @return A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+     * @return Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
      * 
      */
     public Output<FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs> actionDefinition() {
@@ -31,14 +31,14 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionArgs extends
     }
 
     /**
-     * A friendly name of the custom action.
+     * Friendly name of the custom action.
      * 
      */
     @Import(name="actionName", required=true)
     private Output<String> actionName;
 
     /**
-     * @return A friendly name of the custom action.
+     * @return Friendly name of the custom action.
      * 
      */
     public Output<String> actionName() {
@@ -71,7 +71,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionArgs extends
         }
 
         /**
-         * @param actionDefinition A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+         * @param actionDefinition Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionArgs extends
         }
 
         /**
-         * @param actionDefinition A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+         * @param actionDefinition Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionArgs extends
         }
 
         /**
-         * @param actionName A friendly name of the custom action.
+         * @param actionName Friendly name of the custom action.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class FirewallPolicyFirewallPolicyStatelessCustomActionArgs extends
         }
 
         /**
-         * @param actionName A friendly name of the custom action.
+         * @param actionName Friendly name of the custom action.
          * 
          * @return builder
          * 

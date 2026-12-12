@@ -69,7 +69,7 @@ class OrganizationAccount(dict):
         :param _builtins.str id: Identifier of the root.
         :param _builtins.str joined_method: Method by which the account joined the organization.
         :param _builtins.str joined_timestamp: Date the account became a part of the organization.
-        :param _builtins.str name: Name of the policy type.
+        :param _builtins.str name: Name of the root.
         :param _builtins.str state: State of the account.
         :param _builtins.str status: Status of the policy type as it relates to the associated root.
         """
@@ -134,7 +134,7 @@ class OrganizationAccount(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -192,7 +192,7 @@ class OrganizationNonMasterAccount(dict):
         :param _builtins.str id: Identifier of the root.
         :param _builtins.str joined_method: Method by which the account joined the organization.
         :param _builtins.str joined_timestamp: Date the account became a part of the organization.
-        :param _builtins.str name: Name of the policy type.
+        :param _builtins.str name: Name of the root.
         :param _builtins.str state: State of the account.
         :param _builtins.str status: Status of the policy type as it relates to the associated root.
         """
@@ -257,7 +257,7 @@ class OrganizationNonMasterAccount(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -306,7 +306,7 @@ class OrganizationRoot(dict):
         """
         :param _builtins.str arn: ARN of the root.
         :param _builtins.str id: Identifier of the root.
-        :param _builtins.str name: Name of the policy type.
+        :param _builtins.str name: Name of the root.
         :param Sequence['OrganizationRootPolicyTypeArgs'] policy_types: List of policy types enabled for this root. All elements have these attributes:
         """
         if arn is not None:
@@ -338,7 +338,7 @@ class OrganizationRoot(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -358,6 +358,7 @@ class OrganizationRootPolicyType(dict):
                  type: Optional[_builtins.str] = None):
         """
         :param _builtins.str status: Status of the policy type as it relates to the associated root.
+        :param _builtins.str type: Type of the policy.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -375,6 +376,9 @@ class OrganizationRootPolicyType(dict):
     @_builtins.property
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
+        """
+        Type of the policy.
+        """
         return pulumi.get(self, "type")
 
 
@@ -389,7 +393,7 @@ class OrganizationalUnitAccount(dict):
         :param _builtins.str arn: ARN of the organizational unit
         :param _builtins.str email: Email of the account
         :param _builtins.str id: Identifier of the organization unit
-        :param _builtins.str name: The name for the organizational unit
+        :param _builtins.str name: Name for the organizational unit
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -428,7 +432,7 @@ class OrganizationalUnitAccount(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name for the organizational unit
+        Name for the organizational unit
         """
         return pulumi.get(self, "name")
 
@@ -445,14 +449,14 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
                  name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str arn: The ARN of the delegated administrator's account.
-        :param _builtins.str delegation_enabled_date: The date when the account was made a delegated administrator.
-        :param _builtins.str email: The email address that is associated with the delegated administrator's AWS account.
-        :param _builtins.str id: The unique identifier (ID) of the delegated administrator's account.
-        :param _builtins.str joined_method: The method by which the delegated administrator's account joined the organization.
-        :param _builtins.str joined_timestamp: The date when the delegated administrator's account became a part of the organization.
-        :param _builtins.str name: The friendly name of the delegated administrator's account.
-        :param _builtins.str status: The status of the delegated administrator's account in the organization.
+        :param _builtins.str arn: ARN of the delegated administrator's account.
+        :param _builtins.str delegation_enabled_date: Date when the account was made a delegated administrator.
+        :param _builtins.str email: Email address that is associated with the delegated administrator's AWS account.
+        :param _builtins.str id: Unique identifier (ID) of the delegated administrator's account.
+        :param _builtins.str joined_method: Method by which the delegated administrator's account joined the organization.
+        :param _builtins.str joined_timestamp: Date when the delegated administrator's account became a part of the organization.
+        :param _builtins.str name: Friendly name of the delegated administrator's account.
+        :param _builtins.str status: Status of the delegated administrator's account in the organization.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "delegation_enabled_date", delegation_enabled_date)
@@ -467,7 +471,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The ARN of the delegated administrator's account.
+        ARN of the delegated administrator's account.
         """
         return pulumi.get(self, "arn")
 
@@ -475,7 +479,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter(name="delegationEnabledDate")
     def delegation_enabled_date(self) -> _builtins.str:
         """
-        The date when the account was made a delegated administrator.
+        Date when the account was made a delegated administrator.
         """
         return pulumi.get(self, "delegation_enabled_date")
 
@@ -483,7 +487,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The email address that is associated with the delegated administrator's AWS account.
+        Email address that is associated with the delegated administrator's AWS account.
         """
         return pulumi.get(self, "email")
 
@@ -491,7 +495,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The unique identifier (ID) of the delegated administrator's account.
+        Unique identifier (ID) of the delegated administrator's account.
         """
         return pulumi.get(self, "id")
 
@@ -499,7 +503,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter(name="joinedMethod")
     def joined_method(self) -> _builtins.str:
         """
-        The method by which the delegated administrator's account joined the organization.
+        Method by which the delegated administrator's account joined the organization.
         """
         return pulumi.get(self, "joined_method")
 
@@ -507,7 +511,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter(name="joinedTimestamp")
     def joined_timestamp(self) -> _builtins.str:
         """
-        The date when the delegated administrator's account became a part of the organization.
+        Date when the delegated administrator's account became a part of the organization.
         """
         return pulumi.get(self, "joined_timestamp")
 
@@ -515,7 +519,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The friendly name of the delegated administrator's account.
+        Friendly name of the delegated administrator's account.
         """
         return pulumi.get(self, "name")
 
@@ -523,7 +527,7 @@ class GetDelegatedAdministratorsDelegatedAdministratorResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the delegated administrator's account in the organization.
+        Status of the delegated administrator's account in the organization.
         """
         return pulumi.get(self, "status")
 
@@ -534,8 +538,8 @@ class GetDelegatedServicesDelegatedServiceResult(dict):
                  delegation_enabled_date: _builtins.str,
                  service_principal: _builtins.str):
         """
-        :param _builtins.str delegation_enabled_date: The date that the account became a delegated administrator for this service.
-        :param _builtins.str service_principal: The name of an AWS service that can request an operation for the specified service.
+        :param _builtins.str delegation_enabled_date: Date that the account became a delegated administrator for this service.
+        :param _builtins.str service_principal: Name of an AWS service that can request an operation for the specified service.
         """
         pulumi.set(__self__, "delegation_enabled_date", delegation_enabled_date)
         pulumi.set(__self__, "service_principal", service_principal)
@@ -544,7 +548,7 @@ class GetDelegatedServicesDelegatedServiceResult(dict):
     @pulumi.getter(name="delegationEnabledDate")
     def delegation_enabled_date(self) -> _builtins.str:
         """
-        The date that the account became a delegated administrator for this service.
+        Date that the account became a delegated administrator for this service.
         """
         return pulumi.get(self, "delegation_enabled_date")
 
@@ -552,7 +556,7 @@ class GetDelegatedServicesDelegatedServiceResult(dict):
     @pulumi.getter(name="servicePrincipal")
     def service_principal(self) -> _builtins.str:
         """
-        The name of an AWS service that can request an operation for the specified service.
+        Name of an AWS service that can request an operation for the specified service.
         """
         return pulumi.get(self, "service_principal")
 
@@ -574,7 +578,7 @@ class GetOrganizationAccountResult(dict):
         :param _builtins.str id: Identifier of the root.
         :param _builtins.str joined_method: Method by which the account joined the organization.
         :param _builtins.str joined_timestamp: Date the account became a part of the organization.
-        :param _builtins.str name: Name of the policy type.
+        :param _builtins.str name: Name of the root.
         :param _builtins.str state: State of the account.
         :param _builtins.str status: Status of the policy type as it relates to the associated root.
         """
@@ -631,7 +635,7 @@ class GetOrganizationAccountResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -670,7 +674,7 @@ class GetOrganizationNonMasterAccountResult(dict):
         :param _builtins.str id: Identifier of the root.
         :param _builtins.str joined_method: Method by which the account joined the organization.
         :param _builtins.str joined_timestamp: Date the account became a part of the organization.
-        :param _builtins.str name: Name of the policy type.
+        :param _builtins.str name: Name of the root.
         :param _builtins.str state: State of the account.
         :param _builtins.str status: Status of the policy type as it relates to the associated root.
         """
@@ -727,7 +731,7 @@ class GetOrganizationNonMasterAccountResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -759,7 +763,7 @@ class GetOrganizationRootResult(dict):
         """
         :param _builtins.str arn: ARN of the root.
         :param _builtins.str id: Identifier of the root.
-        :param _builtins.str name: Name of the policy type.
+        :param _builtins.str name: Name of the root.
         :param Sequence['GetOrganizationRootPolicyTypeArgs'] policy_types: List of policy types enabled for this root. All elements have these attributes:
         """
         pulumi.set(__self__, "arn", arn)
@@ -787,7 +791,7 @@ class GetOrganizationRootResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the policy type.
+        Name of the root.
         """
         return pulumi.get(self, "name")
 
@@ -807,6 +811,7 @@ class GetOrganizationRootPolicyTypeResult(dict):
                  type: _builtins.str):
         """
         :param _builtins.str status: Status of the policy type as it relates to the associated root.
+        :param _builtins.str type: Type of the policy.
         """
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "type", type)
@@ -822,6 +827,9 @@ class GetOrganizationRootPolicyTypeResult(dict):
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        Type of the policy.
+        """
         return pulumi.get(self, "type")
 
 
@@ -837,12 +845,12 @@ class GetOrganizationalUnitChildAccountsAccountResult(dict):
                  state: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str arn: The ARN of the account.
-        :param _builtins.str email: The email address associated with the AWS account.
+        :param _builtins.str arn: ARN of the account.
+        :param _builtins.str email: Email address associated with the AWS account.
         :param _builtins.str id: Parent identifier of the organizational units.
         :param _builtins.str joined_method: Method by which the account joined the organization.
         :param _builtins.str joined_timestamp: Date the account became a part of the organization.
-        :param _builtins.str name: The friendly name of the account.
+        :param _builtins.str name: Friendly name of the account.
         :param _builtins.str state: State of the account in the organization.
         :param _builtins.str status: (**Deprecated** use `state` instead) Status of the account in the organization.
         """
@@ -859,7 +867,7 @@ class GetOrganizationalUnitChildAccountsAccountResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The ARN of the account.
+        ARN of the account.
         """
         return pulumi.get(self, "arn")
 
@@ -867,7 +875,7 @@ class GetOrganizationalUnitChildAccountsAccountResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The email address associated with the AWS account.
+        Email address associated with the AWS account.
         """
         return pulumi.get(self, "email")
 
@@ -899,7 +907,7 @@ class GetOrganizationalUnitChildAccountsAccountResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The friendly name of the account.
+        Friendly name of the account.
         """
         return pulumi.get(self, "name")
 
@@ -933,8 +941,8 @@ class GetOrganizationalUnitDescendantAccountsAccountResult(dict):
                  state: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str arn: The ARN of the account.
-        :param _builtins.str email: The email address associated with the AWS account.
+        :param _builtins.str arn: ARN of the account.
+        :param _builtins.str email: Email address associated with the AWS account.
         :param _builtins.str id: Parent identifier of the organizational units.
         :param _builtins.str joined_method: Method by which the account joined the organization.
         :param _builtins.str joined_timestamp: Date the account became a part of the organization.
@@ -955,7 +963,7 @@ class GetOrganizationalUnitDescendantAccountsAccountResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The ARN of the account.
+        ARN of the account.
         """
         return pulumi.get(self, "arn")
 
@@ -963,7 +971,7 @@ class GetOrganizationalUnitDescendantAccountsAccountResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The email address associated with the AWS account.
+        Email address associated with the AWS account.
         """
         return pulumi.get(self, "email")
 

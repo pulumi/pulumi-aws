@@ -28,7 +28,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private List<Inputs.GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs>? _conditions;
 
         /// <summary>
-        /// A block argument. Detailed Below.
+        /// Block argument. Detailed Below.
         /// </summary>
         public List<Inputs.GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs> Conditions
         {
@@ -37,13 +37,13 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         }
 
         /// <summary>
-        /// A user-defined description that further helps identify the rule.
+        /// User-defined description that further helps identify the rule.
         /// </summary>
         [Input("description")]
         public string? Description { get; set; }
 
         /// <summary>
-        /// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+        /// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
         /// </summary>
         [Input("ruleNumber", required: true)]
         public int RuleNumber { get; set; }

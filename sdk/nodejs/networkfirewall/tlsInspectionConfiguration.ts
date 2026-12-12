@@ -289,11 +289,11 @@ export class TlsInspectionConfiguration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Certificate Manager certificate block. See Certificate Authority below for details.
+     * Certificate Manager certificate block. See `certificateAuthority` Block below for details.
      */
     declare public /*out*/ readonly certificateAuthorities: pulumi.Output<outputs.networkfirewall.TlsInspectionConfigurationCertificateAuthority[]>;
     /**
-     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
      */
     declare public /*out*/ readonly certificates: pulumi.Output<outputs.networkfirewall.TlsInspectionConfigurationCertificate[]>;
     /**
@@ -316,6 +316,9 @@ export class TlsInspectionConfiguration extends pulumi.CustomResource {
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     declare public readonly region: pulumi.Output<string>;
+    /**
+     * Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     declare public readonly timeouts: pulumi.Output<outputs.networkfirewall.TlsInspectionConfigurationTimeouts | undefined>;
@@ -326,7 +329,7 @@ export class TlsInspectionConfiguration extends pulumi.CustomResource {
      */
     declare public readonly tlsInspectionConfiguration: pulumi.Output<outputs.networkfirewall.TlsInspectionConfigurationTlsInspectionConfiguration>;
     /**
-     * A unique identifier for the TLS inspection configuration.
+     * Unique identifier for the TLS inspection configuration.
      */
     declare public /*out*/ readonly tlsInspectionConfigurationId: pulumi.Output<string>;
     /**
@@ -395,11 +398,11 @@ export interface TlsInspectionConfigurationState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Certificate Manager certificate block. See Certificate Authority below for details.
+     * Certificate Manager certificate block. See `certificateAuthority` Block below for details.
      */
     certificateAuthorities?: pulumi.Input<pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationCertificateAuthority>[] | undefined>;
     /**
-     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
      */
     certificates?: pulumi.Input<pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationCertificate>[] | undefined>;
     /**
@@ -422,6 +425,9 @@ export interface TlsInspectionConfigurationState {
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     region?: pulumi.Input<string | undefined>;
+    /**
+     * Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationTimeouts | undefined>;
@@ -432,7 +438,7 @@ export interface TlsInspectionConfigurationState {
      */
     tlsInspectionConfiguration?: pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationTlsInspectionConfiguration | undefined>;
     /**
-     * A unique identifier for the TLS inspection configuration.
+     * Unique identifier for the TLS inspection configuration.
      */
     tlsInspectionConfigurationId?: pulumi.Input<string | undefined>;
     /**
@@ -461,6 +467,9 @@ export interface TlsInspectionConfigurationArgs {
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     region?: pulumi.Input<string | undefined>;
+    /**
+     * Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationTimeouts | undefined>;
     /**

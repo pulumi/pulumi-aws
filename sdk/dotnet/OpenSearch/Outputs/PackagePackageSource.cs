@@ -14,7 +14,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
     public sealed class PackagePackageSource
     {
         /// <summary>
-        /// The name of the Amazon S3 bucket containing the package.
+        /// Name of the Amazon S3 bucket containing the package.
         /// </summary>
         public readonly string S3BucketName;
         /// <summary>

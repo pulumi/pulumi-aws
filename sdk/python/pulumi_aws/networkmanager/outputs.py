@@ -145,11 +145,13 @@ class ConnectPeerConfiguration(dict):
                  peer_address: Optional[_builtins.str] = None,
                  protocol: Optional[_builtins.str] = None):
         """
+        :param Sequence['ConnectPeerConfigurationBgpConfigurationArgs'] bgp_configurations: BGP configurations of the Connect peer. See `bgp_configurations` Block for details.
         :param _builtins.str core_network_address: Connect peer core network address.
         :param Sequence[_builtins.str] inside_cidr_blocks: Inside IP addresses used for BGP peering. Required when the Connect attachment protocol is `GRE`. See `networkmanager.ConnectAttachment` for details.
         :param _builtins.str peer_address: Connect peer address.
                
                The following arguments are optional:
+        :param _builtins.str protocol: Tunnel protocol used for the Connect peer.
         """
         if bgp_configurations is not None:
             pulumi.set(__self__, "bgp_configurations", bgp_configurations)
@@ -165,6 +167,9 @@ class ConnectPeerConfiguration(dict):
     @_builtins.property
     @pulumi.getter(name="bgpConfigurations")
     def bgp_configurations(self) -> Optional[Sequence['outputs.ConnectPeerConfigurationBgpConfiguration']]:
+        """
+        BGP configurations of the Connect peer. See `bgp_configurations` Block for details.
+        """
         return pulumi.get(self, "bgp_configurations")
 
     @_builtins.property
@@ -196,6 +201,9 @@ class ConnectPeerConfiguration(dict):
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> Optional[_builtins.str]:
+        """
+        Tunnel protocol used for the Connect peer.
+        """
         return pulumi.get(self, "protocol")
 
 
@@ -231,10 +239,11 @@ class ConnectPeerConfigurationBgpConfiguration(dict):
                  peer_asn: Optional[_builtins.str] = None):
         """
         :param _builtins.str core_network_address: Connect peer core network address.
+        :param _builtins.int core_network_asn: Core network ASN.
         :param _builtins.str peer_address: Connect peer address.
                
                The following arguments are optional:
-        :param _builtins.str peer_asn: Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+        :param _builtins.str peer_asn: Peer ASN.
         """
         if core_network_address is not None:
             pulumi.set(__self__, "core_network_address", core_network_address)
@@ -256,6 +265,9 @@ class ConnectPeerConfigurationBgpConfiguration(dict):
     @_builtins.property
     @pulumi.getter(name="coreNetworkAsn")
     def core_network_asn(self) -> Optional[_builtins.int]:
+        """
+        Core network ASN.
+        """
         return pulumi.get(self, "core_network_asn")
 
     @_builtins.property
@@ -272,7 +284,7 @@ class ConnectPeerConfigurationBgpConfiguration(dict):
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> Optional[_builtins.str]:
         """
-        Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+        Peer ASN.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -755,7 +767,7 @@ class GetCoreNetworkNetworkFunctionGroupResult(dict):
         """
         :param Sequence[_builtins.str] edge_locations: AWS regions where the edges are located.
         :param _builtins.str name: Name of the core network segment.
-        :param Sequence['GetCoreNetworkNetworkFunctionGroupSegmentArgs'] segments: Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+        :param Sequence['GetCoreNetworkNetworkFunctionGroupSegmentArgs'] segments: Segments associated with the network function group. See `network_function_groups.segments` Block for details.
         """
         pulumi.set(__self__, "edge_locations", edge_locations)
         pulumi.set(__self__, "name", name)
@@ -781,7 +793,7 @@ class GetCoreNetworkNetworkFunctionGroupResult(dict):
     @pulumi.getter
     def segments(self) -> Sequence['outputs.GetCoreNetworkNetworkFunctionGroupSegmentResult']:
         """
-        Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+        Segments associated with the network function group. See `network_function_groups.segments` Block for details.
         """
         return pulumi.get(self, "segments")
 
@@ -825,10 +837,10 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyResult(dict):
                  description: Optional[_builtins.str] = None):
         """
         :param 'GetCoreNetworkPolicyDocumentAttachmentPolicyActionArgs' action: Action to take when a condition is true. Detailed Below.
-        :param Sequence['GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs'] conditions: A block argument. Detailed Below.
-        :param _builtins.int rule_number: An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+        :param Sequence['GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs'] conditions: Block argument. Detailed Below.
+        :param _builtins.int rule_number: Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
         :param _builtins.str condition_logic: Valid values include `and` or `or`. This is a mandatory parameter only if you have more than one condition. The `condition_logic` apply to all of the conditions for a rule, which also means nested conditions of `and` or `or` are not supported. Use `or` if you want to associate the attachment with the segment by either the segment name or attachment tag value, or by the chosen conditions. Use `and` if you want to associate the attachment with the segment by either the segment name or attachment tag value and by the chosen conditions. Detailed Below.
-        :param _builtins.str description: A user-defined description that further helps identify the rule.
+        :param _builtins.str description: User-defined description that further helps identify the rule.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "conditions", conditions)
@@ -850,7 +862,7 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyResult(dict):
     @pulumi.getter
     def conditions(self) -> Sequence['outputs.GetCoreNetworkPolicyDocumentAttachmentPolicyConditionResult']:
         """
-        A block argument. Detailed Below.
+        Block argument. Detailed Below.
         """
         return pulumi.get(self, "conditions")
 
@@ -858,7 +870,7 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyResult(dict):
     @pulumi.getter(name="ruleNumber")
     def rule_number(self) -> _builtins.int:
         """
-        An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+        Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
         """
         return pulumi.get(self, "rule_number")
 
@@ -874,7 +886,7 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyResult(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A user-defined description that further helps identify the rule.
+        User-defined description that further helps identify the rule.
         """
         return pulumi.get(self, "description")
 
@@ -888,10 +900,9 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyActionResult(dict):
                  segment: Optional[_builtins.str] = None,
                  tag_value_of_key: Optional[_builtins.str] = None):
         """
-        :param _builtins.str add_to_network_function_group: The name of the network function group to attach to the attachment policy.
-        :param _builtins.str association_method: Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
-        :param _builtins.bool require_acceptance: Determines if this mapping should override the segment value for `require_attachment_acceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `require_attachment_acceptance` set to `false`. If the segment already has the default `require_attachment_acceptance`, you can set this to inherit segment’s acceptance value.
-        :param _builtins.str segment: Name of the `segment` to share as defined in the `segments` section. This is used only when the `association_method` is `constant`.
+        :param _builtins.str add_to_network_function_group: Name of the network function group to attach to the attachment policy.
+        :param _builtins.str association_method: Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
+        :param _builtins.bool require_acceptance: Whether this mapping should override the segment value for `require_attachment_acceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `require_attachment_acceptance` set to `false`. If the segment already has the default `require_attachment_acceptance`, you can set this to inherit segment’s acceptance value.
         :param _builtins.str tag_value_of_key: Maps the attachment to the value of a known key. This is used with the `association_method` is `tag`. For example a `tag` of `stage = “test”`, will map to a segment named `test`. The value must exactly match the name of a segment. This allows you to have many segments, but use only a single rule without having to define multiple nearly identical conditions. This prevents creating many similar conditions that all use the same keys to map to segments.
         """
         if add_to_network_function_group is not None:
@@ -909,7 +920,7 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyActionResult(dict):
     @pulumi.getter(name="addToNetworkFunctionGroup")
     def add_to_network_function_group(self) -> Optional[_builtins.str]:
         """
-        The name of the network function group to attach to the attachment policy.
+        Name of the network function group to attach to the attachment policy.
         """
         return pulumi.get(self, "add_to_network_function_group")
 
@@ -917,7 +928,7 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyActionResult(dict):
     @pulumi.getter(name="associationMethod")
     def association_method(self) -> Optional[_builtins.str]:
         """
-        Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+        Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
         """
         return pulumi.get(self, "association_method")
 
@@ -925,16 +936,13 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyActionResult(dict):
     @pulumi.getter(name="requireAcceptance")
     def require_acceptance(self) -> Optional[_builtins.bool]:
         """
-        Determines if this mapping should override the segment value for `require_attachment_acceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `require_attachment_acceptance` set to `false`. If the segment already has the default `require_attachment_acceptance`, you can set this to inherit segment’s acceptance value.
+        Whether this mapping should override the segment value for `require_attachment_acceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `require_attachment_acceptance` set to `false`. If the segment already has the default `require_attachment_acceptance`, you can set this to inherit segment’s acceptance value.
         """
         return pulumi.get(self, "require_acceptance")
 
     @_builtins.property
     @pulumi.getter
     def segment(self) -> Optional[_builtins.str]:
-        """
-        Name of the `segment` to share as defined in the `segments` section. This is used only when the `association_method` is `constant`.
-        """
         return pulumi.get(self, "segment")
 
     @_builtins.property
@@ -954,10 +962,8 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyConditionResult(dict):
                  operator: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: Must be `routing-policy-label`.
         :param _builtins.str key: string value
         :param _builtins.str operator: Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
-        :param _builtins.str value: Routing policy label to match.
         """
         pulumi.set(__self__, "type", type)
         if key is not None:
@@ -970,9 +976,6 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyConditionResult(dict):
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
-        """
-        Must be `routing-policy-label`.
-        """
         return pulumi.get(self, "type")
 
     @_builtins.property
@@ -994,9 +997,6 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyConditionResult(dict):
     @_builtins.property
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
-        """
-        Routing policy label to match.
-        """
         return pulumi.get(self, "value")
 
 
@@ -1010,10 +1010,10 @@ class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleResult(dict):
                  edge_locations: Optional[Sequence[_builtins.str]] = None):
         """
         :param 'GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleActionArgs' action: Block defining the action to take when conditions match. Detailed below.
-        :param Sequence['GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs'] conditions: A block argument. Detailed below.
-        :param _builtins.int rule_number: An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
-        :param _builtins.str description: A user-defined description that further helps identify the rule.
-        :param Sequence[_builtins.str] edge_locations: A set of AWS Region codes where this rule applies.
+        :param Sequence['GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs'] conditions: Block argument. Detailed below.
+        :param _builtins.int rule_number: Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+        :param _builtins.str description: User-defined description that further helps identify the rule.
+        :param Sequence[_builtins.str] edge_locations: Set of AWS Region codes where this rule applies.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "conditions", conditions)
@@ -1035,7 +1035,7 @@ class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleResult(dict):
     @pulumi.getter
     def conditions(self) -> Sequence['outputs.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionResult']:
         """
-        A block argument. Detailed below.
+        Block argument. Detailed below.
         """
         return pulumi.get(self, "conditions")
 
@@ -1043,7 +1043,7 @@ class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleResult(dict):
     @pulumi.getter(name="ruleNumber")
     def rule_number(self) -> _builtins.int:
         """
-        An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+        Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
         """
         return pulumi.get(self, "rule_number")
 
@@ -1051,7 +1051,7 @@ class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleResult(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A user-defined description that further helps identify the rule.
+        User-defined description that further helps identify the rule.
         """
         return pulumi.get(self, "description")
 
@@ -1059,7 +1059,7 @@ class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleResult(dict):
     @pulumi.getter(name="edgeLocations")
     def edge_locations(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A set of AWS Region codes where this rule applies.
+        Set of AWS Region codes where this rule applies.
         """
         return pulumi.get(self, "edge_locations")
 
@@ -1087,27 +1087,17 @@ class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionResult(dic
     def __init__(__self__, *,
                  type: _builtins.str,
                  value: _builtins.str):
-        """
-        :param _builtins.str type: Must be `routing-policy-label`.
-        :param _builtins.str value: Routing policy label to match.
-        """
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
-        """
-        Must be `routing-policy-label`.
-        """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> _builtins.str:
-        """
-        Routing policy label to match.
-        """
         return pulumi.get(self, "value")
 
 
@@ -1122,11 +1112,11 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationResult(dict):
                  vpn_ecmp_support: Optional[_builtins.bool] = None):
         """
         :param Sequence[_builtins.str] asn_ranges: List of strings containing Autonomous System Numbers (ASNs) to assign to Core Network Edges. By default, the core network automatically assigns an ASN for each Core Network Edge but you can optionally define the ASN in the edge-locations for each Region. The ASN uses an array of integer ranges only from `64512` to `65534` and `4200000000` to `4294967294` expressed as a string like `"64512-65534"`. No other ASN ranges can be used.
-        :param Sequence['GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs'] edge_locations: A block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
-        :param _builtins.bool dns_support: Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
-        :param Sequence[_builtins.str] inside_cidr_blocks: The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
-        :param _builtins.bool security_group_referencing_support: — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
-        :param _builtins.bool vpn_ecmp_support: Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+        :param Sequence['GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs'] edge_locations: Block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
+        :param _builtins.bool dns_support: Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
+        :param Sequence[_builtins.str] inside_cidr_blocks: Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+        :param _builtins.bool security_group_referencing_support: Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+        :param _builtins.bool vpn_ecmp_support: Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
         """
         pulumi.set(__self__, "asn_ranges", asn_ranges)
         pulumi.set(__self__, "edge_locations", edge_locations)
@@ -1151,7 +1141,7 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationResult(dict):
     @pulumi.getter(name="edgeLocations")
     def edge_locations(self) -> Sequence['outputs.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationResult']:
         """
-        A block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
+        Block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
         """
         return pulumi.get(self, "edge_locations")
 
@@ -1159,7 +1149,7 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationResult(dict):
     @pulumi.getter(name="dnsSupport")
     def dns_support(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
+        Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
         """
         return pulumi.get(self, "dns_support")
 
@@ -1167,7 +1157,7 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationResult(dict):
     @pulumi.getter(name="insideCidrBlocks")
     def inside_cidr_blocks(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+        Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
         """
         return pulumi.get(self, "inside_cidr_blocks")
 
@@ -1175,7 +1165,7 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationResult(dict):
     @pulumi.getter(name="securityGroupReferencingSupport")
     def security_group_referencing_support(self) -> Optional[_builtins.bool]:
         """
-        — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+        Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
         """
         return pulumi.get(self, "security_group_referencing_support")
 
@@ -1183,7 +1173,7 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationResult(dict):
     @pulumi.getter(name="vpnEcmpSupport")
     def vpn_ecmp_support(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+        Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
         """
         return pulumi.get(self, "vpn_ecmp_support")
 
@@ -1195,8 +1185,9 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationResult(dic
                  asn: Optional[_builtins.str] = None,
                  inside_cidr_blocks: Optional[Sequence[_builtins.str]] = None):
         """
+        :param _builtins.str location: AWS Region code, such as `us-east-1`.
         :param _builtins.str asn: ASN of the Core Network Edge in an AWS Region. By default, the ASN will be a single integer automatically assigned from `asn_ranges`
-        :param Sequence[_builtins.str] inside_cidr_blocks: The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `inside_cidr_blocks`.
+        :param Sequence[_builtins.str] inside_cidr_blocks: Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `inside_cidr_blocks`.
         """
         pulumi.set(__self__, "location", location)
         if asn is not None:
@@ -1207,6 +1198,9 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationResult(dic
     @_builtins.property
     @pulumi.getter
     def location(self) -> _builtins.str:
+        """
+        AWS Region code, such as `us-east-1`.
+        """
         return pulumi.get(self, "location")
 
     @_builtins.property
@@ -1221,7 +1215,7 @@ class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationResult(dic
     @pulumi.getter(name="insideCidrBlocks")
     def inside_cidr_blocks(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `inside_cidr_blocks`.
+        Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `inside_cidr_blocks`.
         """
         return pulumi.get(self, "inside_cidr_blocks")
 
@@ -1233,8 +1227,8 @@ class GetCoreNetworkPolicyDocumentNetworkFunctionGroupResult(dict):
                  require_attachment_acceptance: _builtins.bool,
                  description: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: This identifies the network function group container.
-        :param _builtins.bool require_attachment_acceptance: This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+        :param _builtins.str name: Name of the network function group container.
+        :param _builtins.bool require_attachment_acceptance: Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
         :param _builtins.str description: Optional description of the network function group.
         """
         pulumi.set(__self__, "name", name)
@@ -1246,7 +1240,7 @@ class GetCoreNetworkPolicyDocumentNetworkFunctionGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        This identifies the network function group container.
+        Name of the network function group container.
         """
         return pulumi.get(self, "name")
 
@@ -1254,7 +1248,7 @@ class GetCoreNetworkPolicyDocumentNetworkFunctionGroupResult(dict):
     @pulumi.getter(name="requireAttachmentAcceptance")
     def require_attachment_acceptance(self) -> _builtins.bool:
         """
-        This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+        Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
         """
         return pulumi.get(self, "require_attachment_acceptance")
 
@@ -1336,7 +1330,7 @@ class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleResult(dict):
                  rule_definition: 'outputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionResult',
                  rule_number: _builtins.int):
         """
-        :param 'GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionArgs' rule_definition: Defines the match conditions and actions for the rule. Detailed below.
+        :param 'GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionArgs' rule_definition: Match conditions and actions for the rule. Detailed below.
         :param _builtins.int rule_number: Priority number for the rule within the routing policy. Must be between 1 and 9999. Lower numbers are evaluated first.
         """
         pulumi.set(__self__, "rule_definition", rule_definition)
@@ -1346,7 +1340,7 @@ class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleResult(dict):
     @pulumi.getter(name="ruleDefinition")
     def rule_definition(self) -> 'outputs.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionResult':
         """
-        Defines the match conditions and actions for the rule. Detailed below.
+        Match conditions and actions for the rule. Detailed below.
         """
         return pulumi.get(self, "rule_definition")
 
@@ -1406,10 +1400,6 @@ class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionAc
     def __init__(__self__, *,
                  type: _builtins.str,
                  value: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str type: Type of action to perform. Valid values: `drop`, `allow`, `summarize`, `prepend-asn-list`, `remove-asn-list`, `replace-asn-list`, `add-community`, `remove-community`, `set-med`, `set-local-preference`.
-        :param _builtins.str value: Value for the action, required for certain action types.
-        """
         pulumi.set(__self__, "type", type)
         if value is not None:
             pulumi.set(__self__, "value", value)
@@ -1417,17 +1407,11 @@ class GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionAc
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
-        """
-        Type of action to perform. Valid values: `drop`, `allow`, `summarize`, `prepend-asn-list`, `remove-asn-list`, `replace-asn-list`, `add-community`, `remove-community`, `set-med`, `set-local-preference`.
-        """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
-        """
-        Value for the action, required for certain action types.
-        """
         return pulumi.get(self, "value")
 
 
@@ -1473,11 +1457,11 @@ class GetCoreNetworkPolicyDocumentSegmentResult(dict):
         """
         :param _builtins.str name: Unique name for a segment. The name is a string used in other parts of the policy document, as well as in the console for metrics and other reference points. Valid characters are a–z, and 0–9.
         :param Sequence[_builtins.str] allow_filters: List of strings of segment names that explicitly allows only routes from the segments that are listed in the array. Use the `allow_filter` setting if a segment has a well-defined group of other segments that connectivity should be restricted to. It is applied after routes have been shared in `segment_actions`. If a segment is listed in `allow_filter`, attachments between the two segments will have routes if they are also shared in the segment-actions area. For example, you might have a segment named "video-producer" that should only ever share routes with a "video-distributor" segment, no matter how many other share statements are created.
-        :param Sequence[_builtins.str] deny_filters: An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segment_actions`. If a segment is listed in the `deny_filter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
-        :param _builtins.str description: A user-defined string describing the segment.
-        :param Sequence[_builtins.str] edge_locations: A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edge_locations` in the `core_network_configuration`.
-        :param _builtins.bool isolate_attachments: This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
-        :param _builtins.bool require_attachment_acceptance: This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `require_attachment_acceptance` is set to `false`.
+        :param Sequence[_builtins.str] deny_filters: Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segment_actions`. If a segment is listed in the `deny_filter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+        :param _builtins.str description: User-defined string describing the segment.
+        :param Sequence[_builtins.str] edge_locations: List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edge_locations` in the `core_network_configuration`.
+        :param _builtins.bool isolate_attachments: Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+        :param _builtins.bool require_attachment_acceptance: Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `require_attachment_acceptance` is set to `false`.
         """
         pulumi.set(__self__, "name", name)
         if allow_filters is not None:
@@ -1513,7 +1497,7 @@ class GetCoreNetworkPolicyDocumentSegmentResult(dict):
     @pulumi.getter(name="denyFilters")
     def deny_filters(self) -> Optional[Sequence[_builtins.str]]:
         """
-        An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segment_actions`. If a segment is listed in the `deny_filter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+        Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segment_actions`. If a segment is listed in the `deny_filter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
         """
         return pulumi.get(self, "deny_filters")
 
@@ -1521,7 +1505,7 @@ class GetCoreNetworkPolicyDocumentSegmentResult(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A user-defined string describing the segment.
+        User-defined string describing the segment.
         """
         return pulumi.get(self, "description")
 
@@ -1529,7 +1513,7 @@ class GetCoreNetworkPolicyDocumentSegmentResult(dict):
     @pulumi.getter(name="edgeLocations")
     def edge_locations(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edge_locations` in the `core_network_configuration`.
+        List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edge_locations` in the `core_network_configuration`.
         """
         return pulumi.get(self, "edge_locations")
 
@@ -1537,7 +1521,7 @@ class GetCoreNetworkPolicyDocumentSegmentResult(dict):
     @pulumi.getter(name="isolateAttachments")
     def isolate_attachments(self) -> Optional[_builtins.bool]:
         """
-        This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+        Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
         """
         return pulumi.get(self, "isolate_attachments")
 
@@ -1545,7 +1529,7 @@ class GetCoreNetworkPolicyDocumentSegmentResult(dict):
     @pulumi.getter(name="requireAttachmentAcceptance")
     def require_attachment_acceptance(self) -> Optional[_builtins.bool]:
         """
-        This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `require_attachment_acceptance` is set to `false`.
+        Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `require_attachment_acceptance` is set to `false`.
         """
         return pulumi.get(self, "require_attachment_acceptance")
 
@@ -1568,16 +1552,16 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
         """
         :param _builtins.str action: Action to take for the chosen segment. Valid values: `create-route`, `share`, `send-via`, `send-to`, and `associate-routing-policy` (available in policy version `2025.11` and later).
         :param _builtins.str segment: Name of the segment.
-        :param _builtins.str description: A user-defined string describing the segment action.
+        :param _builtins.str description: User-defined string describing the segment action.
         :param Sequence[_builtins.str] destination_cidr_blocks: List of strings containing CIDRs. You can define the IPv4 and IPv6 CIDR notation for each AWS Region. For example, `10.1.0.0/16` or `2001:db8::/56`. This is an array of CIDR notation strings.
-        :param Sequence[_builtins.str] destinations: A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+        :param Sequence[_builtins.str] destinations: List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
         :param 'GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationArgs' edge_location_association: Associates routing policies with specific edge location pairs. Available in policy version `2025.11` and later. Detailed below.
         :param _builtins.str mode: String. When `action` is `share`, a `mode` value of `attachment-route` places the attachment and return routes in each of the `share_with` segments. When `action` is `send-via`, indicates the mode used for packets. Valid values: `attachment-route`, `single-hop`, `dual-hop`.
-        :param Sequence[_builtins.str] routing_policy_names: A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
-        :param Sequence[_builtins.str] share_with_excepts: A set subtraction of segments to not share with.
-        :param Sequence[_builtins.str] share_withs: A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
-        :param 'GetCoreNetworkPolicyDocumentSegmentActionViaArgs' via: The network function groups and any edge overrides associated with the action.
-        :param 'GetCoreNetworkPolicyDocumentSegmentActionWhenSentToArgs' when_sent_to: The destination segments for the `send-via` or `send-to` `action`.
+        :param Sequence[_builtins.str] routing_policy_names: List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+        :param Sequence[_builtins.str] share_with_excepts: Set subtraction of segments to not share with.
+        :param Sequence[_builtins.str] share_withs: List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
+        :param 'GetCoreNetworkPolicyDocumentSegmentActionViaArgs' via: Network function groups and any edge overrides associated with the action. Detailed below.
+        :param 'GetCoreNetworkPolicyDocumentSegmentActionWhenSentToArgs' when_sent_to: Destination segments for the `send-via` or `send-to` `action`. Detailed below.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "segment", segment)
@@ -1622,7 +1606,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        A user-defined string describing the segment action.
+        User-defined string describing the segment action.
         """
         return pulumi.get(self, "description")
 
@@ -1638,7 +1622,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
     @pulumi.getter
     def destinations(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+        List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
         """
         return pulumi.get(self, "destinations")
 
@@ -1662,7 +1646,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
     @pulumi.getter(name="routingPolicyNames")
     def routing_policy_names(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+        List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
         """
         return pulumi.get(self, "routing_policy_names")
 
@@ -1670,7 +1654,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
     @pulumi.getter(name="shareWithExcepts")
     def share_with_excepts(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A set subtraction of segments to not share with.
+        Set subtraction of segments to not share with.
         """
         return pulumi.get(self, "share_with_excepts")
 
@@ -1678,7 +1662,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
     @pulumi.getter(name="shareWiths")
     def share_withs(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
+        List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
         """
         return pulumi.get(self, "share_withs")
 
@@ -1686,7 +1670,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
     @pulumi.getter
     def via(self) -> Optional['outputs.GetCoreNetworkPolicyDocumentSegmentActionViaResult']:
         """
-        The network function groups and any edge overrides associated with the action.
+        Network function groups and any edge overrides associated with the action. Detailed below.
         """
         return pulumi.get(self, "via")
 
@@ -1694,7 +1678,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionResult(dict):
     @pulumi.getter(name="whenSentTo")
     def when_sent_to(self) -> Optional['outputs.GetCoreNetworkPolicyDocumentSegmentActionWhenSentToResult']:
         """
-        The destination segments for the `send-via` or `send-to` `action`.
+        Destination segments for the `send-via` or `send-to` `action`. Detailed below.
         """
         return pulumi.get(self, "when_sent_to")
 
@@ -1706,9 +1690,9 @@ class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationResult(dic
                  peer_edge_location: _builtins.str,
                  routing_policy_names: Sequence[_builtins.str]):
         """
-        :param _builtins.str edge_location: The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
-        :param _builtins.str peer_edge_location: The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
-        :param Sequence[_builtins.str] routing_policy_names: A set of routing policy names to apply to this edge location pair.
+        :param _builtins.str edge_location: AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+        :param _builtins.str peer_edge_location: AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+        :param Sequence[_builtins.str] routing_policy_names: Set of routing policy names to apply to this edge location pair.
         """
         pulumi.set(__self__, "edge_location", edge_location)
         pulumi.set(__self__, "peer_edge_location", peer_edge_location)
@@ -1718,7 +1702,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationResult(dic
     @pulumi.getter(name="edgeLocation")
     def edge_location(self) -> _builtins.str:
         """
-        The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+        AWS Region code for the first edge location in the association (e.g., `us-east-1`).
         """
         return pulumi.get(self, "edge_location")
 
@@ -1726,7 +1710,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationResult(dic
     @pulumi.getter(name="peerEdgeLocation")
     def peer_edge_location(self) -> _builtins.str:
         """
-        The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+        AWS Region code for the second edge location in the association (e.g., `us-west-2`).
         """
         return pulumi.get(self, "peer_edge_location")
 
@@ -1734,7 +1718,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationResult(dic
     @pulumi.getter(name="routingPolicyNames")
     def routing_policy_names(self) -> Sequence[_builtins.str]:
         """
-        A set of routing policy names to apply to this edge location pair.
+        Set of routing policy names to apply to this edge location pair.
         """
         return pulumi.get(self, "routing_policy_names")
 
@@ -1745,8 +1729,8 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaResult(dict):
                  network_function_groups: Optional[Sequence[_builtins.str]] = None,
                  with_edge_overrides: Optional[Sequence['outputs.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult']] = None):
         """
-        :param Sequence[_builtins.str] network_function_groups: A list of strings. The network function group to use for the service insertion action.
-        :param Sequence['GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs'] with_edge_overrides: Any edge overrides and the preferred edge to use.
+        :param Sequence[_builtins.str] network_function_groups: List of strings. The network function group to use for the service insertion action.
+        :param Sequence['GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs'] with_edge_overrides: Any edge overrides and the preferred edge to use. Detailed below.
         """
         if network_function_groups is not None:
             pulumi.set(__self__, "network_function_groups", network_function_groups)
@@ -1757,7 +1741,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaResult(dict):
     @pulumi.getter(name="networkFunctionGroups")
     def network_function_groups(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of strings. The network function group to use for the service insertion action.
+        List of strings. The network function group to use for the service insertion action.
         """
         return pulumi.get(self, "network_function_groups")
 
@@ -1765,7 +1749,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaResult(dict):
     @pulumi.getter(name="withEdgeOverrides")
     def with_edge_overrides(self) -> Optional[Sequence['outputs.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult']]:
         """
-        Any edge overrides and the preferred edge to use.
+        Any edge overrides and the preferred edge to use. Detailed below.
         """
         return pulumi.get(self, "with_edge_overrides")
 
@@ -1777,9 +1761,9 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult(dict):
                  use_edge: Optional[_builtins.str] = None,
                  use_edge_location: Optional[_builtins.str] = None):
         """
-        :param Sequence[Sequence[_builtins.str]] edge_sets: A list of a list of strings. The list of edges associated with the network function group.
-        :param _builtins.str use_edge: The preferred edge to use.
-        :param _builtins.str use_edge_location: The preferred edge to use.
+        :param Sequence[Sequence[_builtins.str]] edge_sets: List of lists of strings. The list of edges associated with the network function group.
+        :param _builtins.str use_edge: Preferred edge to use.
+        :param _builtins.str use_edge_location: Preferred edge to use.
         """
         if edge_sets is not None:
             pulumi.set(__self__, "edge_sets", edge_sets)
@@ -1792,7 +1776,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult(dict):
     @pulumi.getter(name="edgeSets")
     def edge_sets(self) -> Optional[Sequence[Sequence[_builtins.str]]]:
         """
-        A list of a list of strings. The list of edges associated with the network function group.
+        List of lists of strings. The list of edges associated with the network function group.
         """
         return pulumi.get(self, "edge_sets")
 
@@ -1801,7 +1785,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult(dict):
     @_utilities.deprecated("""use_edge is deprecated. Use use_edge_location instead.""")
     def use_edge(self) -> Optional[_builtins.str]:
         """
-        The preferred edge to use.
+        Preferred edge to use.
         """
         return pulumi.get(self, "use_edge")
 
@@ -1809,7 +1793,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult(dict):
     @pulumi.getter(name="useEdgeLocation")
     def use_edge_location(self) -> Optional[_builtins.str]:
         """
-        The preferred edge to use.
+        Preferred edge to use.
         """
         return pulumi.get(self, "use_edge_location")
 
@@ -1819,7 +1803,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionWhenSentToResult(dict):
     def __init__(__self__, *,
                  segments: Optional[Sequence[_builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] segments: A list of strings. The list of segments that the `send-via` `action` uses.
+        :param Sequence[_builtins.str] segments: List of strings. The list of segments that the `send-via` `action` uses.
         """
         if segments is not None:
             pulumi.set(__self__, "segments", segments)
@@ -1828,7 +1812,7 @@ class GetCoreNetworkPolicyDocumentSegmentActionWhenSentToResult(dict):
     @pulumi.getter
     def segments(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A list of strings. The list of segments that the `send-via` `action` uses.
+        List of strings. The list of segments that the `send-via` `action` uses.
         """
         return pulumi.get(self, "segments")
 

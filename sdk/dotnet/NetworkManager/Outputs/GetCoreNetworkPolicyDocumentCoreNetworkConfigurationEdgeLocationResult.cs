@@ -18,9 +18,12 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string? Asn;
         /// <summary>
-        /// The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `InsideCidrBlocks`.
+        /// Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `InsideCidrBlocks`.
         /// </summary>
         public readonly ImmutableArray<string> InsideCidrBlocks;
+        /// <summary>
+        /// AWS Region code, such as `us-east-1`.
+        /// </summary>
         public readonly string Location;
 
         [OutputConstructor]

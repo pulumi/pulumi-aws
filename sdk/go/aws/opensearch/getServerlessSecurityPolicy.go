@@ -61,16 +61,16 @@ type LookupServerlessSecurityPolicyArgs struct {
 
 // A collection of values returned by getServerlessSecurityPolicy.
 type LookupServerlessSecurityPolicyResult struct {
-	// The date the security policy was created.
+	// Date the security policy was created.
 	CreatedDate string `pulumi:"createdDate"`
 	// Description of the security policy.
 	Description string `pulumi:"description"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The date the security policy was last modified.
+	// Date the security policy was last modified.
 	LastModifiedDate string `pulumi:"lastModifiedDate"`
 	Name             string `pulumi:"name"`
-	// The JSON policy document without any whitespaces.
+	// JSON policy document without any whitespaces.
 	Policy string `pulumi:"policy"`
 	// Version of the policy.
 	PolicyVersion string `pulumi:"policyVersion"`
@@ -112,7 +112,7 @@ func (o LookupServerlessSecurityPolicyResultOutput) ToLookupServerlessSecurityPo
 	return o
 }
 
-// The date the security policy was created.
+// Date the security policy was created.
 func (o LookupServerlessSecurityPolicyResultOutput) CreatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessSecurityPolicyResult) string { return v.CreatedDate }).(pulumi.StringOutput)
 }
@@ -127,7 +127,7 @@ func (o LookupServerlessSecurityPolicyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessSecurityPolicyResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The date the security policy was last modified.
+// Date the security policy was last modified.
 func (o LookupServerlessSecurityPolicyResultOutput) LastModifiedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessSecurityPolicyResult) string { return v.LastModifiedDate }).(pulumi.StringOutput)
 }
@@ -136,7 +136,7 @@ func (o LookupServerlessSecurityPolicyResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessSecurityPolicyResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The JSON policy document without any whitespaces.
+// JSON policy document without any whitespaces.
 func (o LookupServerlessSecurityPolicyResultOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessSecurityPolicyResult) string { return v.Policy }).(pulumi.StringOutput)
 }

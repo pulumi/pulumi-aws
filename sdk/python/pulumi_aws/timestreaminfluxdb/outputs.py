@@ -16,15 +16,123 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'DbBackupTimeouts',
+    'DbClusterDbBackupConfiguration',
     'DbClusterLogDeliveryConfiguration',
     'DbClusterLogDeliveryConfigurationS3Configuration',
     'DbClusterMaintenanceSchedule',
+    'DbClusterRestore',
     'DbClusterTimeouts',
+    'DbInstanceDbBackupConfiguration',
     'DbInstanceLogDeliveryConfiguration',
     'DbInstanceLogDeliveryConfigurationS3Configuration',
     'DbInstanceMaintenanceSchedule',
+    'DbInstanceRestore',
     'DbInstanceTimeouts',
+    'GetDbBackupsBackupResult',
 ]
+
+@pulumi.output_type
+class DbBackupTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+
+@pulumi.output_type
+class DbClusterDbBackupConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionDays":
+            suggest = "retention_days"
+        elif key == "customSchedule":
+            suggest = "custom_schedule"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbClusterDbBackupConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbClusterDbBackupConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbClusterDbBackupConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 retention_days: _builtins.int,
+                 type: _builtins.str,
+                 custom_schedule: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enabled: Whether this automated backup configuration is enabled.
+        :param _builtins.int retention_days: Number of days to retain automated backups. Valid values are `1` to `365`.
+        :param _builtins.str type: Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+        :param _builtins.str custom_schedule: Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "retention_days", retention_days)
+        pulumi.set(__self__, "type", type)
+        if custom_schedule is not None:
+            pulumi.set(__self__, "custom_schedule", custom_schedule)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether this automated backup configuration is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> _builtins.int:
+        """
+        Number of days to retain automated backups. Valid values are `1` to `365`.
+        """
+        return pulumi.get(self, "retention_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="customSchedule")
+    def custom_schedule(self) -> Optional[_builtins.str]:
+        """
+        Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+        """
+        return pulumi.get(self, "custom_schedule")
+
 
 @pulumi.output_type
 class DbClusterLogDeliveryConfiguration(dict):
@@ -87,8 +195,6 @@ class DbClusterLogDeliveryConfigurationS3Configuration(dict):
         """
         :param _builtins.str bucket_name: Name of the S3 bucket to deliver logs to.
         :param _builtins.bool enabled: Whether log delivery to the S3 bucket is enabled.
-               
-               **Note**: The following arguments do updates in-place: `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `db_instance_type`, `failover_mode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `db_parameter_group_identifier` is added to a cluster or modified, the cluster will be updated in-place but if `db_parameter_group_identifier` is removed from a cluster, the cluster will be destroyed and re-created.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
         pulumi.set(__self__, "enabled", enabled)
@@ -106,8 +212,6 @@ class DbClusterLogDeliveryConfigurationS3Configuration(dict):
     def enabled(self) -> _builtins.bool:
         """
         Whether log delivery to the S3 bucket is enabled.
-
-        **Note**: The following arguments do updates in-place: `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `db_instance_type`, `failover_mode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `db_parameter_group_identifier` is added to a cluster or modified, the cluster will be updated in-place but if `db_parameter_group_identifier` is removed from a cluster, the cluster will be destroyed and re-created.
         """
         return pulumi.get(self, "enabled")
 
@@ -159,6 +263,73 @@ class DbClusterMaintenanceSchedule(dict):
 
 
 @pulumi.output_type
+class DbClusterRestore(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceDbBackupId":
+            suggest = "source_db_backup_id"
+        elif key == "restoreMode":
+            suggest = "restore_mode"
+        elif key == "restoreToTime":
+            suggest = "restore_to_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbClusterRestore. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbClusterRestore.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbClusterRestore.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_db_backup_id: _builtins.str,
+                 restore_mode: Optional[_builtins.str] = None,
+                 restore_to_time: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str source_db_backup_id: Identifier of the backup to restore from. The backup must have been taken from a DB cluster.
+               
+               **Note**: The following arguments do updates in-place: `db_backup_configuration`, `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `db_instance_type`, `failover_mode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `db_parameter_group_identifier` is added to a cluster or modified, the cluster will be updated in-place but if `db_parameter_group_identifier` is removed from a cluster, the cluster will be destroyed and re-created.
+        :param _builtins.str restore_mode: Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+        :param _builtins.str restore_to_time: Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+        """
+        pulumi.set(__self__, "source_db_backup_id", source_db_backup_id)
+        if restore_mode is not None:
+            pulumi.set(__self__, "restore_mode", restore_mode)
+        if restore_to_time is not None:
+            pulumi.set(__self__, "restore_to_time", restore_to_time)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceDbBackupId")
+    def source_db_backup_id(self) -> _builtins.str:
+        """
+        Identifier of the backup to restore from. The backup must have been taken from a DB cluster.
+
+        **Note**: The following arguments do updates in-place: `db_backup_configuration`, `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `db_instance_type`, `failover_mode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `db_parameter_group_identifier` is added to a cluster or modified, the cluster will be updated in-place but if `db_parameter_group_identifier` is removed from a cluster, the cluster will be destroyed and re-created.
+        """
+        return pulumi.get(self, "source_db_backup_id")
+
+    @_builtins.property
+    @pulumi.getter(name="restoreMode")
+    def restore_mode(self) -> Optional[_builtins.str]:
+        """
+        Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+        """
+        return pulumi.get(self, "restore_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="restoreToTime")
+    def restore_to_time(self) -> Optional[_builtins.str]:
+        """
+        Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+        """
+        return pulumi.get(self, "restore_to_time")
+
+
+@pulumi.output_type
 class DbClusterTimeouts(dict):
     def __init__(__self__, *,
                  create: Optional[_builtins.str] = None,
@@ -199,6 +370,77 @@ class DbClusterTimeouts(dict):
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class DbInstanceDbBackupConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionDays":
+            suggest = "retention_days"
+        elif key == "customSchedule":
+            suggest = "custom_schedule"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbInstanceDbBackupConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbInstanceDbBackupConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbInstanceDbBackupConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 retention_days: _builtins.int,
+                 type: _builtins.str,
+                 custom_schedule: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool enabled: Whether this automated backup configuration is enabled.
+        :param _builtins.int retention_days: Number of days to retain automated backups. Valid values are `1` to `365`.
+        :param _builtins.str type: Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+        :param _builtins.str custom_schedule: Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "retention_days", retention_days)
+        pulumi.set(__self__, "type", type)
+        if custom_schedule is not None:
+            pulumi.set(__self__, "custom_schedule", custom_schedule)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether this automated backup configuration is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> _builtins.int:
+        """
+        Number of days to retain automated backups. Valid values are `1` to `365`.
+        """
+        return pulumi.get(self, "retention_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="customSchedule")
+    def custom_schedule(self) -> Optional[_builtins.str]:
+        """
+        Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+        """
+        return pulumi.get(self, "custom_schedule")
 
 
 @pulumi.output_type
@@ -262,8 +504,6 @@ class DbInstanceLogDeliveryConfigurationS3Configuration(dict):
         """
         :param _builtins.str bucket_name: Name of the S3 bucket to deliver logs to.
         :param _builtins.bool enabled: Whether log delivery to the S3 bucket is enabled.
-               
-               **Note**: The following arguments do updates in-place: `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `deployment_type`, `db_instance_type`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `db_parameter_group_identifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `db_parameter_group_identifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
         pulumi.set(__self__, "enabled", enabled)
@@ -281,8 +521,6 @@ class DbInstanceLogDeliveryConfigurationS3Configuration(dict):
     def enabled(self) -> _builtins.bool:
         """
         Whether log delivery to the S3 bucket is enabled.
-
-        **Note**: The following arguments do updates in-place: `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `deployment_type`, `db_instance_type`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `db_parameter_group_identifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `db_parameter_group_identifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
         """
         return pulumi.get(self, "enabled")
 
@@ -334,6 +572,73 @@ class DbInstanceMaintenanceSchedule(dict):
 
 
 @pulumi.output_type
+class DbInstanceRestore(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceDbBackupId":
+            suggest = "source_db_backup_id"
+        elif key == "restoreMode":
+            suggest = "restore_mode"
+        elif key == "restoreToTime":
+            suggest = "restore_to_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbInstanceRestore. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbInstanceRestore.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbInstanceRestore.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_db_backup_id: _builtins.str,
+                 restore_mode: Optional[_builtins.str] = None,
+                 restore_to_time: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str source_db_backup_id: Identifier of the backup to restore from.
+               
+               **Note**: The following arguments do updates in-place: `db_backup_configuration`, `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `deployment_type`, `db_instance_type`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `db_parameter_group_identifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `db_parameter_group_identifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
+        :param _builtins.str restore_mode: Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+        :param _builtins.str restore_to_time: Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+        """
+        pulumi.set(__self__, "source_db_backup_id", source_db_backup_id)
+        if restore_mode is not None:
+            pulumi.set(__self__, "restore_mode", restore_mode)
+        if restore_to_time is not None:
+            pulumi.set(__self__, "restore_to_time", restore_to_time)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceDbBackupId")
+    def source_db_backup_id(self) -> _builtins.str:
+        """
+        Identifier of the backup to restore from.
+
+        **Note**: The following arguments do updates in-place: `db_backup_configuration`, `db_parameter_group_identifier`, `log_delivery_configuration`, `maintenance_schedule`, `port`, `deployment_type`, `db_instance_type`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `db_parameter_group_identifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `db_parameter_group_identifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
+        """
+        return pulumi.get(self, "source_db_backup_id")
+
+    @_builtins.property
+    @pulumi.getter(name="restoreMode")
+    def restore_mode(self) -> Optional[_builtins.str]:
+        """
+        Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+        """
+        return pulumi.get(self, "restore_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="restoreToTime")
+    def restore_to_time(self) -> Optional[_builtins.str]:
+        """
+        Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+        """
+        return pulumi.get(self, "restore_to_time")
+
+
+@pulumi.output_type
 class DbInstanceTimeouts(dict):
     def __init__(__self__, *,
                  create: Optional[_builtins.str] = None,
@@ -374,5 +679,133 @@ class DbInstanceTimeouts(dict):
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class GetDbBackupsBackupResult(dict):
+    def __init__(__self__, *,
+                 arn: _builtins.str,
+                 created_at: _builtins.str,
+                 db_resource_id: _builtins.str,
+                 deployment_type: _builtins.str,
+                 engine_type: _builtins.str,
+                 expires_after: _builtins.str,
+                 id: _builtins.str,
+                 kms_key_id: _builtins.str,
+                 name: _builtins.str,
+                 status: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str arn: ARN of the backup.
+        :param _builtins.str created_at: Time when the backup was created, in RFC3339 format.
+        :param _builtins.str db_resource_id: ID of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned.
+        :param _builtins.str deployment_type: Deployment type of the resource that the backup was created from.
+        :param _builtins.str engine_type: Engine type of the resource that the backup was created from.
+        :param _builtins.str expires_after: Date after which the backup will be automatically deleted.
+        :param _builtins.str id: ID of the backup.
+        :param _builtins.str kms_key_id: AWS KMS key ARN used for encryption of the resource at the time of backup.
+        :param _builtins.str name: Customer-provided name of the backup.
+        :param _builtins.str status: Status of the backup.
+        :param _builtins.str type: Type of backup.
+        """
+        pulumi.set(__self__, "arn", arn)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "db_resource_id", db_resource_id)
+        pulumi.set(__self__, "deployment_type", deployment_type)
+        pulumi.set(__self__, "engine_type", engine_type)
+        pulumi.set(__self__, "expires_after", expires_after)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "kms_key_id", kms_key_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> _builtins.str:
+        """
+        ARN of the backup.
+        """
+        return pulumi.get(self, "arn")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time when the backup was created, in RFC3339 format.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="dbResourceId")
+    def db_resource_id(self) -> _builtins.str:
+        """
+        ID of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned.
+        """
+        return pulumi.get(self, "db_resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentType")
+    def deployment_type(self) -> _builtins.str:
+        """
+        Deployment type of the resource that the backup was created from.
+        """
+        return pulumi.get(self, "deployment_type")
+
+    @_builtins.property
+    @pulumi.getter(name="engineType")
+    def engine_type(self) -> _builtins.str:
+        """
+        Engine type of the resource that the backup was created from.
+        """
+        return pulumi.get(self, "engine_type")
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAfter")
+    def expires_after(self) -> _builtins.str:
+        """
+        Date after which the backup will be automatically deleted.
+        """
+        return pulumi.get(self, "expires_after")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        ID of the backup.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> _builtins.str:
+        """
+        AWS KMS key ARN used for encryption of the resource at the time of backup.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Customer-provided name of the backup.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Status of the backup.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of backup.
+        """
+        return pulumi.get(self, "type")
 
 

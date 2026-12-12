@@ -40,14 +40,14 @@ public final class FirewallTransitGatewayAttachmentAccepterArgs extends com.pulu
     }
 
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      * 
      */
     @Import(name="transitGatewayAttachmentId", required=true)
     private Output<String> transitGatewayAttachmentId;
 
     /**
-     * @return The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * @return Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      * 
      */
     public Output<String> transitGatewayAttachmentId() {
@@ -111,7 +111,7 @@ public final class FirewallTransitGatewayAttachmentAccepterArgs extends com.pulu
         }
 
         /**
-         * @param transitGatewayAttachmentId The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+         * @param transitGatewayAttachmentId Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class FirewallTransitGatewayAttachmentAccepterArgs extends com.pulu
         }
 
         /**
-         * @param transitGatewayAttachmentId The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+         * @param transitGatewayAttachmentId Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
          * 
          * @return builder
          * 

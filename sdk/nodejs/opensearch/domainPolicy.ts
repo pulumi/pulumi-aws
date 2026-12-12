@@ -87,7 +87,7 @@ export class DomainPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * IAM policy document specifying the access policies for the domain
+     * IAM policy document specifying the access policies for the domain.
      */
     declare public readonly accessPolicies: pulumi.Output<string>;
     /**
@@ -137,7 +137,7 @@ export class DomainPolicy extends pulumi.CustomResource {
  */
 export interface DomainPolicyState {
     /**
-     * IAM policy document specifying the access policies for the domain
+     * IAM policy document specifying the access policies for the domain.
      */
     accessPolicies?: pulumi.Input<string | undefined>;
     /**
@@ -155,7 +155,7 @@ export interface DomainPolicyState {
  */
 export interface DomainPolicyArgs {
     /**
-     * IAM policy document specifying the access policies for the domain
+     * IAM policy document specifying the access policies for the domain.
      */
     accessPolicies: pulumi.Input<string>;
     /**

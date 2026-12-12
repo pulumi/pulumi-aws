@@ -12,13 +12,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable {
+    /**
+     * @return Set of IP addresses. See `ipSet` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet> ipSets;
+    /**
+     * @return Alphanumeric string that identifies the `ipSet`.
+     * 
+     */
     private String key;
 
     private GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable() {}
+    /**
+     * @return Set of IP addresses. See `ipSet` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet> ipSets() {
         return this.ipSets;
     }
+    /**
+     * @return Alphanumeric string that identifies the `ipSet`.
+     * 
+     */
     public String key() {
         return this.key;
     }

@@ -128,7 +128,7 @@ export class VpcAttachment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly resourceArn: pulumi.Output<string>;
     /**
-     * The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+     * Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
      */
     declare public readonly routingPolicyLabel: pulumi.Output<string | undefined>;
     /**
@@ -261,7 +261,7 @@ export interface VpcAttachmentState {
      */
     resourceArn?: pulumi.Input<string | undefined>;
     /**
-     * The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+     * Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
      */
     routingPolicyLabel?: pulumi.Input<string | undefined>;
     /**
@@ -305,7 +305,7 @@ export interface VpcAttachmentArgs {
      */
     options?: pulumi.Input<inputs.networkmanager.VpcAttachmentOptions | undefined>;
     /**
-     * The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+     * Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
      */
     routingPolicyLabel?: pulumi.Input<string | undefined>;
     /**

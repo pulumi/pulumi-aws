@@ -16,14 +16,14 @@ public final class ScopeTargetArgs extends com.pulumi.resources.ResourceArgs {
     public static final ScopeTargetArgs Empty = new ScopeTargetArgs();
 
     /**
-     * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+     * AWS Region for the scope.
      * 
      */
     @Import(name="region", required=true)
     private Output<String> region;
 
     /**
-     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+     * @return AWS Region for the scope.
      * 
      */
     public Output<String> region() {
@@ -31,14 +31,14 @@ public final class ScopeTargetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A target identifier is a pair of identifying information for a scope.
+     * Pair of identifying information for a scope.
      * 
      */
     @Import(name="targetIdentifier", required=true)
     private Output<ScopeTargetTargetIdentifierArgs> targetIdentifier;
 
     /**
-     * @return A target identifier is a pair of identifying information for a scope.
+     * @return Pair of identifying information for a scope.
      * 
      */
     public Output<ScopeTargetTargetIdentifierArgs> targetIdentifier() {
@@ -71,7 +71,7 @@ public final class ScopeTargetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param region Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+         * @param region AWS Region for the scope.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ScopeTargetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param region Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+         * @param region AWS Region for the scope.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class ScopeTargetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetIdentifier A target identifier is a pair of identifying information for a scope.
+         * @param targetIdentifier Pair of identifying information for a scope.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ScopeTargetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetIdentifier A target identifier is a pair of identifying information for a scope.
+         * @param targetIdentifier Pair of identifying information for a scope.
          * 
          * @return builder
          * 

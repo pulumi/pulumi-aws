@@ -18,6 +18,9 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         [Input("coreNetworkAddress")]
         public Input<string>? CoreNetworkAddress { get; set; }
 
+        /// <summary>
+        /// Core network ASN.
+        /// </summary>
         [Input("coreNetworkAsn")]
         public Input<int>? CoreNetworkAsn { get; set; }
 
@@ -30,7 +33,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         public Input<string>? PeerAddress { get; set; }
 
         /// <summary>
-        /// Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+        /// Peer ASN.
         /// </summary>
         [Input("peerAsn")]
         public Input<string>? PeerAsn { get; set; }

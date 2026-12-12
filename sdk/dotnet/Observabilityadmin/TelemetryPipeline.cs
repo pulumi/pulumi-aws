@@ -40,15 +40,15 @@ namespace Pulumi.Aws.Observabilityadmin
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block for the telemetry pipeline. See `Configuration` below.
-        /// 
-        /// The following arguments are optional:
+        /// Configuration block for the telemetry pipeline. See `Configuration` Block below.
         /// </summary>
         [Output("configuration")]
         public Output<Outputs.TelemetryPipelineConfiguration> Configuration { get; private set; } = null!;
 
         /// <summary>
         /// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -121,15 +121,15 @@ namespace Pulumi.Aws.Observabilityadmin
     public sealed class TelemetryPipelineArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration block for the telemetry pipeline. See `Configuration` below.
-        /// 
-        /// The following arguments are optional:
+        /// Configuration block for the telemetry pipeline. See `Configuration` Block below.
         /// </summary>
         [Input("configuration", required: true)]
         public Input<Inputs.TelemetryPipelineConfigurationArgs> Configuration { get; set; } = null!;
 
         /// <summary>
         /// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -170,15 +170,15 @@ namespace Pulumi.Aws.Observabilityadmin
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Configuration block for the telemetry pipeline. See `Configuration` below.
-        /// 
-        /// The following arguments are optional:
+        /// Configuration block for the telemetry pipeline. See `Configuration` Block below.
         /// </summary>
         [Input("configuration")]
         public Input<Inputs.TelemetryPipelineConfigurationGetArgs>? Configuration { get; set; }
 
         /// <summary>
         /// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

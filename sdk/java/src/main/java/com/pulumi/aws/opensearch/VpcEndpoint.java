@@ -73,28 +73,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:opensearch/vpcEndpoint:VpcEndpoint")
 public class VpcEndpoint extends com.pulumi.resources.CustomResource {
     /**
-     * ARN of the domain to create the endpoint for
+     * ARN of the domain to create the endpoint for.
      * 
      */
     @Export(name="domainArn", refs={String.class}, tree="[0]")
     private Output<String> domainArn;
 
     /**
-     * @return ARN of the domain to create the endpoint for
+     * @return ARN of the domain to create the endpoint for.
      * 
      */
     public Output<String> domainArn() {
         return this.domainArn;
     }
     /**
-     * The connection endpoint ID for connecting to the domain.
+     * Connection endpoint ID for connecting to the domain.
      * 
      */
     @Export(name="endpoint", refs={String.class}, tree="[0]")
     private Output<String> endpoint;
 
     /**
-     * @return The connection endpoint ID for connecting to the domain.
+     * @return Connection endpoint ID for connecting to the domain.
      * 
      */
     public Output<String> endpoint() {

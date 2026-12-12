@@ -91,14 +91,14 @@ public final class OrganizationAccountArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Name of the policy type.
+     * Name of the root.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     public Optional<Output<String>> name() {
@@ -278,7 +278,7 @@ public final class OrganizationAccountArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name Name of the policy type.
+         * @param name Name of the root.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class OrganizationAccountArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param name Name of the policy type.
+         * @param name Name of the root.
          * 
          * @return builder
          * 

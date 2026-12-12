@@ -14,7 +14,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
     public sealed class ApplicationIamIdentityCenterOptions
     {
         /// <summary>
-        /// Specifies whether IAM Identity Center is enabled or disabled.
+        /// Whether IAM Identity Center is enabled or disabled.
         /// </summary>
         public readonly bool? Enabled;
         public readonly string? IamIdentityCenterApplicationArn;
@@ -23,7 +23,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly string? IamIdentityCenterInstanceArn;
         /// <summary>
-        /// The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+        /// ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
         /// </summary>
         public readonly string? IamRoleForIdentityCenterApplicationArn;
 

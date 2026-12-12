@@ -19,14 +19,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     public static final NetworkAclRuleArgs Empty = new NetworkAclRuleArgs();
 
     /**
-     * The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+     * Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
      * 
      */
     @Import(name="cidrBlock")
     private @Nullable Output<String> cidrBlock;
 
     /**
-     * @return The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+     * @return Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
      * 
      */
     public Optional<Output<String>> cidrBlock() {
@@ -34,14 +34,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+     * Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
      * 
      */
     @Import(name="egress")
     private @Nullable Output<Boolean> egress;
 
     /**
-     * @return Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+     * @return Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
      * 
      */
     public Optional<Output<Boolean>> egress() {
@@ -49,14 +49,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The from port to match.
+     * From port to match.
      * 
      */
     @Import(name="fromPort")
     private @Nullable Output<Integer> fromPort;
 
     /**
-     * @return The from port to match.
+     * @return From port to match.
      * 
      */
     public Optional<Output<Integer>> fromPort() {
@@ -64,26 +64,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-     * 
-     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-     * 
-     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-     * 
-     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     @Import(name="icmpCode")
     private @Nullable Output<Integer> icmpCode;
 
     /**
-     * @return ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-     * 
-     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-     * 
-     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-     * 
-     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * @return ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     public Optional<Output<Integer>> icmpCode() {
@@ -91,14 +79,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     @Import(name="icmpType")
     private @Nullable Output<Integer> icmpType;
 
     /**
-     * @return ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+     * @return ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     public Optional<Output<Integer>> icmpType() {
@@ -106,14 +94,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The IPv6 CIDR block to allow or deny.
+     * IPv6 CIDR block to allow or deny.
      * 
      */
     @Import(name="ipv6CidrBlock")
     private @Nullable Output<String> ipv6CidrBlock;
 
     /**
-     * @return The IPv6 CIDR block to allow or deny.
+     * @return IPv6 CIDR block to allow or deny.
      * 
      */
     public Optional<Output<String>> ipv6CidrBlock() {
@@ -121,14 +109,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      * 
      */
     @Import(name="networkAclId", required=true)
     private Output<String> networkAclId;
 
     /**
-     * @return The ID of the network ACL.
+     * @return ID of the network ACL.
      * 
      */
     public Output<String> networkAclId() {
@@ -136,14 +124,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The protocol. A value of -1 means all protocols.
+     * Protocol. A value of -1 means all protocols.
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return The protocol. A value of -1 means all protocols.
+     * @return Protocol. A value of -1 means all protocols.
      * 
      */
     public Output<String> protocol() {
@@ -166,14 +154,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+     * Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
      * 
      */
     @Import(name="ruleAction", required=true)
     private Output<String> ruleAction;
 
     /**
-     * @return Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+     * @return Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
      * 
      */
     public Output<String> ruleAction() {
@@ -181,14 +169,14 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+     * Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
      * 
      */
     @Import(name="ruleNumber", required=true)
     private Output<Integer> ruleNumber;
 
     /**
-     * @return The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+     * @return Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
      * 
      */
     public Output<Integer> ruleNumber() {
@@ -196,14 +184,26 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The to port to match.
+     * To port to match.
+     * 
+     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+     * 
+     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+     * 
+     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      * 
      */
     @Import(name="toPort")
     private @Nullable Output<Integer> toPort;
 
     /**
-     * @return The to port to match.
+     * @return To port to match.
+     * 
+     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+     * 
+     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+     * 
+     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      * 
      */
     public Optional<Output<Integer>> toPort() {
@@ -246,7 +246,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param cidrBlock The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+         * @param cidrBlock Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param cidrBlock The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+         * @param cidrBlock Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param egress Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+         * @param egress Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param egress Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+         * @param egress Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param fromPort The from port to match.
+         * @param fromPort From port to match.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param fromPort The from port to match.
+         * @param fromPort From port to match.
          * 
          * @return builder
          * 
@@ -309,13 +309,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param icmpCode ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-         * 
-         * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-         * 
-         * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-         * 
-         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+         * @param icmpCode ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
          * 
          * @return builder
          * 
@@ -326,13 +320,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param icmpCode ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-         * 
-         * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-         * 
-         * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-         * 
-         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+         * @param icmpCode ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
          * 
          * @return builder
          * 
@@ -342,7 +330,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param icmpType ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+         * @param icmpType ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
          * 
          * @return builder
          * 
@@ -353,7 +341,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param icmpType ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+         * @param icmpType ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
          * 
          * @return builder
          * 
@@ -363,7 +351,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ipv6CidrBlock The IPv6 CIDR block to allow or deny.
+         * @param ipv6CidrBlock IPv6 CIDR block to allow or deny.
          * 
          * @return builder
          * 
@@ -374,7 +362,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ipv6CidrBlock The IPv6 CIDR block to allow or deny.
+         * @param ipv6CidrBlock IPv6 CIDR block to allow or deny.
          * 
          * @return builder
          * 
@@ -384,7 +372,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param networkAclId The ID of the network ACL.
+         * @param networkAclId ID of the network ACL.
          * 
          * @return builder
          * 
@@ -395,7 +383,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param networkAclId The ID of the network ACL.
+         * @param networkAclId ID of the network ACL.
          * 
          * @return builder
          * 
@@ -405,7 +393,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param protocol The protocol. A value of -1 means all protocols.
+         * @param protocol Protocol. A value of -1 means all protocols.
          * 
          * @return builder
          * 
@@ -416,7 +404,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param protocol The protocol. A value of -1 means all protocols.
+         * @param protocol Protocol. A value of -1 means all protocols.
          * 
          * @return builder
          * 
@@ -447,7 +435,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ruleAction Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+         * @param ruleAction Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
          * 
          * @return builder
          * 
@@ -458,7 +446,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ruleAction Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+         * @param ruleAction Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
          * 
          * @return builder
          * 
@@ -468,7 +456,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ruleNumber The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+         * @param ruleNumber Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
          * 
          * @return builder
          * 
@@ -479,7 +467,7 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ruleNumber The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+         * @param ruleNumber Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
          * 
          * @return builder
          * 
@@ -489,7 +477,13 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param toPort The to port to match.
+         * @param toPort To port to match.
+         * 
+         * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+         * 
+         * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+         * 
+         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
          * 
          * @return builder
          * 
@@ -500,7 +494,13 @@ public final class NetworkAclRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param toPort The to port to match.
+         * @param toPort To port to match.
+         * 
+         * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+         * 
+         * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+         * 
+         * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
          * 
          * @return builder
          * 

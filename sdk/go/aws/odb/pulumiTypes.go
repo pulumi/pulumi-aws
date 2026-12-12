@@ -7300,12 +7300,18 @@ func (o GetAutonomousDatabaseScheduledOperationArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetCloudAutonomousVmClusterMaintenanceWindow struct {
-	DaysOfWeeks     []GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek `pulumi:"daysOfWeeks"`
-	HoursOfDays     []int                                                    `pulumi:"hoursOfDays"`
-	LeadTimeInWeeks int                                                      `pulumi:"leadTimeInWeeks"`
-	Months          []GetCloudAutonomousVmClusterMaintenanceWindowMonth      `pulumi:"months"`
-	Preference      string                                                   `pulumi:"preference"`
-	WeeksOfMonths   []int                                                    `pulumi:"weeksOfMonths"`
+	// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+	DaysOfWeeks []GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek `pulumi:"daysOfWeeks"`
+	// Hours of the day when maintenance can be performed.
+	HoursOfDays []int `pulumi:"hoursOfDays"`
+	// Lead time in weeks before the maintenance window.
+	LeadTimeInWeeks int `pulumi:"leadTimeInWeeks"`
+	// Months when maintenance can be performed. See `months` Block below.
+	Months []GetCloudAutonomousVmClusterMaintenanceWindowMonth `pulumi:"months"`
+	// Preference for the maintenance window scheduling.
+	Preference string `pulumi:"preference"`
+	// Weeks of the month when maintenance can be performed.
+	WeeksOfMonths []int `pulumi:"weeksOfMonths"`
 }
 
 // GetCloudAutonomousVmClusterMaintenanceWindowInput is an input type that accepts GetCloudAutonomousVmClusterMaintenanceWindowArgs and GetCloudAutonomousVmClusterMaintenanceWindowOutput values.
@@ -7320,12 +7326,18 @@ type GetCloudAutonomousVmClusterMaintenanceWindowInput interface {
 }
 
 type GetCloudAutonomousVmClusterMaintenanceWindowArgs struct {
-	DaysOfWeeks     GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput `pulumi:"daysOfWeeks"`
-	HoursOfDays     pulumi.IntArrayInput                                             `pulumi:"hoursOfDays"`
-	LeadTimeInWeeks pulumi.IntInput                                                  `pulumi:"leadTimeInWeeks"`
-	Months          GetCloudAutonomousVmClusterMaintenanceWindowMonthArrayInput      `pulumi:"months"`
-	Preference      pulumi.StringInput                                               `pulumi:"preference"`
-	WeeksOfMonths   pulumi.IntArrayInput                                             `pulumi:"weeksOfMonths"`
+	// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+	DaysOfWeeks GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput `pulumi:"daysOfWeeks"`
+	// Hours of the day when maintenance can be performed.
+	HoursOfDays pulumi.IntArrayInput `pulumi:"hoursOfDays"`
+	// Lead time in weeks before the maintenance window.
+	LeadTimeInWeeks pulumi.IntInput `pulumi:"leadTimeInWeeks"`
+	// Months when maintenance can be performed. See `months` Block below.
+	Months GetCloudAutonomousVmClusterMaintenanceWindowMonthArrayInput `pulumi:"months"`
+	// Preference for the maintenance window scheduling.
+	Preference pulumi.StringInput `pulumi:"preference"`
+	// Weeks of the month when maintenance can be performed.
+	WeeksOfMonths pulumi.IntArrayInput `pulumi:"weeksOfMonths"`
 }
 
 func (GetCloudAutonomousVmClusterMaintenanceWindowArgs) ElementType() reflect.Type {
@@ -7379,30 +7391,36 @@ func (o GetCloudAutonomousVmClusterMaintenanceWindowOutput) ToGetCloudAutonomous
 	return o
 }
 
+// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowOutput) DaysOfWeeks() GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindow) []GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek {
 		return v.DaysOfWeeks
 	}).(GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput)
 }
 
+// Hours of the day when maintenance can be performed.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowOutput) HoursOfDays() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindow) []int { return v.HoursOfDays }).(pulumi.IntArrayOutput)
 }
 
+// Lead time in weeks before the maintenance window.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowOutput) LeadTimeInWeeks() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindow) int { return v.LeadTimeInWeeks }).(pulumi.IntOutput)
 }
 
+// Months when maintenance can be performed. See `months` Block below.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowOutput) Months() GetCloudAutonomousVmClusterMaintenanceWindowMonthArrayOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindow) []GetCloudAutonomousVmClusterMaintenanceWindowMonth {
 		return v.Months
 	}).(GetCloudAutonomousVmClusterMaintenanceWindowMonthArrayOutput)
 }
 
+// Preference for the maintenance window scheduling.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowOutput) Preference() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindow) string { return v.Preference }).(pulumi.StringOutput)
 }
 
+// Weeks of the month when maintenance can be performed.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowOutput) WeeksOfMonths() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindow) []int { return v.WeeksOfMonths }).(pulumi.IntArrayOutput)
 }
@@ -7428,6 +7446,7 @@ func (o GetCloudAutonomousVmClusterMaintenanceWindowArrayOutput) Index(i pulumi.
 }
 
 type GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek struct {
+	// Name of the month.
 	Name string `pulumi:"name"`
 }
 
@@ -7443,6 +7462,7 @@ type GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekInput interface {
 }
 
 type GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs struct {
+	// Name of the month.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -7497,6 +7517,7 @@ func (o GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) ToGetCloud
 	return o
 }
 
+// Name of the month.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -7522,6 +7543,7 @@ func (o GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) Index
 }
 
 type GetCloudAutonomousVmClusterMaintenanceWindowMonth struct {
+	// Name of the month.
 	Name string `pulumi:"name"`
 }
 
@@ -7537,6 +7559,7 @@ type GetCloudAutonomousVmClusterMaintenanceWindowMonthInput interface {
 }
 
 type GetCloudAutonomousVmClusterMaintenanceWindowMonthArgs struct {
+	// Name of the month.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -7591,6 +7614,7 @@ func (o GetCloudAutonomousVmClusterMaintenanceWindowMonthOutput) ToGetCloudAuton
 	return o
 }
 
+// Name of the month.
 func (o GetCloudAutonomousVmClusterMaintenanceWindowMonthOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudAutonomousVmClusterMaintenanceWindowMonth) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -7778,6 +7802,7 @@ func (o GetCloudAutonomousVmClustersCloudAutonomousVmClusterArrayOutput) Index(i
 }
 
 type GetCloudExadataInfrastructureCustomerContactsToSendToOci struct {
+	// Email address of the contact.
 	Email string `pulumi:"email"`
 }
 
@@ -7793,6 +7818,7 @@ type GetCloudExadataInfrastructureCustomerContactsToSendToOciInput interface {
 }
 
 type GetCloudExadataInfrastructureCustomerContactsToSendToOciArgs struct {
+	// Email address of the contact.
 	Email pulumi.StringInput `pulumi:"email"`
 }
 
@@ -7847,6 +7873,7 @@ func (o GetCloudExadataInfrastructureCustomerContactsToSendToOciOutput) ToGetClo
 	return o
 }
 
+// Email address of the contact.
 func (o GetCloudExadataInfrastructureCustomerContactsToSendToOciOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureCustomerContactsToSendToOci) string { return v.Email }).(pulumi.StringOutput)
 }
@@ -7872,15 +7899,24 @@ func (o GetCloudExadataInfrastructureCustomerContactsToSendToOciArrayOutput) Ind
 }
 
 type GetCloudExadataInfrastructureMaintenanceWindow struct {
-	CustomActionTimeoutInMins    int                                                        `pulumi:"customActionTimeoutInMins"`
-	DaysOfWeeks                  []GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek `pulumi:"daysOfWeeks"`
-	HoursOfDays                  []int                                                      `pulumi:"hoursOfDays"`
-	IsCustomActionTimeoutEnabled bool                                                       `pulumi:"isCustomActionTimeoutEnabled"`
-	LeadTimeInWeeks              int                                                        `pulumi:"leadTimeInWeeks"`
-	Months                       []GetCloudExadataInfrastructureMaintenanceWindowMonth      `pulumi:"months"`
-	PatchingMode                 string                                                     `pulumi:"patchingMode"`
-	Preference                   string                                                     `pulumi:"preference"`
-	WeeksOfMonths                []int                                                      `pulumi:"weeksOfMonths"`
+	// Custom action timeout in minutes for the maintenance window.
+	CustomActionTimeoutInMins int `pulumi:"customActionTimeoutInMins"`
+	// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+	DaysOfWeeks []GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek `pulumi:"daysOfWeeks"`
+	// Hours of the day when maintenance can be performed.
+	HoursOfDays []int `pulumi:"hoursOfDays"`
+	// Whether custom action timeout is enabled for the maintenance window.
+	IsCustomActionTimeoutEnabled bool `pulumi:"isCustomActionTimeoutEnabled"`
+	// Lead time in weeks before the maintenance window.
+	LeadTimeInWeeks int `pulumi:"leadTimeInWeeks"`
+	// Months when maintenance can be performed. See `months` Block below.
+	Months []GetCloudExadataInfrastructureMaintenanceWindowMonth `pulumi:"months"`
+	// Patching mode for the maintenance window.
+	PatchingMode string `pulumi:"patchingMode"`
+	// Preference for the maintenance window scheduling.
+	Preference string `pulumi:"preference"`
+	// Weeks of the month when maintenance can be performed.
+	WeeksOfMonths []int `pulumi:"weeksOfMonths"`
 }
 
 // GetCloudExadataInfrastructureMaintenanceWindowInput is an input type that accepts GetCloudExadataInfrastructureMaintenanceWindowArgs and GetCloudExadataInfrastructureMaintenanceWindowOutput values.
@@ -7895,15 +7931,24 @@ type GetCloudExadataInfrastructureMaintenanceWindowInput interface {
 }
 
 type GetCloudExadataInfrastructureMaintenanceWindowArgs struct {
-	CustomActionTimeoutInMins    pulumi.IntInput                                                    `pulumi:"customActionTimeoutInMins"`
-	DaysOfWeeks                  GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekArrayInput `pulumi:"daysOfWeeks"`
-	HoursOfDays                  pulumi.IntArrayInput                                               `pulumi:"hoursOfDays"`
-	IsCustomActionTimeoutEnabled pulumi.BoolInput                                                   `pulumi:"isCustomActionTimeoutEnabled"`
-	LeadTimeInWeeks              pulumi.IntInput                                                    `pulumi:"leadTimeInWeeks"`
-	Months                       GetCloudExadataInfrastructureMaintenanceWindowMonthArrayInput      `pulumi:"months"`
-	PatchingMode                 pulumi.StringInput                                                 `pulumi:"patchingMode"`
-	Preference                   pulumi.StringInput                                                 `pulumi:"preference"`
-	WeeksOfMonths                pulumi.IntArrayInput                                               `pulumi:"weeksOfMonths"`
+	// Custom action timeout in minutes for the maintenance window.
+	CustomActionTimeoutInMins pulumi.IntInput `pulumi:"customActionTimeoutInMins"`
+	// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+	DaysOfWeeks GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekArrayInput `pulumi:"daysOfWeeks"`
+	// Hours of the day when maintenance can be performed.
+	HoursOfDays pulumi.IntArrayInput `pulumi:"hoursOfDays"`
+	// Whether custom action timeout is enabled for the maintenance window.
+	IsCustomActionTimeoutEnabled pulumi.BoolInput `pulumi:"isCustomActionTimeoutEnabled"`
+	// Lead time in weeks before the maintenance window.
+	LeadTimeInWeeks pulumi.IntInput `pulumi:"leadTimeInWeeks"`
+	// Months when maintenance can be performed. See `months` Block below.
+	Months GetCloudExadataInfrastructureMaintenanceWindowMonthArrayInput `pulumi:"months"`
+	// Patching mode for the maintenance window.
+	PatchingMode pulumi.StringInput `pulumi:"patchingMode"`
+	// Preference for the maintenance window scheduling.
+	Preference pulumi.StringInput `pulumi:"preference"`
+	// Weeks of the month when maintenance can be performed.
+	WeeksOfMonths pulumi.IntArrayInput `pulumi:"weeksOfMonths"`
 }
 
 func (GetCloudExadataInfrastructureMaintenanceWindowArgs) ElementType() reflect.Type {
@@ -7957,42 +8002,51 @@ func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) ToGetCloudExadataI
 	return o
 }
 
+// Custom action timeout in minutes for the maintenance window.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) CustomActionTimeoutInMins() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) int { return v.CustomActionTimeoutInMins }).(pulumi.IntOutput)
 }
 
+// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) DaysOfWeeks() GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekArrayOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) []GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek {
 		return v.DaysOfWeeks
 	}).(GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekArrayOutput)
 }
 
+// Hours of the day when maintenance can be performed.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) HoursOfDays() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) []int { return v.HoursOfDays }).(pulumi.IntArrayOutput)
 }
 
+// Whether custom action timeout is enabled for the maintenance window.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) IsCustomActionTimeoutEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) bool { return v.IsCustomActionTimeoutEnabled }).(pulumi.BoolOutput)
 }
 
+// Lead time in weeks before the maintenance window.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) LeadTimeInWeeks() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) int { return v.LeadTimeInWeeks }).(pulumi.IntOutput)
 }
 
+// Months when maintenance can be performed. See `months` Block below.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) Months() GetCloudExadataInfrastructureMaintenanceWindowMonthArrayOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) []GetCloudExadataInfrastructureMaintenanceWindowMonth {
 		return v.Months
 	}).(GetCloudExadataInfrastructureMaintenanceWindowMonthArrayOutput)
 }
 
+// Patching mode for the maintenance window.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) PatchingMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) string { return v.PatchingMode }).(pulumi.StringOutput)
 }
 
+// Preference for the maintenance window scheduling.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) Preference() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) string { return v.Preference }).(pulumi.StringOutput)
 }
 
+// Weeks of the month when maintenance can be performed.
 func (o GetCloudExadataInfrastructureMaintenanceWindowOutput) WeeksOfMonths() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindow) []int { return v.WeeksOfMonths }).(pulumi.IntArrayOutput)
 }
@@ -8018,6 +8072,7 @@ func (o GetCloudExadataInfrastructureMaintenanceWindowArrayOutput) Index(i pulum
 }
 
 type GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek struct {
+	// Name of the month.
 	Name string `pulumi:"name"`
 }
 
@@ -8033,6 +8088,7 @@ type GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekInput interface {
 }
 
 type GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekArgs struct {
+	// Name of the month.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -8087,6 +8143,7 @@ func (o GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekOutput) ToGetClo
 	return o
 }
 
+// Name of the month.
 func (o GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -8112,6 +8169,7 @@ func (o GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeekArrayOutput) Ind
 }
 
 type GetCloudExadataInfrastructureMaintenanceWindowMonth struct {
+	// Name of the month.
 	Name string `pulumi:"name"`
 }
 
@@ -8127,6 +8185,7 @@ type GetCloudExadataInfrastructureMaintenanceWindowMonthInput interface {
 }
 
 type GetCloudExadataInfrastructureMaintenanceWindowMonthArgs struct {
+	// Name of the month.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -8181,6 +8240,7 @@ func (o GetCloudExadataInfrastructureMaintenanceWindowMonthOutput) ToGetCloudExa
 	return o
 }
 
+// Name of the month.
 func (o GetCloudExadataInfrastructureMaintenanceWindowMonthOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudExadataInfrastructureMaintenanceWindowMonth) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -8350,9 +8410,12 @@ func (o GetCloudExadataInfrastructuresCloudExadataInfrastructureArrayOutput) Ind
 }
 
 type GetCloudVmClusterDataCollectionOption struct {
+	// Whether diagnostic events are enabled for the VM cluster.
 	IsDiagnosticsEventsEnabled bool `pulumi:"isDiagnosticsEventsEnabled"`
-	IsHealthMonitoringEnabled  bool `pulumi:"isHealthMonitoringEnabled"`
-	IsIncidentLogsEnabled      bool `pulumi:"isIncidentLogsEnabled"`
+	// Whether health monitoring is enabled for the VM cluster.
+	IsHealthMonitoringEnabled bool `pulumi:"isHealthMonitoringEnabled"`
+	// Whether incident logs are enabled for the VM cluster.
+	IsIncidentLogsEnabled bool `pulumi:"isIncidentLogsEnabled"`
 }
 
 // GetCloudVmClusterDataCollectionOptionInput is an input type that accepts GetCloudVmClusterDataCollectionOptionArgs and GetCloudVmClusterDataCollectionOptionOutput values.
@@ -8367,9 +8430,12 @@ type GetCloudVmClusterDataCollectionOptionInput interface {
 }
 
 type GetCloudVmClusterDataCollectionOptionArgs struct {
+	// Whether diagnostic events are enabled for the VM cluster.
 	IsDiagnosticsEventsEnabled pulumi.BoolInput `pulumi:"isDiagnosticsEventsEnabled"`
-	IsHealthMonitoringEnabled  pulumi.BoolInput `pulumi:"isHealthMonitoringEnabled"`
-	IsIncidentLogsEnabled      pulumi.BoolInput `pulumi:"isIncidentLogsEnabled"`
+	// Whether health monitoring is enabled for the VM cluster.
+	IsHealthMonitoringEnabled pulumi.BoolInput `pulumi:"isHealthMonitoringEnabled"`
+	// Whether incident logs are enabled for the VM cluster.
+	IsIncidentLogsEnabled pulumi.BoolInput `pulumi:"isIncidentLogsEnabled"`
 }
 
 func (GetCloudVmClusterDataCollectionOptionArgs) ElementType() reflect.Type {
@@ -8423,14 +8489,17 @@ func (o GetCloudVmClusterDataCollectionOptionOutput) ToGetCloudVmClusterDataColl
 	return o
 }
 
+// Whether diagnostic events are enabled for the VM cluster.
 func (o GetCloudVmClusterDataCollectionOptionOutput) IsDiagnosticsEventsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCloudVmClusterDataCollectionOption) bool { return v.IsDiagnosticsEventsEnabled }).(pulumi.BoolOutput)
 }
 
+// Whether health monitoring is enabled for the VM cluster.
 func (o GetCloudVmClusterDataCollectionOptionOutput) IsHealthMonitoringEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCloudVmClusterDataCollectionOption) bool { return v.IsHealthMonitoringEnabled }).(pulumi.BoolOutput)
 }
 
+// Whether incident logs are enabled for the VM cluster.
 func (o GetCloudVmClusterDataCollectionOptionOutput) IsIncidentLogsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCloudVmClusterDataCollectionOption) bool { return v.IsIncidentLogsEnabled }).(pulumi.BoolOutput)
 }
@@ -8456,10 +8525,14 @@ func (o GetCloudVmClusterDataCollectionOptionArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetCloudVmClusterIormConfigCache struct {
-	DbPlans          []GetCloudVmClusterIormConfigCacheDbPlan `pulumi:"dbPlans"`
-	LifecycleDetails string                                   `pulumi:"lifecycleDetails"`
-	LifecycleState   string                                   `pulumi:"lifecycleState"`
-	Objective        string                                   `pulumi:"objective"`
+	// List of IORM (I/O Resource Manager) database plans for the VM cluster. See `dbPlans` Block below.
+	DbPlans []GetCloudVmClusterIormConfigCacheDbPlan `pulumi:"dbPlans"`
+	// Additional information about the current lifecycle state of the IORM configuration.
+	LifecycleDetails string `pulumi:"lifecycleDetails"`
+	// Current lifecycle state of the IORM configuration.
+	LifecycleState string `pulumi:"lifecycleState"`
+	// Current value for the IORM objective.
+	Objective string `pulumi:"objective"`
 }
 
 // GetCloudVmClusterIormConfigCacheInput is an input type that accepts GetCloudVmClusterIormConfigCacheArgs and GetCloudVmClusterIormConfigCacheOutput values.
@@ -8474,10 +8547,14 @@ type GetCloudVmClusterIormConfigCacheInput interface {
 }
 
 type GetCloudVmClusterIormConfigCacheArgs struct {
-	DbPlans          GetCloudVmClusterIormConfigCacheDbPlanArrayInput `pulumi:"dbPlans"`
-	LifecycleDetails pulumi.StringInput                               `pulumi:"lifecycleDetails"`
-	LifecycleState   pulumi.StringInput                               `pulumi:"lifecycleState"`
-	Objective        pulumi.StringInput                               `pulumi:"objective"`
+	// List of IORM (I/O Resource Manager) database plans for the VM cluster. See `dbPlans` Block below.
+	DbPlans GetCloudVmClusterIormConfigCacheDbPlanArrayInput `pulumi:"dbPlans"`
+	// Additional information about the current lifecycle state of the IORM configuration.
+	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
+	// Current lifecycle state of the IORM configuration.
+	LifecycleState pulumi.StringInput `pulumi:"lifecycleState"`
+	// Current value for the IORM objective.
+	Objective pulumi.StringInput `pulumi:"objective"`
 }
 
 func (GetCloudVmClusterIormConfigCacheArgs) ElementType() reflect.Type {
@@ -8531,18 +8608,22 @@ func (o GetCloudVmClusterIormConfigCacheOutput) ToGetCloudVmClusterIormConfigCac
 	return o
 }
 
+// List of IORM (I/O Resource Manager) database plans for the VM cluster. See `dbPlans` Block below.
 func (o GetCloudVmClusterIormConfigCacheOutput) DbPlans() GetCloudVmClusterIormConfigCacheDbPlanArrayOutput {
 	return o.ApplyT(func(v GetCloudVmClusterIormConfigCache) []GetCloudVmClusterIormConfigCacheDbPlan { return v.DbPlans }).(GetCloudVmClusterIormConfigCacheDbPlanArrayOutput)
 }
 
+// Additional information about the current lifecycle state of the IORM configuration.
 func (o GetCloudVmClusterIormConfigCacheOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudVmClusterIormConfigCache) string { return v.LifecycleDetails }).(pulumi.StringOutput)
 }
 
+// Current lifecycle state of the IORM configuration.
 func (o GetCloudVmClusterIormConfigCacheOutput) LifecycleState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudVmClusterIormConfigCache) string { return v.LifecycleState }).(pulumi.StringOutput)
 }
 
+// Current value for the IORM objective.
 func (o GetCloudVmClusterIormConfigCacheOutput) Objective() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudVmClusterIormConfigCache) string { return v.Objective }).(pulumi.StringOutput)
 }
@@ -8568,9 +8649,12 @@ func (o GetCloudVmClusterIormConfigCacheArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetCloudVmClusterIormConfigCacheDbPlan struct {
-	DbName          string `pulumi:"dbName"`
+	// Database name to which the IORM plan applies.
+	DbName string `pulumi:"dbName"`
+	// Flash cache limit for the database plan.
 	FlashCacheLimit string `pulumi:"flashCacheLimit"`
-	Share           int    `pulumi:"share"`
+	// Relative priority of the database in the IORM plan.
+	Share int `pulumi:"share"`
 }
 
 // GetCloudVmClusterIormConfigCacheDbPlanInput is an input type that accepts GetCloudVmClusterIormConfigCacheDbPlanArgs and GetCloudVmClusterIormConfigCacheDbPlanOutput values.
@@ -8585,9 +8669,12 @@ type GetCloudVmClusterIormConfigCacheDbPlanInput interface {
 }
 
 type GetCloudVmClusterIormConfigCacheDbPlanArgs struct {
-	DbName          pulumi.StringInput `pulumi:"dbName"`
+	// Database name to which the IORM plan applies.
+	DbName pulumi.StringInput `pulumi:"dbName"`
+	// Flash cache limit for the database plan.
 	FlashCacheLimit pulumi.StringInput `pulumi:"flashCacheLimit"`
-	Share           pulumi.IntInput    `pulumi:"share"`
+	// Relative priority of the database in the IORM plan.
+	Share pulumi.IntInput `pulumi:"share"`
 }
 
 func (GetCloudVmClusterIormConfigCacheDbPlanArgs) ElementType() reflect.Type {
@@ -8641,14 +8728,17 @@ func (o GetCloudVmClusterIormConfigCacheDbPlanOutput) ToGetCloudVmClusterIormCon
 	return o
 }
 
+// Database name to which the IORM plan applies.
 func (o GetCloudVmClusterIormConfigCacheDbPlanOutput) DbName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudVmClusterIormConfigCacheDbPlan) string { return v.DbName }).(pulumi.StringOutput)
 }
 
+// Flash cache limit for the database plan.
 func (o GetCloudVmClusterIormConfigCacheDbPlanOutput) FlashCacheLimit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudVmClusterIormConfigCacheDbPlan) string { return v.FlashCacheLimit }).(pulumi.StringOutput)
 }
 
+// Relative priority of the database in the IORM plan.
 func (o GetCloudVmClusterIormConfigCacheDbPlanOutput) Share() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCloudVmClusterIormConfigCacheDbPlan) int { return v.Share }).(pulumi.IntOutput)
 }
@@ -10057,16 +10147,26 @@ func (o GetGiVersionsGiVersionArrayOutput) Index(i pulumi.IntInput) GetGiVersion
 }
 
 type GetNetworkManagedService struct {
+	// Cross-region S3 restore sources access configuration. See `crossRegionS3RestoreSourcesAccess` Block below.
 	CrossRegionS3RestoreSourcesAccesses []GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess `pulumi:"crossRegionS3RestoreSourcesAccesses"`
-	KmsAccesses                         []GetNetworkManagedServiceKmsAccess                         `pulumi:"kmsAccesses"`
-	ManagedS3BackupAccesses             []GetNetworkManagedServiceManagedS3BackupAccess             `pulumi:"managedS3BackupAccesses"`
-	ManagedServiceIpv4Cidrs             []string                                                    `pulumi:"managedServiceIpv4Cidrs"`
-	ResourceGatewayArn                  string                                                      `pulumi:"resourceGatewayArn"`
-	S3Accesses                          []GetNetworkManagedServiceS3Access                          `pulumi:"s3Accesses"`
-	ServiceNetworkArn                   string                                                      `pulumi:"serviceNetworkArn"`
-	ServiceNetworkEndpoints             []GetNetworkManagedServiceServiceNetworkEndpoint            `pulumi:"serviceNetworkEndpoints"`
-	StsAccesses                         []GetNetworkManagedServiceStsAccess                         `pulumi:"stsAccesses"`
-	ZeroTlAccesses                      []GetNetworkManagedServiceZeroTlAccess                      `pulumi:"zeroTlAccesses"`
+	// Amazon KMS access configuration. See `kmsAccess` Block below.
+	KmsAccesses []GetNetworkManagedServiceKmsAccess `pulumi:"kmsAccesses"`
+	// Managed S3 backup access configuration. See `managedS3BackupAccess` Block below.
+	ManagedS3BackupAccesses []GetNetworkManagedServiceManagedS3BackupAccess `pulumi:"managedS3BackupAccesses"`
+	// List of IPv4 CIDR ranges used by the managed services.
+	ManagedServiceIpv4Cidrs []string `pulumi:"managedServiceIpv4Cidrs"`
+	// ARN of the resource gateway.
+	ResourceGatewayArn string `pulumi:"resourceGatewayArn"`
+	// Amazon S3 access configuration. See `s3Access` Block below.
+	S3Accesses []GetNetworkManagedServiceS3Access `pulumi:"s3Accesses"`
+	// ARN of the service network.
+	ServiceNetworkArn string `pulumi:"serviceNetworkArn"`
+	// Service network endpoint configuration. See `serviceNetworkEndpoint` Block below.
+	ServiceNetworkEndpoints []GetNetworkManagedServiceServiceNetworkEndpoint `pulumi:"serviceNetworkEndpoints"`
+	// Amazon STS access configuration. See `stsAccess` Block below.
+	StsAccesses []GetNetworkManagedServiceStsAccess `pulumi:"stsAccesses"`
+	// Zero-ETL access configuration. See `zeroTlAccess` Block below.
+	ZeroTlAccesses []GetNetworkManagedServiceZeroTlAccess `pulumi:"zeroTlAccesses"`
 }
 
 // GetNetworkManagedServiceInput is an input type that accepts GetNetworkManagedServiceArgs and GetNetworkManagedServiceOutput values.
@@ -10081,16 +10181,26 @@ type GetNetworkManagedServiceInput interface {
 }
 
 type GetNetworkManagedServiceArgs struct {
+	// Cross-region S3 restore sources access configuration. See `crossRegionS3RestoreSourcesAccess` Block below.
 	CrossRegionS3RestoreSourcesAccesses GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessArrayInput `pulumi:"crossRegionS3RestoreSourcesAccesses"`
-	KmsAccesses                         GetNetworkManagedServiceKmsAccessArrayInput                         `pulumi:"kmsAccesses"`
-	ManagedS3BackupAccesses             GetNetworkManagedServiceManagedS3BackupAccessArrayInput             `pulumi:"managedS3BackupAccesses"`
-	ManagedServiceIpv4Cidrs             pulumi.StringArrayInput                                             `pulumi:"managedServiceIpv4Cidrs"`
-	ResourceGatewayArn                  pulumi.StringInput                                                  `pulumi:"resourceGatewayArn"`
-	S3Accesses                          GetNetworkManagedServiceS3AccessArrayInput                          `pulumi:"s3Accesses"`
-	ServiceNetworkArn                   pulumi.StringInput                                                  `pulumi:"serviceNetworkArn"`
-	ServiceNetworkEndpoints             GetNetworkManagedServiceServiceNetworkEndpointArrayInput            `pulumi:"serviceNetworkEndpoints"`
-	StsAccesses                         GetNetworkManagedServiceStsAccessArrayInput                         `pulumi:"stsAccesses"`
-	ZeroTlAccesses                      GetNetworkManagedServiceZeroTlAccessArrayInput                      `pulumi:"zeroTlAccesses"`
+	// Amazon KMS access configuration. See `kmsAccess` Block below.
+	KmsAccesses GetNetworkManagedServiceKmsAccessArrayInput `pulumi:"kmsAccesses"`
+	// Managed S3 backup access configuration. See `managedS3BackupAccess` Block below.
+	ManagedS3BackupAccesses GetNetworkManagedServiceManagedS3BackupAccessArrayInput `pulumi:"managedS3BackupAccesses"`
+	// List of IPv4 CIDR ranges used by the managed services.
+	ManagedServiceIpv4Cidrs pulumi.StringArrayInput `pulumi:"managedServiceIpv4Cidrs"`
+	// ARN of the resource gateway.
+	ResourceGatewayArn pulumi.StringInput `pulumi:"resourceGatewayArn"`
+	// Amazon S3 access configuration. See `s3Access` Block below.
+	S3Accesses GetNetworkManagedServiceS3AccessArrayInput `pulumi:"s3Accesses"`
+	// ARN of the service network.
+	ServiceNetworkArn pulumi.StringInput `pulumi:"serviceNetworkArn"`
+	// Service network endpoint configuration. See `serviceNetworkEndpoint` Block below.
+	ServiceNetworkEndpoints GetNetworkManagedServiceServiceNetworkEndpointArrayInput `pulumi:"serviceNetworkEndpoints"`
+	// Amazon STS access configuration. See `stsAccess` Block below.
+	StsAccesses GetNetworkManagedServiceStsAccessArrayInput `pulumi:"stsAccesses"`
+	// Zero-ETL access configuration. See `zeroTlAccess` Block below.
+	ZeroTlAccesses GetNetworkManagedServiceZeroTlAccessArrayInput `pulumi:"zeroTlAccesses"`
 }
 
 func (GetNetworkManagedServiceArgs) ElementType() reflect.Type {
@@ -10144,48 +10254,58 @@ func (o GetNetworkManagedServiceOutput) ToGetNetworkManagedServiceOutputWithCont
 	return o
 }
 
+// Cross-region S3 restore sources access configuration. See `crossRegionS3RestoreSourcesAccess` Block below.
 func (o GetNetworkManagedServiceOutput) CrossRegionS3RestoreSourcesAccesses() GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess {
 		return v.CrossRegionS3RestoreSourcesAccesses
 	}).(GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessArrayOutput)
 }
 
+// Amazon KMS access configuration. See `kmsAccess` Block below.
 func (o GetNetworkManagedServiceOutput) KmsAccesses() GetNetworkManagedServiceKmsAccessArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []GetNetworkManagedServiceKmsAccess { return v.KmsAccesses }).(GetNetworkManagedServiceKmsAccessArrayOutput)
 }
 
+// Managed S3 backup access configuration. See `managedS3BackupAccess` Block below.
 func (o GetNetworkManagedServiceOutput) ManagedS3BackupAccesses() GetNetworkManagedServiceManagedS3BackupAccessArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []GetNetworkManagedServiceManagedS3BackupAccess {
 		return v.ManagedS3BackupAccesses
 	}).(GetNetworkManagedServiceManagedS3BackupAccessArrayOutput)
 }
 
+// List of IPv4 CIDR ranges used by the managed services.
 func (o GetNetworkManagedServiceOutput) ManagedServiceIpv4Cidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []string { return v.ManagedServiceIpv4Cidrs }).(pulumi.StringArrayOutput)
 }
 
+// ARN of the resource gateway.
 func (o GetNetworkManagedServiceOutput) ResourceGatewayArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) string { return v.ResourceGatewayArn }).(pulumi.StringOutput)
 }
 
+// Amazon S3 access configuration. See `s3Access` Block below.
 func (o GetNetworkManagedServiceOutput) S3Accesses() GetNetworkManagedServiceS3AccessArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []GetNetworkManagedServiceS3Access { return v.S3Accesses }).(GetNetworkManagedServiceS3AccessArrayOutput)
 }
 
+// ARN of the service network.
 func (o GetNetworkManagedServiceOutput) ServiceNetworkArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) string { return v.ServiceNetworkArn }).(pulumi.StringOutput)
 }
 
+// Service network endpoint configuration. See `serviceNetworkEndpoint` Block below.
 func (o GetNetworkManagedServiceOutput) ServiceNetworkEndpoints() GetNetworkManagedServiceServiceNetworkEndpointArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []GetNetworkManagedServiceServiceNetworkEndpoint {
 		return v.ServiceNetworkEndpoints
 	}).(GetNetworkManagedServiceServiceNetworkEndpointArrayOutput)
 }
 
+// Amazon STS access configuration. See `stsAccess` Block below.
 func (o GetNetworkManagedServiceOutput) StsAccesses() GetNetworkManagedServiceStsAccessArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []GetNetworkManagedServiceStsAccess { return v.StsAccesses }).(GetNetworkManagedServiceStsAccessArrayOutput)
 }
 
+// Zero-ETL access configuration. See `zeroTlAccess` Block below.
 func (o GetNetworkManagedServiceOutput) ZeroTlAccesses() GetNetworkManagedServiceZeroTlAccessArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedService) []GetNetworkManagedServiceZeroTlAccess { return v.ZeroTlAccesses }).(GetNetworkManagedServiceZeroTlAccessArrayOutput)
 }
@@ -10211,10 +10331,11 @@ func (o GetNetworkManagedServiceArrayOutput) Index(i pulumi.IntInput) GetNetwork
 }
 
 type GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess struct {
+	// List of IPv4 addresses for the Amazon STS access.
 	Ipv4Addresses []string `pulumi:"ipv4Addresses"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region string `pulumi:"region"`
-	// Status of the network resource.
+	// Status of the Zero-ETL access.
 	Status string `pulumi:"status"`
 }
 
@@ -10230,10 +10351,11 @@ type GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessInput interface {
 }
 
 type GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessArgs struct {
+	// List of IPv4 addresses for the Amazon STS access.
 	Ipv4Addresses pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringInput `pulumi:"region"`
-	// Status of the network resource.
+	// Status of the Zero-ETL access.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -10288,6 +10410,7 @@ func (o GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessOutput) ToGetNe
 	return o
 }
 
+// List of IPv4 addresses for the Amazon STS access.
 func (o GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessOutput) Ipv4Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess) []string { return v.Ipv4Addresses }).(pulumi.StringArrayOutput)
 }
@@ -10297,7 +10420,7 @@ func (o GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessOutput) Region(
 	return o.ApplyT(func(v GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Status of the network resource.
+// Status of the Zero-ETL access.
 func (o GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -10323,10 +10446,13 @@ func (o GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessArrayOutput) In
 }
 
 type GetNetworkManagedServiceKmsAccess struct {
-	DomainName        string   `pulumi:"domainName"`
-	Ipv4Addresses     []string `pulumi:"ipv4Addresses"`
-	KmsPolicyDocument string   `pulumi:"kmsPolicyDocument"`
-	// Status of the network resource.
+	// Domain name for which the DNS queries are forwarded.
+	DomainName string `pulumi:"domainName"`
+	// List of IPv4 addresses for the Amazon STS access.
+	Ipv4Addresses []string `pulumi:"ipv4Addresses"`
+	// Endpoint policy for the Amazon KMS access.
+	KmsPolicyDocument string `pulumi:"kmsPolicyDocument"`
+	// Status of the Zero-ETL access.
 	Status string `pulumi:"status"`
 }
 
@@ -10342,10 +10468,13 @@ type GetNetworkManagedServiceKmsAccessInput interface {
 }
 
 type GetNetworkManagedServiceKmsAccessArgs struct {
-	DomainName        pulumi.StringInput      `pulumi:"domainName"`
-	Ipv4Addresses     pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
-	KmsPolicyDocument pulumi.StringInput      `pulumi:"kmsPolicyDocument"`
-	// Status of the network resource.
+	// Domain name for which the DNS queries are forwarded.
+	DomainName pulumi.StringInput `pulumi:"domainName"`
+	// List of IPv4 addresses for the Amazon STS access.
+	Ipv4Addresses pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
+	// Endpoint policy for the Amazon KMS access.
+	KmsPolicyDocument pulumi.StringInput `pulumi:"kmsPolicyDocument"`
+	// Status of the Zero-ETL access.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -10400,19 +10529,22 @@ func (o GetNetworkManagedServiceKmsAccessOutput) ToGetNetworkManagedServiceKmsAc
 	return o
 }
 
+// Domain name for which the DNS queries are forwarded.
 func (o GetNetworkManagedServiceKmsAccessOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceKmsAccess) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
+// List of IPv4 addresses for the Amazon STS access.
 func (o GetNetworkManagedServiceKmsAccessOutput) Ipv4Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceKmsAccess) []string { return v.Ipv4Addresses }).(pulumi.StringArrayOutput)
 }
 
+// Endpoint policy for the Amazon KMS access.
 func (o GetNetworkManagedServiceKmsAccessOutput) KmsPolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceKmsAccess) string { return v.KmsPolicyDocument }).(pulumi.StringOutput)
 }
 
-// Status of the network resource.
+// Status of the Zero-ETL access.
 func (o GetNetworkManagedServiceKmsAccessOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceKmsAccess) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -10438,8 +10570,9 @@ func (o GetNetworkManagedServiceKmsAccessArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetNetworkManagedServiceManagedS3BackupAccess struct {
+	// List of IPv4 addresses for the Amazon STS access.
 	Ipv4Addresses []string `pulumi:"ipv4Addresses"`
-	// Status of the network resource.
+	// Status of the Zero-ETL access.
 	Status string `pulumi:"status"`
 }
 
@@ -10455,8 +10588,9 @@ type GetNetworkManagedServiceManagedS3BackupAccessInput interface {
 }
 
 type GetNetworkManagedServiceManagedS3BackupAccessArgs struct {
+	// List of IPv4 addresses for the Amazon STS access.
 	Ipv4Addresses pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
-	// Status of the network resource.
+	// Status of the Zero-ETL access.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -10511,11 +10645,12 @@ func (o GetNetworkManagedServiceManagedS3BackupAccessOutput) ToGetNetworkManaged
 	return o
 }
 
+// List of IPv4 addresses for the Amazon STS access.
 func (o GetNetworkManagedServiceManagedS3BackupAccessOutput) Ipv4Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceManagedS3BackupAccess) []string { return v.Ipv4Addresses }).(pulumi.StringArrayOutput)
 }
 
-// Status of the network resource.
+// Status of the Zero-ETL access.
 func (o GetNetworkManagedServiceManagedS3BackupAccessOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceManagedS3BackupAccess) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -10541,10 +10676,13 @@ func (o GetNetworkManagedServiceManagedS3BackupAccessArrayOutput) Index(i pulumi
 }
 
 type GetNetworkManagedServiceS3Access struct {
-	DomainName       string   `pulumi:"domainName"`
-	Ipv4Addresses    []string `pulumi:"ipv4Addresses"`
-	S3PolicyDocument string   `pulumi:"s3PolicyDocument"`
-	// Status of the network resource.
+	// Domain name for which the DNS queries are forwarded.
+	DomainName string `pulumi:"domainName"`
+	// List of IPv4 addresses for the Amazon STS access.
+	Ipv4Addresses []string `pulumi:"ipv4Addresses"`
+	// Endpoint policy for the Amazon S3 access.
+	S3PolicyDocument string `pulumi:"s3PolicyDocument"`
+	// Status of the Zero-ETL access.
 	Status string `pulumi:"status"`
 }
 
@@ -10560,10 +10698,13 @@ type GetNetworkManagedServiceS3AccessInput interface {
 }
 
 type GetNetworkManagedServiceS3AccessArgs struct {
-	DomainName       pulumi.StringInput      `pulumi:"domainName"`
-	Ipv4Addresses    pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
-	S3PolicyDocument pulumi.StringInput      `pulumi:"s3PolicyDocument"`
-	// Status of the network resource.
+	// Domain name for which the DNS queries are forwarded.
+	DomainName pulumi.StringInput `pulumi:"domainName"`
+	// List of IPv4 addresses for the Amazon STS access.
+	Ipv4Addresses pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
+	// Endpoint policy for the Amazon S3 access.
+	S3PolicyDocument pulumi.StringInput `pulumi:"s3PolicyDocument"`
+	// Status of the Zero-ETL access.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -10618,19 +10759,22 @@ func (o GetNetworkManagedServiceS3AccessOutput) ToGetNetworkManagedServiceS3Acce
 	return o
 }
 
+// Domain name for which the DNS queries are forwarded.
 func (o GetNetworkManagedServiceS3AccessOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceS3Access) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
+// List of IPv4 addresses for the Amazon STS access.
 func (o GetNetworkManagedServiceS3AccessOutput) Ipv4Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceS3Access) []string { return v.Ipv4Addresses }).(pulumi.StringArrayOutput)
 }
 
+// Endpoint policy for the Amazon S3 access.
 func (o GetNetworkManagedServiceS3AccessOutput) S3PolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceS3Access) string { return v.S3PolicyDocument }).(pulumi.StringOutput)
 }
 
-// Status of the network resource.
+// Status of the Zero-ETL access.
 func (o GetNetworkManagedServiceS3AccessOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceS3Access) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -10656,7 +10800,9 @@ func (o GetNetworkManagedServiceS3AccessArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetNetworkManagedServiceServiceNetworkEndpoint struct {
-	VpcEndpointId   string `pulumi:"vpcEndpointId"`
+	// Unique identifier of the VPC endpoint.
+	VpcEndpointId string `pulumi:"vpcEndpointId"`
+	// Type of the VPC endpoint.
 	VpcEndpointType string `pulumi:"vpcEndpointType"`
 }
 
@@ -10672,7 +10818,9 @@ type GetNetworkManagedServiceServiceNetworkEndpointInput interface {
 }
 
 type GetNetworkManagedServiceServiceNetworkEndpointArgs struct {
-	VpcEndpointId   pulumi.StringInput `pulumi:"vpcEndpointId"`
+	// Unique identifier of the VPC endpoint.
+	VpcEndpointId pulumi.StringInput `pulumi:"vpcEndpointId"`
+	// Type of the VPC endpoint.
 	VpcEndpointType pulumi.StringInput `pulumi:"vpcEndpointType"`
 }
 
@@ -10727,10 +10875,12 @@ func (o GetNetworkManagedServiceServiceNetworkEndpointOutput) ToGetNetworkManage
 	return o
 }
 
+// Unique identifier of the VPC endpoint.
 func (o GetNetworkManagedServiceServiceNetworkEndpointOutput) VpcEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceServiceNetworkEndpoint) string { return v.VpcEndpointId }).(pulumi.StringOutput)
 }
 
+// Type of the VPC endpoint.
 func (o GetNetworkManagedServiceServiceNetworkEndpointOutput) VpcEndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceServiceNetworkEndpoint) string { return v.VpcEndpointType }).(pulumi.StringOutput)
 }
@@ -10756,10 +10906,13 @@ func (o GetNetworkManagedServiceServiceNetworkEndpointArrayOutput) Index(i pulum
 }
 
 type GetNetworkManagedServiceStsAccess struct {
-	DomainName    string   `pulumi:"domainName"`
+	// Domain name for which the DNS queries are forwarded.
+	DomainName string `pulumi:"domainName"`
+	// List of IPv4 addresses for the Amazon STS access.
 	Ipv4Addresses []string `pulumi:"ipv4Addresses"`
-	// Status of the network resource.
-	Status            string `pulumi:"status"`
+	// Status of the Zero-ETL access.
+	Status string `pulumi:"status"`
+	// Endpoint policy for the Amazon STS access.
 	StsPolicyDocument string `pulumi:"stsPolicyDocument"`
 }
 
@@ -10775,10 +10928,13 @@ type GetNetworkManagedServiceStsAccessInput interface {
 }
 
 type GetNetworkManagedServiceStsAccessArgs struct {
-	DomainName    pulumi.StringInput      `pulumi:"domainName"`
+	// Domain name for which the DNS queries are forwarded.
+	DomainName pulumi.StringInput `pulumi:"domainName"`
+	// List of IPv4 addresses for the Amazon STS access.
 	Ipv4Addresses pulumi.StringArrayInput `pulumi:"ipv4Addresses"`
-	// Status of the network resource.
-	Status            pulumi.StringInput `pulumi:"status"`
+	// Status of the Zero-ETL access.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Endpoint policy for the Amazon STS access.
 	StsPolicyDocument pulumi.StringInput `pulumi:"stsPolicyDocument"`
 }
 
@@ -10833,19 +10989,22 @@ func (o GetNetworkManagedServiceStsAccessOutput) ToGetNetworkManagedServiceStsAc
 	return o
 }
 
+// Domain name for which the DNS queries are forwarded.
 func (o GetNetworkManagedServiceStsAccessOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceStsAccess) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
+// List of IPv4 addresses for the Amazon STS access.
 func (o GetNetworkManagedServiceStsAccessOutput) Ipv4Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceStsAccess) []string { return v.Ipv4Addresses }).(pulumi.StringArrayOutput)
 }
 
-// Status of the network resource.
+// Status of the Zero-ETL access.
 func (o GetNetworkManagedServiceStsAccessOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceStsAccess) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// Endpoint policy for the Amazon STS access.
 func (o GetNetworkManagedServiceStsAccessOutput) StsPolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceStsAccess) string { return v.StsPolicyDocument }).(pulumi.StringOutput)
 }
@@ -10871,8 +11030,9 @@ func (o GetNetworkManagedServiceStsAccessArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetNetworkManagedServiceZeroTlAccess struct {
+	// CIDR range for the Zero-ETL access.
 	Cidr string `pulumi:"cidr"`
-	// Status of the network resource.
+	// Status of the Zero-ETL access.
 	Status string `pulumi:"status"`
 }
 
@@ -10888,8 +11048,9 @@ type GetNetworkManagedServiceZeroTlAccessInput interface {
 }
 
 type GetNetworkManagedServiceZeroTlAccessArgs struct {
+	// CIDR range for the Zero-ETL access.
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// Status of the network resource.
+	// Status of the Zero-ETL access.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -10944,11 +11105,12 @@ func (o GetNetworkManagedServiceZeroTlAccessOutput) ToGetNetworkManagedServiceZe
 	return o
 }
 
+// CIDR range for the Zero-ETL access.
 func (o GetNetworkManagedServiceZeroTlAccessOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceZeroTlAccess) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// Status of the network resource.
+// Status of the Zero-ETL access.
 func (o GetNetworkManagedServiceZeroTlAccessOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkManagedServiceZeroTlAccess) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -10974,7 +11136,9 @@ func (o GetNetworkManagedServiceZeroTlAccessArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetNetworkOciDnsForwardingConfig struct {
-	DomainName       string `pulumi:"domainName"`
+	// Domain name for which the DNS queries are forwarded.
+	DomainName string `pulumi:"domainName"`
+	// IP address of the OCI DNS listener.
 	OciDnsListenerIp string `pulumi:"ociDnsListenerIp"`
 }
 
@@ -10990,7 +11154,9 @@ type GetNetworkOciDnsForwardingConfigInput interface {
 }
 
 type GetNetworkOciDnsForwardingConfigArgs struct {
-	DomainName       pulumi.StringInput `pulumi:"domainName"`
+	// Domain name for which the DNS queries are forwarded.
+	DomainName pulumi.StringInput `pulumi:"domainName"`
+	// IP address of the OCI DNS listener.
 	OciDnsListenerIp pulumi.StringInput `pulumi:"ociDnsListenerIp"`
 }
 
@@ -11045,10 +11211,12 @@ func (o GetNetworkOciDnsForwardingConfigOutput) ToGetNetworkOciDnsForwardingConf
 	return o
 }
 
+// Domain name for which the DNS queries are forwarded.
 func (o GetNetworkOciDnsForwardingConfigOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOciDnsForwardingConfig) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
+// IP address of the OCI DNS listener.
 func (o GetNetworkOciDnsForwardingConfigOutput) OciDnsListenerIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkOciDnsForwardingConfig) string { return v.OciDnsListenerIp }).(pulumi.StringOutput)
 }

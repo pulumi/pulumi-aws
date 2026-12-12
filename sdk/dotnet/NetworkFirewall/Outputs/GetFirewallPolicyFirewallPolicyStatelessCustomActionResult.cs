@@ -13,7 +13,13 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatelessCustomActionResult
     {
+        /// <summary>
+        /// Custom action associated with the `ActionName`. See `ActionDefinition` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionResult> ActionDefinitions;
+        /// <summary>
+        /// Name of the custom action.
+        /// </summary>
         public readonly string ActionName;
 
         [OutputConstructor]

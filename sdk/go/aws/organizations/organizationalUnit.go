@@ -65,13 +65,13 @@ type OrganizationalUnit struct {
 	Accounts OrganizationalUnitAccountArrayOutput `pulumi:"accounts"`
 	// ARN of the organizational unit
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name for the organizational unit
+	// Name for the organizational unit
 	Name pulumi.StringOutput `pulumi:"name"`
 	// ID of the parent organizational unit, which may be the root
 	ParentId pulumi.StringOutput `pulumi:"parentId"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -112,13 +112,13 @@ type organizationalUnitState struct {
 	Accounts []OrganizationalUnitAccount `pulumi:"accounts"`
 	// ARN of the organizational unit
 	Arn *string `pulumi:"arn"`
-	// The name for the organizational unit
+	// Name for the organizational unit
 	Name *string `pulumi:"name"`
 	// ID of the parent organizational unit, which may be the root
 	ParentId *string `pulumi:"parentId"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
@@ -127,13 +127,13 @@ type OrganizationalUnitState struct {
 	Accounts OrganizationalUnitAccountArrayInput
 	// ARN of the organizational unit
 	Arn pulumi.StringPtrInput
-	// The name for the organizational unit
+	// Name for the organizational unit
 	Name pulumi.StringPtrInput
 	// ID of the parent organizational unit, which may be the root
 	ParentId pulumi.StringPtrInput
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -148,7 +148,7 @@ func OrganizationalUnitExists(ctx *pulumi.Context,
 }
 
 type organizationalUnitArgs struct {
-	// The name for the organizational unit
+	// Name for the organizational unit
 	Name *string `pulumi:"name"`
 	// ID of the parent organizational unit, which may be the root
 	ParentId string `pulumi:"parentId"`
@@ -158,7 +158,7 @@ type organizationalUnitArgs struct {
 
 // The set of arguments for constructing a OrganizationalUnit resource.
 type OrganizationalUnitArgs struct {
-	// The name for the organizational unit
+	// Name for the organizational unit
 	Name pulumi.StringPtrInput
 	// ID of the parent organizational unit, which may be the root
 	ParentId pulumi.StringInput
@@ -263,7 +263,7 @@ func (o OrganizationalUnitOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationalUnit) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name for the organizational unit
+// Name for the organizational unit
 func (o OrganizationalUnitOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationalUnit) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -278,7 +278,7 @@ func (o OrganizationalUnitOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *OrganizationalUnit) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o OrganizationalUnitOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *OrganizationalUnit) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

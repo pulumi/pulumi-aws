@@ -169,14 +169,14 @@ public final class ConnectAttachmentState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      * 
      */
     @Import(name="routingPolicyLabel")
     private @Nullable Output<String> routingPolicyLabel;
 
     /**
-     * @return The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * @return Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      * 
      */
     public Optional<Output<String>> routingPolicyLabel() {
@@ -512,7 +512,7 @@ public final class ConnectAttachmentState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param routingPolicyLabel The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+         * @param routingPolicyLabel Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class ConnectAttachmentState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param routingPolicyLabel The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+         * @param routingPolicyLabel Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
          * 
          * @return builder
          * 

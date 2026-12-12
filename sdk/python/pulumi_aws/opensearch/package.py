@@ -32,7 +32,7 @@ class PackageArgs:
 
         :param pulumi.Input[_builtins.str] package_name: Unique name for the package.
         :param pulumi.Input['PackagePackageSourceArgs'] package_source: Configuration block for the package source options.
-        :param pulumi.Input[_builtins.str] package_type: The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        :param pulumi.Input[_builtins.str] package_type: Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         :param pulumi.Input[_builtins.str] engine_version: Engine version that the package is compatible with. This argument is required and only valid when `package_type` is `ZIP-PLUGIN`. Format: `OpenSearch_X.Y` or `Elasticsearch_X.Y`, where `X` and `Y` are the major and minor version numbers, respectively.
         :param pulumi.Input[_builtins.str] package_description: Description of the package.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -75,7 +75,7 @@ class PackageArgs:
     @pulumi.getter(name="packageType")
     def package_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         """
         return pulumi.get(self, "package_type")
 
@@ -134,12 +134,13 @@ class _PackageState:
         """
         Input properties used for looking up and filtering Package resources.
 
-        :param pulumi.Input[_builtins.str] available_package_version: The current version of the package.
+        :param pulumi.Input[_builtins.str] available_package_version: Current version of the package.
         :param pulumi.Input[_builtins.str] engine_version: Engine version that the package is compatible with. This argument is required and only valid when `package_type` is `ZIP-PLUGIN`. Format: `OpenSearch_X.Y` or `Elasticsearch_X.Y`, where `X` and `Y` are the major and minor version numbers, respectively.
         :param pulumi.Input[_builtins.str] package_description: Description of the package.
+        :param pulumi.Input[_builtins.str] package_id: ID of the package.
         :param pulumi.Input[_builtins.str] package_name: Unique name for the package.
         :param pulumi.Input['PackagePackageSourceArgs'] package_source: Configuration block for the package source options.
-        :param pulumi.Input[_builtins.str] package_type: The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        :param pulumi.Input[_builtins.str] package_type: Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if available_package_version is not None:
@@ -163,7 +164,7 @@ class _PackageState:
     @pulumi.getter(name="availablePackageVersion")
     def available_package_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The current version of the package.
+        Current version of the package.
         """
         return pulumi.get(self, "available_package_version")
 
@@ -198,6 +199,9 @@ class _PackageState:
     @_builtins.property
     @pulumi.getter(name="packageId")
     def package_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the package.
+        """
         return pulumi.get(self, "package_id")
 
     @package_id.setter
@@ -232,7 +236,7 @@ class _PackageState:
     @pulumi.getter(name="packageType")
     def package_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         """
         return pulumi.get(self, "package_type")
 
@@ -308,7 +312,7 @@ class Package(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] package_description: Description of the package.
         :param pulumi.Input[_builtins.str] package_name: Unique name for the package.
         :param pulumi.Input[Union['PackagePackageSourceArgs', 'PackagePackageSourceArgsDict', 'outputs.PackagePackageSource']] package_source: Configuration block for the package source options.
-        :param pulumi.Input[_builtins.str] package_type: The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        :param pulumi.Input[_builtins.str] package_type: Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -422,12 +426,13 @@ class Package(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] available_package_version: The current version of the package.
+        :param pulumi.Input[_builtins.str] available_package_version: Current version of the package.
         :param pulumi.Input[_builtins.str] engine_version: Engine version that the package is compatible with. This argument is required and only valid when `package_type` is `ZIP-PLUGIN`. Format: `OpenSearch_X.Y` or `Elasticsearch_X.Y`, where `X` and `Y` are the major and minor version numbers, respectively.
         :param pulumi.Input[_builtins.str] package_description: Description of the package.
+        :param pulumi.Input[_builtins.str] package_id: ID of the package.
         :param pulumi.Input[_builtins.str] package_name: Unique name for the package.
         :param pulumi.Input[Union['PackagePackageSourceArgs', 'PackagePackageSourceArgsDict', 'outputs.PackagePackageSource']] package_source: Configuration block for the package source options.
-        :param pulumi.Input[_builtins.str] package_type: The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        :param pulumi.Input[_builtins.str] package_type: Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -470,7 +475,7 @@ class Package(pulumi.CustomResource):
     @pulumi.getter(name="availablePackageVersion")
     def available_package_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The current version of the package.
+        Current version of the package.
         """
         return pulumi.get(self, "available_package_version")
 
@@ -493,6 +498,9 @@ class Package(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="packageId")
     def package_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the package.
+        """
         return pulumi.get(self, "package_id")
 
     @_builtins.property
@@ -515,7 +523,7 @@ class Package(pulumi.CustomResource):
     @pulumi.getter(name="packageType")
     def package_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+        Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
         """
         return pulumi.get(self, "package_type")
 

@@ -55,13 +55,13 @@ namespace Pulumi.Aws.NetworkFirewall
     public partial class VpcEndpointAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A description of the VPC endpoint association.
+        /// Description of the VPC endpoint association.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN that identifies the firewall.
+        /// ARN that identifies the firewall.
         /// </summary>
         [Output("firewallArn")]
         public Output<string> FirewallArn { get; private set; } = null!;
@@ -73,7 +73,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        /// ID for a subnet that's used in an association with a firewall. See `SubnetMapping` Block below for details.
         /// </summary>
         [Output("subnetMapping")]
         public Output<Outputs.VpcEndpointAssociationSubnetMapping> SubnetMapping { get; private set; } = null!;
@@ -85,7 +85,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -100,7 +100,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> VpcEndpointAssociationArn { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the VPC endpoint association.
+        /// Unique identifier of the VPC endpoint association.
         /// </summary>
         [Output("vpcEndpointAssociationId")]
         public Output<string> VpcEndpointAssociationId { get; private set; } = null!;
@@ -112,7 +112,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<ImmutableArray<Outputs.VpcEndpointAssociationVpcEndpointAssociationStatus>> VpcEndpointAssociationStatuses { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the VPC for the endpoint association.
+        /// Unique identifier of the VPC for the endpoint association.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -164,13 +164,13 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class VpcEndpointAssociationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A description of the VPC endpoint association.
+        /// Description of the VPC endpoint association.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ARN that identifies the firewall.
+        /// ARN that identifies the firewall.
         /// </summary>
         [Input("firewallArn", required: true)]
         public Input<string> FirewallArn { get; set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        /// ID for a subnet that's used in an association with a firewall. See `SubnetMapping` Block below for details.
         /// </summary>
         [Input("subnetMapping", required: true)]
         public Input<Inputs.VpcEndpointAssociationSubnetMappingArgs> SubnetMapping { get; set; } = null!;
@@ -203,7 +203,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<Inputs.VpcEndpointAssociationTimeoutsArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// The unique identifier of the VPC for the endpoint association.
+        /// Unique identifier of the VPC for the endpoint association.
         /// </summary>
         [Input("vpcId", required: true)]
         public Input<string> VpcId { get; set; } = null!;
@@ -217,13 +217,13 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class VpcEndpointAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A description of the VPC endpoint association.
+        /// Description of the VPC endpoint association.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ARN that identifies the firewall.
+        /// ARN that identifies the firewall.
         /// </summary>
         [Input("firewallArn")]
         public Input<string>? FirewallArn { get; set; }
@@ -235,7 +235,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        /// ID for a subnet that's used in an association with a firewall. See `SubnetMapping` Block below for details.
         /// </summary>
         [Input("subnetMapping")]
         public Input<Inputs.VpcEndpointAssociationSubnetMappingGetArgs>? SubnetMapping { get; set; }
@@ -256,7 +256,7 @@ namespace Pulumi.Aws.NetworkFirewall
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -274,7 +274,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? VpcEndpointAssociationArn { get; set; }
 
         /// <summary>
-        /// The unique identifier of the VPC endpoint association.
+        /// Unique identifier of the VPC endpoint association.
         /// </summary>
         [Input("vpcEndpointAssociationId")]
         public Input<string>? VpcEndpointAssociationId { get; set; }
@@ -292,7 +292,7 @@ namespace Pulumi.Aws.NetworkFirewall
         }
 
         /// <summary>
-        /// The unique identifier of the VPC for the endpoint association.
+        /// Unique identifier of the VPC for the endpoint association.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

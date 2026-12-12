@@ -106,7 +106,7 @@ export class PolicyAttachment extends pulumi.CustomResource {
     }
 
     /**
-     * The unique identifier (ID) of the policy that you want to attach to the target.
+     * Unique identifier (ID) of the policy that you want to attach to the target.
      */
     declare public readonly policyId: pulumi.Output<string>;
     /**
@@ -114,7 +114,7 @@ export class PolicyAttachment extends pulumi.CustomResource {
      */
     declare public readonly skipDestroy: pulumi.Output<boolean | undefined>;
     /**
-     * The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+     * Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
      */
     declare public readonly targetId: pulumi.Output<string>;
 
@@ -156,7 +156,7 @@ export class PolicyAttachment extends pulumi.CustomResource {
  */
 export interface PolicyAttachmentState {
     /**
-     * The unique identifier (ID) of the policy that you want to attach to the target.
+     * Unique identifier (ID) of the policy that you want to attach to the target.
      */
     policyId?: pulumi.Input<string | undefined>;
     /**
@@ -164,7 +164,7 @@ export interface PolicyAttachmentState {
      */
     skipDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+     * Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
      */
     targetId?: pulumi.Input<string | undefined>;
 }
@@ -174,7 +174,7 @@ export interface PolicyAttachmentState {
  */
 export interface PolicyAttachmentArgs {
     /**
-     * The unique identifier (ID) of the policy that you want to attach to the target.
+     * Unique identifier (ID) of the policy that you want to attach to the target.
      */
     policyId: pulumi.Input<string>;
     /**
@@ -182,7 +182,7 @@ export interface PolicyAttachmentArgs {
      */
     skipDestroy?: pulumi.Input<boolean | undefined>;
     /**
-     * The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+     * Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
      */
     targetId: pulumi.Input<string>;
 }

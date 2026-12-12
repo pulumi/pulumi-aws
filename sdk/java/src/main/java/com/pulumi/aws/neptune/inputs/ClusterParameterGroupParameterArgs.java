@@ -32,14 +32,14 @@ public final class ClusterParameterGroupParameterArgs extends com.pulumi.resourc
     }
 
     /**
-     * The name of the neptune parameter.
+     * Name of the neptune parameter.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The name of the neptune parameter.
+     * @return Name of the neptune parameter.
      * 
      */
     public Output<String> name() {
@@ -47,14 +47,14 @@ public final class ClusterParameterGroupParameterArgs extends com.pulumi.resourc
     }
 
     /**
-     * The value of the neptune parameter.
+     * Value of the neptune parameter.
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return The value of the neptune parameter.
+     * @return Value of the neptune parameter.
      * 
      */
     public Output<String> value() {
@@ -109,7 +109,7 @@ public final class ClusterParameterGroupParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param name The name of the neptune parameter.
+         * @param name Name of the neptune parameter.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class ClusterParameterGroupParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param name The name of the neptune parameter.
+         * @param name Name of the neptune parameter.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class ClusterParameterGroupParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param value The value of the neptune parameter.
+         * @param value Value of the neptune parameter.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class ClusterParameterGroupParameterArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param value The value of the neptune parameter.
+         * @param value Value of the neptune parameter.
          * 
          * @return builder
          * 

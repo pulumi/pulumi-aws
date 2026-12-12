@@ -56,18 +56,14 @@ public class TelemetryPipeline extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * Configuration block for the telemetry pipeline. See `configuration` below.
-     * 
-     * The following arguments are optional:
+     * Configuration block for the telemetry pipeline. See `configuration` Block below.
      * 
      */
     @Export(name="configuration", refs={TelemetryPipelineConfiguration.class}, tree="[0]")
     private Output<TelemetryPipelineConfiguration> configuration;
 
     /**
-     * @return Configuration block for the telemetry pipeline. See `configuration` below.
-     * 
-     * The following arguments are optional:
+     * @return Configuration block for the telemetry pipeline. See `configuration` Block below.
      * 
      */
     public Output<TelemetryPipelineConfiguration> configuration() {
@@ -76,12 +72,16 @@ public class TelemetryPipeline extends com.pulumi.resources.CustomResource {
     /**
      * Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
      * @return Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> name() {

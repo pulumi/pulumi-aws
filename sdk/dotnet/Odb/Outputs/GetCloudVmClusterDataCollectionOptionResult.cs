@@ -13,8 +13,17 @@ namespace Pulumi.Aws.Odb.Outputs
     [OutputType]
     public sealed class GetCloudVmClusterDataCollectionOptionResult
     {
+        /// <summary>
+        /// Whether diagnostic events are enabled for the VM cluster.
+        /// </summary>
         public readonly bool IsDiagnosticsEventsEnabled;
+        /// <summary>
+        /// Whether health monitoring is enabled for the VM cluster.
+        /// </summary>
         public readonly bool IsHealthMonitoringEnabled;
+        /// <summary>
+        /// Whether incident logs are enabled for the VM cluster.
+        /// </summary>
         public readonly bool IsIncidentLogsEnabled;
 
         [OutputConstructor]

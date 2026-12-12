@@ -15,14 +15,14 @@ public final class TelemetryPipelineConfigurationArgs extends com.pulumi.resourc
     public static final TelemetryPipelineConfigurationArgs Empty = new TelemetryPipelineConfigurationArgs();
 
     /**
-     * The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+     * Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
      * 
      */
     @Import(name="body", required=true)
     private Output<String> body;
 
     /**
-     * @return The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+     * @return Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
      * 
      */
     public Output<String> body() {
@@ -54,7 +54,7 @@ public final class TelemetryPipelineConfigurationArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param body The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+         * @param body Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class TelemetryPipelineConfigurationArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param body The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+         * @param body Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
          * 
          * @return builder
          * 

@@ -48,14 +48,14 @@ public final class DomainClusterConfigNodeOptionNodeConfigArgs extends com.pulum
     }
 
     /**
-     * The instance type of a particular node type in the cluster.
+     * Instance type of a particular node type in the cluster.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The instance type of a particular node type in the cluster.
+     * @return Instance type of a particular node type in the cluster.
      * 
      */
     public Optional<Output<String>> type() {
@@ -131,7 +131,7 @@ public final class DomainClusterConfigNodeOptionNodeConfigArgs extends com.pulum
         }
 
         /**
-         * @param type The instance type of a particular node type in the cluster.
+         * @param type Instance type of a particular node type in the cluster.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class DomainClusterConfigNodeOptionNodeConfigArgs extends com.pulum
         }
 
         /**
-         * @param type The instance type of a particular node type in the cluster.
+         * @param type Instance type of a particular node type in the cluster.
          * 
          * @return builder
          * 

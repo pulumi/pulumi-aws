@@ -77,7 +77,7 @@ export function getFirewall(args?: GetFirewallArgs, opts?: pulumi.InvokeOptions)
  */
 export interface GetFirewallArgs {
     /**
-     * ARN of the firewall.
+     * ARN of the firewall. One or more of `arn` and `name` is required.
      */
     arn?: string;
     /**
@@ -85,9 +85,7 @@ export interface GetFirewallArgs {
      */
     firewallType?: string;
     /**
-     * Descriptive name of the firewall.
-     *
-     * One or more of `arn` and `name` is required.
+     * Descriptive name of the firewall. One or more of `arn` and `name` is required.
      */
     name?: string;
     /**
@@ -104,12 +102,9 @@ export interface GetFirewallArgs {
  * A collection of values returned by getFirewall.
  */
 export interface GetFirewallResult {
-    /**
-     * ARN of the firewall.
-     */
     readonly arn: string;
     /**
-     * Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+     * Whether the firewall is protected against changes to its Availability Zone configuration.
      */
     readonly availabilityZoneChangeProtection: boolean;
     /**
@@ -117,7 +112,7 @@ export interface GetFirewallResult {
      */
     readonly availabilityZoneMappings: outputs.networkfirewall.GetFirewallAvailabilityZoneMapping[];
     /**
-     * A flag indicating whether the firewall is protected against deletion.
+     * Whether the firewall is protected against deletion.
      */
     readonly deleteProtection: boolean;
     /**
@@ -137,7 +132,7 @@ export interface GetFirewallResult {
      */
     readonly firewallPolicyArn: string;
     /**
-     * A flag indicating whether the firewall is protected against a change to the firewall policy association.
+     * Whether the firewall is protected against a change to the firewall policy association.
      */
     readonly firewallPolicyChangeProtection: boolean;
     /**
@@ -153,13 +148,10 @@ export interface GetFirewallResult {
      * Internet gateway firewall settings. Only set for internet gateway firewalls.
      */
     readonly igwFirewallConfigurations: outputs.networkfirewall.GetFirewallIgwFirewallConfiguration[];
-    /**
-     * Descriptive name of the firewall.
-     */
     readonly name: string;
     readonly region: string;
     /**
-     * A flag indicating whether the firewall is protected against changes to the subnet associations.
+     * Whether the firewall is protected against changes to the subnet associations.
      */
     readonly subnetChangeProtection: boolean;
     /**
@@ -171,11 +163,11 @@ export interface GetFirewallResult {
      */
     readonly tags: {[key: string]: string};
     /**
-     * The unique identifier of the transit gateway associated with this firewall.
+     * Unique identifier of the transit gateway associated with this firewall.
      */
     readonly transitGatewayId: string;
     /**
-     * The AWS account ID that owns the transit gateway.
+     * AWS account ID that owns the transit gateway.
      */
     readonly transitGatewayOwnerAccountId: string;
     /**
@@ -257,7 +249,7 @@ export function getFirewallOutput(args?: GetFirewallOutputArgs, opts?: pulumi.In
  */
 export interface GetFirewallOutputArgs {
     /**
-     * ARN of the firewall.
+     * ARN of the firewall. One or more of `arn` and `name` is required.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
@@ -265,9 +257,7 @@ export interface GetFirewallOutputArgs {
      */
     firewallType?: pulumi.Input<string | undefined>;
     /**
-     * Descriptive name of the firewall.
-     *
-     * One or more of `arn` and `name` is required.
+     * Descriptive name of the firewall. One or more of `arn` and `name` is required.
      */
     name?: pulumi.Input<string | undefined>;
     /**

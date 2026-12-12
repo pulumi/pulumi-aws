@@ -37,14 +37,18 @@ public final class GetServerlessCollectionResult {
      */
     private String description;
     /**
-     * @return A failure code associated with the collection.
+     * @return Failure code associated with the collection.
      * 
      */
     private String failureCode;
+    /**
+     * @return Failure message associated with the collection.
+     * 
+     */
     private String failureMessage;
     private String id;
     /**
-     * @return The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+     * @return ARN of the Amazon Web Services KMS key used to encrypt the collection.
      * 
      */
     private String kmsKeyArn;
@@ -56,12 +60,12 @@ public final class GetServerlessCollectionResult {
     private String name;
     private String region;
     /**
-     * @return Indicates whether standby replicas should be used for a collection.
+     * @return Whether standby replicas should be used for a collection.
      * 
      */
     private String standbyReplicas;
     /**
-     * @return A map of tags to assign to the collection.
+     * @return Map of tags assigned to the collection.
      * 
      */
     private Map<String,String> tags;
@@ -108,12 +112,16 @@ public final class GetServerlessCollectionResult {
         return this.description;
     }
     /**
-     * @return A failure code associated with the collection.
+     * @return Failure code associated with the collection.
      * 
      */
     public String failureCode() {
         return this.failureCode;
     }
+    /**
+     * @return Failure message associated with the collection.
+     * 
+     */
     public String failureMessage() {
         return this.failureMessage;
     }
@@ -121,7 +129,7 @@ public final class GetServerlessCollectionResult {
         return this.id;
     }
     /**
-     * @return The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+     * @return ARN of the Amazon Web Services KMS key used to encrypt the collection.
      * 
      */
     public String kmsKeyArn() {
@@ -141,14 +149,14 @@ public final class GetServerlessCollectionResult {
         return this.region;
     }
     /**
-     * @return Indicates whether standby replicas should be used for a collection.
+     * @return Whether standby replicas should be used for a collection.
      * 
      */
     public String standbyReplicas() {
         return this.standbyReplicas;
     }
     /**
-     * @return A map of tags to assign to the collection.
+     * @return Map of tags assigned to the collection.
      * 
      */
     public Map<String,String> tags() {

@@ -92,14 +92,14 @@ public class FirewallTransitGatewayAttachmentAccepter extends com.pulumi.resourc
         return Codegen.optional(this.timeouts);
     }
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      * 
      */
     @Export(name="transitGatewayAttachmentId", refs={String.class}, tree="[0]")
     private Output<String> transitGatewayAttachmentId;
 
     /**
-     * @return The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * @return Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      * 
      */
     public Output<String> transitGatewayAttachmentId() {

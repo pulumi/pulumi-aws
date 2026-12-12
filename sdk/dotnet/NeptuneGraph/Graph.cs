@@ -61,43 +61,43 @@ namespace Pulumi.Aws.NeptuneGraph
     public partial class Graph : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (String) Graph resource ARN
+        /// Graph resource ARN.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+        /// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `True`.
         /// </summary>
         [Output("deletionProtection")]
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+        /// Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
         /// </summary>
         [Output("endpoint")]
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+        /// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `GraphNamePrefix`.
         /// </summary>
         [Output("graphName")]
         public Output<string> GraphName { get; private set; } = null!;
 
         /// <summary>
-        /// Allows user to specify name prefix and have remainder of name automatically generated.
+        /// Creates a unique name beginning with the specified prefix. Conflicts with `GraphName`.
         /// </summary>
         [Output("graphNamePrefix")]
         public Output<string?> GraphNamePrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+        /// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
         /// </summary>
         [Output("kmsKeyIdentifier")]
         public Output<string> KmsKeyIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+        /// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -105,7 +105,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Output<int> ProvisionedMemory { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+        /// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `False`.
         /// </summary>
         [Output("publicConnectivity")]
         public Output<bool> PublicConnectivity { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+        /// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
         /// </summary>
         [Output("replicaCount")]
         public Output<int> ReplicaCount { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -138,7 +138,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Output<Outputs.GraphTimeouts?> Timeouts { get; private set; } = null!;
 
         /// <summary>
-        /// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+        /// Vector search configuration for the graph. See `VectorSearchConfiguration` Block for details.
         /// </summary>
         [Output("vectorSearchConfiguration")]
         public Output<Outputs.GraphVectorSearchConfiguration?> VectorSearchConfiguration { get; private set; } = null!;
@@ -190,31 +190,31 @@ namespace Pulumi.Aws.NeptuneGraph
     public sealed class GraphArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+        /// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `True`.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+        /// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `GraphNamePrefix`.
         /// </summary>
         [Input("graphName")]
         public Input<string>? GraphName { get; set; }
 
         /// <summary>
-        /// Allows user to specify name prefix and have remainder of name automatically generated.
+        /// Creates a unique name beginning with the specified prefix. Conflicts with `GraphName`.
         /// </summary>
         [Input("graphNamePrefix")]
         public Input<string>? GraphNamePrefix { get; set; }
 
         /// <summary>
-        /// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+        /// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
         /// </summary>
         [Input("kmsKeyIdentifier")]
         public Input<string>? KmsKeyIdentifier { get; set; }
 
         /// <summary>
-        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+        /// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -222,7 +222,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Input<int> ProvisionedMemory { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+        /// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `False`.
         /// </summary>
         [Input("publicConnectivity")]
         public Input<bool>? PublicConnectivity { get; set; }
@@ -234,7 +234,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+        /// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
@@ -255,7 +255,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Input<Inputs.GraphTimeoutsArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+        /// Vector search configuration for the graph. See `VectorSearchConfiguration` Block for details.
         /// </summary>
         [Input("vectorSearchConfiguration")]
         public Input<Inputs.GraphVectorSearchConfigurationArgs>? VectorSearchConfiguration { get; set; }
@@ -269,43 +269,43 @@ namespace Pulumi.Aws.NeptuneGraph
     public sealed class GraphState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (String) Graph resource ARN
+        /// Graph resource ARN.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+        /// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `True`.
         /// </summary>
         [Input("deletionProtection")]
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+        /// Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+        /// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `GraphNamePrefix`.
         /// </summary>
         [Input("graphName")]
         public Input<string>? GraphName { get; set; }
 
         /// <summary>
-        /// Allows user to specify name prefix and have remainder of name automatically generated.
+        /// Creates a unique name beginning with the specified prefix. Conflicts with `GraphName`.
         /// </summary>
         [Input("graphNamePrefix")]
         public Input<string>? GraphNamePrefix { get; set; }
 
         /// <summary>
-        /// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+        /// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
         /// </summary>
         [Input("kmsKeyIdentifier")]
         public Input<string>? KmsKeyIdentifier { get; set; }
 
         /// <summary>
-        /// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+        /// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -313,7 +313,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Input<int>? ProvisionedMemory { get; set; }
 
         /// <summary>
-        /// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+        /// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `False`.
         /// </summary>
         [Input("publicConnectivity")]
         public Input<bool>? PublicConnectivity { get; set; }
@@ -325,7 +325,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+        /// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
         /// </summary>
         [Input("replicaCount")]
         public Input<int>? ReplicaCount { get; set; }
@@ -346,7 +346,7 @@ namespace Pulumi.Aws.NeptuneGraph
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -358,7 +358,7 @@ namespace Pulumi.Aws.NeptuneGraph
         public Input<Inputs.GraphTimeoutsGetArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+        /// Vector search configuration for the graph. See `VectorSearchConfiguration` Block for details.
         /// </summary>
         [Input("vectorSearchConfiguration")]
         public Input<Inputs.GraphVectorSearchConfigurationGetArgs>? VectorSearchConfiguration { get; set; }

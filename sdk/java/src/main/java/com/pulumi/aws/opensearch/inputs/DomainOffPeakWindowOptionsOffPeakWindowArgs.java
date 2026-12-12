@@ -16,14 +16,14 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowArgs extends com.pulum
     public static final DomainOffPeakWindowOptionsOffPeakWindowArgs Empty = new DomainOffPeakWindowOptionsOffPeakWindowArgs();
 
     /**
-     * 10h window for updates
+     * Configuration block for the 10-hour window for updates. Detailed below.
      * 
      */
     @Import(name="windowStartTime")
     private @Nullable Output<DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs> windowStartTime;
 
     /**
-     * @return 10h window for updates
+     * @return Configuration block for the 10-hour window for updates. Detailed below.
      * 
      */
     public Optional<Output<DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs>> windowStartTime() {
@@ -55,7 +55,7 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowArgs extends com.pulum
         }
 
         /**
-         * @param windowStartTime 10h window for updates
+         * @param windowStartTime Configuration block for the 10-hour window for updates. Detailed below.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowArgs extends com.pulum
         }
 
         /**
-         * @param windowStartTime 10h window for updates
+         * @param windowStartTime Configuration block for the 10-hour window for updates. Detailed below.
          * 
          * @return builder
          * 

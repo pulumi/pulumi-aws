@@ -14,7 +14,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
     public sealed class DomainAutoTuneOptionsMaintenanceSchedule
     {
         /// <summary>
-        /// A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+        /// Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
         /// </summary>
         public readonly string CronExpressionForRecurrence;
         /// <summary>

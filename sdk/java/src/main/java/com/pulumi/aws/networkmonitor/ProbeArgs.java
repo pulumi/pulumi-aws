@@ -19,14 +19,14 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
     public static final ProbeArgs Empty = new ProbeArgs();
 
     /**
-     * The destination IP address. This must be either IPV4 or IPV6.
+     * Destination IP address. This must be either IPV4 or IPV6.
      * 
      */
     @Import(name="destination", required=true)
     private Output<String> destination;
 
     /**
-     * @return The destination IP address. This must be either IPV4 or IPV6.
+     * @return Destination IP address. This must be either IPV4 or IPV6.
      * 
      */
     public Output<String> destination() {
@@ -34,14 +34,14 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      * 
      */
     @Import(name="destinationPort")
     private @Nullable Output<Integer> destinationPort;
 
     /**
-     * @return The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * @return Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      * 
      */
     public Optional<Output<Integer>> destinationPort() {
@@ -49,14 +49,14 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      * 
      */
     @Import(name="monitorName", required=true)
     private Output<String> monitorName;
 
     /**
-     * @return The name of the monitor.
+     * @return Name of the monitor.
      * 
      */
     public Output<String> monitorName() {
@@ -64,14 +64,14 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      * 
      */
     @Import(name="packetSize")
     private @Nullable Output<Integer> packetSize;
 
     /**
-     * @return The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * @return Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      * 
      */
     public Optional<Output<Integer>> packetSize() {
@@ -79,14 +79,14 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * @return Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      * 
      */
     public Output<String> protocol() {
@@ -109,14 +109,14 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of the subnet.
+     * ARN of the subnet.
      * 
      */
     @Import(name="sourceArn", required=true)
     private Output<String> sourceArn;
 
     /**
-     * @return The ARN of the subnet.
+     * @return ARN of the subnet.
      * 
      */
     public Output<String> sourceArn() {
@@ -170,7 +170,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destination The destination IP address. This must be either IPV4 or IPV6.
+         * @param destination Destination IP address. This must be either IPV4 or IPV6.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destination The destination IP address. This must be either IPV4 or IPV6.
+         * @param destination Destination IP address. This must be either IPV4 or IPV6.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationPort The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+         * @param destinationPort Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destinationPort The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+         * @param destinationPort Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param packetSize The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+         * @param packetSize Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param packetSize The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+         * @param packetSize Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+         * @param protocol Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+         * @param protocol Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceArn The ARN of the subnet.
+         * @param sourceArn ARN of the subnet.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class ProbeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceArn The ARN of the subnet.
+         * @param sourceArn ARN of the subnet.
          * 
          * @return builder
          * 

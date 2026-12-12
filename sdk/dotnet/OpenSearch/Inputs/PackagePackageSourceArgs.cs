@@ -13,7 +13,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
     public sealed class PackagePackageSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the Amazon S3 bucket containing the package.
+        /// Name of the Amazon S3 bucket containing the package.
         /// </summary>
         [Input("s3BucketName", required: true)]
         public Input<string> S3BucketName { get; set; } = null!;

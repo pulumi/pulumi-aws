@@ -34,14 +34,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
     }
 
     /**
-     * An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+     * Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
      * 
      */
     @Import(name="denyFilters")
     private @Nullable Output<List<String>> denyFilters;
 
     /**
-     * @return An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+     * @return Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
      * 
      */
     public Optional<Output<List<String>>> denyFilters() {
@@ -49,14 +49,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
     }
 
     /**
-     * A user-defined string describing the segment.
+     * User-defined string describing the segment.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A user-defined string describing the segment.
+     * @return User-defined string describing the segment.
      * 
      */
     public Optional<Output<String>> description() {
@@ -64,14 +64,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
     }
 
     /**
-     * A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+     * List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
      * 
      */
     @Import(name="edgeLocations")
     private @Nullable Output<List<String>> edgeLocations;
 
     /**
-     * @return A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+     * @return List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
      * 
      */
     public Optional<Output<List<String>>> edgeLocations() {
@@ -79,14 +79,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
     }
 
     /**
-     * This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+     * Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
      * 
      */
     @Import(name="isolateAttachments")
     private @Nullable Output<Boolean> isolateAttachments;
 
     /**
-     * @return This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+     * @return Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
      * 
      */
     public Optional<Output<Boolean>> isolateAttachments() {
@@ -109,14 +109,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
     }
 
     /**
-     * This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+     * Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
      * 
      */
     @Import(name="requireAttachmentAcceptance")
     private @Nullable Output<Boolean> requireAttachmentAcceptance;
 
     /**
-     * @return This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+     * @return Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
      * 
      */
     public Optional<Output<Boolean>> requireAttachmentAcceptance() {
@@ -185,7 +185,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param denyFilters An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+         * @param denyFilters Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param denyFilters An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+         * @param denyFilters Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param denyFilters An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+         * @param denyFilters Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a &#34;financial&#34; payment segment that should never share routes with a &#34;development&#34; segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param description A user-defined string describing the segment.
+         * @param description User-defined string describing the segment.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param description A user-defined string describing the segment.
+         * @param description User-defined string describing the segment.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param edgeLocations A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+         * @param edgeLocations List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param edgeLocations A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+         * @param edgeLocations List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param edgeLocations A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+         * @param edgeLocations List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param isolateAttachments This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+         * @param isolateAttachments Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param isolateAttachments This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+         * @param isolateAttachments Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to &#34;development&#34; that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param requireAttachmentAcceptance This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+         * @param requireAttachmentAcceptance Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentArgs extends com.pulumi.re
         }
 
         /**
-         * @param requireAttachmentAcceptance This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+         * @param requireAttachmentAcceptance Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a &#34;sandbox&#34; segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
          * 
          * @return builder
          * 

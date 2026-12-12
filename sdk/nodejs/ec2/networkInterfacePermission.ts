@@ -80,11 +80,11 @@ export class NetworkInterfacePermission extends pulumi.CustomResource {
     }
 
     /**
-     * The Amazon Web Services account ID.
+     * Amazon Web Services account ID.
      */
     declare public readonly awsAccountId: pulumi.Output<string>;
     /**
-     * The ID of the network interface.
+     * ID of the network interface.
      */
     declare public readonly networkInterfaceId: pulumi.Output<string>;
     /**
@@ -92,7 +92,7 @@ export class NetworkInterfacePermission extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly networkInterfacePermissionId: pulumi.Output<string>;
     /**
-     * The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+     * Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
      */
     declare public readonly permission: pulumi.Output<string>;
     /**
@@ -148,11 +148,11 @@ export class NetworkInterfacePermission extends pulumi.CustomResource {
  */
 export interface NetworkInterfacePermissionState {
     /**
-     * The Amazon Web Services account ID.
+     * Amazon Web Services account ID.
      */
     awsAccountId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the network interface.
+     * ID of the network interface.
      */
     networkInterfaceId?: pulumi.Input<string | undefined>;
     /**
@@ -160,7 +160,7 @@ export interface NetworkInterfacePermissionState {
      */
     networkInterfacePermissionId?: pulumi.Input<string | undefined>;
     /**
-     * The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+     * Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
      */
     permission?: pulumi.Input<string | undefined>;
     /**
@@ -175,15 +175,15 @@ export interface NetworkInterfacePermissionState {
  */
 export interface NetworkInterfacePermissionArgs {
     /**
-     * The Amazon Web Services account ID.
+     * Amazon Web Services account ID.
      */
     awsAccountId: pulumi.Input<string>;
     /**
-     * The ID of the network interface.
+     * ID of the network interface.
      */
     networkInterfaceId: pulumi.Input<string>;
     /**
-     * The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+     * Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
      */
     permission: pulumi.Input<string>;
     /**

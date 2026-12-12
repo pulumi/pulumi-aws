@@ -506,13 +506,11 @@ type Domain struct {
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
 	// V2 domain endpoint that works with both IPv4 and IPv6 addresses, used to submit index, search, and data upload requests.
 	EndpointV2 pulumi.StringOutput `pulumi:"endpointV2"`
-	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-	// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-	// Defaults to the lastest version of OpenSearch.
+	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
 	IdentityCenterOptions DomainIdentityCenterOptionsPtrOutput `pulumi:"identityCenterOptions"`
-	// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+	// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
 	IpAddressType pulumi.StringOutput `pulumi:"ipAddressType"`
 	// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
 	LogPublishingOptions DomainLogPublishingOptionArrayOutput `pulumi:"logPublishingOptions"`
@@ -604,13 +602,11 @@ type domainState struct {
 	Endpoint *string `pulumi:"endpoint"`
 	// V2 domain endpoint that works with both IPv4 and IPv6 addresses, used to submit index, search, and data upload requests.
 	EndpointV2 *string `pulumi:"endpointV2"`
-	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-	// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-	// Defaults to the lastest version of OpenSearch.
+	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
 	IdentityCenterOptions *DomainIdentityCenterOptions `pulumi:"identityCenterOptions"`
-	// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+	// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
 	IpAddressType *string `pulumi:"ipAddressType"`
 	// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
 	LogPublishingOptions []DomainLogPublishingOption `pulumi:"logPublishingOptions"`
@@ -673,13 +669,11 @@ type DomainState struct {
 	Endpoint pulumi.StringPtrInput
 	// V2 domain endpoint that works with both IPv4 and IPv6 addresses, used to submit index, search, and data upload requests.
 	EndpointV2 pulumi.StringPtrInput
-	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-	// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-	// Defaults to the lastest version of OpenSearch.
+	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
 	EngineVersion pulumi.StringPtrInput
 	// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
 	IdentityCenterOptions DomainIdentityCenterOptionsPtrInput
-	// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+	// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
 	IpAddressType pulumi.StringPtrInput
 	// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
 	LogPublishingOptions DomainLogPublishingOptionArrayInput
@@ -738,13 +732,11 @@ type domainArgs struct {
 	EbsOptions *DomainEbsOptions `pulumi:"ebsOptions"`
 	// Configuration block for encrypt at rest options. Only available for [certain instance types](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html). Detailed below.
 	EncryptAtRest *DomainEncryptAtRest `pulumi:"encryptAtRest"`
-	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-	// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-	// Defaults to the lastest version of OpenSearch.
+	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
 	IdentityCenterOptions *DomainIdentityCenterOptions `pulumi:"identityCenterOptions"`
-	// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+	// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
 	IpAddressType *string `pulumi:"ipAddressType"`
 	// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
 	LogPublishingOptions []DomainLogPublishingOption `pulumi:"logPublishingOptions"`
@@ -792,13 +784,11 @@ type DomainArgs struct {
 	EbsOptions DomainEbsOptionsPtrInput
 	// Configuration block for encrypt at rest options. Only available for [certain instance types](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html). Detailed below.
 	EncryptAtRest DomainEncryptAtRestPtrInput
-	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-	// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-	// Defaults to the lastest version of OpenSearch.
+	// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
 	EngineVersion pulumi.StringPtrInput
 	// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
 	IdentityCenterOptions DomainIdentityCenterOptionsPtrInput
-	// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+	// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
 	IpAddressType pulumi.StringPtrInput
 	// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
 	LogPublishingOptions DomainLogPublishingOptionArrayInput
@@ -1002,9 +992,7 @@ func (o DomainOutput) EndpointV2() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.EndpointV2 }).(pulumi.StringOutput)
 }
 
-// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-// Defaults to the lastest version of OpenSearch.
+// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
 func (o DomainOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
@@ -1014,7 +1002,7 @@ func (o DomainOutput) IdentityCenterOptions() DomainIdentityCenterOptionsPtrOutp
 	return o.ApplyT(func(v *Domain) DomainIdentityCenterOptionsPtrOutput { return v.IdentityCenterOptions }).(DomainIdentityCenterOptionsPtrOutput)
 }
 
-// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
 func (o DomainOutput) IpAddressType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.IpAddressType }).(pulumi.StringOutput)
 }

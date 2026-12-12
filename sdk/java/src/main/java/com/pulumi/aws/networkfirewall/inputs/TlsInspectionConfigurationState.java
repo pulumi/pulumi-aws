@@ -39,14 +39,14 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
     }
 
     /**
-     * Certificate Manager certificate block. See Certificate Authority below for details.
+     * Certificate Manager certificate block. See `certificateAuthority` Block below for details.
      * 
      */
     @Import(name="certificateAuthorities")
     private @Nullable Output<List<TlsInspectionConfigurationCertificateAuthorityArgs>> certificateAuthorities;
 
     /**
-     * @return Certificate Manager certificate block. See Certificate Authority below for details.
+     * @return Certificate Manager certificate block. See `certificateAuthority` Block below for details.
      * 
      */
     public Optional<Output<List<TlsInspectionConfigurationCertificateAuthorityArgs>>> certificateAuthorities() {
@@ -54,14 +54,14 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
     }
 
     /**
-     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
      * 
      */
     @Import(name="certificates")
     private @Nullable Output<List<TlsInspectionConfigurationCertificateArgs>> certificates;
 
     /**
-     * @return List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+     * @return List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
      * 
      */
     public Optional<Output<List<TlsInspectionConfigurationCertificateArgs>>> certificates() {
@@ -143,9 +143,17 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         return Optional.ofNullable(this.region);
     }
 
+    /**
+     * Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * 
+     */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
+    /**
+     * @return Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * 
+     */
     public Optional<Output<Map<String,String>>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -184,14 +192,14 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
     }
 
     /**
-     * A unique identifier for the TLS inspection configuration.
+     * Unique identifier for the TLS inspection configuration.
      * 
      */
     @Import(name="tlsInspectionConfigurationId")
     private @Nullable Output<String> tlsInspectionConfigurationId;
 
     /**
-     * @return A unique identifier for the TLS inspection configuration.
+     * @return Unique identifier for the TLS inspection configuration.
      * 
      */
     public Optional<Output<String>> tlsInspectionConfigurationId() {
@@ -272,7 +280,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param certificateAuthorities Certificate Manager certificate block. See Certificate Authority below for details.
+         * @param certificateAuthorities Certificate Manager certificate block. See `certificateAuthority` Block below for details.
          * 
          * @return builder
          * 
@@ -283,7 +291,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param certificateAuthorities Certificate Manager certificate block. See Certificate Authority below for details.
+         * @param certificateAuthorities Certificate Manager certificate block. See `certificateAuthority` Block below for details.
          * 
          * @return builder
          * 
@@ -293,7 +301,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param certificateAuthorities Certificate Manager certificate block. See Certificate Authority below for details.
+         * @param certificateAuthorities Certificate Manager certificate block. See `certificateAuthority` Block below for details.
          * 
          * @return builder
          * 
@@ -303,7 +311,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+         * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
          * 
          * @return builder
          * 
@@ -314,7 +322,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+         * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
          * 
          * @return builder
          * 
@@ -324,7 +332,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+         * @param certificates List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
          * 
          * @return builder
          * 
@@ -448,11 +456,23 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
             return region(Output.of(region));
         }
 
+        /**
+         * @param tags Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Output<Map<String,String>> tags) {
             $.tags = tags;
             return this;
         }
 
+        /**
+         * @param tags Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(Map<String,String> tags) {
             return tags(Output.of(tags));
         }
@@ -501,7 +521,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param tlsInspectionConfigurationId A unique identifier for the TLS inspection configuration.
+         * @param tlsInspectionConfigurationId Unique identifier for the TLS inspection configuration.
          * 
          * @return builder
          * 
@@ -512,7 +532,7 @@ public final class TlsInspectionConfigurationState extends com.pulumi.resources.
         }
 
         /**
-         * @param tlsInspectionConfigurationId A unique identifier for the TLS inspection configuration.
+         * @param tlsInspectionConfigurationId Unique identifier for the TLS inspection configuration.
          * 
          * @return builder
          * 

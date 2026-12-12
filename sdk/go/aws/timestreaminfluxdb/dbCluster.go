@@ -7,7 +7,6 @@ import (
 	"context"
 	"reflect"
 
-	"errors"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -256,6 +255,100 @@ import (
 //
 // ```
 //
+// ### Usage with Automated Backups
+//
+// You can define up to four automated backup schedules for a DB cluster. Each schedule has its own type and retention period.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/timestreaminfluxdb"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := timestreaminfluxdb.NewDbCluster(ctx, "example", &timestreaminfluxdb.DbClusterArgs{
+//				DbBackupConfigurations: timestreaminfluxdb.DbClusterDbBackupConfigurationArray{
+//					&timestreaminfluxdb.DbClusterDbBackupConfigurationArgs{
+//						Enabled:       pulumi.Bool(true),
+//						Type:          pulumi.String("DAILY"),
+//						RetentionDays: pulumi.Int(7),
+//					},
+//				},
+//				AllocatedStorage: pulumi.Int(20),
+//				Bucket:           pulumi.String("example-bucket-name"),
+//				DbInstanceType:   pulumi.String("db.influx.medium"),
+//				Username:         pulumi.String("admin"),
+//				Password:         pulumi.String("example-password"),
+//				Organization:     pulumi.String("organization"),
+//				VpcSubnetIds: pulumi.StringArray{
+//					example1.Id,
+//					example2.Id,
+//				},
+//				VpcSecurityGroupIds: pulumi.StringArray{
+//					exampleAwsSecurityGroup.Id,
+//				},
+//				Name: pulumi.String("example-db-cluster"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Usage with Restore
+//
+// You can create a DB cluster by restoring an existing backup that was taken from a cluster. When the `restore` block is configured, the source configuration is inherited from the backup and must be omitted when the DB cluster is created.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/timestreaminfluxdb"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := timestreaminfluxdb.NewDbBackup(ctx, "example", &timestreaminfluxdb.DbBackupArgs{
+//				DbResourceId: pulumi.Any(source.Id),
+//				Name:         pulumi.String("example-backup"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = timestreaminfluxdb.NewDbCluster(ctx, "example", &timestreaminfluxdb.DbClusterArgs{
+//				Restore: &timestreaminfluxdb.DbClusterRestoreArgs{
+//					SourceDbBackupId: example.ID(),
+//					RestoreMode:      pulumi.String("NEW_RESOURCE"),
+//				},
+//				Name: pulumi.String("example-db-cluster-restored"),
+//				VpcSubnetIds: pulumi.StringArray{
+//					example1.Id,
+//					example2.Id,
+//				},
+//				VpcSecurityGroupIds: pulumi.StringArray{
+//					exampleAwsSecurityGroup.Id,
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Cluster Type Requirements
 //
 // #### InfluxDB V2 Clusters (default)
@@ -304,11 +397,13 @@ type DbCluster struct {
 	pulumi.CustomResourceState
 
 	// Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `dbStorageType` places restrictions on this argument's minimum value. The following is a list of `dbStorageType` values and the corresponding minimum value for `allocatedStorage`: ` "InfluxIOIncludedT1":  `20` ,  `"InfluxIOIncludedT2" and ` "InfluxIOIncludedT3":  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
-	AllocatedStorage pulumi.IntPtrOutput `pulumi:"allocatedStorage"`
+	AllocatedStorage pulumi.IntOutput `pulumi:"allocatedStorage"`
 	// ARN of the Timestream for InfluxDB cluster.
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	Bucket pulumi.StringPtrOutput `pulumi:"bucket"`
+	// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+	DbBackupConfigurations DbClusterDbBackupConfigurationArrayOutput `pulumi:"dbBackupConfigurations"`
 	// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
 	DbInstanceType pulumi.StringOutput `pulumi:"dbInstanceType"`
 	// ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the cluster to be destroyed and recreated.
@@ -330,6 +425,10 @@ type DbCluster struct {
 	// Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	MaintenanceSchedule DbClusterMaintenanceSchedulePtrOutput `pulumi:"maintenanceSchedule"`
 	// Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+	//
+	// > **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+	//
+	// The following arguments are optional:
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
 	NetworkType pulumi.StringOutput `pulumi:"networkType"`
@@ -345,6 +444,10 @@ type DbCluster struct {
 	ReaderEndpoint pulumi.StringOutput `pulumi:"readerEndpoint"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
+	// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+	Restore DbClusterRestorePtrOutput `pulumi:"restore"`
+	// ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+	RestoredFromDbBackupId pulumi.StringOutput `pulumi:"restoredFromDbBackupId"`
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -355,8 +458,6 @@ type DbCluster struct {
 	// List of VPC security group IDs to associate with the cluster.
 	VpcSecurityGroupIds pulumi.StringArrayOutput `pulumi:"vpcSecurityGroupIds"`
 	// List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-	//
-	// The following arguments are optional:
 	VpcSubnetIds pulumi.StringArrayOutput `pulumi:"vpcSubnetIds"`
 }
 
@@ -364,18 +465,9 @@ type DbCluster struct {
 func NewDbCluster(ctx *pulumi.Context,
 	name string, args *DbClusterArgs, opts ...pulumi.ResourceOption) (*DbCluster, error) {
 	if args == nil {
-		return nil, errors.New("missing one or more required arguments")
+		args = &DbClusterArgs{}
 	}
 
-	if args.DbInstanceType == nil {
-		return nil, errors.New("invalid value for required argument 'DbInstanceType'")
-	}
-	if args.VpcSecurityGroupIds == nil {
-		return nil, errors.New("invalid value for required argument 'VpcSecurityGroupIds'")
-	}
-	if args.VpcSubnetIds == nil {
-		return nil, errors.New("invalid value for required argument 'VpcSubnetIds'")
-	}
 	if args.Password != nil {
 		args.Password = pulumi.ToSecret(args.Password).(pulumi.StringPtrInput)
 	}
@@ -412,6 +504,8 @@ type dbClusterState struct {
 	Arn *string `pulumi:"arn"`
 	// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	Bucket *string `pulumi:"bucket"`
+	// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+	DbBackupConfigurations []DbClusterDbBackupConfiguration `pulumi:"dbBackupConfigurations"`
 	// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
 	DbInstanceType *string `pulumi:"dbInstanceType"`
 	// ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the cluster to be destroyed and recreated.
@@ -433,6 +527,10 @@ type dbClusterState struct {
 	// Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	MaintenanceSchedule *DbClusterMaintenanceSchedule `pulumi:"maintenanceSchedule"`
 	// Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+	//
+	// > **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+	//
+	// The following arguments are optional:
 	Name *string `pulumi:"name"`
 	// Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
 	NetworkType *string `pulumi:"networkType"`
@@ -448,6 +546,10 @@ type dbClusterState struct {
 	ReaderEndpoint *string `pulumi:"readerEndpoint"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
+	// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+	Restore *DbClusterRestore `pulumi:"restore"`
+	// ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+	RestoredFromDbBackupId *string `pulumi:"restoredFromDbBackupId"`
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -458,8 +560,6 @@ type dbClusterState struct {
 	// List of VPC security group IDs to associate with the cluster.
 	VpcSecurityGroupIds []string `pulumi:"vpcSecurityGroupIds"`
 	// List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-	//
-	// The following arguments are optional:
 	VpcSubnetIds []string `pulumi:"vpcSubnetIds"`
 }
 
@@ -470,6 +570,8 @@ type DbClusterState struct {
 	Arn pulumi.StringPtrInput
 	// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	Bucket pulumi.StringPtrInput
+	// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+	DbBackupConfigurations DbClusterDbBackupConfigurationArrayInput
 	// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
 	DbInstanceType pulumi.StringPtrInput
 	// ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the cluster to be destroyed and recreated.
@@ -491,6 +593,10 @@ type DbClusterState struct {
 	// Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	MaintenanceSchedule DbClusterMaintenanceSchedulePtrInput
 	// Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+	//
+	// > **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+	//
+	// The following arguments are optional:
 	Name pulumi.StringPtrInput
 	// Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
 	NetworkType pulumi.StringPtrInput
@@ -506,6 +612,10 @@ type DbClusterState struct {
 	ReaderEndpoint pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
+	// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+	Restore DbClusterRestorePtrInput
+	// ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+	RestoredFromDbBackupId pulumi.StringPtrInput
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -516,8 +626,6 @@ type DbClusterState struct {
 	// List of VPC security group IDs to associate with the cluster.
 	VpcSecurityGroupIds pulumi.StringArrayInput
 	// List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-	//
-	// The following arguments are optional:
 	VpcSubnetIds pulumi.StringArrayInput
 }
 
@@ -536,8 +644,10 @@ type dbClusterArgs struct {
 	AllocatedStorage *int `pulumi:"allocatedStorage"`
 	// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	Bucket *string `pulumi:"bucket"`
+	// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+	DbBackupConfigurations []DbClusterDbBackupConfiguration `pulumi:"dbBackupConfigurations"`
 	// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
-	DbInstanceType string `pulumi:"dbInstanceType"`
+	DbInstanceType *string `pulumi:"dbInstanceType"`
 	// ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the cluster to be destroyed and recreated.
 	DbParameterGroupIdentifier *string `pulumi:"dbParameterGroupIdentifier"`
 	// Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use ` "InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for  `allocatedStorage` is 400.
@@ -551,6 +661,10 @@ type dbClusterArgs struct {
 	// Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	MaintenanceSchedule *DbClusterMaintenanceSchedule `pulumi:"maintenanceSchedule"`
 	// Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+	//
+	// > **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+	//
+	// The following arguments are optional:
 	Name *string `pulumi:"name"`
 	// Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
 	NetworkType *string `pulumi:"networkType"`
@@ -564,6 +678,8 @@ type dbClusterArgs struct {
 	PubliclyAccessible *bool `pulumi:"publiclyAccessible"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
+	// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+	Restore *DbClusterRestore `pulumi:"restore"`
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string  `pulumi:"tags"`
 	Timeouts *DbClusterTimeouts `pulumi:"timeouts"`
@@ -572,8 +688,6 @@ type dbClusterArgs struct {
 	// List of VPC security group IDs to associate with the cluster.
 	VpcSecurityGroupIds []string `pulumi:"vpcSecurityGroupIds"`
 	// List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-	//
-	// The following arguments are optional:
 	VpcSubnetIds []string `pulumi:"vpcSubnetIds"`
 }
 
@@ -583,8 +697,10 @@ type DbClusterArgs struct {
 	AllocatedStorage pulumi.IntPtrInput
 	// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	Bucket pulumi.StringPtrInput
+	// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+	DbBackupConfigurations DbClusterDbBackupConfigurationArrayInput
 	// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
-	DbInstanceType pulumi.StringInput
+	DbInstanceType pulumi.StringPtrInput
 	// ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the cluster to be destroyed and recreated.
 	DbParameterGroupIdentifier pulumi.StringPtrInput
 	// Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use ` "InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for  `allocatedStorage` is 400.
@@ -598,6 +714,10 @@ type DbClusterArgs struct {
 	// Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 	MaintenanceSchedule DbClusterMaintenanceSchedulePtrInput
 	// Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+	//
+	// > **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+	//
+	// The following arguments are optional:
 	Name pulumi.StringPtrInput
 	// Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
 	NetworkType pulumi.StringPtrInput
@@ -611,6 +731,8 @@ type DbClusterArgs struct {
 	PubliclyAccessible pulumi.BoolPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
+	// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+	Restore DbClusterRestorePtrInput
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts DbClusterTimeoutsPtrInput
@@ -619,8 +741,6 @@ type DbClusterArgs struct {
 	// List of VPC security group IDs to associate with the cluster.
 	VpcSecurityGroupIds pulumi.StringArrayInput
 	// List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-	//
-	// The following arguments are optional:
 	VpcSubnetIds pulumi.StringArrayInput
 }
 
@@ -712,8 +832,8 @@ func (o DbClusterOutput) ToDbClusterOutputWithContext(ctx context.Context) DbClu
 }
 
 // Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `dbStorageType` places restrictions on this argument's minimum value. The following is a list of `dbStorageType` values and the corresponding minimum value for `allocatedStorage`: ` "InfluxIOIncludedT1":  `20` ,  `"InfluxIOIncludedT2" and ` "InfluxIOIncludedT3":  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
-func (o DbClusterOutput) AllocatedStorage() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *DbCluster) pulumi.IntPtrOutput { return v.AllocatedStorage }).(pulumi.IntPtrOutput)
+func (o DbClusterOutput) AllocatedStorage() pulumi.IntOutput {
+	return o.ApplyT(func(v *DbCluster) pulumi.IntOutput { return v.AllocatedStorage }).(pulumi.IntOutput)
 }
 
 // ARN of the Timestream for InfluxDB cluster.
@@ -724,6 +844,11 @@ func (o DbClusterOutput) Arn() pulumi.StringOutput {
 // Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
 func (o DbClusterOutput) Bucket() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringPtrOutput { return v.Bucket }).(pulumi.StringPtrOutput)
+}
+
+// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+func (o DbClusterOutput) DbBackupConfigurations() DbClusterDbBackupConfigurationArrayOutput {
+	return o.ApplyT(func(v *DbCluster) DbClusterDbBackupConfigurationArrayOutput { return v.DbBackupConfigurations }).(DbClusterDbBackupConfigurationArrayOutput)
 }
 
 // Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
@@ -777,6 +902,10 @@ func (o DbClusterOutput) MaintenanceSchedule() DbClusterMaintenanceSchedulePtrOu
 }
 
 // Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+//
+// > **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+//
+// The following arguments are optional:
 func (o DbClusterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -816,6 +945,16 @@ func (o DbClusterOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
+// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+func (o DbClusterOutput) Restore() DbClusterRestorePtrOutput {
+	return o.ApplyT(func(v *DbCluster) DbClusterRestorePtrOutput { return v.Restore }).(DbClusterRestorePtrOutput)
+}
+
+// ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+func (o DbClusterOutput) RestoredFromDbBackupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *DbCluster) pulumi.StringOutput { return v.RestoredFromDbBackupId }).(pulumi.StringOutput)
+}
+
 // Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o DbClusterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
@@ -841,8 +980,6 @@ func (o DbClusterOutput) VpcSecurityGroupIds() pulumi.StringArrayOutput {
 }
 
 // List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-//
-// The following arguments are optional:
 func (o DbClusterOutput) VpcSubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DbCluster) pulumi.StringArrayOutput { return v.VpcSubnetIds }).(pulumi.StringArrayOutput)
 }

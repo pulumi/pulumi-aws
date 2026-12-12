@@ -27,6 +27,11 @@ public final class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLam
      * 
      */
     private @Nullable String externalId;
+    /**
+     * @return Custom payload passed to the Lambda invocation.
+     * 
+     */
+    private @Nullable String payload;
 
     private PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda() {}
     /**
@@ -50,6 +55,13 @@ public final class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLam
     public Optional<String> externalId() {
         return Optional.ofNullable(this.externalId);
     }
+    /**
+     * @return Custom payload passed to the Lambda invocation.
+     * 
+     */
+    public Optional<String> payload() {
+        return Optional.ofNullable(this.payload);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -63,12 +75,14 @@ public final class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLam
         private String arn;
         private @Nullable String crossAccountRole;
         private @Nullable String externalId;
+        private @Nullable String payload;
         public Builder() {}
         public Builder(PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.arn = defaults.arn;
     	      this.crossAccountRole = defaults.crossAccountRole;
     	      this.externalId = defaults.externalId;
+    	      this.payload = defaults.payload;
         }
 
         @CustomType.Setter
@@ -91,11 +105,18 @@ public final class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLam
             this.externalId = externalId;
             return this;
         }
+        @CustomType.Setter
+        public Builder payload(@Nullable String payload) {
+
+            this.payload = payload;
+            return this;
+        }
         public PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda build() {
             final var _resultValue = new PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda();
             _resultValue.arn = arn;
             _resultValue.crossAccountRole = crossAccountRole;
             _resultValue.externalId = externalId;
+            _resultValue.payload = payload;
             return _resultValue;
         }
     }

@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration {
     /**
-     * @return AWS region for backup storage.
+     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     private String region;
 
     private CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration() {}
     /**
-     * @return AWS region for backup storage.
+     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     public String region() {

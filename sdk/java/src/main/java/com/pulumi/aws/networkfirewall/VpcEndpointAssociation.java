@@ -77,28 +77,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:networkfirewall/vpcEndpointAssociation:VpcEndpointAssociation")
 public class VpcEndpointAssociation extends com.pulumi.resources.CustomResource {
     /**
-     * A description of the VPC endpoint association.
+     * Description of the VPC endpoint association.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return A description of the VPC endpoint association.
+     * @return Description of the VPC endpoint association.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The ARN that identifies the firewall.
+     * ARN that identifies the firewall.
      * 
      */
     @Export(name="firewallArn", refs={String.class}, tree="[0]")
     private Output<String> firewallArn;
 
     /**
-     * @return The ARN that identifies the firewall.
+     * @return ARN that identifies the firewall.
      * 
      */
     public Output<String> firewallArn() {
@@ -119,14 +119,14 @@ public class VpcEndpointAssociation extends com.pulumi.resources.CustomResource 
         return this.region;
     }
     /**
-     * The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * 
      */
     @Export(name="subnetMapping", refs={VpcEndpointAssociationSubnetMapping.class}, tree="[0]")
     private Output<VpcEndpointAssociationSubnetMapping> subnetMapping;
 
     /**
-     * @return The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * @return ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * 
      */
     public Output<VpcEndpointAssociationSubnetMapping> subnetMapping() {
@@ -147,14 +147,14 @@ public class VpcEndpointAssociation extends com.pulumi.resources.CustomResource 
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
@@ -181,14 +181,14 @@ public class VpcEndpointAssociation extends com.pulumi.resources.CustomResource 
         return this.vpcEndpointAssociationArn;
     }
     /**
-     * The unique identifier of the VPC endpoint association.
+     * Unique identifier of the VPC endpoint association.
      * 
      */
     @Export(name="vpcEndpointAssociationId", refs={String.class}, tree="[0]")
     private Output<String> vpcEndpointAssociationId;
 
     /**
-     * @return The unique identifier of the VPC endpoint association.
+     * @return Unique identifier of the VPC endpoint association.
      * 
      */
     public Output<String> vpcEndpointAssociationId() {
@@ -209,14 +209,14 @@ public class VpcEndpointAssociation extends com.pulumi.resources.CustomResource 
         return this.vpcEndpointAssociationStatuses;
     }
     /**
-     * The unique identifier of the VPC for the endpoint association.
+     * Unique identifier of the VPC for the endpoint association.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The unique identifier of the VPC for the endpoint association.
+     * @return Unique identifier of the VPC for the endpoint association.
      * 
      */
     public Output<String> vpcId() {

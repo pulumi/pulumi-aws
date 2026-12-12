@@ -15,30 +15,22 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
 
     public static final CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs Empty = new CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs();
 
-    /**
-     * ARN of the KMS key to use for backup encryption.
-     * 
-     */
     @Import(name="kmsKeyArn")
     private @Nullable Output<String> kmsKeyArn;
 
-    /**
-     * @return ARN of the KMS key to use for backup encryption.
-     * 
-     */
     public Optional<Output<String>> kmsKeyArn() {
         return Optional.ofNullable(this.kmsKeyArn);
     }
 
     /**
-     * AWS region for backup storage.
+     * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     @Import(name="region")
     private @Nullable Output<String> region;
 
     /**
-     * @return AWS region for backup storage.
+     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     public Optional<Output<String>> region() {
@@ -70,29 +62,17 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
             $ = new CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param kmsKeyArn ARN of the KMS key to use for backup encryption.
-         * 
-         * @return builder
-         * 
-         */
         public Builder kmsKeyArn(@Nullable Output<String> kmsKeyArn) {
             $.kmsKeyArn = kmsKeyArn;
             return this;
         }
 
-        /**
-         * @param kmsKeyArn ARN of the KMS key to use for backup encryption.
-         * 
-         * @return builder
-         * 
-         */
         public Builder kmsKeyArn(String kmsKeyArn) {
             return kmsKeyArn(Output.of(kmsKeyArn));
         }
 
         /**
-         * @param region AWS region for backup storage.
+         * @param region Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
          * 
          * @return builder
          * 
@@ -103,7 +83,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param region AWS region for backup storage.
+         * @param region Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
          * 
          * @return builder
          * 

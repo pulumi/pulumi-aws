@@ -137,7 +137,7 @@ export class Pipeline extends pulumi.CustomResource {
      */
     declare public readonly encryptionAtRestOptions: pulumi.Output<outputs.opensearchingest.PipelineEncryptionAtRestOptions | undefined>;
     /**
-     * The list of ingestion endpoints for the pipeline, which you can send data to.
+     * List of ingestion endpoints for the pipeline, which you can send data to.
      */
     declare public /*out*/ readonly ingestEndpointUrls: pulumi.Output<string[]>;
     /**
@@ -145,11 +145,11 @@ export class Pipeline extends pulumi.CustomResource {
      */
     declare public readonly logPublishingOptions: pulumi.Output<outputs.opensearchingest.PipelineLogPublishingOptions | undefined>;
     /**
-     * The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
      */
     declare public readonly maxUnits: pulumi.Output<number>;
     /**
-     * The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
      */
     declare public readonly minUnits: pulumi.Output<number>;
     /**
@@ -157,7 +157,7 @@ export class Pipeline extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly pipelineArn: pulumi.Output<string>;
     /**
-     * The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+     * Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
      */
     declare public readonly pipelineConfigurationBody: pulumi.Output<string>;
     /**
@@ -175,7 +175,7 @@ export class Pipeline extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
@@ -261,7 +261,7 @@ export interface PipelineState {
      */
     encryptionAtRestOptions?: pulumi.Input<inputs.opensearchingest.PipelineEncryptionAtRestOptions | undefined>;
     /**
-     * The list of ingestion endpoints for the pipeline, which you can send data to.
+     * List of ingestion endpoints for the pipeline, which you can send data to.
      */
     ingestEndpointUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -269,11 +269,11 @@ export interface PipelineState {
      */
     logPublishingOptions?: pulumi.Input<inputs.opensearchingest.PipelineLogPublishingOptions | undefined>;
     /**
-     * The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
      */
     maxUnits?: pulumi.Input<number | undefined>;
     /**
-     * The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
      */
     minUnits?: pulumi.Input<number | undefined>;
     /**
@@ -281,7 +281,7 @@ export interface PipelineState {
      */
     pipelineArn?: pulumi.Input<string | undefined>;
     /**
-     * The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+     * Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
      */
     pipelineConfigurationBody?: pulumi.Input<string | undefined>;
     /**
@@ -299,7 +299,7 @@ export interface PipelineState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -327,15 +327,15 @@ export interface PipelineArgs {
      */
     logPublishingOptions?: pulumi.Input<inputs.opensearchingest.PipelineLogPublishingOptions | undefined>;
     /**
-     * The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
      */
     maxUnits: pulumi.Input<number>;
     /**
-     * The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
      */
     minUnits: pulumi.Input<number>;
     /**
-     * The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+     * Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
      */
     pipelineConfigurationBody: pulumi.Input<string>;
     /**
@@ -353,7 +353,7 @@ export interface PipelineArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.opensearchingest.PipelineTimeouts | undefined>;

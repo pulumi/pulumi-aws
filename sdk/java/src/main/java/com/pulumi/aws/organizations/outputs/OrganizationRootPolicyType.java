@@ -16,6 +16,10 @@ public final class OrganizationRootPolicyType {
      * 
      */
     private @Nullable String status;
+    /**
+     * @return Type of the policy.
+     * 
+     */
     private @Nullable String type;
 
     private OrganizationRootPolicyType() {}
@@ -26,6 +30,10 @@ public final class OrganizationRootPolicyType {
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return Type of the policy.
+     * 
+     */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }

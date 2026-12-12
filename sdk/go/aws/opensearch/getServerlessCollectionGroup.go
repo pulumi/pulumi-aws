@@ -77,9 +77,9 @@ type LookupServerlessCollectionGroupResult struct {
 	Id         string `pulumi:"id"`
 	Name       string `pulumi:"name"`
 	Region     string `pulumi:"region"`
-	// Indicates whether standby replicas should be used for collections in this group.
+	// Whether standby replicas should be used for collections in this group.
 	StandbyReplicas string `pulumi:"standbyReplicas"`
-	// A map of tags assigned to the collection group.
+	// Map of tags assigned to the collection group.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -158,12 +158,12 @@ func (o LookupServerlessCollectionGroupResultOutput) Region() pulumi.StringOutpu
 	return o.ApplyT(func(v LookupServerlessCollectionGroupResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Indicates whether standby replicas should be used for collections in this group.
+// Whether standby replicas should be used for collections in this group.
 func (o LookupServerlessCollectionGroupResultOutput) StandbyReplicas() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionGroupResult) string { return v.StandbyReplicas }).(pulumi.StringOutput)
 }
 
-// A map of tags assigned to the collection group.
+// Map of tags assigned to the collection group.
 func (o LookupServerlessCollectionGroupResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionGroupResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

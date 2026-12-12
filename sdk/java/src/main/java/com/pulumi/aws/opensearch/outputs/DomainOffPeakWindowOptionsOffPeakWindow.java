@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DomainOffPeakWindowOptionsOffPeakWindow {
     /**
-     * @return 10h window for updates
+     * @return Configuration block for the 10-hour window for updates. Detailed below.
      * 
      */
     private @Nullable DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime windowStartTime;
 
     private DomainOffPeakWindowOptionsOffPeakWindow() {}
     /**
-     * @return 10h window for updates
+     * @return Configuration block for the 10-hour window for updates. Detailed below.
      * 
      */
     public Optional<DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime> windowStartTime() {

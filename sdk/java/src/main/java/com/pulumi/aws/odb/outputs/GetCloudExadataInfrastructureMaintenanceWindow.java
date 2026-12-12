@@ -15,41 +15,113 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCloudExadataInfrastructureMaintenanceWindow {
+    /**
+     * @return Custom action timeout in minutes for the maintenance window.
+     * 
+     */
     private Integer customActionTimeoutInMins;
+    /**
+     * @return Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+     * 
+     */
     private List<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek> daysOfWeeks;
+    /**
+     * @return Hours of the day when maintenance can be performed.
+     * 
+     */
     private List<Integer> hoursOfDays;
+    /**
+     * @return Whether custom action timeout is enabled for the maintenance window.
+     * 
+     */
     private Boolean isCustomActionTimeoutEnabled;
+    /**
+     * @return Lead time in weeks before the maintenance window.
+     * 
+     */
     private Integer leadTimeInWeeks;
+    /**
+     * @return Months when maintenance can be performed. See `months` Block below.
+     * 
+     */
     private List<GetCloudExadataInfrastructureMaintenanceWindowMonth> months;
+    /**
+     * @return Patching mode for the maintenance window.
+     * 
+     */
     private String patchingMode;
+    /**
+     * @return Preference for the maintenance window scheduling.
+     * 
+     */
     private String preference;
+    /**
+     * @return Weeks of the month when maintenance can be performed.
+     * 
+     */
     private List<Integer> weeksOfMonths;
 
     private GetCloudExadataInfrastructureMaintenanceWindow() {}
+    /**
+     * @return Custom action timeout in minutes for the maintenance window.
+     * 
+     */
     public Integer customActionTimeoutInMins() {
         return this.customActionTimeoutInMins;
     }
+    /**
+     * @return Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+     * 
+     */
     public List<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek> daysOfWeeks() {
         return this.daysOfWeeks;
     }
+    /**
+     * @return Hours of the day when maintenance can be performed.
+     * 
+     */
     public List<Integer> hoursOfDays() {
         return this.hoursOfDays;
     }
+    /**
+     * @return Whether custom action timeout is enabled for the maintenance window.
+     * 
+     */
     public Boolean isCustomActionTimeoutEnabled() {
         return this.isCustomActionTimeoutEnabled;
     }
+    /**
+     * @return Lead time in weeks before the maintenance window.
+     * 
+     */
     public Integer leadTimeInWeeks() {
         return this.leadTimeInWeeks;
     }
+    /**
+     * @return Months when maintenance can be performed. See `months` Block below.
+     * 
+     */
     public List<GetCloudExadataInfrastructureMaintenanceWindowMonth> months() {
         return this.months;
     }
+    /**
+     * @return Patching mode for the maintenance window.
+     * 
+     */
     public String patchingMode() {
         return this.patchingMode;
     }
+    /**
+     * @return Preference for the maintenance window scheduling.
+     * 
+     */
     public String preference() {
         return this.preference;
     }
+    /**
+     * @return Weeks of the month when maintenance can be performed.
+     * 
+     */
     public List<Integer> weeksOfMonths() {
         return this.weeksOfMonths;
     }

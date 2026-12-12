@@ -153,9 +153,17 @@ public final class GlobalClusterState extends com.pulumi.resources.ResourceArgs 
         return Optional.ofNullable(this.sourceDbClusterIdentifier);
     }
 
+    /**
+     * Status of the Neptune Global Cluster.
+     * 
+     */
     @Import(name="status")
     private @Nullable Output<String> status;
 
+    /**
+     * @return Status of the Neptune Global Cluster.
+     * 
+     */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
     }
@@ -408,11 +416,23 @@ public final class GlobalClusterState extends com.pulumi.resources.ResourceArgs 
             return sourceDbClusterIdentifier(Output.of(sourceDbClusterIdentifier));
         }
 
+        /**
+         * @param status Status of the Neptune Global Cluster.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(@Nullable Output<String> status) {
             $.status = status;
             return this;
         }
 
+        /**
+         * @param status Status of the Neptune Global Cluster.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(String status) {
             return status(Output.of(status));
         }

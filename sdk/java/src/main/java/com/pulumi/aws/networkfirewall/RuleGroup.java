@@ -528,56 +528,56 @@ public class RuleGroup extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+     * Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
      * 
      */
     @Export(name="capacity", refs={Integer.class}, tree="[0]")
     private Output<Integer> capacity;
 
     /**
-     * @return The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+     * @return Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
      * 
      */
     public Output<Integer> capacity() {
         return this.capacity;
     }
     /**
-     * A friendly description of the rule group.
+     * Friendly description of the rule group.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return A friendly description of the rule group.
+     * @return Friendly description of the rule group.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      * 
      */
     @Export(name="encryptionConfiguration", refs={RuleGroupEncryptionConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ RuleGroupEncryptionConfiguration> encryptionConfiguration;
 
     /**
-     * @return KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @return KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      * 
      */
     public Output<Optional<RuleGroupEncryptionConfiguration>> encryptionConfiguration() {
         return Codegen.optional(this.encryptionConfiguration);
     }
     /**
-     * A friendly name of the rule group.
+     * Friendly name of the rule group.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return A friendly name of the rule group.
+     * @return Friendly name of the rule group.
      * 
      */
     public Output<String> name() {
@@ -598,56 +598,56 @@ public class RuleGroup extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      * 
      */
     @Export(name="ruleGroup", refs={RuleGroupRuleGroup.class}, tree="[0]")
     private Output<RuleGroupRuleGroup> ruleGroup;
 
     /**
-     * @return A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * @return Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      * 
      */
     public Output<RuleGroupRuleGroup> ruleGroup() {
         return this.ruleGroup;
     }
     /**
-     * The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+     * Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
      * 
      */
     @Export(name="rules", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> rules;
 
     /**
-     * @return The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+     * @return Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
      * 
      */
     public Output<Optional<String>> rules() {
         return Codegen.optional(this.rules);
     }
     /**
-     * A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
@@ -668,14 +668,14 @@ public class RuleGroup extends com.pulumi.resources.CustomResource {
         return this.type;
     }
     /**
-     * A string token used when updating the rule group.
+     * String token used when updating the rule group.
      * 
      */
     @Export(name="updateToken", refs={String.class}, tree="[0]")
     private Output<String> updateToken;
 
     /**
-     * @return A string token used when updating the rule group.
+     * @return String token used when updating the rule group.
      * 
      */
     public Output<String> updateToken() {

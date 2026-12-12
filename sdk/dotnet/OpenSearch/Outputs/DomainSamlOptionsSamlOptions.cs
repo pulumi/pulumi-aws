@@ -22,11 +22,11 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly Outputs.DomainSamlOptionsSamlOptionsIdp? Idp;
         /// <summary>
-        /// This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+        /// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
         /// </summary>
         public readonly string? MasterBackendRole;
         /// <summary>
-        /// This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+        /// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
         /// </summary>
         public readonly string? MasterUserName;
         /// <summary>

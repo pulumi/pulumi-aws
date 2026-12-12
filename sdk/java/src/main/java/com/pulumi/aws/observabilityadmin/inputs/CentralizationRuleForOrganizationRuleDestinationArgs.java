@@ -34,14 +34,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationArgs extends 
     }
 
     /**
-     * Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+     * Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
      * 
      */
     @Import(name="destinationLogsConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs> destinationLogsConfiguration;
 
     /**
-     * @return Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+     * @return Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs>> destinationLogsConfiguration() {
@@ -49,14 +49,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationArgs extends 
     }
 
     /**
-     * Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+     * Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
      * 
      */
     @Import(name="destinationMetricsConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs> destinationMetricsConfiguration;
 
     /**
-     * @return Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+     * @return Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs>> destinationMetricsConfiguration() {
@@ -127,7 +127,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationArgs extends 
         }
 
         /**
-         * @param destinationLogsConfiguration Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+         * @param destinationLogsConfiguration Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationArgs extends 
         }
 
         /**
-         * @param destinationLogsConfiguration Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+         * @param destinationLogsConfiguration Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationArgs extends 
         }
 
         /**
-         * @param destinationMetricsConfiguration Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+         * @param destinationMetricsConfiguration Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationArgs extends 
         }
 
         /**
-         * @param destinationMetricsConfiguration Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+         * @param destinationMetricsConfiguration Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
          * 
          * @return builder
          * 

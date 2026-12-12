@@ -15,14 +15,14 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCu
     public static final RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs Empty = new RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs();
 
     /**
-     * The value to use in the custom metric dimension.
+     * Value to use in the custom metric dimension.
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return The value to use in the custom metric dimension.
+     * @return Value to use in the custom metric dimension.
      * 
      */
     public Output<String> value() {
@@ -54,7 +54,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCu
         }
 
         /**
-         * @param value The value to use in the custom metric dimension.
+         * @param value Value to use in the custom metric dimension.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCu
         }
 
         /**
-         * @param value The value to use in the custom metric dimension.
+         * @param value Value to use in the custom metric dimension.
          * 
          * @return builder
          * 

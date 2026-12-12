@@ -93,7 +93,7 @@ import (
 type DomainPolicy struct {
 	pulumi.CustomResourceState
 
-	// IAM policy document specifying the access policies for the domain
+	// IAM policy document specifying the access policies for the domain.
 	AccessPolicies pulumi.StringOutput `pulumi:"accessPolicies"`
 	// Name of the domain.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
@@ -137,7 +137,7 @@ func GetDomainPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DomainPolicy resources.
 type domainPolicyState struct {
-	// IAM policy document specifying the access policies for the domain
+	// IAM policy document specifying the access policies for the domain.
 	AccessPolicies *string `pulumi:"accessPolicies"`
 	// Name of the domain.
 	DomainName *string `pulumi:"domainName"`
@@ -146,7 +146,7 @@ type domainPolicyState struct {
 }
 
 type DomainPolicyState struct {
-	// IAM policy document specifying the access policies for the domain
+	// IAM policy document specifying the access policies for the domain.
 	AccessPolicies pulumi.StringPtrInput
 	// Name of the domain.
 	DomainName pulumi.StringPtrInput
@@ -165,7 +165,7 @@ func DomainPolicyExists(ctx *pulumi.Context,
 }
 
 type domainPolicyArgs struct {
-	// IAM policy document specifying the access policies for the domain
+	// IAM policy document specifying the access policies for the domain.
 	AccessPolicies string `pulumi:"accessPolicies"`
 	// Name of the domain.
 	DomainName string `pulumi:"domainName"`
@@ -175,7 +175,7 @@ type domainPolicyArgs struct {
 
 // The set of arguments for constructing a DomainPolicy resource.
 type DomainPolicyArgs struct {
-	// IAM policy document specifying the access policies for the domain
+	// IAM policy document specifying the access policies for the domain.
 	AccessPolicies pulumi.StringInput
 	// Name of the domain.
 	DomainName pulumi.StringInput
@@ -270,7 +270,7 @@ func (o DomainPolicyOutput) ToDomainPolicyOutputWithContext(ctx context.Context)
 	return o
 }
 
-// IAM policy document specifying the access policies for the domain
+// IAM policy document specifying the access policies for the domain.
 func (o DomainPolicyOutput) AccessPolicies() pulumi.StringOutput {
 	return o.ApplyT(func(v *DomainPolicy) pulumi.StringOutput { return v.AccessPolicies }).(pulumi.StringOutput)
 }

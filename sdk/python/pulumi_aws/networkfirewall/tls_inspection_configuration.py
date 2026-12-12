@@ -38,6 +38,7 @@ class TlsInspectionConfigurationArgs:
         :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationEncryptionConfigurationArgs']]] encryption_configurations: Encryption configuration block. Detailed below.
         :param pulumi.Input[_builtins.str] name: Descriptive name of the TLS inspection configuration.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "tls_inspection_configuration", tls_inspection_configuration)
         if description is not None:
@@ -118,6 +119,9 @@ class TlsInspectionConfigurationArgs:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        """
         return pulumi.get(self, "tags")
 
     @tags.setter
@@ -155,17 +159,18 @@ class _TlsInspectionConfigurationState:
         Input properties used for looking up and filtering TlsInspectionConfiguration resources.
 
         :param pulumi.Input[_builtins.str] arn: ARN of the TLS Inspection Configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationCertificateAuthorityArgs']]] certificate_authorities: Certificate Manager certificate block. See Certificate Authority below for details.
-        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationCertificateArgs']]] certificates: List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationCertificateAuthorityArgs']]] certificate_authorities: Certificate Manager certificate block. See `certificate_authority` Block below for details.
+        :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationCertificateArgs']]] certificates: List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
         :param pulumi.Input[_builtins.str] description: Description of the TLS inspection configuration.
         :param pulumi.Input[Sequence[pulumi.Input['TlsInspectionConfigurationEncryptionConfigurationArgs']]] encryption_configurations: Encryption configuration block. Detailed below.
         :param pulumi.Input[_builtins.str] name: Descriptive name of the TLS inspection configuration.
         :param pulumi.Input[_builtins.int] number_of_associations: Number of firewall policies that use this TLS inspection configuration.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input['TlsInspectionConfigurationTlsInspectionConfigurationArgs'] tls_inspection_configuration: TLS inspection configuration block. Detailed below.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.str] tls_inspection_configuration_id: A unique identifier for the TLS inspection configuration.
+        :param pulumi.Input[_builtins.str] tls_inspection_configuration_id: Unique identifier for the TLS inspection configuration.
         :param pulumi.Input[_builtins.str] update_token: String token used when updating the rule group.
         """
         if arn is not None:
@@ -213,7 +218,7 @@ class _TlsInspectionConfigurationState:
     @pulumi.getter(name="certificateAuthorities")
     def certificate_authorities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationCertificateAuthorityArgs']]]]:
         """
-        Certificate Manager certificate block. See Certificate Authority below for details.
+        Certificate Manager certificate block. See `certificate_authority` Block below for details.
         """
         return pulumi.get(self, "certificate_authorities")
 
@@ -225,7 +230,7 @@ class _TlsInspectionConfigurationState:
     @pulumi.getter
     def certificates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TlsInspectionConfigurationCertificateArgs']]]]:
         """
-        List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+        List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
         """
         return pulumi.get(self, "certificates")
 
@@ -296,6 +301,9 @@ class _TlsInspectionConfigurationState:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        """
         return pulumi.get(self, "tags")
 
     @tags.setter
@@ -338,7 +346,7 @@ class _TlsInspectionConfigurationState:
     @pulumi.getter(name="tlsInspectionConfigurationId")
     def tls_inspection_configuration_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A unique identifier for the TLS inspection configuration.
+        Unique identifier for the TLS inspection configuration.
         """
         return pulumi.get(self, "tls_inspection_configuration_id")
 
@@ -611,6 +619,7 @@ class TlsInspectionConfiguration(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['TlsInspectionConfigurationEncryptionConfigurationArgs', 'TlsInspectionConfigurationEncryptionConfigurationArgsDict', 'outputs.TlsInspectionConfigurationEncryptionConfiguration']]]] encryption_configurations: Encryption configuration block. Detailed below.
         :param pulumi.Input[_builtins.str] name: Descriptive name of the TLS inspection configuration.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Union['TlsInspectionConfigurationTlsInspectionConfigurationArgs', 'TlsInspectionConfigurationTlsInspectionConfigurationArgsDict', 'outputs.TlsInspectionConfigurationTlsInspectionConfiguration']] tls_inspection_configuration: TLS inspection configuration block. Detailed below.
                
                The following arguments are optional:
@@ -932,17 +941,18 @@ class TlsInspectionConfiguration(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN of the TLS Inspection Configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TlsInspectionConfigurationCertificateAuthorityArgs', 'TlsInspectionConfigurationCertificateAuthorityArgsDict', 'outputs.TlsInspectionConfigurationCertificateAuthority']]]] certificate_authorities: Certificate Manager certificate block. See Certificate Authority below for details.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TlsInspectionConfigurationCertificateArgs', 'TlsInspectionConfigurationCertificateArgsDict', 'outputs.TlsInspectionConfigurationCertificate']]]] certificates: List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TlsInspectionConfigurationCertificateAuthorityArgs', 'TlsInspectionConfigurationCertificateAuthorityArgsDict', 'outputs.TlsInspectionConfigurationCertificateAuthority']]]] certificate_authorities: Certificate Manager certificate block. See `certificate_authority` Block below for details.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TlsInspectionConfigurationCertificateArgs', 'TlsInspectionConfigurationCertificateArgsDict', 'outputs.TlsInspectionConfigurationCertificate']]]] certificates: List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
         :param pulumi.Input[_builtins.str] description: Description of the TLS inspection configuration.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TlsInspectionConfigurationEncryptionConfigurationArgs', 'TlsInspectionConfigurationEncryptionConfigurationArgsDict', 'outputs.TlsInspectionConfigurationEncryptionConfiguration']]]] encryption_configurations: Encryption configuration block. Detailed below.
         :param pulumi.Input[_builtins.str] name: Descriptive name of the TLS inspection configuration.
         :param pulumi.Input[_builtins.int] number_of_associations: Number of firewall policies that use this TLS inspection configuration.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Union['TlsInspectionConfigurationTlsInspectionConfigurationArgs', 'TlsInspectionConfigurationTlsInspectionConfigurationArgsDict', 'outputs.TlsInspectionConfigurationTlsInspectionConfiguration']] tls_inspection_configuration: TLS inspection configuration block. Detailed below.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.str] tls_inspection_configuration_id: A unique identifier for the TLS inspection configuration.
+        :param pulumi.Input[_builtins.str] tls_inspection_configuration_id: Unique identifier for the TLS inspection configuration.
         :param pulumi.Input[_builtins.str] update_token: String token used when updating the rule group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1011,7 +1021,7 @@ class TlsInspectionConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="certificateAuthorities")
     def certificate_authorities(self) -> pulumi.Output[Sequence['outputs.TlsInspectionConfigurationCertificateAuthority']]:
         """
-        Certificate Manager certificate block. See Certificate Authority below for details.
+        Certificate Manager certificate block. See `certificate_authority` Block below for details.
         """
         return pulumi.get(self, "certificate_authorities")
 
@@ -1019,7 +1029,7 @@ class TlsInspectionConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def certificates(self) -> pulumi.Output[Sequence['outputs.TlsInspectionConfigurationCertificate']]:
         """
-        List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+        List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
         """
         return pulumi.get(self, "certificates")
 
@@ -1066,6 +1076,9 @@ class TlsInspectionConfiguration(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
+        """
+        Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        """
         return pulumi.get(self, "tags")
 
     @_builtins.property
@@ -1092,7 +1105,7 @@ class TlsInspectionConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="tlsInspectionConfigurationId")
     def tls_inspection_configuration_id(self) -> pulumi.Output[_builtins.str]:
         """
-        A unique identifier for the TLS inspection configuration.
+        Unique identifier for the TLS inspection configuration.
         """
         return pulumi.get(self, "tls_inspection_configuration_id")
 

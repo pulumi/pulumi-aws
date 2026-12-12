@@ -18,14 +18,14 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
     public static final PipelineVpcOptionsArgs Empty = new PipelineVpcOptionsArgs();
 
     /**
-     * A list of security groups associated with the VPC endpoint.
+     * List of security groups associated with the VPC endpoint.
      * 
      */
     @Import(name="securityGroupIds")
     private @Nullable Output<List<String>> securityGroupIds;
 
     /**
-     * @return A list of security groups associated with the VPC endpoint.
+     * @return List of security groups associated with the VPC endpoint.
      * 
      */
     public Optional<Output<List<String>>> securityGroupIds() {
@@ -33,14 +33,14 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * A list of subnet IDs associated with the VPC endpoint.
+     * List of subnet IDs associated with the VPC endpoint.
      * 
      */
     @Import(name="subnetIds", required=true)
     private Output<List<String>> subnetIds;
 
     /**
-     * @return A list of subnet IDs associated with the VPC endpoint.
+     * @return List of subnet IDs associated with the VPC endpoint.
      * 
      */
     public Output<List<String>> subnetIds() {
@@ -89,7 +89,7 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupIds A list of security groups associated with the VPC endpoint.
+         * @param securityGroupIds List of security groups associated with the VPC endpoint.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupIds A list of security groups associated with the VPC endpoint.
+         * @param securityGroupIds List of security groups associated with the VPC endpoint.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupIds A list of security groups associated with the VPC endpoint.
+         * @param securityGroupIds List of security groups associated with the VPC endpoint.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param subnetIds A list of subnet IDs associated with the VPC endpoint.
+         * @param subnetIds List of subnet IDs associated with the VPC endpoint.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param subnetIds A list of subnet IDs associated with the VPC endpoint.
+         * @param subnetIds List of subnet IDs associated with the VPC endpoint.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class PipelineVpcOptionsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param subnetIds A list of subnet IDs associated with the VPC endpoint.
+         * @param subnetIds List of subnet IDs associated with the VPC endpoint.
          * 
          * @return builder
          * 

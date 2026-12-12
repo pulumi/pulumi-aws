@@ -13,6 +13,10 @@ import (
 
 // Provides details about a specific VPC NAT Gateway.
 //
+// The arguments of this data source act as filters for querying the available
+// NAT Gateways in the current Region. The given filters must match exactly one
+// NAT Gateway whose data will be exported as attributes.
+//
 // ## Example Usage
 //
 // ```go
@@ -80,10 +84,6 @@ func LookupNatGateway(ctx *pulumi.Context, args *LookupNatGatewayArgs, opts ...p
 // A collection of arguments for invoking getNatGateway.
 type LookupNatGatewayArgs struct {
 	// Custom filter block as described below.
-	//
-	// The arguments of this data source act as filters for querying the available
-	// NAT Gateways in the current Region. The given filters must match exactly one
-	// NAT Gateway whose data will be exported as attributes.
 	Filters []GetNatGatewayFilter `pulumi:"filters"`
 	// ID of the specific NAT Gateway to retrieve.
 	Id *string `pulumi:"id"`
@@ -93,8 +93,7 @@ type LookupNatGatewayArgs struct {
 	State *string `pulumi:"state"`
 	// ID of subnet that the NAT Gateway resides in.
 	SubnetId *string `pulumi:"subnetId"`
-	// Map of tags, each pair of which must exactly match
-	// a pair on the desired NAT Gateway.
+	// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
 	Tags map[string]string `pulumi:"tags"`
 	// ID of the VPC that the NAT Gateway resides in.
 	VpcId *string `pulumi:"vpcId"`
@@ -106,11 +105,11 @@ type LookupNatGatewayResult struct {
 	AllocationId string `pulumi:"allocationId"`
 	// Association ID of the Elastic IP address.
 	AssociationId string `pulumi:"associationId"`
-	// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+	// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
 	AutoProvisionZones string `pulumi:"autoProvisionZones"`
-	// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+	// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
 	AutoScalingIps string `pulumi:"autoScalingIps"`
-	// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+	// Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
 	AvailabilityMode string `pulumi:"availabilityMode"`
 	// (regional NAT gateways only) Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway.
 	AvailabilityZoneAddresses []GetNatGatewayAvailabilityZoneAddress `pulumi:"availabilityZoneAddresses"`
@@ -131,7 +130,7 @@ type LookupNatGatewayResult struct {
 	RouteTableId string `pulumi:"routeTableId"`
 	// (zonal NAT gateways only) Secondary allocation EIP IDs for the selected NAT Gateway.
 	SecondaryAllocationIds []string `pulumi:"secondaryAllocationIds"`
-	// (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+	// (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
 	SecondaryPrivateIpAddressCount int `pulumi:"secondaryPrivateIpAddressCount"`
 	// (zonal NAT gateways only) Secondary private IPv4 addresses assigned to the selected NAT Gateway.
 	SecondaryPrivateIpAddresses []string          `pulumi:"secondaryPrivateIpAddresses"`
@@ -149,10 +148,6 @@ func LookupNatGatewayOutput(ctx *pulumi.Context, args LookupNatGatewayOutputArgs
 // A collection of arguments for invoking getNatGateway.
 type LookupNatGatewayOutputArgs struct {
 	// Custom filter block as described below.
-	//
-	// The arguments of this data source act as filters for querying the available
-	// NAT Gateways in the current Region. The given filters must match exactly one
-	// NAT Gateway whose data will be exported as attributes.
 	Filters GetNatGatewayFilterArrayInput `pulumi:"filters"`
 	// ID of the specific NAT Gateway to retrieve.
 	Id pulumi.StringPtrInput `pulumi:"id"`
@@ -162,8 +157,7 @@ type LookupNatGatewayOutputArgs struct {
 	State pulumi.StringPtrInput `pulumi:"state"`
 	// ID of subnet that the NAT Gateway resides in.
 	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
-	// Map of tags, each pair of which must exactly match
-	// a pair on the desired NAT Gateway.
+	// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// ID of the VPC that the NAT Gateway resides in.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
@@ -198,17 +192,17 @@ func (o LookupNatGatewayResultOutput) AssociationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNatGatewayResult) string { return v.AssociationId }).(pulumi.StringOutput)
 }
 
-// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
 func (o LookupNatGatewayResultOutput) AutoProvisionZones() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNatGatewayResult) string { return v.AutoProvisionZones }).(pulumi.StringOutput)
 }
 
-// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
 func (o LookupNatGatewayResultOutput) AutoScalingIps() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNatGatewayResult) string { return v.AutoScalingIps }).(pulumi.StringOutput)
 }
 
-// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+// Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
 func (o LookupNatGatewayResultOutput) AvailabilityMode() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNatGatewayResult) string { return v.AvailabilityMode }).(pulumi.StringOutput)
 }
@@ -269,7 +263,7 @@ func (o LookupNatGatewayResultOutput) SecondaryAllocationIds() pulumi.StringArra
 	return o.ApplyT(func(v LookupNatGatewayResult) []string { return v.SecondaryAllocationIds }).(pulumi.StringArrayOutput)
 }
 
-// (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+// (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
 func (o LookupNatGatewayResultOutput) SecondaryPrivateIpAddressCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupNatGatewayResult) int { return v.SecondaryPrivateIpAddressCount }).(pulumi.IntOutput)
 }

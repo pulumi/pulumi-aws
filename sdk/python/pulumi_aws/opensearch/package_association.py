@@ -83,6 +83,7 @@ class _PackageAssociationState:
 
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain to associate the package with.
         :param pulumi.Input[_builtins.str] package_id: Internal ID of the package to associate with a domain.
+        :param pulumi.Input[_builtins.str] reference_path: Reference path for the package.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if domain_name is not None:
@@ -121,6 +122,9 @@ class _PackageAssociationState:
     @_builtins.property
     @pulumi.getter(name="referencePath")
     def reference_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Reference path for the package.
+        """
         return pulumi.get(self, "reference_path")
 
     @reference_path.setter
@@ -296,6 +300,7 @@ class PackageAssociation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain to associate the package with.
         :param pulumi.Input[_builtins.str] package_id: Internal ID of the package to associate with a domain.
+        :param pulumi.Input[_builtins.str] reference_path: Reference path for the package.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -341,6 +346,9 @@ class PackageAssociation(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="referencePath")
     def reference_path(self) -> pulumi.Output[_builtins.str]:
+        """
+        Reference path for the package.
+        """
         return pulumi.get(self, "reference_path")
 
     @_builtins.property

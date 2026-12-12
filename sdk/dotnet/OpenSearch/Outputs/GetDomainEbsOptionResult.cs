@@ -22,7 +22,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly int Iops;
         /// <summary>
-        /// The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+        /// Throughput (in MiB/s) of the EBS volumes attached to data nodes.
         /// </summary>
         public readonly int Throughput;
         /// <summary>

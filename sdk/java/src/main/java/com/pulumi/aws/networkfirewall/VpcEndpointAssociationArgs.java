@@ -20,14 +20,14 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
     public static final VpcEndpointAssociationArgs Empty = new VpcEndpointAssociationArgs();
 
     /**
-     * A description of the VPC endpoint association.
+     * Description of the VPC endpoint association.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A description of the VPC endpoint association.
+     * @return Description of the VPC endpoint association.
      * 
      */
     public Optional<Output<String>> description() {
@@ -35,14 +35,14 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ARN that identifies the firewall.
+     * ARN that identifies the firewall.
      * 
      */
     @Import(name="firewallArn", required=true)
     private Output<String> firewallArn;
 
     /**
-     * @return The ARN that identifies the firewall.
+     * @return ARN that identifies the firewall.
      * 
      */
     public Output<String> firewallArn() {
@@ -65,14 +65,14 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * 
      */
     @Import(name="subnetMapping", required=true)
     private Output<VpcEndpointAssociationSubnetMappingArgs> subnetMapping;
 
     /**
-     * @return The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * @return ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * 
      */
     public Output<VpcEndpointAssociationSubnetMappingArgs> subnetMapping() {
@@ -102,14 +102,14 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The unique identifier of the VPC for the endpoint association.
+     * Unique identifier of the VPC for the endpoint association.
      * 
      */
     @Import(name="vpcId", required=true)
     private Output<String> vpcId;
 
     /**
-     * @return The unique identifier of the VPC for the endpoint association.
+     * @return Unique identifier of the VPC for the endpoint association.
      * 
      */
     public Output<String> vpcId() {
@@ -147,7 +147,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param description A description of the VPC endpoint association.
+         * @param description Description of the VPC endpoint association.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param description A description of the VPC endpoint association.
+         * @param description Description of the VPC endpoint association.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param firewallArn The ARN that identifies the firewall.
+         * @param firewallArn ARN that identifies the firewall.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param firewallArn The ARN that identifies the firewall.
+         * @param firewallArn ARN that identifies the firewall.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param subnetMapping The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+         * @param subnetMapping ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param subnetMapping The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+         * @param subnetMapping ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param vpcId The unique identifier of the VPC for the endpoint association.
+         * @param vpcId Unique identifier of the VPC for the endpoint association.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class VpcEndpointAssociationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param vpcId The unique identifier of the VPC for the endpoint association.
+         * @param vpcId Unique identifier of the VPC for the endpoint association.
          * 
          * @return builder
          * 

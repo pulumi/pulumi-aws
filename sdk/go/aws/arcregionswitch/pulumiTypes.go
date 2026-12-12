@@ -867,7 +867,7 @@ type PlanWorkflow struct {
 	Steps []PlanWorkflowStep `pulumi:"steps"`
 	// Description of the workflow.
 	WorkflowDescription *string `pulumi:"workflowDescription"`
-	// Action to perform. Valid values: `activate`, `deactivate`.
+	// Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
 	WorkflowTargetAction string `pulumi:"workflowTargetAction"`
 	// Target region for the workflow.
 	WorkflowTargetRegion *string `pulumi:"workflowTargetRegion"`
@@ -889,7 +889,7 @@ type PlanWorkflowArgs struct {
 	Steps PlanWorkflowStepArrayInput `pulumi:"steps"`
 	// Description of the workflow.
 	WorkflowDescription pulumi.StringPtrInput `pulumi:"workflowDescription"`
-	// Action to perform. Valid values: `activate`, `deactivate`.
+	// Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
 	WorkflowTargetAction pulumi.StringInput `pulumi:"workflowTargetAction"`
 	// Target region for the workflow.
 	WorkflowTargetRegion pulumi.StringPtrInput `pulumi:"workflowTargetRegion"`
@@ -956,7 +956,7 @@ func (o PlanWorkflowOutput) WorkflowDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PlanWorkflow) *string { return v.WorkflowDescription }).(pulumi.StringPtrOutput)
 }
 
-// Action to perform. Valid values: `activate`, `deactivate`.
+// Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
 func (o PlanWorkflowOutput) WorkflowTargetAction() pulumi.StringOutput {
 	return o.ApplyT(func(v PlanWorkflow) string { return v.WorkflowTargetAction }).(pulumi.StringOutput)
 }
@@ -2063,6 +2063,8 @@ type PlanWorkflowStepCustomActionLambdaConfigLambda struct {
 	CrossAccountRole *string `pulumi:"crossAccountRole"`
 	// External ID for cross-account role assumption.
 	ExternalId *string `pulumi:"externalId"`
+	// Custom payload passed to the Lambda invocation.
+	Payload *string `pulumi:"payload"`
 }
 
 // PlanWorkflowStepCustomActionLambdaConfigLambdaInput is an input type that accepts PlanWorkflowStepCustomActionLambdaConfigLambdaArgs and PlanWorkflowStepCustomActionLambdaConfigLambdaOutput values.
@@ -2083,6 +2085,8 @@ type PlanWorkflowStepCustomActionLambdaConfigLambdaArgs struct {
 	CrossAccountRole pulumi.StringPtrInput `pulumi:"crossAccountRole"`
 	// External ID for cross-account role assumption.
 	ExternalId pulumi.StringPtrInput `pulumi:"externalId"`
+	// Custom payload passed to the Lambda invocation.
+	Payload pulumi.StringPtrInput `pulumi:"payload"`
 }
 
 func (PlanWorkflowStepCustomActionLambdaConfigLambdaArgs) ElementType() reflect.Type {
@@ -2149,6 +2153,11 @@ func (o PlanWorkflowStepCustomActionLambdaConfigLambdaOutput) CrossAccountRole()
 // External ID for cross-account role assumption.
 func (o PlanWorkflowStepCustomActionLambdaConfigLambdaOutput) ExternalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PlanWorkflowStepCustomActionLambdaConfigLambda) *string { return v.ExternalId }).(pulumi.StringPtrOutput)
+}
+
+// Custom payload passed to the Lambda invocation.
+func (o PlanWorkflowStepCustomActionLambdaConfigLambdaOutput) Payload() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanWorkflowStepCustomActionLambdaConfigLambda) *string { return v.Payload }).(pulumi.StringPtrOutput)
 }
 
 type PlanWorkflowStepCustomActionLambdaConfigLambdaArrayOutput struct{ *pulumi.OutputState }
@@ -2523,6 +2532,8 @@ type PlanWorkflowStepEc2AsgCapacityIncreaseConfig struct {
 	TimeoutMinutes *int `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful *PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngraceful `pulumi:"ungraceful"`
+	// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy *string `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 // PlanWorkflowStepEc2AsgCapacityIncreaseConfigInput is an input type that accepts PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs and PlanWorkflowStepEc2AsgCapacityIncreaseConfigOutput values.
@@ -2547,6 +2558,8 @@ type PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs struct {
 	TimeoutMinutes pulumi.IntPtrInput `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngracefulPtrInput `pulumi:"ungraceful"`
+	// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy pulumi.StringPtrInput `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 func (PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs) ElementType() reflect.Type {
@@ -2627,6 +2640,11 @@ func (o PlanWorkflowStepEc2AsgCapacityIncreaseConfigOutput) Ungraceful() PlanWor
 	return o.ApplyT(func(v PlanWorkflowStepEc2AsgCapacityIncreaseConfig) *PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngraceful {
 		return v.Ungraceful
 	}).(PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngracefulPtrOutput)
+}
+
+// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+func (o PlanWorkflowStepEc2AsgCapacityIncreaseConfigOutput) WaitElbTargetGroupHealthy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanWorkflowStepEc2AsgCapacityIncreaseConfig) *string { return v.WaitElbTargetGroupHealthy }).(pulumi.StringPtrOutput)
 }
 
 type PlanWorkflowStepEc2AsgCapacityIncreaseConfigArrayOutput struct{ *pulumi.OutputState }
@@ -2912,6 +2930,8 @@ type PlanWorkflowStepEcsCapacityIncreaseConfig struct {
 	TimeoutMinutes *int `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful *PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful `pulumi:"ungraceful"`
+	// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy *string `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 // PlanWorkflowStepEcsCapacityIncreaseConfigInput is an input type that accepts PlanWorkflowStepEcsCapacityIncreaseConfigArgs and PlanWorkflowStepEcsCapacityIncreaseConfigOutput values.
@@ -2936,6 +2956,8 @@ type PlanWorkflowStepEcsCapacityIncreaseConfigArgs struct {
 	TimeoutMinutes pulumi.IntPtrInput `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful PlanWorkflowStepEcsCapacityIncreaseConfigUngracefulPtrInput `pulumi:"ungraceful"`
+	// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy pulumi.StringPtrInput `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 func (PlanWorkflowStepEcsCapacityIncreaseConfigArgs) ElementType() reflect.Type {
@@ -3016,6 +3038,11 @@ func (o PlanWorkflowStepEcsCapacityIncreaseConfigOutput) Ungraceful() PlanWorkfl
 	return o.ApplyT(func(v PlanWorkflowStepEcsCapacityIncreaseConfig) *PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful {
 		return v.Ungraceful
 	}).(PlanWorkflowStepEcsCapacityIncreaseConfigUngracefulPtrOutput)
+}
+
+// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+func (o PlanWorkflowStepEcsCapacityIncreaseConfigOutput) WaitElbTargetGroupHealthy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanWorkflowStepEcsCapacityIncreaseConfig) *string { return v.WaitElbTargetGroupHealthy }).(pulumi.StringPtrOutput)
 }
 
 type PlanWorkflowStepEcsCapacityIncreaseConfigArrayOutput struct{ *pulumi.OutputState }
@@ -6149,6 +6176,8 @@ type PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda struct {
 	CrossAccountRole *string `pulumi:"crossAccountRole"`
 	// External ID for cross-account role assumption.
 	ExternalId *string `pulumi:"externalId"`
+	// Custom payload passed to the Lambda invocation.
+	Payload *string `pulumi:"payload"`
 }
 
 // PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaInput is an input type that accepts PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs and PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaOutput values.
@@ -6169,6 +6198,8 @@ type PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs struct
 	CrossAccountRole pulumi.StringPtrInput `pulumi:"crossAccountRole"`
 	// External ID for cross-account role assumption.
 	ExternalId pulumi.StringPtrInput `pulumi:"externalId"`
+	// Custom payload passed to the Lambda invocation.
+	Payload pulumi.StringPtrInput `pulumi:"payload"`
 }
 
 func (PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs) ElementType() reflect.Type {
@@ -6237,6 +6268,11 @@ func (o PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaOutput) 
 // External ID for cross-account role assumption.
 func (o PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaOutput) ExternalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda) *string { return v.ExternalId }).(pulumi.StringPtrOutput)
+}
+
+// Custom payload passed to the Lambda invocation.
+func (o PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaOutput) Payload() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda) *string { return v.Payload }).(pulumi.StringPtrOutput)
 }
 
 type PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArrayOutput struct{ *pulumi.OutputState }
@@ -6611,6 +6647,8 @@ type PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig struct {
 	TimeoutMinutes *int `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful *PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful `pulumi:"ungraceful"`
+	// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy *string `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 // PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigInput is an input type that accepts PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs and PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigOutput values.
@@ -6635,6 +6673,8 @@ type PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs struct {
 	TimeoutMinutes pulumi.IntPtrInput `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngracefulPtrInput `pulumi:"ungraceful"`
+	// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy pulumi.StringPtrInput `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 func (PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs) ElementType() reflect.Type {
@@ -6717,6 +6757,13 @@ func (o PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigOutput) Un
 	return o.ApplyT(func(v PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig) *PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful {
 		return v.Ungraceful
 	}).(PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngracefulPtrOutput)
+}
+
+// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+func (o PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigOutput) WaitElbTargetGroupHealthy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig) *string {
+		return v.WaitElbTargetGroupHealthy
+	}).(pulumi.StringPtrOutput)
 }
 
 type PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArrayOutput struct{ *pulumi.OutputState }
@@ -7006,6 +7053,8 @@ type PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig struct {
 	TimeoutMinutes *int `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful *PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful `pulumi:"ungraceful"`
+	// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy *string `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 // PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigInput is an input type that accepts PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigArgs and PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigOutput values.
@@ -7030,6 +7079,8 @@ type PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigArgs struct {
 	TimeoutMinutes pulumi.IntPtrInput `pulumi:"timeoutMinutes"`
 	// Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
 	Ungraceful PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngracefulPtrInput `pulumi:"ungraceful"`
+	// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+	WaitElbTargetGroupHealthy pulumi.StringPtrInput `pulumi:"waitElbTargetGroupHealthy"`
 }
 
 func (PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigArgs) ElementType() reflect.Type {
@@ -7112,6 +7163,13 @@ func (o PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigOutput) Ungra
 	return o.ApplyT(func(v PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig) *PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful {
 		return v.Ungraceful
 	}).(PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngracefulPtrOutput)
+}
+
+// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+func (o PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigOutput) WaitElbTargetGroupHealthy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig) *string {
+		return v.WaitElbTargetGroupHealthy
+	}).(pulumi.StringPtrOutput)
 }
 
 type PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigArrayOutput struct{ *pulumi.OutputState }

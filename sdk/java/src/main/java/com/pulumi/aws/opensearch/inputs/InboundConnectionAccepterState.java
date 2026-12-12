@@ -16,14 +16,14 @@ public final class InboundConnectionAccepterState extends com.pulumi.resources.R
     public static final InboundConnectionAccepterState Empty = new InboundConnectionAccepterState();
 
     /**
-     * Specifies the ID of the connection to accept.
+     * ID of the connection to accept.
      * 
      */
     @Import(name="connectionId")
     private @Nullable Output<String> connectionId;
 
     /**
-     * @return Specifies the ID of the connection to accept.
+     * @return ID of the connection to accept.
      * 
      */
     public Optional<Output<String>> connectionId() {
@@ -87,7 +87,7 @@ public final class InboundConnectionAccepterState extends com.pulumi.resources.R
         }
 
         /**
-         * @param connectionId Specifies the ID of the connection to accept.
+         * @param connectionId ID of the connection to accept.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class InboundConnectionAccepterState extends com.pulumi.resources.R
         }
 
         /**
-         * @param connectionId Specifies the ID of the connection to accept.
+         * @param connectionId ID of the connection to accept.
          * 
          * @return builder
          * 

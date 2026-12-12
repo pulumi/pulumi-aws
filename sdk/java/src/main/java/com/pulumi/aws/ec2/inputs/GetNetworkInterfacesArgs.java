@@ -49,16 +49,14 @@ public final class GetNetworkInterfacesArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired network interfaces.
+     * Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return Map of tags, each pair of which must exactly match
-     * a pair on the desired network interfaces.
+     * @return Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -144,8 +142,7 @@ public final class GetNetworkInterfacesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param tags Map of tags, each pair of which must exactly match
-         * a pair on the desired network interfaces.
+         * @param tags Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
          * 
          * @return builder
          * 
@@ -156,8 +153,7 @@ public final class GetNetworkInterfacesArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param tags Map of tags, each pair of which must exactly match
-         * a pair on the desired network interfaces.
+         * @param tags Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
          * 
          * @return builder
          * 

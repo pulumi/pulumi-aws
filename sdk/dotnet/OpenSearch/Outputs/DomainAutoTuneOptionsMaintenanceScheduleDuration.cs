@@ -18,7 +18,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly string Unit;
         /// <summary>
-        /// An integer specifying the value of the duration of an Auto-Tune maintenance window.
+        /// Integer specifying the value of the duration of an Auto-Tune maintenance window.
         /// </summary>
         public readonly int Value;
 

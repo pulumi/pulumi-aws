@@ -238,14 +238,14 @@ public class VpcAttachment extends com.pulumi.resources.CustomResource {
         return this.resourceArn;
     }
     /**
-     * The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+     * Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
      * 
      */
     @Export(name="routingPolicyLabel", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> routingPolicyLabel;
 
     /**
-     * @return The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+     * @return Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
      * 
      */
     public Output<Optional<String>> routingPolicyLabel() {

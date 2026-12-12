@@ -72,6 +72,59 @@ import javax.annotation.Nullable;
  * &gt; **Note:** AWS Neptune does not support user name/password–based access control.
  * See the AWS [Docs](https://docs.aws.amazon.com/neptune/latest/userguide/limits.html) for more information.
  * 
+ * ### Neptune Serverless
+ * 
+ * **Neptune serverless has some limitations. Please see the [limitations on the AWS documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html#neptune-serverless-limitations) before jumping into Neptune Serverless.**
+ * 
+ * Neptune serverless requires that the `engineVersion` attribute must be `1.2.0.1` or above. Also, you need to provide a cluster parameter group compatible with the family `neptune1.2`. In the example below, the default cluster parameter group is used.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.neptune.Cluster;
+ * import com.pulumi.aws.neptune.ClusterArgs;
+ * import com.pulumi.aws.neptune.inputs.ClusterServerlessV2ScalingConfigurationArgs;
+ * import com.pulumi.aws.neptune.ClusterInstance;
+ * import com.pulumi.aws.neptune.ClusterInstanceArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new Cluster("example", ClusterArgs.builder()
+ *             .serverlessV2ScalingConfiguration(ClusterServerlessV2ScalingConfigurationArgs.builder()
+ *                 .build())
+ *             .clusterIdentifier("neptune-cluster-development")
+ *             .engine("neptune")
+ *             .engineVersion("1.2.0.1")
+ *             .neptuneClusterParameterGroupName("default.neptune1.2")
+ *             .skipFinalSnapshot(true)
+ *             .applyImmediately(true)
+ *             .build());
+ * 
+ *         var exampleClusterInstance = new ClusterInstance("exampleClusterInstance", ClusterInstanceArgs.builder()
+ *             .clusterIdentifier(example.clusterIdentifier())
+ *             .instanceClass("db.serverless")
+ *             .neptuneParameterGroupName("default.neptune1.2")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Using `pulumi import`, import `aws.neptune.Cluster` using the cluster identifier. For example:
@@ -518,14 +571,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.replicationSourceIdentifier);
     }
     /**
-     * If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      * 
      */
     @Export(name="serverlessV2ScalingConfiguration", refs={ClusterServerlessV2ScalingConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ ClusterServerlessV2ScalingConfiguration> serverlessV2ScalingConfiguration;
 
     /**
-     * @return If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * @return If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      * 
      */
     public Output<Optional<ClusterServerlessV2ScalingConfiguration>> serverlessV2ScalingConfiguration() {

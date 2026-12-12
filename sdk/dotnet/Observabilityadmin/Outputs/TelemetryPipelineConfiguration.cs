@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Observabilityadmin.Outputs
     public sealed class TelemetryPipelineConfiguration
     {
         /// <summary>
-        /// The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+        /// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
         /// </summary>
         public readonly string Body;
 

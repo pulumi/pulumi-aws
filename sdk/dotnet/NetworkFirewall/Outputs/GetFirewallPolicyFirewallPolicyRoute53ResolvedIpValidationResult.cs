@@ -13,10 +13,25 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationResult
     {
+        /// <summary>
+        /// Action that changes the rule group from `DROP` to `ALERT`.
+        /// </summary>
         public readonly string Action;
+        /// <summary>
+        /// Set of destination IPv4 or IPv6 CIDR blocks that are exempt from the policy-level check.
+        /// </summary>
         public readonly ImmutableArray<string> BypassDestinationValidationIpRanges;
+        /// <summary>
+        /// Action taken when the recorded DNS resolution has expired from the resolved IP cache but traffic continues.
+        /// </summary>
         public readonly string DnsExpiryExceptionPolicy;
+        /// <summary>
+        /// ID of the Route 53 Resolver DNS Firewall rule group used for validation.
+        /// </summary>
         public readonly string DnsFirewallRuleGroupId;
+        /// <summary>
+        /// Set of client source IPv4 or IPv6 CIDR blocks whose connections are subject to the policy-level validation check.
+        /// </summary>
         public readonly ImmutableArray<string> SourceIpRanges;
 
         [OutputConstructor]

@@ -13,37 +13,53 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class VpcEndpointVpcOptions {
+    /**
+     * @return Availability Zones associated with the VPC endpoint.
+     * 
+     */
     private @Nullable List<String> availabilityZones;
     /**
-     * @return The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+     * @return List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
      * 
      */
     private @Nullable List<String> securityGroupIds;
     /**
-     * @return A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+     * @return List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
      * 
      */
     private List<String> subnetIds;
+    /**
+     * @return ID of the VPC associated with the endpoint.
+     * 
+     */
     private @Nullable String vpcId;
 
     private VpcEndpointVpcOptions() {}
+    /**
+     * @return Availability Zones associated with the VPC endpoint.
+     * 
+     */
     public List<String> availabilityZones() {
         return this.availabilityZones == null ? List.of() : this.availabilityZones;
     }
     /**
-     * @return The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+     * @return List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds == null ? List.of() : this.securityGroupIds;
     }
     /**
-     * @return A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+     * @return List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
      * 
      */
     public List<String> subnetIds() {
         return this.subnetIds;
     }
+    /**
+     * @return ID of the VPC associated with the endpoint.
+     * 
+     */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }

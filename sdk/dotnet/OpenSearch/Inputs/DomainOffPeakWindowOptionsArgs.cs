@@ -18,6 +18,9 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
+        /// <summary>
+        /// Configuration block for the off-peak window. Detailed below.
+        /// </summary>
         [Input("offPeakWindow")]
         public Input<Inputs.DomainOffPeakWindowOptionsOffPeakWindowArgs>? OffPeakWindow { get; set; }
 

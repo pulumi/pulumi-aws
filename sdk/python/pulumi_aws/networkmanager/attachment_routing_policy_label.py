@@ -25,9 +25,9 @@ class AttachmentRoutingPolicyLabelArgs:
         """
         The set of arguments for constructing a AttachmentRoutingPolicyLabel resource.
 
-        :param pulumi.Input[_builtins.str] attachment_id: The ID of the attachment to apply the routing policy label to.
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network containing the attachment.
-        :param pulumi.Input[_builtins.str] routing_policy_label: The routing policy label to apply to the attachment.
+        :param pulumi.Input[_builtins.str] attachment_id: ID of the attachment to apply the routing policy label to.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network containing the attachment.
+        :param pulumi.Input[_builtins.str] routing_policy_label: Routing policy label to apply to the attachment.
         """
         pulumi.set(__self__, "attachment_id", attachment_id)
         pulumi.set(__self__, "core_network_id", core_network_id)
@@ -37,7 +37,7 @@ class AttachmentRoutingPolicyLabelArgs:
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the attachment to apply the routing policy label to.
+        ID of the attachment to apply the routing policy label to.
         """
         return pulumi.get(self, "attachment_id")
 
@@ -49,7 +49,7 @@ class AttachmentRoutingPolicyLabelArgs:
     @pulumi.getter(name="coreNetworkId")
     def core_network_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the core network containing the attachment.
+        ID of the core network containing the attachment.
         """
         return pulumi.get(self, "core_network_id")
 
@@ -61,7 +61,7 @@ class AttachmentRoutingPolicyLabelArgs:
     @pulumi.getter(name="routingPolicyLabel")
     def routing_policy_label(self) -> pulumi.Input[_builtins.str]:
         """
-        The routing policy label to apply to the attachment.
+        Routing policy label to apply to the attachment.
         """
         return pulumi.get(self, "routing_policy_label")
 
@@ -79,9 +79,9 @@ class _AttachmentRoutingPolicyLabelState:
         """
         Input properties used for looking up and filtering AttachmentRoutingPolicyLabel resources.
 
-        :param pulumi.Input[_builtins.str] attachment_id: The ID of the attachment to apply the routing policy label to.
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network containing the attachment.
-        :param pulumi.Input[_builtins.str] routing_policy_label: The routing policy label to apply to the attachment.
+        :param pulumi.Input[_builtins.str] attachment_id: ID of the attachment to apply the routing policy label to.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network containing the attachment.
+        :param pulumi.Input[_builtins.str] routing_policy_label: Routing policy label to apply to the attachment.
         """
         if attachment_id is not None:
             pulumi.set(__self__, "attachment_id", attachment_id)
@@ -94,7 +94,7 @@ class _AttachmentRoutingPolicyLabelState:
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the attachment to apply the routing policy label to.
+        ID of the attachment to apply the routing policy label to.
         """
         return pulumi.get(self, "attachment_id")
 
@@ -106,7 +106,7 @@ class _AttachmentRoutingPolicyLabelState:
     @pulumi.getter(name="coreNetworkId")
     def core_network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the core network containing the attachment.
+        ID of the core network containing the attachment.
         """
         return pulumi.get(self, "core_network_id")
 
@@ -118,7 +118,7 @@ class _AttachmentRoutingPolicyLabelState:
     @pulumi.getter(name="routingPolicyLabel")
     def routing_policy_label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The routing policy label to apply to the attachment.
+        Routing policy label to apply to the attachment.
         """
         return pulumi.get(self, "routing_policy_label")
 
@@ -163,9 +163,9 @@ class AttachmentRoutingPolicyLabel(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] attachment_id: The ID of the attachment to apply the routing policy label to.
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network containing the attachment.
-        :param pulumi.Input[_builtins.str] routing_policy_label: The routing policy label to apply to the attachment.
+        :param pulumi.Input[_builtins.str] attachment_id: ID of the attachment to apply the routing policy label to.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network containing the attachment.
+        :param pulumi.Input[_builtins.str] routing_policy_label: Routing policy label to apply to the attachment.
         """
         ...
     @overload
@@ -253,9 +253,9 @@ class AttachmentRoutingPolicyLabel(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] attachment_id: The ID of the attachment to apply the routing policy label to.
-        :param pulumi.Input[_builtins.str] core_network_id: The ID of the core network containing the attachment.
-        :param pulumi.Input[_builtins.str] routing_policy_label: The routing policy label to apply to the attachment.
+        :param pulumi.Input[_builtins.str] attachment_id: ID of the attachment to apply the routing policy label to.
+        :param pulumi.Input[_builtins.str] core_network_id: ID of the core network containing the attachment.
+        :param pulumi.Input[_builtins.str] routing_policy_label: Routing policy label to apply to the attachment.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -282,7 +282,7 @@ class AttachmentRoutingPolicyLabel(pulumi.CustomResource):
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the attachment to apply the routing policy label to.
+        ID of the attachment to apply the routing policy label to.
         """
         return pulumi.get(self, "attachment_id")
 
@@ -290,7 +290,7 @@ class AttachmentRoutingPolicyLabel(pulumi.CustomResource):
     @pulumi.getter(name="coreNetworkId")
     def core_network_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the core network containing the attachment.
+        ID of the core network containing the attachment.
         """
         return pulumi.get(self, "core_network_id")
 
@@ -298,7 +298,7 @@ class AttachmentRoutingPolicyLabel(pulumi.CustomResource):
     @pulumi.getter(name="routingPolicyLabel")
     def routing_policy_label(self) -> pulumi.Output[_builtins.str]:
         """
-        The routing policy label to apply to the attachment.
+        Routing policy label to apply to the attachment.
         """
         return pulumi.get(self, "routing_policy_label")
 

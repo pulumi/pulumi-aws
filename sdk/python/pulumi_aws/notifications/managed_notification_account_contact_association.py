@@ -24,7 +24,7 @@ class ManagedNotificationAccountContactAssociationArgs:
         """
         The set of arguments for constructing a ManagedNotificationAccountContactAssociation resource.
 
-        :param pulumi.Input[_builtins.str] contact_identifier: A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        :param pulumi.Input[_builtins.str] contact_identifier: Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         :param pulumi.Input[_builtins.str] managed_notification_configuration_arn: ARN of the managed notification configuration to associate the account contact with.
         """
         pulumi.set(__self__, "contact_identifier", contact_identifier)
@@ -34,7 +34,7 @@ class ManagedNotificationAccountContactAssociationArgs:
     @pulumi.getter(name="contactIdentifier")
     def contact_identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         """
         return pulumi.get(self, "contact_identifier")
 
@@ -63,7 +63,7 @@ class _ManagedNotificationAccountContactAssociationState:
         """
         Input properties used for looking up and filtering ManagedNotificationAccountContactAssociation resources.
 
-        :param pulumi.Input[_builtins.str] contact_identifier: A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        :param pulumi.Input[_builtins.str] contact_identifier: Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         :param pulumi.Input[_builtins.str] managed_notification_configuration_arn: ARN of the managed notification configuration to associate the account contact with.
         """
         if contact_identifier is not None:
@@ -75,7 +75,7 @@ class _ManagedNotificationAccountContactAssociationState:
     @pulumi.getter(name="contactIdentifier")
     def contact_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         """
         return pulumi.get(self, "contact_identifier")
 
@@ -132,7 +132,7 @@ class ManagedNotificationAccountContactAssociation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] contact_identifier: A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        :param pulumi.Input[_builtins.str] contact_identifier: Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         :param pulumi.Input[_builtins.str] managed_notification_configuration_arn: ARN of the managed notification configuration to associate the account contact with.
         """
         ...
@@ -217,7 +217,7 @@ class ManagedNotificationAccountContactAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] contact_identifier: A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        :param pulumi.Input[_builtins.str] contact_identifier: Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         :param pulumi.Input[_builtins.str] managed_notification_configuration_arn: ARN of the managed notification configuration to associate the account contact with.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -242,7 +242,7 @@ class ManagedNotificationAccountContactAssociation(pulumi.CustomResource):
     @pulumi.getter(name="contactIdentifier")
     def contact_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         """
         return pulumi.get(self, "contact_identifier")
 

@@ -217,15 +217,13 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class GetFirewallPolicyArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// ARN of the firewall policy.
+        /// ARN of the firewall policy. One or more of `Arn` or `Name` must be specified.
         /// </summary>
         [Input("arn")]
         public string? Arn { get; set; }
 
         /// <summary>
-        /// Descriptive name of the firewall policy.
-        /// 
-        /// One or more of these arguments is required.
+        /// Descriptive name of the firewall policy. One or more of `Arn` or `Name` must be specified.
         /// </summary>
         [Input("name")]
         public string? Name { get; set; }
@@ -257,15 +255,13 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class GetFirewallPolicyInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// ARN of the firewall policy.
+        /// ARN of the firewall policy. One or more of `Arn` or `Name` must be specified.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Descriptive name of the firewall policy.
-        /// 
-        /// One or more of these arguments is required.
+        /// Descriptive name of the firewall policy. One or more of `Arn` or `Name` must be specified.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -304,7 +300,7 @@ namespace Pulumi.Aws.NetworkFirewall
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The policy for the specified firewall policy.
+        /// Configuration block describing the rule groups and policy actions in the firewall policy. See `FirewallPolicy` Block below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyResult> FirewallPolicies;
         /// <summary>

@@ -219,19 +219,19 @@ export class FirewallPolicy extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * A friendly description of the firewall policy.
+     * Friendly description of the firewall policy.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      */
     declare public readonly encryptionConfiguration: pulumi.Output<outputs.networkfirewall.FirewallPolicyEncryptionConfiguration | undefined>;
     /**
-     * A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      */
     declare public readonly firewallPolicy: pulumi.Output<outputs.networkfirewall.FirewallPolicyFirewallPolicy>;
     /**
-     * A friendly name of the firewall policy.
+     * Friendly name of the firewall policy.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -243,11 +243,11 @@ export class FirewallPolicy extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
-     * A string token used when updating a firewall policy.
+     * String token used when updating a firewall policy.
      */
     declare public /*out*/ readonly updateToken: pulumi.Output<string>;
 
@@ -302,19 +302,19 @@ export interface FirewallPolicyState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * A friendly description of the firewall policy.
+     * Friendly description of the firewall policy.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      */
     encryptionConfiguration?: pulumi.Input<inputs.networkfirewall.FirewallPolicyEncryptionConfiguration | undefined>;
     /**
-     * A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      */
     firewallPolicy?: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicy | undefined>;
     /**
-     * A friendly name of the firewall policy.
+     * Friendly name of the firewall policy.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -326,11 +326,11 @@ export interface FirewallPolicyState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A string token used when updating a firewall policy.
+     * String token used when updating a firewall policy.
      */
     updateToken?: pulumi.Input<string | undefined>;
 }
@@ -340,19 +340,19 @@ export interface FirewallPolicyState {
  */
 export interface FirewallPolicyArgs {
     /**
-     * A friendly description of the firewall policy.
+     * Friendly description of the firewall policy.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      */
     encryptionConfiguration?: pulumi.Input<inputs.networkfirewall.FirewallPolicyEncryptionConfiguration | undefined>;
     /**
-     * A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      */
     firewallPolicy: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicy>;
     /**
-     * A friendly name of the firewall policy.
+     * Friendly name of the firewall policy.
      */
     name?: pulumi.Input<string | undefined>;
     /**

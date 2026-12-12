@@ -18,7 +18,7 @@ public final class GetFirewallFirewallStatusCapacityUsageSummaryCidr {
      */
     private Integer availableCidrCount;
     /**
-     * @return The list of IP set references used by a firewall.
+     * @return List of IP set references used by a firewall.
      * 
      */
     private List<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference> ipSetReferences;
@@ -37,7 +37,7 @@ public final class GetFirewallFirewallStatusCapacityUsageSummaryCidr {
         return this.availableCidrCount;
     }
     /**
-     * @return The list of IP set references used by a firewall.
+     * @return List of IP set references used by a firewall.
      * 
      */
     public List<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference> ipSetReferences() {

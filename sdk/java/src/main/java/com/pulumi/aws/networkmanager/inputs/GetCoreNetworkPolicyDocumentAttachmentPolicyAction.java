@@ -16,14 +16,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyAction extends co
     public static final GetCoreNetworkPolicyDocumentAttachmentPolicyAction Empty = new GetCoreNetworkPolicyDocumentAttachmentPolicyAction();
 
     /**
-     * The name of the network function group to attach to the attachment policy.
+     * Name of the network function group to attach to the attachment policy.
      * 
      */
     @Import(name="addToNetworkFunctionGroup")
     private @Nullable String addToNetworkFunctionGroup;
 
     /**
-     * @return The name of the network function group to attach to the attachment policy.
+     * @return Name of the network function group to attach to the attachment policy.
      * 
      */
     public Optional<String> addToNetworkFunctionGroup() {
@@ -31,14 +31,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyAction extends co
     }
 
     /**
-     * Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+     * Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
      * 
      */
     @Import(name="associationMethod")
     private @Nullable String associationMethod;
 
     /**
-     * @return Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+     * @return Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
      * 
      */
     public Optional<String> associationMethod() {
@@ -46,31 +46,23 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyAction extends co
     }
 
     /**
-     * Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+     * Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
      * 
      */
     @Import(name="requireAcceptance")
     private @Nullable Boolean requireAcceptance;
 
     /**
-     * @return Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+     * @return Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
      * 
      */
     public Optional<Boolean> requireAcceptance() {
         return Optional.ofNullable(this.requireAcceptance);
     }
 
-    /**
-     * Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
-     * 
-     */
     @Import(name="segment")
     private @Nullable String segment;
 
-    /**
-     * @return Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
-     * 
-     */
     public Optional<String> segment() {
         return Optional.ofNullable(this.segment);
     }
@@ -119,7 +111,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyAction extends co
         }
 
         /**
-         * @param addToNetworkFunctionGroup The name of the network function group to attach to the attachment policy.
+         * @param addToNetworkFunctionGroup Name of the network function group to attach to the attachment policy.
          * 
          * @return builder
          * 
@@ -130,7 +122,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyAction extends co
         }
 
         /**
-         * @param associationMethod Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+         * @param associationMethod Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
          * 
          * @return builder
          * 
@@ -141,7 +133,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyAction extends co
         }
 
         /**
-         * @param requireAcceptance Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+         * @param requireAcceptance Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
          * 
          * @return builder
          * 
@@ -151,12 +143,6 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyAction extends co
             return this;
         }
 
-        /**
-         * @param segment Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder segment(@Nullable String segment) {
             $.segment = segment;
             return this;

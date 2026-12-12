@@ -50,14 +50,14 @@ public final class ConnectPeerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration of the Connect peer.
+     * Configuration of the Connect peer. See `configuration` Block for details.
      * 
      */
     @Import(name="configurations")
     private @Nullable Output<List<ConnectPeerConfigurationArgs>> configurations;
 
     /**
-     * @return Configuration of the Connect peer.
+     * @return Configuration of the Connect peer. See `configuration` Block for details.
      * 
      */
     public Optional<Output<List<ConnectPeerConfigurationArgs>>> configurations() {
@@ -329,7 +329,7 @@ public final class ConnectPeerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configurations Configuration of the Connect peer.
+         * @param configurations Configuration of the Connect peer. See `configuration` Block for details.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class ConnectPeerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configurations Configuration of the Connect peer.
+         * @param configurations Configuration of the Connect peer. See `configuration` Block for details.
          * 
          * @return builder
          * 
@@ -350,7 +350,7 @@ public final class ConnectPeerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configurations Configuration of the Connect peer.
+         * @param configurations Configuration of the Connect peer. See `configuration` Block for details.
          * 
          * @return builder
          * 

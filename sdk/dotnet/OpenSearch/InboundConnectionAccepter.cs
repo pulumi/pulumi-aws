@@ -65,7 +65,7 @@ namespace Pulumi.Aws.OpenSearch
     public partial class InboundConnectionAccepter : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specifies the ID of the connection to accept.
+        /// ID of the connection to accept.
         /// </summary>
         [Output("connectionId")]
         public Output<string> ConnectionId { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class InboundConnectionAccepterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies the ID of the connection to accept.
+        /// ID of the connection to accept.
         /// </summary>
         [Input("connectionId", required: true)]
         public Input<string> ConnectionId { get; set; } = null!;
@@ -149,7 +149,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class InboundConnectionAccepterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies the ID of the connection to accept.
+        /// ID of the connection to accept.
         /// </summary>
         [Input("connectionId")]
         public Input<string>? ConnectionId { get; set; }
