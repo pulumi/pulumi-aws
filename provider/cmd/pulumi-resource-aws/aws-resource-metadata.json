@@ -1534,6 +1534,13 @@
     "hasUsableRegion": true,
     "hasTagsAndTagsAll": true
   },
+  "aws_continuum_collector": {
+    "hasUsableRegion": true
+  },
+  "aws_continuum_integration": {
+    "hasInputName": true,
+    "hasUsableRegion": true
+  },
   "aws_controltower_baseline": {
     "hasUsableRegion": true,
     "hasTagsAndTagsAll": true
@@ -2620,6 +2627,11 @@
     "hasTagsAndTagsAll": true
   },
   "aws_emrserverless_application": {
+    "hasInputName": true,
+    "hasUsableRegion": true,
+    "hasTagsAndTagsAll": true
+  },
+  "aws_eventbridgev2_event_bus": {
     "hasInputName": true,
     "hasUsableRegion": true,
     "hasTagsAndTagsAll": true
@@ -5918,6 +5930,11 @@
   },
   "aws_synthetics_group_association": {
     "hasUsableRegion": true
+  },
+  "aws_timestreaminfluxdb_db_backup": {
+    "hasInputName": true,
+    "hasUsableRegion": true,
+    "hasTagsAndTagsAll": true
   },
   "aws_timestreaminfluxdb_db_cluster": {
     "hasInputName": true,
