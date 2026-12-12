@@ -43,9 +43,10 @@ import (
 // having to run `refresh` or `run-program`.
 //
 // The caller is responsible for applying this only to SDKv2 resources that have non-computed
-// `tags` and a `tags_all` field. ProviderFromMeta enforces that with generated AWS resource
-// metadata. Plugin Framework resources are excluded because upstream handles their tag behavior
-// without this Pulumi-side pre-check callback.
+// `tags` and an optional/computed `tags_all` field. ProviderFromMeta enforces that with generated
+// AWS resource metadata. Resources whose `tags_all` is already Computed-only upstream (Plugin
+// Framework resources and SDKv2 resources using `TagsSchemaComputedOnly`) are excluded because
+// Terraform rejects configured `tags_all` values on them.
 func applyTagsPreCheckCallback(
 	prov tfbridge.ProviderInfo,
 	key string,

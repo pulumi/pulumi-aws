@@ -66,8 +66,10 @@ func schemaAWSResourceMetadata(_ shim.Provider, _ string, res shim.Resource) aws
 		metadata.HasUsableRegion = region.Deprecated() == ""
 	}
 	if tags, ok := schema.GetOk("tags"); ok {
-		_, hasTagsAll := schema.GetOk("tags_all")
-		metadata.HasTagsAndTagsAll = hasTagsAll && (!tags.Computed() || tags.Optional())
+		if tagsAll, ok := schema.GetOk("tags_all"); ok {
+			metadata.HasTagsAndTagsAll = (!tags.Computed() || tags.Optional()) &&
+				(!tagsAll.Computed() || tagsAll.Optional())
+		}
 	}
 
 	return metadata
