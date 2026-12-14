@@ -76,7 +76,7 @@ jobs:
           export-environment-variables: "false"
           pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
       - name: Setup mise
-        uses: jdx/mise-action@8d3b0ba20a9cea7b883d922ea958553c941ab082
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           version: 2026.10.21
           add_shims_to_path: false
