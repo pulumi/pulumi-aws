@@ -48,7 +48,7 @@ class ClusterInstanceArgs:
         :param pulumi.Input[_builtins.str] availability_zone: EC2 Availability Zone that the neptune instance is created in.
         :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
         :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
         :param pulumi.Input[_builtins.str] neptune_parameter_group_name: Name of the neptune parameter group to associate with this instance.
         :param pulumi.Input[_builtins.str] neptune_subnet_group_name: Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
@@ -186,7 +186,7 @@ class ClusterInstanceArgs:
     @pulumi.getter
     def identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+        Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
         """
         return pulumi.get(self, "identifier")
 
@@ -371,7 +371,7 @@ class _ClusterInstanceState:
         :param pulumi.Input[_builtins.str] endpoint: Connection endpoint in `address:port` format.
         :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
         :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
         :param pulumi.Input[_builtins.str] instance_class: Instance class to use.
         :param pulumi.Input[_builtins.str] kms_key_arn: ARN for the KMS encryption key if one is set to the neptune cluster.
@@ -571,7 +571,7 @@ class _ClusterInstanceState:
     @pulumi.getter
     def identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+        Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
         """
         return pulumi.get(self, "identifier")
 
@@ -859,7 +859,7 @@ class ClusterInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_identifier: Identifier of the `neptune.Cluster` in which to launch this instance.
         :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
         :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
         :param pulumi.Input[_builtins.str] instance_class: Instance class to use.
         :param pulumi.Input[_builtins.str] neptune_parameter_group_name: Name of the neptune parameter group to associate with this instance.
@@ -1050,7 +1050,7 @@ class ClusterInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] endpoint: Connection endpoint in `address:port` format.
         :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
         :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
         :param pulumi.Input[_builtins.str] instance_class: Instance class to use.
         :param pulumi.Input[_builtins.str] kms_key_arn: ARN for the KMS encryption key if one is set to the neptune cluster.
@@ -1249,7 +1249,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter
     def identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+        Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
         """
         return pulumi.get(self, "identifier")
 

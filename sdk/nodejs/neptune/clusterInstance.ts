@@ -126,7 +126,7 @@ export class ClusterInstance extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+     * Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
      */
     declare public readonly identifier: pulumi.Output<string>;
     /**
@@ -326,7 +326,7 @@ export interface ClusterInstanceState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+     * Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
      */
     identifier?: pulumi.Input<string | undefined>;
     /**
@@ -428,7 +428,7 @@ export interface ClusterInstanceArgs {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+     * Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
      */
     identifier?: pulumi.Input<string | undefined>;
     /**

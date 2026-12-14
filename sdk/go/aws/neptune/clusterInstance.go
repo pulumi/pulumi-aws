@@ -97,7 +97,7 @@ type ClusterInstance struct {
 	Engine pulumi.StringPtrOutput `pulumi:"engine"`
 	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
 	Identifier pulumi.StringOutput `pulumi:"identifier"`
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix pulumi.StringOutput `pulumi:"identifierPrefix"`
@@ -191,7 +191,7 @@ type clusterInstanceState struct {
 	Engine *string `pulumi:"engine"`
 	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
 	Identifier *string `pulumi:"identifier"`
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix *string `pulumi:"identifierPrefix"`
@@ -250,7 +250,7 @@ type ClusterInstanceState struct {
 	Engine pulumi.StringPtrInput
 	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion pulumi.StringPtrInput
-	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
 	Identifier pulumi.StringPtrInput
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix pulumi.StringPtrInput
@@ -311,7 +311,7 @@ type clusterInstanceArgs struct {
 	Engine *string `pulumi:"engine"`
 	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
 	Identifier *string `pulumi:"identifier"`
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix *string `pulumi:"identifierPrefix"`
@@ -353,7 +353,7 @@ type ClusterInstanceArgs struct {
 	Engine pulumi.StringPtrInput
 	// Neptune engine version. Currently configuring this argument has no effect.
 	EngineVersion pulumi.StringPtrInput
-	// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+	// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
 	Identifier pulumi.StringPtrInput
 	// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
 	IdentifierPrefix pulumi.StringPtrInput
@@ -518,7 +518,7 @@ func (o ClusterInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
 func (o ClusterInstanceOutput) Identifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterInstance) pulumi.StringOutput { return v.Identifier }).(pulumi.StringOutput)
 }

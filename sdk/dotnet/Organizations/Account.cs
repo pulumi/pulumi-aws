@@ -151,7 +151,7 @@ namespace Pulumi.Aws.Organizations
         public Output<string> ParentId { get; private set; } = null!;
 
         /// <summary>
-        /// Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so Terraform cannot perform drift detection on its value and will always show a difference for a configured value after import unless `IgnoreChanges` is used.
+        /// Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so the provider cannot perform drift detection on its value and will always show a difference for a configured value after import unless `IgnoreChanges` is used.
         /// </summary>
         [Output("roleName")]
         public Output<string?> RoleName { get; private set; } = null!;
@@ -266,7 +266,7 @@ namespace Pulumi.Aws.Organizations
         public Input<string>? ParentId { get; set; }
 
         /// <summary>
-        /// Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so Terraform cannot perform drift detection on its value and will always show a difference for a configured value after import unless `IgnoreChanges` is used.
+        /// Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so the provider cannot perform drift detection on its value and will always show a difference for a configured value after import unless `IgnoreChanges` is used.
         /// </summary>
         [Input("roleName")]
         public Input<string>? RoleName { get; set; }
@@ -354,7 +354,7 @@ namespace Pulumi.Aws.Organizations
         public Input<string>? ParentId { get; set; }
 
         /// <summary>
-        /// Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so Terraform cannot perform drift detection on its value and will always show a difference for a configured value after import unless `IgnoreChanges` is used.
+        /// Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so the provider cannot perform drift detection on its value and will always show a difference for a configured value after import unless `IgnoreChanges` is used.
         /// </summary>
         [Input("roleName")]
         public Input<string>? RoleName { get; set; }

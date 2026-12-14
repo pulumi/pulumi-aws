@@ -169,14 +169,14 @@ public final class ClusterInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+     * Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
      * 
      */
     @Import(name="identifier")
     private @Nullable Output<String> identifier;
 
     /**
-     * @return Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+     * @return Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
      * 
      */
     public Optional<Output<String>> identifier() {
@@ -700,7 +700,7 @@ public final class ClusterInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param identifier Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+         * @param identifier Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
          * 
          * @return builder
          * 
@@ -711,7 +711,7 @@ public final class ClusterInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param identifier Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+         * @param identifier Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
          * 
          * @return builder
          * 

@@ -229,14 +229,14 @@ public class ClusterInstance extends com.pulumi.resources.CustomResource {
         return this.engineVersion;
     }
     /**
-     * Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+     * Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
      * 
      */
     @Export(name="identifier", refs={String.class}, tree="[0]")
     private Output<String> identifier;
 
     /**
-     * @return Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
+     * @return Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
      * 
      */
     public Output<String> identifier() {
