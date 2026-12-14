@@ -18,14 +18,14 @@ public final class OrganizationalUnitArgs extends com.pulumi.resources.ResourceA
     public static final OrganizationalUnitArgs Empty = new OrganizationalUnitArgs();
 
     /**
-     * The name for the organizational unit
+     * Name for the organizational unit
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name for the organizational unit
+     * @return Name for the organizational unit
      * 
      */
     public Optional<Output<String>> name() {
@@ -89,7 +89,7 @@ public final class OrganizationalUnitArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name The name for the organizational unit
+         * @param name Name for the organizational unit
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class OrganizationalUnitArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name The name for the organizational unit
+         * @param name Name for the organizational unit
          * 
          * @return builder
          * 

@@ -24,7 +24,7 @@ public final class OrganizationRoot {
      */
     private @Nullable String id;
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     private @Nullable String name;
@@ -50,7 +50,7 @@ public final class OrganizationRoot {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     public Optional<String> name() {

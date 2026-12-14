@@ -81,11 +81,11 @@ export interface GetServerlessCollectionGroupResult {
     readonly name: string;
     readonly region: string;
     /**
-     * Indicates whether standby replicas should be used for collections in this group.
+     * Whether standby replicas should be used for collections in this group.
      */
     readonly standbyReplicas: string;
     /**
-     * A map of tags assigned to the collection group.
+     * Map of tags assigned to the collection group.
      */
     readonly tags: {[key: string]: string};
 }

@@ -23,7 +23,7 @@ public final class GetCoreNetworkNetworkFunctionGroup {
      */
     private String name;
     /**
-     * @return Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+     * @return Segments associated with the network function group. See `network_function_groups.segments` Block for details.
      * 
      */
     private List<GetCoreNetworkNetworkFunctionGroupSegment> segments;
@@ -44,7 +44,7 @@ public final class GetCoreNetworkNetworkFunctionGroup {
         return this.name;
     }
     /**
-     * @return Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+     * @return Segments associated with the network function group. See `network_function_groups.segments` Block for details.
      * 
      */
     public List<GetCoreNetworkNetworkFunctionGroupSegment> segments() {

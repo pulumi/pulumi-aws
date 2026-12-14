@@ -14,11 +14,11 @@ namespace Pulumi.Aws.OpenSearchIngest.Outputs
     public sealed class PipelineVpcOptions
     {
         /// <summary>
-        /// A list of security groups associated with the VPC endpoint.
+        /// List of security groups associated with the VPC endpoint.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// A list of subnet IDs associated with the VPC endpoint.
+        /// List of subnet IDs associated with the VPC endpoint.
         /// </summary>
         public readonly ImmutableArray<string> SubnetIds;
         /// <summary>

@@ -22,11 +22,11 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly int? Iops;
         /// <summary>
-        /// Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+        /// Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `VolumeType` is set to `Gp3`. Applicable only for the gp3 volume type.
         /// </summary>
         public readonly int? Throughput;
         /// <summary>
-        /// Size of EBS volumes attached to data nodes (in GiB).
+        /// Size of EBS volumes attached to data nodes (in GiB). Required if `EbsEnabled` is set to `True`.
         /// </summary>
         public readonly int? VolumeSize;
         /// <summary>

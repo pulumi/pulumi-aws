@@ -18,12 +18,12 @@ public final class ClusterParameterGroupParameter {
      */
     private @Nullable String applyMethod;
     /**
-     * @return The name of the neptune parameter.
+     * @return Name of the neptune parameter.
      * 
      */
     private String name;
     /**
-     * @return The value of the neptune parameter.
+     * @return Value of the neptune parameter.
      * 
      */
     private String value;
@@ -37,14 +37,14 @@ public final class ClusterParameterGroupParameter {
         return Optional.ofNullable(this.applyMethod);
     }
     /**
-     * @return The name of the neptune parameter.
+     * @return Name of the neptune parameter.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The value of the neptune parameter.
+     * @return Value of the neptune parameter.
      * 
      */
     public String value() {

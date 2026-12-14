@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride {
     /**
-     * @return A list of a list of strings. The list of edges associated with the network function group.
+     * @return List of lists of strings. The list of edges associated with the network function group.
      * 
      */
     private @Nullable List<List<String>> edgeSets;
     /**
-     * @return The preferred edge to use.
+     * @return Preferred edge to use.
      * 
      * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
      * 
@@ -26,21 +26,21 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride 
     @Deprecated
     private @Nullable String useEdge;
     /**
-     * @return The preferred edge to use.
+     * @return Preferred edge to use.
      * 
      */
     private @Nullable String useEdgeLocation;
 
     private GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride() {}
     /**
-     * @return A list of a list of strings. The list of edges associated with the network function group.
+     * @return List of lists of strings. The list of edges associated with the network function group.
      * 
      */
     public List<List<String>> edgeSets() {
         return this.edgeSets == null ? List.of() : this.edgeSets;
     }
     /**
-     * @return The preferred edge to use.
+     * @return Preferred edge to use.
      * 
      * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
      * 
@@ -50,7 +50,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride 
         return Optional.ofNullable(this.useEdge);
     }
     /**
-     * @return The preferred edge to use.
+     * @return Preferred edge to use.
      * 
      */
     public Optional<String> useEdgeLocation() {

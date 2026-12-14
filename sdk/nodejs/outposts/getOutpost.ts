@@ -56,7 +56,7 @@ export interface GetOutpostArgs {
      */
     region?: string;
     /**
-     * The Outpost tags.
+     * Outpost tags.
      */
     tags?: {[key: string]: string};
 }
@@ -75,12 +75,12 @@ export interface GetOutpostResult {
      */
     readonly availabilityZoneId: string;
     /**
-     * The description of the Outpost.
+     * Description of the Outpost.
      */
     readonly description: string;
     readonly id: string;
     /**
-     * The life cycle status.
+     * Life cycle status.
      */
     readonly lifecycleStatus: string;
     readonly name: string;
@@ -91,15 +91,15 @@ export interface GetOutpostResult {
      */
     readonly siteArn: string;
     /**
-     * The ID of the site.
+     * ID of the site.
      */
     readonly siteId: string;
     /**
-     * The hardware type.
+     * Hardware type.
      */
     readonly supportedHardwareType: string;
     /**
-     * The Outpost tags.
+     * Outpost tags.
      */
     readonly tags: {[key: string]: string};
 }
@@ -155,7 +155,7 @@ export interface GetOutpostOutputArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The Outpost tags.
+     * Outpost tags.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

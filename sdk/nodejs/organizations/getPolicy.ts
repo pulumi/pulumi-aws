@@ -21,7 +21,7 @@ export function getPolicy(args: GetPolicyArgs, opts?: pulumi.InvokeOptions): Pro
  */
 export interface GetPolicyArgs {
     /**
-     * The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+     * Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
      */
     policyId: string;
 }
@@ -35,15 +35,15 @@ export interface GetPolicyResult {
      */
     readonly arn: string;
     /**
-     * Indicates if a policy is an AWS managed policy.
+     * Whether the policy is an AWS managed policy.
      */
     readonly awsManaged: boolean;
     /**
-     * The text content of the policy.
+     * Text content of the policy.
      */
     readonly content: string;
     /**
-     * The description of the policy.
+     * Description of the policy.
      */
     readonly description: string;
     /**
@@ -51,12 +51,12 @@ export interface GetPolicyResult {
      */
     readonly id: string;
     /**
-     * The friendly name of the policy.
+     * Friendly name of the policy.
      */
     readonly name: string;
     readonly policyId: string;
     /**
-     * The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+     * Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
      */
     readonly type: string;
 }
@@ -77,7 +77,7 @@ export function getPolicyOutput(args: GetPolicyOutputArgs, opts?: pulumi.InvokeO
  */
 export interface GetPolicyOutputArgs {
     /**
-     * The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+     * Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
      */
     policyId: pulumi.Input<string>;
 }

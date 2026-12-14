@@ -45,32 +45,16 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyCondition extends
         return Optional.ofNullable(this.operator);
     }
 
-    /**
-     * Must be `routing-policy-label`.
-     * 
-     */
     @Import(name="type", required=true)
     private String type;
 
-    /**
-     * @return Must be `routing-policy-label`.
-     * 
-     */
     public String type() {
         return this.type;
     }
 
-    /**
-     * Routing policy label to match.
-     * 
-     */
     @Import(name="value")
     private @Nullable String value;
 
-    /**
-     * @return Routing policy label to match.
-     * 
-     */
     public Optional<String> value() {
         return Optional.ofNullable(this.value);
     }
@@ -124,23 +108,11 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyCondition extends
             return this;
         }
 
-        /**
-         * @param type Must be `routing-policy-label`.
-         * 
-         * @return builder
-         * 
-         */
         public Builder type(String type) {
             $.type = type;
             return this;
         }
 
-        /**
-         * @param value Routing policy label to match.
-         * 
-         * @return builder
-         * 
-         */
         public Builder value(@Nullable String value) {
             $.value = value;
             return this;

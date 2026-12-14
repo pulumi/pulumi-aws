@@ -67,7 +67,7 @@ export class ClusterSnapshot extends pulumi.CustomResource {
     }
 
     /**
-     * Specifies the allocated storage size in gigabytes (GB).
+     * Allocated storage size in gigabytes (GB).
      */
     declare public /*out*/ readonly allocatedStorage: pulumi.Output<number>;
     /**
@@ -75,7 +75,7 @@ export class ClusterSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly availabilityZones: pulumi.Output<string[]>;
     /**
-     * The DB Cluster Identifier from which to take the snapshot.
+     * DB Cluster Identifier from which to take the snapshot.
      */
     declare public readonly dbClusterIdentifier: pulumi.Output<string>;
     /**
@@ -83,11 +83,11 @@ export class ClusterSnapshot extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly dbClusterSnapshotArn: pulumi.Output<string>;
     /**
-     * The Identifier for the snapshot.
+     * Identifier for the snapshot.
      */
     declare public readonly dbClusterSnapshotIdentifier: pulumi.Output<string>;
     /**
-     * Specifies the name of the database engine.
+     * Name of the database engine.
      */
     declare public /*out*/ readonly engine: pulumi.Output<string>;
     /**
@@ -110,18 +110,24 @@ export class ClusterSnapshot extends pulumi.CustomResource {
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     declare public readonly region: pulumi.Output<string>;
+    /**
+     * Type of the DB cluster snapshot.
+     */
     declare public /*out*/ readonly snapshotType: pulumi.Output<string>;
+    /**
+     * DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+     */
     declare public /*out*/ readonly sourceDbClusterSnapshotArn: pulumi.Output<string>;
     /**
-     * The status of this DB Cluster Snapshot.
+     * Status of this DB Cluster Snapshot.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Specifies whether the DB cluster snapshot is encrypted.
+     * Whether the DB cluster snapshot is encrypted.
      */
     declare public /*out*/ readonly storageEncrypted: pulumi.Output<boolean>;
     /**
-     * The VPC ID associated with the DB cluster snapshot.
+     * VPC ID associated with the DB cluster snapshot.
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
 
@@ -189,7 +195,7 @@ export class ClusterSnapshot extends pulumi.CustomResource {
  */
 export interface ClusterSnapshotState {
     /**
-     * Specifies the allocated storage size in gigabytes (GB).
+     * Allocated storage size in gigabytes (GB).
      */
     allocatedStorage?: pulumi.Input<number | undefined>;
     /**
@@ -197,7 +203,7 @@ export interface ClusterSnapshotState {
      */
     availabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The DB Cluster Identifier from which to take the snapshot.
+     * DB Cluster Identifier from which to take the snapshot.
      */
     dbClusterIdentifier?: pulumi.Input<string | undefined>;
     /**
@@ -205,11 +211,11 @@ export interface ClusterSnapshotState {
      */
     dbClusterSnapshotArn?: pulumi.Input<string | undefined>;
     /**
-     * The Identifier for the snapshot.
+     * Identifier for the snapshot.
      */
     dbClusterSnapshotIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the name of the database engine.
+     * Name of the database engine.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -232,18 +238,24 @@ export interface ClusterSnapshotState {
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     region?: pulumi.Input<string | undefined>;
+    /**
+     * Type of the DB cluster snapshot.
+     */
     snapshotType?: pulumi.Input<string | undefined>;
+    /**
+     * DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+     */
     sourceDbClusterSnapshotArn?: pulumi.Input<string | undefined>;
     /**
-     * The status of this DB Cluster Snapshot.
+     * Status of this DB Cluster Snapshot.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether the DB cluster snapshot is encrypted.
+     * Whether the DB cluster snapshot is encrypted.
      */
     storageEncrypted?: pulumi.Input<boolean | undefined>;
     /**
-     * The VPC ID associated with the DB cluster snapshot.
+     * VPC ID associated with the DB cluster snapshot.
      */
     vpcId?: pulumi.Input<string | undefined>;
 }
@@ -253,11 +265,11 @@ export interface ClusterSnapshotState {
  */
 export interface ClusterSnapshotArgs {
     /**
-     * The DB Cluster Identifier from which to take the snapshot.
+     * DB Cluster Identifier from which to take the snapshot.
      */
     dbClusterIdentifier: pulumi.Input<string>;
     /**
-     * The Identifier for the snapshot.
+     * Identifier for the snapshot.
      */
     dbClusterSnapshotIdentifier: pulumi.Input<string>;
     /**

@@ -32,8 +32,7 @@ type GetNatGatewaysArgs struct {
 	Filters []GetNatGatewaysFilter `pulumi:"filters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Map of tags, each pair of which must exactly match
-	// a pair on the desired NAT Gateways.
+	// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateways.
 	Tags map[string]string `pulumi:"tags"`
 	// VPC ID that you want to filter from.
 	VpcId *string `pulumi:"vpcId"`
@@ -62,8 +61,7 @@ type GetNatGatewaysOutputArgs struct {
 	Filters GetNatGatewaysFilterArrayInput `pulumi:"filters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// Map of tags, each pair of which must exactly match
-	// a pair on the desired NAT Gateways.
+	// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateways.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// VPC ID that you want to filter from.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`

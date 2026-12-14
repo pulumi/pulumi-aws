@@ -32,14 +32,14 @@ public final class DefaultCreditSpecificationState extends com.pulumi.resources.
     }
 
     /**
-     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
      * 
      */
     @Import(name="instanceFamily")
     private @Nullable Output<String> instanceFamily;
 
     /**
-     * @return Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+     * @return Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
      * 
      */
     public Optional<Output<String>> instanceFamily() {
@@ -117,7 +117,7 @@ public final class DefaultCreditSpecificationState extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceFamily Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+         * @param instanceFamily Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class DefaultCreditSpecificationState extends com.pulumi.resources.
         }
 
         /**
-         * @param instanceFamily Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+         * @param instanceFamily Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
          * 
          * @return builder
          * 

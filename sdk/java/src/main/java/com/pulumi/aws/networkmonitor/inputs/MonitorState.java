@@ -18,14 +18,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     public static final MonitorState Empty = new MonitorState();
 
     /**
-     * The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      * 
      */
     @Import(name="aggregationPeriod")
     private @Nullable Output<Integer> aggregationPeriod;
 
     /**
-     * @return The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * @return Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      * 
      */
     public Optional<Output<Integer>> aggregationPeriod() {
@@ -33,14 +33,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN of the monitor.
+     * ARN of the monitor.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The ARN of the monitor.
+     * @return ARN of the monitor.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -48,7 +48,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      * 
      * The following arguments are optional:
      * 
@@ -57,7 +57,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> monitorName;
 
     /**
-     * @return The name of the monitor.
+     * @return Name of the monitor.
      * 
      * The following arguments are optional:
      * 
@@ -97,14 +97,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -141,7 +141,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationPeriod The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+         * @param aggregationPeriod Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param aggregationPeriod The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+         * @param aggregationPeriod Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the monitor.
+         * @param arn ARN of the monitor.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The ARN of the monitor.
+         * @param arn ARN of the monitor.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * The following arguments are optional:
          * 
@@ -196,7 +196,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor.
+         * @param monitorName Name of the monitor.
          * 
          * The following arguments are optional:
          * 
@@ -250,7 +250,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

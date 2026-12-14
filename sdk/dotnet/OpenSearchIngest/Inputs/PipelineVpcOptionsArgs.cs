@@ -16,7 +16,7 @@ namespace Pulumi.Aws.OpenSearchIngest.Inputs
         private InputList<string>? _securityGroupIds;
 
         /// <summary>
-        /// A list of security groups associated with the VPC endpoint.
+        /// List of security groups associated with the VPC endpoint.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {
@@ -28,7 +28,7 @@ namespace Pulumi.Aws.OpenSearchIngest.Inputs
         private InputList<string>? _subnetIds;
 
         /// <summary>
-        /// A list of subnet IDs associated with the VPC endpoint.
+        /// List of subnet IDs associated with the VPC endpoint.
         /// </summary>
         public InputList<string> SubnetIds
         {

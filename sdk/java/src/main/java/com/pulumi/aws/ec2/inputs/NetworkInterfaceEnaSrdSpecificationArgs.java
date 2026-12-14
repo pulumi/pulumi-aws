@@ -17,14 +17,14 @@ public final class NetworkInterfaceEnaSrdSpecificationArgs extends com.pulumi.re
     public static final NetworkInterfaceEnaSrdSpecificationArgs Empty = new NetworkInterfaceEnaSrdSpecificationArgs();
 
     /**
-     * Indicates whether ENA Express is enabled for the network interface.
+     * Whether ENA Express is enabled for the network interface.
      * 
      */
     @Import(name="enaSrdEnabled")
     private @Nullable Output<Boolean> enaSrdEnabled;
 
     /**
-     * @return Indicates whether ENA Express is enabled for the network interface.
+     * @return Whether ENA Express is enabled for the network interface.
      * 
      */
     public Optional<Output<Boolean>> enaSrdEnabled() {
@@ -32,14 +32,14 @@ public final class NetworkInterfaceEnaSrdSpecificationArgs extends com.pulumi.re
     }
 
     /**
-     * Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+     * Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
      * 
      */
     @Import(name="enaSrdUdpSpecification")
     private @Nullable Output<NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs> enaSrdUdpSpecification;
 
     /**
-     * @return Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+     * @return Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
      * 
      */
     public Optional<Output<NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationArgs>> enaSrdUdpSpecification() {
@@ -72,7 +72,7 @@ public final class NetworkInterfaceEnaSrdSpecificationArgs extends com.pulumi.re
         }
 
         /**
-         * @param enaSrdEnabled Indicates whether ENA Express is enabled for the network interface.
+         * @param enaSrdEnabled Whether ENA Express is enabled for the network interface.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class NetworkInterfaceEnaSrdSpecificationArgs extends com.pulumi.re
         }
 
         /**
-         * @param enaSrdEnabled Indicates whether ENA Express is enabled for the network interface.
+         * @param enaSrdEnabled Whether ENA Express is enabled for the network interface.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class NetworkInterfaceEnaSrdSpecificationArgs extends com.pulumi.re
         }
 
         /**
-         * @param enaSrdUdpSpecification Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+         * @param enaSrdUdpSpecification Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class NetworkInterfaceEnaSrdSpecificationArgs extends com.pulumi.re
         }
 
         /**
-         * @param enaSrdUdpSpecification Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+         * @param enaSrdUdpSpecification Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
          * 
          * @return builder
          * 

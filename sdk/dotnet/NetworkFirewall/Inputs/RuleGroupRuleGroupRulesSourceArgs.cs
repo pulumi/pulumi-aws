@@ -13,7 +13,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
     public sealed class RuleGroupRuleGroupRulesSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+        /// Configuration block containing **stateful** inspection criteria for a domain list rule group. See `RulesSourceList` below for details.
         /// </summary>
         [Input("rulesSourceList")]
         public Input<Inputs.RuleGroupRuleGroupRulesSourceRulesSourceListArgs>? RulesSourceList { get; set; }
@@ -28,7 +28,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.RuleGroupRuleGroupRulesSourceStatefulRuleArgs>? _statefulRules;
 
         /// <summary>
-        /// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+        /// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `StatefulRule` below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupRuleGroupRulesSourceStatefulRuleArgs> StatefulRules
         {
@@ -37,7 +37,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         }
 
         /// <summary>
-        /// A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+        /// Configuration block containing **stateless** inspection criteria for a stateless rule group. See `StatelessRulesAndCustomActions` below for details.
         /// </summary>
         [Input("statelessRulesAndCustomActions")]
         public Input<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs>? StatelessRulesAndCustomActions { get; set; }

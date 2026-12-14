@@ -115,7 +115,7 @@ export interface GetCoreNetworkPolicyDocumentArgs {
      */
     attachmentRoutingPolicyRules?: inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule[];
     /**
-     * The core network configuration section defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
+     * Core network configuration section that defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
      */
     coreNetworkConfigurations: inputs.networkmanager.GetCoreNetworkPolicyDocumentCoreNetworkConfiguration[];
     /**
@@ -127,7 +127,7 @@ export interface GetCoreNetworkPolicyDocumentArgs {
      */
     routingPolicies?: inputs.networkmanager.GetCoreNetworkPolicyDocumentRoutingPolicy[];
     /**
-     * A block argument, `segmentActions` define how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
+     * Block argument that defines how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
      */
     segmentActions?: inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentAction[];
     /**
@@ -269,7 +269,7 @@ export interface GetCoreNetworkPolicyDocumentOutputArgs {
      */
     attachmentRoutingPolicyRules?: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs>[] | undefined>;
     /**
-     * The core network configuration section defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
+     * Core network configuration section that defines the Regions where a core network should operate. For AWS Regions that are defined in the policy, the core network creates a Core Network Edge where you can connect attachments. After it's created, each Core Network Edge is peered with every other defined Region and is configured with consistent segment and routing across all Regions. Regions cannot be removed until the associated attachments are deleted. Detailed below.
      */
     coreNetworkConfigurations: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs>[]>;
     /**
@@ -281,7 +281,7 @@ export interface GetCoreNetworkPolicyDocumentOutputArgs {
      */
     routingPolicies?: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentRoutingPolicyArgs>[] | undefined>;
     /**
-     * A block argument, `segmentActions` define how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
+     * Block argument that defines how routing works between segments. By default, attachments can only communicate with other attachments in the same segment. Detailed below.
      */
     segmentActions?: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentActionArgs>[] | undefined>;
     /**

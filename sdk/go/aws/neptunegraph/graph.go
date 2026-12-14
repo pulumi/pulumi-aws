@@ -67,34 +67,34 @@ import (
 type Graph struct {
 	pulumi.CustomResourceState
 
-	// (String) Graph resource ARN
+	// Graph resource ARN.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `true`.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
-	// (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+	// Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
-	// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+	// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
 	GraphName pulumi.StringOutput `pulumi:"graphName"`
-	// Allows user to specify name prefix and have remainder of name automatically generated.
+	// Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
 	GraphNamePrefix pulumi.StringPtrOutput `pulumi:"graphNamePrefix"`
-	// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+	// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
 	KmsKeyIdentifier pulumi.StringOutput `pulumi:"kmsKeyIdentifier"`
-	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+	// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 	//
 	// The following arguments are optional:
 	ProvisionedMemory pulumi.IntOutput `pulumi:"provisionedMemory"`
-	// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+	// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
 	PublicConnectivity pulumi.BoolOutput `pulumi:"publicConnectivity"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+	// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
 	ReplicaCount pulumi.IntOutput `pulumi:"replicaCount"`
 	// Key-value tags for the graph. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapOutput `pulumi:"tagsAll"`
 	Timeouts GraphTimeoutsPtrOutput `pulumi:"timeouts"`
-	// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+	// Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
 	VectorSearchConfiguration GraphVectorSearchConfigurationPtrOutput `pulumi:"vectorSearchConfiguration"`
 }
 
@@ -131,66 +131,66 @@ func GetGraph(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Graph resources.
 type graphState struct {
-	// (String) Graph resource ARN
+	// Graph resource ARN.
 	Arn *string `pulumi:"arn"`
-	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `true`.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+	// Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
 	Endpoint *string `pulumi:"endpoint"`
-	// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+	// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
 	GraphName *string `pulumi:"graphName"`
-	// Allows user to specify name prefix and have remainder of name automatically generated.
+	// Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
 	GraphNamePrefix *string `pulumi:"graphNamePrefix"`
-	// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+	// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
 	KmsKeyIdentifier *string `pulumi:"kmsKeyIdentifier"`
-	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+	// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 	//
 	// The following arguments are optional:
 	ProvisionedMemory *int `pulumi:"provisionedMemory"`
-	// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+	// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
 	PublicConnectivity *bool `pulumi:"publicConnectivity"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+	// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
 	ReplicaCount *int `pulumi:"replicaCount"`
 	// Key-value tags for the graph. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  map[string]string `pulumi:"tagsAll"`
 	Timeouts *GraphTimeouts    `pulumi:"timeouts"`
-	// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+	// Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
 	VectorSearchConfiguration *GraphVectorSearchConfiguration `pulumi:"vectorSearchConfiguration"`
 }
 
 type GraphState struct {
-	// (String) Graph resource ARN
+	// Graph resource ARN.
 	Arn pulumi.StringPtrInput
-	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `true`.
 	DeletionProtection pulumi.BoolPtrInput
-	// (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+	// Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
 	Endpoint pulumi.StringPtrInput
-	// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+	// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
 	GraphName pulumi.StringPtrInput
-	// Allows user to specify name prefix and have remainder of name automatically generated.
+	// Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
 	GraphNamePrefix pulumi.StringPtrInput
-	// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+	// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
 	KmsKeyIdentifier pulumi.StringPtrInput
-	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+	// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 	//
 	// The following arguments are optional:
 	ProvisionedMemory pulumi.IntPtrInput
-	// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+	// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
 	PublicConnectivity pulumi.BoolPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+	// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
 	ReplicaCount pulumi.IntPtrInput
 	// Key-value tags for the graph. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapInput
 	Timeouts GraphTimeoutsPtrInput
-	// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+	// Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
 	VectorSearchConfiguration GraphVectorSearchConfigurationPtrInput
 }
 
@@ -205,55 +205,55 @@ func GraphExists(ctx *pulumi.Context,
 }
 
 type graphArgs struct {
-	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `true`.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
-	// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+	// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
 	GraphName *string `pulumi:"graphName"`
-	// Allows user to specify name prefix and have remainder of name automatically generated.
+	// Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
 	GraphNamePrefix *string `pulumi:"graphNamePrefix"`
-	// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+	// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
 	KmsKeyIdentifier *string `pulumi:"kmsKeyIdentifier"`
-	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+	// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 	//
 	// The following arguments are optional:
 	ProvisionedMemory int `pulumi:"provisionedMemory"`
-	// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+	// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
 	PublicConnectivity *bool `pulumi:"publicConnectivity"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+	// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
 	ReplicaCount *int `pulumi:"replicaCount"`
 	// Key-value tags for the graph. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string `pulumi:"tags"`
 	Timeouts *GraphTimeouts    `pulumi:"timeouts"`
-	// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+	// Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
 	VectorSearchConfiguration *GraphVectorSearchConfiguration `pulumi:"vectorSearchConfiguration"`
 }
 
 // The set of arguments for constructing a Graph resource.
 type GraphArgs struct {
-	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+	// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `true`.
 	DeletionProtection pulumi.BoolPtrInput
-	// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+	// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
 	GraphName pulumi.StringPtrInput
-	// Allows user to specify name prefix and have remainder of name automatically generated.
+	// Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
 	GraphNamePrefix pulumi.StringPtrInput
-	// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+	// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
 	KmsKeyIdentifier pulumi.StringPtrInput
-	// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+	// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 	//
 	// The following arguments are optional:
 	ProvisionedMemory pulumi.IntInput
-	// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+	// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
 	PublicConnectivity pulumi.BoolPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+	// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
 	ReplicaCount pulumi.IntPtrInput
 	// Key-value tags for the graph. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts GraphTimeoutsPtrInput
-	// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+	// Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
 	VectorSearchConfiguration GraphVectorSearchConfigurationPtrInput
 }
 
@@ -344,44 +344,44 @@ func (o GraphOutput) ToGraphOutputWithContext(ctx context.Context) GraphOutput {
 	return o
 }
 
-// (String) Graph resource ARN
+// Graph resource ARN.
 func (o GraphOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
+// Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled. Default: `true`.
 func (o GraphOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Graph) pulumi.BoolOutput { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+// Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
 func (o GraphOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+// User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
 func (o GraphOutput) GraphName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringOutput { return v.GraphName }).(pulumi.StringOutput)
 }
 
-// Allows user to specify name prefix and have remainder of name automatically generated.
+// Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
 func (o GraphOutput) GraphNamePrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringPtrOutput { return v.GraphNamePrefix }).(pulumi.StringPtrOutput)
 }
 
-// The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+// ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key ("AWS_OWNED_KEY"). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
 func (o GraphOutput) KmsKeyIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringOutput { return v.KmsKeyIdentifier }).(pulumi.StringOutput)
 }
 
-// The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+// Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 //
 // The following arguments are optional:
 func (o GraphOutput) ProvisionedMemory() pulumi.IntOutput {
 	return o.ApplyT(func(v *Graph) pulumi.IntOutput { return v.ProvisionedMemory }).(pulumi.IntOutput)
 }
 
-// Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+// Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn't publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
 func (o GraphOutput) PublicConnectivity() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Graph) pulumi.BoolOutput { return v.PublicConnectivity }).(pulumi.BoolOutput)
 }
@@ -391,7 +391,7 @@ func (o GraphOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+// Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
 func (o GraphOutput) ReplicaCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Graph) pulumi.IntOutput { return v.ReplicaCount }).(pulumi.IntOutput)
 }
@@ -401,7 +401,7 @@ func (o GraphOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o GraphOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Graph) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
@@ -410,7 +410,7 @@ func (o GraphOutput) Timeouts() GraphTimeoutsPtrOutput {
 	return o.ApplyT(func(v *Graph) GraphTimeoutsPtrOutput { return v.Timeouts }).(GraphTimeoutsPtrOutput)
 }
 
-// Vector Search Configuration (see below for nested schema of vector_search_configuration)
+// Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
 func (o GraphOutput) VectorSearchConfiguration() GraphVectorSearchConfigurationPtrOutput {
 	return o.ApplyT(func(v *Graph) GraphVectorSearchConfigurationPtrOutput { return v.VectorSearchConfiguration }).(GraphVectorSearchConfigurationPtrOutput)
 }

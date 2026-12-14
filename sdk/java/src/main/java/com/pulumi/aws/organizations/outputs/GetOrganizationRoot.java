@@ -23,7 +23,7 @@ public final class GetOrganizationRoot {
      */
     private String id;
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     private String name;
@@ -49,7 +49,7 @@ public final class GetOrganizationRoot {
         return this.id;
     }
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     public String name() {

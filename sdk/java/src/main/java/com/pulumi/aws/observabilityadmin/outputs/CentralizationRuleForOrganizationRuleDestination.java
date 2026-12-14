@@ -20,12 +20,12 @@ public final class CentralizationRuleForOrganizationRuleDestination {
      */
     private String account;
     /**
-     * @return Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+     * @return Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration destinationLogsConfiguration;
     /**
-     * @return Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+     * @return Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration destinationMetricsConfiguration;
@@ -44,14 +44,14 @@ public final class CentralizationRuleForOrganizationRuleDestination {
         return this.account;
     }
     /**
-     * @return Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+     * @return Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration> destinationLogsConfiguration() {
         return Optional.ofNullable(this.destinationLogsConfiguration);
     }
     /**
-     * @return Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+     * @return Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration> destinationMetricsConfiguration() {

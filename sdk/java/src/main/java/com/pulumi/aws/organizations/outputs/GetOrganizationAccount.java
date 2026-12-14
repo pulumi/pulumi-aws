@@ -36,7 +36,7 @@ public final class GetOrganizationAccount {
      */
     private String joinedTimestamp;
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     private String name;
@@ -91,7 +91,7 @@ public final class GetOrganizationAccount {
         return this.joinedTimestamp;
     }
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     public String name() {

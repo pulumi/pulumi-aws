@@ -89,30 +89,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:neptune/clusterInstance:ClusterInstance")
 public class ClusterInstance extends com.pulumi.resources.CustomResource {
     /**
-     * The hostname of the instance. See also `endpoint` and `port`.
+     * Hostname of the instance. See also `endpoint` and `port`.
      * 
      */
     @Export(name="address", refs={String.class}, tree="[0]")
     private Output<String> address;
 
     /**
-     * @return The hostname of the instance. See also `endpoint` and `port`.
+     * @return Hostname of the instance. See also `endpoint` and `port`.
      * 
      */
     public Output<String> address() {
         return this.address;
     }
     /**
-     * Specifies whether any instance modifications
-     * are applied immediately, or during the next maintenance window. Default is`false`.
+     * Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
      * 
      */
     @Export(name="applyImmediately", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> applyImmediately;
 
     /**
-     * @return Specifies whether any instance modifications
-     * are applied immediately, or during the next maintenance window. Default is`false`.
+     * @return Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
      * 
      */
     public Output<Boolean> applyImmediately() {
@@ -133,112 +131,112 @@ public class ClusterInstance extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+     * Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
      * 
      */
     @Export(name="autoMinorVersionUpgrade", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> autoMinorVersionUpgrade;
 
     /**
-     * @return Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+     * @return Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
      * 
      */
     public Output<Optional<Boolean>> autoMinorVersionUpgrade() {
         return Codegen.optional(this.autoMinorVersionUpgrade);
     }
     /**
-     * The EC2 Availability Zone that the neptune instance is created in.
+     * EC2 Availability Zone that the neptune instance is created in.
      * 
      */
     @Export(name="availabilityZone", refs={String.class}, tree="[0]")
     private Output<String> availabilityZone;
 
     /**
-     * @return The EC2 Availability Zone that the neptune instance is created in.
+     * @return EC2 Availability Zone that the neptune instance is created in.
      * 
      */
     public Output<String> availabilityZone() {
         return this.availabilityZone;
     }
     /**
-     * The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+     * Identifier of the `aws.neptune.Cluster` in which to launch this instance.
      * 
      */
     @Export(name="clusterIdentifier", refs={String.class}, tree="[0]")
     private Output<String> clusterIdentifier;
 
     /**
-     * @return The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+     * @return Identifier of the `aws.neptune.Cluster` in which to launch this instance.
      * 
      */
     public Output<String> clusterIdentifier() {
         return this.clusterIdentifier;
     }
     /**
-     * The region-unique, immutable identifier for the neptune instance.
+     * Region-unique, immutable identifier for the neptune instance.
      * 
      */
     @Export(name="dbiResourceId", refs={String.class}, tree="[0]")
     private Output<String> dbiResourceId;
 
     /**
-     * @return The region-unique, immutable identifier for the neptune instance.
+     * @return Region-unique, immutable identifier for the neptune instance.
      * 
      */
     public Output<String> dbiResourceId() {
         return this.dbiResourceId;
     }
     /**
-     * The connection endpoint in `address:port` format.
+     * Connection endpoint in `address:port` format.
      * 
      */
     @Export(name="endpoint", refs={String.class}, tree="[0]")
     private Output<String> endpoint;
 
     /**
-     * @return The connection endpoint in `address:port` format.
+     * @return Connection endpoint in `address:port` format.
      * 
      */
     public Output<String> endpoint() {
         return this.endpoint;
     }
     /**
-     * The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+     * Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> engine;
 
     /**
-     * @return The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+     * @return Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
      * 
      */
     public Output<Optional<String>> engine() {
         return Codegen.optional(this.engine);
     }
     /**
-     * The neptune engine version. Currently configuring this argument has no effect.
+     * Neptune engine version. Currently configuring this argument has no effect.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return The neptune engine version. Currently configuring this argument has no effect.
+     * @return Neptune engine version. Currently configuring this argument has no effect.
      * 
      */
     public Output<String> engineVersion() {
         return this.engineVersion;
     }
     /**
-     * The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+     * Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
      * 
      */
     @Export(name="identifier", refs={String.class}, tree="[0]")
     private Output<String> identifier;
 
     /**
-     * @return The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+     * @return Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
      * 
      */
     public Output<String> identifier() {
@@ -259,100 +257,98 @@ public class ClusterInstance extends com.pulumi.resources.CustomResource {
         return this.identifierPrefix;
     }
     /**
-     * The instance class to use.
+     * Instance class to use.
      * 
      */
     @Export(name="instanceClass", refs={String.class}, tree="[0]")
     private Output<String> instanceClass;
 
     /**
-     * @return The instance class to use.
+     * @return Instance class to use.
      * 
      */
     public Output<String> instanceClass() {
         return this.instanceClass;
     }
     /**
-     * The ARN for the KMS encryption key if one is set to the neptune cluster.
+     * ARN for the KMS encryption key if one is set to the neptune cluster.
      * 
      */
     @Export(name="kmsKeyArn", refs={String.class}, tree="[0]")
     private Output<String> kmsKeyArn;
 
     /**
-     * @return The ARN for the KMS encryption key if one is set to the neptune cluster.
+     * @return ARN for the KMS encryption key if one is set to the neptune cluster.
      * 
      */
     public Output<String> kmsKeyArn() {
         return this.kmsKeyArn;
     }
     /**
-     * The name of the neptune parameter group to associate with this instance.
+     * Name of the neptune parameter group to associate with this instance.
      * 
      */
     @Export(name="neptuneParameterGroupName", refs={String.class}, tree="[0]")
     private Output<String> neptuneParameterGroupName;
 
     /**
-     * @return The name of the neptune parameter group to associate with this instance.
+     * @return Name of the neptune parameter group to associate with this instance.
      * 
      */
     public Output<String> neptuneParameterGroupName() {
         return this.neptuneParameterGroupName;
     }
     /**
-     * A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+     * Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
      * 
      */
     @Export(name="neptuneSubnetGroupName", refs={String.class}, tree="[0]")
     private Output<String> neptuneSubnetGroupName;
 
     /**
-     * @return A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+     * @return Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
      * 
      */
     public Output<String> neptuneSubnetGroupName() {
         return this.neptuneSubnetGroupName;
     }
     /**
-     * The port on which the DB accepts connections. Defaults to `8182`.
+     * Port on which the DB accepts connections. Defaults to `8182`.
      * 
      */
     @Export(name="port", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> port;
 
     /**
-     * @return The port on which the DB accepts connections. Defaults to `8182`.
+     * @return Port on which the DB accepts connections. Defaults to `8182`.
      * 
      */
     public Output<Optional<Integer>> port() {
         return Codegen.optional(this.port);
     }
     /**
-     * The daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
+     * Daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
      * 
      */
     @Export(name="preferredBackupWindow", refs={String.class}, tree="[0]")
     private Output<String> preferredBackupWindow;
 
     /**
-     * @return The daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
+     * @return Daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
      * 
      */
     public Output<String> preferredBackupWindow() {
         return this.preferredBackupWindow;
     }
     /**
-     * The window to perform maintenance in.
-     * Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
+     * Window to perform maintenance in. Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
      * 
      */
     @Export(name="preferredMaintenanceWindow", refs={String.class}, tree="[0]")
     private Output<String> preferredMaintenanceWindow;
 
     /**
-     * @return The window to perform maintenance in.
-     * Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
+     * @return Window to perform maintenance in. Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
      * 
      */
     public Output<String> preferredMaintenanceWindow() {
@@ -401,28 +397,28 @@ public class ClusterInstance extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * Determines whether a final DB snapshot is created before the DB instance is deleted.
+     * Whether a final DB snapshot is created before the DB instance is deleted.
      * 
      */
     @Export(name="skipFinalSnapshot", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> skipFinalSnapshot;
 
     /**
-     * @return Determines whether a final DB snapshot is created before the DB instance is deleted.
+     * @return Whether a final DB snapshot is created before the DB instance is deleted.
      * 
      */
     public Output<Optional<Boolean>> skipFinalSnapshot() {
         return Codegen.optional(this.skipFinalSnapshot);
     }
     /**
-     * Specifies whether the neptune cluster is encrypted.
+     * Whether the neptune cluster is encrypted.
      * 
      */
     @Export(name="storageEncrypted", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> storageEncrypted;
 
     /**
-     * @return Specifies whether the neptune cluster is encrypted.
+     * @return Whether the neptune cluster is encrypted.
      * 
      */
     public Output<Boolean> storageEncrypted() {
@@ -443,28 +439,28 @@ public class ClusterInstance extends com.pulumi.resources.CustomResource {
         return this.storageType;
     }
     /**
-     * A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

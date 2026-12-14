@@ -101,14 +101,14 @@ namespace Pulumi.Aws.OpenSearch
 
         /// <summary>
         /// Name of the collection.
-        /// 
-        /// &gt; Exactly one of `Id` or `Name` is required.
         /// </summary>
         [Input("name")]
         public string? Name { get; set; }
 
         /// <summary>
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        /// 
+        /// &gt; Exactly one of `Id` or `Name` is required.
         /// </summary>
         [Input("region")]
         public string? Region { get; set; }
@@ -129,14 +129,14 @@ namespace Pulumi.Aws.OpenSearch
 
         /// <summary>
         /// Name of the collection.
-        /// 
-        /// &gt; Exactly one of `Id` or `Name` is required.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        /// 
+        /// &gt; Exactly one of `Id` or `Name` is required.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
@@ -172,13 +172,16 @@ namespace Pulumi.Aws.OpenSearch
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// A failure code associated with the collection.
+        /// Failure code associated with the collection.
         /// </summary>
         public readonly string FailureCode;
+        /// <summary>
+        /// Failure message associated with the collection.
+        /// </summary>
         public readonly string FailureMessage;
         public readonly string Id;
         /// <summary>
-        /// The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+        /// ARN of the Amazon Web Services KMS key used to encrypt the collection.
         /// </summary>
         public readonly string KmsKeyArn;
         /// <summary>
@@ -188,11 +191,11 @@ namespace Pulumi.Aws.OpenSearch
         public readonly string Name;
         public readonly string Region;
         /// <summary>
-        /// Indicates whether standby replicas should be used for a collection.
+        /// Whether standby replicas should be used for a collection.
         /// </summary>
         public readonly string StandbyReplicas;
         /// <summary>
-        /// A map of tags to assign to the collection.
+        /// Map of tags assigned to the collection.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>

@@ -14,9 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type CentralizationRuleForOrganizationRule struct {
-	// Configuration block for the destination where telemetry will be centralized. See `destination` below.
+	// Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
 	Destination CentralizationRuleForOrganizationRuleDestination `pulumi:"destination"`
-	// Configuration block for the source of logs to be centralized. See `source` below.
+	// Configuration block for the source of logs to be centralized. See `source` Block below.
 	Source CentralizationRuleForOrganizationRuleSource `pulumi:"source"`
 }
 
@@ -32,9 +32,9 @@ type CentralizationRuleForOrganizationRuleInput interface {
 }
 
 type CentralizationRuleForOrganizationRuleArgs struct {
-	// Configuration block for the destination where telemetry will be centralized. See `destination` below.
+	// Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
 	Destination CentralizationRuleForOrganizationRuleDestinationInput `pulumi:"destination"`
-	// Configuration block for the source of logs to be centralized. See `source` below.
+	// Configuration block for the source of logs to be centralized. See `source` Block below.
 	Source CentralizationRuleForOrganizationRuleSourceInput `pulumi:"source"`
 }
 
@@ -115,14 +115,14 @@ func (o CentralizationRuleForOrganizationRuleOutput) ToCentralizationRuleForOrga
 	}).(CentralizationRuleForOrganizationRulePtrOutput)
 }
 
-// Configuration block for the destination where telemetry will be centralized. See `destination` below.
+// Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
 func (o CentralizationRuleForOrganizationRuleOutput) Destination() CentralizationRuleForOrganizationRuleDestinationOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRule) CentralizationRuleForOrganizationRuleDestination {
 		return v.Destination
 	}).(CentralizationRuleForOrganizationRuleDestinationOutput)
 }
 
-// Configuration block for the source of logs to be centralized. See `source` below.
+// Configuration block for the source of logs to be centralized. See `source` Block below.
 func (o CentralizationRuleForOrganizationRuleOutput) Source() CentralizationRuleForOrganizationRuleSourceOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRule) CentralizationRuleForOrganizationRuleSource {
 		return v.Source
@@ -153,7 +153,7 @@ func (o CentralizationRuleForOrganizationRulePtrOutput) Elem() CentralizationRul
 	}).(CentralizationRuleForOrganizationRuleOutput)
 }
 
-// Configuration block for the destination where telemetry will be centralized. See `destination` below.
+// Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
 func (o CentralizationRuleForOrganizationRulePtrOutput) Destination() CentralizationRuleForOrganizationRuleDestinationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRule) *CentralizationRuleForOrganizationRuleDestination {
 		if v == nil {
@@ -163,7 +163,7 @@ func (o CentralizationRuleForOrganizationRulePtrOutput) Destination() Centraliza
 	}).(CentralizationRuleForOrganizationRuleDestinationPtrOutput)
 }
 
-// Configuration block for the source of logs to be centralized. See `source` below.
+// Configuration block for the source of logs to be centralized. See `source` Block below.
 func (o CentralizationRuleForOrganizationRulePtrOutput) Source() CentralizationRuleForOrganizationRuleSourcePtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRule) *CentralizationRuleForOrganizationRuleSource {
 		if v == nil {
@@ -176,9 +176,9 @@ func (o CentralizationRuleForOrganizationRulePtrOutput) Source() CentralizationR
 type CentralizationRuleForOrganizationRuleDestination struct {
 	// AWS account ID where telemetry will be centralized.
 	Account string `pulumi:"account"`
-	// Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+	// Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
 	DestinationLogsConfiguration *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration `pulumi:"destinationLogsConfiguration"`
-	// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+	// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
 	DestinationMetricsConfiguration *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration `pulumi:"destinationMetricsConfiguration"`
 	// AWS region where telemetry will be centralized.
 	Region string `pulumi:"region"`
@@ -198,9 +198,9 @@ type CentralizationRuleForOrganizationRuleDestinationInput interface {
 type CentralizationRuleForOrganizationRuleDestinationArgs struct {
 	// AWS account ID where telemetry will be centralized.
 	Account pulumi.StringInput `pulumi:"account"`
-	// Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+	// Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
 	DestinationLogsConfiguration CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrInput `pulumi:"destinationLogsConfiguration"`
-	// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+	// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
 	DestinationMetricsConfiguration CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationPtrInput `pulumi:"destinationMetricsConfiguration"`
 	// AWS region where telemetry will be centralized.
 	Region pulumi.StringInput `pulumi:"region"`
@@ -288,14 +288,14 @@ func (o CentralizationRuleForOrganizationRuleDestinationOutput) Account() pulumi
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestination) string { return v.Account }).(pulumi.StringOutput)
 }
 
-// Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+// Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationOutput) DestinationLogsConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestination) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration {
 		return v.DestinationLogsConfiguration
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput)
 }
 
-// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationOutput) DestinationMetricsConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestination) *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration {
 		return v.DestinationMetricsConfiguration
@@ -341,7 +341,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationPtrOutput) Account() pul
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+// Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationPtrOutput) DestinationLogsConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestination) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration {
 		if v == nil {
@@ -351,7 +351,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationPtrOutput) DestinationLo
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput)
 }
 
-// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationPtrOutput) DestinationMetricsConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestination) *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration {
 		if v == nil {
@@ -372,13 +372,13 @@ func (o CentralizationRuleForOrganizationRuleDestinationPtrOutput) Region() pulu
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration struct {
-	// Configuration block for backup settings. See `backupConfiguration` below.
+	// Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
 	BackupConfiguration *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration `pulumi:"backupConfiguration"`
-	// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+	// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
 	LogGroupNameConfiguration *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration `pulumi:"logGroupNameConfiguration"`
-	// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+	// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
 	LogsEncryptionConfiguration *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration `pulumi:"logsEncryptionConfiguration"`
-	// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+	// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
 	TagPropagationConfiguration *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration `pulumi:"tagPropagationConfiguration"`
 }
 
@@ -394,13 +394,13 @@ type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguratio
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs struct {
-	// Configuration block for backup settings. See `backupConfiguration` below.
+	// Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
 	BackupConfiguration CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrInput `pulumi:"backupConfiguration"`
-	// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+	// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
 	LogGroupNameConfiguration CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationPtrInput `pulumi:"logGroupNameConfiguration"`
-	// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+	// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
 	LogsEncryptionConfiguration CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationPtrInput `pulumi:"logsEncryptionConfiguration"`
-	// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+	// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
 	TagPropagationConfiguration CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationPtrInput `pulumi:"tagPropagationConfiguration"`
 }
 
@@ -481,28 +481,28 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput)
 }
 
-// Configuration block for backup settings. See `backupConfiguration` below.
+// Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationOutput) BackupConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration {
 		return v.BackupConfiguration
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrOutput)
 }
 
-// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationOutput) LogGroupNameConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration {
 		return v.LogGroupNameConfiguration
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationPtrOutput)
 }
 
-// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationOutput) LogsEncryptionConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration {
 		return v.LogsEncryptionConfiguration
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationPtrOutput)
 }
 
-// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationOutput) TagPropagationConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration {
 		return v.TagPropagationConfiguration
@@ -533,7 +533,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationOutput)
 }
 
-// Configuration block for backup settings. See `backupConfiguration` below.
+// Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput) BackupConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration {
 		if v == nil {
@@ -543,7 +543,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrOutput)
 }
 
-// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput) LogGroupNameConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration {
 		if v == nil {
@@ -553,7 +553,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationPtrOutput)
 }
 
-// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput) LogsEncryptionConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration {
 		if v == nil {
@@ -563,7 +563,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationPtrOutput)
 }
 
-// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationPtrOutput) TagPropagationConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration {
 		if v == nil {
@@ -574,9 +574,8 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration struct {
-	// ARN of the KMS key to use for backup encryption.
 	KmsKeyArn *string `pulumi:"kmsKeyArn"`
-	// AWS region for backup storage.
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 }
 
@@ -592,9 +591,8 @@ type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguratio
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs struct {
-	// ARN of the KMS key to use for backup encryption.
 	KmsKeyArn pulumi.StringPtrInput `pulumi:"kmsKeyArn"`
-	// AWS region for backup storage.
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
 }
 
@@ -675,14 +673,13 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrOutput)
 }
 
-// ARN of the KMS key to use for backup encryption.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationOutput) KmsKeyArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration) *string {
 		return v.KmsKeyArn
 	}).(pulumi.StringPtrOutput)
 }
 
-// AWS region for backup storage.
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration) *string {
 		return v.Region
@@ -713,7 +710,6 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationOutput)
 }
 
-// ARN of the KMS key to use for backup encryption.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrOutput) KmsKeyArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration) *string {
 		if v == nil {
@@ -723,7 +719,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(pulumi.StringPtrOutput)
 }
 
-// AWS region for backup storage.
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationPtrOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration) *string {
 		if v == nil {
@@ -875,7 +871,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration struct {
 	// Strategy for resolving encryption conflicts. Valid values: `ALLOW`, `SKIP`.
 	EncryptionConflictResolutionStrategy *string `pulumi:"encryptionConflictResolutionStrategy"`
-	// Determines which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
+	// Scope controlling which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
 	EncryptionScope *string `pulumi:"encryptionScope"`
 	// Encryption strategy for logs. Valid values: `AWS_OWNED`, `CUSTOMER_MANAGED`.
 	EncryptionStrategy string `pulumi:"encryptionStrategy"`
@@ -897,7 +893,7 @@ type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguratio
 type CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs struct {
 	// Strategy for resolving encryption conflicts. Valid values: `ALLOW`, `SKIP`.
 	EncryptionConflictResolutionStrategy pulumi.StringPtrInput `pulumi:"encryptionConflictResolutionStrategy"`
-	// Determines which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
+	// Scope controlling which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
 	EncryptionScope pulumi.StringPtrInput `pulumi:"encryptionScope"`
 	// Encryption strategy for logs. Valid values: `AWS_OWNED`, `CUSTOMER_MANAGED`.
 	EncryptionStrategy pulumi.StringInput `pulumi:"encryptionStrategy"`
@@ -989,7 +985,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(pulumi.StringPtrOutput)
 }
 
-// Determines which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
+// Scope controlling which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationOutput) EncryptionScope() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration) *string {
 		return v.EncryptionScope
@@ -1044,7 +1040,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 	}).(pulumi.StringPtrOutput)
 }
 
-// Determines which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
+// Scope controlling which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationPtrOutput) EncryptionScope() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration) *string {
 		if v == nil {
@@ -1235,7 +1231,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigura
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration struct {
-	// Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+	// Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
 	BackupConfiguration *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration `pulumi:"backupConfiguration"`
 }
 
@@ -1251,7 +1247,7 @@ type CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigura
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs struct {
-	// Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+	// Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
 	BackupConfiguration CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationPtrInput `pulumi:"backupConfiguration"`
 }
 
@@ -1332,7 +1328,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfig
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationPtrOutput)
 }
 
-// Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+// Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationOutput) BackupConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration {
 		return v.BackupConfiguration
@@ -1363,7 +1359,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfig
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationOutput)
 }
 
-// Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+// Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationPtrOutput) BackupConfiguration() CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration) *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration {
 		if v == nil {
@@ -1374,7 +1370,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfig
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration struct {
-	// AWS region for backup storage.
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region string `pulumi:"region"`
 }
 
@@ -1390,7 +1386,7 @@ type CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigura
 }
 
 type CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs struct {
-	// AWS region for backup storage.
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringInput `pulumi:"region"`
 }
 
@@ -1471,7 +1467,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfig
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationPtrOutput)
 }
 
-// AWS region for backup storage.
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration) string {
 		return v.Region
@@ -1502,7 +1498,7 @@ func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfig
 	}).(CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationOutput)
 }
 
-// AWS region for backup storage.
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 func (o CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationPtrOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration) *string {
 		if v == nil {
@@ -1517,9 +1513,9 @@ type CentralizationRuleForOrganizationRuleSource struct {
 	Regions []string `pulumi:"regions"`
 	// Scope defining which resources to include. Use organization ID format: `OrganizationId = 'o-example123456'`.
 	Scope string `pulumi:"scope"`
-	// Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+	// Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
 	SourceLogsConfiguration *CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration `pulumi:"sourceLogsConfiguration"`
-	// Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+	// Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
 	SourceMetricsConfiguration *CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration `pulumi:"sourceMetricsConfiguration"`
 }
 
@@ -1539,9 +1535,9 @@ type CentralizationRuleForOrganizationRuleSourceArgs struct {
 	Regions pulumi.StringArrayInput `pulumi:"regions"`
 	// Scope defining which resources to include. Use organization ID format: `OrganizationId = 'o-example123456'`.
 	Scope pulumi.StringInput `pulumi:"scope"`
-	// Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+	// Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
 	SourceLogsConfiguration CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationPtrInput `pulumi:"sourceLogsConfiguration"`
-	// Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+	// Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
 	SourceMetricsConfiguration CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationPtrInput `pulumi:"sourceMetricsConfiguration"`
 }
 
@@ -1632,14 +1628,14 @@ func (o CentralizationRuleForOrganizationRuleSourceOutput) Scope() pulumi.String
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleSource) string { return v.Scope }).(pulumi.StringOutput)
 }
 
-// Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+// Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleSourceOutput) SourceLogsConfiguration() CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleSource) *CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration {
 		return v.SourceLogsConfiguration
 	}).(CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationPtrOutput)
 }
 
-// Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+// Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleSourceOutput) SourceMetricsConfiguration() CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationPtrOutput {
 	return o.ApplyT(func(v CentralizationRuleForOrganizationRuleSource) *CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration {
 		return v.SourceMetricsConfiguration
@@ -1690,7 +1686,7 @@ func (o CentralizationRuleForOrganizationRuleSourcePtrOutput) Scope() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+// Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleSourcePtrOutput) SourceLogsConfiguration() CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleSource) *CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration {
 		if v == nil {
@@ -1700,7 +1696,7 @@ func (o CentralizationRuleForOrganizationRuleSourcePtrOutput) SourceLogsConfigur
 	}).(CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationPtrOutput)
 }
 
-// Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+// Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
 func (o CentralizationRuleForOrganizationRuleSourcePtrOutput) SourceMetricsConfiguration() CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationPtrOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganizationRuleSource) *CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration {
 		if v == nil {
@@ -2967,7 +2963,7 @@ func (o TelemetryEvaluationTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
 }
 
 type TelemetryPipelineConfiguration struct {
-	// The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+	// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
 	Body string `pulumi:"body"`
 }
 
@@ -2983,7 +2979,7 @@ type TelemetryPipelineConfigurationInput interface {
 }
 
 type TelemetryPipelineConfigurationArgs struct {
-	// The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+	// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
 	Body pulumi.StringInput `pulumi:"body"`
 }
 
@@ -3064,7 +3060,7 @@ func (o TelemetryPipelineConfigurationOutput) ToTelemetryPipelineConfigurationPt
 	}).(TelemetryPipelineConfigurationPtrOutput)
 }
 
-// The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
 func (o TelemetryPipelineConfigurationOutput) Body() pulumi.StringOutput {
 	return o.ApplyT(func(v TelemetryPipelineConfiguration) string { return v.Body }).(pulumi.StringOutput)
 }
@@ -3093,7 +3089,7 @@ func (o TelemetryPipelineConfigurationPtrOutput) Elem() TelemetryPipelineConfigu
 	}).(TelemetryPipelineConfigurationOutput)
 }
 
-// The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
 func (o TelemetryPipelineConfigurationPtrOutput) Body() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TelemetryPipelineConfiguration) *string {
 		if v == nil {

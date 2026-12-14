@@ -65,13 +65,13 @@ namespace Pulumi.Aws.Ec2
     public partial class NetworkInterfacePermission : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Amazon Web Services account ID.
+        /// Amazon Web Services account ID.
         /// </summary>
         [Output("awsAccountId")]
         public Output<string> AwsAccountId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the network interface.
+        /// ID of the network interface.
         /// </summary>
         [Output("networkInterfaceId")]
         public Output<string> NetworkInterfaceId { get; private set; } = null!;
@@ -83,7 +83,7 @@ namespace Pulumi.Aws.Ec2
         public Output<string> NetworkInterfacePermissionId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        /// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         /// </summary>
         [Output("permission")]
         public Output<string> Permission { get; private set; } = null!;
@@ -144,19 +144,19 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkInterfacePermissionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Amazon Web Services account ID.
+        /// Amazon Web Services account ID.
         /// </summary>
         [Input("awsAccountId", required: true)]
         public Input<string> AwsAccountId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the network interface.
+        /// ID of the network interface.
         /// </summary>
         [Input("networkInterfaceId", required: true)]
         public Input<string> NetworkInterfaceId { get; set; } = null!;
 
         /// <summary>
-        /// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        /// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         /// </summary>
         [Input("permission", required: true)]
         public Input<string> Permission { get; set; } = null!;
@@ -179,13 +179,13 @@ namespace Pulumi.Aws.Ec2
     public sealed class NetworkInterfacePermissionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Amazon Web Services account ID.
+        /// Amazon Web Services account ID.
         /// </summary>
         [Input("awsAccountId")]
         public Input<string>? AwsAccountId { get; set; }
 
         /// <summary>
-        /// The ID of the network interface.
+        /// ID of the network interface.
         /// </summary>
         [Input("networkInterfaceId")]
         public Input<string>? NetworkInterfaceId { get; set; }
@@ -197,7 +197,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? NetworkInterfacePermissionId { get; set; }
 
         /// <summary>
-        /// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        /// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         /// </summary>
         [Input("permission")]
         public Input<string>? Permission { get; set; }

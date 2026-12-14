@@ -270,6 +270,99 @@ namespace Pulumi.Aws.ArcRegionSwitch
     /// });
     /// ```
     /// 
+    /// ### Post-Recovery Workflow
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var postRecovery = new Aws.ArcRegionSwitch.Plan("post_recovery", new()
+    ///     {
+    ///         Workflows = new[]
+    ///         {
+    ///             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowArgs
+    ///             {
+    ///                 Steps = new[]
+    ///                 {
+    ///                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepArgs
+    ///                     {
+    ///                         Ec2AsgCapacityIncreaseConfigs = new[]
+    ///                         {
+    ///                             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs
+    ///                             {
+    ///                                 Asgs = new[]
+    ///                                 {
+    ///                                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs
+    ///                                     {
+    ///                                         Arn = example.Arn,
+    ///                                     },
+    ///                                 },
+    ///                                 CapacityMonitoringApproach = "sampledMaxInLast24Hours",
+    ///                                 TargetPercent = 100,
+    ///                                 WaitElbTargetGroupHealthy = "enabled",
+    ///                             },
+    ///                         },
+    ///                         Name = "ec2-scaling",
+    ///                         ExecutionBlockType = "EC2AutoScaling",
+    ///                     },
+    ///                 },
+    ///                 WorkflowTargetAction = "activate",
+    ///                 WorkflowTargetRegion = "us-west-2",
+    ///             },
+    ///             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowArgs
+    ///             {
+    ///                 Steps = new[]
+    ///                 {
+    ///                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepArgs
+    ///                     {
+    ///                         CustomActionLambdaConfigs = new[]
+    ///                         {
+    ///                             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepCustomActionLambdaConfigArgs
+    ///                             {
+    ///                                 Lambdas = new[]
+    ///                                 {
+    ///                                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepCustomActionLambdaConfigLambdaArgs
+    ///                                     {
+    ///                                         Arn = exampleAwsLambdaFunction.Arn,
+    ///                                         Payload = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                                         {
+    ///                                             ["action"] = "post-recovery",
+    ///                                         }),
+    ///                                     },
+    ///                                 },
+    ///                                 RegionToRun = "activeRegion",
+    ///                                 RetryIntervalMinutes = 5.0,
+    ///                                 TimeoutMinutes = 30,
+    ///                             },
+    ///                         },
+    ///                         Name = "post-recovery-lambda",
+    ///                         ExecutionBlockType = "CustomActionLambda",
+    ///                     },
+    ///                 },
+    ///                 WorkflowTargetAction = "postRecovery",
+    ///                 WorkflowDescription = "Restore cross-region read replicas after recovery",
+    ///             },
+    ///         },
+    ///         Name = "post-recovery-plan",
+    ///         ExecutionRole = exampleAwsIamRole.Arn,
+    ///         RecoveryApproach = "activePassive",
+    ///         Regions = new[]
+    ///         {
+    ///             "us-east-1",
+    ///             "us-west-2",
+    ///         },
+    ///         PrimaryRegion = "us-east-1",
+    ///         ServiceQuotaChecksEnabled = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// ### Identity Schema
@@ -353,6 +446,12 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// </summary>
         [Output("reportConfigurations")]
         public Output<ImmutableArray<Outputs.PlanReportConfiguration>> ReportConfigurations { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to enable service quota checks for the plan.
+        /// </summary>
+        [Output("serviceQuotaChecksEnabled")]
+        public Output<bool> ServiceQuotaChecksEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -508,6 +607,12 @@ namespace Pulumi.Aws.ArcRegionSwitch
             set => _reportConfigurations = value;
         }
 
+        /// <summary>
+        /// Whether to enable service quota checks for the plan.
+        /// </summary>
+        [Input("serviceQuotaChecksEnabled")]
+        public Input<bool>? ServiceQuotaChecksEnabled { get; set; }
+
         [Input("tags")]
         private InputMap<string>? _tags;
 
@@ -641,6 +746,12 @@ namespace Pulumi.Aws.ArcRegionSwitch
             get => _reportConfigurations ?? (_reportConfigurations = new InputList<Inputs.PlanReportConfigurationGetArgs>());
             set => _reportConfigurations = value;
         }
+
+        /// <summary>
+        /// Whether to enable service quota checks for the plan.
+        /// </summary>
+        [Input("serviceQuotaChecksEnabled")]
+        public Input<bool>? ServiceQuotaChecksEnabled { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;

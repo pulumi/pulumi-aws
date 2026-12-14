@@ -16,14 +16,14 @@ public final class DomainAimlOptionsNaturalLanguageQueryGenerationOptionsArgs ex
     public static final DomainAimlOptionsNaturalLanguageQueryGenerationOptionsArgs Empty = new DomainAimlOptionsNaturalLanguageQueryGenerationOptionsArgs();
 
     /**
-     * The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+     * Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
      * 
      */
     @Import(name="desiredState")
     private @Nullable Output<String> desiredState;
 
     /**
-     * @return The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+     * @return Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
      * 
      */
     public Optional<Output<String>> desiredState() {
@@ -55,7 +55,7 @@ public final class DomainAimlOptionsNaturalLanguageQueryGenerationOptionsArgs ex
         }
 
         /**
-         * @param desiredState The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+         * @param desiredState Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class DomainAimlOptionsNaturalLanguageQueryGenerationOptionsArgs ex
         }
 
         /**
-         * @param desiredState The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+         * @param desiredState Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
          * 
          * @return builder
          * 

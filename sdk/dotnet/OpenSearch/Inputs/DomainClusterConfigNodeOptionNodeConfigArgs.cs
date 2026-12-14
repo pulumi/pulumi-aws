@@ -25,7 +25,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// The instance type of a particular node type in the cluster.
+        /// Instance type of a particular node type in the cluster.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

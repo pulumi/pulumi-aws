@@ -80,11 +80,11 @@ import (
 type PrefixListAssociation struct {
 	pulumi.CustomResourceState
 
-	// The ID of the core network to associate the prefix list with.
+	// ID of the core network to associate the prefix list with.
 	CoreNetworkId pulumi.StringOutput `pulumi:"coreNetworkId"`
-	// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+	// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
 	PrefixListAlias pulumi.StringOutput `pulumi:"prefixListAlias"`
-	// The ARN of the EC2 managed prefix list to associate with the core network.
+	// ARN of the EC2 managed prefix list to associate with the core network.
 	PrefixListArn pulumi.StringOutput `pulumi:"prefixListArn"`
 }
 
@@ -127,20 +127,20 @@ func GetPrefixListAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PrefixListAssociation resources.
 type prefixListAssociationState struct {
-	// The ID of the core network to associate the prefix list with.
+	// ID of the core network to associate the prefix list with.
 	CoreNetworkId *string `pulumi:"coreNetworkId"`
-	// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+	// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
 	PrefixListAlias *string `pulumi:"prefixListAlias"`
-	// The ARN of the EC2 managed prefix list to associate with the core network.
+	// ARN of the EC2 managed prefix list to associate with the core network.
 	PrefixListArn *string `pulumi:"prefixListArn"`
 }
 
 type PrefixListAssociationState struct {
-	// The ID of the core network to associate the prefix list with.
+	// ID of the core network to associate the prefix list with.
 	CoreNetworkId pulumi.StringPtrInput
-	// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+	// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
 	PrefixListAlias pulumi.StringPtrInput
-	// The ARN of the EC2 managed prefix list to associate with the core network.
+	// ARN of the EC2 managed prefix list to associate with the core network.
 	PrefixListArn pulumi.StringPtrInput
 }
 
@@ -155,21 +155,21 @@ func PrefixListAssociationExists(ctx *pulumi.Context,
 }
 
 type prefixListAssociationArgs struct {
-	// The ID of the core network to associate the prefix list with.
+	// ID of the core network to associate the prefix list with.
 	CoreNetworkId string `pulumi:"coreNetworkId"`
-	// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+	// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
 	PrefixListAlias string `pulumi:"prefixListAlias"`
-	// The ARN of the EC2 managed prefix list to associate with the core network.
+	// ARN of the EC2 managed prefix list to associate with the core network.
 	PrefixListArn string `pulumi:"prefixListArn"`
 }
 
 // The set of arguments for constructing a PrefixListAssociation resource.
 type PrefixListAssociationArgs struct {
-	// The ID of the core network to associate the prefix list with.
+	// ID of the core network to associate the prefix list with.
 	CoreNetworkId pulumi.StringInput
-	// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+	// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
 	PrefixListAlias pulumi.StringInput
-	// The ARN of the EC2 managed prefix list to associate with the core network.
+	// ARN of the EC2 managed prefix list to associate with the core network.
 	PrefixListArn pulumi.StringInput
 }
 
@@ -260,17 +260,17 @@ func (o PrefixListAssociationOutput) ToPrefixListAssociationOutputWithContext(ct
 	return o
 }
 
-// The ID of the core network to associate the prefix list with.
+// ID of the core network to associate the prefix list with.
 func (o PrefixListAssociationOutput) CoreNetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixListAssociation) pulumi.StringOutput { return v.CoreNetworkId }).(pulumi.StringOutput)
 }
 
-// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
 func (o PrefixListAssociationOutput) PrefixListAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixListAssociation) pulumi.StringOutput { return v.PrefixListAlias }).(pulumi.StringOutput)
 }
 
-// The ARN of the EC2 managed prefix list to associate with the core network.
+// ARN of the EC2 managed prefix list to associate with the core network.
 func (o PrefixListAssociationOutput) PrefixListArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrefixListAssociation) pulumi.StringOutput { return v.PrefixListArn }).(pulumi.StringOutput)
 }

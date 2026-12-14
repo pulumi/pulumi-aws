@@ -177,7 +177,8 @@ type GlobalCluster struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// ARN to use as the primary DB Cluster of the Global Cluster on creation. Pulumi cannot perform drift detection of this value.
 	SourceDbClusterIdentifier pulumi.StringOutput `pulumi:"sourceDbClusterIdentifier"`
-	Status                    pulumi.StringOutput `pulumi:"status"`
+	// Status of the Neptune Global Cluster.
+	Status pulumi.StringOutput `pulumi:"status"`
 	// Whether the DB cluster is encrypted. The default is `false` unless `sourceDbClusterIdentifier` is specified and encrypted. Pulumi will only perform drift detection if a configuration value is provided.
 	StorageEncrypted pulumi.BoolOutput `pulumi:"storageEncrypted"`
 }
@@ -233,7 +234,8 @@ type globalClusterState struct {
 	Region *string `pulumi:"region"`
 	// ARN to use as the primary DB Cluster of the Global Cluster on creation. Pulumi cannot perform drift detection of this value.
 	SourceDbClusterIdentifier *string `pulumi:"sourceDbClusterIdentifier"`
-	Status                    *string `pulumi:"status"`
+	// Status of the Neptune Global Cluster.
+	Status *string `pulumi:"status"`
 	// Whether the DB cluster is encrypted. The default is `false` unless `sourceDbClusterIdentifier` is specified and encrypted. Pulumi will only perform drift detection if a configuration value is provided.
 	StorageEncrypted *bool `pulumi:"storageEncrypted"`
 }
@@ -257,7 +259,8 @@ type GlobalClusterState struct {
 	Region pulumi.StringPtrInput
 	// ARN to use as the primary DB Cluster of the Global Cluster on creation. Pulumi cannot perform drift detection of this value.
 	SourceDbClusterIdentifier pulumi.StringPtrInput
-	Status                    pulumi.StringPtrInput
+	// Status of the Neptune Global Cluster.
+	Status pulumi.StringPtrInput
 	// Whether the DB cluster is encrypted. The default is `false` unless `sourceDbClusterIdentifier` is specified and encrypted. Pulumi will only perform drift detection if a configuration value is provided.
 	StorageEncrypted pulumi.BoolPtrInput
 }
@@ -439,6 +442,7 @@ func (o GlobalClusterOutput) SourceDbClusterIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *GlobalCluster) pulumi.StringOutput { return v.SourceDbClusterIdentifier }).(pulumi.StringOutput)
 }
 
+// Status of the Neptune Global Cluster.
 func (o GlobalClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GlobalCluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

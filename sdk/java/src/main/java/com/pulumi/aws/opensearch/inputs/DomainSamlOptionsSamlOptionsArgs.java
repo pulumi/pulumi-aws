@@ -49,14 +49,14 @@ public final class DomainSamlOptionsSamlOptionsArgs extends com.pulumi.resources
     }
 
     /**
-     * This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     @Import(name="masterBackendRole")
     private @Nullable Output<String> masterBackendRole;
 
     /**
-     * @return This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * @return Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     public Optional<Output<String>> masterBackendRole() {
@@ -64,14 +64,14 @@ public final class DomainSamlOptionsSamlOptionsArgs extends com.pulumi.resources
     }
 
     /**
-     * This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     @Import(name="masterUserName")
     private @Nullable Output<String> masterUserName;
 
     /**
-     * @return This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * @return Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     public Optional<Output<String>> masterUserName() {
@@ -196,7 +196,7 @@ public final class DomainSamlOptionsSamlOptionsArgs extends com.pulumi.resources
         }
 
         /**
-         * @param masterBackendRole This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+         * @param masterBackendRole Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class DomainSamlOptionsSamlOptionsArgs extends com.pulumi.resources
         }
 
         /**
-         * @param masterBackendRole This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+         * @param masterBackendRole Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class DomainSamlOptionsSamlOptionsArgs extends com.pulumi.resources
         }
 
         /**
-         * @param masterUserName This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+         * @param masterUserName Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class DomainSamlOptionsSamlOptionsArgs extends com.pulumi.resources
         }
 
         /**
-         * @param masterUserName This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+         * @param masterUserName Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
          * 
          * @return builder
          * 

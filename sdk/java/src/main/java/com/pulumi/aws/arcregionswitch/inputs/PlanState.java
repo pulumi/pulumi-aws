@@ -10,6 +10,7 @@ import com.pulumi.aws.arcregionswitch.inputs.PlanTriggerArgs;
 import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -195,6 +196,21 @@ public final class PlanState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether to enable service quota checks for the plan.
+     * 
+     */
+    @Import(name="serviceQuotaChecksEnabled")
+    private @Nullable Output<Boolean> serviceQuotaChecksEnabled;
+
+    /**
+     * @return Whether to enable service quota checks for the plan.
+     * 
+     */
+    public Optional<Output<Boolean>> serviceQuotaChecksEnabled() {
+        return Optional.ofNullable(this.serviceQuotaChecksEnabled);
+    }
+
+    /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
@@ -279,6 +295,7 @@ public final class PlanState extends com.pulumi.resources.ResourceArgs {
         this.region = $.region;
         this.regions = $.regions;
         this.reportConfigurations = $.reportConfigurations;
+        this.serviceQuotaChecksEnabled = $.serviceQuotaChecksEnabled;
         this.tags = $.tags;
         this.tagsAll = $.tagsAll;
         this.timeouts = $.timeouts;
@@ -569,6 +586,27 @@ public final class PlanState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder reportConfigurations(PlanReportConfigurationArgs... reportConfigurations) {
             return reportConfigurations(List.of(reportConfigurations));
+        }
+
+        /**
+         * @param serviceQuotaChecksEnabled Whether to enable service quota checks for the plan.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serviceQuotaChecksEnabled(@Nullable Output<Boolean> serviceQuotaChecksEnabled) {
+            $.serviceQuotaChecksEnabled = serviceQuotaChecksEnabled;
+            return this;
+        }
+
+        /**
+         * @param serviceQuotaChecksEnabled Whether to enable service quota checks for the plan.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serviceQuotaChecksEnabled(Boolean serviceQuotaChecksEnabled) {
+            return serviceQuotaChecksEnabled(Output.of(serviceQuotaChecksEnabled));
         }
 
         /**

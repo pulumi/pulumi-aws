@@ -66,13 +66,11 @@ export function getFirewallPolicy(args?: GetFirewallPolicyArgs, opts?: pulumi.In
  */
 export interface GetFirewallPolicyArgs {
     /**
-     * ARN of the firewall policy.
+     * ARN of the firewall policy. One or more of `arn` or `name` must be specified.
      */
     arn?: string;
     /**
-     * Descriptive name of the firewall policy.
-     *
-     * One or more of these arguments is required.
+     * Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
      */
     name?: string;
     /**
@@ -95,7 +93,7 @@ export interface GetFirewallPolicyResult {
      */
     readonly description: string;
     /**
-     * The policy for the specified firewall policy.
+     * Configuration block describing the rule groups and policy actions in the firewall policy. See `firewallPolicy` Block below.
      */
     readonly firewallPolicies: outputs.networkfirewall.GetFirewallPolicyFirewallPolicy[];
     /**
@@ -172,13 +170,11 @@ export function getFirewallPolicyOutput(args?: GetFirewallPolicyOutputArgs, opts
  */
 export interface GetFirewallPolicyOutputArgs {
     /**
-     * ARN of the firewall policy.
+     * ARN of the firewall policy. One or more of `arn` or `name` must be specified.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Descriptive name of the firewall policy.
-     *
-     * One or more of these arguments is required.
+     * Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
      */
     name?: pulumi.Input<string | undefined>;
     /**

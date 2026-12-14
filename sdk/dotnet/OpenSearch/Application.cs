@@ -264,7 +264,7 @@ namespace Pulumi.Aws.OpenSearch
     public partial class Application : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Configuration block(s) for OpenSearch application settings. See App Config below.
+        /// Configuration block(s) for OpenSearch application settings. See `AppConfig` Block below.
         /// </summary>
         [Output("appConfigs")]
         public Output<ImmutableArray<Outputs.ApplicationAppConfig>> AppConfigs { get; private set; } = null!;
@@ -276,7 +276,7 @@ namespace Pulumi.Aws.OpenSearch
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        /// Configuration block(s) for data sources to link to the OpenSearch application. See `DataSource` Block below.
         /// </summary>
         [Output("dataSources")]
         public Output<ImmutableArray<Outputs.ApplicationDataSource>> DataSources { get; private set; } = null!;
@@ -288,7 +288,7 @@ namespace Pulumi.Aws.OpenSearch
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `IamIdentityCenterOptions` Block below.
         /// </summary>
         [Output("iamIdentityCenterOptions")]
         public Output<Outputs.ApplicationIamIdentityCenterOptions?> IamIdentityCenterOptions { get; private set; } = null!;
@@ -300,7 +300,7 @@ namespace Pulumi.Aws.OpenSearch
         public Output<string?> KmsKeyArn { get; private set; } = null!;
 
         /// <summary>
-        /// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        /// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -312,13 +312,13 @@ namespace Pulumi.Aws.OpenSearch
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -376,7 +376,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputList<Inputs.ApplicationAppConfigArgs>? _appConfigs;
 
         /// <summary>
-        /// Configuration block(s) for OpenSearch application settings. See App Config below.
+        /// Configuration block(s) for OpenSearch application settings. See `AppConfig` Block below.
         /// </summary>
         public InputList<Inputs.ApplicationAppConfigArgs> AppConfigs
         {
@@ -388,7 +388,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputList<Inputs.ApplicationDataSourceArgs>? _dataSources;
 
         /// <summary>
-        /// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        /// Configuration block(s) for data sources to link to the OpenSearch application. See `DataSource` Block below.
         /// </summary>
         public InputList<Inputs.ApplicationDataSourceArgs> DataSources
         {
@@ -397,7 +397,7 @@ namespace Pulumi.Aws.OpenSearch
         }
 
         /// <summary>
-        /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `IamIdentityCenterOptions` Block below.
         /// </summary>
         [Input("iamIdentityCenterOptions")]
         public Input<Inputs.ApplicationIamIdentityCenterOptionsArgs>? IamIdentityCenterOptions { get; set; }
@@ -409,7 +409,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<string>? KmsKeyArn { get; set; }
 
         /// <summary>
-        /// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        /// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -424,7 +424,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -447,7 +447,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputList<Inputs.ApplicationAppConfigGetArgs>? _appConfigs;
 
         /// <summary>
-        /// Configuration block(s) for OpenSearch application settings. See App Config below.
+        /// Configuration block(s) for OpenSearch application settings. See `AppConfig` Block below.
         /// </summary>
         public InputList<Inputs.ApplicationAppConfigGetArgs> AppConfigs
         {
@@ -465,7 +465,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputList<Inputs.ApplicationDataSourceGetArgs>? _dataSources;
 
         /// <summary>
-        /// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        /// Configuration block(s) for data sources to link to the OpenSearch application. See `DataSource` Block below.
         /// </summary>
         public InputList<Inputs.ApplicationDataSourceGetArgs> DataSources
         {
@@ -480,7 +480,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `IamIdentityCenterOptions` Block below.
         /// </summary>
         [Input("iamIdentityCenterOptions")]
         public Input<Inputs.ApplicationIamIdentityCenterOptionsGetArgs>? IamIdentityCenterOptions { get; set; }
@@ -492,7 +492,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<string>? KmsKeyArn { get; set; }
 
         /// <summary>
-        /// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        /// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -507,7 +507,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -519,7 +519,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

@@ -22,7 +22,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+        /// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCoreNetworkNetworkFunctionGroupSegmentResult> Segments;
 

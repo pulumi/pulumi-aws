@@ -57,13 +57,13 @@ namespace Pulumi.Aws.OpenSearch
     public partial class VpcEndpoint : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ARN of the domain to create the endpoint for
+        /// ARN of the domain to create the endpoint for.
         /// </summary>
         [Output("domainArn")]
         public Output<string> DomainArn { get; private set; } = null!;
 
         /// <summary>
-        /// The connection endpoint ID for connecting to the domain.
+        /// Connection endpoint ID for connecting to the domain.
         /// </summary>
         [Output("endpoint")]
         public Output<string> Endpoint { get; private set; } = null!;
@@ -127,7 +127,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class VpcEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN of the domain to create the endpoint for
+        /// ARN of the domain to create the endpoint for.
         /// </summary>
         [Input("domainArn", required: true)]
         public Input<string> DomainArn { get; set; } = null!;
@@ -153,13 +153,13 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class VpcEndpointState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN of the domain to create the endpoint for
+        /// ARN of the domain to create the endpoint for.
         /// </summary>
         [Input("domainArn")]
         public Input<string>? DomainArn { get; set; }
 
         /// <summary>
-        /// The connection endpoint ID for connecting to the domain.
+        /// Connection endpoint ID for connecting to the domain.
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }

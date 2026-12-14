@@ -50,25 +50,25 @@ namespace Pulumi.Aws.Neptune
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the endpoint.
+        /// Identifier of the endpoint.
         /// </summary>
         [Output("clusterEndpointIdentifier")]
         public Output<string> ClusterEndpointIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// The DB cluster identifier of the DB cluster associated with the endpoint.
+        /// DB cluster identifier of the DB cluster associated with the endpoint.
         /// </summary>
         [Output("clusterIdentifier")]
         public Output<string> ClusterIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// The DNS address of the endpoint.
+        /// DNS address of the endpoint.
         /// </summary>
         [Output("endpoint")]
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        /// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         /// </summary>
         [Output("endpointType")]
         public Output<string> EndpointType { get; private set; } = null!;
@@ -92,13 +92,13 @@ namespace Pulumi.Aws.Neptune
         public Output<ImmutableArray<string>> StaticMembers { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the Neptune cluster. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the Neptune cluster. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -150,19 +150,19 @@ namespace Pulumi.Aws.Neptune
     public sealed class ClusterEndpointArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The identifier of the endpoint.
+        /// Identifier of the endpoint.
         /// </summary>
         [Input("clusterEndpointIdentifier", required: true)]
         public Input<string> ClusterEndpointIdentifier { get; set; } = null!;
 
         /// <summary>
-        /// The DB cluster identifier of the DB cluster associated with the endpoint.
+        /// DB cluster identifier of the DB cluster associated with the endpoint.
         /// </summary>
         [Input("clusterIdentifier", required: true)]
         public Input<string> ClusterIdentifier { get; set; } = null!;
 
         /// <summary>
-        /// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        /// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         /// </summary>
         [Input("endpointType", required: true)]
         public Input<string> EndpointType { get; set; } = null!;
@@ -201,7 +201,7 @@ namespace Pulumi.Aws.Neptune
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the Neptune cluster. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the Neptune cluster. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -224,25 +224,25 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The identifier of the endpoint.
+        /// Identifier of the endpoint.
         /// </summary>
         [Input("clusterEndpointIdentifier")]
         public Input<string>? ClusterEndpointIdentifier { get; set; }
 
         /// <summary>
-        /// The DB cluster identifier of the DB cluster associated with the endpoint.
+        /// DB cluster identifier of the DB cluster associated with the endpoint.
         /// </summary>
         [Input("clusterIdentifier")]
         public Input<string>? ClusterIdentifier { get; set; }
 
         /// <summary>
-        /// The DNS address of the endpoint.
+        /// DNS address of the endpoint.
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+        /// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }
@@ -281,7 +281,7 @@ namespace Pulumi.Aws.Neptune
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the Neptune cluster. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the Neptune cluster. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -293,7 +293,7 @@ namespace Pulumi.Aws.Neptune
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

@@ -50,14 +50,14 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The identifier for the scope that includes the resources you want to get data results for.
+     * Identifier for the scope that includes the resources you want to get data results for.
      * 
      */
     @Import(name="scopeId")
     private @Nullable Output<String> scopeId;
 
     /**
-     * @return The identifier for the scope that includes the resources you want to get data results for.
+     * @return Identifier for the scope that includes the resources you want to get data results for.
      * 
      */
     public Optional<Output<String>> scopeId() {
@@ -65,14 +65,14 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -80,14 +80,14 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -95,7 +95,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+     * Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
      * 
      * The following arguments are optional:
      * 
@@ -104,7 +104,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<ScopeTargetArgs>> targets;
 
     /**
-     * @return The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+     * @return Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
      * 
      * The following arguments are optional:
      * 
@@ -193,7 +193,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scopeId The identifier for the scope that includes the resources you want to get data results for.
+         * @param scopeId Identifier for the scope that includes the resources you want to get data results for.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scopeId The identifier for the scope that includes the resources you want to get data results for.
+         * @param scopeId Identifier for the scope that includes the resources you want to get data results for.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+         * @param targets Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
          * 
          * The following arguments are optional:
          * 
@@ -269,7 +269,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+         * @param targets Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
          * 
          * The following arguments are optional:
          * 
@@ -281,7 +281,7 @@ public final class ScopeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targets The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+         * @param targets Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
          * 
          * The following arguments are optional:
          * 

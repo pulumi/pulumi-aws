@@ -31,13 +31,13 @@ namespace Pulumi.Aws.Observabilityadmin.Inputs
         public Input<string> Scope { get; set; } = null!;
 
         /// <summary>
-        /// Configuration block for source logs settings. See `SourceLogsConfiguration` below.
+        /// Configuration block for source logs settings. See `SourceLogsConfiguration` Block below.
         /// </summary>
         [Input("sourceLogsConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationGetArgs>? SourceLogsConfiguration { get; set; }
 
         /// <summary>
-        /// Configuration block for source metrics settings. See `SourceMetricsConfiguration` below.
+        /// Configuration block for source metrics settings. See `SourceMetricsConfiguration` Block below.
         /// </summary>
         [Input("sourceMetricsConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationGetArgs>? SourceMetricsConfiguration { get; set; }

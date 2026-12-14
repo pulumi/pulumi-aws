@@ -11,9 +11,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition {
+    /**
+     * @return Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `publishMetricAction` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction> publishMetricActions;
 
     private GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition() {}
+    /**
+     * @return Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `publishMetricAction` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction> publishMetricActions() {
         return this.publishMetricActions;
     }

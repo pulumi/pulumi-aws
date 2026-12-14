@@ -60,7 +60,7 @@ type GetOutpostArgs struct {
 	OwnerId *string `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The Outpost tags.
+	// Outpost tags.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -71,21 +71,21 @@ type GetOutpostResult struct {
 	AvailabilityZone string `pulumi:"availabilityZone"`
 	// Availability Zone identifier.
 	AvailabilityZoneId string `pulumi:"availabilityZoneId"`
-	// The description of the Outpost.
+	// Description of the Outpost.
 	Description string `pulumi:"description"`
 	Id          string `pulumi:"id"`
-	// The life cycle status.
+	// Life cycle status.
 	LifecycleStatus string  `pulumi:"lifecycleStatus"`
 	Name            string  `pulumi:"name"`
 	OwnerId         *string `pulumi:"ownerId"`
 	Region          string  `pulumi:"region"`
 	// ARN of the site.
 	SiteArn string `pulumi:"siteArn"`
-	// The ID of the site.
+	// ID of the site.
 	SiteId string `pulumi:"siteId"`
-	// The hardware type.
+	// Hardware type.
 	SupportedHardwareType string `pulumi:"supportedHardwareType"`
-	// The Outpost tags.
+	// Outpost tags.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -106,7 +106,7 @@ type GetOutpostOutputArgs struct {
 	OwnerId pulumi.StringPtrInput `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// The Outpost tags.
+	// Outpost tags.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -143,7 +143,7 @@ func (o GetOutpostResultOutput) AvailabilityZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOutpostResult) string { return v.AvailabilityZoneId }).(pulumi.StringOutput)
 }
 
-// The description of the Outpost.
+// Description of the Outpost.
 func (o GetOutpostResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOutpostResult) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -152,7 +152,7 @@ func (o GetOutpostResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOutpostResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The life cycle status.
+// Life cycle status.
 func (o GetOutpostResultOutput) LifecycleStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOutpostResult) string { return v.LifecycleStatus }).(pulumi.StringOutput)
 }
@@ -174,17 +174,17 @@ func (o GetOutpostResultOutput) SiteArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOutpostResult) string { return v.SiteArn }).(pulumi.StringOutput)
 }
 
-// The ID of the site.
+// ID of the site.
 func (o GetOutpostResultOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOutpostResult) string { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The hardware type.
+// Hardware type.
 func (o GetOutpostResultOutput) SupportedHardwareType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOutpostResult) string { return v.SupportedHardwareType }).(pulumi.StringOutput)
 }
 
-// The Outpost tags.
+// Outpost tags.
 func (o GetOutpostResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetOutpostResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

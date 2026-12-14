@@ -268,7 +268,7 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class GetFirewallArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// ARN of the firewall.
+        /// ARN of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("arn")]
         public string? Arn { get; set; }
@@ -280,9 +280,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public string? FirewallType { get; set; }
 
         /// <summary>
-        /// Descriptive name of the firewall.
-        /// 
-        /// One or more of `Arn` and `Name` is required.
+        /// Descriptive name of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("name")]
         public string? Name { get; set; }
@@ -314,7 +312,7 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class GetFirewallInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// ARN of the firewall.
+        /// ARN of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
@@ -326,9 +324,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? FirewallType { get; set; }
 
         /// <summary>
-        /// Descriptive name of the firewall.
-        /// 
-        /// One or more of `Arn` and `Name` is required.
+        /// Descriptive name of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -361,12 +357,9 @@ namespace Pulumi.Aws.NetworkFirewall
     [OutputType]
     public sealed class GetFirewallResult
     {
-        /// <summary>
-        /// ARN of the firewall.
-        /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+        /// Whether the firewall is protected against changes to its Availability Zone configuration.
         /// </summary>
         public readonly bool AvailabilityZoneChangeProtection;
         /// <summary>
@@ -374,7 +367,7 @@ namespace Pulumi.Aws.NetworkFirewall
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallAvailabilityZoneMappingResult> AvailabilityZoneMappings;
         /// <summary>
-        /// A flag indicating whether the firewall is protected against deletion.
+        /// Whether the firewall is protected against deletion.
         /// </summary>
         public readonly bool DeleteProtection;
         /// <summary>
@@ -394,7 +387,7 @@ namespace Pulumi.Aws.NetworkFirewall
         /// </summary>
         public readonly string FirewallPolicyArn;
         /// <summary>
-        /// A flag indicating whether the firewall is protected against a change to the firewall policy association.
+        /// Whether the firewall is protected against a change to the firewall policy association.
         /// </summary>
         public readonly bool FirewallPolicyChangeProtection;
         /// <summary>
@@ -410,13 +403,10 @@ namespace Pulumi.Aws.NetworkFirewall
         /// Internet gateway firewall settings. Only set for internet gateway firewalls.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallIgwFirewallConfigurationResult> IgwFirewallConfigurations;
-        /// <summary>
-        /// Descriptive name of the firewall.
-        /// </summary>
         public readonly string Name;
         public readonly string Region;
         /// <summary>
-        /// A flag indicating whether the firewall is protected against changes to the subnet associations.
+        /// Whether the firewall is protected against changes to the subnet associations.
         /// </summary>
         public readonly bool SubnetChangeProtection;
         /// <summary>
@@ -428,11 +418,11 @@ namespace Pulumi.Aws.NetworkFirewall
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The unique identifier of the transit gateway associated with this firewall.
+        /// Unique identifier of the transit gateway associated with this firewall.
         /// </summary>
         public readonly string TransitGatewayId;
         /// <summary>
-        /// The AWS account ID that owns the transit gateway.
+        /// AWS account ID that owns the transit gateway.
         /// </summary>
         public readonly string TransitGatewayOwnerAccountId;
         /// <summary>

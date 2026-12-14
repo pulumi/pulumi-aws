@@ -72,19 +72,19 @@ namespace Pulumi.Aws.NetworkManager
     public partial class PrefixListAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the core network to associate the prefix list with.
+        /// ID of the core network to associate the prefix list with.
         /// </summary>
         [Output("coreNetworkId")]
         public Output<string> CoreNetworkId { get; private set; } = null!;
 
         /// <summary>
-        /// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        /// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
         /// </summary>
         [Output("prefixListAlias")]
         public Output<string> PrefixListAlias { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the EC2 managed prefix list to associate with the core network.
+        /// ARN of the EC2 managed prefix list to associate with the core network.
         /// </summary>
         [Output("prefixListArn")]
         public Output<string> PrefixListArn { get; private set; } = null!;
@@ -136,19 +136,19 @@ namespace Pulumi.Aws.NetworkManager
     public sealed class PrefixListAssociationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the core network to associate the prefix list with.
+        /// ID of the core network to associate the prefix list with.
         /// </summary>
         [Input("coreNetworkId", required: true)]
         public Input<string> CoreNetworkId { get; set; } = null!;
 
         /// <summary>
-        /// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        /// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
         /// </summary>
         [Input("prefixListAlias", required: true)]
         public Input<string> PrefixListAlias { get; set; } = null!;
 
         /// <summary>
-        /// The ARN of the EC2 managed prefix list to associate with the core network.
+        /// ARN of the EC2 managed prefix list to associate with the core network.
         /// </summary>
         [Input("prefixListArn", required: true)]
         public Input<string> PrefixListArn { get; set; } = null!;
@@ -162,19 +162,19 @@ namespace Pulumi.Aws.NetworkManager
     public sealed class PrefixListAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the core network to associate the prefix list with.
+        /// ID of the core network to associate the prefix list with.
         /// </summary>
         [Input("coreNetworkId")]
         public Input<string>? CoreNetworkId { get; set; }
 
         /// <summary>
-        /// An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+        /// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
         /// </summary>
         [Input("prefixListAlias")]
         public Input<string>? PrefixListAlias { get; set; }
 
         /// <summary>
-        /// The ARN of the EC2 managed prefix list to associate with the core network.
+        /// ARN of the EC2 managed prefix list to associate with the core network.
         /// </summary>
         [Input("prefixListArn")]
         public Input<string>? PrefixListArn { get; set; }

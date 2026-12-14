@@ -14,11 +14,11 @@ namespace Pulumi.Aws.NetworkManager.Outputs
     public sealed class GetCoreNetworkPolicyDocumentSegmentActionViaResult
     {
         /// <summary>
-        /// A list of strings. The network function group to use for the service insertion action.
+        /// List of strings. The network function group to use for the service insertion action.
         /// </summary>
         public readonly ImmutableArray<string> NetworkFunctionGroups;
         /// <summary>
-        /// Any edge overrides and the preferred edge to use.
+        /// Any edge overrides and the preferred edge to use. Detailed below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult> WithEdgeOverrides;
 

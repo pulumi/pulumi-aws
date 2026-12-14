@@ -18,14 +18,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
     public static final GetCoreNetworkPolicyDocumentSegmentActionViaArgs Empty = new GetCoreNetworkPolicyDocumentSegmentActionViaArgs();
 
     /**
-     * A list of strings. The network function group to use for the service insertion action.
+     * List of strings. The network function group to use for the service insertion action.
      * 
      */
     @Import(name="networkFunctionGroups")
     private @Nullable Output<List<String>> networkFunctionGroups;
 
     /**
-     * @return A list of strings. The network function group to use for the service insertion action.
+     * @return List of strings. The network function group to use for the service insertion action.
      * 
      */
     public Optional<Output<List<String>>> networkFunctionGroups() {
@@ -33,14 +33,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
     }
 
     /**
-     * Any edge overrides and the preferred edge to use.
+     * Any edge overrides and the preferred edge to use. Detailed below.
      * 
      */
     @Import(name="withEdgeOverrides")
     private @Nullable Output<List<GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs>> withEdgeOverrides;
 
     /**
-     * @return Any edge overrides and the preferred edge to use.
+     * @return Any edge overrides and the preferred edge to use. Detailed below.
      * 
      */
     public Optional<Output<List<GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs>>> withEdgeOverrides() {
@@ -73,7 +73,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
         }
 
         /**
-         * @param networkFunctionGroups A list of strings. The network function group to use for the service insertion action.
+         * @param networkFunctionGroups List of strings. The network function group to use for the service insertion action.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
         }
 
         /**
-         * @param networkFunctionGroups A list of strings. The network function group to use for the service insertion action.
+         * @param networkFunctionGroups List of strings. The network function group to use for the service insertion action.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
         }
 
         /**
-         * @param networkFunctionGroups A list of strings. The network function group to use for the service insertion action.
+         * @param networkFunctionGroups List of strings. The network function group to use for the service insertion action.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
         }
 
         /**
-         * @param withEdgeOverrides Any edge overrides and the preferred edge to use.
+         * @param withEdgeOverrides Any edge overrides and the preferred edge to use. Detailed below.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
         }
 
         /**
-         * @param withEdgeOverrides Any edge overrides and the preferred edge to use.
+         * @param withEdgeOverrides Any edge overrides and the preferred edge to use. Detailed below.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionViaArgs extends com.
         }
 
         /**
-         * @param withEdgeOverrides Any edge overrides and the preferred edge to use.
+         * @param withEdgeOverrides Any edge overrides and the preferred edge to use. Detailed below.
          * 
          * @return builder
          * 

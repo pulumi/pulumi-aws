@@ -88,14 +88,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:networkflowmonitor/monitor:Monitor")
 public class Monitor extends com.pulumi.resources.CustomResource {
     /**
-     * The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+     * Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
      * 
      */
     @Export(name="localResources", refs={List.class,MonitorLocalResource.class}, tree="[0,1]")
     private Output<List<MonitorLocalResource>> localResources;
 
     /**
-     * @return The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+     * @return Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
      * 
      */
     public Output<List<MonitorLocalResource>> localResources() {
@@ -116,14 +116,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.monitorArn;
     }
     /**
-     * The name of the monitor. Cannot be changed after creation.
+     * Name of the monitor. Cannot be changed after creation.
      * 
      */
     @Export(name="monitorName", refs={String.class}, tree="[0]")
     private Output<String> monitorName;
 
     /**
-     * @return The name of the monitor. Cannot be changed after creation.
+     * @return Name of the monitor. Cannot be changed after creation.
      * 
      */
     public Output<String> monitorName() {
@@ -144,14 +144,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+     * Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
      * 
      */
     @Export(name="remoteResources", refs={List.class,MonitorRemoteResource.class}, tree="[0,1]")
     private Output</* @Nullable */ List<MonitorRemoteResource>> remoteResources;
 
     /**
-     * @return The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+     * @return Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
      * 
      */
     public Output<Optional<List<MonitorRemoteResource>>> remoteResources() {
@@ -176,28 +176,28 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return this.scopeArn;
     }
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

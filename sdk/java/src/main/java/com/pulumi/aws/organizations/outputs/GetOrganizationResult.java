@@ -28,12 +28,12 @@ public final class GetOrganizationResult {
      */
     private String arn;
     /**
-     * @return A list of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+     * @return List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
      * 
      */
     private List<String> awsServiceAccessPrincipals;
     /**
-     * @return A list of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+     * @return List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
      * 
      */
     private List<String> enabledPolicyTypes;
@@ -53,7 +53,7 @@ public final class GetOrganizationResult {
      */
     private String masterAccountArn;
     /**
-     * @return The email address that is associated with the AWS account that is designated as the master account for the organization.
+     * @return Email address that is associated with the AWS account that is designated as the master account for the organization.
      * 
      */
     private String masterAccountEmail;
@@ -95,14 +95,14 @@ public final class GetOrganizationResult {
         return this.arn;
     }
     /**
-     * @return A list of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+     * @return List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
      * 
      */
     public List<String> awsServiceAccessPrincipals() {
         return this.awsServiceAccessPrincipals;
     }
     /**
-     * @return A list of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+     * @return List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
      * 
      */
     public List<String> enabledPolicyTypes() {
@@ -130,7 +130,7 @@ public final class GetOrganizationResult {
         return this.masterAccountArn;
     }
     /**
-     * @return The email address that is associated with the AWS account that is designated as the master account for the organization.
+     * @return Email address that is associated with the AWS account that is designated as the master account for the organization.
      * 
      */
     public String masterAccountEmail() {

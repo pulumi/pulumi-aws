@@ -38,7 +38,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly int NumberOfCollections;
         /// <summary>
-        /// Indicates whether standby replicas are used for collections in the group.
+        /// Whether standby replicas are used for collections in the group.
         /// </summary>
         public readonly string StandbyReplicas;
 

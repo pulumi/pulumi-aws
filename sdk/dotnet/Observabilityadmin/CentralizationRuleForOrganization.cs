@@ -248,9 +248,7 @@ namespace Pulumi.Aws.Observabilityadmin
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block for the centralization rule. See `Rule` below.
-        /// 
-        /// The following arguments are optional:
+        /// Configuration block for the centralization rule. See `Rule` Block below.
         /// </summary>
         [Output("rule")]
         public Output<Outputs.CentralizationRuleForOrganizationRule> Rule { get; private set; } = null!;
@@ -347,9 +345,7 @@ namespace Pulumi.Aws.Observabilityadmin
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Configuration block for the centralization rule. See `Rule` below.
-        /// 
-        /// The following arguments are optional:
+        /// Configuration block for the centralization rule. See `Rule` Block below.
         /// </summary>
         [Input("rule", required: true)]
         public Input<Inputs.CentralizationRuleForOrganizationRuleArgs> Rule { get; set; } = null!;
@@ -390,9 +386,7 @@ namespace Pulumi.Aws.Observabilityadmin
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Configuration block for the centralization rule. See `Rule` below.
-        /// 
-        /// The following arguments are optional:
+        /// Configuration block for the centralization rule. See `Rule` Block below.
         /// </summary>
         [Input("rule")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleGetArgs>? Rule { get; set; }

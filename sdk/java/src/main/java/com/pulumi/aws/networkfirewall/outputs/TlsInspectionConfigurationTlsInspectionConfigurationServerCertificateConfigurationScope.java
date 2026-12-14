@@ -17,12 +17,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope {
     /**
-     * @return Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+     * @return Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
      * 
      */
     private @Nullable List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort> destinationPorts;
     /**
-     * @return Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+     * @return Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
      * 
      */
     private List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination> destinations;
@@ -32,26 +32,26 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
      */
     private List<Integer> protocols;
     /**
-     * @return Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+     * @return Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
      * 
      */
     private @Nullable List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort> sourcePorts;
     /**
-     * @return Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+     * @return Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
      * 
      */
     private @Nullable List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource> sources;
 
     private TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope() {}
     /**
-     * @return Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+     * @return Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
      * 
      */
     public List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort> destinationPorts() {
         return this.destinationPorts == null ? List.of() : this.destinationPorts;
     }
     /**
-     * @return Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+     * @return Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
      * 
      */
     public List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination> destinations() {
@@ -65,14 +65,14 @@ public final class TlsInspectionConfigurationTlsInspectionConfigurationServerCer
         return this.protocols;
     }
     /**
-     * @return Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+     * @return Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
      * 
      */
     public List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort> sourcePorts() {
         return this.sourcePorts == null ? List.of() : this.sourcePorts;
     }
     /**
-     * @return Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+     * @return Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
      * 
      */
     public List<TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource> sources() {

@@ -34,18 +34,14 @@ public final class TelemetryPipelineState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Configuration block for the telemetry pipeline. See `configuration` below.
-     * 
-     * The following arguments are optional:
+     * Configuration block for the telemetry pipeline. See `configuration` Block below.
      * 
      */
     @Import(name="configuration")
     private @Nullable Output<TelemetryPipelineConfigurationArgs> configuration;
 
     /**
-     * @return Configuration block for the telemetry pipeline. See `configuration` below.
-     * 
-     * The following arguments are optional:
+     * @return Configuration block for the telemetry pipeline. See `configuration` Block below.
      * 
      */
     public Optional<Output<TelemetryPipelineConfigurationArgs>> configuration() {
@@ -55,12 +51,16 @@ public final class TelemetryPipelineState extends com.pulumi.resources.ResourceA
     /**
      * Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
      * @return Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Optional<Output<String>> name() {
@@ -171,9 +171,7 @@ public final class TelemetryPipelineState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param configuration Configuration block for the telemetry pipeline. See `configuration` below.
-         * 
-         * The following arguments are optional:
+         * @param configuration Configuration block for the telemetry pipeline. See `configuration` Block below.
          * 
          * @return builder
          * 
@@ -184,9 +182,7 @@ public final class TelemetryPipelineState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param configuration Configuration block for the telemetry pipeline. See `configuration` below.
-         * 
-         * The following arguments are optional:
+         * @param configuration Configuration block for the telemetry pipeline. See `configuration` Block below.
          * 
          * @return builder
          * 
@@ -198,6 +194,8 @@ public final class TelemetryPipelineState extends com.pulumi.resources.ResourceA
         /**
          * @param name Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
          * 
+         * The following arguments are optional:
+         * 
          * @return builder
          * 
          */
@@ -208,6 +206,8 @@ public final class TelemetryPipelineState extends com.pulumi.resources.ResourceA
 
         /**
          * @param name Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+         * 
+         * The following arguments are optional:
          * 
          * @return builder
          * 

@@ -403,7 +403,7 @@ func (o ContainerAssociationTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
 }
 
 type FirewallAvailabilityZoneMapping struct {
-	// The ID of the Availability Zone where the firewall endpoint is located..
+	// ID of the Availability Zone where the firewall endpoint is located.
 	AvailabilityZoneId string `pulumi:"availabilityZoneId"`
 }
 
@@ -419,7 +419,7 @@ type FirewallAvailabilityZoneMappingInput interface {
 }
 
 type FirewallAvailabilityZoneMappingArgs struct {
-	// The ID of the Availability Zone where the firewall endpoint is located..
+	// ID of the Availability Zone where the firewall endpoint is located.
 	AvailabilityZoneId pulumi.StringInput `pulumi:"availabilityZoneId"`
 }
 
@@ -474,7 +474,7 @@ func (o FirewallAvailabilityZoneMappingOutput) ToFirewallAvailabilityZoneMapping
 	return o
 }
 
-// The ID of the Availability Zone where the firewall endpoint is located..
+// ID of the Availability Zone where the firewall endpoint is located.
 func (o FirewallAvailabilityZoneMappingOutput) AvailabilityZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallAvailabilityZoneMapping) string { return v.AvailabilityZoneId }).(pulumi.StringOutput)
 }
@@ -500,9 +500,9 @@ func (o FirewallAvailabilityZoneMappingArrayOutput) Index(i pulumi.IntInput) Fir
 }
 
 type FirewallEncryptionConfiguration struct {
-	// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+	// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 	KeyId *string `pulumi:"keyId"`
-	// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+	// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 	Type string `pulumi:"type"`
 }
 
@@ -518,9 +518,9 @@ type FirewallEncryptionConfigurationInput interface {
 }
 
 type FirewallEncryptionConfigurationArgs struct {
-	// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+	// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 	KeyId pulumi.StringPtrInput `pulumi:"keyId"`
-	// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+	// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -601,12 +601,12 @@ func (o FirewallEncryptionConfigurationOutput) ToFirewallEncryptionConfiguration
 	}).(FirewallEncryptionConfigurationPtrOutput)
 }
 
-// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 func (o FirewallEncryptionConfigurationOutput) KeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallEncryptionConfiguration) *string { return v.KeyId }).(pulumi.StringPtrOutput)
 }
 
-// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 func (o FirewallEncryptionConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallEncryptionConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -635,7 +635,7 @@ func (o FirewallEncryptionConfigurationPtrOutput) Elem() FirewallEncryptionConfi
 	}).(FirewallEncryptionConfigurationOutput)
 }
 
-// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 func (o FirewallEncryptionConfigurationPtrOutput) KeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallEncryptionConfiguration) *string {
 		if v == nil {
@@ -645,7 +645,7 @@ func (o FirewallEncryptionConfigurationPtrOutput) KeyId() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 func (o FirewallEncryptionConfigurationPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallEncryptionConfiguration) *string {
 		if v == nil {
@@ -766,7 +766,7 @@ func (o FirewallFirewallStatusArrayOutput) Index(i pulumi.IntInput) FirewallFire
 type FirewallFirewallStatusSyncState struct {
 	// Nested list describing the attachment status of the firewall's association with a single VPC subnet.
 	Attachments []FirewallFirewallStatusSyncStateAttachment `pulumi:"attachments"`
-	// The Availability Zone where the subnet is configured.
+	// Availability Zone where the subnet is configured.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
 }
 
@@ -784,7 +784,7 @@ type FirewallFirewallStatusSyncStateInput interface {
 type FirewallFirewallStatusSyncStateArgs struct {
 	// Nested list describing the attachment status of the firewall's association with a single VPC subnet.
 	Attachments FirewallFirewallStatusSyncStateAttachmentArrayInput `pulumi:"attachments"`
-	// The Availability Zone where the subnet is configured.
+	// Availability Zone where the subnet is configured.
 	AvailabilityZone pulumi.StringPtrInput `pulumi:"availabilityZone"`
 }
 
@@ -846,7 +846,7 @@ func (o FirewallFirewallStatusSyncStateOutput) Attachments() FirewallFirewallSta
 	}).(FirewallFirewallStatusSyncStateAttachmentArrayOutput)
 }
 
-// The Availability Zone where the subnet is configured.
+// Availability Zone where the subnet is configured.
 func (o FirewallFirewallStatusSyncStateOutput) AvailabilityZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallFirewallStatusSyncState) *string { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
 }
@@ -872,9 +872,9 @@ func (o FirewallFirewallStatusSyncStateArrayOutput) Index(i pulumi.IntInput) Fir
 }
 
 type FirewallFirewallStatusSyncStateAttachment struct {
-	// The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+	// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
 	EndpointId *string `pulumi:"endpointId"`
-	// The unique identifier of the subnet that you've specified to be used for a firewall endpoint.
+	// Unique identifier of the subnet that you've specified to be used for a firewall endpoint.
 	SubnetId *string `pulumi:"subnetId"`
 }
 
@@ -890,9 +890,9 @@ type FirewallFirewallStatusSyncStateAttachmentInput interface {
 }
 
 type FirewallFirewallStatusSyncStateAttachmentArgs struct {
-	// The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+	// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
 	EndpointId pulumi.StringPtrInput `pulumi:"endpointId"`
-	// The unique identifier of the subnet that you've specified to be used for a firewall endpoint.
+	// Unique identifier of the subnet that you've specified to be used for a firewall endpoint.
 	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
 }
 
@@ -947,12 +947,12 @@ func (o FirewallFirewallStatusSyncStateAttachmentOutput) ToFirewallFirewallStatu
 	return o
 }
 
-// The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
 func (o FirewallFirewallStatusSyncStateAttachmentOutput) EndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallFirewallStatusSyncStateAttachment) *string { return v.EndpointId }).(pulumi.StringPtrOutput)
 }
 
-// The unique identifier of the subnet that you've specified to be used for a firewall endpoint.
+// Unique identifier of the subnet that you've specified to be used for a firewall endpoint.
 func (o FirewallFirewallStatusSyncStateAttachmentOutput) SubnetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallFirewallStatusSyncStateAttachment) *string { return v.SubnetId }).(pulumi.StringPtrOutput)
 }
@@ -978,7 +978,7 @@ func (o FirewallFirewallStatusSyncStateAttachmentArrayOutput) Index(i pulumi.Int
 }
 
 type FirewallFirewallStatusTransitGatewayAttachmentSyncState struct {
-	// The unique identifier of the transit gateway attachment.
+	// Unique identifier of the transit gateway attachment.
 	AttachmentId *string `pulumi:"attachmentId"`
 }
 
@@ -994,7 +994,7 @@ type FirewallFirewallStatusTransitGatewayAttachmentSyncStateInput interface {
 }
 
 type FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs struct {
-	// The unique identifier of the transit gateway attachment.
+	// Unique identifier of the transit gateway attachment.
 	AttachmentId pulumi.StringPtrInput `pulumi:"attachmentId"`
 }
 
@@ -1049,7 +1049,7 @@ func (o FirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput) ToFirewal
 	return o
 }
 
-// The unique identifier of the transit gateway attachment.
+// Unique identifier of the transit gateway attachment.
 func (o FirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput) AttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallFirewallStatusTransitGatewayAttachmentSyncState) *string { return v.AttachmentId }).(pulumi.StringPtrOutput)
 }
@@ -1075,9 +1075,9 @@ func (o FirewallFirewallStatusTransitGatewayAttachmentSyncStateArrayOutput) Inde
 }
 
 type FirewallPolicyEncryptionConfiguration struct {
-	// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+	// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 	KeyId *string `pulumi:"keyId"`
-	// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+	// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 	Type string `pulumi:"type"`
 }
 
@@ -1093,9 +1093,9 @@ type FirewallPolicyEncryptionConfigurationInput interface {
 }
 
 type FirewallPolicyEncryptionConfigurationArgs struct {
-	// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+	// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 	KeyId pulumi.StringPtrInput `pulumi:"keyId"`
-	// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+	// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1176,12 +1176,12 @@ func (o FirewallPolicyEncryptionConfigurationOutput) ToFirewallPolicyEncryptionC
 	}).(FirewallPolicyEncryptionConfigurationPtrOutput)
 }
 
-// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 func (o FirewallPolicyEncryptionConfigurationOutput) KeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyEncryptionConfiguration) *string { return v.KeyId }).(pulumi.StringPtrOutput)
 }
 
-// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 func (o FirewallPolicyEncryptionConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallPolicyEncryptionConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1210,7 +1210,7 @@ func (o FirewallPolicyEncryptionConfigurationPtrOutput) Elem() FirewallPolicyEnc
 	}).(FirewallPolicyEncryptionConfigurationOutput)
 }
 
-// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 func (o FirewallPolicyEncryptionConfigurationPtrOutput) KeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyEncryptionConfiguration) *string {
 		if v == nil {
@@ -1220,7 +1220,7 @@ func (o FirewallPolicyEncryptionConfigurationPtrOutput) KeyId() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 func (o FirewallPolicyEncryptionConfigurationPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyEncryptionConfiguration) *string {
 		if v == nil {
@@ -1233,27 +1233,25 @@ func (o FirewallPolicyEncryptionConfigurationPtrOutput) Type() pulumi.StringPtrO
 type FirewallPolicyFirewallPolicy struct {
 	// Boolean indicating whether to prevent TCP and TLS packets from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules. If `true`, `tlsInspectionConfigurationArn` is required. Default value: `false`.
 	EnableTlsSessionHolding *bool `pulumi:"enableTlsSessionHolding"`
-	// . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+	// Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
 	PolicyVariables *FirewallPolicyFirewallPolicyPolicyVariables `pulumi:"policyVariables"`
-	// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+	// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
 	Route53ResolvedIpValidation *FirewallPolicyFirewallPolicyRoute53ResolvedIpValidation `pulumi:"route53ResolvedIpValidation"`
 	// Set of actions to take on a packet if it does not match any stateful rules in the policy. This can only be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. Value values: `aws:drop_strict`, `aws:drop_established`, `aws:drop_established_app_layer`, `aws:alert_strict`, ` aws:alert_established,  `aws:alert_established_app_layer`. For more information, see [Strict evaluation order](https://docs.aws.amazon.com/network-firewall/latest/developerguide/suricata-rule-evaluation-order.html#suricata-strict-rule-evaluation-order.html) in the AWS Network Firewall Developer Guide.
 	StatefulDefaultActions []string `pulumi:"statefulDefaultActions"`
-	// A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+	// Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
 	StatefulEngineOptions *FirewallPolicyFirewallPolicyStatefulEngineOptions `pulumi:"statefulEngineOptions"`
-	// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+	// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
 	StatefulRuleGroupReferences []FirewallPolicyFirewallPolicyStatefulRuleGroupReference `pulumi:"statefulRuleGroupReferences"`
-	// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See Stateless Custom Action below for details.
+	// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
 	StatelessCustomActions []FirewallPolicyFirewallPolicyStatelessCustomAction `pulumi:"statelessCustomActions"`
-	// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-	// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+	// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 	StatelessDefaultActions []string `pulumi:"statelessDefaultActions"`
-	// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-	// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+	// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 	StatelessFragmentDefaultActions []string `pulumi:"statelessFragmentDefaultActions"`
-	// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+	// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
 	StatelessRuleGroupReferences []FirewallPolicyFirewallPolicyStatelessRuleGroupReference `pulumi:"statelessRuleGroupReferences"`
-	// The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+	// ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
 	TlsInspectionConfigurationArn *string `pulumi:"tlsInspectionConfigurationArn"`
 }
 
@@ -1271,27 +1269,25 @@ type FirewallPolicyFirewallPolicyInput interface {
 type FirewallPolicyFirewallPolicyArgs struct {
 	// Boolean indicating whether to prevent TCP and TLS packets from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules. If `true`, `tlsInspectionConfigurationArn` is required. Default value: `false`.
 	EnableTlsSessionHolding pulumi.BoolPtrInput `pulumi:"enableTlsSessionHolding"`
-	// . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+	// Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
 	PolicyVariables FirewallPolicyFirewallPolicyPolicyVariablesPtrInput `pulumi:"policyVariables"`
-	// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+	// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
 	Route53ResolvedIpValidation FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationPtrInput `pulumi:"route53ResolvedIpValidation"`
 	// Set of actions to take on a packet if it does not match any stateful rules in the policy. This can only be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. Value values: `aws:drop_strict`, `aws:drop_established`, `aws:drop_established_app_layer`, `aws:alert_strict`, ` aws:alert_established,  `aws:alert_established_app_layer`. For more information, see [Strict evaluation order](https://docs.aws.amazon.com/network-firewall/latest/developerguide/suricata-rule-evaluation-order.html#suricata-strict-rule-evaluation-order.html) in the AWS Network Firewall Developer Guide.
 	StatefulDefaultActions pulumi.StringArrayInput `pulumi:"statefulDefaultActions"`
-	// A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+	// Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
 	StatefulEngineOptions FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrInput `pulumi:"statefulEngineOptions"`
-	// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+	// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
 	StatefulRuleGroupReferences FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayInput `pulumi:"statefulRuleGroupReferences"`
-	// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See Stateless Custom Action below for details.
+	// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
 	StatelessCustomActions FirewallPolicyFirewallPolicyStatelessCustomActionArrayInput `pulumi:"statelessCustomActions"`
-	// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-	// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+	// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 	StatelessDefaultActions pulumi.StringArrayInput `pulumi:"statelessDefaultActions"`
-	// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-	// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+	// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 	StatelessFragmentDefaultActions pulumi.StringArrayInput `pulumi:"statelessFragmentDefaultActions"`
-	// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+	// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
 	StatelessRuleGroupReferences FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayInput `pulumi:"statelessRuleGroupReferences"`
-	// The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+	// ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
 	TlsInspectionConfigurationArn pulumi.StringPtrInput `pulumi:"tlsInspectionConfigurationArn"`
 }
 
@@ -1377,14 +1373,14 @@ func (o FirewallPolicyFirewallPolicyOutput) EnableTlsSessionHolding() pulumi.Boo
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) *bool { return v.EnableTlsSessionHolding }).(pulumi.BoolPtrOutput)
 }
 
-// . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+// Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
 func (o FirewallPolicyFirewallPolicyOutput) PolicyVariables() FirewallPolicyFirewallPolicyPolicyVariablesPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) *FirewallPolicyFirewallPolicyPolicyVariables {
 		return v.PolicyVariables
 	}).(FirewallPolicyFirewallPolicyPolicyVariablesPtrOutput)
 }
 
-// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
 func (o FirewallPolicyFirewallPolicyOutput) Route53ResolvedIpValidation() FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) *FirewallPolicyFirewallPolicyRoute53ResolvedIpValidation {
 		return v.Route53ResolvedIpValidation
@@ -1396,47 +1392,45 @@ func (o FirewallPolicyFirewallPolicyOutput) StatefulDefaultActions() pulumi.Stri
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) []string { return v.StatefulDefaultActions }).(pulumi.StringArrayOutput)
 }
 
-// A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+// Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
 func (o FirewallPolicyFirewallPolicyOutput) StatefulEngineOptions() FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) *FirewallPolicyFirewallPolicyStatefulEngineOptions {
 		return v.StatefulEngineOptions
 	}).(FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput)
 }
 
-// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
 func (o FirewallPolicyFirewallPolicyOutput) StatefulRuleGroupReferences() FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) []FirewallPolicyFirewallPolicyStatefulRuleGroupReference {
 		return v.StatefulRuleGroupReferences
 	}).(FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput)
 }
 
-// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See Stateless Custom Action below for details.
+// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
 func (o FirewallPolicyFirewallPolicyOutput) StatelessCustomActions() FirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) []FirewallPolicyFirewallPolicyStatelessCustomAction {
 		return v.StatelessCustomActions
 	}).(FirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput)
 }
 
-// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 func (o FirewallPolicyFirewallPolicyOutput) StatelessDefaultActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) []string { return v.StatelessDefaultActions }).(pulumi.StringArrayOutput)
 }
 
-// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 func (o FirewallPolicyFirewallPolicyOutput) StatelessFragmentDefaultActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) []string { return v.StatelessFragmentDefaultActions }).(pulumi.StringArrayOutput)
 }
 
-// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
 func (o FirewallPolicyFirewallPolicyOutput) StatelessRuleGroupReferences() FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) []FirewallPolicyFirewallPolicyStatelessRuleGroupReference {
 		return v.StatelessRuleGroupReferences
 	}).(FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput)
 }
 
-// The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+// ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
 func (o FirewallPolicyFirewallPolicyOutput) TlsInspectionConfigurationArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicy) *string { return v.TlsInspectionConfigurationArn }).(pulumi.StringPtrOutput)
 }
@@ -1475,7 +1469,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) EnableTlsSessionHolding() pulumi.
 	}).(pulumi.BoolPtrOutput)
 }
 
-// . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+// Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
 func (o FirewallPolicyFirewallPolicyPtrOutput) PolicyVariables() FirewallPolicyFirewallPolicyPolicyVariablesPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) *FirewallPolicyFirewallPolicyPolicyVariables {
 		if v == nil {
@@ -1485,7 +1479,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) PolicyVariables() FirewallPolicyF
 	}).(FirewallPolicyFirewallPolicyPolicyVariablesPtrOutput)
 }
 
-// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
 func (o FirewallPolicyFirewallPolicyPtrOutput) Route53ResolvedIpValidation() FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) *FirewallPolicyFirewallPolicyRoute53ResolvedIpValidation {
 		if v == nil {
@@ -1505,7 +1499,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) StatefulDefaultActions() pulumi.S
 	}).(pulumi.StringArrayOutput)
 }
 
-// A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+// Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
 func (o FirewallPolicyFirewallPolicyPtrOutput) StatefulEngineOptions() FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) *FirewallPolicyFirewallPolicyStatefulEngineOptions {
 		if v == nil {
@@ -1515,7 +1509,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) StatefulEngineOptions() FirewallP
 	}).(FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput)
 }
 
-// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
 func (o FirewallPolicyFirewallPolicyPtrOutput) StatefulRuleGroupReferences() FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) []FirewallPolicyFirewallPolicyStatefulRuleGroupReference {
 		if v == nil {
@@ -1525,7 +1519,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) StatefulRuleGroupReferences() Fir
 	}).(FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput)
 }
 
-// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See Stateless Custom Action below for details.
+// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
 func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessCustomActions() FirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) []FirewallPolicyFirewallPolicyStatelessCustomAction {
 		if v == nil {
@@ -1535,8 +1529,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessCustomActions() Firewall
 	}).(FirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput)
 }
 
-// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessDefaultActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) []string {
 		if v == nil {
@@ -1546,8 +1539,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessDefaultActions() pulumi.
 	}).(pulumi.StringArrayOutput)
 }
 
-// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
 func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessFragmentDefaultActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) []string {
 		if v == nil {
@@ -1557,7 +1549,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessFragmentDefaultActions()
 	}).(pulumi.StringArrayOutput)
 }
 
-// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
 func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessRuleGroupReferences() FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) []FirewallPolicyFirewallPolicyStatelessRuleGroupReference {
 		if v == nil {
@@ -1567,7 +1559,7 @@ func (o FirewallPolicyFirewallPolicyPtrOutput) StatelessRuleGroupReferences() Fi
 	}).(FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput)
 }
 
-// The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+// ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
 func (o FirewallPolicyFirewallPolicyPtrOutput) TlsInspectionConfigurationArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicy) *string {
 		if v == nil {
@@ -1713,9 +1705,9 @@ func (o FirewallPolicyFirewallPolicyPolicyVariablesPtrOutput) RuleVariables() Fi
 }
 
 type FirewallPolicyFirewallPolicyPolicyVariablesRuleVariable struct {
-	// A configuration block that defines a set of IP addresses. See IP Set below for details.
+	// Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
 	IpSet FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet `pulumi:"ipSet"`
-	// An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+	// Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
 	Key string `pulumi:"key"`
 }
 
@@ -1731,9 +1723,9 @@ type FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableInput interface {
 }
 
 type FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs struct {
-	// A configuration block that defines a set of IP addresses. See IP Set below for details.
+	// Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
 	IpSet FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetInput `pulumi:"ipSet"`
-	// An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+	// Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
 	Key pulumi.StringInput `pulumi:"key"`
 }
 
@@ -1788,14 +1780,14 @@ func (o FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableOutput) ToFirewal
 	return o
 }
 
-// A configuration block that defines a set of IP addresses. See IP Set below for details.
+// Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
 func (o FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableOutput) IpSet() FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyPolicyVariablesRuleVariable) FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet {
 		return v.IpSet
 	}).(FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetOutput)
 }
 
-// An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+// Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
 func (o FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyPolicyVariablesRuleVariable) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -2108,11 +2100,11 @@ func (o FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationPtrOutput) Source
 }
 
 type FirewallPolicyFirewallPolicyStatefulEngineOptions struct {
-	// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+	// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
 	FlowTimeouts *FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeouts `pulumi:"flowTimeouts"`
-	// Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+	// How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 	RuleOrder *string `pulumi:"ruleOrder"`
-	// Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+	// How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
 	StreamExceptionPolicy *string `pulumi:"streamExceptionPolicy"`
 }
 
@@ -2128,11 +2120,11 @@ type FirewallPolicyFirewallPolicyStatefulEngineOptionsInput interface {
 }
 
 type FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs struct {
-	// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+	// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
 	FlowTimeouts FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsPtrInput `pulumi:"flowTimeouts"`
-	// Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+	// How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 	RuleOrder pulumi.StringPtrInput `pulumi:"ruleOrder"`
-	// Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+	// How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
 	StreamExceptionPolicy pulumi.StringPtrInput `pulumi:"streamExceptionPolicy"`
 }
 
@@ -2213,19 +2205,19 @@ func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsOutput) ToFirewallPolic
 	}).(FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput)
 }
 
-// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
 func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsOutput) FlowTimeouts() FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatefulEngineOptions) *FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeouts {
 		return v.FlowTimeouts
 	}).(FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsPtrOutput)
 }
 
-// Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+// How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsOutput) RuleOrder() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatefulEngineOptions) *string { return v.RuleOrder }).(pulumi.StringPtrOutput)
 }
 
-// Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+// How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
 func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsOutput) StreamExceptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatefulEngineOptions) *string { return v.StreamExceptionPolicy }).(pulumi.StringPtrOutput)
 }
@@ -2254,7 +2246,7 @@ func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput) Elem() Firew
 	}).(FirewallPolicyFirewallPolicyStatefulEngineOptionsOutput)
 }
 
-// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
 func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput) FlowTimeouts() FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicyStatefulEngineOptions) *FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeouts {
 		if v == nil {
@@ -2264,7 +2256,7 @@ func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput) FlowTimeouts
 	}).(FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeoutsPtrOutput)
 }
 
-// Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+// How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput) RuleOrder() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicyStatefulEngineOptions) *string {
 		if v == nil {
@@ -2274,7 +2266,7 @@ func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput) RuleOrder() 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+// How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
 func (o FirewallPolicyFirewallPolicyStatefulEngineOptionsPtrOutput) StreamExceptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicyStatefulEngineOptions) *string {
 		if v == nil {
@@ -2428,9 +2420,9 @@ type FirewallPolicyFirewallPolicyStatefulRuleGroupReference struct {
 	//
 	// For details, refer to [AWS active threat defense for AWS Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/aws-managed-rule-groups-atd.html) in the AWS Network Firewall Developer Guide.
 	DeepThreatInspection *string `pulumi:"deepThreatInspection"`
-	// Configuration block for override values
+	// Configuration block for override values. See `override` Block below for details.
 	Override *FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride `pulumi:"override"`
-	// An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+	// Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
 	Priority *int `pulumi:"priority"`
 	// ARN of the stateful rule group.
 	ResourceArn string `pulumi:"resourceArn"`
@@ -2452,9 +2444,9 @@ type FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs struct {
 	//
 	// For details, refer to [AWS active threat defense for AWS Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/aws-managed-rule-groups-atd.html) in the AWS Network Firewall Developer Guide.
 	DeepThreatInspection pulumi.StringPtrInput `pulumi:"deepThreatInspection"`
-	// Configuration block for override values
+	// Configuration block for override values. See `override` Block below for details.
 	Override FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverridePtrInput `pulumi:"override"`
-	// An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+	// Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
 	// ARN of the stateful rule group.
 	ResourceArn pulumi.StringInput `pulumi:"resourceArn"`
@@ -2518,14 +2510,14 @@ func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) DeepThreat
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatefulRuleGroupReference) *string { return v.DeepThreatInspection }).(pulumi.StringPtrOutput)
 }
 
-// Configuration block for override values
+// Configuration block for override values. See `override` Block below for details.
 func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) Override() FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverridePtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatefulRuleGroupReference) *FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride {
 		return v.Override
 	}).(FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverridePtrOutput)
 }
 
-// An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+// Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
 func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatefulRuleGroupReference) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
@@ -2556,7 +2548,7 @@ func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput) Index
 }
 
 type FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride struct {
-	// The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+	// Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
 	Action *string `pulumi:"action"`
 }
 
@@ -2572,7 +2564,7 @@ type FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideInput interfa
 }
 
 type FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs struct {
-	// The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+	// Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
 	Action pulumi.StringPtrInput `pulumi:"action"`
 }
 
@@ -2653,7 +2645,7 @@ func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideOutput) To
 	}).(FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverridePtrOutput)
 }
 
-// The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+// Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
 func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideOutput) Action() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
@@ -2682,7 +2674,7 @@ func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverridePtrOutput)
 	}).(FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideOutput)
 }
 
-// The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+// Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
 func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverridePtrOutput) Action() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride) *string {
 		if v == nil {
@@ -2693,9 +2685,9 @@ func (o FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverridePtrOutput)
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomAction struct {
-	// A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+	// Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
 	ActionDefinition FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition `pulumi:"actionDefinition"`
-	// A friendly name of the custom action.
+	// Friendly name of the custom action.
 	ActionName string `pulumi:"actionName"`
 }
 
@@ -2711,9 +2703,9 @@ type FirewallPolicyFirewallPolicyStatelessCustomActionInput interface {
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomActionArgs struct {
-	// A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+	// Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
 	ActionDefinition FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionInput `pulumi:"actionDefinition"`
-	// A friendly name of the custom action.
+	// Friendly name of the custom action.
 	ActionName pulumi.StringInput `pulumi:"actionName"`
 }
 
@@ -2768,14 +2760,14 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionOutput) ToFirewallPolic
 	return o
 }
 
-// A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+// Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
 func (o FirewallPolicyFirewallPolicyStatelessCustomActionOutput) ActionDefinition() FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatelessCustomAction) FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition {
 		return v.ActionDefinition
 	}).(FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionOutput)
 }
 
-// A friendly name of the custom action.
+// Friendly name of the custom action.
 func (o FirewallPolicyFirewallPolicyStatelessCustomActionOutput) ActionName() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatelessCustomAction) string { return v.ActionName }).(pulumi.StringOutput)
 }
@@ -2801,7 +2793,7 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput) Index(i pu
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition struct {
-	// A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+	// Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` Block below for details.
 	PublishMetricAction FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction `pulumi:"publishMetricAction"`
 }
 
@@ -2817,7 +2809,7 @@ type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionInput inte
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs struct {
-	// A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+	// Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` Block below for details.
 	PublishMetricAction FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionInput `pulumi:"publishMetricAction"`
 }
 
@@ -2847,7 +2839,7 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionOutput)
 	return o
 }
 
-// A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+// Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` Block below for details.
 func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionOutput) PublishMetricAction() FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition) FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction {
 		return v.PublishMetricAction
@@ -2855,7 +2847,7 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionOutput)
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction struct {
-	// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+	// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
 	Dimensions []FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension `pulumi:"dimensions"`
 }
 
@@ -2871,7 +2863,7 @@ type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMet
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs struct {
-	// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+	// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
 	Dimensions FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArrayInput `pulumi:"dimensions"`
 }
 
@@ -2901,7 +2893,7 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublish
 	return o
 }
 
-// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
 func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionOutput) Dimensions() FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArrayOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction) []FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension {
 		return v.Dimensions
@@ -2909,7 +2901,7 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublish
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension struct {
-	// The string value to use in the custom metric dimension.
+	// String value to use in the custom metric dimension.
 	Value string `pulumi:"value"`
 }
 
@@ -2925,7 +2917,7 @@ type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMet
 }
 
 type FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs struct {
-	// The string value to use in the custom metric dimension.
+	// String value to use in the custom metric dimension.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2980,7 +2972,7 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublish
 	return o
 }
 
-// The string value to use in the custom metric dimension.
+// String value to use in the custom metric dimension.
 func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension) string {
 		return v.Value
@@ -3008,7 +3000,7 @@ func (o FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublish
 }
 
 type FirewallPolicyFirewallPolicyStatelessRuleGroupReference struct {
-	// An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+	// Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
 	Priority int `pulumi:"priority"`
 	// ARN of the stateless rule group.
 	ResourceArn string `pulumi:"resourceArn"`
@@ -3026,7 +3018,7 @@ type FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceInput interface {
 }
 
 type FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs struct {
-	// An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+	// Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
 	Priority pulumi.IntInput `pulumi:"priority"`
 	// ARN of the stateless rule group.
 	ResourceArn pulumi.StringInput `pulumi:"resourceArn"`
@@ -3083,7 +3075,7 @@ func (o FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceOutput) ToFirewal
 	return o
 }
 
-// An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+// Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
 func (o FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v FirewallPolicyFirewallPolicyStatelessRuleGroupReference) int { return v.Priority }).(pulumi.IntOutput)
 }
@@ -3114,9 +3106,9 @@ func (o FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput) Inde
 }
 
 type FirewallSubnetMapping struct {
-	// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+	// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
 	IpAddressType *string `pulumi:"ipAddressType"`
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId string `pulumi:"subnetId"`
 }
 
@@ -3132,9 +3124,9 @@ type FirewallSubnetMappingInput interface {
 }
 
 type FirewallSubnetMappingArgs struct {
-	// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+	// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
 	IpAddressType pulumi.StringPtrInput `pulumi:"ipAddressType"`
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId pulumi.StringInput `pulumi:"subnetId"`
 }
 
@@ -3189,12 +3181,12 @@ func (o FirewallSubnetMappingOutput) ToFirewallSubnetMappingOutputWithContext(ct
 	return o
 }
 
-// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
 func (o FirewallSubnetMappingOutput) IpAddressType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallSubnetMapping) *string { return v.IpAddressType }).(pulumi.StringPtrOutput)
 }
 
-// The unique identifier for the subnet.
+// Unique identifier for the subnet.
 func (o FirewallSubnetMappingOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallSubnetMapping) string { return v.SubnetId }).(pulumi.StringOutput)
 }
@@ -3376,7 +3368,7 @@ func (o FirewallTransitGatewayAttachmentAccepterTimeoutsPtrOutput) Delete() pulu
 }
 
 type LoggingConfigurationLoggingConfiguration struct {
-	// Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+	// Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
 	LogDestinationConfigs []LoggingConfigurationLoggingConfigurationLogDestinationConfig `pulumi:"logDestinationConfigs"`
 }
 
@@ -3392,7 +3384,7 @@ type LoggingConfigurationLoggingConfigurationInput interface {
 }
 
 type LoggingConfigurationLoggingConfigurationArgs struct {
-	// Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+	// Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
 	LogDestinationConfigs LoggingConfigurationLoggingConfigurationLogDestinationConfigArrayInput `pulumi:"logDestinationConfigs"`
 }
 
@@ -3473,7 +3465,7 @@ func (o LoggingConfigurationLoggingConfigurationOutput) ToLoggingConfigurationLo
 	}).(LoggingConfigurationLoggingConfigurationPtrOutput)
 }
 
-// Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+// Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
 func (o LoggingConfigurationLoggingConfigurationOutput) LogDestinationConfigs() LoggingConfigurationLoggingConfigurationLogDestinationConfigArrayOutput {
 	return o.ApplyT(func(v LoggingConfigurationLoggingConfiguration) []LoggingConfigurationLoggingConfigurationLogDestinationConfig {
 		return v.LogDestinationConfigs
@@ -3504,7 +3496,7 @@ func (o LoggingConfigurationLoggingConfigurationPtrOutput) Elem() LoggingConfigu
 	}).(LoggingConfigurationLoggingConfigurationOutput)
 }
 
-// Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+// Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
 func (o LoggingConfigurationLoggingConfigurationPtrOutput) LogDestinationConfigs() LoggingConfigurationLoggingConfigurationLogDestinationConfigArrayOutput {
 	return o.ApplyT(func(v *LoggingConfigurationLoggingConfiguration) []LoggingConfigurationLoggingConfigurationLogDestinationConfig {
 		if v == nil {
@@ -3515,14 +3507,11 @@ func (o LoggingConfigurationLoggingConfigurationPtrOutput) LogDestinationConfigs
 }
 
 type LoggingConfigurationLoggingConfigurationLogDestinationConfig struct {
-	// A map describing the logging destination for the chosen `logDestinationType`.
-	// * For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (Do not add a leading / in the `prefix` as the configuration will have two // when applied).
-	// * For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group.
-	// * For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
+	// Map describing the logging destination for the chosen `logDestinationType`. For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (do not add a leading / in the `prefix` as the configuration will have two // when applied). For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group. For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
 	LogDestination map[string]string `pulumi:"logDestination"`
-	// The location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
+	// Location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
 	LogDestinationType string `pulumi:"logDestinationType"`
-	// The type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
+	// Type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
 	LogType string `pulumi:"logType"`
 }
 
@@ -3538,14 +3527,11 @@ type LoggingConfigurationLoggingConfigurationLogDestinationConfigInput interface
 }
 
 type LoggingConfigurationLoggingConfigurationLogDestinationConfigArgs struct {
-	// A map describing the logging destination for the chosen `logDestinationType`.
-	// * For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (Do not add a leading / in the `prefix` as the configuration will have two // when applied).
-	// * For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group.
-	// * For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
+	// Map describing the logging destination for the chosen `logDestinationType`. For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (do not add a leading / in the `prefix` as the configuration will have two // when applied). For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group. For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
 	LogDestination pulumi.StringMapInput `pulumi:"logDestination"`
-	// The location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
+	// Location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
 	LogDestinationType pulumi.StringInput `pulumi:"logDestinationType"`
-	// The type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
+	// Type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
 	LogType pulumi.StringInput `pulumi:"logType"`
 }
 
@@ -3600,24 +3586,21 @@ func (o LoggingConfigurationLoggingConfigurationLogDestinationConfigOutput) ToLo
 	return o
 }
 
-// A map describing the logging destination for the chosen `logDestinationType`.
-// * For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (Do not add a leading / in the `prefix` as the configuration will have two // when applied).
-// * For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group.
-// * For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
+// Map describing the logging destination for the chosen `logDestinationType`. For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (do not add a leading / in the `prefix` as the configuration will have two // when applied). For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group. For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
 func (o LoggingConfigurationLoggingConfigurationLogDestinationConfigOutput) LogDestination() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LoggingConfigurationLoggingConfigurationLogDestinationConfig) map[string]string {
 		return v.LogDestination
 	}).(pulumi.StringMapOutput)
 }
 
-// The location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
+// Location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
 func (o LoggingConfigurationLoggingConfigurationLogDestinationConfigOutput) LogDestinationType() pulumi.StringOutput {
 	return o.ApplyT(func(v LoggingConfigurationLoggingConfigurationLogDestinationConfig) string {
 		return v.LogDestinationType
 	}).(pulumi.StringOutput)
 }
 
-// The type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
+// Type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
 func (o LoggingConfigurationLoggingConfigurationLogDestinationConfigOutput) LogType() pulumi.StringOutput {
 	return o.ApplyT(func(v LoggingConfigurationLoggingConfigurationLogDestinationConfig) string { return v.LogType }).(pulumi.StringOutput)
 }
@@ -3643,9 +3626,9 @@ func (o LoggingConfigurationLoggingConfigurationLogDestinationConfigArrayOutput)
 }
 
 type RuleGroupEncryptionConfiguration struct {
-	// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+	// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 	KeyId *string `pulumi:"keyId"`
-	// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+	// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 	Type string `pulumi:"type"`
 }
 
@@ -3661,9 +3644,9 @@ type RuleGroupEncryptionConfigurationInput interface {
 }
 
 type RuleGroupEncryptionConfigurationArgs struct {
-	// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+	// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 	KeyId pulumi.StringPtrInput `pulumi:"keyId"`
-	// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+	// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -3744,12 +3727,12 @@ func (o RuleGroupEncryptionConfigurationOutput) ToRuleGroupEncryptionConfigurati
 	}).(RuleGroupEncryptionConfigurationPtrOutput)
 }
 
-// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 func (o RuleGroupEncryptionConfigurationOutput) KeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleGroupEncryptionConfiguration) *string { return v.KeyId }).(pulumi.StringPtrOutput)
 }
 
-// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 func (o RuleGroupEncryptionConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupEncryptionConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -3778,7 +3761,7 @@ func (o RuleGroupEncryptionConfigurationPtrOutput) Elem() RuleGroupEncryptionCon
 	}).(RuleGroupEncryptionConfigurationOutput)
 }
 
-// The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+// ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
 func (o RuleGroupEncryptionConfigurationPtrOutput) KeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleGroupEncryptionConfiguration) *string {
 		if v == nil {
@@ -3788,7 +3771,7 @@ func (o RuleGroupEncryptionConfigurationPtrOutput) KeyId() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+// Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
 func (o RuleGroupEncryptionConfigurationPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleGroupEncryptionConfiguration) *string {
 		if v == nil {
@@ -3799,13 +3782,13 @@ func (o RuleGroupEncryptionConfigurationPtrOutput) Type() pulumi.StringPtrOutput
 }
 
 type RuleGroupRuleGroup struct {
-	// A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+	// Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
 	ReferenceSets *RuleGroupRuleGroupReferenceSets `pulumi:"referenceSets"`
-	// A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+	// Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
 	RuleVariables *RuleGroupRuleGroupRuleVariables `pulumi:"ruleVariables"`
-	// A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+	// Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
 	RulesSource RuleGroupRuleGroupRulesSource `pulumi:"rulesSource"`
-	// A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+	// Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
 	StatefulRuleOptions *RuleGroupRuleGroupStatefulRuleOptions `pulumi:"statefulRuleOptions"`
 }
 
@@ -3821,13 +3804,13 @@ type RuleGroupRuleGroupInput interface {
 }
 
 type RuleGroupRuleGroupArgs struct {
-	// A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+	// Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
 	ReferenceSets RuleGroupRuleGroupReferenceSetsPtrInput `pulumi:"referenceSets"`
-	// A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+	// Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
 	RuleVariables RuleGroupRuleGroupRuleVariablesPtrInput `pulumi:"ruleVariables"`
-	// A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+	// Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
 	RulesSource RuleGroupRuleGroupRulesSourceInput `pulumi:"rulesSource"`
-	// A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+	// Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
 	StatefulRuleOptions RuleGroupRuleGroupStatefulRuleOptionsPtrInput `pulumi:"statefulRuleOptions"`
 }
 
@@ -3908,22 +3891,22 @@ func (o RuleGroupRuleGroupOutput) ToRuleGroupRuleGroupPtrOutputWithContext(ctx c
 	}).(RuleGroupRuleGroupPtrOutput)
 }
 
-// A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+// Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
 func (o RuleGroupRuleGroupOutput) ReferenceSets() RuleGroupRuleGroupReferenceSetsPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroup) *RuleGroupRuleGroupReferenceSets { return v.ReferenceSets }).(RuleGroupRuleGroupReferenceSetsPtrOutput)
 }
 
-// A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+// Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
 func (o RuleGroupRuleGroupOutput) RuleVariables() RuleGroupRuleGroupRuleVariablesPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroup) *RuleGroupRuleGroupRuleVariables { return v.RuleVariables }).(RuleGroupRuleGroupRuleVariablesPtrOutput)
 }
 
-// A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+// Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
 func (o RuleGroupRuleGroupOutput) RulesSource() RuleGroupRuleGroupRulesSourceOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroup) RuleGroupRuleGroupRulesSource { return v.RulesSource }).(RuleGroupRuleGroupRulesSourceOutput)
 }
 
-// A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+// Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
 func (o RuleGroupRuleGroupOutput) StatefulRuleOptions() RuleGroupRuleGroupStatefulRuleOptionsPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroup) *RuleGroupRuleGroupStatefulRuleOptions { return v.StatefulRuleOptions }).(RuleGroupRuleGroupStatefulRuleOptionsPtrOutput)
 }
@@ -3952,7 +3935,7 @@ func (o RuleGroupRuleGroupPtrOutput) Elem() RuleGroupRuleGroupOutput {
 	}).(RuleGroupRuleGroupOutput)
 }
 
-// A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+// Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
 func (o RuleGroupRuleGroupPtrOutput) ReferenceSets() RuleGroupRuleGroupReferenceSetsPtrOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroup) *RuleGroupRuleGroupReferenceSets {
 		if v == nil {
@@ -3962,7 +3945,7 @@ func (o RuleGroupRuleGroupPtrOutput) ReferenceSets() RuleGroupRuleGroupReference
 	}).(RuleGroupRuleGroupReferenceSetsPtrOutput)
 }
 
-// A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+// Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
 func (o RuleGroupRuleGroupPtrOutput) RuleVariables() RuleGroupRuleGroupRuleVariablesPtrOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroup) *RuleGroupRuleGroupRuleVariables {
 		if v == nil {
@@ -3972,7 +3955,7 @@ func (o RuleGroupRuleGroupPtrOutput) RuleVariables() RuleGroupRuleGroupRuleVaria
 	}).(RuleGroupRuleGroupRuleVariablesPtrOutput)
 }
 
-// A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+// Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
 func (o RuleGroupRuleGroupPtrOutput) RulesSource() RuleGroupRuleGroupRulesSourcePtrOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroup) *RuleGroupRuleGroupRulesSource {
 		if v == nil {
@@ -3982,7 +3965,7 @@ func (o RuleGroupRuleGroupPtrOutput) RulesSource() RuleGroupRuleGroupRulesSource
 	}).(RuleGroupRuleGroupRulesSourcePtrOutput)
 }
 
-// A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+// Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
 func (o RuleGroupRuleGroupPtrOutput) StatefulRuleOptions() RuleGroupRuleGroupStatefulRuleOptionsPtrOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroup) *RuleGroupRuleGroupStatefulRuleOptions {
 		if v == nil {
@@ -3993,6 +3976,7 @@ func (o RuleGroupRuleGroupPtrOutput) StatefulRuleOptions() RuleGroupRuleGroupSta
 }
 
 type RuleGroupRuleGroupReferenceSets struct {
+	// Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
 	IpSetReferences []RuleGroupRuleGroupReferenceSetsIpSetReference `pulumi:"ipSetReferences"`
 }
 
@@ -4008,6 +3992,7 @@ type RuleGroupRuleGroupReferenceSetsInput interface {
 }
 
 type RuleGroupRuleGroupReferenceSetsArgs struct {
+	// Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
 	IpSetReferences RuleGroupRuleGroupReferenceSetsIpSetReferenceArrayInput `pulumi:"ipSetReferences"`
 }
 
@@ -4088,6 +4073,7 @@ func (o RuleGroupRuleGroupReferenceSetsOutput) ToRuleGroupRuleGroupReferenceSets
 	}).(RuleGroupRuleGroupReferenceSetsPtrOutput)
 }
 
+// Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
 func (o RuleGroupRuleGroupReferenceSetsOutput) IpSetReferences() RuleGroupRuleGroupReferenceSetsIpSetReferenceArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupReferenceSets) []RuleGroupRuleGroupReferenceSetsIpSetReference {
 		return v.IpSetReferences
@@ -4118,6 +4104,7 @@ func (o RuleGroupRuleGroupReferenceSetsPtrOutput) Elem() RuleGroupRuleGroupRefer
 	}).(RuleGroupRuleGroupReferenceSetsOutput)
 }
 
+// Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
 func (o RuleGroupRuleGroupReferenceSetsPtrOutput) IpSetReferences() RuleGroupRuleGroupReferenceSetsIpSetReferenceArrayOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupReferenceSets) []RuleGroupRuleGroupReferenceSetsIpSetReference {
 		if v == nil {
@@ -4128,9 +4115,10 @@ func (o RuleGroupRuleGroupReferenceSetsPtrOutput) IpSetReferences() RuleGroupRul
 }
 
 type RuleGroupRuleGroupReferenceSetsIpSetReference struct {
-	// Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+	// Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
 	IpSetReferences []RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference `pulumi:"ipSetReferences"`
-	Key             string                                                        `pulumi:"key"`
+	// Unique alphanumeric string to identify the `ipSet`.
+	Key string `pulumi:"key"`
 }
 
 // RuleGroupRuleGroupReferenceSetsIpSetReferenceInput is an input type that accepts RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs and RuleGroupRuleGroupReferenceSetsIpSetReferenceOutput values.
@@ -4145,9 +4133,10 @@ type RuleGroupRuleGroupReferenceSetsIpSetReferenceInput interface {
 }
 
 type RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs struct {
-	// Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+	// Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
 	IpSetReferences RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArrayInput `pulumi:"ipSetReferences"`
-	Key             pulumi.StringInput                                                    `pulumi:"key"`
+	// Unique alphanumeric string to identify the `ipSet`.
+	Key pulumi.StringInput `pulumi:"key"`
 }
 
 func (RuleGroupRuleGroupReferenceSetsIpSetReferenceArgs) ElementType() reflect.Type {
@@ -4201,13 +4190,14 @@ func (o RuleGroupRuleGroupReferenceSetsIpSetReferenceOutput) ToRuleGroupRuleGrou
 	return o
 }
 
-// Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+// Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
 func (o RuleGroupRuleGroupReferenceSetsIpSetReferenceOutput) IpSetReferences() RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupReferenceSetsIpSetReference) []RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference {
 		return v.IpSetReferences
 	}).(RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArrayOutput)
 }
 
+// Unique alphanumeric string to identify the `ipSet`.
 func (o RuleGroupRuleGroupReferenceSetsIpSetReferenceOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupReferenceSetsIpSetReference) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -4330,9 +4320,9 @@ func (o RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceArrayOutput) 
 }
 
 type RuleGroupRuleGroupRuleVariables struct {
-	// Set of configuration blocks that define IP address information. See IP Sets below for details.
+	// Set of configuration blocks that define IP address information. See `ipSets` below for details.
 	IpSets []RuleGroupRuleGroupRuleVariablesIpSet `pulumi:"ipSets"`
-	// Set of configuration blocks that define port range information. See Port Sets below for details.
+	// Set of configuration blocks that define port range information. See `portSets` below for details.
 	PortSets []RuleGroupRuleGroupRuleVariablesPortSet `pulumi:"portSets"`
 }
 
@@ -4348,9 +4338,9 @@ type RuleGroupRuleGroupRuleVariablesInput interface {
 }
 
 type RuleGroupRuleGroupRuleVariablesArgs struct {
-	// Set of configuration blocks that define IP address information. See IP Sets below for details.
+	// Set of configuration blocks that define IP address information. See `ipSets` below for details.
 	IpSets RuleGroupRuleGroupRuleVariablesIpSetArrayInput `pulumi:"ipSets"`
-	// Set of configuration blocks that define port range information. See Port Sets below for details.
+	// Set of configuration blocks that define port range information. See `portSets` below for details.
 	PortSets RuleGroupRuleGroupRuleVariablesPortSetArrayInput `pulumi:"portSets"`
 }
 
@@ -4431,12 +4421,12 @@ func (o RuleGroupRuleGroupRuleVariablesOutput) ToRuleGroupRuleGroupRuleVariables
 	}).(RuleGroupRuleGroupRuleVariablesPtrOutput)
 }
 
-// Set of configuration blocks that define IP address information. See IP Sets below for details.
+// Set of configuration blocks that define IP address information. See `ipSets` below for details.
 func (o RuleGroupRuleGroupRuleVariablesOutput) IpSets() RuleGroupRuleGroupRuleVariablesIpSetArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRuleVariables) []RuleGroupRuleGroupRuleVariablesIpSet { return v.IpSets }).(RuleGroupRuleGroupRuleVariablesIpSetArrayOutput)
 }
 
-// Set of configuration blocks that define port range information. See Port Sets below for details.
+// Set of configuration blocks that define port range information. See `portSets` below for details.
 func (o RuleGroupRuleGroupRuleVariablesOutput) PortSets() RuleGroupRuleGroupRuleVariablesPortSetArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRuleVariables) []RuleGroupRuleGroupRuleVariablesPortSet { return v.PortSets }).(RuleGroupRuleGroupRuleVariablesPortSetArrayOutput)
 }
@@ -4465,7 +4455,7 @@ func (o RuleGroupRuleGroupRuleVariablesPtrOutput) Elem() RuleGroupRuleGroupRuleV
 	}).(RuleGroupRuleGroupRuleVariablesOutput)
 }
 
-// Set of configuration blocks that define IP address information. See IP Sets below for details.
+// Set of configuration blocks that define IP address information. See `ipSets` below for details.
 func (o RuleGroupRuleGroupRuleVariablesPtrOutput) IpSets() RuleGroupRuleGroupRuleVariablesIpSetArrayOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupRuleVariables) []RuleGroupRuleGroupRuleVariablesIpSet {
 		if v == nil {
@@ -4475,7 +4465,7 @@ func (o RuleGroupRuleGroupRuleVariablesPtrOutput) IpSets() RuleGroupRuleGroupRul
 	}).(RuleGroupRuleGroupRuleVariablesIpSetArrayOutput)
 }
 
-// Set of configuration blocks that define port range information. See Port Sets below for details.
+// Set of configuration blocks that define port range information. See `portSets` below for details.
 func (o RuleGroupRuleGroupRuleVariablesPtrOutput) PortSets() RuleGroupRuleGroupRuleVariablesPortSetArrayOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupRuleVariables) []RuleGroupRuleGroupRuleVariablesPortSet {
 		if v == nil {
@@ -4486,9 +4476,9 @@ func (o RuleGroupRuleGroupRuleVariablesPtrOutput) PortSets() RuleGroupRuleGroupR
 }
 
 type RuleGroupRuleGroupRuleVariablesIpSet struct {
-	// A configuration block that defines a set of IP addresses. See IP Set below for details.
+	// Configuration block that defines a set of IP addresses. See `ipSet` below for details.
 	IpSet RuleGroupRuleGroupRuleVariablesIpSetIpSet `pulumi:"ipSet"`
-	// A unique alphanumeric string to identify the `ipSet`.
+	// Unique alphanumeric string to identify the `ipSet`.
 	Key string `pulumi:"key"`
 }
 
@@ -4504,9 +4494,9 @@ type RuleGroupRuleGroupRuleVariablesIpSetInput interface {
 }
 
 type RuleGroupRuleGroupRuleVariablesIpSetArgs struct {
-	// A configuration block that defines a set of IP addresses. See IP Set below for details.
+	// Configuration block that defines a set of IP addresses. See `ipSet` below for details.
 	IpSet RuleGroupRuleGroupRuleVariablesIpSetIpSetInput `pulumi:"ipSet"`
-	// A unique alphanumeric string to identify the `ipSet`.
+	// Unique alphanumeric string to identify the `ipSet`.
 	Key pulumi.StringInput `pulumi:"key"`
 }
 
@@ -4561,12 +4551,12 @@ func (o RuleGroupRuleGroupRuleVariablesIpSetOutput) ToRuleGroupRuleGroupRuleVari
 	return o
 }
 
-// A configuration block that defines a set of IP addresses. See IP Set below for details.
+// Configuration block that defines a set of IP addresses. See `ipSet` below for details.
 func (o RuleGroupRuleGroupRuleVariablesIpSetOutput) IpSet() RuleGroupRuleGroupRuleVariablesIpSetIpSetOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRuleVariablesIpSet) RuleGroupRuleGroupRuleVariablesIpSetIpSet { return v.IpSet }).(RuleGroupRuleGroupRuleVariablesIpSetIpSetOutput)
 }
 
-// A unique alphanumeric string to identify the `ipSet`.
+// Unique alphanumeric string to identify the `ipSet`.
 func (o RuleGroupRuleGroupRuleVariablesIpSetOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRuleVariablesIpSet) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -4644,9 +4634,9 @@ func (o RuleGroupRuleGroupRuleVariablesIpSetIpSetOutput) Definitions() pulumi.St
 }
 
 type RuleGroupRuleGroupRuleVariablesPortSet struct {
-	// An unique alphanumeric string to identify the `portSet`.
+	// Unique alphanumeric string to identify the `portSet`.
 	Key string `pulumi:"key"`
-	// A configuration block that defines a set of port ranges. See Port Set below for details.
+	// Configuration block that defines a set of port ranges. See `portSet` below for details.
 	PortSet RuleGroupRuleGroupRuleVariablesPortSetPortSet `pulumi:"portSet"`
 }
 
@@ -4662,9 +4652,9 @@ type RuleGroupRuleGroupRuleVariablesPortSetInput interface {
 }
 
 type RuleGroupRuleGroupRuleVariablesPortSetArgs struct {
-	// An unique alphanumeric string to identify the `portSet`.
+	// Unique alphanumeric string to identify the `portSet`.
 	Key pulumi.StringInput `pulumi:"key"`
-	// A configuration block that defines a set of port ranges. See Port Set below for details.
+	// Configuration block that defines a set of port ranges. See `portSet` below for details.
 	PortSet RuleGroupRuleGroupRuleVariablesPortSetPortSetInput `pulumi:"portSet"`
 }
 
@@ -4719,12 +4709,12 @@ func (o RuleGroupRuleGroupRuleVariablesPortSetOutput) ToRuleGroupRuleGroupRuleVa
 	return o
 }
 
-// An unique alphanumeric string to identify the `portSet`.
+// Unique alphanumeric string to identify the `portSet`.
 func (o RuleGroupRuleGroupRuleVariablesPortSetOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRuleVariablesPortSet) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// A configuration block that defines a set of port ranges. See Port Set below for details.
+// Configuration block that defines a set of port ranges. See `portSet` below for details.
 func (o RuleGroupRuleGroupRuleVariablesPortSetOutput) PortSet() RuleGroupRuleGroupRuleVariablesPortSetPortSetOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRuleVariablesPortSet) RuleGroupRuleGroupRuleVariablesPortSetPortSet {
 		return v.PortSet
@@ -4804,13 +4794,13 @@ func (o RuleGroupRuleGroupRuleVariablesPortSetPortSetOutput) Definitions() pulum
 }
 
 type RuleGroupRuleGroupRulesSource struct {
-	// A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+	// Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
 	RulesSourceList *RuleGroupRuleGroupRulesSourceRulesSourceList `pulumi:"rulesSourceList"`
 	// Stateful inspection criteria, provided in Suricata compatible rules. These rules contain the inspection criteria and the action to take for traffic that matches the criteria, so this type of rule group doesn’t have a separate action setting.
 	RulesString *string `pulumi:"rulesString"`
-	// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+	// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
 	StatefulRules []RuleGroupRuleGroupRulesSourceStatefulRule `pulumi:"statefulRules"`
-	// A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+	// Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
 	StatelessRulesAndCustomActions *RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions `pulumi:"statelessRulesAndCustomActions"`
 }
 
@@ -4826,13 +4816,13 @@ type RuleGroupRuleGroupRulesSourceInput interface {
 }
 
 type RuleGroupRuleGroupRulesSourceArgs struct {
-	// A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+	// Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
 	RulesSourceList RuleGroupRuleGroupRulesSourceRulesSourceListPtrInput `pulumi:"rulesSourceList"`
 	// Stateful inspection criteria, provided in Suricata compatible rules. These rules contain the inspection criteria and the action to take for traffic that matches the criteria, so this type of rule group doesn’t have a separate action setting.
 	RulesString pulumi.StringPtrInput `pulumi:"rulesString"`
-	// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+	// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
 	StatefulRules RuleGroupRuleGroupRulesSourceStatefulRuleArrayInput `pulumi:"statefulRules"`
-	// A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+	// Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
 	StatelessRulesAndCustomActions RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrInput `pulumi:"statelessRulesAndCustomActions"`
 }
 
@@ -4913,7 +4903,7 @@ func (o RuleGroupRuleGroupRulesSourceOutput) ToRuleGroupRuleGroupRulesSourcePtrO
 	}).(RuleGroupRuleGroupRulesSourcePtrOutput)
 }
 
-// A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+// Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
 func (o RuleGroupRuleGroupRulesSourceOutput) RulesSourceList() RuleGroupRuleGroupRulesSourceRulesSourceListPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSource) *RuleGroupRuleGroupRulesSourceRulesSourceList {
 		return v.RulesSourceList
@@ -4925,14 +4915,14 @@ func (o RuleGroupRuleGroupRulesSourceOutput) RulesString() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSource) *string { return v.RulesString }).(pulumi.StringPtrOutput)
 }
 
-// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
 func (o RuleGroupRuleGroupRulesSourceOutput) StatefulRules() RuleGroupRuleGroupRulesSourceStatefulRuleArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSource) []RuleGroupRuleGroupRulesSourceStatefulRule {
 		return v.StatefulRules
 	}).(RuleGroupRuleGroupRulesSourceStatefulRuleArrayOutput)
 }
 
-// A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+// Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
 func (o RuleGroupRuleGroupRulesSourceOutput) StatelessRulesAndCustomActions() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSource) *RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions {
 		return v.StatelessRulesAndCustomActions
@@ -4963,7 +4953,7 @@ func (o RuleGroupRuleGroupRulesSourcePtrOutput) Elem() RuleGroupRuleGroupRulesSo
 	}).(RuleGroupRuleGroupRulesSourceOutput)
 }
 
-// A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+// Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
 func (o RuleGroupRuleGroupRulesSourcePtrOutput) RulesSourceList() RuleGroupRuleGroupRulesSourceRulesSourceListPtrOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupRulesSource) *RuleGroupRuleGroupRulesSourceRulesSourceList {
 		if v == nil {
@@ -4983,7 +4973,7 @@ func (o RuleGroupRuleGroupRulesSourcePtrOutput) RulesString() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+// Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
 func (o RuleGroupRuleGroupRulesSourcePtrOutput) StatefulRules() RuleGroupRuleGroupRulesSourceStatefulRuleArrayOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupRulesSource) []RuleGroupRuleGroupRulesSourceStatefulRule {
 		if v == nil {
@@ -4993,7 +4983,7 @@ func (o RuleGroupRuleGroupRulesSourcePtrOutput) StatefulRules() RuleGroupRuleGro
 	}).(RuleGroupRuleGroupRulesSourceStatefulRuleArrayOutput)
 }
 
-// A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+// Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
 func (o RuleGroupRuleGroupRulesSourcePtrOutput) StatelessRulesAndCustomActions() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupRulesSource) *RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions {
 		if v == nil {
@@ -5181,9 +5171,9 @@ func (o RuleGroupRuleGroupRulesSourceRulesSourceListPtrOutput) Targets() pulumi.
 type RuleGroupRuleGroupRulesSourceStatefulRule struct {
 	// Action to take with packets in a traffic flow when the flow matches the stateful rule criteria. For all actions, AWS Network Firewall performs the specified action and discontinues stateful inspection of the traffic flow. Valid values: `ALERT`, `DROP`, `PASS`, or `REJECT`.
 	Action string `pulumi:"action"`
-	// A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+	// Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
 	Header RuleGroupRuleGroupRulesSourceStatefulRuleHeader `pulumi:"header"`
-	// Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+	// Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
 	RuleOptions []RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption `pulumi:"ruleOptions"`
 }
 
@@ -5201,9 +5191,9 @@ type RuleGroupRuleGroupRulesSourceStatefulRuleInput interface {
 type RuleGroupRuleGroupRulesSourceStatefulRuleArgs struct {
 	// Action to take with packets in a traffic flow when the flow matches the stateful rule criteria. For all actions, AWS Network Firewall performs the specified action and discontinues stateful inspection of the traffic flow. Valid values: `ALERT`, `DROP`, `PASS`, or `REJECT`.
 	Action pulumi.StringInput `pulumi:"action"`
-	// A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+	// Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
 	Header RuleGroupRuleGroupRulesSourceStatefulRuleHeaderInput `pulumi:"header"`
-	// Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+	// Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
 	RuleOptions RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArrayInput `pulumi:"ruleOptions"`
 }
 
@@ -5263,14 +5253,14 @@ func (o RuleGroupRuleGroupRulesSourceStatefulRuleOutput) Action() pulumi.StringO
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRule) string { return v.Action }).(pulumi.StringOutput)
 }
 
-// A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+// Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleOutput) Header() RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRule) RuleGroupRuleGroupRulesSourceStatefulRuleHeader {
 		return v.Header
 	}).(RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput)
 }
 
-// Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+// Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleOutput) RuleOptions() RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRule) []RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption {
 		return v.RuleOptions
@@ -5298,17 +5288,17 @@ func (o RuleGroupRuleGroupRulesSourceStatefulRuleArrayOutput) Index(i pulumi.Int
 }
 
 type RuleGroupRuleGroupRulesSourceStatefulRuleHeader struct {
-	// The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+	// Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
 	Destination string `pulumi:"destination"`
-	// The destination port to inspect for. To match with any address, specify `ANY`.
+	// Destination port to inspect for. To match with any address, specify `ANY`.
 	DestinationPort string `pulumi:"destinationPort"`
-	// The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+	// Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
 	Direction string `pulumi:"direction"`
-	// The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+	// Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
 	Protocol string `pulumi:"protocol"`
-	// The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+	// Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
 	Source string `pulumi:"source"`
-	// The source port to inspect for. To match with any address, specify `ANY`.
+	// Source port to inspect for. To match with any address, specify `ANY`.
 	SourcePort string `pulumi:"sourcePort"`
 }
 
@@ -5324,17 +5314,17 @@ type RuleGroupRuleGroupRulesSourceStatefulRuleHeaderInput interface {
 }
 
 type RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs struct {
-	// The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+	// Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
 	Destination pulumi.StringInput `pulumi:"destination"`
-	// The destination port to inspect for. To match with any address, specify `ANY`.
+	// Destination port to inspect for. To match with any address, specify `ANY`.
 	DestinationPort pulumi.StringInput `pulumi:"destinationPort"`
-	// The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+	// Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
 	Direction pulumi.StringInput `pulumi:"direction"`
-	// The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+	// Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+	// Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
 	Source pulumi.StringInput `pulumi:"source"`
-	// The source port to inspect for. To match with any address, specify `ANY`.
+	// Source port to inspect for. To match with any address, specify `ANY`.
 	SourcePort pulumi.StringInput `pulumi:"sourcePort"`
 }
 
@@ -5364,39 +5354,38 @@ func (o RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput) ToRuleGroupRuleGr
 	return o
 }
 
-// The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+// Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput) Destination() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRuleHeader) string { return v.Destination }).(pulumi.StringOutput)
 }
 
-// The destination port to inspect for. To match with any address, specify `ANY`.
+// Destination port to inspect for. To match with any address, specify `ANY`.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput) DestinationPort() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRuleHeader) string { return v.DestinationPort }).(pulumi.StringOutput)
 }
 
-// The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+// Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRuleHeader) string { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+// Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRuleHeader) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+// Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRuleHeader) string { return v.Source }).(pulumi.StringOutput)
 }
 
-// The source port to inspect for. To match with any address, specify `ANY`.
+// Source port to inspect for. To match with any address, specify `ANY`.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleHeaderOutput) SourcePort() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRuleHeader) string { return v.SourcePort }).(pulumi.StringOutput)
 }
 
 type RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption struct {
-	// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-	// See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+	// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
 	Keyword string `pulumi:"keyword"`
 	// Set of strings for additional settings to use in stateful rule inspection.
 	Settings []string `pulumi:"settings"`
@@ -5414,8 +5403,7 @@ type RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionInput interface {
 }
 
 type RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs struct {
-	// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-	// See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+	// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
 	Keyword pulumi.StringInput `pulumi:"keyword"`
 	// Set of strings for additional settings to use in stateful rule inspection.
 	Settings pulumi.StringArrayInput `pulumi:"settings"`
@@ -5472,8 +5460,7 @@ func (o RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionOutput) ToRuleGroupRu
 	return o
 }
 
-// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-// See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
 func (o RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionOutput) Keyword() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption) string { return v.Keyword }).(pulumi.StringOutput)
 }
@@ -5504,9 +5491,9 @@ func (o RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArrayOutput) Index(i 
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions struct {
-	// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+	// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
 	CustomActions []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction `pulumi:"customActions"`
-	// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+	// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
 	StatelessRules []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule `pulumi:"statelessRules"`
 }
 
@@ -5522,9 +5509,9 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsInput interface 
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsArgs struct {
-	// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+	// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
 	CustomActions RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArrayInput `pulumi:"customActions"`
-	// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+	// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
 	StatelessRules RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArrayInput `pulumi:"statelessRules"`
 }
 
@@ -5605,14 +5592,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsOutput) ToRul
 	}).(RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput)
 }
 
-// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsOutput) CustomActions() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction {
 		return v.CustomActions
 	}).(RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArrayOutput)
 }
 
-// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsOutput) StatelessRules() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule {
 		return v.StatelessRules
@@ -5643,7 +5630,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput) El
 	}).(RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsOutput)
 }
 
-// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput) CustomActions() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArrayOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction {
 		if v == nil {
@@ -5653,7 +5640,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput) Cu
 	}).(RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArrayOutput)
 }
 
-// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput) StatelessRules() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArrayOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule {
 		if v == nil {
@@ -5664,9 +5651,9 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsPtrOutput) St
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction struct {
-	// A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+	// Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` below for details.
 	ActionDefinition RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinition `pulumi:"actionDefinition"`
-	// A friendly name of the custom action.
+	// Friendly name of the custom action.
 	ActionName string `pulumi:"actionName"`
 }
 
@@ -5682,9 +5669,9 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionInpu
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionArgs struct {
-	// A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+	// Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` below for details.
 	ActionDefinition RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionInput `pulumi:"actionDefinition"`
-	// A friendly name of the custom action.
+	// Friendly name of the custom action.
 	ActionName pulumi.StringInput `pulumi:"actionName"`
 }
 
@@ -5739,14 +5726,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionO
 	return o
 }
 
-// A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+// Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionOutput) ActionDefinition() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction) RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinition {
 		return v.ActionDefinition
 	}).(RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionOutput)
 }
 
-// A friendly name of the custom action.
+// Friendly name of the custom action.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionOutput) ActionName() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction) string {
 		return v.ActionName
@@ -5774,7 +5761,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionA
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinition struct {
-	// A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+	// Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` below for details.
 	PublishMetricAction RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricAction `pulumi:"publishMetricAction"`
 }
 
@@ -5790,7 +5777,7 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActi
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionArgs struct {
-	// A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+	// Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` below for details.
 	PublishMetricAction RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionInput `pulumi:"publishMetricAction"`
 }
 
@@ -5820,7 +5807,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionA
 	return o
 }
 
-// A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+// Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionOutput) PublishMetricAction() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinition) RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricAction {
 		return v.PublishMetricAction
@@ -5828,7 +5815,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionA
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricAction struct {
-	// Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+	// Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
 	Dimensions []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimension `pulumi:"dimensions"`
 }
 
@@ -5844,7 +5831,7 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActi
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs struct {
-	// Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+	// Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
 	Dimensions RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArrayInput `pulumi:"dimensions"`
 }
 
@@ -5874,7 +5861,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionA
 	return o
 }
 
-// Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+// Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionOutput) Dimensions() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricAction) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimension {
 		return v.Dimensions
@@ -5882,7 +5869,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionA
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimension struct {
-	// The value to use in the custom metric dimension.
+	// Value to use in the custom metric dimension.
 	Value string `pulumi:"value"`
 }
 
@@ -5898,7 +5885,7 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActi
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs struct {
-	// The value to use in the custom metric dimension.
+	// Value to use in the custom metric dimension.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -5953,7 +5940,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionA
 	return o
 }
 
-// The value to use in the custom metric dimension.
+// Value to use in the custom metric dimension.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimension) string {
 		return v.Value
@@ -5981,9 +5968,9 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionA
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule struct {
-	// A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+	// Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
 	Priority int `pulumi:"priority"`
-	// A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+	// Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `ruleDefinition` below for details.
 	RuleDefinition RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinition `pulumi:"ruleDefinition"`
 }
 
@@ -5999,9 +5986,9 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleInp
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleArgs struct {
-	// A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+	// Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+	// Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `ruleDefinition` below for details.
 	RuleDefinition RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionInput `pulumi:"ruleDefinition"`
 }
 
@@ -6056,14 +6043,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	return o
 }
 
-// A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+// Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule) int {
 		return v.Priority
 	}).(pulumi.IntOutput)
 }
 
-// A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+// Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `ruleDefinition` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleOutput) RuleDefinition() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule) RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinition {
 		return v.RuleDefinition
@@ -6093,7 +6080,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinition struct {
 	// Set of actions to take on a packet that matches one of the stateless rule definition's `matchAttributes`. For every rule you must specify 1 standard action, and you can add custom actions. Standard actions include: `aws:pass`, `aws:drop`, `aws:forward_to_sfe`.
 	Actions []string `pulumi:"actions"`
-	// A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+	// Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `matchAttributes` below for details.
 	MatchAttributes RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes `pulumi:"matchAttributes"`
 }
 
@@ -6111,7 +6098,7 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRul
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionArgs struct {
 	// Set of actions to take on a packet that matches one of the stateless rule definition's `matchAttributes`. For every rule you must specify 1 standard action, and you can add custom actions. Standard actions include: `aws:pass`, `aws:drop`, `aws:forward_to_sfe`.
 	Actions pulumi.StringArrayInput `pulumi:"actions"`
-	// A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+	// Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `matchAttributes` below for details.
 	MatchAttributes RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesInput `pulumi:"matchAttributes"`
 }
 
@@ -6148,7 +6135,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	}).(pulumi.StringArrayOutput)
 }
 
-// A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+// Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `matchAttributes` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionOutput) MatchAttributes() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinition) RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes {
 		return v.MatchAttributes
@@ -6156,15 +6143,15 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes struct {
-	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPort` below for details.
 	DestinationPorts []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort `pulumi:"destinationPorts"`
-	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
 	Destinations []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestination `pulumi:"destinations"`
 	// Set of protocols to inspect for, specified using the protocol's assigned IP number (IANA). If not specified, this matches with any protocol.
 	Protocols []int `pulumi:"protocols"`
-	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePort` below for details.
 	SourcePorts []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePort `pulumi:"sourcePorts"`
-	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
 	Sources []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSource `pulumi:"sources"`
 	// Set of configuration blocks containing the TCP flags and masks to inspect for. If not specified, this matches with any settings.
 	TcpFlags []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlag `pulumi:"tcpFlags"`
@@ -6182,15 +6169,15 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRul
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesArgs struct {
-	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPort` below for details.
 	DestinationPorts RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArrayInput `pulumi:"destinationPorts"`
-	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
 	Destinations RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArrayInput `pulumi:"destinations"`
 	// Set of protocols to inspect for, specified using the protocol's assigned IP number (IANA). If not specified, this matches with any protocol.
 	Protocols pulumi.IntArrayInput `pulumi:"protocols"`
-	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePort` below for details.
 	SourcePorts RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArrayInput `pulumi:"sourcePorts"`
-	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
 	Sources RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArrayInput `pulumi:"sources"`
 	// Set of configuration blocks containing the TCP flags and masks to inspect for. If not specified, this matches with any settings.
 	TcpFlags RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagArrayInput `pulumi:"tcpFlags"`
@@ -6222,14 +6209,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	return o
 }
 
-// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPort` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesOutput) DestinationPorts() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort {
 		return v.DestinationPorts
 	}).(RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArrayOutput)
 }
 
-// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesOutput) Destinations() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestination {
 		return v.Destinations
@@ -6243,14 +6230,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	}).(pulumi.IntArrayOutput)
 }
 
-// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePort` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesOutput) SourcePorts() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePort {
 		return v.SourcePorts
 	}).(RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArrayOutput)
 }
 
-// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesOutput) Sources() RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes) []RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSource {
 		return v.Sources
@@ -6265,7 +6252,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestination struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
 	AddressDefinition string `pulumi:"addressDefinition"`
 }
 
@@ -6281,7 +6268,7 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRul
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgs struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
 	AddressDefinition pulumi.StringInput `pulumi:"addressDefinition"`
 }
 
@@ -6336,7 +6323,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	return o
 }
 
-// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationOutput) AddressDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestination) string {
 		return v.AddressDefinition
@@ -6364,9 +6351,9 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort int `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort *int `pulumi:"toPort"`
 }
 
@@ -6382,9 +6369,9 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRul
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgs struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
 }
 
@@ -6439,14 +6426,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	return o
 }
 
-// The lower limit of the port range. This must be less than or equal to the `toPort`.
+// Lower limit of the port range. This must be less than or equal to the `toPort`.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort) int {
 		return v.FromPort
 	}).(pulumi.IntOutput)
 }
 
-// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortOutput) ToPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort) *int {
 		return v.ToPort
@@ -6474,7 +6461,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSource struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
 	AddressDefinition string `pulumi:"addressDefinition"`
 }
 
@@ -6490,7 +6477,7 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRul
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
 	AddressDefinition pulumi.StringInput `pulumi:"addressDefinition"`
 }
 
@@ -6545,7 +6532,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	return o
 }
 
-// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceOutput) AddressDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSource) string {
 		return v.AddressDefinition
@@ -6573,9 +6560,9 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePort struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort int `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort *int `pulumi:"toPort"`
 }
 
@@ -6591,9 +6578,9 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRul
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
 }
 
@@ -6648,14 +6635,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	return o
 }
 
-// The lower limit of the port range. This must be less than or equal to the `toPort`.
+// Lower limit of the port range. This must be less than or equal to the `toPort`.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePort) int {
 		return v.FromPort
 	}).(pulumi.IntOutput)
 }
 
-// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortOutput) ToPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePort) *int {
 		return v.ToPort
@@ -6683,11 +6670,9 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlag struct {
-	// Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`.
-	// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+	// Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
 	Flags []string `pulumi:"flags"`
-	// Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-	// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+	// Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
 	Masks []string `pulumi:"masks"`
 }
 
@@ -6703,11 +6688,9 @@ type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRul
 }
 
 type RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagArgs struct {
-	// Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`.
-	// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+	// Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
 	Flags pulumi.StringArrayInput `pulumi:"flags"`
-	// Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-	// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+	// Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
 	Masks pulumi.StringArrayInput `pulumi:"masks"`
 }
 
@@ -6762,16 +6745,14 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 	return o
 }
 
-// Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`.
-// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+// Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagOutput) Flags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlag) []string {
 		return v.Flags
 	}).(pulumi.StringArrayOutput)
 }
 
-// Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+// Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
 func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlagOutput) Masks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlag) []string {
 		return v.Masks
@@ -6799,7 +6780,7 @@ func (o RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule
 }
 
 type RuleGroupRuleGroupStatefulRuleOptions struct {
-	// Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+	// How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 	RuleOrder string `pulumi:"ruleOrder"`
 }
 
@@ -6815,7 +6796,7 @@ type RuleGroupRuleGroupStatefulRuleOptionsInput interface {
 }
 
 type RuleGroupRuleGroupStatefulRuleOptionsArgs struct {
-	// Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+	// How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 	RuleOrder pulumi.StringInput `pulumi:"ruleOrder"`
 }
 
@@ -6896,7 +6877,7 @@ func (o RuleGroupRuleGroupStatefulRuleOptionsOutput) ToRuleGroupRuleGroupStatefu
 	}).(RuleGroupRuleGroupStatefulRuleOptionsPtrOutput)
 }
 
-// Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+// How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 func (o RuleGroupRuleGroupStatefulRuleOptionsOutput) RuleOrder() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleGroupStatefulRuleOptions) string { return v.RuleOrder }).(pulumi.StringOutput)
 }
@@ -6925,7 +6906,7 @@ func (o RuleGroupRuleGroupStatefulRuleOptionsPtrOutput) Elem() RuleGroupRuleGrou
 	}).(RuleGroupRuleGroupStatefulRuleOptionsOutput)
 }
 
-// Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+// How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
 func (o RuleGroupRuleGroupStatefulRuleOptionsPtrOutput) RuleOrder() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleGroupRuleGroupStatefulRuleOptions) *string {
 		if v == nil {
@@ -7806,7 +7787,9 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatus struct {
+	// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 	RevokedStatusAction *string `pulumi:"revokedStatusAction"`
+	// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 	UnknownStatusAction *string `pulumi:"unknownStatusAction"`
 }
 
@@ -7822,7 +7805,9 @@ type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfig
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusArgs struct {
+	// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 	RevokedStatusAction pulumi.StringPtrInput `pulumi:"revokedStatusAction"`
+	// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 	UnknownStatusAction pulumi.StringPtrInput `pulumi:"unknownStatusAction"`
 }
 
@@ -7903,12 +7888,14 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	}).(TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusPtrOutput)
 }
 
+// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusOutput) RevokedStatusAction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatus) *string {
 		return v.RevokedStatusAction
 	}).(pulumi.StringPtrOutput)
 }
 
+// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusOutput) UnknownStatusAction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatus) *string {
 		return v.UnknownStatusAction
@@ -7939,6 +7926,7 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	}).(TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusOutput)
 }
 
+// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusPtrOutput) RevokedStatusAction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatus) *string {
 		if v == nil {
@@ -7948,6 +7936,7 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	}).(pulumi.StringPtrOutput)
 }
 
+// How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatusPtrOutput) UnknownStatusAction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatus) *string {
 		if v == nil {
@@ -7958,15 +7947,15 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope struct {
-	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
 	DestinationPorts []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort `pulumi:"destinationPorts"`
-	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
 	Destinations []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination `pulumi:"destinations"`
 	// Set of protocols to inspect for, specified using the protocol's assigned IP number (IANA). Network Firewall currently supports TCP only. Valid values: `6`
 	Protocols []int `pulumi:"protocols"`
-	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
 	SourcePorts []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort `pulumi:"sourcePorts"`
-	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
 	Sources []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource `pulumi:"sources"`
 }
 
@@ -7982,15 +7971,15 @@ type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfig
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeArgs struct {
-	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+	// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
 	DestinationPorts TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArrayInput `pulumi:"destinationPorts"`
-	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+	// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
 	Destinations TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArrayInput `pulumi:"destinations"`
 	// Set of protocols to inspect for, specified using the protocol's assigned IP number (IANA). Network Firewall currently supports TCP only. Valid values: `6`
 	Protocols pulumi.IntArrayInput `pulumi:"protocols"`
-	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+	// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
 	SourcePorts TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArrayInput `pulumi:"sourcePorts"`
-	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+	// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
 	Sources TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArrayInput `pulumi:"sources"`
 }
 
@@ -8045,14 +8034,14 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	return o
 }
 
-// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeOutput) DestinationPorts() TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArrayOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope) []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort {
 		return v.DestinationPorts
 	}).(TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArrayOutput)
 }
 
-// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeOutput) Destinations() TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArrayOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope) []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination {
 		return v.Destinations
@@ -8066,14 +8055,14 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	}).(pulumi.IntArrayOutput)
 }
 
-// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeOutput) SourcePorts() TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArrayOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope) []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort {
 		return v.SourcePorts
 	}).(TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArrayOutput)
 }
 
-// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeOutput) Sources() TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArrayOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope) []TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource {
 		return v.Sources
@@ -8101,7 +8090,7 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
 	AddressDefinition string `pulumi:"addressDefinition"`
 }
 
@@ -8117,7 +8106,7 @@ type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfig
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationArgs struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
 	AddressDefinition pulumi.StringInput `pulumi:"addressDefinition"`
 }
 
@@ -8172,7 +8161,7 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	return o
 }
 
-// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationOutput) AddressDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination) string {
 		return v.AddressDefinition
@@ -8200,9 +8189,9 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort int `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort int `pulumi:"toPort"`
 }
 
@@ -8218,9 +8207,9 @@ type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfig
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortArgs struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort pulumi.IntInput `pulumi:"toPort"`
 }
 
@@ -8275,14 +8264,14 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	return o
 }
 
-// The lower limit of the port range. This must be less than or equal to the `toPort`.
+// Lower limit of the port range. This must be less than or equal to the `toPort`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort) int {
 		return v.FromPort
 	}).(pulumi.IntOutput)
 }
 
-// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPortOutput) ToPort() pulumi.IntOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort) int {
 		return v.ToPort
@@ -8310,7 +8299,7 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
 	AddressDefinition string `pulumi:"addressDefinition"`
 }
 
@@ -8326,7 +8315,7 @@ type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfig
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceArgs struct {
-	// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+	// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
 	AddressDefinition pulumi.StringInput `pulumi:"addressDefinition"`
 }
 
@@ -8381,7 +8370,7 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	return o
 }
 
-// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourceOutput) AddressDefinition() pulumi.StringOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource) string {
 		return v.AddressDefinition
@@ -8409,9 +8398,9 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort int `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort int `pulumi:"toPort"`
 }
 
@@ -8427,9 +8416,9 @@ type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfig
 }
 
 type TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortArgs struct {
-	// The lower limit of the port range. This must be less than or equal to the `toPort`.
+	// Lower limit of the port range. This must be less than or equal to the `toPort`.
 	FromPort pulumi.IntInput `pulumi:"fromPort"`
-	// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+	// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 	ToPort pulumi.IntInput `pulumi:"toPort"`
 }
 
@@ -8484,14 +8473,14 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 	return o
 }
 
-// The lower limit of the port range. This must be less than or equal to the `toPort`.
+// Lower limit of the port range. This must be less than or equal to the `toPort`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortOutput) FromPort() pulumi.IntOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort) int {
 		return v.FromPort
 	}).(pulumi.IntOutput)
 }
 
-// The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+// Upper limit of the port range. This must be greater than or equal to the `fromPort`.
 func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePortOutput) ToPort() pulumi.IntOutput {
 	return o.ApplyT(func(v TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort) int {
 		return v.ToPort
@@ -8618,9 +8607,9 @@ func (o TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateCon
 }
 
 type VpcEndpointAssociationSubnetMapping struct {
-	// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+	// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
 	IpAddressType *string `pulumi:"ipAddressType"`
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId string `pulumi:"subnetId"`
 }
 
@@ -8636,9 +8625,9 @@ type VpcEndpointAssociationSubnetMappingInput interface {
 }
 
 type VpcEndpointAssociationSubnetMappingArgs struct {
-	// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+	// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
 	IpAddressType pulumi.StringPtrInput `pulumi:"ipAddressType"`
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId pulumi.StringInput `pulumi:"subnetId"`
 }
 
@@ -8719,12 +8708,12 @@ func (o VpcEndpointAssociationSubnetMappingOutput) ToVpcEndpointAssociationSubne
 	}).(VpcEndpointAssociationSubnetMappingPtrOutput)
 }
 
-// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
 func (o VpcEndpointAssociationSubnetMappingOutput) IpAddressType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VpcEndpointAssociationSubnetMapping) *string { return v.IpAddressType }).(pulumi.StringPtrOutput)
 }
 
-// The unique identifier for the subnet.
+// Unique identifier for the subnet.
 func (o VpcEndpointAssociationSubnetMappingOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v VpcEndpointAssociationSubnetMapping) string { return v.SubnetId }).(pulumi.StringOutput)
 }
@@ -8753,7 +8742,7 @@ func (o VpcEndpointAssociationSubnetMappingPtrOutput) Elem() VpcEndpointAssociat
 	}).(VpcEndpointAssociationSubnetMappingOutput)
 }
 
-// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
 func (o VpcEndpointAssociationSubnetMappingPtrOutput) IpAddressType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociationSubnetMapping) *string {
 		if v == nil {
@@ -8763,7 +8752,7 @@ func (o VpcEndpointAssociationSubnetMappingPtrOutput) IpAddressType() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
-// The unique identifier for the subnet.
+// Unique identifier for the subnet.
 func (o VpcEndpointAssociationSubnetMappingPtrOutput) SubnetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcEndpointAssociationSubnetMapping) *string {
 		if v == nil {
@@ -9031,7 +9020,7 @@ func (o VpcEndpointAssociationVpcEndpointAssociationStatusArrayOutput) Index(i p
 type VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncState struct {
 	// Nested list describing the attachment status of the firewall's VPC Endpoint Association with a single VPC subnet.
 	Attachments []VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment `pulumi:"attachments"`
-	// The Availability Zone where the subnet is configured.
+	// Availability Zone where the subnet is configured.
 	AvailabilityZone string `pulumi:"availabilityZone"`
 }
 
@@ -9049,7 +9038,7 @@ type VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateInput
 type VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateArgs struct {
 	// Nested list describing the attachment status of the firewall's VPC Endpoint Association with a single VPC subnet.
 	Attachments VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentArrayInput `pulumi:"attachments"`
-	// The Availability Zone where the subnet is configured.
+	// Availability Zone where the subnet is configured.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
 }
 
@@ -9111,7 +9100,7 @@ func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateOu
 	}).(VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentArrayOutput)
 }
 
-// The Availability Zone where the subnet is configured.
+// Availability Zone where the subnet is configured.
 func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncState) string {
 		return v.AvailabilityZone
@@ -9139,11 +9128,13 @@ func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAr
 }
 
 type VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment struct {
-	// The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
-	EndpointId    string `pulumi:"endpointId"`
-	Status        string `pulumi:"status"`
+	// Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+	EndpointId string `pulumi:"endpointId"`
+	// Current status of the VPC endpoint association attachment.
+	Status string `pulumi:"status"`
+	// Message providing additional information about the current status of the attachment.
 	StatusMessage string `pulumi:"statusMessage"`
-	// The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+	// Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
 	SubnetId string `pulumi:"subnetId"`
 }
 
@@ -9159,11 +9150,13 @@ type VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttac
 }
 
 type VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentArgs struct {
-	// The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
-	EndpointId    pulumi.StringInput `pulumi:"endpointId"`
-	Status        pulumi.StringInput `pulumi:"status"`
+	// Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+	EndpointId pulumi.StringInput `pulumi:"endpointId"`
+	// Current status of the VPC endpoint association attachment.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Message providing additional information about the current status of the attachment.
 	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
-	// The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+	// Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
 	SubnetId pulumi.StringInput `pulumi:"subnetId"`
 }
 
@@ -9218,26 +9211,28 @@ func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAt
 	return o
 }
 
-// The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+// Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
 func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment) string {
 		return v.EndpointId
 	}).(pulumi.StringOutput)
 }
 
+// Current status of the VPC endpoint association attachment.
 func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment) string {
 		return v.Status
 	}).(pulumi.StringOutput)
 }
 
+// Message providing additional information about the current status of the attachment.
 func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment) string {
 		return v.StatusMessage
 	}).(pulumi.StringOutput)
 }
 
-// The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+// Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
 func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment) string {
 		return v.SubnetId
@@ -9265,7 +9260,7 @@ func (o VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAt
 }
 
 type GetFirewallAvailabilityZoneMapping struct {
-	// The ID of the Availability Zone where the firewall endpoint is located.
+	// ID of the Availability Zone where the firewall endpoint is located.
 	AvailabilityZoneId string `pulumi:"availabilityZoneId"`
 }
 
@@ -9281,7 +9276,7 @@ type GetFirewallAvailabilityZoneMappingInput interface {
 }
 
 type GetFirewallAvailabilityZoneMappingArgs struct {
-	// The ID of the Availability Zone where the firewall endpoint is located.
+	// ID of the Availability Zone where the firewall endpoint is located.
 	AvailabilityZoneId pulumi.StringInput `pulumi:"availabilityZoneId"`
 }
 
@@ -9336,7 +9331,7 @@ func (o GetFirewallAvailabilityZoneMappingOutput) ToGetFirewallAvailabilityZoneM
 	return o
 }
 
-// The ID of the Availability Zone where the firewall endpoint is located.
+// ID of the Availability Zone where the firewall endpoint is located.
 func (o GetFirewallAvailabilityZoneMappingOutput) AvailabilityZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallAvailabilityZoneMapping) string { return v.AvailabilityZoneId }).(pulumi.StringOutput)
 }
@@ -9362,9 +9357,9 @@ func (o GetFirewallAvailabilityZoneMappingArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetFirewallEncryptionConfiguration struct {
-	// The ID of the KMS customer managed key.
+	// ID of the KMS customer managed key.
 	KeyId string `pulumi:"keyId"`
-	// The type of the KMS key use by the firewall.
+	// Type of the KMS key used by the firewall.
 	Type string `pulumi:"type"`
 }
 
@@ -9380,9 +9375,9 @@ type GetFirewallEncryptionConfigurationInput interface {
 }
 
 type GetFirewallEncryptionConfigurationArgs struct {
-	// The ID of the KMS customer managed key.
+	// ID of the KMS customer managed key.
 	KeyId pulumi.StringInput `pulumi:"keyId"`
-	// The type of the KMS key use by the firewall.
+	// Type of the KMS key used by the firewall.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -9437,12 +9432,12 @@ func (o GetFirewallEncryptionConfigurationOutput) ToGetFirewallEncryptionConfigu
 	return o
 }
 
-// The ID of the KMS customer managed key.
+// ID of the KMS customer managed key.
 func (o GetFirewallEncryptionConfigurationOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallEncryptionConfiguration) string { return v.KeyId }).(pulumi.StringOutput)
 }
 
-// The type of the KMS key use by the firewall.
+// Type of the KMS key used by the firewall.
 func (o GetFirewallEncryptionConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallEncryptionConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -9472,7 +9467,7 @@ type GetFirewallFirewallStatus struct {
 	CapacityUsageSummaries []GetFirewallFirewallStatusCapacityUsageSummary `pulumi:"capacityUsageSummaries"`
 	// Summary of sync states for all availability zones in which the firewall is configured.
 	ConfigurationSyncStateSummary string `pulumi:"configurationSyncStateSummary"`
-	// The current status of the firewall endpoint instantiation in the subnet.
+	// Current status of the firewall endpoint instantiation in the subnet.
 	Status string `pulumi:"status"`
 	// Set of subnets configured for use by the firewall.
 	SyncStates []GetFirewallFirewallStatusSyncState `pulumi:"syncStates"`
@@ -9496,7 +9491,7 @@ type GetFirewallFirewallStatusArgs struct {
 	CapacityUsageSummaries GetFirewallFirewallStatusCapacityUsageSummaryArrayInput `pulumi:"capacityUsageSummaries"`
 	// Summary of sync states for all availability zones in which the firewall is configured.
 	ConfigurationSyncStateSummary pulumi.StringInput `pulumi:"configurationSyncStateSummary"`
-	// The current status of the firewall endpoint instantiation in the subnet.
+	// Current status of the firewall endpoint instantiation in the subnet.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Set of subnets configured for use by the firewall.
 	SyncStates GetFirewallFirewallStatusSyncStateArrayInput `pulumi:"syncStates"`
@@ -9567,7 +9562,7 @@ func (o GetFirewallFirewallStatusOutput) ConfigurationSyncStateSummary() pulumi.
 	return o.ApplyT(func(v GetFirewallFirewallStatus) string { return v.ConfigurationSyncStateSummary }).(pulumi.StringOutput)
 }
 
-// The current status of the firewall endpoint instantiation in the subnet.
+// Current status of the firewall endpoint instantiation in the subnet.
 func (o GetFirewallFirewallStatusOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatus) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -9706,7 +9701,7 @@ func (o GetFirewallFirewallStatusCapacityUsageSummaryArrayOutput) Index(i pulumi
 type GetFirewallFirewallStatusCapacityUsageSummaryCidr struct {
 	// Available number of CIDR blocks available for use by the IP set references in a firewall.
 	AvailableCidrCount int `pulumi:"availableCidrCount"`
-	// The list of IP set references used by a firewall.
+	// List of IP set references used by a firewall.
 	IpSetReferences []GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference `pulumi:"ipSetReferences"`
 	// Number of CIDR blocks used by the IP set references in a firewall.
 	UtilizedCidrCount int `pulumi:"utilizedCidrCount"`
@@ -9726,7 +9721,7 @@ type GetFirewallFirewallStatusCapacityUsageSummaryCidrInput interface {
 type GetFirewallFirewallStatusCapacityUsageSummaryCidrArgs struct {
 	// Available number of CIDR blocks available for use by the IP set references in a firewall.
 	AvailableCidrCount pulumi.IntInput `pulumi:"availableCidrCount"`
-	// The list of IP set references used by a firewall.
+	// List of IP set references used by a firewall.
 	IpSetReferences GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReferenceArrayInput `pulumi:"ipSetReferences"`
 	// Number of CIDR blocks used by the IP set references in a firewall.
 	UtilizedCidrCount pulumi.IntInput `pulumi:"utilizedCidrCount"`
@@ -9788,7 +9783,7 @@ func (o GetFirewallFirewallStatusCapacityUsageSummaryCidrOutput) AvailableCidrCo
 	return o.ApplyT(func(v GetFirewallFirewallStatusCapacityUsageSummaryCidr) int { return v.AvailableCidrCount }).(pulumi.IntOutput)
 }
 
-// The list of IP set references used by a firewall.
+// List of IP set references used by a firewall.
 func (o GetFirewallFirewallStatusCapacityUsageSummaryCidrOutput) IpSetReferences() GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReferenceArrayOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusCapacityUsageSummaryCidr) []GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference {
 		return v.IpSetReferences
@@ -9922,7 +9917,7 @@ func (o GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReferenceArrayOutp
 type GetFirewallFirewallStatusSyncState struct {
 	// Nested list describing the attachment status of the firewall's association with a single VPC subnet.
 	Attachments []GetFirewallFirewallStatusSyncStateAttachment `pulumi:"attachments"`
-	// The Availability Zone where the subnet is configured.
+	// Availability Zone where the subnet is configured.
 	AvailabilityZone string `pulumi:"availabilityZone"`
 }
 
@@ -9940,7 +9935,7 @@ type GetFirewallFirewallStatusSyncStateInput interface {
 type GetFirewallFirewallStatusSyncStateArgs struct {
 	// Nested list describing the attachment status of the firewall's association with a single VPC subnet.
 	Attachments GetFirewallFirewallStatusSyncStateAttachmentArrayInput `pulumi:"attachments"`
-	// The Availability Zone where the subnet is configured.
+	// Availability Zone where the subnet is configured.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
 }
 
@@ -10002,7 +9997,7 @@ func (o GetFirewallFirewallStatusSyncStateOutput) Attachments() GetFirewallFirew
 	}).(GetFirewallFirewallStatusSyncStateAttachmentArrayOutput)
 }
 
-// The Availability Zone where the subnet is configured.
+// Availability Zone where the subnet is configured.
 func (o GetFirewallFirewallStatusSyncStateOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusSyncState) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
@@ -10028,13 +10023,13 @@ func (o GetFirewallFirewallStatusSyncStateArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetFirewallFirewallStatusSyncStateAttachment struct {
-	// The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+	// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
 	EndpointId string `pulumi:"endpointId"`
-	// The current status of the firewall endpoint instantiation in the subnet.
+	// Current status of the firewall endpoint instantiation in the subnet.
 	Status string `pulumi:"status"`
-	// A message providing additional information about the current status.
+	// Message providing additional information about the current status.
 	StatusMessage string `pulumi:"statusMessage"`
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId string `pulumi:"subnetId"`
 }
 
@@ -10050,13 +10045,13 @@ type GetFirewallFirewallStatusSyncStateAttachmentInput interface {
 }
 
 type GetFirewallFirewallStatusSyncStateAttachmentArgs struct {
-	// The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+	// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
 	EndpointId pulumi.StringInput `pulumi:"endpointId"`
-	// The current status of the firewall endpoint instantiation in the subnet.
+	// Current status of the firewall endpoint instantiation in the subnet.
 	Status pulumi.StringInput `pulumi:"status"`
-	// A message providing additional information about the current status.
+	// Message providing additional information about the current status.
 	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId pulumi.StringInput `pulumi:"subnetId"`
 }
 
@@ -10111,22 +10106,22 @@ func (o GetFirewallFirewallStatusSyncStateAttachmentOutput) ToGetFirewallFirewal
 	return o
 }
 
-// The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
 func (o GetFirewallFirewallStatusSyncStateAttachmentOutput) EndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusSyncStateAttachment) string { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The current status of the firewall endpoint instantiation in the subnet.
+// Current status of the firewall endpoint instantiation in the subnet.
 func (o GetFirewallFirewallStatusSyncStateAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusSyncStateAttachment) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// A message providing additional information about the current status.
+// Message providing additional information about the current status.
 func (o GetFirewallFirewallStatusSyncStateAttachmentOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusSyncStateAttachment) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The unique identifier for the subnet.
+// Unique identifier for the subnet.
 func (o GetFirewallFirewallStatusSyncStateAttachmentOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusSyncStateAttachment) string { return v.SubnetId }).(pulumi.StringOutput)
 }
@@ -10152,11 +10147,11 @@ func (o GetFirewallFirewallStatusSyncStateAttachmentArrayOutput) Index(i pulumi.
 }
 
 type GetFirewallFirewallStatusTransitGatewayAttachmentSyncState struct {
-	// The unique identifier of the transit gateway attachment.
+	// Unique identifier of the transit gateway attachment.
 	AttachmentId string `pulumi:"attachmentId"`
-	// A message providing additional information about the current status.
+	// Message providing additional information about the current status.
 	StatusMessage string `pulumi:"statusMessage"`
-	// The current status of the transit gateway attachment.
+	// Current status of the transit gateway attachment.
 	TransitGatewayAttachmentStatus string `pulumi:"transitGatewayAttachmentStatus"`
 }
 
@@ -10172,11 +10167,11 @@ type GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateInput interface {
 }
 
 type GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs struct {
-	// The unique identifier of the transit gateway attachment.
+	// Unique identifier of the transit gateway attachment.
 	AttachmentId pulumi.StringInput `pulumi:"attachmentId"`
-	// A message providing additional information about the current status.
+	// Message providing additional information about the current status.
 	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
-	// The current status of the transit gateway attachment.
+	// Current status of the transit gateway attachment.
 	TransitGatewayAttachmentStatus pulumi.StringInput `pulumi:"transitGatewayAttachmentStatus"`
 }
 
@@ -10231,17 +10226,17 @@ func (o GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput) ToGetF
 	return o
 }
 
-// The unique identifier of the transit gateway attachment.
+// Unique identifier of the transit gateway attachment.
 func (o GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput) AttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusTransitGatewayAttachmentSyncState) string { return v.AttachmentId }).(pulumi.StringOutput)
 }
 
-// A message providing additional information about the current status.
+// Message providing additional information about the current status.
 func (o GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusTransitGatewayAttachmentSyncState) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// The current status of the transit gateway attachment.
+// Current status of the transit gateway attachment.
 func (o GetFirewallFirewallStatusTransitGatewayAttachmentSyncStateOutput) TransitGatewayAttachmentStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallFirewallStatusTransitGatewayAttachmentSyncState) string {
 		return v.TransitGatewayAttachmentStatus
@@ -10366,17 +10361,28 @@ func (o GetFirewallIgwFirewallConfigurationArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetFirewallPolicyFirewallPolicy struct {
-	EnableTlsSessionHolding         bool                                                         `pulumi:"enableTlsSessionHolding"`
-	PolicyVariables                 []GetFirewallPolicyFirewallPolicyPolicyVariable              `pulumi:"policyVariables"`
-	Route53ResolvedIpValidations    []GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation `pulumi:"route53ResolvedIpValidations"`
-	StatefulDefaultActions          []string                                                     `pulumi:"statefulDefaultActions"`
-	StatefulEngineOptions           []GetFirewallPolicyFirewallPolicyStatefulEngineOption        `pulumi:"statefulEngineOptions"`
-	StatefulRuleGroupReferences     []GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference  `pulumi:"statefulRuleGroupReferences"`
-	StatelessCustomActions          []GetFirewallPolicyFirewallPolicyStatelessCustomAction       `pulumi:"statelessCustomActions"`
-	StatelessDefaultActions         []string                                                     `pulumi:"statelessDefaultActions"`
-	StatelessFragmentDefaultActions []string                                                     `pulumi:"statelessFragmentDefaultActions"`
-	StatelessRuleGroupReferences    []GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference `pulumi:"statelessRuleGroupReferences"`
-	TlsInspectionConfigurationArn   string                                                       `pulumi:"tlsInspectionConfigurationArn"`
+	// Whether TCP and TLS packets are prevented from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules.
+	EnableTlsSessionHolding bool `pulumi:"enableTlsSessionHolding"`
+	// Variables used to override default Suricata settings. See `policyVariables` Block below.
+	PolicyVariables []GetFirewallPolicyFirewallPolicyPolicyVariable `pulumi:"policyVariables"`
+	// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below.
+	Route53ResolvedIpValidations []GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation `pulumi:"route53ResolvedIpValidations"`
+	// Set of actions taken on a packet if it does not match any stateful rules in the policy.
+	StatefulDefaultActions []string `pulumi:"statefulDefaultActions"`
+	// Options on how the policy handles stateful rules. See `statefulEngineOptions` Block below.
+	StatefulEngineOptions []GetFirewallPolicyFirewallPolicyStatefulEngineOption `pulumi:"statefulEngineOptions"`
+	// References to the stateful rule groups used in the policy. See `statefulRuleGroupReference` Block below.
+	StatefulRuleGroupReferences []GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference `pulumi:"statefulRuleGroupReferences"`
+	// Custom action definitions available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below.
+	StatelessCustomActions []GetFirewallPolicyFirewallPolicyStatelessCustomAction `pulumi:"statelessCustomActions"`
+	// Set of actions taken on a packet if it does not match any of the stateless rules in the policy.
+	StatelessDefaultActions []string `pulumi:"statelessDefaultActions"`
+	// Set of actions taken on a fragmented packet if it does not match any of the stateless rules in the policy.
+	StatelessFragmentDefaultActions []string `pulumi:"statelessFragmentDefaultActions"`
+	// References to the stateless rule groups used in the policy. See `statelessRuleGroupReference` Block below.
+	StatelessRuleGroupReferences []GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference `pulumi:"statelessRuleGroupReferences"`
+	// ARN of the TLS Inspection configuration attached to the firewall policy.
+	TlsInspectionConfigurationArn string `pulumi:"tlsInspectionConfigurationArn"`
 }
 
 // GetFirewallPolicyFirewallPolicyInput is an input type that accepts GetFirewallPolicyFirewallPolicyArgs and GetFirewallPolicyFirewallPolicyOutput values.
@@ -10391,17 +10397,28 @@ type GetFirewallPolicyFirewallPolicyInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyArgs struct {
-	EnableTlsSessionHolding         pulumi.BoolInput                                                     `pulumi:"enableTlsSessionHolding"`
-	PolicyVariables                 GetFirewallPolicyFirewallPolicyPolicyVariableArrayInput              `pulumi:"policyVariables"`
-	Route53ResolvedIpValidations    GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArrayInput `pulumi:"route53ResolvedIpValidations"`
-	StatefulDefaultActions          pulumi.StringArrayInput                                              `pulumi:"statefulDefaultActions"`
-	StatefulEngineOptions           GetFirewallPolicyFirewallPolicyStatefulEngineOptionArrayInput        `pulumi:"statefulEngineOptions"`
-	StatefulRuleGroupReferences     GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayInput  `pulumi:"statefulRuleGroupReferences"`
-	StatelessCustomActions          GetFirewallPolicyFirewallPolicyStatelessCustomActionArrayInput       `pulumi:"statelessCustomActions"`
-	StatelessDefaultActions         pulumi.StringArrayInput                                              `pulumi:"statelessDefaultActions"`
-	StatelessFragmentDefaultActions pulumi.StringArrayInput                                              `pulumi:"statelessFragmentDefaultActions"`
-	StatelessRuleGroupReferences    GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayInput `pulumi:"statelessRuleGroupReferences"`
-	TlsInspectionConfigurationArn   pulumi.StringInput                                                   `pulumi:"tlsInspectionConfigurationArn"`
+	// Whether TCP and TLS packets are prevented from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules.
+	EnableTlsSessionHolding pulumi.BoolInput `pulumi:"enableTlsSessionHolding"`
+	// Variables used to override default Suricata settings. See `policyVariables` Block below.
+	PolicyVariables GetFirewallPolicyFirewallPolicyPolicyVariableArrayInput `pulumi:"policyVariables"`
+	// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below.
+	Route53ResolvedIpValidations GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArrayInput `pulumi:"route53ResolvedIpValidations"`
+	// Set of actions taken on a packet if it does not match any stateful rules in the policy.
+	StatefulDefaultActions pulumi.StringArrayInput `pulumi:"statefulDefaultActions"`
+	// Options on how the policy handles stateful rules. See `statefulEngineOptions` Block below.
+	StatefulEngineOptions GetFirewallPolicyFirewallPolicyStatefulEngineOptionArrayInput `pulumi:"statefulEngineOptions"`
+	// References to the stateful rule groups used in the policy. See `statefulRuleGroupReference` Block below.
+	StatefulRuleGroupReferences GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayInput `pulumi:"statefulRuleGroupReferences"`
+	// Custom action definitions available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below.
+	StatelessCustomActions GetFirewallPolicyFirewallPolicyStatelessCustomActionArrayInput `pulumi:"statelessCustomActions"`
+	// Set of actions taken on a packet if it does not match any of the stateless rules in the policy.
+	StatelessDefaultActions pulumi.StringArrayInput `pulumi:"statelessDefaultActions"`
+	// Set of actions taken on a fragmented packet if it does not match any of the stateless rules in the policy.
+	StatelessFragmentDefaultActions pulumi.StringArrayInput `pulumi:"statelessFragmentDefaultActions"`
+	// References to the stateless rule groups used in the policy. See `statelessRuleGroupReference` Block below.
+	StatelessRuleGroupReferences GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayInput `pulumi:"statelessRuleGroupReferences"`
+	// ARN of the TLS Inspection configuration attached to the firewall policy.
+	TlsInspectionConfigurationArn pulumi.StringInput `pulumi:"tlsInspectionConfigurationArn"`
 }
 
 func (GetFirewallPolicyFirewallPolicyArgs) ElementType() reflect.Type {
@@ -10455,58 +10472,69 @@ func (o GetFirewallPolicyFirewallPolicyOutput) ToGetFirewallPolicyFirewallPolicy
 	return o
 }
 
+// Whether TCP and TLS packets are prevented from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules.
 func (o GetFirewallPolicyFirewallPolicyOutput) EnableTlsSessionHolding() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) bool { return v.EnableTlsSessionHolding }).(pulumi.BoolOutput)
 }
 
+// Variables used to override default Suricata settings. See `policyVariables` Block below.
 func (o GetFirewallPolicyFirewallPolicyOutput) PolicyVariables() GetFirewallPolicyFirewallPolicyPolicyVariableArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []GetFirewallPolicyFirewallPolicyPolicyVariable {
 		return v.PolicyVariables
 	}).(GetFirewallPolicyFirewallPolicyPolicyVariableArrayOutput)
 }
 
+// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below.
 func (o GetFirewallPolicyFirewallPolicyOutput) Route53ResolvedIpValidations() GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation {
 		return v.Route53ResolvedIpValidations
 	}).(GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArrayOutput)
 }
 
+// Set of actions taken on a packet if it does not match any stateful rules in the policy.
 func (o GetFirewallPolicyFirewallPolicyOutput) StatefulDefaultActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []string { return v.StatefulDefaultActions }).(pulumi.StringArrayOutput)
 }
 
+// Options on how the policy handles stateful rules. See `statefulEngineOptions` Block below.
 func (o GetFirewallPolicyFirewallPolicyOutput) StatefulEngineOptions() GetFirewallPolicyFirewallPolicyStatefulEngineOptionArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []GetFirewallPolicyFirewallPolicyStatefulEngineOption {
 		return v.StatefulEngineOptions
 	}).(GetFirewallPolicyFirewallPolicyStatefulEngineOptionArrayOutput)
 }
 
+// References to the stateful rule groups used in the policy. See `statefulRuleGroupReference` Block below.
 func (o GetFirewallPolicyFirewallPolicyOutput) StatefulRuleGroupReferences() GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference {
 		return v.StatefulRuleGroupReferences
 	}).(GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput)
 }
 
+// Custom action definitions available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below.
 func (o GetFirewallPolicyFirewallPolicyOutput) StatelessCustomActions() GetFirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []GetFirewallPolicyFirewallPolicyStatelessCustomAction {
 		return v.StatelessCustomActions
 	}).(GetFirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput)
 }
 
+// Set of actions taken on a packet if it does not match any of the stateless rules in the policy.
 func (o GetFirewallPolicyFirewallPolicyOutput) StatelessDefaultActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []string { return v.StatelessDefaultActions }).(pulumi.StringArrayOutput)
 }
 
+// Set of actions taken on a fragmented packet if it does not match any of the stateless rules in the policy.
 func (o GetFirewallPolicyFirewallPolicyOutput) StatelessFragmentDefaultActions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []string { return v.StatelessFragmentDefaultActions }).(pulumi.StringArrayOutput)
 }
 
+// References to the stateless rule groups used in the policy. See `statelessRuleGroupReference` Block below.
 func (o GetFirewallPolicyFirewallPolicyOutput) StatelessRuleGroupReferences() GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) []GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference {
 		return v.StatelessRuleGroupReferences
 	}).(GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput)
 }
 
+// ARN of the TLS Inspection configuration attached to the firewall policy.
 func (o GetFirewallPolicyFirewallPolicyOutput) TlsInspectionConfigurationArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicy) string { return v.TlsInspectionConfigurationArn }).(pulumi.StringOutput)
 }
@@ -10532,6 +10560,7 @@ func (o GetFirewallPolicyFirewallPolicyArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetFirewallPolicyFirewallPolicyPolicyVariable struct {
+	// Variables used to override default Suricata settings. See `ruleVariables` Block below.
 	RuleVariables []GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable `pulumi:"ruleVariables"`
 }
 
@@ -10547,6 +10576,7 @@ type GetFirewallPolicyFirewallPolicyPolicyVariableInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyPolicyVariableArgs struct {
+	// Variables used to override default Suricata settings. See `ruleVariables` Block below.
 	RuleVariables GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableArrayInput `pulumi:"ruleVariables"`
 }
 
@@ -10601,6 +10631,7 @@ func (o GetFirewallPolicyFirewallPolicyPolicyVariableOutput) ToGetFirewallPolicy
 	return o
 }
 
+// Variables used to override default Suricata settings. See `ruleVariables` Block below.
 func (o GetFirewallPolicyFirewallPolicyPolicyVariableOutput) RuleVariables() GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyPolicyVariable) []GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable {
 		return v.RuleVariables
@@ -10628,8 +10659,10 @@ func (o GetFirewallPolicyFirewallPolicyPolicyVariableArrayOutput) Index(i pulumi
 }
 
 type GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable struct {
+	// Set of IP addresses. See `ipSet` Block below.
 	IpSets []GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet `pulumi:"ipSets"`
-	Key    string                                                           `pulumi:"key"`
+	// Alphanumeric string that identifies the `ipSet`.
+	Key string `pulumi:"key"`
 }
 
 // GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableInput is an input type that accepts GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableArgs and GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableOutput values.
@@ -10644,8 +10677,10 @@ type GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableArgs struct {
+	// Set of IP addresses. See `ipSet` Block below.
 	IpSets GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetArrayInput `pulumi:"ipSets"`
-	Key    pulumi.StringInput                                                       `pulumi:"key"`
+	// Alphanumeric string that identifies the `ipSet`.
+	Key pulumi.StringInput `pulumi:"key"`
 }
 
 func (GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableArgs) ElementType() reflect.Type {
@@ -10699,12 +10734,14 @@ func (o GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableOutput) ToGetFi
 	return o
 }
 
+// Set of IP addresses. See `ipSet` Block below.
 func (o GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableOutput) IpSets() GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable) []GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet {
 		return v.IpSets
 	}).(GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetArrayOutput)
 }
 
+// Alphanumeric string that identifies the `ipSet`.
 func (o GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -10730,6 +10767,7 @@ func (o GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableArrayOutput) In
 }
 
 type GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet struct {
+	// Set of IPv4 or IPv6 addresses in CIDR notation used for the Suricata `HOME_NET` variable.
 	Definitions []string `pulumi:"definitions"`
 }
 
@@ -10745,6 +10783,7 @@ type GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetInput interfa
 }
 
 type GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetArgs struct {
+	// Set of IPv4 or IPv6 addresses in CIDR notation used for the Suricata `HOME_NET` variable.
 	Definitions pulumi.StringArrayInput `pulumi:"definitions"`
 }
 
@@ -10799,6 +10838,7 @@ func (o GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetOutput) To
 	return o
 }
 
+// Set of IPv4 or IPv6 addresses in CIDR notation used for the Suricata `HOME_NET` variable.
 func (o GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetOutput) Definitions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet) []string { return v.Definitions }).(pulumi.StringArrayOutput)
 }
@@ -10824,11 +10864,16 @@ func (o GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetArrayOutpu
 }
 
 type GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation struct {
-	Action                              string   `pulumi:"action"`
+	// Action that changes the rule group from `DROP` to `ALERT`.
+	Action string `pulumi:"action"`
+	// Set of destination IPv4 or IPv6 CIDR blocks that are exempt from the policy-level check.
 	BypassDestinationValidationIpRanges []string `pulumi:"bypassDestinationValidationIpRanges"`
-	DnsExpiryExceptionPolicy            string   `pulumi:"dnsExpiryExceptionPolicy"`
-	DnsFirewallRuleGroupId              string   `pulumi:"dnsFirewallRuleGroupId"`
-	SourceIpRanges                      []string `pulumi:"sourceIpRanges"`
+	// Action taken when the recorded DNS resolution has expired from the resolved IP cache but traffic continues.
+	DnsExpiryExceptionPolicy string `pulumi:"dnsExpiryExceptionPolicy"`
+	// ID of the Route 53 Resolver DNS Firewall rule group used for validation.
+	DnsFirewallRuleGroupId string `pulumi:"dnsFirewallRuleGroupId"`
+	// Set of client source IPv4 or IPv6 CIDR blocks whose connections are subject to the policy-level validation check.
+	SourceIpRanges []string `pulumi:"sourceIpRanges"`
 }
 
 // GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationInput is an input type that accepts GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs and GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationOutput values.
@@ -10843,11 +10888,16 @@ type GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs struct {
-	Action                              pulumi.StringInput      `pulumi:"action"`
+	// Action that changes the rule group from `DROP` to `ALERT`.
+	Action pulumi.StringInput `pulumi:"action"`
+	// Set of destination IPv4 or IPv6 CIDR blocks that are exempt from the policy-level check.
 	BypassDestinationValidationIpRanges pulumi.StringArrayInput `pulumi:"bypassDestinationValidationIpRanges"`
-	DnsExpiryExceptionPolicy            pulumi.StringInput      `pulumi:"dnsExpiryExceptionPolicy"`
-	DnsFirewallRuleGroupId              pulumi.StringInput      `pulumi:"dnsFirewallRuleGroupId"`
-	SourceIpRanges                      pulumi.StringArrayInput `pulumi:"sourceIpRanges"`
+	// Action taken when the recorded DNS resolution has expired from the resolved IP cache but traffic continues.
+	DnsExpiryExceptionPolicy pulumi.StringInput `pulumi:"dnsExpiryExceptionPolicy"`
+	// ID of the Route 53 Resolver DNS Firewall rule group used for validation.
+	DnsFirewallRuleGroupId pulumi.StringInput `pulumi:"dnsFirewallRuleGroupId"`
+	// Set of client source IPv4 or IPv6 CIDR blocks whose connections are subject to the policy-level validation check.
+	SourceIpRanges pulumi.StringArrayInput `pulumi:"sourceIpRanges"`
 }
 
 func (GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs) ElementType() reflect.Type {
@@ -10901,28 +10951,33 @@ func (o GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationOutput) ToGetF
 	return o
 }
 
+// Action that changes the rule group from `DROP` to `ALERT`.
 func (o GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation) string { return v.Action }).(pulumi.StringOutput)
 }
 
+// Set of destination IPv4 or IPv6 CIDR blocks that are exempt from the policy-level check.
 func (o GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationOutput) BypassDestinationValidationIpRanges() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation) []string {
 		return v.BypassDestinationValidationIpRanges
 	}).(pulumi.StringArrayOutput)
 }
 
+// Action taken when the recorded DNS resolution has expired from the resolved IP cache but traffic continues.
 func (o GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationOutput) DnsExpiryExceptionPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation) string {
 		return v.DnsExpiryExceptionPolicy
 	}).(pulumi.StringOutput)
 }
 
+// ID of the Route 53 Resolver DNS Firewall rule group used for validation.
 func (o GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationOutput) DnsFirewallRuleGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation) string {
 		return v.DnsFirewallRuleGroupId
 	}).(pulumi.StringOutput)
 }
 
+// Set of client source IPv4 or IPv6 CIDR blocks whose connections are subject to the policy-level validation check.
 func (o GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationOutput) SourceIpRanges() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation) []string { return v.SourceIpRanges }).(pulumi.StringArrayOutput)
 }
@@ -10948,9 +11003,12 @@ func (o GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArrayOutput) I
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulEngineOption struct {
-	FlowTimeouts          []GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout `pulumi:"flowTimeouts"`
-	RuleOrder             string                                                           `pulumi:"ruleOrder"`
-	StreamExceptionPolicy string                                                           `pulumi:"streamExceptionPolicy"`
+	// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below.
+	FlowTimeouts []GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout `pulumi:"flowTimeouts"`
+	// How the order of stateful rule evaluation is managed for the policy.
+	RuleOrder string `pulumi:"ruleOrder"`
+	// How traffic that has broken midstream is treated.
+	StreamExceptionPolicy string `pulumi:"streamExceptionPolicy"`
 }
 
 // GetFirewallPolicyFirewallPolicyStatefulEngineOptionInput is an input type that accepts GetFirewallPolicyFirewallPolicyStatefulEngineOptionArgs and GetFirewallPolicyFirewallPolicyStatefulEngineOptionOutput values.
@@ -10965,9 +11023,12 @@ type GetFirewallPolicyFirewallPolicyStatefulEngineOptionInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulEngineOptionArgs struct {
-	FlowTimeouts          GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutArrayInput `pulumi:"flowTimeouts"`
-	RuleOrder             pulumi.StringInput                                                       `pulumi:"ruleOrder"`
-	StreamExceptionPolicy pulumi.StringInput                                                       `pulumi:"streamExceptionPolicy"`
+	// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below.
+	FlowTimeouts GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutArrayInput `pulumi:"flowTimeouts"`
+	// How the order of stateful rule evaluation is managed for the policy.
+	RuleOrder pulumi.StringInput `pulumi:"ruleOrder"`
+	// How traffic that has broken midstream is treated.
+	StreamExceptionPolicy pulumi.StringInput `pulumi:"streamExceptionPolicy"`
 }
 
 func (GetFirewallPolicyFirewallPolicyStatefulEngineOptionArgs) ElementType() reflect.Type {
@@ -11021,16 +11082,19 @@ func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionOutput) ToGetFirewall
 	return o
 }
 
+// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below.
 func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionOutput) FlowTimeouts() GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulEngineOption) []GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout {
 		return v.FlowTimeouts
 	}).(GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutArrayOutput)
 }
 
+// How the order of stateful rule evaluation is managed for the policy.
 func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionOutput) RuleOrder() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulEngineOption) string { return v.RuleOrder }).(pulumi.StringOutput)
 }
 
+// How traffic that has broken midstream is treated.
 func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionOutput) StreamExceptionPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulEngineOption) string { return v.StreamExceptionPolicy }).(pulumi.StringOutput)
 }
@@ -11056,6 +11120,7 @@ func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionArrayOutput) Index(i 
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout struct {
+	// Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
 	TcpIdleTimeoutSeconds int `pulumi:"tcpIdleTimeoutSeconds"`
 }
 
@@ -11071,6 +11136,7 @@ type GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutInput interfa
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutArgs struct {
+	// Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
 	TcpIdleTimeoutSeconds pulumi.IntInput `pulumi:"tcpIdleTimeoutSeconds"`
 }
 
@@ -11125,6 +11191,7 @@ func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutOutput) To
 	return o
 }
 
+// Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
 func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutOutput) TcpIdleTimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout) int {
 		return v.TcpIdleTimeoutSeconds
@@ -11152,10 +11219,14 @@ func (o GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutArrayOutpu
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference struct {
-	DeepThreatInspection string                                                              `pulumi:"deepThreatInspection"`
-	Overrides            []GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride `pulumi:"overrides"`
-	Priority             int                                                                 `pulumi:"priority"`
-	ResourceArn          string                                                              `pulumi:"resourceArn"`
+	// Whether deep threat inspection is enabled for active threat defense managed rule groups.
+	DeepThreatInspection string `pulumi:"deepThreatInspection"`
+	// Override values applied to the rule group. See `override` Block below.
+	Overrides []GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride `pulumi:"overrides"`
+	// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+	Priority int `pulumi:"priority"`
+	// ARN of the stateless rule group.
+	ResourceArn string `pulumi:"resourceArn"`
 }
 
 // GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceInput is an input type that accepts GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs and GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput values.
@@ -11170,10 +11241,14 @@ type GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs struct {
-	DeepThreatInspection pulumi.StringInput                                                          `pulumi:"deepThreatInspection"`
-	Overrides            GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArrayInput `pulumi:"overrides"`
-	Priority             pulumi.IntInput                                                             `pulumi:"priority"`
-	ResourceArn          pulumi.StringInput                                                          `pulumi:"resourceArn"`
+	// Whether deep threat inspection is enabled for active threat defense managed rule groups.
+	DeepThreatInspection pulumi.StringInput `pulumi:"deepThreatInspection"`
+	// Override values applied to the rule group. See `override` Block below.
+	Overrides GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArrayInput `pulumi:"overrides"`
+	// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+	Priority pulumi.IntInput `pulumi:"priority"`
+	// ARN of the stateless rule group.
+	ResourceArn pulumi.StringInput `pulumi:"resourceArn"`
 }
 
 func (GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs) ElementType() reflect.Type {
@@ -11227,22 +11302,26 @@ func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) ToGetFi
 	return o
 }
 
+// Whether deep threat inspection is enabled for active threat defense managed rule groups.
 func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) DeepThreatInspection() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference) string {
 		return v.DeepThreatInspection
 	}).(pulumi.StringOutput)
 }
 
+// Override values applied to the rule group. See `override` Block below.
 func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) Overrides() GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference) []GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride {
 		return v.Overrides
 	}).(GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArrayOutput)
 }
 
+// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
 func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference) int { return v.Priority }).(pulumi.IntOutput)
 }
 
+// ARN of the stateless rule group.
 func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOutput) ResourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference) string { return v.ResourceArn }).(pulumi.StringOutput)
 }
@@ -11268,6 +11347,7 @@ func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArrayOutput) In
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride struct {
+	// Action that changes the rule group from `DROP` to `ALERT`.
 	Action string `pulumi:"action"`
 }
 
@@ -11283,6 +11363,7 @@ type GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideInput inte
 }
 
 type GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArgs struct {
+	// Action that changes the rule group from `DROP` to `ALERT`.
 	Action pulumi.StringInput `pulumi:"action"`
 }
 
@@ -11337,6 +11418,7 @@ func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideOutput)
 	return o
 }
 
+// Action that changes the rule group from `DROP` to `ALERT`.
 func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride) string { return v.Action }).(pulumi.StringOutput)
 }
@@ -11362,8 +11444,10 @@ func (o GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverrideArrayOu
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomAction struct {
+	// Custom action associated with the `actionName`. See `actionDefinition` Block below.
 	ActionDefinitions []GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition `pulumi:"actionDefinitions"`
-	ActionName        string                                                                 `pulumi:"actionName"`
+	// Name of the custom action.
+	ActionName string `pulumi:"actionName"`
 }
 
 // GetFirewallPolicyFirewallPolicyStatelessCustomActionInput is an input type that accepts GetFirewallPolicyFirewallPolicyStatelessCustomActionArgs and GetFirewallPolicyFirewallPolicyStatelessCustomActionOutput values.
@@ -11378,8 +11462,10 @@ type GetFirewallPolicyFirewallPolicyStatelessCustomActionInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomActionArgs struct {
+	// Custom action associated with the `actionName`. See `actionDefinition` Block below.
 	ActionDefinitions GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArrayInput `pulumi:"actionDefinitions"`
-	ActionName        pulumi.StringInput                                                             `pulumi:"actionName"`
+	// Name of the custom action.
+	ActionName pulumi.StringInput `pulumi:"actionName"`
 }
 
 func (GetFirewallPolicyFirewallPolicyStatelessCustomActionArgs) ElementType() reflect.Type {
@@ -11433,12 +11519,14 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionOutput) ToGetFirewal
 	return o
 }
 
+// Custom action associated with the `actionName`. See `actionDefinition` Block below.
 func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionOutput) ActionDefinitions() GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatelessCustomAction) []GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition {
 		return v.ActionDefinitions
 	}).(GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArrayOutput)
 }
 
+// Name of the custom action.
 func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionOutput) ActionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatelessCustomAction) string { return v.ActionName }).(pulumi.StringOutput)
 }
@@ -11464,6 +11552,7 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionArrayOutput) Index(i
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition struct {
+	// Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `publishMetricAction` Block below.
 	PublishMetricActions []GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction `pulumi:"publishMetricActions"`
 }
 
@@ -11479,6 +11568,7 @@ type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionInput i
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArgs struct {
+	// Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `publishMetricAction` Block below.
 	PublishMetricActions GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArrayInput `pulumi:"publishMetricActions"`
 }
 
@@ -11533,6 +11623,7 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionOutp
 	return o
 }
 
+// Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `publishMetricAction` Block below.
 func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionOutput) PublishMetricActions() GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition) []GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction {
 		return v.PublishMetricActions
@@ -11560,6 +11651,7 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionArra
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction struct {
+	// Set of dimension settings used for Amazon CloudWatch custom metrics. See `dimension` Block below.
 	Dimensions []GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension `pulumi:"dimensions"`
 }
 
@@ -11575,6 +11667,7 @@ type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublish
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionArgs struct {
+	// Set of dimension settings used for Amazon CloudWatch custom metrics. See `dimension` Block below.
 	Dimensions GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArrayInput `pulumi:"dimensions"`
 }
 
@@ -11629,6 +11722,7 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPubl
 	return o
 }
 
+// Set of dimension settings used for Amazon CloudWatch custom metrics. See `dimension` Block below.
 func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionOutput) Dimensions() GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArrayOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction) []GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension {
 		return v.Dimensions
@@ -11656,6 +11750,7 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPubl
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension struct {
+	// String value used in the custom metric dimension.
 	Value string `pulumi:"value"`
 }
 
@@ -11671,6 +11766,7 @@ type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublish
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionArgs struct {
+	// String value used in the custom metric dimension.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -11725,6 +11821,7 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPubl
 	return o
 }
 
+// String value used in the custom metric dimension.
 func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension) string {
 		return v.Value
@@ -11752,7 +11849,9 @@ func (o GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPubl
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference struct {
-	Priority    int    `pulumi:"priority"`
+	// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+	Priority int `pulumi:"priority"`
+	// ARN of the stateless rule group.
 	ResourceArn string `pulumi:"resourceArn"`
 }
 
@@ -11768,7 +11867,9 @@ type GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceInput interface {
 }
 
 type GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs struct {
-	Priority    pulumi.IntInput    `pulumi:"priority"`
+	// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+	Priority pulumi.IntInput `pulumi:"priority"`
+	// ARN of the stateless rule group.
 	ResourceArn pulumi.StringInput `pulumi:"resourceArn"`
 }
 
@@ -11823,10 +11924,12 @@ func (o GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceOutput) ToGetF
 	return o
 }
 
+// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
 func (o GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference) int { return v.Priority }).(pulumi.IntOutput)
 }
 
+// ARN of the stateless rule group.
 func (o GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceOutput) ResourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference) string { return v.ResourceArn }).(pulumi.StringOutput)
 }
@@ -11852,7 +11955,7 @@ func (o GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArrayOutput) I
 }
 
 type GetFirewallSubnetMapping struct {
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId string `pulumi:"subnetId"`
 }
 
@@ -11868,7 +11971,7 @@ type GetFirewallSubnetMappingInput interface {
 }
 
 type GetFirewallSubnetMappingArgs struct {
-	// The unique identifier for the subnet.
+	// Unique identifier for the subnet.
 	SubnetId pulumi.StringInput `pulumi:"subnetId"`
 }
 
@@ -11923,7 +12026,7 @@ func (o GetFirewallSubnetMappingOutput) ToGetFirewallSubnetMappingOutputWithCont
 	return o
 }
 
-// The unique identifier for the subnet.
+// Unique identifier for the subnet.
 func (o GetFirewallSubnetMappingOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFirewallSubnetMapping) string { return v.SubnetId }).(pulumi.StringOutput)
 }

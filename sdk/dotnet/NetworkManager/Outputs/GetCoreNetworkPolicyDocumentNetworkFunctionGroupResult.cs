@@ -18,11 +18,11 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// This identifies the network function group container.
+        /// Name of the network function group container.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// This will be either `True`, that attachment acceptance is required, or `False`, that it is not required.
+        /// Whether attachment acceptance is required. Either `True`, that attachment acceptance is required, or `False`, that it is not required.
         /// </summary>
         public readonly bool RequireAttachmentAcceptance;
 

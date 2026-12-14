@@ -31,7 +31,7 @@ namespace Pulumi.Aws.ArcRegionSwitch.Inputs
         public Input<string>? WorkflowDescription { get; set; }
 
         /// <summary>
-        /// Action to perform. Valid values: `Activate`, `Deactivate`.
+        /// Action to perform. Valid values: `Activate`, `Deactivate`, `postRecovery`.
         /// </summary>
         [Input("workflowTargetAction", required: true)]
         public Input<string> WorkflowTargetAction { get; set; } = null!;

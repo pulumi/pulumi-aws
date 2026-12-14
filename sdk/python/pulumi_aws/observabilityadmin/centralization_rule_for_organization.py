@@ -29,9 +29,7 @@ class CentralizationRuleForOrganizationArgs:
         """
         The set of arguments for constructing a CentralizationRuleForOrganization resource.
 
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleArgs'] rule: Configuration block for the centralization rule. See `rule` below.
-               
-               The following arguments are optional:
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleArgs'] rule: Configuration block for the centralization rule. See `rule` Block below.
         :param pulumi.Input[_builtins.str] rule_name: Name of the centralization rule. Must be unique within the organization.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -49,9 +47,7 @@ class CentralizationRuleForOrganizationArgs:
     @pulumi.getter
     def rule(self) -> pulumi.Input['CentralizationRuleForOrganizationRuleArgs']:
         """
-        Configuration block for the centralization rule. See `rule` below.
-
-        The following arguments are optional:
+        Configuration block for the centralization rule. See `rule` Block below.
         """
         return pulumi.get(self, "rule")
 
@@ -121,9 +117,7 @@ class _CentralizationRuleForOrganizationState:
         Input properties used for looking up and filtering CentralizationRuleForOrganization resources.
 
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleArgs'] rule: Configuration block for the centralization rule. See `rule` below.
-               
-               The following arguments are optional:
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleArgs'] rule: Configuration block for the centralization rule. See `rule` Block below.
         :param pulumi.Input[_builtins.str] rule_arn: ARN of the centralization rule.
         :param pulumi.Input[_builtins.str] rule_name: Name of the centralization rule. Must be unique within the organization.
         :param pulumi.Input[_builtins.str] tag_propagation_failure_reason: Reason tag propagation is unhealthy, when applicable (for example, `RoleNotAssumable` or `RoleLacksPermissions`).
@@ -166,9 +160,7 @@ class _CentralizationRuleForOrganizationState:
     @pulumi.getter
     def rule(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleArgs']]:
         """
-        Configuration block for the centralization rule. See `rule` below.
-
-        The following arguments are optional:
+        Configuration block for the centralization rule. See `rule` Block below.
         """
         return pulumi.get(self, "rule")
 
@@ -432,9 +424,7 @@ class CentralizationRuleForOrganization(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Union['CentralizationRuleForOrganizationRuleArgs', 'CentralizationRuleForOrganizationRuleArgsDict', 'outputs.CentralizationRuleForOrganizationRule']] rule: Configuration block for the centralization rule. See `rule` below.
-               
-               The following arguments are optional:
+        :param pulumi.Input[Union['CentralizationRuleForOrganizationRuleArgs', 'CentralizationRuleForOrganizationRuleArgsDict', 'outputs.CentralizationRuleForOrganizationRule']] rule: Configuration block for the centralization rule. See `rule` Block below.
         :param pulumi.Input[_builtins.str] rule_name: Name of the centralization rule. Must be unique within the organization.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -672,9 +662,7 @@ class CentralizationRuleForOrganization(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Union['CentralizationRuleForOrganizationRuleArgs', 'CentralizationRuleForOrganizationRuleArgsDict', 'outputs.CentralizationRuleForOrganizationRule']] rule: Configuration block for the centralization rule. See `rule` below.
-               
-               The following arguments are optional:
+        :param pulumi.Input[Union['CentralizationRuleForOrganizationRuleArgs', 'CentralizationRuleForOrganizationRuleArgsDict', 'outputs.CentralizationRuleForOrganizationRule']] rule: Configuration block for the centralization rule. See `rule` Block below.
         :param pulumi.Input[_builtins.str] rule_arn: ARN of the centralization rule.
         :param pulumi.Input[_builtins.str] rule_name: Name of the centralization rule. Must be unique within the organization.
         :param pulumi.Input[_builtins.str] tag_propagation_failure_reason: Reason tag propagation is unhealthy, when applicable (for example, `RoleNotAssumable` or `RoleLacksPermissions`).
@@ -733,9 +721,7 @@ class CentralizationRuleForOrganization(pulumi.CustomResource):
     @pulumi.getter
     def rule(self) -> pulumi.Output['outputs.CentralizationRuleForOrganizationRule']:
         """
-        Configuration block for the centralization rule. See `rule` below.
-
-        The following arguments are optional:
+        Configuration block for the centralization rule. See `rule` Block below.
         """
         return pulumi.get(self, "rule")
 

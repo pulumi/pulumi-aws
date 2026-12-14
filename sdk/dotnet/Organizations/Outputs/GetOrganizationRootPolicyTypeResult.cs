@@ -17,6 +17,9 @@ namespace Pulumi.Aws.Organizations.Outputs
         /// Status of the policy type as it relates to the associated root.
         /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// Type of the policy.
+        /// </summary>
         public readonly string Type;
 
         [OutputConstructor]

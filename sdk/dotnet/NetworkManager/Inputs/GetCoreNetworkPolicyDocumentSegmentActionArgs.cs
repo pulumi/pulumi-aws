@@ -19,7 +19,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         public Input<string> Action { get; set; } = null!;
 
         /// <summary>
-        /// A user-defined string describing the segment action.
+        /// User-defined string describing the segment action.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -40,7 +40,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private InputList<string>? _destinations;
 
         /// <summary>
-        /// A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+        /// List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
         /// </summary>
         public InputList<string> Destinations
         {
@@ -64,7 +64,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private InputList<string>? _routingPolicyNames;
 
         /// <summary>
-        /// A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `Action` is `Share`. Available in policy version `2025.11` and later.
+        /// List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `Action` is `Share`. Available in policy version `2025.11` and later.
         /// </summary>
         public InputList<string> RoutingPolicyNames
         {
@@ -82,7 +82,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private InputList<string>? _shareWithExcepts;
 
         /// <summary>
-        /// A set subtraction of segments to not share with.
+        /// Set subtraction of segments to not share with.
         /// </summary>
         public InputList<string> ShareWithExcepts
         {
@@ -94,7 +94,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private InputList<string>? _shareWiths;
 
         /// <summary>
-        /// A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["&lt;segment-names&gt;"]`.
+        /// List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["&lt;segment-names&gt;"]`.
         /// </summary>
         public InputList<string> ShareWiths
         {
@@ -103,13 +103,13 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         }
 
         /// <summary>
-        /// The network function groups and any edge overrides associated with the action.
+        /// Network function groups and any edge overrides associated with the action. Detailed below.
         /// </summary>
         [Input("via")]
         public Input<Inputs.GetCoreNetworkPolicyDocumentSegmentActionViaInputArgs>? Via { get; set; }
 
         /// <summary>
-        /// The destination segments for the `send-via` or `send-to` `Action`.
+        /// Destination segments for the `send-via` or `send-to` `Action`. Detailed below.
         /// </summary>
         [Input("whenSentTo")]
         public Input<Inputs.GetCoreNetworkPolicyDocumentSegmentActionWhenSentToInputArgs>? WhenSentTo { get; set; }

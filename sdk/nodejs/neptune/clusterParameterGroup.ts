@@ -75,19 +75,19 @@ export class ClusterParameterGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The ARN of the neptune cluster parameter group.
+     * ARN of the neptune cluster parameter group.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+     * Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The family of the neptune cluster parameter group.
+     * Family of the neptune cluster parameter group.
      */
     declare public readonly family: pulumi.Output<string>;
     /**
-     * The name of the neptune parameter.
+     * Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -95,7 +95,7 @@ export class ClusterParameterGroup extends pulumi.CustomResource {
      */
     declare public readonly namePrefix: pulumi.Output<string>;
     /**
-     * A list of neptune parameters to apply.
+     * List of neptune parameters to apply. See `parameter` Block below.
      */
     declare public readonly parameters: pulumi.Output<outputs.neptune.ClusterParameterGroupParameter[] | undefined>;
     /**
@@ -103,11 +103,11 @@ export class ClusterParameterGroup extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -158,19 +158,19 @@ export class ClusterParameterGroup extends pulumi.CustomResource {
  */
 export interface ClusterParameterGroupState {
     /**
-     * The ARN of the neptune cluster parameter group.
+     * ARN of the neptune cluster parameter group.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+     * Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The family of the neptune cluster parameter group.
+     * Family of the neptune cluster parameter group.
      */
     family?: pulumi.Input<string | undefined>;
     /**
-     * The name of the neptune parameter.
+     * Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -178,7 +178,7 @@ export interface ClusterParameterGroupState {
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
-     * A list of neptune parameters to apply.
+     * List of neptune parameters to apply. See `parameter` Block below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.neptune.ClusterParameterGroupParameter>[] | undefined>;
     /**
@@ -186,11 +186,11 @@ export interface ClusterParameterGroupState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -200,15 +200,15 @@ export interface ClusterParameterGroupState {
  */
 export interface ClusterParameterGroupArgs {
     /**
-     * The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+     * Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The family of the neptune cluster parameter group.
+     * Family of the neptune cluster parameter group.
      */
     family: pulumi.Input<string>;
     /**
-     * The name of the neptune parameter.
+     * Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -216,7 +216,7 @@ export interface ClusterParameterGroupArgs {
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
-     * A list of neptune parameters to apply.
+     * List of neptune parameters to apply. See `parameter` Block below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.neptune.ClusterParameterGroupParameter>[] | undefined>;
     /**
@@ -224,7 +224,7 @@ export interface ClusterParameterGroupArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

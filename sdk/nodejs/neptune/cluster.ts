@@ -38,6 +38,32 @@ import * as utilities from "../utilities";
  * > **Note:** AWS Neptune does not support user name/password–based access control.
  * See the AWS [Docs](https://docs.aws.amazon.com/neptune/latest/userguide/limits.html) for more information.
  *
+ * ### Neptune Serverless
+ *
+ * **Neptune serverless has some limitations. Please see the [limitations on the AWS documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html#neptune-serverless-limitations) before jumping into Neptune Serverless.**
+ *
+ * Neptune serverless requires that the `engineVersion` attribute must be `1.2.0.1` or above. Also, you need to provide a cluster parameter group compatible with the family `neptune1.2`. In the example below, the default cluster parameter group is used.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = new aws.neptune.Cluster("example", {
+ *     serverlessV2ScalingConfiguration: {},
+ *     clusterIdentifier: "neptune-cluster-development",
+ *     engine: "neptune",
+ *     engineVersion: "1.2.0.1",
+ *     neptuneClusterParameterGroupName: "default.neptune1.2",
+ *     skipFinalSnapshot: true,
+ *     applyImmediately: true,
+ * });
+ * const exampleClusterInstance = new aws.neptune.ClusterInstance("example", {
+ *     clusterIdentifier: example.clusterIdentifier,
+ *     instanceClass: "db.serverless",
+ *     neptuneParameterGroupName: "default.neptune1.2",
+ * });
+ * ```
+ *
  * ## Import
  *
  * Using `pulumi import`, import `aws.neptune.Cluster` using the cluster identifier. For example:
@@ -210,7 +236,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly replicationSourceIdentifier: pulumi.Output<string | undefined>;
     /**
-     * If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      */
     declare public readonly serverlessV2ScalingConfiguration: pulumi.Output<outputs.neptune.ClusterServerlessV2ScalingConfiguration | undefined>;
     /**
@@ -470,7 +496,7 @@ export interface ClusterState {
      */
     replicationSourceIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      */
     serverlessV2ScalingConfiguration?: pulumi.Input<inputs.neptune.ClusterServerlessV2ScalingConfiguration | undefined>;
     /**
@@ -608,7 +634,7 @@ export interface ClusterArgs {
      */
     replicationSourceIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      */
     serverlessV2ScalingConfiguration?: pulumi.Input<inputs.neptune.ClusterServerlessV2ScalingConfiguration | undefined>;
     /**

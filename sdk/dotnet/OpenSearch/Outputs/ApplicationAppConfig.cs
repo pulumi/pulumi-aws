@@ -14,11 +14,11 @@ namespace Pulumi.Aws.OpenSearch.Outputs
     public sealed class ApplicationAppConfig
     {
         /// <summary>
-        /// The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+        /// Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
         /// </summary>
         public readonly string? Key;
         /// <summary>
-        /// The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+        /// Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
         /// </summary>
         public readonly string? Value;
 

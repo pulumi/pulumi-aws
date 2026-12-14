@@ -15,43 +15,59 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
     public static final VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentArgs Empty = new VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachmentArgs();
 
     /**
-     * The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+     * Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
      * 
      */
     @Import(name="endpointId", required=true)
     private Output<String> endpointId;
 
     /**
-     * @return The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+     * @return Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
      * 
      */
     public Output<String> endpointId() {
         return this.endpointId;
     }
 
+    /**
+     * Current status of the VPC endpoint association attachment.
+     * 
+     */
     @Import(name="status", required=true)
     private Output<String> status;
 
+    /**
+     * @return Current status of the VPC endpoint association attachment.
+     * 
+     */
     public Output<String> status() {
         return this.status;
     }
 
+    /**
+     * Message providing additional information about the current status of the attachment.
+     * 
+     */
     @Import(name="statusMessage", required=true)
     private Output<String> statusMessage;
 
+    /**
+     * @return Message providing additional information about the current status of the attachment.
+     * 
+     */
     public Output<String> statusMessage() {
         return this.statusMessage;
     }
 
     /**
-     * The unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
+     * Unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
      * 
      */
     @Import(name="subnetId", required=true)
     private Output<String> subnetId;
 
     /**
-     * @return The unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
+     * @return Unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
      * 
      */
     public Output<String> subnetId() {
@@ -86,7 +102,7 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
         }
 
         /**
-         * @param endpointId The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+         * @param endpointId Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
          * 
          * @return builder
          * 
@@ -97,7 +113,7 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
         }
 
         /**
-         * @param endpointId The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+         * @param endpointId Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
          * 
          * @return builder
          * 
@@ -106,26 +122,50 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
             return endpointId(Output.of(endpointId));
         }
 
+        /**
+         * @param status Current status of the VPC endpoint association attachment.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(Output<String> status) {
             $.status = status;
             return this;
         }
 
+        /**
+         * @param status Current status of the VPC endpoint association attachment.
+         * 
+         * @return builder
+         * 
+         */
         public Builder status(String status) {
             return status(Output.of(status));
         }
 
+        /**
+         * @param statusMessage Message providing additional information about the current status of the attachment.
+         * 
+         * @return builder
+         * 
+         */
         public Builder statusMessage(Output<String> statusMessage) {
             $.statusMessage = statusMessage;
             return this;
         }
 
+        /**
+         * @param statusMessage Message providing additional information about the current status of the attachment.
+         * 
+         * @return builder
+         * 
+         */
         public Builder statusMessage(String statusMessage) {
             return statusMessage(Output.of(statusMessage));
         }
 
         /**
-         * @param subnetId The unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
+         * @param subnetId Unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
          * 
          * @return builder
          * 
@@ -136,7 +176,7 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
         }
 
         /**
-         * @param subnetId The unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
+         * @param subnetId Unique identifier of the subnet that you&#39;ve specified to be used for a VPC Endpoint Association endpoint.
          * 
          * @return builder
          * 

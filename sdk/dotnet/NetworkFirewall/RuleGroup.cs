@@ -560,25 +560,25 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        /// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
         /// </summary>
         [Output("capacity")]
         public Output<int> Capacity { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly description of the rule group.
+        /// Friendly description of the rule group.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// KMS encryption configuration settings. See Encryption Configuration below for details.
+        /// KMS encryption configuration settings. See `EncryptionConfiguration` below for details.
         /// </summary>
         [Output("encryptionConfiguration")]
         public Output<Outputs.RuleGroupEncryptionConfiguration?> EncryptionConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly name of the rule group.
+        /// Friendly name of the rule group.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -590,25 +590,25 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// A configuration block that defines the rule group rules. Required unless `Rules` is specified. See Rule Group below for details.
+        /// Configuration block that defines the rule group rules. Required unless `Rules` is specified. See `RuleGroup` below for details.
         /// </summary>
         [Output("ruleGroup")]
         public Output<Outputs.RuleGroupRuleGroup> RuleGroupConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `RuleGroup` is specified.
+        /// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `RuleGroup` is specified.
         /// </summary>
         [Output("rules")]
         public Output<string?> Rules { get; private set; } = null!;
 
         /// <summary>
-        /// A map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -620,7 +620,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// A string token used when updating the rule group.
+        /// String token used when updating the rule group.
         /// </summary>
         [Output("updateToken")]
         public Output<string> UpdateToken { get; private set; } = null!;
@@ -672,25 +672,25 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class RuleGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        /// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
         /// </summary>
         [Input("capacity", required: true)]
         public Input<int> Capacity { get; set; } = null!;
 
         /// <summary>
-        /// A friendly description of the rule group.
+        /// Friendly description of the rule group.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// KMS encryption configuration settings. See Encryption Configuration below for details.
+        /// KMS encryption configuration settings. See `EncryptionConfiguration` below for details.
         /// </summary>
         [Input("encryptionConfiguration")]
         public Input<Inputs.RuleGroupEncryptionConfigurationArgs>? EncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// A friendly name of the rule group.
+        /// Friendly name of the rule group.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -702,13 +702,13 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// A configuration block that defines the rule group rules. Required unless `Rules` is specified. See Rule Group below for details.
+        /// Configuration block that defines the rule group rules. Required unless `Rules` is specified. See `RuleGroup` below for details.
         /// </summary>
         [Input("ruleGroup")]
         public Input<Inputs.RuleGroupRuleGroupArgs>? RuleGroupConfiguration { get; set; }
 
         /// <summary>
-        /// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `RuleGroup` is specified.
+        /// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `RuleGroup` is specified.
         /// </summary>
         [Input("rules")]
         public Input<string>? Rules { get; set; }
@@ -717,7 +717,7 @@ namespace Pulumi.Aws.NetworkFirewall
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -746,25 +746,25 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        /// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
         /// </summary>
         [Input("capacity")]
         public Input<int>? Capacity { get; set; }
 
         /// <summary>
-        /// A friendly description of the rule group.
+        /// Friendly description of the rule group.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// KMS encryption configuration settings. See Encryption Configuration below for details.
+        /// KMS encryption configuration settings. See `EncryptionConfiguration` below for details.
         /// </summary>
         [Input("encryptionConfiguration")]
         public Input<Inputs.RuleGroupEncryptionConfigurationGetArgs>? EncryptionConfiguration { get; set; }
 
         /// <summary>
-        /// A friendly name of the rule group.
+        /// Friendly name of the rule group.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -776,13 +776,13 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// A configuration block that defines the rule group rules. Required unless `Rules` is specified. See Rule Group below for details.
+        /// Configuration block that defines the rule group rules. Required unless `Rules` is specified. See `RuleGroup` below for details.
         /// </summary>
         [Input("ruleGroup")]
         public Input<Inputs.RuleGroupRuleGroupGetArgs>? RuleGroupConfiguration { get; set; }
 
         /// <summary>
-        /// The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `RuleGroup` is specified.
+        /// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `RuleGroup` is specified.
         /// </summary>
         [Input("rules")]
         public Input<string>? Rules { get; set; }
@@ -791,7 +791,7 @@ namespace Pulumi.Aws.NetworkFirewall
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of key:value pairs to associate with the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -803,7 +803,7 @@ namespace Pulumi.Aws.NetworkFirewall
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -818,7 +818,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// A string token used when updating the rule group.
+        /// String token used when updating the rule group.
         /// </summary>
         [Input("updateToken")]
         public Input<string>? UpdateToken { get; set; }

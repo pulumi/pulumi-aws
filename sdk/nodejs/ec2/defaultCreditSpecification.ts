@@ -72,7 +72,7 @@ export class DefaultCreditSpecification extends pulumi.CustomResource {
      */
     declare public readonly cpuCredits: pulumi.Output<string>;
     /**
-     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
      */
     declare public readonly instanceFamily: pulumi.Output<string>;
     /**
@@ -125,7 +125,7 @@ export interface DefaultCreditSpecificationState {
      */
     cpuCredits?: pulumi.Input<string | undefined>;
     /**
-     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
      */
     instanceFamily?: pulumi.Input<string | undefined>;
     /**
@@ -144,7 +144,7 @@ export interface DefaultCreditSpecificationArgs {
      */
     cpuCredits: pulumi.Input<string>;
     /**
-     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
      */
     instanceFamily: pulumi.Input<string>;
     /**

@@ -13,6 +13,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class ConnectPeerConfiguration {
+    /**
+     * @return BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+     * 
+     */
     private @Nullable List<ConnectPeerConfigurationBgpConfiguration> bgpConfigurations;
     /**
      * @return Connect peer core network address.
@@ -31,9 +35,17 @@ public final class ConnectPeerConfiguration {
      * 
      */
     private @Nullable String peerAddress;
+    /**
+     * @return Tunnel protocol used for the Connect peer.
+     * 
+     */
     private @Nullable String protocol;
 
     private ConnectPeerConfiguration() {}
+    /**
+     * @return BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+     * 
+     */
     public List<ConnectPeerConfigurationBgpConfiguration> bgpConfigurations() {
         return this.bgpConfigurations == null ? List.of() : this.bgpConfigurations;
     }
@@ -60,6 +72,10 @@ public final class ConnectPeerConfiguration {
     public Optional<String> peerAddress() {
         return Optional.ofNullable(this.peerAddress);
     }
+    /**
+     * @return Tunnel protocol used for the Connect peer.
+     * 
+     */
     public Optional<String> protocol() {
         return Optional.ofNullable(this.protocol);
     }

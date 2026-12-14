@@ -52,11 +52,11 @@ import (
 type AttachmentRoutingPolicyLabel struct {
 	pulumi.CustomResourceState
 
-	// The ID of the attachment to apply the routing policy label to.
+	// ID of the attachment to apply the routing policy label to.
 	AttachmentId pulumi.StringOutput `pulumi:"attachmentId"`
-	// The ID of the core network containing the attachment.
+	// ID of the core network containing the attachment.
 	CoreNetworkId pulumi.StringOutput `pulumi:"coreNetworkId"`
-	// The routing policy label to apply to the attachment.
+	// Routing policy label to apply to the attachment.
 	RoutingPolicyLabel pulumi.StringOutput `pulumi:"routingPolicyLabel"`
 }
 
@@ -99,20 +99,20 @@ func GetAttachmentRoutingPolicyLabel(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AttachmentRoutingPolicyLabel resources.
 type attachmentRoutingPolicyLabelState struct {
-	// The ID of the attachment to apply the routing policy label to.
+	// ID of the attachment to apply the routing policy label to.
 	AttachmentId *string `pulumi:"attachmentId"`
-	// The ID of the core network containing the attachment.
+	// ID of the core network containing the attachment.
 	CoreNetworkId *string `pulumi:"coreNetworkId"`
-	// The routing policy label to apply to the attachment.
+	// Routing policy label to apply to the attachment.
 	RoutingPolicyLabel *string `pulumi:"routingPolicyLabel"`
 }
 
 type AttachmentRoutingPolicyLabelState struct {
-	// The ID of the attachment to apply the routing policy label to.
+	// ID of the attachment to apply the routing policy label to.
 	AttachmentId pulumi.StringPtrInput
-	// The ID of the core network containing the attachment.
+	// ID of the core network containing the attachment.
 	CoreNetworkId pulumi.StringPtrInput
-	// The routing policy label to apply to the attachment.
+	// Routing policy label to apply to the attachment.
 	RoutingPolicyLabel pulumi.StringPtrInput
 }
 
@@ -127,21 +127,21 @@ func AttachmentRoutingPolicyLabelExists(ctx *pulumi.Context,
 }
 
 type attachmentRoutingPolicyLabelArgs struct {
-	// The ID of the attachment to apply the routing policy label to.
+	// ID of the attachment to apply the routing policy label to.
 	AttachmentId string `pulumi:"attachmentId"`
-	// The ID of the core network containing the attachment.
+	// ID of the core network containing the attachment.
 	CoreNetworkId string `pulumi:"coreNetworkId"`
-	// The routing policy label to apply to the attachment.
+	// Routing policy label to apply to the attachment.
 	RoutingPolicyLabel string `pulumi:"routingPolicyLabel"`
 }
 
 // The set of arguments for constructing a AttachmentRoutingPolicyLabel resource.
 type AttachmentRoutingPolicyLabelArgs struct {
-	// The ID of the attachment to apply the routing policy label to.
+	// ID of the attachment to apply the routing policy label to.
 	AttachmentId pulumi.StringInput
-	// The ID of the core network containing the attachment.
+	// ID of the core network containing the attachment.
 	CoreNetworkId pulumi.StringInput
-	// The routing policy label to apply to the attachment.
+	// Routing policy label to apply to the attachment.
 	RoutingPolicyLabel pulumi.StringInput
 }
 
@@ -232,17 +232,17 @@ func (o AttachmentRoutingPolicyLabelOutput) ToAttachmentRoutingPolicyLabelOutput
 	return o
 }
 
-// The ID of the attachment to apply the routing policy label to.
+// ID of the attachment to apply the routing policy label to.
 func (o AttachmentRoutingPolicyLabelOutput) AttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AttachmentRoutingPolicyLabel) pulumi.StringOutput { return v.AttachmentId }).(pulumi.StringOutput)
 }
 
-// The ID of the core network containing the attachment.
+// ID of the core network containing the attachment.
 func (o AttachmentRoutingPolicyLabelOutput) CoreNetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AttachmentRoutingPolicyLabel) pulumi.StringOutput { return v.CoreNetworkId }).(pulumi.StringOutput)
 }
 
-// The routing policy label to apply to the attachment.
+// Routing policy label to apply to the attachment.
 func (o AttachmentRoutingPolicyLabelOutput) RoutingPolicyLabel() pulumi.StringOutput {
 	return o.ApplyT(func(v *AttachmentRoutingPolicyLabel) pulumi.StringOutput { return v.RoutingPolicyLabel }).(pulumi.StringOutput)
 }

@@ -15,14 +15,14 @@ public final class PackagePackageSourceArgs extends com.pulumi.resources.Resourc
     public static final PackagePackageSourceArgs Empty = new PackagePackageSourceArgs();
 
     /**
-     * The name of the Amazon S3 bucket containing the package.
+     * Name of the Amazon S3 bucket containing the package.
      * 
      */
     @Import(name="s3BucketName", required=true)
     private Output<String> s3BucketName;
 
     /**
-     * @return The name of the Amazon S3 bucket containing the package.
+     * @return Name of the Amazon S3 bucket containing the package.
      * 
      */
     public Output<String> s3BucketName() {
@@ -70,7 +70,7 @@ public final class PackagePackageSourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param s3BucketName The name of the Amazon S3 bucket containing the package.
+         * @param s3BucketName Name of the Amazon S3 bucket containing the package.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class PackagePackageSourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param s3BucketName The name of the Amazon S3 bucket containing the package.
+         * @param s3BucketName Name of the Amazon S3 bucket containing the package.
          * 
          * @return builder
          * 

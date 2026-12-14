@@ -16,14 +16,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
     public static final GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationArgs Empty = new GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationArgs();
 
     /**
-     * The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+     * AWS Region code for the first edge location in the association (e.g., `us-east-1`).
      * 
      */
     @Import(name="edgeLocation", required=true)
     private Output<String> edgeLocation;
 
     /**
-     * @return The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+     * @return AWS Region code for the first edge location in the association (e.g., `us-east-1`).
      * 
      */
     public Output<String> edgeLocation() {
@@ -31,14 +31,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
     }
 
     /**
-     * The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+     * AWS Region code for the second edge location in the association (e.g., `us-west-2`).
      * 
      */
     @Import(name="peerEdgeLocation", required=true)
     private Output<String> peerEdgeLocation;
 
     /**
-     * @return The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+     * @return AWS Region code for the second edge location in the association (e.g., `us-west-2`).
      * 
      */
     public Output<String> peerEdgeLocation() {
@@ -46,14 +46,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
     }
 
     /**
-     * A set of routing policy names to apply to this edge location pair.
+     * Set of routing policy names to apply to this edge location pair.
      * 
      */
     @Import(name="routingPolicyNames", required=true)
     private Output<List<String>> routingPolicyNames;
 
     /**
-     * @return A set of routing policy names to apply to this edge location pair.
+     * @return Set of routing policy names to apply to this edge location pair.
      * 
      */
     public Output<List<String>> routingPolicyNames() {
@@ -87,7 +87,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
         }
 
         /**
-         * @param edgeLocation The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+         * @param edgeLocation AWS Region code for the first edge location in the association (e.g., `us-east-1`).
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
         }
 
         /**
-         * @param edgeLocation The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+         * @param edgeLocation AWS Region code for the first edge location in the association (e.g., `us-east-1`).
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
         }
 
         /**
-         * @param peerEdgeLocation The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+         * @param peerEdgeLocation AWS Region code for the second edge location in the association (e.g., `us-west-2`).
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
         }
 
         /**
-         * @param peerEdgeLocation The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+         * @param peerEdgeLocation AWS Region code for the second edge location in the association (e.g., `us-west-2`).
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
         }
 
         /**
-         * @param routingPolicyNames A set of routing policy names to apply to this edge location pair.
+         * @param routingPolicyNames Set of routing policy names to apply to this edge location pair.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
         }
 
         /**
-         * @param routingPolicyNames A set of routing policy names to apply to this edge location pair.
+         * @param routingPolicyNames Set of routing policy names to apply to this edge location pair.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociat
         }
 
         /**
-         * @param routingPolicyNames A set of routing policy names to apply to this edge location pair.
+         * @param routingPolicyNames Set of routing policy names to apply to this edge location pair.
          * 
          * @return builder
          * 

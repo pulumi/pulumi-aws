@@ -25,6 +25,10 @@ namespace Pulumi.Aws.ArcRegionSwitch.Outputs
         /// External ID for cross-account role assumption.
         /// </summary>
         public readonly string? ExternalId;
+        /// <summary>
+        /// Custom payload passed to the Lambda invocation.
+        /// </summary>
+        public readonly string? Payload;
 
         [OutputConstructor]
         private PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda(
@@ -32,11 +36,14 @@ namespace Pulumi.Aws.ArcRegionSwitch.Outputs
 
             string? crossAccountRole,
 
-            string? externalId)
+            string? externalId,
+
+            string? payload)
         {
             Arn = arn;
             CrossAccountRole = crossAccountRole;
             ExternalId = externalId;
+            Payload = payload;
         }
     }
 }

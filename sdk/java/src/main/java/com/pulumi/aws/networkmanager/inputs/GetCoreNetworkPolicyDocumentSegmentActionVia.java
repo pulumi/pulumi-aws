@@ -17,14 +17,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionVia extends com.pulu
     public static final GetCoreNetworkPolicyDocumentSegmentActionVia Empty = new GetCoreNetworkPolicyDocumentSegmentActionVia();
 
     /**
-     * A list of strings. The network function group to use for the service insertion action.
+     * List of strings. The network function group to use for the service insertion action.
      * 
      */
     @Import(name="networkFunctionGroups")
     private @Nullable List<String> networkFunctionGroups;
 
     /**
-     * @return A list of strings. The network function group to use for the service insertion action.
+     * @return List of strings. The network function group to use for the service insertion action.
      * 
      */
     public Optional<List<String>> networkFunctionGroups() {
@@ -32,14 +32,14 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionVia extends com.pulu
     }
 
     /**
-     * Any edge overrides and the preferred edge to use.
+     * Any edge overrides and the preferred edge to use. Detailed below.
      * 
      */
     @Import(name="withEdgeOverrides")
     private @Nullable List<GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride> withEdgeOverrides;
 
     /**
-     * @return Any edge overrides and the preferred edge to use.
+     * @return Any edge overrides and the preferred edge to use. Detailed below.
      * 
      */
     public Optional<List<GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride>> withEdgeOverrides() {
@@ -72,7 +72,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionVia extends com.pulu
         }
 
         /**
-         * @param networkFunctionGroups A list of strings. The network function group to use for the service insertion action.
+         * @param networkFunctionGroups List of strings. The network function group to use for the service insertion action.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionVia extends com.pulu
         }
 
         /**
-         * @param networkFunctionGroups A list of strings. The network function group to use for the service insertion action.
+         * @param networkFunctionGroups List of strings. The network function group to use for the service insertion action.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionVia extends com.pulu
         }
 
         /**
-         * @param withEdgeOverrides Any edge overrides and the preferred edge to use.
+         * @param withEdgeOverrides Any edge overrides and the preferred edge to use. Detailed below.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentActionVia extends com.pulu
         }
 
         /**
-         * @param withEdgeOverrides Any edge overrides and the preferred edge to use.
+         * @param withEdgeOverrides Any edge overrides and the preferred edge to use. Detailed below.
          * 
          * @return builder
          * 

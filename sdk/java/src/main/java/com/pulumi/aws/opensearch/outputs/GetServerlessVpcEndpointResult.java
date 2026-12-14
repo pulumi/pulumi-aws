@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServerlessVpcEndpointResult {
     /**
-     * @return The date the endpoint was created.
+     * @return Date the endpoint was created.
      * 
      */
     private String createdDate;
@@ -22,31 +22,31 @@ public final class GetServerlessVpcEndpointResult {
      */
     private String id;
     /**
-     * @return The name of the endpoint.
+     * @return Name of the endpoint.
      * 
      */
     private String name;
     private String region;
     /**
-     * @return The IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
+     * @return IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
      * 
      */
     private List<String> securityGroupIds;
     /**
-     * @return The IDs of the subnets from which you access OpenSearch Serverless.
+     * @return IDs of the subnets from which you access OpenSearch Serverless.
      * 
      */
     private List<String> subnetIds;
     private String vpcEndpointId;
     /**
-     * @return The ID of the VPC from which you access OpenSearch Serverless.
+     * @return ID of the VPC from which you access OpenSearch Serverless.
      * 
      */
     private String vpcId;
 
     private GetServerlessVpcEndpointResult() {}
     /**
-     * @return The date the endpoint was created.
+     * @return Date the endpoint was created.
      * 
      */
     public String createdDate() {
@@ -60,7 +60,7 @@ public final class GetServerlessVpcEndpointResult {
         return this.id;
     }
     /**
-     * @return The name of the endpoint.
+     * @return Name of the endpoint.
      * 
      */
     public String name() {
@@ -70,14 +70,14 @@ public final class GetServerlessVpcEndpointResult {
         return this.region;
     }
     /**
-     * @return The IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
+     * @return IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * @return The IDs of the subnets from which you access OpenSearch Serverless.
+     * @return IDs of the subnets from which you access OpenSearch Serverless.
      * 
      */
     public List<String> subnetIds() {
@@ -87,7 +87,7 @@ public final class GetServerlessVpcEndpointResult {
         return this.vpcEndpointId;
     }
     /**
-     * @return The ID of the VPC from which you access OpenSearch Serverless.
+     * @return ID of the VPC from which you access OpenSearch Serverless.
      * 
      */
     public String vpcId() {

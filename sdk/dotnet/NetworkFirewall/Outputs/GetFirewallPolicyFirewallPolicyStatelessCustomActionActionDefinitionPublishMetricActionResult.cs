@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionResult
     {
+        /// <summary>
+        /// Set of dimension settings used for Amazon CloudWatch custom metrics. See `Dimension` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionResult> Dimensions;
 
         [OutputConstructor]

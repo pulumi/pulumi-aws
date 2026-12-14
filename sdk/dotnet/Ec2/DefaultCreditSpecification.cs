@@ -47,7 +47,7 @@ namespace Pulumi.Aws.Ec2
         public Output<string> CpuCredits { get; private set; } = null!;
 
         /// <summary>
-        /// Instance family. Valid values are `T2`, `T3`, `T3a`, `T4g`.
+        /// Instance family. Valid values are `T2`, `T3`, `T3a`, `T4g`, `T8i`, `T9g`.
         /// </summary>
         [Output("instanceFamily")]
         public Output<string> InstanceFamily { get; private set; } = null!;
@@ -114,7 +114,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string> CpuCredits { get; set; } = null!;
 
         /// <summary>
-        /// Instance family. Valid values are `T2`, `T3`, `T3a`, `T4g`.
+        /// Instance family. Valid values are `T2`, `T3`, `T3a`, `T4g`, `T8i`, `T9g`.
         /// </summary>
         [Input("instanceFamily", required: true)]
         public Input<string> InstanceFamily { get; set; } = null!;
@@ -143,7 +143,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? CpuCredits { get; set; }
 
         /// <summary>
-        /// Instance family. Valid values are `T2`, `T3`, `T3a`, `T4g`.
+        /// Instance family. Valid values are `T2`, `T3`, `T3a`, `T4g`, `T8i`, `T9g`.
         /// </summary>
         [Input("instanceFamily")]
         public Input<string>? InstanceFamily { get; set; }

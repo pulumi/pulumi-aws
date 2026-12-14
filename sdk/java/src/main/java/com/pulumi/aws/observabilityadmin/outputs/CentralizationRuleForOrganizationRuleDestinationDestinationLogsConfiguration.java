@@ -15,50 +15,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration {
     /**
-     * @return Configuration block for backup settings. See `backupConfiguration` below.
+     * @return Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration backupConfiguration;
     /**
-     * @return Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+     * @return Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration logGroupNameConfiguration;
     /**
-     * @return Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+     * @return Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration logsEncryptionConfiguration;
     /**
-     * @return Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+     * @return Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
      * 
      */
     private @Nullable CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration tagPropagationConfiguration;
 
     private CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration() {}
     /**
-     * @return Configuration block for backup settings. See `backupConfiguration` below.
+     * @return Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration> backupConfiguration() {
         return Optional.ofNullable(this.backupConfiguration);
     }
     /**
-     * @return Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+     * @return Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration> logGroupNameConfiguration() {
         return Optional.ofNullable(this.logGroupNameConfiguration);
     }
     /**
-     * @return Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+     * @return Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration> logsEncryptionConfiguration() {
         return Optional.ofNullable(this.logsEncryptionConfiguration);
     }
     /**
-     * @return Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+     * @return Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
      * 
      */
     public Optional<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration> tagPropagationConfiguration() {

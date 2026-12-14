@@ -24,7 +24,7 @@ type OrganizationAccount struct {
 	JoinedMethod *string `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp *string `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name *string `pulumi:"name"`
 	// State of the account.
 	State *string `pulumi:"state"`
@@ -56,7 +56,7 @@ type OrganizationAccountArgs struct {
 	JoinedMethod pulumi.StringPtrInput `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp pulumi.StringPtrInput `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// State of the account.
 	State pulumi.StringPtrInput `pulumi:"state"`
@@ -142,7 +142,7 @@ func (o OrganizationAccountOutput) JoinedTimestamp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationAccount) *string { return v.JoinedTimestamp }).(pulumi.StringPtrOutput)
 }
 
-// Name of the policy type.
+// Name of the root.
 func (o OrganizationAccountOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationAccount) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -190,7 +190,7 @@ type OrganizationNonMasterAccount struct {
 	JoinedMethod *string `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp *string `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name *string `pulumi:"name"`
 	// State of the account.
 	State *string `pulumi:"state"`
@@ -222,7 +222,7 @@ type OrganizationNonMasterAccountArgs struct {
 	JoinedMethod pulumi.StringPtrInput `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp pulumi.StringPtrInput `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// State of the account.
 	State pulumi.StringPtrInput `pulumi:"state"`
@@ -308,7 +308,7 @@ func (o OrganizationNonMasterAccountOutput) JoinedTimestamp() pulumi.StringPtrOu
 	return o.ApplyT(func(v OrganizationNonMasterAccount) *string { return v.JoinedTimestamp }).(pulumi.StringPtrOutput)
 }
 
-// Name of the policy type.
+// Name of the root.
 func (o OrganizationNonMasterAccountOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationNonMasterAccount) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -350,7 +350,7 @@ type OrganizationRoot struct {
 	Arn *string `pulumi:"arn"`
 	// Identifier of the root.
 	Id *string `pulumi:"id"`
-	// Name of the policy type.
+	// Name of the root.
 	Name *string `pulumi:"name"`
 	// List of policy types enabled for this root. All elements have these attributes:
 	PolicyTypes []OrganizationRootPolicyType `pulumi:"policyTypes"`
@@ -372,7 +372,7 @@ type OrganizationRootArgs struct {
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
 	// Identifier of the root.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// Name of the policy type.
+	// Name of the root.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// List of policy types enabled for this root. All elements have these attributes:
 	PolicyTypes OrganizationRootPolicyTypeArrayInput `pulumi:"policyTypes"`
@@ -439,7 +439,7 @@ func (o OrganizationRootOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationRoot) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// Name of the policy type.
+// Name of the root.
 func (o OrganizationRootOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationRoot) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -472,7 +472,8 @@ func (o OrganizationRootArrayOutput) Index(i pulumi.IntInput) OrganizationRootOu
 type OrganizationRootPolicyType struct {
 	// Status of the policy type as it relates to the associated root.
 	Status *string `pulumi:"status"`
-	Type   *string `pulumi:"type"`
+	// Type of the policy.
+	Type *string `pulumi:"type"`
 }
 
 // OrganizationRootPolicyTypeInput is an input type that accepts OrganizationRootPolicyTypeArgs and OrganizationRootPolicyTypeOutput values.
@@ -489,7 +490,8 @@ type OrganizationRootPolicyTypeInput interface {
 type OrganizationRootPolicyTypeArgs struct {
 	// Status of the policy type as it relates to the associated root.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	Type   pulumi.StringPtrInput `pulumi:"type"`
+	// Type of the policy.
+	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
 func (OrganizationRootPolicyTypeArgs) ElementType() reflect.Type {
@@ -548,6 +550,7 @@ func (o OrganizationRootPolicyTypeOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationRootPolicyType) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// Type of the policy.
 func (o OrganizationRootPolicyTypeOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationRootPolicyType) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -579,7 +582,7 @@ type OrganizationalUnitAccount struct {
 	Email *string `pulumi:"email"`
 	// Identifier of the organization unit
 	Id *string `pulumi:"id"`
-	// The name for the organizational unit
+	// Name for the organizational unit
 	Name *string `pulumi:"name"`
 }
 
@@ -601,7 +604,7 @@ type OrganizationalUnitAccountArgs struct {
 	Email pulumi.StringPtrInput `pulumi:"email"`
 	// Identifier of the organization unit
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// The name for the organizational unit
+	// Name for the organizational unit
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -671,7 +674,7 @@ func (o OrganizationalUnitAccountOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationalUnitAccount) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// The name for the organizational unit
+// Name for the organizational unit
 func (o OrganizationalUnitAccountOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationalUnitAccount) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -697,21 +700,21 @@ func (o OrganizationalUnitAccountArrayOutput) Index(i pulumi.IntInput) Organizat
 }
 
 type GetDelegatedAdministratorsDelegatedAdministrator struct {
-	// The ARN of the delegated administrator's account.
+	// ARN of the delegated administrator's account.
 	Arn string `pulumi:"arn"`
-	// The date when the account was made a delegated administrator.
+	// Date when the account was made a delegated administrator.
 	DelegationEnabledDate string `pulumi:"delegationEnabledDate"`
-	// The email address that is associated with the delegated administrator's AWS account.
+	// Email address that is associated with the delegated administrator's AWS account.
 	Email string `pulumi:"email"`
-	// The unique identifier (ID) of the delegated administrator's account.
+	// Unique identifier (ID) of the delegated administrator's account.
 	Id string `pulumi:"id"`
-	// The method by which the delegated administrator's account joined the organization.
+	// Method by which the delegated administrator's account joined the organization.
 	JoinedMethod string `pulumi:"joinedMethod"`
-	// The date when the delegated administrator's account became a part of the organization.
+	// Date when the delegated administrator's account became a part of the organization.
 	JoinedTimestamp string `pulumi:"joinedTimestamp"`
-	// The friendly name of the delegated administrator's account.
+	// Friendly name of the delegated administrator's account.
 	Name string `pulumi:"name"`
-	// The status of the delegated administrator's account in the organization.
+	// Status of the delegated administrator's account in the organization.
 	Status string `pulumi:"status"`
 }
 
@@ -727,21 +730,21 @@ type GetDelegatedAdministratorsDelegatedAdministratorInput interface {
 }
 
 type GetDelegatedAdministratorsDelegatedAdministratorArgs struct {
-	// The ARN of the delegated administrator's account.
+	// ARN of the delegated administrator's account.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// The date when the account was made a delegated administrator.
+	// Date when the account was made a delegated administrator.
 	DelegationEnabledDate pulumi.StringInput `pulumi:"delegationEnabledDate"`
-	// The email address that is associated with the delegated administrator's AWS account.
+	// Email address that is associated with the delegated administrator's AWS account.
 	Email pulumi.StringInput `pulumi:"email"`
-	// The unique identifier (ID) of the delegated administrator's account.
+	// Unique identifier (ID) of the delegated administrator's account.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The method by which the delegated administrator's account joined the organization.
+	// Method by which the delegated administrator's account joined the organization.
 	JoinedMethod pulumi.StringInput `pulumi:"joinedMethod"`
-	// The date when the delegated administrator's account became a part of the organization.
+	// Date when the delegated administrator's account became a part of the organization.
 	JoinedTimestamp pulumi.StringInput `pulumi:"joinedTimestamp"`
-	// The friendly name of the delegated administrator's account.
+	// Friendly name of the delegated administrator's account.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The status of the delegated administrator's account in the organization.
+	// Status of the delegated administrator's account in the organization.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -796,42 +799,42 @@ func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) ToGetDelegatedAd
 	return o
 }
 
-// The ARN of the delegated administrator's account.
+// ARN of the delegated administrator's account.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The date when the account was made a delegated administrator.
+// Date when the account was made a delegated administrator.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) DelegationEnabledDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.DelegationEnabledDate }).(pulumi.StringOutput)
 }
 
-// The email address that is associated with the delegated administrator's AWS account.
+// Email address that is associated with the delegated administrator's AWS account.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.Email }).(pulumi.StringOutput)
 }
 
-// The unique identifier (ID) of the delegated administrator's account.
+// Unique identifier (ID) of the delegated administrator's account.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The method by which the delegated administrator's account joined the organization.
+// Method by which the delegated administrator's account joined the organization.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) JoinedMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.JoinedMethod }).(pulumi.StringOutput)
 }
 
-// The date when the delegated administrator's account became a part of the organization.
+// Date when the delegated administrator's account became a part of the organization.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) JoinedTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.JoinedTimestamp }).(pulumi.StringOutput)
 }
 
-// The friendly name of the delegated administrator's account.
+// Friendly name of the delegated administrator's account.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The status of the delegated administrator's account in the organization.
+// Status of the delegated administrator's account in the organization.
 func (o GetDelegatedAdministratorsDelegatedAdministratorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedAdministratorsDelegatedAdministrator) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -857,9 +860,9 @@ func (o GetDelegatedAdministratorsDelegatedAdministratorArrayOutput) Index(i pul
 }
 
 type GetDelegatedServicesDelegatedService struct {
-	// The date that the account became a delegated administrator for this service.
+	// Date that the account became a delegated administrator for this service.
 	DelegationEnabledDate string `pulumi:"delegationEnabledDate"`
-	// The name of an AWS service that can request an operation for the specified service.
+	// Name of an AWS service that can request an operation for the specified service.
 	ServicePrincipal string `pulumi:"servicePrincipal"`
 }
 
@@ -875,9 +878,9 @@ type GetDelegatedServicesDelegatedServiceInput interface {
 }
 
 type GetDelegatedServicesDelegatedServiceArgs struct {
-	// The date that the account became a delegated administrator for this service.
+	// Date that the account became a delegated administrator for this service.
 	DelegationEnabledDate pulumi.StringInput `pulumi:"delegationEnabledDate"`
-	// The name of an AWS service that can request an operation for the specified service.
+	// Name of an AWS service that can request an operation for the specified service.
 	ServicePrincipal pulumi.StringInput `pulumi:"servicePrincipal"`
 }
 
@@ -932,12 +935,12 @@ func (o GetDelegatedServicesDelegatedServiceOutput) ToGetDelegatedServicesDelega
 	return o
 }
 
-// The date that the account became a delegated administrator for this service.
+// Date that the account became a delegated administrator for this service.
 func (o GetDelegatedServicesDelegatedServiceOutput) DelegationEnabledDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedServicesDelegatedService) string { return v.DelegationEnabledDate }).(pulumi.StringOutput)
 }
 
-// The name of an AWS service that can request an operation for the specified service.
+// Name of an AWS service that can request an operation for the specified service.
 func (o GetDelegatedServicesDelegatedServiceOutput) ServicePrincipal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDelegatedServicesDelegatedService) string { return v.ServicePrincipal }).(pulumi.StringOutput)
 }
@@ -973,7 +976,7 @@ type GetOrganizationAccount struct {
 	JoinedMethod string `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp string `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name string `pulumi:"name"`
 	// State of the account.
 	State string `pulumi:"state"`
@@ -1005,7 +1008,7 @@ type GetOrganizationAccountArgs struct {
 	JoinedMethod pulumi.StringInput `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp pulumi.StringInput `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name pulumi.StringInput `pulumi:"name"`
 	// State of the account.
 	State pulumi.StringInput `pulumi:"state"`
@@ -1091,7 +1094,7 @@ func (o GetOrganizationAccountOutput) JoinedTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationAccount) string { return v.JoinedTimestamp }).(pulumi.StringOutput)
 }
 
-// Name of the policy type.
+// Name of the root.
 func (o GetOrganizationAccountOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationAccount) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1139,7 +1142,7 @@ type GetOrganizationNonMasterAccount struct {
 	JoinedMethod string `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp string `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name string `pulumi:"name"`
 	// State of the account.
 	State string `pulumi:"state"`
@@ -1171,7 +1174,7 @@ type GetOrganizationNonMasterAccountArgs struct {
 	JoinedMethod pulumi.StringInput `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp pulumi.StringInput `pulumi:"joinedTimestamp"`
-	// Name of the policy type.
+	// Name of the root.
 	Name pulumi.StringInput `pulumi:"name"`
 	// State of the account.
 	State pulumi.StringInput `pulumi:"state"`
@@ -1257,7 +1260,7 @@ func (o GetOrganizationNonMasterAccountOutput) JoinedTimestamp() pulumi.StringOu
 	return o.ApplyT(func(v GetOrganizationNonMasterAccount) string { return v.JoinedTimestamp }).(pulumi.StringOutput)
 }
 
-// Name of the policy type.
+// Name of the root.
 func (o GetOrganizationNonMasterAccountOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationNonMasterAccount) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1299,7 +1302,7 @@ type GetOrganizationRoot struct {
 	Arn string `pulumi:"arn"`
 	// Identifier of the root.
 	Id string `pulumi:"id"`
-	// Name of the policy type.
+	// Name of the root.
 	Name string `pulumi:"name"`
 	// List of policy types enabled for this root. All elements have these attributes:
 	PolicyTypes []GetOrganizationRootPolicyType `pulumi:"policyTypes"`
@@ -1321,7 +1324,7 @@ type GetOrganizationRootArgs struct {
 	Arn pulumi.StringInput `pulumi:"arn"`
 	// Identifier of the root.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Name of the policy type.
+	// Name of the root.
 	Name pulumi.StringInput `pulumi:"name"`
 	// List of policy types enabled for this root. All elements have these attributes:
 	PolicyTypes GetOrganizationRootPolicyTypeArrayInput `pulumi:"policyTypes"`
@@ -1388,7 +1391,7 @@ func (o GetOrganizationRootOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationRoot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the policy type.
+// Name of the root.
 func (o GetOrganizationRootOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationRoot) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1421,7 +1424,8 @@ func (o GetOrganizationRootArrayOutput) Index(i pulumi.IntInput) GetOrganization
 type GetOrganizationRootPolicyType struct {
 	// Status of the policy type as it relates to the associated root.
 	Status string `pulumi:"status"`
-	Type   string `pulumi:"type"`
+	// Type of the policy.
+	Type string `pulumi:"type"`
 }
 
 // GetOrganizationRootPolicyTypeInput is an input type that accepts GetOrganizationRootPolicyTypeArgs and GetOrganizationRootPolicyTypeOutput values.
@@ -1438,7 +1442,8 @@ type GetOrganizationRootPolicyTypeInput interface {
 type GetOrganizationRootPolicyTypeArgs struct {
 	// Status of the policy type as it relates to the associated root.
 	Status pulumi.StringInput `pulumi:"status"`
-	Type   pulumi.StringInput `pulumi:"type"`
+	// Type of the policy.
+	Type pulumi.StringInput `pulumi:"type"`
 }
 
 func (GetOrganizationRootPolicyTypeArgs) ElementType() reflect.Type {
@@ -1497,6 +1502,7 @@ func (o GetOrganizationRootPolicyTypeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationRootPolicyType) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// Type of the policy.
 func (o GetOrganizationRootPolicyTypeOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationRootPolicyType) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1522,9 +1528,9 @@ func (o GetOrganizationRootPolicyTypeArrayOutput) Index(i pulumi.IntInput) GetOr
 }
 
 type GetOrganizationalUnitChildAccountsAccount struct {
-	// The ARN of the account.
+	// ARN of the account.
 	Arn string `pulumi:"arn"`
-	// The email address associated with the AWS account.
+	// Email address associated with the AWS account.
 	Email string `pulumi:"email"`
 	// Parent identifier of the organizational units.
 	Id string `pulumi:"id"`
@@ -1532,7 +1538,7 @@ type GetOrganizationalUnitChildAccountsAccount struct {
 	JoinedMethod string `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp string `pulumi:"joinedTimestamp"`
-	// The friendly name of the account.
+	// Friendly name of the account.
 	Name string `pulumi:"name"`
 	// State of the account in the organization.
 	State string `pulumi:"state"`
@@ -1554,9 +1560,9 @@ type GetOrganizationalUnitChildAccountsAccountInput interface {
 }
 
 type GetOrganizationalUnitChildAccountsAccountArgs struct {
-	// The ARN of the account.
+	// ARN of the account.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// The email address associated with the AWS account.
+	// Email address associated with the AWS account.
 	Email pulumi.StringInput `pulumi:"email"`
 	// Parent identifier of the organizational units.
 	Id pulumi.StringInput `pulumi:"id"`
@@ -1564,7 +1570,7 @@ type GetOrganizationalUnitChildAccountsAccountArgs struct {
 	JoinedMethod pulumi.StringInput `pulumi:"joinedMethod"`
 	// Date the account became a part of the organization.
 	JoinedTimestamp pulumi.StringInput `pulumi:"joinedTimestamp"`
-	// The friendly name of the account.
+	// Friendly name of the account.
 	Name pulumi.StringInput `pulumi:"name"`
 	// State of the account in the organization.
 	State pulumi.StringInput `pulumi:"state"`
@@ -1625,12 +1631,12 @@ func (o GetOrganizationalUnitChildAccountsAccountOutput) ToGetOrganizationalUnit
 	return o
 }
 
-// The ARN of the account.
+// ARN of the account.
 func (o GetOrganizationalUnitChildAccountsAccountOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationalUnitChildAccountsAccount) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The email address associated with the AWS account.
+// Email address associated with the AWS account.
 func (o GetOrganizationalUnitChildAccountsAccountOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationalUnitChildAccountsAccount) string { return v.Email }).(pulumi.StringOutput)
 }
@@ -1650,7 +1656,7 @@ func (o GetOrganizationalUnitChildAccountsAccountOutput) JoinedTimestamp() pulum
 	return o.ApplyT(func(v GetOrganizationalUnitChildAccountsAccount) string { return v.JoinedTimestamp }).(pulumi.StringOutput)
 }
 
-// The friendly name of the account.
+// Friendly name of the account.
 func (o GetOrganizationalUnitChildAccountsAccountOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationalUnitChildAccountsAccount) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1688,9 +1694,9 @@ func (o GetOrganizationalUnitChildAccountsAccountArrayOutput) Index(i pulumi.Int
 }
 
 type GetOrganizationalUnitDescendantAccountsAccount struct {
-	// The ARN of the account.
+	// ARN of the account.
 	Arn string `pulumi:"arn"`
-	// The email address associated with the AWS account.
+	// Email address associated with the AWS account.
 	Email string `pulumi:"email"`
 	// Parent identifier of the organizational units.
 	Id string `pulumi:"id"`
@@ -1720,9 +1726,9 @@ type GetOrganizationalUnitDescendantAccountsAccountInput interface {
 }
 
 type GetOrganizationalUnitDescendantAccountsAccountArgs struct {
-	// The ARN of the account.
+	// ARN of the account.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// The email address associated with the AWS account.
+	// Email address associated with the AWS account.
 	Email pulumi.StringInput `pulumi:"email"`
 	// Parent identifier of the organizational units.
 	Id pulumi.StringInput `pulumi:"id"`
@@ -1791,12 +1797,12 @@ func (o GetOrganizationalUnitDescendantAccountsAccountOutput) ToGetOrganizationa
 	return o
 }
 
-// The ARN of the account.
+// ARN of the account.
 func (o GetOrganizationalUnitDescendantAccountsAccountOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationalUnitDescendantAccountsAccount) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The email address associated with the AWS account.
+// Email address associated with the AWS account.
 func (o GetOrganizationalUnitDescendantAccountsAccountOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationalUnitDescendantAccountsAccount) string { return v.Email }).(pulumi.StringOutput)
 }

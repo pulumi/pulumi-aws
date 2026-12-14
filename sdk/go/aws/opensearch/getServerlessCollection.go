@@ -55,10 +55,10 @@ type LookupServerlessCollectionArgs struct {
 	// ID of the collection.
 	Id *string `pulumi:"id"`
 	// Name of the collection.
-	//
-	// > Exactly one of `id` or `name` is required.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	//
+	// > Exactly one of `id` or `name` is required.
 	Region *string `pulumi:"region"`
 }
 
@@ -74,19 +74,20 @@ type LookupServerlessCollectionResult struct {
 	DashboardEndpoint string `pulumi:"dashboardEndpoint"`
 	// Description of the collection.
 	Description string `pulumi:"description"`
-	// A failure code associated with the collection.
-	FailureCode    string `pulumi:"failureCode"`
+	// Failure code associated with the collection.
+	FailureCode string `pulumi:"failureCode"`
+	// Failure message associated with the collection.
 	FailureMessage string `pulumi:"failureMessage"`
 	Id             string `pulumi:"id"`
-	// The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+	// ARN of the Amazon Web Services KMS key used to encrypt the collection.
 	KmsKeyArn string `pulumi:"kmsKeyArn"`
 	// Date the Collection was last modified.
 	LastModifiedDate string `pulumi:"lastModifiedDate"`
 	Name             string `pulumi:"name"`
 	Region           string `pulumi:"region"`
-	// Indicates whether standby replicas should be used for a collection.
+	// Whether standby replicas should be used for a collection.
 	StandbyReplicas string `pulumi:"standbyReplicas"`
-	// A map of tags to assign to the collection.
+	// Map of tags assigned to the collection.
 	Tags map[string]string `pulumi:"tags"`
 	// Type of collection.
 	Type string `pulumi:"type"`
@@ -102,10 +103,10 @@ type LookupServerlessCollectionOutputArgs struct {
 	// ID of the collection.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// Name of the collection.
-	//
-	// > Exactly one of `id` or `name` is required.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	//
+	// > Exactly one of `id` or `name` is required.
 	Region pulumi.StringPtrInput `pulumi:"region"`
 }
 
@@ -153,11 +154,12 @@ func (o LookupServerlessCollectionResultOutput) Description() pulumi.StringOutpu
 	return o.ApplyT(func(v LookupServerlessCollectionResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// A failure code associated with the collection.
+// Failure code associated with the collection.
 func (o LookupServerlessCollectionResultOutput) FailureCode() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionResult) string { return v.FailureCode }).(pulumi.StringOutput)
 }
 
+// Failure message associated with the collection.
 func (o LookupServerlessCollectionResultOutput) FailureMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionResult) string { return v.FailureMessage }).(pulumi.StringOutput)
 }
@@ -166,7 +168,7 @@ func (o LookupServerlessCollectionResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+// ARN of the Amazon Web Services KMS key used to encrypt the collection.
 func (o LookupServerlessCollectionResultOutput) KmsKeyArn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionResult) string { return v.KmsKeyArn }).(pulumi.StringOutput)
 }
@@ -184,12 +186,12 @@ func (o LookupServerlessCollectionResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Indicates whether standby replicas should be used for a collection.
+// Whether standby replicas should be used for a collection.
 func (o LookupServerlessCollectionResultOutput) StandbyReplicas() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionResult) string { return v.StandbyReplicas }).(pulumi.StringOutput)
 }
 
-// A map of tags to assign to the collection.
+// Map of tags assigned to the collection.
 func (o LookupServerlessCollectionResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupServerlessCollectionResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

@@ -111,7 +111,7 @@ namespace Pulumi.Aws.OpenSearch
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether standby replicas should be used for collections in this group. Valid values are `ENABLED` and `DISABLED`. If `Generation` is set to `NEXTGEN`, this argument must be set to `ENABLED`.
+        /// Whether standby replicas should be used for collections in this group. Valid values are `ENABLED` and `DISABLED`. If `Generation` is set to `NEXTGEN`, this argument must be set to `ENABLED`.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -119,13 +119,13 @@ namespace Pulumi.Aws.OpenSearch
         public Output<string> StandbyReplicas { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the collection group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the collection group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Indicates whether standby replicas should be used for collections in this group. Valid values are `ENABLED` and `DISABLED`. If `Generation` is set to `NEXTGEN`, this argument must be set to `ENABLED`.
+        /// Whether standby replicas should be used for collections in this group. Valid values are `ENABLED` and `DISABLED`. If `Generation` is set to `NEXTGEN`, this argument must be set to `ENABLED`.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -224,7 +224,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the collection group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the collection group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -289,7 +289,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Indicates whether standby replicas should be used for collections in this group. Valid values are `ENABLED` and `DISABLED`. If `Generation` is set to `NEXTGEN`, this argument must be set to `ENABLED`.
+        /// Whether standby replicas should be used for collections in this group. Valid values are `ENABLED` and `DISABLED`. If `Generation` is set to `NEXTGEN`, this argument must be set to `ENABLED`.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -300,7 +300,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the collection group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the collection group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -312,7 +312,7 @@ namespace Pulumi.Aws.OpenSearch
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

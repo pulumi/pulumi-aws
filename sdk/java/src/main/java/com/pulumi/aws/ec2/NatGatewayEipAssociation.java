@@ -68,27 +68,35 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation")
 public class NatGatewayEipAssociation extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * ID of the Elastic IP Allocation to associate with the NAT Gateway.
      * 
      */
     @Export(name="allocationId", refs={String.class}, tree="[0]")
     private Output<String> allocationId;
 
     /**
-     * @return The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * @return ID of the Elastic IP Allocation to associate with the NAT Gateway.
      * 
      */
     public Output<String> allocationId() {
         return this.allocationId;
     }
+    /**
+     * ID of the association between the Elastic IP address and the NAT Gateway.
+     * 
+     */
     @Export(name="associationId", refs={String.class}, tree="[0]")
     private Output<String> associationId;
 
+    /**
+     * @return ID of the association between the Elastic IP address and the NAT Gateway.
+     * 
+     */
     public Output<String> associationId() {
         return this.associationId;
     }
     /**
-     * The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * ID of the NAT Gateway to associate the Elastic IP Allocation to.
      * 
      * The following arguments are optional:
      * 
@@ -97,7 +105,7 @@ public class NatGatewayEipAssociation extends com.pulumi.resources.CustomResourc
     private Output<String> natGatewayId;
 
     /**
-     * @return The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * @return ID of the NAT Gateway to associate the Elastic IP Allocation to.
      * 
      * The following arguments are optional:
      * 

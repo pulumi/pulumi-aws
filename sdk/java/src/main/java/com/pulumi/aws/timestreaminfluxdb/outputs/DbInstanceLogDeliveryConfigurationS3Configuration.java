@@ -19,8 +19,6 @@ public final class DbInstanceLogDeliveryConfigurationS3Configuration {
     /**
      * @return Whether log delivery to the S3 bucket is enabled.
      * 
-     * **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
-     * 
      */
     private Boolean enabled;
 
@@ -34,8 +32,6 @@ public final class DbInstanceLogDeliveryConfigurationS3Configuration {
     }
     /**
      * @return Whether log delivery to the S3 bucket is enabled.
-     * 
-     * **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
      * 
      */
     public Boolean enabled() {

@@ -32,13 +32,13 @@ class ApplicationArgs:
         """
         The set of arguments for constructing a Application resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationAppConfigArgs']]] app_configs: Configuration block(s) for OpenSearch application settings. See App Config below.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationDataSourceArgs']]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
-        :param pulumi.Input['ApplicationIamIdentityCenterOptionsArgs'] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationAppConfigArgs']]] app_configs: Configuration block(s) for OpenSearch application settings. See `app_config` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationDataSourceArgs']]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See `data_source` Block below.
+        :param pulumi.Input['ApplicationIamIdentityCenterOptionsArgs'] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iam_identity_center_options` Block below.
         :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt the application's data at rest.
-        :param pulumi.Input[_builtins.str] name: The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        :param pulumi.Input[_builtins.str] name: Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         if app_configs is not None:
             pulumi.set(__self__, "app_configs", app_configs)
@@ -61,7 +61,7 @@ class ApplicationArgs:
     @pulumi.getter(name="appConfigs")
     def app_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationAppConfigArgs']]]]:
         """
-        Configuration block(s) for OpenSearch application settings. See App Config below.
+        Configuration block(s) for OpenSearch application settings. See `app_config` Block below.
         """
         return pulumi.get(self, "app_configs")
 
@@ -73,7 +73,7 @@ class ApplicationArgs:
     @pulumi.getter(name="dataSources")
     def data_sources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationDataSourceArgs']]]]:
         """
-        Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        Configuration block(s) for data sources to link to the OpenSearch application. See `data_source` Block below.
         """
         return pulumi.get(self, "data_sources")
 
@@ -85,7 +85,7 @@ class ApplicationArgs:
     @pulumi.getter(name="iamIdentityCenterOptions")
     def iam_identity_center_options(self) -> pulumi.Input[Optional['ApplicationIamIdentityCenterOptionsArgs']]:
         """
-        Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iam_identity_center_options` Block below.
         """
         return pulumi.get(self, "iam_identity_center_options")
 
@@ -109,7 +109,7 @@ class ApplicationArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         """
         return pulumi.get(self, "name")
 
@@ -133,7 +133,7 @@ class ApplicationArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -168,16 +168,16 @@ class _ApplicationState:
         """
         Input properties used for looking up and filtering Application resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationAppConfigArgs']]] app_configs: Configuration block(s) for OpenSearch application settings. See App Config below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationAppConfigArgs']]] app_configs: Configuration block(s) for OpenSearch application settings. See `app_config` Block below.
         :param pulumi.Input[_builtins.str] arn: ARN of the OpenSearch application.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationDataSourceArgs']]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationDataSourceArgs']]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See `data_source` Block below.
         :param pulumi.Input[_builtins.str] endpoint: Endpoint URL of the OpenSearch application.
-        :param pulumi.Input['ApplicationIamIdentityCenterOptionsArgs'] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        :param pulumi.Input['ApplicationIamIdentityCenterOptionsArgs'] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iam_identity_center_options` Block below.
         :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt the application's data at rest.
-        :param pulumi.Input[_builtins.str] name: The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        :param pulumi.Input[_builtins.str] name: Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if app_configs is not None:
             pulumi.set(__self__, "app_configs", app_configs)
@@ -206,7 +206,7 @@ class _ApplicationState:
     @pulumi.getter(name="appConfigs")
     def app_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationAppConfigArgs']]]]:
         """
-        Configuration block(s) for OpenSearch application settings. See App Config below.
+        Configuration block(s) for OpenSearch application settings. See `app_config` Block below.
         """
         return pulumi.get(self, "app_configs")
 
@@ -230,7 +230,7 @@ class _ApplicationState:
     @pulumi.getter(name="dataSources")
     def data_sources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationDataSourceArgs']]]]:
         """
-        Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        Configuration block(s) for data sources to link to the OpenSearch application. See `data_source` Block below.
         """
         return pulumi.get(self, "data_sources")
 
@@ -254,7 +254,7 @@ class _ApplicationState:
     @pulumi.getter(name="iamIdentityCenterOptions")
     def iam_identity_center_options(self) -> pulumi.Input[Optional['ApplicationIamIdentityCenterOptionsArgs']]:
         """
-        Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iam_identity_center_options` Block below.
         """
         return pulumi.get(self, "iam_identity_center_options")
 
@@ -278,7 +278,7 @@ class _ApplicationState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         """
         return pulumi.get(self, "name")
 
@@ -302,7 +302,7 @@ class _ApplicationState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -314,7 +314,7 @@ class _ApplicationState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -513,13 +513,13 @@ class Application(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationAppConfigArgs', 'ApplicationAppConfigArgsDict', 'outputs.ApplicationAppConfig']]]] app_configs: Configuration block(s) for OpenSearch application settings. See App Config below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationDataSourceArgs', 'ApplicationDataSourceArgsDict', 'outputs.ApplicationDataSource']]]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
-        :param pulumi.Input[Union['ApplicationIamIdentityCenterOptionsArgs', 'ApplicationIamIdentityCenterOptionsArgsDict', 'outputs.ApplicationIamIdentityCenterOptions']] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationAppConfigArgs', 'ApplicationAppConfigArgsDict', 'outputs.ApplicationAppConfig']]]] app_configs: Configuration block(s) for OpenSearch application settings. See `app_config` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationDataSourceArgs', 'ApplicationDataSourceArgsDict', 'outputs.ApplicationDataSource']]]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See `data_source` Block below.
+        :param pulumi.Input[Union['ApplicationIamIdentityCenterOptionsArgs', 'ApplicationIamIdentityCenterOptionsArgsDict', 'outputs.ApplicationIamIdentityCenterOptions']] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iam_identity_center_options` Block below.
         :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt the application's data at rest.
-        :param pulumi.Input[_builtins.str] name: The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        :param pulumi.Input[_builtins.str] name: Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
     @overload
@@ -762,16 +762,16 @@ class Application(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationAppConfigArgs', 'ApplicationAppConfigArgsDict', 'outputs.ApplicationAppConfig']]]] app_configs: Configuration block(s) for OpenSearch application settings. See App Config below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationAppConfigArgs', 'ApplicationAppConfigArgsDict', 'outputs.ApplicationAppConfig']]]] app_configs: Configuration block(s) for OpenSearch application settings. See `app_config` Block below.
         :param pulumi.Input[_builtins.str] arn: ARN of the OpenSearch application.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationDataSourceArgs', 'ApplicationDataSourceArgsDict', 'outputs.ApplicationDataSource']]]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationDataSourceArgs', 'ApplicationDataSourceArgsDict', 'outputs.ApplicationDataSource']]]] data_sources: Configuration block(s) for data sources to link to the OpenSearch application. See `data_source` Block below.
         :param pulumi.Input[_builtins.str] endpoint: Endpoint URL of the OpenSearch application.
-        :param pulumi.Input[Union['ApplicationIamIdentityCenterOptionsArgs', 'ApplicationIamIdentityCenterOptionsArgsDict', 'outputs.ApplicationIamIdentityCenterOptions']] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        :param pulumi.Input[Union['ApplicationIamIdentityCenterOptionsArgs', 'ApplicationIamIdentityCenterOptionsArgsDict', 'outputs.ApplicationIamIdentityCenterOptions']] iam_identity_center_options: Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iam_identity_center_options` Block below.
         :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt the application's data at rest.
-        :param pulumi.Input[_builtins.str] name: The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        :param pulumi.Input[_builtins.str] name: Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -822,7 +822,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="appConfigs")
     def app_configs(self) -> pulumi.Output[Optional[Sequence['outputs.ApplicationAppConfig']]]:
         """
-        Configuration block(s) for OpenSearch application settings. See App Config below.
+        Configuration block(s) for OpenSearch application settings. See `app_config` Block below.
         """
         return pulumi.get(self, "app_configs")
 
@@ -838,7 +838,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="dataSources")
     def data_sources(self) -> pulumi.Output[Optional[Sequence['outputs.ApplicationDataSource']]]:
         """
-        Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+        Configuration block(s) for data sources to link to the OpenSearch application. See `data_source` Block below.
         """
         return pulumi.get(self, "data_sources")
 
@@ -854,7 +854,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="iamIdentityCenterOptions")
     def iam_identity_center_options(self) -> pulumi.Output[Optional['outputs.ApplicationIamIdentityCenterOptions']]:
         """
-        Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+        Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iam_identity_center_options` Block below.
         """
         return pulumi.get(self, "iam_identity_center_options")
 
@@ -870,7 +870,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+        Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
         """
         return pulumi.get(self, "name")
 
@@ -886,7 +886,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -894,7 +894,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

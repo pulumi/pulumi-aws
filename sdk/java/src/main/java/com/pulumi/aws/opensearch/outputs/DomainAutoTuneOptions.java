@@ -21,7 +21,7 @@ public final class DomainAutoTuneOptions {
      */
     private String desiredState;
     /**
-     * @return Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+     * @return Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
      * 
      * **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
      * 
@@ -47,7 +47,7 @@ public final class DomainAutoTuneOptions {
         return this.desiredState;
     }
     /**
-     * @return Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+     * @return Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
      * 
      * **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
      * 

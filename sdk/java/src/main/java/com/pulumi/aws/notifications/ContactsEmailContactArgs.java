@@ -18,16 +18,14 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
     public static final ContactsEmailContactArgs Empty = new ContactsEmailContactArgs();
 
     /**
-     * Email address for the contact. Must be between 6 and 254 characters and match an email
-     * pattern.
+     * Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
      * 
      */
     @Import(name="emailAddress", required=true)
     private Output<String> emailAddress;
 
     /**
-     * @return Email address for the contact. Must be between 6 and 254 characters and match an email
-     * pattern.
+     * @return Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
      * 
      */
     public Output<String> emailAddress() {
@@ -35,8 +33,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-     * characters, underscores, tildes, periods, and hyphens.
+     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
      * 
      * The following arguments are optional:
      * 
@@ -45,8 +42,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-     * characters, underscores, tildes, periods, and hyphens.
+     * @return Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
      * 
      * The following arguments are optional:
      * 
@@ -56,18 +52,14 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Map of tags to assign to the resource. If configured with a provider
-     * `defaultTags` configuration block
-     * present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return Map of tags to assign to the resource. If configured with a provider
-     * `defaultTags` configuration block
-     * present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -101,8 +93,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param emailAddress Email address for the contact. Must be between 6 and 254 characters and match an email
-         * pattern.
+         * @param emailAddress Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
          * 
          * @return builder
          * 
@@ -113,8 +104,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param emailAddress Email address for the contact. Must be between 6 and 254 characters and match an email
-         * pattern.
+         * @param emailAddress Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
          * 
          * @return builder
          * 
@@ -124,8 +114,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-         * characters, underscores, tildes, periods, and hyphens.
+         * @param name Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
          * 
          * The following arguments are optional:
          * 
@@ -138,8 +127,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-         * characters, underscores, tildes, periods, and hyphens.
+         * @param name Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
          * 
          * The following arguments are optional:
          * 
@@ -151,9 +139,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param tags Map of tags to assign to the resource. If configured with a provider
-         * `defaultTags` configuration block
-         * present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -164,9 +150,7 @@ public final class ContactsEmailContactArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param tags Map of tags to assign to the resource. If configured with a provider
-         * `defaultTags` configuration block
-         * present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 

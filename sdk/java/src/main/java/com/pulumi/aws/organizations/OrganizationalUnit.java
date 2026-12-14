@@ -104,14 +104,14 @@ public class OrganizationalUnit extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * The name for the organizational unit
+     * Name for the organizational unit
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name for the organizational unit
+     * @return Name for the organizational unit
      * 
      */
     public Output<String> name() {
@@ -146,14 +146,14 @@ public class OrganizationalUnit extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

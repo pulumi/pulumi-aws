@@ -41,27 +41,25 @@ class ClusterInstanceArgs:
         """
         The set of arguments for constructing a ClusterInstance resource.
 
-        :param pulumi.Input[_builtins.str] cluster_identifier: The identifier of the `neptune.Cluster` in which to launch this instance.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class to use.
-        :param pulumi.Input[_builtins.bool] apply_immediately: Specifies whether any instance modifications
-               are applied immediately, or during the next maintenance window. Default is`false`.
-        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
-        :param pulumi.Input[_builtins.str] availability_zone: The EC2 Availability Zone that the neptune instance is created in.
-        :param pulumi.Input[_builtins.str] engine: The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
-        :param pulumi.Input[_builtins.str] engine_version: The neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.str] cluster_identifier: Identifier of the `neptune.Cluster` in which to launch this instance.
+        :param pulumi.Input[_builtins.str] instance_class: Instance class to use.
+        :param pulumi.Input[_builtins.bool] apply_immediately: Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
+        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+        :param pulumi.Input[_builtins.str] availability_zone: EC2 Availability Zone that the neptune instance is created in.
+        :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+        :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
-        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: The name of the neptune parameter group to associate with this instance.
-        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
-        :param pulumi.Input[_builtins.int] port: The port on which the DB accepts connections. Defaults to `8182`.
-        :param pulumi.Input[_builtins.str] preferred_backup_window: The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
-        :param pulumi.Input[_builtins.str] preferred_maintenance_window: The window to perform maintenance in.
-               Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: Name of the neptune parameter group to associate with this instance.
+        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
+        :param pulumi.Input[_builtins.int] port: Port on which the DB accepts connections. Defaults to `8182`.
+        :param pulumi.Input[_builtins.str] preferred_backup_window: Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        :param pulumi.Input[_builtins.str] preferred_maintenance_window: Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         :param pulumi.Input[_builtins.int] promotion_tier: Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
         :param pulumi.Input[_builtins.bool] publicly_accessible: Bool to control if instance is publicly accessible. Default is `false`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Determines whether a final DB snapshot is created before the DB instance is deleted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final DB snapshot is created before the DB instance is deleted.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "cluster_identifier", cluster_identifier)
         pulumi.set(__self__, "instance_class", instance_class)
@@ -104,7 +102,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="clusterIdentifier")
     def cluster_identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the `neptune.Cluster` in which to launch this instance.
+        Identifier of the `neptune.Cluster` in which to launch this instance.
         """
         return pulumi.get(self, "cluster_identifier")
 
@@ -116,7 +114,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[_builtins.str]:
         """
-        The instance class to use.
+        Instance class to use.
         """
         return pulumi.get(self, "instance_class")
 
@@ -128,8 +126,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="applyImmediately")
     def apply_immediately(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether any instance modifications
-        are applied immediately, or during the next maintenance window. Default is`false`.
+        Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
         """
         return pulumi.get(self, "apply_immediately")
 
@@ -141,7 +138,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="autoMinorVersionUpgrade")
     def auto_minor_version_upgrade(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+        Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
         """
         return pulumi.get(self, "auto_minor_version_upgrade")
 
@@ -153,7 +150,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The EC2 Availability Zone that the neptune instance is created in.
+        EC2 Availability Zone that the neptune instance is created in.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -165,7 +162,7 @@ class ClusterInstanceArgs:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+        Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
         """
         return pulumi.get(self, "engine")
 
@@ -177,7 +174,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The neptune engine version. Currently configuring this argument has no effect.
+        Neptune engine version. Currently configuring this argument has no effect.
         """
         return pulumi.get(self, "engine_version")
 
@@ -189,7 +186,7 @@ class ClusterInstanceArgs:
     @pulumi.getter
     def identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         """
         return pulumi.get(self, "identifier")
 
@@ -213,7 +210,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="neptuneParameterGroupName")
     def neptune_parameter_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the neptune parameter group to associate with this instance.
+        Name of the neptune parameter group to associate with this instance.
         """
         return pulumi.get(self, "neptune_parameter_group_name")
 
@@ -225,7 +222,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="neptuneSubnetGroupName")
     def neptune_subnet_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
+        Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
         """
         return pulumi.get(self, "neptune_subnet_group_name")
 
@@ -237,7 +234,7 @@ class ClusterInstanceArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The port on which the DB accepts connections. Defaults to `8182`.
+        Port on which the DB accepts connections. Defaults to `8182`.
         """
         return pulumi.get(self, "port")
 
@@ -249,7 +246,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="preferredBackupWindow")
     def preferred_backup_window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
         """
         return pulumi.get(self, "preferred_backup_window")
 
@@ -261,8 +258,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="preferredMaintenanceWindow")
     def preferred_maintenance_window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The window to perform maintenance in.
-        Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         """
         return pulumi.get(self, "preferred_maintenance_window")
 
@@ -310,7 +306,7 @@ class ClusterInstanceArgs:
     @pulumi.getter(name="skipFinalSnapshot")
     def skip_final_snapshot(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Determines whether a final DB snapshot is created before the DB instance is deleted.
+        Whether a final DB snapshot is created before the DB instance is deleted.
         """
         return pulumi.get(self, "skip_final_snapshot")
 
@@ -322,7 +318,7 @@ class ClusterInstanceArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -365,35 +361,33 @@ class _ClusterInstanceState:
         """
         Input properties used for looking up and filtering ClusterInstance resources.
 
-        :param pulumi.Input[_builtins.str] address: The hostname of the instance. See also `endpoint` and `port`.
-        :param pulumi.Input[_builtins.bool] apply_immediately: Specifies whether any instance modifications
-               are applied immediately, or during the next maintenance window. Default is`false`.
+        :param pulumi.Input[_builtins.str] address: Hostname of the instance. See also `endpoint` and `port`.
+        :param pulumi.Input[_builtins.bool] apply_immediately: Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
         :param pulumi.Input[_builtins.str] arn: ARN of neptune instance
-        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
-        :param pulumi.Input[_builtins.str] availability_zone: The EC2 Availability Zone that the neptune instance is created in.
-        :param pulumi.Input[_builtins.str] cluster_identifier: The identifier of the `neptune.Cluster` in which to launch this instance.
-        :param pulumi.Input[_builtins.str] dbi_resource_id: The region-unique, immutable identifier for the neptune instance.
-        :param pulumi.Input[_builtins.str] endpoint: The connection endpoint in `address:port` format.
-        :param pulumi.Input[_builtins.str] engine: The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
-        :param pulumi.Input[_builtins.str] engine_version: The neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+        :param pulumi.Input[_builtins.str] availability_zone: EC2 Availability Zone that the neptune instance is created in.
+        :param pulumi.Input[_builtins.str] cluster_identifier: Identifier of the `neptune.Cluster` in which to launch this instance.
+        :param pulumi.Input[_builtins.str] dbi_resource_id: Region-unique, immutable identifier for the neptune instance.
+        :param pulumi.Input[_builtins.str] endpoint: Connection endpoint in `address:port` format.
+        :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+        :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class to use.
-        :param pulumi.Input[_builtins.str] kms_key_arn: The ARN for the KMS encryption key if one is set to the neptune cluster.
-        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: The name of the neptune parameter group to associate with this instance.
-        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
-        :param pulumi.Input[_builtins.int] port: The port on which the DB accepts connections. Defaults to `8182`.
-        :param pulumi.Input[_builtins.str] preferred_backup_window: The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
-        :param pulumi.Input[_builtins.str] preferred_maintenance_window: The window to perform maintenance in.
-               Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        :param pulumi.Input[_builtins.str] instance_class: Instance class to use.
+        :param pulumi.Input[_builtins.str] kms_key_arn: ARN for the KMS encryption key if one is set to the neptune cluster.
+        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: Name of the neptune parameter group to associate with this instance.
+        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
+        :param pulumi.Input[_builtins.int] port: Port on which the DB accepts connections. Defaults to `8182`.
+        :param pulumi.Input[_builtins.str] preferred_backup_window: Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        :param pulumi.Input[_builtins.str] preferred_maintenance_window: Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         :param pulumi.Input[_builtins.int] promotion_tier: Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
         :param pulumi.Input[_builtins.bool] publicly_accessible: Bool to control if instance is publicly accessible. Default is `false`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Determines whether a final DB snapshot is created before the DB instance is deleted.
-        :param pulumi.Input[_builtins.bool] storage_encrypted: Specifies whether the neptune cluster is encrypted.
+        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final DB snapshot is created before the DB instance is deleted.
+        :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the neptune cluster is encrypted.
         :param pulumi.Input[_builtins.str] storage_type: Storage type associated with the cluster `standard/iopt1`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.bool] writer: Boolean indicating if this instance is writable. `False` indicates this instance is a read replica.
         """
         if address is not None:
@@ -457,7 +451,7 @@ class _ClusterInstanceState:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The hostname of the instance. See also `endpoint` and `port`.
+        Hostname of the instance. See also `endpoint` and `port`.
         """
         return pulumi.get(self, "address")
 
@@ -469,8 +463,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="applyImmediately")
     def apply_immediately(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether any instance modifications
-        are applied immediately, or during the next maintenance window. Default is`false`.
+        Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
         """
         return pulumi.get(self, "apply_immediately")
 
@@ -494,7 +487,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="autoMinorVersionUpgrade")
     def auto_minor_version_upgrade(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+        Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
         """
         return pulumi.get(self, "auto_minor_version_upgrade")
 
@@ -506,7 +499,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The EC2 Availability Zone that the neptune instance is created in.
+        EC2 Availability Zone that the neptune instance is created in.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -518,7 +511,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="clusterIdentifier")
     def cluster_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier of the `neptune.Cluster` in which to launch this instance.
+        Identifier of the `neptune.Cluster` in which to launch this instance.
         """
         return pulumi.get(self, "cluster_identifier")
 
@@ -530,7 +523,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="dbiResourceId")
     def dbi_resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region-unique, immutable identifier for the neptune instance.
+        Region-unique, immutable identifier for the neptune instance.
         """
         return pulumi.get(self, "dbi_resource_id")
 
@@ -542,7 +535,7 @@ class _ClusterInstanceState:
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection endpoint in `address:port` format.
+        Connection endpoint in `address:port` format.
         """
         return pulumi.get(self, "endpoint")
 
@@ -554,7 +547,7 @@ class _ClusterInstanceState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+        Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
         """
         return pulumi.get(self, "engine")
 
@@ -566,7 +559,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The neptune engine version. Currently configuring this argument has no effect.
+        Neptune engine version. Currently configuring this argument has no effect.
         """
         return pulumi.get(self, "engine_version")
 
@@ -578,7 +571,7 @@ class _ClusterInstanceState:
     @pulumi.getter
     def identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         """
         return pulumi.get(self, "identifier")
 
@@ -602,7 +595,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance class to use.
+        Instance class to use.
         """
         return pulumi.get(self, "instance_class")
 
@@ -614,7 +607,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN for the KMS encryption key if one is set to the neptune cluster.
+        ARN for the KMS encryption key if one is set to the neptune cluster.
         """
         return pulumi.get(self, "kms_key_arn")
 
@@ -626,7 +619,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="neptuneParameterGroupName")
     def neptune_parameter_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the neptune parameter group to associate with this instance.
+        Name of the neptune parameter group to associate with this instance.
         """
         return pulumi.get(self, "neptune_parameter_group_name")
 
@@ -638,7 +631,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="neptuneSubnetGroupName")
     def neptune_subnet_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
+        Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
         """
         return pulumi.get(self, "neptune_subnet_group_name")
 
@@ -650,7 +643,7 @@ class _ClusterInstanceState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The port on which the DB accepts connections. Defaults to `8182`.
+        Port on which the DB accepts connections. Defaults to `8182`.
         """
         return pulumi.get(self, "port")
 
@@ -662,7 +655,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="preferredBackupWindow")
     def preferred_backup_window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
         """
         return pulumi.get(self, "preferred_backup_window")
 
@@ -674,8 +667,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="preferredMaintenanceWindow")
     def preferred_maintenance_window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The window to perform maintenance in.
-        Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         """
         return pulumi.get(self, "preferred_maintenance_window")
 
@@ -723,7 +715,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="skipFinalSnapshot")
     def skip_final_snapshot(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Determines whether a final DB snapshot is created before the DB instance is deleted.
+        Whether a final DB snapshot is created before the DB instance is deleted.
         """
         return pulumi.get(self, "skip_final_snapshot")
 
@@ -735,7 +727,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="storageEncrypted")
     def storage_encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the neptune cluster is encrypted.
+        Whether the neptune cluster is encrypted.
         """
         return pulumi.get(self, "storage_encrypted")
 
@@ -759,7 +751,7 @@ class _ClusterInstanceState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -771,7 +763,7 @@ class _ClusterInstanceState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -861,27 +853,25 @@ class ClusterInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] apply_immediately: Specifies whether any instance modifications
-               are applied immediately, or during the next maintenance window. Default is`false`.
-        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
-        :param pulumi.Input[_builtins.str] availability_zone: The EC2 Availability Zone that the neptune instance is created in.
-        :param pulumi.Input[_builtins.str] cluster_identifier: The identifier of the `neptune.Cluster` in which to launch this instance.
-        :param pulumi.Input[_builtins.str] engine: The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
-        :param pulumi.Input[_builtins.str] engine_version: The neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.bool] apply_immediately: Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
+        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+        :param pulumi.Input[_builtins.str] availability_zone: EC2 Availability Zone that the neptune instance is created in.
+        :param pulumi.Input[_builtins.str] cluster_identifier: Identifier of the `neptune.Cluster` in which to launch this instance.
+        :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+        :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class to use.
-        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: The name of the neptune parameter group to associate with this instance.
-        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
-        :param pulumi.Input[_builtins.int] port: The port on which the DB accepts connections. Defaults to `8182`.
-        :param pulumi.Input[_builtins.str] preferred_backup_window: The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
-        :param pulumi.Input[_builtins.str] preferred_maintenance_window: The window to perform maintenance in.
-               Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        :param pulumi.Input[_builtins.str] instance_class: Instance class to use.
+        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: Name of the neptune parameter group to associate with this instance.
+        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
+        :param pulumi.Input[_builtins.int] port: Port on which the DB accepts connections. Defaults to `8182`.
+        :param pulumi.Input[_builtins.str] preferred_backup_window: Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        :param pulumi.Input[_builtins.str] preferred_maintenance_window: Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         :param pulumi.Input[_builtins.int] promotion_tier: Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
         :param pulumi.Input[_builtins.bool] publicly_accessible: Bool to control if instance is publicly accessible. Default is `false`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Determines whether a final DB snapshot is created before the DB instance is deleted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final DB snapshot is created before the DB instance is deleted.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
     @overload
@@ -1050,35 +1040,33 @@ class ClusterInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address: The hostname of the instance. See also `endpoint` and `port`.
-        :param pulumi.Input[_builtins.bool] apply_immediately: Specifies whether any instance modifications
-               are applied immediately, or during the next maintenance window. Default is`false`.
+        :param pulumi.Input[_builtins.str] address: Hostname of the instance. See also `endpoint` and `port`.
+        :param pulumi.Input[_builtins.bool] apply_immediately: Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
         :param pulumi.Input[_builtins.str] arn: ARN of neptune instance
-        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
-        :param pulumi.Input[_builtins.str] availability_zone: The EC2 Availability Zone that the neptune instance is created in.
-        :param pulumi.Input[_builtins.str] cluster_identifier: The identifier of the `neptune.Cluster` in which to launch this instance.
-        :param pulumi.Input[_builtins.str] dbi_resource_id: The region-unique, immutable identifier for the neptune instance.
-        :param pulumi.Input[_builtins.str] endpoint: The connection endpoint in `address:port` format.
-        :param pulumi.Input[_builtins.str] engine: The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
-        :param pulumi.Input[_builtins.str] engine_version: The neptune engine version. Currently configuring this argument has no effect.
-        :param pulumi.Input[_builtins.str] identifier: The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        :param pulumi.Input[_builtins.bool] auto_minor_version_upgrade: Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+        :param pulumi.Input[_builtins.str] availability_zone: EC2 Availability Zone that the neptune instance is created in.
+        :param pulumi.Input[_builtins.str] cluster_identifier: Identifier of the `neptune.Cluster` in which to launch this instance.
+        :param pulumi.Input[_builtins.str] dbi_resource_id: Region-unique, immutable identifier for the neptune instance.
+        :param pulumi.Input[_builtins.str] endpoint: Connection endpoint in `address:port` format.
+        :param pulumi.Input[_builtins.str] engine: Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+        :param pulumi.Input[_builtins.str] engine_version: Neptune engine version. Currently configuring this argument has no effect.
+        :param pulumi.Input[_builtins.str] identifier: Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         :param pulumi.Input[_builtins.str] identifier_prefix: Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
-        :param pulumi.Input[_builtins.str] instance_class: The instance class to use.
-        :param pulumi.Input[_builtins.str] kms_key_arn: The ARN for the KMS encryption key if one is set to the neptune cluster.
-        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: The name of the neptune parameter group to associate with this instance.
-        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
-        :param pulumi.Input[_builtins.int] port: The port on which the DB accepts connections. Defaults to `8182`.
-        :param pulumi.Input[_builtins.str] preferred_backup_window: The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
-        :param pulumi.Input[_builtins.str] preferred_maintenance_window: The window to perform maintenance in.
-               Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        :param pulumi.Input[_builtins.str] instance_class: Instance class to use.
+        :param pulumi.Input[_builtins.str] kms_key_arn: ARN for the KMS encryption key if one is set to the neptune cluster.
+        :param pulumi.Input[_builtins.str] neptune_parameter_group_name: Name of the neptune parameter group to associate with this instance.
+        :param pulumi.Input[_builtins.str] neptune_subnet_group_name: Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
+        :param pulumi.Input[_builtins.int] port: Port on which the DB accepts connections. Defaults to `8182`.
+        :param pulumi.Input[_builtins.str] preferred_backup_window: Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        :param pulumi.Input[_builtins.str] preferred_maintenance_window: Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         :param pulumi.Input[_builtins.int] promotion_tier: Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
         :param pulumi.Input[_builtins.bool] publicly_accessible: Bool to control if instance is publicly accessible. Default is `false`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Determines whether a final DB snapshot is created before the DB instance is deleted.
-        :param pulumi.Input[_builtins.bool] storage_encrypted: Specifies whether the neptune cluster is encrypted.
+        :param pulumi.Input[_builtins.bool] skip_final_snapshot: Whether a final DB snapshot is created before the DB instance is deleted.
+        :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the neptune cluster is encrypted.
         :param pulumi.Input[_builtins.str] storage_type: Storage type associated with the cluster `standard/iopt1`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.bool] writer: Boolean indicating if this instance is writable. `False` indicates this instance is a read replica.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1181,7 +1169,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter
     def address(self) -> pulumi.Output[_builtins.str]:
         """
-        The hostname of the instance. See also `endpoint` and `port`.
+        Hostname of the instance. See also `endpoint` and `port`.
         """
         return pulumi.get(self, "address")
 
@@ -1189,8 +1177,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="applyImmediately")
     def apply_immediately(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether any instance modifications
-        are applied immediately, or during the next maintenance window. Default is`false`.
+        Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
         """
         return pulumi.get(self, "apply_immediately")
 
@@ -1206,7 +1193,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="autoMinorVersionUpgrade")
     def auto_minor_version_upgrade(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+        Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
         """
         return pulumi.get(self, "auto_minor_version_upgrade")
 
@@ -1214,7 +1201,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="availabilityZone")
     def availability_zone(self) -> pulumi.Output[_builtins.str]:
         """
-        The EC2 Availability Zone that the neptune instance is created in.
+        EC2 Availability Zone that the neptune instance is created in.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -1222,7 +1209,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="clusterIdentifier")
     def cluster_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the `neptune.Cluster` in which to launch this instance.
+        Identifier of the `neptune.Cluster` in which to launch this instance.
         """
         return pulumi.get(self, "cluster_identifier")
 
@@ -1230,7 +1217,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="dbiResourceId")
     def dbi_resource_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region-unique, immutable identifier for the neptune instance.
+        Region-unique, immutable identifier for the neptune instance.
         """
         return pulumi.get(self, "dbi_resource_id")
 
@@ -1238,7 +1225,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter
     def endpoint(self) -> pulumi.Output[_builtins.str]:
         """
-        The connection endpoint in `address:port` format.
+        Connection endpoint in `address:port` format.
         """
         return pulumi.get(self, "endpoint")
 
@@ -1246,7 +1233,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+        Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
         """
         return pulumi.get(self, "engine")
 
@@ -1254,7 +1241,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The neptune engine version. Currently configuring this argument has no effect.
+        Neptune engine version. Currently configuring this argument has no effect.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1262,7 +1249,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter
     def identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         """
         return pulumi.get(self, "identifier")
 
@@ -1278,7 +1265,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance class to use.
+        Instance class to use.
         """
         return pulumi.get(self, "instance_class")
 
@@ -1286,7 +1273,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN for the KMS encryption key if one is set to the neptune cluster.
+        ARN for the KMS encryption key if one is set to the neptune cluster.
         """
         return pulumi.get(self, "kms_key_arn")
 
@@ -1294,7 +1281,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="neptuneParameterGroupName")
     def neptune_parameter_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the neptune parameter group to associate with this instance.
+        Name of the neptune parameter group to associate with this instance.
         """
         return pulumi.get(self, "neptune_parameter_group_name")
 
@@ -1302,7 +1289,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="neptuneSubnetGroupName")
     def neptune_subnet_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
+        Subnet group to associate with this neptune instance. Required if `publicly_accessible = false`. **NOTE:** This must match the `neptune_subnet_group_name` of the attached `neptune.Cluster`.
         """
         return pulumi.get(self, "neptune_subnet_group_name")
 
@@ -1310,7 +1297,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The port on which the DB accepts connections. Defaults to `8182`.
+        Port on which the DB accepts connections. Defaults to `8182`.
         """
         return pulumi.get(self, "port")
 
@@ -1318,7 +1305,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="preferredBackupWindow")
     def preferred_backup_window(self) -> pulumi.Output[_builtins.str]:
         """
-        The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
         """
         return pulumi.get(self, "preferred_backup_window")
 
@@ -1326,8 +1313,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="preferredMaintenanceWindow")
     def preferred_maintenance_window(self) -> pulumi.Output[_builtins.str]:
         """
-        The window to perform maintenance in.
-        Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         """
         return pulumi.get(self, "preferred_maintenance_window")
 
@@ -1359,7 +1345,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="skipFinalSnapshot")
     def skip_final_snapshot(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Determines whether a final DB snapshot is created before the DB instance is deleted.
+        Whether a final DB snapshot is created before the DB instance is deleted.
         """
         return pulumi.get(self, "skip_final_snapshot")
 
@@ -1367,7 +1353,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="storageEncrypted")
     def storage_encrypted(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether the neptune cluster is encrypted.
+        Whether the neptune cluster is encrypted.
         """
         return pulumi.get(self, "storage_encrypted")
 
@@ -1383,7 +1369,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the instance. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -1391,7 +1377,7 @@ class ClusterInstance(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

@@ -65,14 +65,13 @@ namespace Pulumi.Aws.Neptune
     public partial class ClusterInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The hostname of the instance. See also `Endpoint` and `Port`.
+        /// Hostname of the instance. See also `Endpoint` and `Port`.
         /// </summary>
         [Output("address")]
         public Output<string> Address { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether any instance modifications
-        /// are applied immediately, or during the next maintenance window. Default is`False`.
+        /// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `False`.
         /// </summary>
         [Output("applyImmediately")]
         public Output<bool> ApplyImmediately { get; private set; } = null!;
@@ -84,49 +83,49 @@ namespace Pulumi.Aws.Neptune
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `True`.
+        /// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `True`.
         /// </summary>
         [Output("autoMinorVersionUpgrade")]
         public Output<bool?> AutoMinorVersionUpgrade { get; private set; } = null!;
 
         /// <summary>
-        /// The EC2 Availability Zone that the neptune instance is created in.
+        /// EC2 Availability Zone that the neptune instance is created in.
         /// </summary>
         [Output("availabilityZone")]
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+        /// Identifier of the `aws.neptune.Cluster` in which to launch this instance.
         /// </summary>
         [Output("clusterIdentifier")]
         public Output<string> ClusterIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// The region-unique, immutable identifier for the neptune instance.
+        /// Region-unique, immutable identifier for the neptune instance.
         /// </summary>
         [Output("dbiResourceId")]
         public Output<string> DbiResourceId { get; private set; } = null!;
 
         /// <summary>
-        /// The connection endpoint in `address:port` format.
+        /// Connection endpoint in `address:port` format.
         /// </summary>
         [Output("endpoint")]
         public Output<string> Endpoint { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the database engine to be used for the neptune instance. Defaults to `Neptune`. Valid Values: `Neptune`.
+        /// Name of the database engine to be used for the neptune instance. Defaults to `Neptune`. Valid Values: `Neptune`.
         /// </summary>
         [Output("engine")]
         public Output<string?> Engine { get; private set; } = null!;
 
         /// <summary>
-        /// The neptune engine version. Currently configuring this argument has no effect.
+        /// Neptune engine version. Currently configuring this argument has no effect.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        /// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         /// </summary>
         [Output("identifier")]
         public Output<string> Identifier { get; private set; } = null!;
@@ -138,44 +137,43 @@ namespace Pulumi.Aws.Neptune
         public Output<string> IdentifierPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The instance class to use.
+        /// Instance class to use.
         /// </summary>
         [Output("instanceClass")]
         public Output<string> InstanceClass { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN for the KMS encryption key if one is set to the neptune cluster.
+        /// ARN for the KMS encryption key if one is set to the neptune cluster.
         /// </summary>
         [Output("kmsKeyArn")]
         public Output<string> KmsKeyArn { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the neptune parameter group to associate with this instance.
+        /// Name of the neptune parameter group to associate with this instance.
         /// </summary>
         [Output("neptuneParameterGroupName")]
         public Output<string> NeptuneParameterGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// A subnet group to associate with this neptune instance. **NOTE:** This must match the `NeptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+        /// Subnet group to associate with this neptune instance. Required if `PubliclyAccessible = false`. **NOTE:** This must match the `NeptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
         /// </summary>
         [Output("neptuneSubnetGroupName")]
         public Output<string> NeptuneSubnetGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The port on which the DB accepts connections. Defaults to `8182`.
+        /// Port on which the DB accepts connections. Defaults to `8182`.
         /// </summary>
         [Output("port")]
         public Output<int?> Port { get; private set; } = null!;
 
         /// <summary>
-        /// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        /// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
         /// </summary>
         [Output("preferredBackupWindow")]
         public Output<string> PreferredBackupWindow { get; private set; } = null!;
 
         /// <summary>
-        /// The window to perform maintenance in.
-        /// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        /// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         /// </summary>
         [Output("preferredMaintenanceWindow")]
         public Output<string> PreferredMaintenanceWindow { get; private set; } = null!;
@@ -199,13 +197,13 @@ namespace Pulumi.Aws.Neptune
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Determines whether a final DB snapshot is created before the DB instance is deleted.
+        /// Whether a final DB snapshot is created before the DB instance is deleted.
         /// </summary>
         [Output("skipFinalSnapshot")]
         public Output<bool?> SkipFinalSnapshot { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the neptune cluster is encrypted.
+        /// Whether the neptune cluster is encrypted.
         /// </summary>
         [Output("storageEncrypted")]
         public Output<bool> StorageEncrypted { get; private set; } = null!;
@@ -217,13 +215,13 @@ namespace Pulumi.Aws.Neptune
         public Output<string> StorageType { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the instance. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the instance. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -281,44 +279,43 @@ namespace Pulumi.Aws.Neptune
     public sealed class ClusterInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies whether any instance modifications
-        /// are applied immediately, or during the next maintenance window. Default is`False`.
+        /// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `False`.
         /// </summary>
         [Input("applyImmediately")]
         public Input<bool>? ApplyImmediately { get; set; }
 
         /// <summary>
-        /// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `True`.
+        /// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `True`.
         /// </summary>
         [Input("autoMinorVersionUpgrade")]
         public Input<bool>? AutoMinorVersionUpgrade { get; set; }
 
         /// <summary>
-        /// The EC2 Availability Zone that the neptune instance is created in.
+        /// EC2 Availability Zone that the neptune instance is created in.
         /// </summary>
         [Input("availabilityZone")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
-        /// The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+        /// Identifier of the `aws.neptune.Cluster` in which to launch this instance.
         /// </summary>
         [Input("clusterIdentifier", required: true)]
         public Input<string> ClusterIdentifier { get; set; } = null!;
 
         /// <summary>
-        /// The name of the database engine to be used for the neptune instance. Defaults to `Neptune`. Valid Values: `Neptune`.
+        /// Name of the database engine to be used for the neptune instance. Defaults to `Neptune`. Valid Values: `Neptune`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
 
         /// <summary>
-        /// The neptune engine version. Currently configuring this argument has no effect.
+        /// Neptune engine version. Currently configuring this argument has no effect.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        /// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         /// </summary>
         [Input("identifier")]
         public Input<string>? Identifier { get; set; }
@@ -330,38 +327,37 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? IdentifierPrefix { get; set; }
 
         /// <summary>
-        /// The instance class to use.
+        /// Instance class to use.
         /// </summary>
         [Input("instanceClass", required: true)]
         public Input<string> InstanceClass { get; set; } = null!;
 
         /// <summary>
-        /// The name of the neptune parameter group to associate with this instance.
+        /// Name of the neptune parameter group to associate with this instance.
         /// </summary>
         [Input("neptuneParameterGroupName")]
         public Input<string>? NeptuneParameterGroupName { get; set; }
 
         /// <summary>
-        /// A subnet group to associate with this neptune instance. **NOTE:** This must match the `NeptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+        /// Subnet group to associate with this neptune instance. Required if `PubliclyAccessible = false`. **NOTE:** This must match the `NeptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
         /// </summary>
         [Input("neptuneSubnetGroupName")]
         public Input<string>? NeptuneSubnetGroupName { get; set; }
 
         /// <summary>
-        /// The port on which the DB accepts connections. Defaults to `8182`.
+        /// Port on which the DB accepts connections. Defaults to `8182`.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        /// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
         /// </summary>
         [Input("preferredBackupWindow")]
         public Input<string>? PreferredBackupWindow { get; set; }
 
         /// <summary>
-        /// The window to perform maintenance in.
-        /// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        /// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         /// </summary>
         [Input("preferredMaintenanceWindow")]
         public Input<string>? PreferredMaintenanceWindow { get; set; }
@@ -385,7 +381,7 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Determines whether a final DB snapshot is created before the DB instance is deleted.
+        /// Whether a final DB snapshot is created before the DB instance is deleted.
         /// </summary>
         [Input("skipFinalSnapshot")]
         public Input<bool>? SkipFinalSnapshot { get; set; }
@@ -394,7 +390,7 @@ namespace Pulumi.Aws.Neptune
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the instance. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the instance. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -411,14 +407,13 @@ namespace Pulumi.Aws.Neptune
     public sealed class ClusterInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The hostname of the instance. See also `Endpoint` and `Port`.
+        /// Hostname of the instance. See also `Endpoint` and `Port`.
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// Specifies whether any instance modifications
-        /// are applied immediately, or during the next maintenance window. Default is`False`.
+        /// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `False`.
         /// </summary>
         [Input("applyImmediately")]
         public Input<bool>? ApplyImmediately { get; set; }
@@ -430,49 +425,49 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `True`.
+        /// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `True`.
         /// </summary>
         [Input("autoMinorVersionUpgrade")]
         public Input<bool>? AutoMinorVersionUpgrade { get; set; }
 
         /// <summary>
-        /// The EC2 Availability Zone that the neptune instance is created in.
+        /// EC2 Availability Zone that the neptune instance is created in.
         /// </summary>
         [Input("availabilityZone")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
-        /// The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+        /// Identifier of the `aws.neptune.Cluster` in which to launch this instance.
         /// </summary>
         [Input("clusterIdentifier")]
         public Input<string>? ClusterIdentifier { get; set; }
 
         /// <summary>
-        /// The region-unique, immutable identifier for the neptune instance.
+        /// Region-unique, immutable identifier for the neptune instance.
         /// </summary>
         [Input("dbiResourceId")]
         public Input<string>? DbiResourceId { get; set; }
 
         /// <summary>
-        /// The connection endpoint in `address:port` format.
+        /// Connection endpoint in `address:port` format.
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// The name of the database engine to be used for the neptune instance. Defaults to `Neptune`. Valid Values: `Neptune`.
+        /// Name of the database engine to be used for the neptune instance. Defaults to `Neptune`. Valid Values: `Neptune`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
 
         /// <summary>
-        /// The neptune engine version. Currently configuring this argument has no effect.
+        /// Neptune engine version. Currently configuring this argument has no effect.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+        /// Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
         /// </summary>
         [Input("identifier")]
         public Input<string>? Identifier { get; set; }
@@ -484,44 +479,43 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? IdentifierPrefix { get; set; }
 
         /// <summary>
-        /// The instance class to use.
+        /// Instance class to use.
         /// </summary>
         [Input("instanceClass")]
         public Input<string>? InstanceClass { get; set; }
 
         /// <summary>
-        /// The ARN for the KMS encryption key if one is set to the neptune cluster.
+        /// ARN for the KMS encryption key if one is set to the neptune cluster.
         /// </summary>
         [Input("kmsKeyArn")]
         public Input<string>? KmsKeyArn { get; set; }
 
         /// <summary>
-        /// The name of the neptune parameter group to associate with this instance.
+        /// Name of the neptune parameter group to associate with this instance.
         /// </summary>
         [Input("neptuneParameterGroupName")]
         public Input<string>? NeptuneParameterGroupName { get; set; }
 
         /// <summary>
-        /// A subnet group to associate with this neptune instance. **NOTE:** This must match the `NeptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+        /// Subnet group to associate with this neptune instance. Required if `PubliclyAccessible = false`. **NOTE:** This must match the `NeptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
         /// </summary>
         [Input("neptuneSubnetGroupName")]
         public Input<string>? NeptuneSubnetGroupName { get; set; }
 
         /// <summary>
-        /// The port on which the DB accepts connections. Defaults to `8182`.
+        /// Port on which the DB accepts connections. Defaults to `8182`.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+        /// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
         /// </summary>
         [Input("preferredBackupWindow")]
         public Input<string>? PreferredBackupWindow { get; set; }
 
         /// <summary>
-        /// The window to perform maintenance in.
-        /// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+        /// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
         /// </summary>
         [Input("preferredMaintenanceWindow")]
         public Input<string>? PreferredMaintenanceWindow { get; set; }
@@ -545,13 +539,13 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Determines whether a final DB snapshot is created before the DB instance is deleted.
+        /// Whether a final DB snapshot is created before the DB instance is deleted.
         /// </summary>
         [Input("skipFinalSnapshot")]
         public Input<bool>? SkipFinalSnapshot { get; set; }
 
         /// <summary>
-        /// Specifies whether the neptune cluster is encrypted.
+        /// Whether the neptune cluster is encrypted.
         /// </summary>
         [Input("storageEncrypted")]
         public Input<bool>? StorageEncrypted { get; set; }
@@ -566,7 +560,7 @@ namespace Pulumi.Aws.Neptune
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the instance. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the instance. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -578,7 +572,7 @@ namespace Pulumi.Aws.Neptune
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

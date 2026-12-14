@@ -22,15 +22,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyCondition {
      * 
      */
     private @Nullable String operator;
-    /**
-     * @return Must be `routing-policy-label`.
-     * 
-     */
     private String type;
-    /**
-     * @return Routing policy label to match.
-     * 
-     */
     private @Nullable String value;
 
     private GetCoreNetworkPolicyDocumentAttachmentPolicyCondition() {}
@@ -48,17 +40,9 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicyCondition {
     public Optional<String> operator() {
         return Optional.ofNullable(this.operator);
     }
-    /**
-     * @return Must be `routing-policy-label`.
-     * 
-     */
     public String type() {
         return this.type;
     }
-    /**
-     * @return Routing policy label to match.
-     * 
-     */
     public Optional<String> value() {
         return Optional.ofNullable(this.value);
     }

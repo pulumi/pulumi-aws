@@ -33,14 +33,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The identifier of the endpoint.
+     * Identifier of the endpoint.
      * 
      */
     @Import(name="clusterEndpointIdentifier")
     private @Nullable Output<String> clusterEndpointIdentifier;
 
     /**
-     * @return The identifier of the endpoint.
+     * @return Identifier of the endpoint.
      * 
      */
     public Optional<Output<String>> clusterEndpointIdentifier() {
@@ -48,14 +48,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The DB cluster identifier of the DB cluster associated with the endpoint.
+     * DB cluster identifier of the DB cluster associated with the endpoint.
      * 
      */
     @Import(name="clusterIdentifier")
     private @Nullable Output<String> clusterIdentifier;
 
     /**
-     * @return The DB cluster identifier of the DB cluster associated with the endpoint.
+     * @return DB cluster identifier of the DB cluster associated with the endpoint.
      * 
      */
     public Optional<Output<String>> clusterIdentifier() {
@@ -63,14 +63,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The DNS address of the endpoint.
+     * DNS address of the endpoint.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return The DNS address of the endpoint.
+     * @return DNS address of the endpoint.
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -78,14 +78,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      * 
      */
     @Import(name="endpointType")
     private @Nullable Output<String> endpointType;
 
     /**
-     * @return The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * @return Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      * 
      */
     public Optional<Output<String>> endpointType() {
@@ -138,14 +138,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -153,14 +153,14 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -222,7 +222,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param clusterEndpointIdentifier The identifier of the endpoint.
+         * @param clusterEndpointIdentifier Identifier of the endpoint.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param clusterEndpointIdentifier The identifier of the endpoint.
+         * @param clusterEndpointIdentifier Identifier of the endpoint.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param clusterIdentifier The DB cluster identifier of the DB cluster associated with the endpoint.
+         * @param clusterIdentifier DB cluster identifier of the DB cluster associated with the endpoint.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param clusterIdentifier The DB cluster identifier of the DB cluster associated with the endpoint.
+         * @param clusterIdentifier DB cluster identifier of the DB cluster associated with the endpoint.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpoint The DNS address of the endpoint.
+         * @param endpoint DNS address of the endpoint.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpoint The DNS address of the endpoint.
+         * @param endpoint DNS address of the endpoint.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpointType The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+         * @param endpointType Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param endpointType The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+         * @param endpointType Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
          * 
          * @return builder
          * 
@@ -389,7 +389,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tags A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -400,7 +400,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tags A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -410,7 +410,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -421,7 +421,7 @@ public final class ClusterEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

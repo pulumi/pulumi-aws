@@ -35,7 +35,7 @@ export interface GetServerlessVpcEndpointArgs {
      */
     region?: string;
     /**
-     * The unique identifier of the endpoint.
+     * Unique identifier of the endpoint.
      */
     vpcEndpointId: string;
 }
@@ -45,7 +45,7 @@ export interface GetServerlessVpcEndpointArgs {
  */
 export interface GetServerlessVpcEndpointResult {
     /**
-     * The date the endpoint was created.
+     * Date the endpoint was created.
      */
     readonly createdDate: string;
     /**
@@ -53,21 +53,21 @@ export interface GetServerlessVpcEndpointResult {
      */
     readonly id: string;
     /**
-     * The name of the endpoint.
+     * Name of the endpoint.
      */
     readonly name: string;
     readonly region: string;
     /**
-     * The IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
+     * IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
      */
     readonly securityGroupIds: string[];
     /**
-     * The IDs of the subnets from which you access OpenSearch Serverless.
+     * IDs of the subnets from which you access OpenSearch Serverless.
      */
     readonly subnetIds: string[];
     readonly vpcEndpointId: string;
     /**
-     * The ID of the VPC from which you access OpenSearch Serverless.
+     * ID of the VPC from which you access OpenSearch Serverless.
      */
     readonly vpcId: string;
 }
@@ -102,7 +102,7 @@ export interface GetServerlessVpcEndpointOutputArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The unique identifier of the endpoint.
+     * Unique identifier of the endpoint.
      */
     vpcEndpointId: pulumi.Input<string>;
 }

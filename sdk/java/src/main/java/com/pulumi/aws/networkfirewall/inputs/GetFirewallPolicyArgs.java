@@ -17,14 +17,14 @@ public final class GetFirewallPolicyArgs extends com.pulumi.resources.InvokeArgs
     public static final GetFirewallPolicyArgs Empty = new GetFirewallPolicyArgs();
 
     /**
-     * ARN of the firewall policy.
+     * ARN of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return ARN of the firewall policy.
+     * @return ARN of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -32,18 +32,14 @@ public final class GetFirewallPolicyArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Descriptive name of the firewall policy.
-     * 
-     * One or more of these arguments is required.
+     * Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Descriptive name of the firewall policy.
-     * 
-     * One or more of these arguments is required.
+     * @return Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     public Optional<Output<String>> name() {
@@ -108,7 +104,7 @@ public final class GetFirewallPolicyArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param arn ARN of the firewall policy.
+         * @param arn ARN of the firewall policy. One or more of `arn` or `name` must be specified.
          * 
          * @return builder
          * 
@@ -119,7 +115,7 @@ public final class GetFirewallPolicyArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param arn ARN of the firewall policy.
+         * @param arn ARN of the firewall policy. One or more of `arn` or `name` must be specified.
          * 
          * @return builder
          * 
@@ -129,9 +125,7 @@ public final class GetFirewallPolicyArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param name Descriptive name of the firewall policy.
-         * 
-         * One or more of these arguments is required.
+         * @param name Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
          * 
          * @return builder
          * 
@@ -142,9 +136,7 @@ public final class GetFirewallPolicyArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param name Descriptive name of the firewall policy.
-         * 
-         * One or more of these arguments is required.
+         * @param name Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
          * 
          * @return builder
          * 

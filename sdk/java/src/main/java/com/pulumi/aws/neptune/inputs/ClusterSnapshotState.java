@@ -19,14 +19,14 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
     public static final ClusterSnapshotState Empty = new ClusterSnapshotState();
 
     /**
-     * Specifies the allocated storage size in gigabytes (GB).
+     * Allocated storage size in gigabytes (GB).
      * 
      */
     @Import(name="allocatedStorage")
     private @Nullable Output<Integer> allocatedStorage;
 
     /**
-     * @return Specifies the allocated storage size in gigabytes (GB).
+     * @return Allocated storage size in gigabytes (GB).
      * 
      */
     public Optional<Output<Integer>> allocatedStorage() {
@@ -49,14 +49,14 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The DB Cluster Identifier from which to take the snapshot.
+     * DB Cluster Identifier from which to take the snapshot.
      * 
      */
     @Import(name="dbClusterIdentifier")
     private @Nullable Output<String> dbClusterIdentifier;
 
     /**
-     * @return The DB Cluster Identifier from which to take the snapshot.
+     * @return DB Cluster Identifier from which to take the snapshot.
      * 
      */
     public Optional<Output<String>> dbClusterIdentifier() {
@@ -79,14 +79,14 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The Identifier for the snapshot.
+     * Identifier for the snapshot.
      * 
      */
     @Import(name="dbClusterSnapshotIdentifier")
     private @Nullable Output<String> dbClusterSnapshotIdentifier;
 
     /**
-     * @return The Identifier for the snapshot.
+     * @return Identifier for the snapshot.
      * 
      */
     public Optional<Output<String>> dbClusterSnapshotIdentifier() {
@@ -94,14 +94,14 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies the name of the database engine.
+     * Name of the database engine.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return Specifies the name of the database engine.
+     * @return Name of the database engine.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -183,29 +183,45 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         return Optional.ofNullable(this.region);
     }
 
+    /**
+     * Type of the DB cluster snapshot.
+     * 
+     */
     @Import(name="snapshotType")
     private @Nullable Output<String> snapshotType;
 
+    /**
+     * @return Type of the DB cluster snapshot.
+     * 
+     */
     public Optional<Output<String>> snapshotType() {
         return Optional.ofNullable(this.snapshotType);
     }
 
+    /**
+     * DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+     * 
+     */
     @Import(name="sourceDbClusterSnapshotArn")
     private @Nullable Output<String> sourceDbClusterSnapshotArn;
 
+    /**
+     * @return DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+     * 
+     */
     public Optional<Output<String>> sourceDbClusterSnapshotArn() {
         return Optional.ofNullable(this.sourceDbClusterSnapshotArn);
     }
 
     /**
-     * The status of this DB Cluster Snapshot.
+     * Status of this DB Cluster Snapshot.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of this DB Cluster Snapshot.
+     * @return Status of this DB Cluster Snapshot.
      * 
      */
     public Optional<Output<String>> status() {
@@ -213,14 +229,14 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies whether the DB cluster snapshot is encrypted.
+     * Whether the DB cluster snapshot is encrypted.
      * 
      */
     @Import(name="storageEncrypted")
     private @Nullable Output<Boolean> storageEncrypted;
 
     /**
-     * @return Specifies whether the DB cluster snapshot is encrypted.
+     * @return Whether the DB cluster snapshot is encrypted.
      * 
      */
     public Optional<Output<Boolean>> storageEncrypted() {
@@ -228,14 +244,14 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The VPC ID associated with the DB cluster snapshot.
+     * VPC ID associated with the DB cluster snapshot.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The VPC ID associated with the DB cluster snapshot.
+     * @return VPC ID associated with the DB cluster snapshot.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -282,7 +298,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param allocatedStorage Specifies the allocated storage size in gigabytes (GB).
+         * @param allocatedStorage Allocated storage size in gigabytes (GB).
          * 
          * @return builder
          * 
@@ -293,7 +309,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param allocatedStorage Specifies the allocated storage size in gigabytes (GB).
+         * @param allocatedStorage Allocated storage size in gigabytes (GB).
          * 
          * @return builder
          * 
@@ -334,7 +350,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbClusterIdentifier The DB Cluster Identifier from which to take the snapshot.
+         * @param dbClusterIdentifier DB Cluster Identifier from which to take the snapshot.
          * 
          * @return builder
          * 
@@ -345,7 +361,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbClusterIdentifier The DB Cluster Identifier from which to take the snapshot.
+         * @param dbClusterIdentifier DB Cluster Identifier from which to take the snapshot.
          * 
          * @return builder
          * 
@@ -376,7 +392,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbClusterSnapshotIdentifier The Identifier for the snapshot.
+         * @param dbClusterSnapshotIdentifier Identifier for the snapshot.
          * 
          * @return builder
          * 
@@ -387,7 +403,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param dbClusterSnapshotIdentifier The Identifier for the snapshot.
+         * @param dbClusterSnapshotIdentifier Identifier for the snapshot.
          * 
          * @return builder
          * 
@@ -397,7 +413,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engine Specifies the name of the database engine.
+         * @param engine Name of the database engine.
          * 
          * @return builder
          * 
@@ -408,7 +424,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engine Specifies the name of the database engine.
+         * @param engine Name of the database engine.
          * 
          * @return builder
          * 
@@ -522,26 +538,50 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
             return region(Output.of(region));
         }
 
+        /**
+         * @param snapshotType Type of the DB cluster snapshot.
+         * 
+         * @return builder
+         * 
+         */
         public Builder snapshotType(@Nullable Output<String> snapshotType) {
             $.snapshotType = snapshotType;
             return this;
         }
 
+        /**
+         * @param snapshotType Type of the DB cluster snapshot.
+         * 
+         * @return builder
+         * 
+         */
         public Builder snapshotType(String snapshotType) {
             return snapshotType(Output.of(snapshotType));
         }
 
+        /**
+         * @param sourceDbClusterSnapshotArn DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sourceDbClusterSnapshotArn(@Nullable Output<String> sourceDbClusterSnapshotArn) {
             $.sourceDbClusterSnapshotArn = sourceDbClusterSnapshotArn;
             return this;
         }
 
+        /**
+         * @param sourceDbClusterSnapshotArn DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+         * 
+         * @return builder
+         * 
+         */
         public Builder sourceDbClusterSnapshotArn(String sourceDbClusterSnapshotArn) {
             return sourceDbClusterSnapshotArn(Output.of(sourceDbClusterSnapshotArn));
         }
 
         /**
-         * @param status The status of this DB Cluster Snapshot.
+         * @param status Status of this DB Cluster Snapshot.
          * 
          * @return builder
          * 
@@ -552,7 +592,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of this DB Cluster Snapshot.
+         * @param status Status of this DB Cluster Snapshot.
          * 
          * @return builder
          * 
@@ -562,7 +602,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param storageEncrypted Specifies whether the DB cluster snapshot is encrypted.
+         * @param storageEncrypted Whether the DB cluster snapshot is encrypted.
          * 
          * @return builder
          * 
@@ -573,7 +613,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param storageEncrypted Specifies whether the DB cluster snapshot is encrypted.
+         * @param storageEncrypted Whether the DB cluster snapshot is encrypted.
          * 
          * @return builder
          * 
@@ -583,7 +623,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vpcId The VPC ID associated with the DB cluster snapshot.
+         * @param vpcId VPC ID associated with the DB cluster snapshot.
          * 
          * @return builder
          * 
@@ -594,7 +634,7 @@ public final class ClusterSnapshotState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vpcId The VPC ID associated with the DB cluster snapshot.
+         * @param vpcId VPC ID associated with the DB cluster snapshot.
          * 
          * @return builder
          * 

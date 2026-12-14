@@ -18,7 +18,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsSt
      */
     private List<String> actions;
     /**
-     * @return A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+     * @return Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `matchAttributes` below for details.
      * 
      */
     private RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes matchAttributes;
@@ -32,7 +32,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsSt
         return this.actions;
     }
     /**
-     * @return A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+     * @return Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `matchAttributes` below for details.
      * 
      */
     public RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes matchAttributes() {

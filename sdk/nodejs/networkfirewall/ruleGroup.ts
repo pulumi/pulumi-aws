@@ -388,19 +388,19 @@ export class RuleGroup extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+     * Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
      */
     declare public readonly capacity: pulumi.Output<number>;
     /**
-     * A friendly description of the rule group.
+     * Friendly description of the rule group.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      */
     declare public readonly encryptionConfiguration: pulumi.Output<outputs.networkfirewall.RuleGroupEncryptionConfiguration | undefined>;
     /**
-     * A friendly name of the rule group.
+     * Friendly name of the rule group.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -408,19 +408,19 @@ export class RuleGroup extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      */
     declare public readonly ruleGroup: pulumi.Output<outputs.networkfirewall.RuleGroupRuleGroup>;
     /**
-     * The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+     * Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
      */
     declare public readonly rules: pulumi.Output<string | undefined>;
     /**
-     * A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
@@ -428,7 +428,7 @@ export class RuleGroup extends pulumi.CustomResource {
      */
     declare public readonly type: pulumi.Output<string>;
     /**
-     * A string token used when updating the rule group.
+     * String token used when updating the rule group.
      */
     declare public /*out*/ readonly updateToken: pulumi.Output<string>;
 
@@ -492,19 +492,19 @@ export interface RuleGroupState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+     * Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
      */
     capacity?: pulumi.Input<number | undefined>;
     /**
-     * A friendly description of the rule group.
+     * Friendly description of the rule group.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      */
     encryptionConfiguration?: pulumi.Input<inputs.networkfirewall.RuleGroupEncryptionConfiguration | undefined>;
     /**
-     * A friendly name of the rule group.
+     * Friendly name of the rule group.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -512,19 +512,19 @@ export interface RuleGroupState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      */
     ruleGroup?: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroup | undefined>;
     /**
-     * The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+     * Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
      */
     rules?: pulumi.Input<string | undefined>;
     /**
-     * A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -532,7 +532,7 @@ export interface RuleGroupState {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * A string token used when updating the rule group.
+     * String token used when updating the rule group.
      */
     updateToken?: pulumi.Input<string | undefined>;
 }
@@ -542,19 +542,19 @@ export interface RuleGroupState {
  */
 export interface RuleGroupArgs {
     /**
-     * The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+     * Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
      */
     capacity: pulumi.Input<number>;
     /**
-     * A friendly description of the rule group.
+     * Friendly description of the rule group.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` below for details.
      */
     encryptionConfiguration?: pulumi.Input<inputs.networkfirewall.RuleGroupEncryptionConfiguration | undefined>;
     /**
-     * A friendly name of the rule group.
+     * Friendly name of the rule group.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -562,15 +562,15 @@ export interface RuleGroupArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+     * Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
      */
     ruleGroup?: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroup | undefined>;
     /**
-     * The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
+     * Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
      */
     rules?: pulumi.Input<string | undefined>;
     /**
-     * A map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**

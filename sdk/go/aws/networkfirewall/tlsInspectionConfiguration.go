@@ -416,9 +416,9 @@ type TlsInspectionConfiguration struct {
 
 	// ARN of the TLS Inspection Configuration.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Certificate Manager certificate block. See Certificate Authority below for details.
+	// Certificate Manager certificate block. See `certificateAuthority` Block below for details.
 	CertificateAuthorities TlsInspectionConfigurationCertificateAuthorityArrayOutput `pulumi:"certificateAuthorities"`
-	// List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+	// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
 	Certificates TlsInspectionConfigurationCertificateArrayOutput `pulumi:"certificates"`
 	// Description of the TLS inspection configuration.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -429,7 +429,8 @@ type TlsInspectionConfiguration struct {
 	// Number of firewall policies that use this TLS inspection configuration.
 	NumberOfAssociations pulumi.IntOutput `pulumi:"numberOfAssociations"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region   pulumi.StringOutput                         `pulumi:"region"`
+	Region pulumi.StringOutput `pulumi:"region"`
+	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapOutput                      `pulumi:"tags"`
 	TagsAll  pulumi.StringMapOutput                      `pulumi:"tagsAll"`
 	Timeouts TlsInspectionConfigurationTimeoutsPtrOutput `pulumi:"timeouts"`
@@ -437,7 +438,7 @@ type TlsInspectionConfiguration struct {
 	//
 	// The following arguments are optional:
 	TlsInspectionConfiguration TlsInspectionConfigurationTlsInspectionConfigurationOutput `pulumi:"tlsInspectionConfiguration"`
-	// A unique identifier for the TLS inspection configuration.
+	// Unique identifier for the TLS inspection configuration.
 	TlsInspectionConfigurationId pulumi.StringOutput `pulumi:"tlsInspectionConfigurationId"`
 	// String token used when updating the rule group.
 	UpdateToken pulumi.StringOutput `pulumi:"updateToken"`
@@ -478,9 +479,9 @@ func GetTlsInspectionConfiguration(ctx *pulumi.Context,
 type tlsInspectionConfigurationState struct {
 	// ARN of the TLS Inspection Configuration.
 	Arn *string `pulumi:"arn"`
-	// Certificate Manager certificate block. See Certificate Authority below for details.
+	// Certificate Manager certificate block. See `certificateAuthority` Block below for details.
 	CertificateAuthorities []TlsInspectionConfigurationCertificateAuthority `pulumi:"certificateAuthorities"`
-	// List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+	// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
 	Certificates []TlsInspectionConfigurationCertificate `pulumi:"certificates"`
 	// Description of the TLS inspection configuration.
 	Description *string `pulumi:"description"`
@@ -491,7 +492,8 @@ type tlsInspectionConfigurationState struct {
 	// Number of firewall policies that use this TLS inspection configuration.
 	NumberOfAssociations *int `pulumi:"numberOfAssociations"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region   *string                             `pulumi:"region"`
+	Region *string `pulumi:"region"`
+	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string                   `pulumi:"tags"`
 	TagsAll  map[string]string                   `pulumi:"tagsAll"`
 	Timeouts *TlsInspectionConfigurationTimeouts `pulumi:"timeouts"`
@@ -499,7 +501,7 @@ type tlsInspectionConfigurationState struct {
 	//
 	// The following arguments are optional:
 	TlsInspectionConfiguration *TlsInspectionConfigurationTlsInspectionConfiguration `pulumi:"tlsInspectionConfiguration"`
-	// A unique identifier for the TLS inspection configuration.
+	// Unique identifier for the TLS inspection configuration.
 	TlsInspectionConfigurationId *string `pulumi:"tlsInspectionConfigurationId"`
 	// String token used when updating the rule group.
 	UpdateToken *string `pulumi:"updateToken"`
@@ -508,9 +510,9 @@ type tlsInspectionConfigurationState struct {
 type TlsInspectionConfigurationState struct {
 	// ARN of the TLS Inspection Configuration.
 	Arn pulumi.StringPtrInput
-	// Certificate Manager certificate block. See Certificate Authority below for details.
+	// Certificate Manager certificate block. See `certificateAuthority` Block below for details.
 	CertificateAuthorities TlsInspectionConfigurationCertificateAuthorityArrayInput
-	// List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+	// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
 	Certificates TlsInspectionConfigurationCertificateArrayInput
 	// Description of the TLS inspection configuration.
 	Description pulumi.StringPtrInput
@@ -521,7 +523,8 @@ type TlsInspectionConfigurationState struct {
 	// Number of firewall policies that use this TLS inspection configuration.
 	NumberOfAssociations pulumi.IntPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region   pulumi.StringPtrInput
+	Region pulumi.StringPtrInput
+	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	TagsAll  pulumi.StringMapInput
 	Timeouts TlsInspectionConfigurationTimeoutsPtrInput
@@ -529,7 +532,7 @@ type TlsInspectionConfigurationState struct {
 	//
 	// The following arguments are optional:
 	TlsInspectionConfiguration TlsInspectionConfigurationTlsInspectionConfigurationPtrInput
-	// A unique identifier for the TLS inspection configuration.
+	// Unique identifier for the TLS inspection configuration.
 	TlsInspectionConfigurationId pulumi.StringPtrInput
 	// String token used when updating the rule group.
 	UpdateToken pulumi.StringPtrInput
@@ -553,7 +556,8 @@ type tlsInspectionConfigurationArgs struct {
 	// Descriptive name of the TLS inspection configuration.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region   *string                             `pulumi:"region"`
+	Region *string `pulumi:"region"`
+	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string                   `pulumi:"tags"`
 	Timeouts *TlsInspectionConfigurationTimeouts `pulumi:"timeouts"`
 	// TLS inspection configuration block. Detailed below.
@@ -571,7 +575,8 @@ type TlsInspectionConfigurationArgs struct {
 	// Descriptive name of the TLS inspection configuration.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region   pulumi.StringPtrInput
+	Region pulumi.StringPtrInput
+	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts TlsInspectionConfigurationTimeoutsPtrInput
 	// TLS inspection configuration block. Detailed below.
@@ -672,14 +677,14 @@ func (o TlsInspectionConfigurationOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *TlsInspectionConfiguration) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Certificate Manager certificate block. See Certificate Authority below for details.
+// Certificate Manager certificate block. See `certificateAuthority` Block below for details.
 func (o TlsInspectionConfigurationOutput) CertificateAuthorities() TlsInspectionConfigurationCertificateAuthorityArrayOutput {
 	return o.ApplyT(func(v *TlsInspectionConfiguration) TlsInspectionConfigurationCertificateAuthorityArrayOutput {
 		return v.CertificateAuthorities
 	}).(TlsInspectionConfigurationCertificateAuthorityArrayOutput)
 }
 
-// List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
 func (o TlsInspectionConfigurationOutput) Certificates() TlsInspectionConfigurationCertificateArrayOutput {
 	return o.ApplyT(func(v *TlsInspectionConfiguration) TlsInspectionConfigurationCertificateArrayOutput {
 		return v.Certificates
@@ -713,6 +718,7 @@ func (o TlsInspectionConfigurationOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *TlsInspectionConfiguration) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
+// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o TlsInspectionConfigurationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *TlsInspectionConfiguration) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -734,7 +740,7 @@ func (o TlsInspectionConfigurationOutput) TlsInspectionConfiguration() TlsInspec
 	}).(TlsInspectionConfigurationTlsInspectionConfigurationOutput)
 }
 
-// A unique identifier for the TLS inspection configuration.
+// Unique identifier for the TLS inspection configuration.
 func (o TlsInspectionConfigurationOutput) TlsInspectionConfigurationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TlsInspectionConfiguration) pulumi.StringOutput { return v.TlsInspectionConfigurationId }).(pulumi.StringOutput)
 }

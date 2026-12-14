@@ -16,14 +16,14 @@ public final class GetFirewallPolicyPlainArgs extends com.pulumi.resources.Invok
     public static final GetFirewallPolicyPlainArgs Empty = new GetFirewallPolicyPlainArgs();
 
     /**
-     * ARN of the firewall policy.
+     * ARN of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     @Import(name="arn")
     private @Nullable String arn;
 
     /**
-     * @return ARN of the firewall policy.
+     * @return ARN of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     public Optional<String> arn() {
@@ -31,18 +31,14 @@ public final class GetFirewallPolicyPlainArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * Descriptive name of the firewall policy.
-     * 
-     * One or more of these arguments is required.
+     * Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     @Import(name="name")
     private @Nullable String name;
 
     /**
-     * @return Descriptive name of the firewall policy.
-     * 
-     * One or more of these arguments is required.
+     * @return Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
      * 
      */
     public Optional<String> name() {
@@ -107,7 +103,7 @@ public final class GetFirewallPolicyPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param arn ARN of the firewall policy.
+         * @param arn ARN of the firewall policy. One or more of `arn` or `name` must be specified.
          * 
          * @return builder
          * 
@@ -118,9 +114,7 @@ public final class GetFirewallPolicyPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param name Descriptive name of the firewall policy.
-         * 
-         * One or more of these arguments is required.
+         * @param name Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
          * 
          * @return builder
          * 

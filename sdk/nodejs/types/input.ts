@@ -9469,7 +9469,7 @@ export namespace arcregionswitch {
          */
         workflowDescription?: pulumi.Input<string | undefined>;
         /**
-         * Action to perform. Valid values: `activate`, `deactivate`.
+         * Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
          */
         workflowTargetAction: pulumi.Input<string>;
         /**
@@ -9696,6 +9696,10 @@ export namespace arcregionswitch {
          * External ID for cross-account role assumption.
          */
         externalId?: pulumi.Input<string | undefined>;
+        /**
+         * Custom payload passed to the Lambda invocation.
+         */
+        payload?: pulumi.Input<string | undefined>;
     }
 
     export interface PlanWorkflowStepCustomActionLambdaConfigUngraceful {
@@ -9758,6 +9762,10 @@ export namespace arcregionswitch {
          * Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
          */
         ungraceful?: pulumi.Input<inputs.arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngraceful | undefined>;
+        /**
+         * Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         */
+        waitElbTargetGroupHealthy?: pulumi.Input<string | undefined>;
     }
 
     export interface PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsg {
@@ -9803,6 +9811,10 @@ export namespace arcregionswitch {
          * Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
          */
         ungraceful?: pulumi.Input<inputs.arcregionswitch.PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful | undefined>;
+        /**
+         * Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         */
+        waitElbTargetGroupHealthy?: pulumi.Input<string | undefined>;
     }
 
     export interface PlanWorkflowStepEcsCapacityIncreaseConfigService {
@@ -10269,6 +10281,10 @@ export namespace arcregionswitch {
          * External ID for cross-account role assumption.
          */
         externalId?: pulumi.Input<string | undefined>;
+        /**
+         * Custom payload passed to the Lambda invocation.
+         */
+        payload?: pulumi.Input<string | undefined>;
     }
 
     export interface PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigUngraceful {
@@ -10331,6 +10347,10 @@ export namespace arcregionswitch {
          * Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
          */
         ungraceful?: pulumi.Input<inputs.arcregionswitch.PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful | undefined>;
+        /**
+         * Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         */
+        waitElbTargetGroupHealthy?: pulumi.Input<string | undefined>;
     }
 
     export interface PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigAsg {
@@ -10376,6 +10396,10 @@ export namespace arcregionswitch {
          * Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
          */
         ungraceful?: pulumi.Input<inputs.arcregionswitch.PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful | undefined>;
+        /**
+         * Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         */
+        waitElbTargetGroupHealthy?: pulumi.Input<string | undefined>;
     }
 
     export interface PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigService {
@@ -32081,6 +32105,113 @@ export namespace connect {
     }
 }
 
+export namespace continuum {
+    export interface CollectorKubernetesClusterRole {
+        /**
+         * External ID that Continuum presents when assuming `roleArn`. Continuum does not return this value, so it is not populated by import.
+         */
+        externalId?: pulumi.Input<string | undefined>;
+        /**
+         * ARN of the IAM role that Continuum assumes to read Kubernetes cluster context.
+         */
+        roleArn: pulumi.Input<string>;
+    }
+
+    export interface CollectorTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationProviderConfiguration {
+        /**
+         * GitHub configuration. See `github` below.
+         */
+        github?: pulumi.Input<inputs.continuum.IntegrationProviderConfigurationGithub | undefined>;
+        /**
+         * GitLab configuration. See `gitlab` below.
+         */
+        gitlab?: pulumi.Input<inputs.continuum.IntegrationProviderConfigurationGitlab | undefined>;
+        /**
+         * Amazon S3 configuration. See `s3` below.
+         */
+        s3?: pulumi.Input<inputs.continuum.IntegrationProviderConfigurationS3 | undefined>;
+    }
+
+    export interface IntegrationProviderConfigurationGithub {
+        /**
+         * OAuth authorization used to create the integration. See `authorization` below.
+         */
+        authorization: pulumi.Input<inputs.continuum.IntegrationProviderConfigurationGithubAuthorization>;
+        /**
+         * GitHub organization to install into. Omit for a personal account.
+         */
+        organizationName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationProviderConfigurationGithubAuthorization {
+        /**
+         * Single-use OAuth authorization code returned by GitHub.
+         */
+        authorizationCode: pulumi.Input<string>;
+        /**
+         * Redirect URL used to obtain the authorization code. Must start with `https://`. Defaults to the GitHub App's default redirect URL.
+         */
+        redirectUrl?: pulumi.Input<string | undefined>;
+        /**
+         * State returned by GitHub in the OAuth callback. Must be the state returned by `StartIntegrationAuthorization`.
+         */
+        state: pulumi.Input<string>;
+    }
+
+    export interface IntegrationProviderConfigurationGitlab {
+        /**
+         * GitLab personal, group or project access token.
+         */
+        accessToken: pulumi.Input<string>;
+        /**
+         * Time the GitLab access token expires. Not set when `tokenRotation` is `AUTOMATIC`.
+         */
+        expiresAt?: pulumi.Input<string | undefined>;
+        /**
+         * HTTPS base URL of the GitLab instance.
+         */
+        instanceUrl: pulumi.Input<string>;
+        /**
+         * Path of the GitLab group or project.
+         */
+        targetPath: pulumi.Input<string>;
+        /**
+         * Type of the target. Valid values are `GROUP` and `PROJECT`.
+         */
+        targetType: pulumi.Input<string>;
+        /**
+         * How the access token is rotated. `AUTOMATIC` when the token has the self-rotate scope, in which case Continuum manages the token; otherwise `NONE`.
+         */
+        tokenRotation?: pulumi.Input<string | undefined>;
+    }
+
+    export interface IntegrationProviderConfigurationS3 {
+        /**
+         * Name of the bucket that holds the code.
+         */
+        bucket: pulumi.Input<string>;
+        /**
+         * External ID that Continuum presents when assuming the role.
+         */
+        externalId: pulumi.Input<string>;
+        /**
+         * ARN of the IAM role that Continuum assumes to read the bucket.
+         */
+        roleArn: pulumi.Input<string>;
+    }
+}
+
 export namespace controltower {
     export interface BaselineParameters {
         /**
@@ -39156,78 +39287,66 @@ export namespace ec2 {
 
     export interface GetNatGatewayFilter {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
          */
         name: string;
         /**
-         * Set of values that are accepted for the given field.
-         * An Nat Gateway will be selected if any one of the given values matches.
+         * Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
          */
         values: string[];
     }
 
     export interface GetNatGatewayFilterArgs {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
          */
         name: pulumi.Input<string>;
         /**
-         * Set of values that are accepted for the given field.
-         * An Nat Gateway will be selected if any one of the given values matches.
+         * Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
          */
         values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface GetNatGatewaysFilter {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
          */
         name: string;
         /**
-         * Set of values that are accepted for the given field.
-         * A Nat Gateway will be selected if any one of the given values matches.
+         * Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
          */
         values: string[];
     }
 
     export interface GetNatGatewaysFilterArgs {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNatGateways.html).
          */
         name: pulumi.Input<string>;
         /**
-         * Set of values that are accepted for the given field.
-         * A Nat Gateway will be selected if any one of the given values matches.
+         * Set of values that are accepted for the given field. A NAT Gateway will be selected if any one of the given values matches.
          */
         values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface GetNetworkAclsFilter {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
          */
         name: string;
         /**
-         * Set of values that are accepted for the given field.
-         * A VPC will be selected if any one of the given values matches.
+         * Set of values that are accepted for the given field. A VPC will be selected if any one of the given values matches.
          */
         values: string[];
     }
 
     export interface GetNetworkAclsFilterArgs {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkAcls.html).
          */
         name: pulumi.Input<string>;
         /**
-         * Set of values that are accepted for the given field.
-         * A VPC will be selected if any one of the given values matches.
+         * Set of values that are accepted for the given field. A VPC will be selected if any one of the given values matches.
          */
         values: pulumi.Input<pulumi.Input<string>[]>;
     }
@@ -39277,19 +39396,30 @@ export namespace ec2 {
     }
 
     export interface GetNetworkInterfaceFilter {
+        /**
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+         */
         name: string;
+        /**
+         * Set of values that are accepted for the given field.
+         */
         values: string[];
     }
 
     export interface GetNetworkInterfaceFilterArgs {
+        /**
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+         */
         name: pulumi.Input<string>;
+        /**
+         * Set of values that are accepted for the given field.
+         */
         values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface GetNetworkInterfacesFilter {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
          */
         name: string;
         /**
@@ -39300,8 +39430,7 @@ export namespace ec2 {
 
     export interface GetNetworkInterfacesFilterArgs {
         /**
-         * Name of the field to filter by, as defined by
-         * [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
+         * Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeNetworkInterfaces.html).
          */
         name: pulumi.Input<string>;
         /**
@@ -39913,7 +40042,7 @@ export namespace ec2 {
 
     export interface InstanceCreditSpecification {
         /**
-         * Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+         * Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
          */
         cpuCredits?: pulumi.Input<string | undefined>;
     }
@@ -40420,7 +40549,7 @@ export namespace ec2 {
         /**
          * The credit option for CPU usage.
          * Can be `standard` or `unlimited`.
-         * T3 instances are launched as `unlimited` by default.
+         * T3, T3a, T4g, T8i, and T9g instances are launched as `unlimited` by default.
          * T2 instances are launched as `standard` by default.
          */
         cpuCredits?: pulumi.Input<string | undefined>;
@@ -41070,7 +41199,7 @@ export namespace ec2 {
 
     export interface NatGatewayRegionalNatGatewayAddress {
         /**
-         * The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+         * Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
          */
         allocationId?: pulumi.Input<string | undefined>;
         /**
@@ -41101,86 +41230,82 @@ export namespace ec2 {
 
     export interface NetworkAclEgress {
         /**
-         * The action to take.
+         * Action to take.
          */
         action: pulumi.Input<string>;
         /**
-         * The CIDR block to match. This must be a
-         * valid network mask.
+         * CIDR block to match. This must be a valid network mask.
          */
         cidrBlock?: pulumi.Input<string | undefined>;
         /**
-         * The from port to match.
+         * From port to match.
          */
         fromPort: pulumi.Input<number>;
         /**
-         * The ICMP type code to be used. Default 0.
-         *
-         * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+         * ICMP type code to be used. Default 0.
          */
         icmpCode?: pulumi.Input<number | undefined>;
         /**
-         * The ICMP type to be used. Default 0.
+         * ICMP type to be used. Default 0.
          */
         icmpType?: pulumi.Input<number | undefined>;
         /**
-         * The IPv6 CIDR block.
+         * IPv6 CIDR block.
          */
         ipv6CidrBlock?: pulumi.Input<string | undefined>;
         /**
-         * The protocol to match. If using the -1 'all'
-         * protocol, you must specify a from and to port of 0.
+         * Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
          */
         protocol: pulumi.Input<string>;
         /**
-         * The rule number. Used for ordering.
+         * Rule number. Used for ordering.
          */
         ruleNo: pulumi.Input<number>;
         /**
-         * The to port to match.
+         * To port to match.
+         *
+         * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
          */
         toPort: pulumi.Input<number>;
     }
 
     export interface NetworkAclIngress {
         /**
-         * The action to take.
+         * Action to take.
          */
         action: pulumi.Input<string>;
         /**
-         * The CIDR block to match. This must be a
-         * valid network mask.
+         * CIDR block to match. This must be a valid network mask.
          */
         cidrBlock?: pulumi.Input<string | undefined>;
         /**
-         * The from port to match.
+         * From port to match.
          */
         fromPort: pulumi.Input<number>;
         /**
-         * The ICMP type code to be used. Default 0.
-         *
-         * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+         * ICMP type code to be used. Default 0.
          */
         icmpCode?: pulumi.Input<number | undefined>;
         /**
-         * The ICMP type to be used. Default 0.
+         * ICMP type to be used. Default 0.
          */
         icmpType?: pulumi.Input<number | undefined>;
         /**
-         * The IPv6 CIDR block.
+         * IPv6 CIDR block.
          */
         ipv6CidrBlock?: pulumi.Input<string | undefined>;
         /**
-         * The protocol to match. If using the -1 'all'
-         * protocol, you must specify a from and to port of 0.
+         * Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
          */
         protocol: pulumi.Input<string>;
         /**
-         * The rule number. Used for ordering.
+         * Rule number. Used for ordering.
          */
         ruleNo: pulumi.Input<number>;
         /**
-         * The to port to match.
+         * To port to match.
+         *
+         * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
          */
         toPort: pulumi.Input<number>;
     }
@@ -42394,6 +42519,9 @@ export namespace ec2 {
     }
 
     export interface NetworkInterfaceAttachment {
+        /**
+         * ID of the network interface attachment.
+         */
         attachmentId?: pulumi.Input<string | undefined>;
         /**
          * Integer to define the devices index.
@@ -42426,18 +42554,18 @@ export namespace ec2 {
 
     export interface NetworkInterfaceEnaSrdSpecification {
         /**
-         * Indicates whether ENA Express is enabled for the network interface.
+         * Whether ENA Express is enabled for the network interface.
          */
         enaSrdEnabled?: pulumi.Input<boolean | undefined>;
         /**
-         * Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+         * Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
          */
         enaSrdUdpSpecification?: pulumi.Input<inputs.ec2.NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification | undefined>;
     }
 
     export interface NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification {
         /**
-         * Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+         * Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
          */
         enaSrdUdpEnabled?: pulumi.Input<boolean | undefined>;
     }
@@ -43126,7 +43254,7 @@ export namespace ec2 {
 
     export interface SpotInstanceRequestCreditSpecification {
         /**
-         * Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3 instances are launched as unlimited by default. T2 instances are launched as standard by default.
+         * Credit option for CPU usage. Valid values include `standard` or `unlimited`. T3, T3a, T4g, T8i, and T9g instances are launched as unlimited by default. T2 instances are launched as standard by default.
          */
         cpuCredits?: pulumi.Input<string | undefined>;
     }
@@ -44963,7 +45091,7 @@ export namespace ecs {
          */
         baselineEbsBandwidthMbps?: pulumi.Input<inputs.ecs.CapacityProviderManagedInstancesProviderInstanceLaunchTemplateInstanceRequirementsBaselineEbsBandwidthMbps | undefined>;
         /**
-         * Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
+         * Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
          */
         burstablePerformance?: pulumi.Input<string | undefined>;
         /**
@@ -49514,6 +49642,37 @@ export namespace emrserverless {
          * Maximum duration in minutes for the job in QUEUED state. Valid range is from `15` to `720`. Defaults to `360`.
          */
         queueTimeoutMinutes?: pulumi.Input<number | undefined>;
+    }
+}
+
+export namespace eventbridgev2 {
+    export interface EventBusEncryptionConfiguration {
+        /**
+         * Identifier of the symmetric AWS KMS customer managed key used to encrypt events. Can be a key ID, key ARN, alias name, or alias ARN. The key policy must grant EventBridge access to the key; see [Encryption at rest for custom event buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-encryption.html).
+         */
+        kmsKeyIdentifier: pulumi.Input<string>;
+    }
+
+    export interface EventBusStorageConfiguration {
+        /**
+         * Number of days events are retained on the event bus.
+         */
+        retentionPeriodInDays: pulumi.Input<number>;
+    }
+
+    export interface EventBusTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 }
 
@@ -83537,22 +83696,22 @@ export namespace neptune {
          */
         applyMethod?: pulumi.Input<string | undefined>;
         /**
-         * The name of the neptune parameter.
+         * Name of the neptune parameter.
          */
         name: pulumi.Input<string>;
         /**
-         * The value of the neptune parameter.
+         * Value of the neptune parameter.
          */
         value: pulumi.Input<string>;
     }
 
     export interface ClusterServerlessV2ScalingConfiguration {
         /**
-         * Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+         * Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
          */
         maxCapacity?: pulumi.Input<number | undefined>;
         /**
-         * Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+         * Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
          */
         minCapacity?: pulumi.Input<number | undefined>;
     }
@@ -83570,15 +83729,15 @@ export namespace neptune {
 
     export interface ParameterGroupParameter {
         /**
-         * The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+         * Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
          */
         applyMethod?: pulumi.Input<string | undefined>;
         /**
-         * The name of the Neptune parameter.
+         * Name of the Neptune parameter.
          */
         name: pulumi.Input<string>;
         /**
-         * The value of the Neptune parameter.
+         * Value of the Neptune parameter.
          */
         value: pulumi.Input<string>;
     }
@@ -83602,7 +83761,7 @@ export namespace neptunegraph {
 
     export interface GraphVectorSearchConfiguration {
         /**
-         * Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+         * Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
          */
         vectorSearchDimension?: pulumi.Input<number | undefined>;
     }
@@ -83659,18 +83818,18 @@ export namespace networkfirewall {
 
     export interface FirewallAvailabilityZoneMapping {
         /**
-         * The ID of the Availability Zone where the firewall endpoint is located..
+         * ID of the Availability Zone where the firewall endpoint is located.
          */
         availabilityZoneId: pulumi.Input<string>;
     }
 
     export interface FirewallEncryptionConfiguration {
         /**
-         * The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+         * ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
          */
         keyId?: pulumi.Input<string | undefined>;
         /**
-         * The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+         * Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
          */
         type: pulumi.Input<string>;
     }
@@ -83692,36 +83851,36 @@ export namespace networkfirewall {
          */
         attachments?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallFirewallStatusSyncStateAttachment>[] | undefined>;
         /**
-         * The Availability Zone where the subnet is configured.
+         * Availability Zone where the subnet is configured.
          */
         availabilityZone?: pulumi.Input<string | undefined>;
     }
 
     export interface FirewallFirewallStatusSyncStateAttachment {
         /**
-         * The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+         * Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
          */
         endpointId?: pulumi.Input<string | undefined>;
         /**
-         * The unique identifier of the subnet that you've specified to be used for a firewall endpoint.
+         * Unique identifier of the subnet that you've specified to be used for a firewall endpoint.
          */
         subnetId?: pulumi.Input<string | undefined>;
     }
 
     export interface FirewallFirewallStatusTransitGatewayAttachmentSyncState {
         /**
-         * The unique identifier of the transit gateway attachment.
+         * Unique identifier of the transit gateway attachment.
          */
         attachmentId?: pulumi.Input<string | undefined>;
     }
 
     export interface FirewallPolicyEncryptionConfiguration {
         /**
-         * The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+         * ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
          */
         keyId?: pulumi.Input<string | undefined>;
         /**
-         * The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+         * Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
          */
         type: pulumi.Input<string>;
     }
@@ -83732,11 +83891,11 @@ export namespace networkfirewall {
          */
         enableTlsSessionHolding?: pulumi.Input<boolean | undefined>;
         /**
-         * . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+         * Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
          */
         policyVariables?: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyPolicyVariables | undefined>;
         /**
-         * Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+         * Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
          */
         route53ResolvedIpValidation?: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyRoute53ResolvedIpValidation | undefined>;
         /**
@@ -83744,33 +83903,31 @@ export namespace networkfirewall {
          */
         statefulDefaultActions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+         * Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
          */
         statefulEngineOptions?: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatefulEngineOptions | undefined>;
         /**
-         * Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+         * Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
          */
         statefulRuleGroupReferences?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatefulRuleGroupReference>[] | undefined>;
         /**
-         * Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See Stateless Custom Action below for details.
+         * Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
          */
         statelessCustomActions?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatelessCustomAction>[] | undefined>;
         /**
-         * Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          */
         statelessDefaultActions: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          */
         statelessFragmentDefaultActions: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+         * Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
          */
         statelessRuleGroupReferences?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatelessRuleGroupReference>[] | undefined>;
         /**
-         * The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+         * ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
          */
         tlsInspectionConfigurationArn?: pulumi.Input<string | undefined>;
     }
@@ -83781,11 +83938,11 @@ export namespace networkfirewall {
 
     export interface FirewallPolicyFirewallPolicyPolicyVariablesRuleVariable {
         /**
-         * A configuration block that defines a set of IP addresses. See IP Set below for details.
+         * Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
          */
         ipSet: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet>;
         /**
-         * An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+         * Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
          */
         key: pulumi.Input<string>;
     }
@@ -83826,15 +83983,15 @@ export namespace networkfirewall {
 
     export interface FirewallPolicyFirewallPolicyStatefulEngineOptions {
         /**
-         * Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+         * Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
          */
         flowTimeouts?: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeouts | undefined>;
         /**
-         * Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+         * How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
          */
         ruleOrder?: pulumi.Input<string | undefined>;
         /**
-         * Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+         * How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
          */
         streamExceptionPolicy?: pulumi.Input<string | undefined>;
     }
@@ -83854,11 +84011,11 @@ export namespace networkfirewall {
          */
         deepThreatInspection?: pulumi.Input<string | undefined>;
         /**
-         * Configuration block for override values
+         * Configuration block for override values. See `override` Block below for details.
          */
         override?: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride | undefined>;
         /**
-         * An integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
+         * Integer setting that indicates the order in which to apply the stateful rule groups in a single policy. This argument must be specified if the policy has a `statefulEngineOptions` block with a `ruleOrder` value of `STRICT_ORDER`. AWS Network Firewall applies each stateful rule group to a packet starting with the group that has the lowest priority setting.
          */
         priority?: pulumi.Input<number | undefined>;
         /**
@@ -83869,46 +84026,46 @@ export namespace networkfirewall {
 
     export interface FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride {
         /**
-         * The action that changes the rule group from DROP to ALERT . This only applies to managed rule groups.
+         * Action that changes the rule group from `DROP` to `ALERT`. This only applies to managed rule groups.
          */
         action?: pulumi.Input<string | undefined>;
     }
 
     export interface FirewallPolicyFirewallPolicyStatelessCustomAction {
         /**
-         * A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+         * Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` Block below for details.
          */
         actionDefinition: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition>;
         /**
-         * A friendly name of the custom action.
+         * Friendly name of the custom action.
          */
         actionName: pulumi.Input<string>;
     }
 
     export interface FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition {
         /**
-         * A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+         * Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` Block below for details.
          */
         publishMetricAction: pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction>;
     }
 
     export interface FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction {
         /**
-         * Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+         * Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` Block below for more details.
          */
         dimensions: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension>[]>;
     }
 
     export interface FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension {
         /**
-         * The string value to use in the custom metric dimension.
+         * String value to use in the custom metric dimension.
          */
         value: pulumi.Input<string>;
     }
 
     export interface FirewallPolicyFirewallPolicyStatelessRuleGroupReference {
         /**
-         * An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+         * Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
          */
         priority: pulumi.Input<number>;
         /**
@@ -83919,11 +84076,11 @@ export namespace networkfirewall {
 
     export interface FirewallSubnetMapping {
         /**
-         * The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+         * Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
          */
         ipAddressType?: pulumi.Input<string | undefined>;
         /**
-         * The unique identifier for the subnet.
+         * Unique identifier for the subnet.
          */
         subnetId: pulumi.Input<string>;
     }
@@ -83941,68 +84098,71 @@ export namespace networkfirewall {
 
     export interface LoggingConfigurationLoggingConfiguration {
         /**
-         * Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+         * Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
          */
         logDestinationConfigs: pulumi.Input<pulumi.Input<inputs.networkfirewall.LoggingConfigurationLoggingConfigurationLogDestinationConfig>[]>;
     }
 
     export interface LoggingConfigurationLoggingConfigurationLogDestinationConfig {
         /**
-         * A map describing the logging destination for the chosen `logDestinationType`.
-         * * For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (Do not add a leading / in the `prefix` as the configuration will have two // when applied).
-         * * For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group.
-         * * For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
+         * Map describing the logging destination for the chosen `logDestinationType`. For an Amazon S3 bucket, specify the key `bucketName` with the name of the bucket and optionally specify the key `prefix` with a path (do not add a leading / in the `prefix` as the configuration will have two // when applied). For a CloudWatch log group, specify the key `logGroup` with the name of the CloudWatch log group. For a Kinesis Data Firehose delivery stream, specify the key `deliveryStream` with the name of the delivery stream.
          */
         logDestination: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
         /**
-         * The location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
+         * Location to send logs to. Valid values: `S3`, `CloudWatchLogs`, `KinesisDataFirehose`.
          */
         logDestinationType: pulumi.Input<string>;
         /**
-         * The type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
+         * Type of log to send. Valid values: `ALERT` or `FLOW` or `TLS`. Alert logs report traffic that matches a `StatefulRule` with an action setting that sends a log message. Flow logs are standard network traffic flow logs.
          */
         logType: pulumi.Input<string>;
     }
 
     export interface RuleGroupEncryptionConfiguration {
         /**
-         * The ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
+         * ID of the customer managed key. You can use any of the [key identifiers](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) that KMS supports, unless you're using a key that's managed by another account. If you're using a key managed by another account, then specify the key ARN.
          */
         keyId?: pulumi.Input<string | undefined>;
         /**
-         * The type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
+         * Type of AWS KMS key to use for encryption of your Network Firewall resources. Valid values are `CUSTOMER_KMS` and `AWS_OWNED_KMS_KEY`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface RuleGroupRuleGroup {
         /**
-         * A configuration block that defines the IP Set References for the rule group. See Reference Sets below for details. Please notes that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
+         * Configuration block that defines the IP Set References for the rule group. See `referenceSets` below for details. Please note that there can only be a maximum of 5 `referenceSets` in a `ruleGroup`. See the [AWS documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-ip-set-reference-limits) for details.
          */
         referenceSets?: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupReferenceSets | undefined>;
         /**
-         * A configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See Rule Variables below for details.
+         * Configuration block that defines additional settings available to use in the rules defined in the rule group. Can only be specified for **stateful** rule groups. See `ruleVariables` below for details.
          */
         ruleVariables?: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRuleVariables | undefined>;
         /**
-         * A configuration block that defines the stateful or stateless rules for the rule group. See Rules Source below for details.
+         * Configuration block that defines the stateful or stateless rules for the rule group. See `rulesSource` below for details.
          */
         rulesSource: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSource>;
         /**
-         * A configuration block that defines stateful rule options for the rule group. See Stateful Rule Options below for details.
+         * Configuration block that defines stateful rule options for the rule group. See `statefulRuleOptions` below for details.
          */
         statefulRuleOptions?: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupStatefulRuleOptions | undefined>;
     }
 
     export interface RuleGroupRuleGroupReferenceSets {
+        /**
+         * Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+         */
         ipSetReferences?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupReferenceSetsIpSetReference>[] | undefined>;
     }
 
     export interface RuleGroupRuleGroupReferenceSetsIpSetReference {
         /**
-         * Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+         * Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
          */
         ipSetReferences: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference>[]>;
+        /**
+         * Unique alphanumeric string to identify the `ipSet`.
+         */
         key: pulumi.Input<string>;
     }
 
@@ -84015,22 +84175,22 @@ export namespace networkfirewall {
 
     export interface RuleGroupRuleGroupRuleVariables {
         /**
-         * Set of configuration blocks that define IP address information. See IP Sets below for details.
+         * Set of configuration blocks that define IP address information. See `ipSets` below for details.
          */
         ipSets?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRuleVariablesIpSet>[] | undefined>;
         /**
-         * Set of configuration blocks that define port range information. See Port Sets below for details.
+         * Set of configuration blocks that define port range information. See `portSets` below for details.
          */
         portSets?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRuleVariablesPortSet>[] | undefined>;
     }
 
     export interface RuleGroupRuleGroupRuleVariablesIpSet {
         /**
-         * A configuration block that defines a set of IP addresses. See IP Set below for details.
+         * Configuration block that defines a set of IP addresses. See `ipSet` below for details.
          */
         ipSet: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRuleVariablesIpSetIpSet>;
         /**
-         * A unique alphanumeric string to identify the `ipSet`.
+         * Unique alphanumeric string to identify the `ipSet`.
          */
         key: pulumi.Input<string>;
     }
@@ -84044,11 +84204,11 @@ export namespace networkfirewall {
 
     export interface RuleGroupRuleGroupRuleVariablesPortSet {
         /**
-         * An unique alphanumeric string to identify the `portSet`.
+         * Unique alphanumeric string to identify the `portSet`.
          */
         key: pulumi.Input<string>;
         /**
-         * A configuration block that defines a set of port ranges. See Port Set below for details.
+         * Configuration block that defines a set of port ranges. See `portSet` below for details.
          */
         portSet: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRuleVariablesPortSetPortSet>;
     }
@@ -84062,7 +84222,7 @@ export namespace networkfirewall {
 
     export interface RuleGroupRuleGroupRulesSource {
         /**
-         * A configuration block containing **stateful** inspection criteria for a domain list rule group. See Rules Source List below for details.
+         * Configuration block containing **stateful** inspection criteria for a domain list rule group. See `rulesSourceList` below for details.
          */
         rulesSourceList?: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceRulesSourceList | undefined>;
         /**
@@ -84070,11 +84230,11 @@ export namespace networkfirewall {
          */
         rulesString?: pulumi.Input<string | undefined>;
         /**
-         * Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See Stateful Rule below for details.
+         * Set of configuration blocks containing **stateful** inspection criteria for 5-tuple rules to be used together in a rule group. See `statefulRule` below for details.
          */
         statefulRules?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatefulRule>[] | undefined>;
         /**
-         * A configuration block containing **stateless** inspection criteria for a stateless rule group. See Stateless Rules and Custom Actions below for details.
+         * Configuration block containing **stateless** inspection criteria for a stateless rule group. See `statelessRulesAndCustomActions` below for details.
          */
         statelessRulesAndCustomActions?: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions | undefined>;
     }
@@ -84100,46 +84260,45 @@ export namespace networkfirewall {
          */
         action: pulumi.Input<string>;
         /**
-         * A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+         * Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `header` below for details.
          */
         header: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatefulRuleHeader>;
         /**
-         * Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+         * Set of configuration blocks containing additional settings for a stateful rule. See `ruleOption` below for details.
          */
         ruleOptions: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption>[]>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatefulRuleHeader {
         /**
-         * The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+         * Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
          */
         destination: pulumi.Input<string>;
         /**
-         * The destination port to inspect for. To match with any address, specify `ANY`.
+         * Destination port to inspect for. To match with any address, specify `ANY`.
          */
         destinationPort: pulumi.Input<string>;
         /**
-         * The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+         * Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
          */
         direction: pulumi.Input<string>;
         /**
-         * The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+         * Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
          */
         protocol: pulumi.Input<string>;
         /**
-         * The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+         * Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
          */
         source: pulumi.Input<string>;
         /**
-         * The source port to inspect for. To match with any address, specify `ANY`.
+         * Source port to inspect for. To match with any address, specify `ANY`.
          */
         sourcePort: pulumi.Input<string>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption {
         /**
-         * Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-         * See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+         * Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
          */
         keyword: pulumi.Input<string>;
         /**
@@ -84150,54 +84309,54 @@ export namespace networkfirewall {
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions {
         /**
-         * Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+         * Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
          */
         customActions?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction>[] | undefined>;
         /**
-         * Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+         * Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
          */
         statelessRules: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule>[]>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction {
         /**
-         * A configuration block describing the custom action associated with the `actionName`. See Action Definition below for details.
+         * Configuration block describing the custom action associated with the `actionName`. See `actionDefinition` below for details.
          */
         actionDefinition: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinition>;
         /**
-         * A friendly name of the custom action.
+         * Friendly name of the custom action.
          */
         actionName: pulumi.Input<string>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinition {
         /**
-         * A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+         * Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `publishMetricAction` below for details.
          */
         publishMetricAction: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricAction>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricAction {
         /**
-         * Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+         * Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
          */
         dimensions: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimension>[]>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimension {
         /**
-         * The value to use in the custom metric dimension.
+         * Value to use in the custom metric dimension.
          */
         value: pulumi.Input<string>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule {
         /**
-         * A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+         * Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
          */
         priority: pulumi.Input<number>;
         /**
-         * A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+         * Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `ruleDefinition` below for details.
          */
         ruleDefinition: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinition>;
     }
@@ -84208,18 +84367,18 @@ export namespace networkfirewall {
          */
         actions: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+         * Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `matchAttributes` below for details.
          */
         matchAttributes: pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributes {
         /**
-         * Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+         * Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPort` below for details.
          */
         destinationPorts?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort>[] | undefined>;
         /**
-         * Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+         * Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` below for details.
          */
         destinations?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestination>[] | undefined>;
         /**
@@ -84227,11 +84386,11 @@ export namespace networkfirewall {
          */
         protocols?: pulumi.Input<pulumi.Input<number>[] | undefined>;
         /**
-         * Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+         * Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePort` below for details.
          */
         sourcePorts?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePort>[] | undefined>;
         /**
-         * Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+         * Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` below for details.
          */
         sources?: pulumi.Input<pulumi.Input<inputs.networkfirewall.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSource>[] | undefined>;
         /**
@@ -84242,56 +84401,54 @@ export namespace networkfirewall {
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestination {
         /**
-         * An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+         * IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
          */
         addressDefinition: pulumi.Input<string>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPort {
         /**
-         * The lower limit of the port range. This must be less than or equal to the `toPort`.
+         * Lower limit of the port range. This must be less than or equal to the `toPort`.
          */
         fromPort: pulumi.Input<number>;
         /**
-         * The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+         * Upper limit of the port range. This must be greater than or equal to the `fromPort`.
          */
         toPort?: pulumi.Input<number | undefined>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSource {
         /**
-         * An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
+         * IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4 and IPv6.
          */
         addressDefinition: pulumi.Input<string>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePort {
         /**
-         * The lower limit of the port range. This must be less than or equal to the `toPort`.
+         * Lower limit of the port range. This must be less than or equal to the `toPort`.
          */
         fromPort: pulumi.Input<number>;
         /**
-         * The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+         * Upper limit of the port range. This must be greater than or equal to the `fromPort`.
          */
         toPort?: pulumi.Input<number | undefined>;
     }
 
     export interface RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesTcpFlag {
         /**
-         * Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`.
-         * Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+         * Set of flags to look for in a packet. This setting can only specify values that are also specified in `masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
          */
         flags: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-         * Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+         * Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
          */
         masks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface RuleGroupRuleGroupStatefulRuleOptions {
         /**
-         * Indicates how to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+         * How to manage the order of the rule evaluation for the rule group. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
          */
         ruleOrder: pulumi.Input<string>;
     }
@@ -84387,17 +84544,23 @@ export namespace networkfirewall {
     }
 
     export interface TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationCheckCertificateRevocationStatus {
+        /**
+         * How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has a revoked status. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+         */
         revokedStatusAction?: pulumi.Input<string | undefined>;
+        /**
+         * How Network Firewall processes traffic when it determines that the certificate presented by the server in the SSL/TLS connection has an unknown status, or a status that cannot be determined for any other reason, including when the service is unable to connect to the OCSP and CRL endpoints for the certificate. See [Checking certificate revocation status](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-certificate-requirements.html#tls-inspection-check-certificate-revocation-status) for details. Valid values: `PASS`, `DROP`, `REJECT`.
+         */
         unknownStatusAction?: pulumi.Input<string | undefined>;
     }
 
     export interface TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScope {
         /**
-         * Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Ports below for details.
+         * Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `destinationPorts` Block below for details.
          */
         destinationPorts?: pulumi.Input<pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort>[] | undefined>;
         /**
-         * Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+         * Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `destination` Block below for details.
          */
         destinations: pulumi.Input<pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination>[]>;
         /**
@@ -84405,47 +84568,47 @@ export namespace networkfirewall {
          */
         protocols: pulumi.Input<pulumi.Input<number>[]>;
         /**
-         * Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Ports below for details.
+         * Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `sourcePorts` Block below for details.
          */
         sourcePorts?: pulumi.Input<pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort>[] | undefined>;
         /**
-         * Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+         * Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `source` Block below for details.
          */
         sources?: pulumi.Input<pulumi.Input<inputs.networkfirewall.TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource>[] | undefined>;
     }
 
     export interface TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestination {
         /**
-         * An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+         * IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
          */
         addressDefinition: pulumi.Input<string>;
     }
 
     export interface TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeDestinationPort {
         /**
-         * The lower limit of the port range. This must be less than or equal to the `toPort`.
+         * Lower limit of the port range. This must be less than or equal to the `toPort`.
          */
         fromPort: pulumi.Input<number>;
         /**
-         * The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+         * Upper limit of the port range. This must be greater than or equal to the `fromPort`.
          */
         toPort: pulumi.Input<number>;
     }
 
     export interface TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource {
         /**
-         * An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+         * IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
          */
         addressDefinition: pulumi.Input<string>;
     }
 
     export interface TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSourcePort {
         /**
-         * The lower limit of the port range. This must be less than or equal to the `toPort`.
+         * Lower limit of the port range. This must be less than or equal to the `toPort`.
          */
         fromPort: pulumi.Input<number>;
         /**
-         * The upper limit of the port range. This must be greater than or equal to the `fromPort`.
+         * Upper limit of the port range. This must be greater than or equal to the `fromPort`.
          */
         toPort: pulumi.Input<number>;
     }
@@ -84459,11 +84622,11 @@ export namespace networkfirewall {
 
     export interface VpcEndpointAssociationSubnetMapping {
         /**
-         * The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+         * Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
          */
         ipAddressType?: pulumi.Input<string | undefined>;
         /**
-         * The unique identifier for the subnet.
+         * Unique identifier for the subnet.
          */
         subnetId: pulumi.Input<string>;
     }
@@ -84492,20 +84655,26 @@ export namespace networkfirewall {
          */
         attachments: pulumi.Input<pulumi.Input<inputs.networkfirewall.VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment>[]>;
         /**
-         * The Availability Zone where the subnet is configured.
+         * Availability Zone where the subnet is configured.
          */
         availabilityZone: pulumi.Input<string>;
     }
 
     export interface VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment {
         /**
-         * The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+         * Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
          */
         endpointId: pulumi.Input<string>;
+        /**
+         * Current status of the VPC endpoint association attachment.
+         */
         status: pulumi.Input<string>;
+        /**
+         * Message providing additional information about the current status of the attachment.
+         */
         statusMessage: pulumi.Input<string>;
         /**
-         * The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+         * Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
          */
         subnetId: pulumi.Input<string>;
     }
@@ -84514,22 +84683,22 @@ export namespace networkfirewall {
 export namespace networkflowmonitor {
     export interface MonitorLocalResource {
         /**
-         * The identifier of the resource. For VPC resources, this is the VPC ARN.
+         * Identifier of the resource. For VPC resources, this is the VPC ARN.
          */
         identifier: pulumi.Input<string>;
         /**
-         * The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+         * Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface MonitorRemoteResource {
         /**
-         * The identifier of the resource. For VPC resources, this is the VPC ARN.
+         * Identifier of the resource. For VPC resources, this is the VPC ARN.
          */
         identifier: pulumi.Input<string>;
         /**
-         * The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+         * Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
          */
         type: pulumi.Input<string>;
     }
@@ -84551,22 +84720,22 @@ export namespace networkflowmonitor {
 
     export interface ScopeTarget {
         /**
-         * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+         * AWS Region for the scope.
          */
         region: pulumi.Input<string>;
         /**
-         * A target identifier is a pair of identifying information for a scope.
+         * Pair of identifying information for a scope.
          */
         targetIdentifier: pulumi.Input<inputs.networkflowmonitor.ScopeTargetTargetIdentifier>;
     }
 
     export interface ScopeTargetTargetIdentifier {
         /**
-         * The identifier for a target, which is currently always an account ID.
+         * Identifier for a target, which is currently always an account ID.
          */
         targetId: pulumi.Input<inputs.networkflowmonitor.ScopeTargetTargetIdentifierTargetId>;
         /**
-         * The type of a target. A target type is currently always `ACCOUNT`.
+         * Type of a target. A target type is currently always `ACCOUNT`.
          */
         targetType: pulumi.Input<string>;
     }
@@ -84610,6 +84779,9 @@ export namespace networkmanager {
     }
 
     export interface ConnectPeerConfiguration {
+        /**
+         * BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+         */
         bgpConfigurations?: pulumi.Input<pulumi.Input<inputs.networkmanager.ConnectPeerConfigurationBgpConfiguration>[] | undefined>;
         /**
          * Connect peer core network address.
@@ -84625,6 +84797,9 @@ export namespace networkmanager {
          * The following arguments are optional:
          */
         peerAddress?: pulumi.Input<string | undefined>;
+        /**
+         * Tunnel protocol used for the Connect peer.
+         */
         protocol?: pulumi.Input<string | undefined>;
     }
 
@@ -84633,6 +84808,9 @@ export namespace networkmanager {
          * Connect peer core network address.
          */
         coreNetworkAddress?: pulumi.Input<string | undefined>;
+        /**
+         * Core network ASN.
+         */
         coreNetworkAsn?: pulumi.Input<number | undefined>;
         /**
          * Connect peer address.
@@ -84641,7 +84819,7 @@ export namespace networkmanager {
          */
         peerAddress?: pulumi.Input<string | undefined>;
         /**
-         * Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+         * Peer ASN.
          */
         peerAsn?: pulumi.Input<string | undefined>;
     }
@@ -84727,15 +84905,15 @@ export namespace networkmanager {
          */
         conditionLogic?: string;
         /**
-         * A block argument. Detailed Below.
+         * Block argument. Detailed Below.
          */
         conditions: inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentPolicyCondition[];
         /**
-         * A user-defined description that further helps identify the rule.
+         * User-defined description that further helps identify the rule.
          */
         description?: string;
         /**
-         * An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+         * Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
          */
         ruleNumber: number;
     }
@@ -84750,35 +84928,32 @@ export namespace networkmanager {
          */
         conditionLogic?: pulumi.Input<string | undefined>;
         /**
-         * A block argument. Detailed Below.
+         * Block argument. Detailed Below.
          */
         conditions: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentPolicyConditionArgs>[]>;
         /**
-         * A user-defined description that further helps identify the rule.
+         * User-defined description that further helps identify the rule.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
+         * Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It's important to make sure that you number your rules in the exact order that you want them processed.
          */
         ruleNumber: pulumi.Input<number>;
     }
 
     export interface GetCoreNetworkPolicyDocumentAttachmentPolicyAction {
         /**
-         * The name of the network function group to attach to the attachment policy.
+         * Name of the network function group to attach to the attachment policy.
          */
         addToNetworkFunctionGroup?: string;
         /**
-         * Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+         * Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
          */
         associationMethod?: string;
         /**
-         * Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+         * Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
          */
         requireAcceptance?: boolean;
-        /**
-         * Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
-         */
         segment?: string;
         /**
          * Maps the attachment to the value of a known key. This is used with the `associationMethod` is `tag`. For example a `tag` of `stage = “test”`, will map to a segment named `test`. The value must exactly match the name of a segment. This allows you to have many segments, but use only a single rule without having to define multiple nearly identical conditions. This prevents creating many similar conditions that all use the same keys to map to segments.
@@ -84788,20 +84963,17 @@ export namespace networkmanager {
 
     export interface GetCoreNetworkPolicyDocumentAttachmentPolicyActionArgs {
         /**
-         * The name of the network function group to attach to the attachment policy.
+         * Name of the network function group to attach to the attachment policy.
          */
         addToNetworkFunctionGroup?: pulumi.Input<string | undefined>;
         /**
-         * Defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.reference_policies_elements_condition_operators.html) to evaluate.
+         * Method that defines how a segment is mapped. Values can be `constant` or `tag`. `constant` statically defines the segment to associate the attachment to. `tag` uses the value of a tag to dynamically try to map to a segment.
          */
         associationMethod?: pulumi.Input<string | undefined>;
         /**
-         * Determines if this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
+         * Whether this mapping should override the segment value for `requireAttachmentAcceptance`. You can only set this to `true`, indicating that this setting applies only to segments that have `requireAttachmentAcceptance` set to `false`. If the segment already has the default `requireAttachmentAcceptance`, you can set this to inherit segment’s acceptance value.
          */
         requireAcceptance?: pulumi.Input<boolean | undefined>;
-        /**
-         * Name of the `segment` to share as defined in the `segments` section. This is used only when the `associationMethod` is `constant`.
-         */
         segment?: pulumi.Input<string | undefined>;
         /**
          * Maps the attachment to the value of a known key. This is used with the `associationMethod` is `tag`. For example a `tag` of `stage = “test”`, will map to a segment named `test`. The value must exactly match the name of a segment. This allows you to have many segments, but use only a single rule without having to define multiple nearly identical conditions. This prevents creating many similar conditions that all use the same keys to map to segments.
@@ -84818,13 +84990,7 @@ export namespace networkmanager {
          * Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
          */
         operator?: string;
-        /**
-         * Must be `routing-policy-label`.
-         */
         type: string;
-        /**
-         * Routing policy label to match.
-         */
         value?: string;
     }
 
@@ -84837,13 +85003,7 @@ export namespace networkmanager {
          * Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
          */
         operator?: pulumi.Input<string | undefined>;
-        /**
-         * Must be `routing-policy-label`.
-         */
         type: pulumi.Input<string>;
-        /**
-         * Routing policy label to match.
-         */
         value?: pulumi.Input<string | undefined>;
     }
 
@@ -84853,19 +85013,19 @@ export namespace networkmanager {
          */
         action: inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction;
         /**
-         * A block argument. Detailed below.
+         * Block argument. Detailed below.
          */
         conditions: inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition[];
         /**
-         * A user-defined description that further helps identify the rule.
+         * User-defined description that further helps identify the rule.
          */
         description?: string;
         /**
-         * A set of AWS Region codes where this rule applies.
+         * Set of AWS Region codes where this rule applies.
          */
         edgeLocations?: string[];
         /**
-         * An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+         * Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
          */
         ruleNumber: number;
     }
@@ -84876,19 +85036,19 @@ export namespace networkmanager {
          */
         action: pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleActionArgs>;
         /**
-         * A block argument. Detailed below.
+         * Block argument. Detailed below.
          */
         conditions: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs>[]>;
         /**
-         * A user-defined description that further helps identify the rule.
+         * User-defined description that further helps identify the rule.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * A set of AWS Region codes where this rule applies.
+         * Set of AWS Region codes where this rule applies.
          */
         edgeLocations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+         * Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
          */
         ruleNumber: pulumi.Input<number>;
     }
@@ -84908,24 +85068,12 @@ export namespace networkmanager {
     }
 
     export interface GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition {
-        /**
-         * Must be `routing-policy-label`.
-         */
         type: string;
-        /**
-         * Routing policy label to match.
-         */
         value: string;
     }
 
     export interface GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs {
-        /**
-         * Must be `routing-policy-label`.
-         */
         type: pulumi.Input<string>;
-        /**
-         * Routing policy label to match.
-         */
         value: pulumi.Input<string>;
     }
 
@@ -84935,23 +85083,23 @@ export namespace networkmanager {
          */
         asnRanges: string[];
         /**
-         * Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
+         * Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
          */
         dnsSupport?: boolean;
         /**
-         * A block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
+         * Block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
          */
         edgeLocations: inputs.networkmanager.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation[];
         /**
-         * The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+         * Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
          */
         insideCidrBlocks?: string[];
         /**
-         * — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+         * Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
          */
         securityGroupReferencingSupport?: boolean;
         /**
-         * Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+         * Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
          */
         vpnEcmpSupport?: boolean;
     }
@@ -84962,23 +85110,23 @@ export namespace networkmanager {
          */
         asnRanges: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
+         * Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other's domain names. The default is `true`.
          */
         dnsSupport?: pulumi.Input<boolean | undefined>;
         /**
-         * A block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
+         * Block value of AWS Region locations where you're creating Core Network Edges. Detailed below.
          */
         edgeLocations: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs>[]>;
         /**
-         * The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+         * Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
          */
         insideCidrBlocks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+         * Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
          */
         securityGroupReferencingSupport?: pulumi.Input<boolean | undefined>;
         /**
-         * Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+         * Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
          */
         vpnEcmpSupport?: pulumi.Input<boolean | undefined>;
     }
@@ -84989,9 +85137,12 @@ export namespace networkmanager {
          */
         asn?: string;
         /**
-         * The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
+         * Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
          */
         insideCidrBlocks?: string[];
+        /**
+         * AWS Region code, such as `us-east-1`.
+         */
         location: string;
     }
 
@@ -85001,9 +85152,12 @@ export namespace networkmanager {
          */
         asn?: pulumi.Input<string | undefined>;
         /**
-         * The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
+         * Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
          */
         insideCidrBlocks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * AWS Region code, such as `us-east-1`.
+         */
         location: pulumi.Input<string>;
     }
 
@@ -85013,11 +85167,11 @@ export namespace networkmanager {
          */
         description?: string;
         /**
-         * This identifies the network function group container.
+         * Name of the network function group container.
          */
         name: string;
         /**
-         * This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+         * Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
          */
         requireAttachmentAcceptance: boolean;
     }
@@ -85028,11 +85182,11 @@ export namespace networkmanager {
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * This identifies the network function group container.
+         * Name of the network function group container.
          */
         name: pulumi.Input<string>;
         /**
-         * This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+         * Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
          */
         requireAttachmentAcceptance: pulumi.Input<boolean>;
     }
@@ -85085,7 +85239,7 @@ export namespace networkmanager {
 
     export interface GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRule {
         /**
-         * Defines the match conditions and actions for the rule. Detailed below.
+         * Match conditions and actions for the rule. Detailed below.
          */
         ruleDefinition: inputs.networkmanager.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinition;
         /**
@@ -85096,7 +85250,7 @@ export namespace networkmanager {
 
     export interface GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleArgs {
         /**
-         * Defines the match conditions and actions for the rule. Detailed below.
+         * Match conditions and actions for the rule. Detailed below.
          */
         ruleDefinition: pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionArgs>;
         /**
@@ -85136,24 +85290,12 @@ export namespace networkmanager {
     }
 
     export interface GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionAction {
-        /**
-         * Type of action to perform. Valid values: `drop`, `allow`, `summarize`, `prepend-asn-list`, `remove-asn-list`, `replace-asn-list`, `add-community`, `remove-community`, `set-med`, `set-local-preference`.
-         */
         type: string;
-        /**
-         * Value for the action, required for certain action types.
-         */
         value?: string;
     }
 
     export interface GetCoreNetworkPolicyDocumentRoutingPolicyRoutingPolicyRuleRuleDefinitionActionArgs {
-        /**
-         * Type of action to perform. Valid values: `drop`, `allow`, `summarize`, `prepend-asn-list`, `remove-asn-list`, `replace-asn-list`, `add-community`, `remove-community`, `set-med`, `set-local-preference`.
-         */
         type: pulumi.Input<string>;
-        /**
-         * Value for the action, required for certain action types.
-         */
         value?: pulumi.Input<string | undefined>;
     }
 
@@ -85185,19 +85327,19 @@ export namespace networkmanager {
          */
         allowFilters?: string[];
         /**
-         * An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+         * Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
          */
         denyFilters?: string[];
         /**
-         * A user-defined string describing the segment.
+         * User-defined string describing the segment.
          */
         description?: string;
         /**
-         * A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+         * List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
          */
         edgeLocations?: string[];
         /**
-         * This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+         * Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
          */
         isolateAttachments?: boolean;
         /**
@@ -85205,7 +85347,7 @@ export namespace networkmanager {
          */
         name: string;
         /**
-         * This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+         * Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
          */
         requireAttachmentAcceptance?: boolean;
     }
@@ -85216,19 +85358,19 @@ export namespace networkmanager {
          */
         allowFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * An array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
+         * Array of segments that disallows routes from the segments listed in the array. It is applied only after routes have been shared in `segmentActions`. If a segment is listed in the `denyFilter`, attachments between the two segments will never have routes shared across them. For example, you might have a "financial" payment segment that should never share routes with a "development" segment, regardless of how many other share statements are created. Adding the payments segment to the deny-filter parameter prevents any shared routes from being created with other segments.
          */
         denyFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * A user-defined string describing the segment.
+         * User-defined string describing the segment.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * A list of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
+         * List of strings of AWS Region names. Allows you to define a more restrictive set of Regions for a segment. The edge location must be a subset of the locations that are defined for `edgeLocations` in the `coreNetworkConfiguration`.
          */
         edgeLocations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * This Boolean setting determines whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
+         * Whether attachments on the same segment can communicate with each other. If set to `true`, the only routes available will be either shared routes through the share actions, which are attachments in other segments, or static routes. The default value is `false`. For example, you might have a segment dedicated to "development" that should never allow VPCs to talk to each other, even if they’re on the same segment. In this example, you would keep the default parameter of `false`.
          */
         isolateAttachments?: pulumi.Input<boolean | undefined>;
         /**
@@ -85236,7 +85378,7 @@ export namespace networkmanager {
          */
         name: pulumi.Input<string>;
         /**
-         * This Boolean setting determines whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
+         * Whether attachment requests are automatically approved or require acceptance. The default is `true`, indicating that attachment requests require acceptance. For example, you might use this setting to allow a "sandbox" segment to allow any attachment request so that a core network or attachment administrator does not need to review and approve attachment requests. In this example, `requireAttachmentAcceptance` is set to `false`.
          */
         requireAttachmentAcceptance?: pulumi.Input<boolean | undefined>;
     }
@@ -85247,7 +85389,7 @@ export namespace networkmanager {
          */
         action: string;
         /**
-         * A user-defined string describing the segment action.
+         * User-defined string describing the segment action.
          */
         description?: string;
         /**
@@ -85255,7 +85397,7 @@ export namespace networkmanager {
          */
         destinationCidrBlocks?: string[];
         /**
-         * A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+         * List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
          */
         destinations?: string[];
         /**
@@ -85267,7 +85409,7 @@ export namespace networkmanager {
          */
         mode?: string;
         /**
-         * A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+         * List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
          */
         routingPolicyNames?: string[];
         /**
@@ -85275,19 +85417,19 @@ export namespace networkmanager {
          */
         segment: string;
         /**
-         * A set subtraction of segments to not share with.
+         * Set subtraction of segments to not share with.
          */
         shareWithExcepts?: string[];
         /**
-         * A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
+         * List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
          */
         shareWiths?: string[];
         /**
-         * The network function groups and any edge overrides associated with the action.
+         * Network function groups and any edge overrides associated with the action. Detailed below.
          */
         via?: inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentActionVia;
         /**
-         * The destination segments for the `send-via` or `send-to` `action`.
+         * Destination segments for the `send-via` or `send-to` `action`. Detailed below.
          */
         whenSentTo?: inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo;
     }
@@ -85298,7 +85440,7 @@ export namespace networkmanager {
          */
         action: pulumi.Input<string>;
         /**
-         * A user-defined string describing the segment action.
+         * User-defined string describing the segment action.
          */
         description?: pulumi.Input<string | undefined>;
         /**
@@ -85306,7 +85448,7 @@ export namespace networkmanager {
          */
         destinationCidrBlocks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * A list of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
+         * List of strings. Valid values include `["blackhole"]` or a list of attachment IDs.
          */
         destinations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -85318,7 +85460,7 @@ export namespace networkmanager {
          */
         mode?: pulumi.Input<string | undefined>;
         /**
-         * A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+         * List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
          */
         routingPolicyNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -85326,119 +85468,119 @@ export namespace networkmanager {
          */
         segment: pulumi.Input<string>;
         /**
-         * A set subtraction of segments to not share with.
+         * Set subtraction of segments to not share with.
          */
         shareWithExcepts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * A list of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
+         * List of strings to share with. Must be a substring is all segments. Valid values include: `["*"]` or `["<segment-names>"]`.
          */
         shareWiths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The network function groups and any edge overrides associated with the action.
+         * Network function groups and any edge overrides associated with the action. Detailed below.
          */
         via?: pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentActionViaArgs | undefined>;
         /**
-         * The destination segments for the `send-via` or `send-to` `action`.
+         * Destination segments for the `send-via` or `send-to` `action`. Detailed below.
          */
         whenSentTo?: pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentActionWhenSentToArgs | undefined>;
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation {
         /**
-         * The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+         * AWS Region code for the first edge location in the association (e.g., `us-east-1`).
          */
         edgeLocation: string;
         /**
-         * The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+         * AWS Region code for the second edge location in the association (e.g., `us-west-2`).
          */
         peerEdgeLocation: string;
         /**
-         * A set of routing policy names to apply to this edge location pair.
+         * Set of routing policy names to apply to this edge location pair.
          */
         routingPolicyNames: string[];
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociationArgs {
         /**
-         * The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+         * AWS Region code for the first edge location in the association (e.g., `us-east-1`).
          */
         edgeLocation: pulumi.Input<string>;
         /**
-         * The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+         * AWS Region code for the second edge location in the association (e.g., `us-west-2`).
          */
         peerEdgeLocation: pulumi.Input<string>;
         /**
-         * A set of routing policy names to apply to this edge location pair.
+         * Set of routing policy names to apply to this edge location pair.
          */
         routingPolicyNames: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionVia {
         /**
-         * A list of strings. The network function group to use for the service insertion action.
+         * List of strings. The network function group to use for the service insertion action.
          */
         networkFunctionGroups?: string[];
         /**
-         * Any edge overrides and the preferred edge to use.
+         * Any edge overrides and the preferred edge to use. Detailed below.
          */
         withEdgeOverrides?: inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride[];
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionViaArgs {
         /**
-         * A list of strings. The network function group to use for the service insertion action.
+         * List of strings. The network function group to use for the service insertion action.
          */
         networkFunctionGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Any edge overrides and the preferred edge to use.
+         * Any edge overrides and the preferred edge to use. Detailed below.
          */
         withEdgeOverrides?: pulumi.Input<pulumi.Input<inputs.networkmanager.GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs>[] | undefined>;
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride {
         /**
-         * A list of a list of strings. The list of edges associated with the network function group.
+         * List of lists of strings. The list of edges associated with the network function group.
          */
         edgeSets?: string[][];
         /**
-         * The preferred edge to use.
+         * Preferred edge to use.
          *
          * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
          */
         useEdge?: string;
         /**
-         * The preferred edge to use.
+         * Preferred edge to use.
          */
         useEdgeLocation?: string;
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideArgs {
         /**
-         * A list of a list of strings. The list of edges associated with the network function group.
+         * List of lists of strings. The list of edges associated with the network function group.
          */
         edgeSets?: pulumi.Input<pulumi.Input<pulumi.Input<string>[]>[] | undefined>;
         /**
-         * The preferred edge to use.
+         * Preferred edge to use.
          *
          * @deprecated use_edge is deprecated. Use useEdgeLocation instead.
          */
         useEdge?: pulumi.Input<string | undefined>;
         /**
-         * The preferred edge to use.
+         * Preferred edge to use.
          */
         useEdgeLocation?: pulumi.Input<string | undefined>;
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo {
         /**
-         * A list of strings. The list of segments that the `send-via` `action` uses.
+         * List of strings. The list of segments that the `send-via` `action` uses.
          */
         segments?: string[];
     }
 
     export interface GetCoreNetworkPolicyDocumentSegmentActionWhenSentToArgs {
         /**
-         * A list of strings. The list of segments that the `send-via` `action` uses.
+         * List of strings. The list of segments that the `send-via` `action` uses.
          */
         segments?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
@@ -85996,11 +86138,11 @@ export namespace oam {
 export namespace observabilityadmin {
     export interface CentralizationRuleForOrganizationRule {
         /**
-         * Configuration block for the destination where telemetry will be centralized. See `destination` below.
+         * Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
          */
         destination: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestination>;
         /**
-         * Configuration block for the source of logs to be centralized. See `source` below.
+         * Configuration block for the source of logs to be centralized. See `source` Block below.
          */
         source: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleSource>;
     }
@@ -86011,11 +86153,11 @@ export namespace observabilityadmin {
          */
         account: pulumi.Input<string>;
         /**
-         * Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+         * Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
          */
         destinationLogsConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration | undefined>;
         /**
-         * Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+         * Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
          */
         destinationMetricsConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration | undefined>;
         /**
@@ -86026,30 +86168,27 @@ export namespace observabilityadmin {
 
     export interface CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration {
         /**
-         * Configuration block for backup settings. See `backupConfiguration` below.
+         * Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
          */
         backupConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration | undefined>;
         /**
-         * Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+         * Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
          */
         logGroupNameConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration | undefined>;
         /**
-         * Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+         * Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
          */
         logsEncryptionConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration | undefined>;
         /**
-         * Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+         * Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
          */
         tagPropagationConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration | undefined>;
     }
 
     export interface CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration {
-        /**
-         * ARN of the KMS key to use for backup encryption.
-         */
         kmsKeyArn?: pulumi.Input<string | undefined>;
         /**
-         * AWS region for backup storage.
+         * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
          */
         region?: pulumi.Input<string | undefined>;
     }
@@ -86067,7 +86206,7 @@ export namespace observabilityadmin {
          */
         encryptionConflictResolutionStrategy?: pulumi.Input<string | undefined>;
         /**
-         * Determines which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
+         * Scope controlling which newly created destination log groups are encrypted with `kmsKeyArn` when `encryptionStrategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryptionStrategy` is `AWS_OWNED`.
          */
         encryptionScope?: pulumi.Input<string | undefined>;
         /**
@@ -86093,14 +86232,14 @@ export namespace observabilityadmin {
 
     export interface CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration {
         /**
-         * Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+         * Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
          */
         backupConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration | undefined>;
     }
 
     export interface CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration {
         /**
-         * AWS region for backup storage.
+         * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
          */
         region: pulumi.Input<string>;
     }
@@ -86115,11 +86254,11 @@ export namespace observabilityadmin {
          */
         scope: pulumi.Input<string>;
         /**
-         * Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+         * Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
          */
         sourceLogsConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration | undefined>;
         /**
-         * Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+         * Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
          */
         sourceMetricsConfiguration?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration | undefined>;
     }
@@ -86214,7 +86353,7 @@ export namespace observabilityadmin {
 
     export interface TelemetryPipelineConfiguration {
         /**
-         * The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+         * Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
          */
         body: pulumi.Input<string>;
     }
@@ -87439,11 +87578,11 @@ export namespace odb {
 export namespace opensearch {
     export interface ApplicationAppConfig {
         /**
-         * The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+         * Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
          */
         key?: pulumi.Input<string | undefined>;
         /**
-         * The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+         * Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
          */
         value?: pulumi.Input<string | undefined>;
     }
@@ -87454,14 +87593,14 @@ export namespace opensearch {
          */
         dataSourceArn?: pulumi.Input<string | undefined>;
         /**
-         * A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+         * Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
          */
         dataSourceDescription?: pulumi.Input<string | undefined>;
     }
 
     export interface ApplicationIamIdentityCenterOptions {
         /**
-         * Specifies whether IAM Identity Center is enabled or disabled.
+         * Whether IAM Identity Center is enabled or disabled.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         iamIdentityCenterApplicationArn?: pulumi.Input<string | undefined>;
@@ -87470,7 +87609,7 @@ export namespace opensearch {
          */
         iamIdentityCenterInstanceArn?: pulumi.Input<string | undefined>;
         /**
-         * The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+         * ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
          */
         iamRoleForIdentityCenterApplicationArn?: pulumi.Input<string | undefined>;
     }
@@ -87579,7 +87718,7 @@ export namespace opensearch {
 
     export interface DomainAimlOptionsNaturalLanguageQueryGenerationOptions {
         /**
-         * The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+         * Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
          */
         desiredState?: pulumi.Input<string | undefined>;
     }
@@ -87604,7 +87743,7 @@ export namespace opensearch {
          */
         desiredState: pulumi.Input<string>;
         /**
-         * Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+         * Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
          *
          * **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
          */
@@ -87621,7 +87760,7 @@ export namespace opensearch {
 
     export interface DomainAutoTuneOptionsMaintenanceSchedule {
         /**
-         * A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+         * Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
          */
         cronExpressionForRecurrence: pulumi.Input<string>;
         /**
@@ -87640,7 +87779,7 @@ export namespace opensearch {
          */
         unit: pulumi.Input<string>;
         /**
-         * An integer specifying the value of the duration of an Auto-Tune maintenance window.
+         * Integer specifying the value of the duration of an Auto-Tune maintenance window.
          */
         value: pulumi.Input<number>;
     }
@@ -87728,7 +87867,7 @@ export namespace opensearch {
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * The instance type of a particular node type in the cluster.
+         * Instance type of a particular node type in the cluster.
          */
         type?: pulumi.Input<string | undefined>;
     }
@@ -87799,11 +87938,11 @@ export namespace opensearch {
          */
         iops?: pulumi.Input<number | undefined>;
         /**
-         * Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+         * Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
          */
         throughput?: pulumi.Input<number | undefined>;
         /**
-         * Size of EBS volumes attached to data nodes (in GiB).
+         * Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
          */
         volumeSize?: pulumi.Input<number | undefined>;
         /**
@@ -87863,23 +88002,26 @@ export namespace opensearch {
          * Enabled disabled toggle for off-peak update window.
          */
         enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Configuration block for the off-peak window. Detailed below.
+         */
         offPeakWindow?: pulumi.Input<inputs.opensearch.DomainOffPeakWindowOptionsOffPeakWindow | undefined>;
     }
 
     export interface DomainOffPeakWindowOptionsOffPeakWindow {
         /**
-         * 10h window for updates
+         * Configuration block for the 10-hour window for updates. Detailed below.
          */
         windowStartTime?: pulumi.Input<inputs.opensearch.DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime | undefined>;
     }
 
     export interface DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime {
         /**
-         * Starting hour of the 10-hour window for updates
+         * Starting hour of the 10-hour window for updates.
          */
         hours?: pulumi.Input<number | undefined>;
         /**
-         * Starting minute of the 10-hour window for updates
+         * Starting minute of the 10-hour window for updates.
          */
         minutes?: pulumi.Input<number | undefined>;
     }
@@ -87894,11 +88036,11 @@ export namespace opensearch {
          */
         idp?: pulumi.Input<inputs.opensearch.DomainSamlOptionsSamlOptionsIdp | undefined>;
         /**
-         * This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+         * Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
          */
         masterBackendRole?: pulumi.Input<string | undefined>;
         /**
-         * This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+         * Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
          */
         masterUserName?: pulumi.Input<string | undefined>;
         /**
@@ -88055,7 +88197,7 @@ export namespace opensearch {
          */
         crossClusterSearch?: pulumi.Input<inputs.opensearch.OutboundConnectionConnectionPropertiesCrossClusterSearch | undefined>;
         /**
-         * The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+         * Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
          */
         endpoint?: pulumi.Input<string | undefined>;
     }
@@ -88069,37 +88211,37 @@ export namespace opensearch {
 
     export interface OutboundConnectionLocalDomainInfo {
         /**
-         * The name of the local domain.
+         * Name of the local domain.
          */
         domainName: pulumi.Input<string>;
         /**
-         * The Account ID of the owner of the local domain.
+         * Account ID of the owner of the local domain.
          */
         ownerId: pulumi.Input<string>;
         /**
-         * The region of the local domain.
+         * Region of the local domain.
          */
         region: pulumi.Input<string>;
     }
 
     export interface OutboundConnectionRemoteDomainInfo {
         /**
-         * The name of the remote domain.
+         * Name of the remote domain.
          */
         domainName: pulumi.Input<string>;
         /**
-         * The Account ID of the owner of the remote domain.
+         * Account ID of the owner of the remote domain.
          */
         ownerId: pulumi.Input<string>;
         /**
-         * The region of the remote domain.
+         * Region of the remote domain.
          */
         region: pulumi.Input<string>;
     }
 
     export interface PackagePackageSource {
         /**
-         * The name of the Amazon S3 bucket containing the package.
+         * Name of the Amazon S3 bucket containing the package.
          */
         s3BucketName: pulumi.Input<string>;
         /**
@@ -88217,15 +88359,21 @@ export namespace opensearch {
     }
 
     export interface VpcEndpointVpcOptions {
+        /**
+         * Availability Zones associated with the VPC endpoint.
+         */
         availabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+         * List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
          */
         securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+         * List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
          */
         subnetIds: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * ID of the VPC associated with the endpoint.
+         */
         vpcId?: pulumi.Input<string | undefined>;
     }
 }
@@ -88240,7 +88388,7 @@ export namespace opensearchingest {
 
     export interface PipelineEncryptionAtRestOptions {
         /**
-         * The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+         * ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
          */
         kmsKeyArn: pulumi.Input<string>;
     }
@@ -88269,7 +88417,7 @@ export namespace opensearchingest {
 
     export interface PipelineLogPublishingOptions {
         /**
-         * The destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatchLogDestination` below.
+         * Destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatchLogDestination` below.
          */
         cloudwatchLogDestination?: pulumi.Input<inputs.opensearchingest.PipelineLogPublishingOptionsCloudwatchLogDestination | undefined>;
         /**
@@ -88280,7 +88428,7 @@ export namespace opensearchingest {
 
     export interface PipelineLogPublishingOptionsCloudwatchLogDestination {
         /**
-         * The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+         * Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
          */
         logGroup: pulumi.Input<string>;
     }
@@ -88302,11 +88450,11 @@ export namespace opensearchingest {
 
     export interface PipelineVpcOptions {
         /**
-         * A list of security groups associated with the VPC endpoint.
+         * List of security groups associated with the VPC endpoint.
          */
         securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * A list of subnet IDs associated with the VPC endpoint.
+         * List of subnet IDs associated with the VPC endpoint.
          */
         subnetIds: pulumi.Input<pulumi.Input<string>[]>;
         /**
@@ -88339,7 +88487,7 @@ export namespace organizations {
          */
         joinedTimestamp?: pulumi.Input<string | undefined>;
         /**
-         * Name of the policy type.
+         * Name of the root.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -88376,7 +88524,7 @@ export namespace organizations {
          */
         joinedTimestamp?: pulumi.Input<string | undefined>;
         /**
-         * Name of the policy type.
+         * Name of the root.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -88401,7 +88549,7 @@ export namespace organizations {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * Name of the policy type.
+         * Name of the root.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -88415,6 +88563,9 @@ export namespace organizations {
          * Status of the policy type as it relates to the associated root.
          */
         status?: pulumi.Input<string | undefined>;
+        /**
+         * Type of the policy.
+         */
         type?: pulumi.Input<string | undefined>;
     }
 
@@ -88432,7 +88583,7 @@ export namespace organizations {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * The name for the organizational unit
+         * Name for the organizational unit
          */
         name?: pulumi.Input<string | undefined>;
     }
@@ -88463,7 +88614,7 @@ export namespace outposts {
          */
         create?: pulumi.Input<string | undefined>;
         /**
-         * > **Long-running capacity tasks.** The default `create` timeout of `60m` is sufficient for most re-balancing operations on small to medium instance types. However, capacity tasks that change the configuration of bare-metal instance types (`*.metal`) or very large instance types (`24xlarge`, `48xlarge`, etc.) in the current or target state can take **8 to 12 hours** to complete, because AWS must stop, reconfigure, and re-start the underlying hardware. If your `instancePool` configuration or the current state of the Outpost involves one of these instance types, override the `create` timeout accordingly — for example:
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
          */
         delete?: pulumi.Input<string | undefined>;
     }
@@ -108783,6 +108934,36 @@ export namespace synthetics {
 }
 
 export namespace timestreaminfluxdb {
+    export interface DbBackupTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DbClusterDbBackupConfiguration {
+        /**
+         * Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+         */
+        customSchedule?: pulumi.Input<string | undefined>;
+        /**
+         * Whether this automated backup configuration is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * Number of days to retain automated backups. Valid values are `1` to `365`.
+         */
+        retentionDays: pulumi.Input<number>;
+        /**
+         * Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+         */
+        type: pulumi.Input<string>;
+    }
+
     export interface DbClusterLogDeliveryConfiguration {
         /**
          * Configuration for S3 bucket log delivery.
@@ -108797,8 +108978,6 @@ export namespace timestreaminfluxdb {
         bucketName: pulumi.Input<string>;
         /**
          * Whether log delivery to the S3 bucket is enabled.
-         *
-         * **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
          */
         enabled: pulumi.Input<boolean>;
     }
@@ -108812,6 +108991,23 @@ export namespace timestreaminfluxdb {
          * IANA timezone identifier for the maintenance window. For example, `America/New_York` or `UTC`.
          */
         timezone: pulumi.Input<string>;
+    }
+
+    export interface DbClusterRestore {
+        /**
+         * Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+         */
+        restoreMode?: pulumi.Input<string | undefined>;
+        /**
+         * Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+         */
+        restoreToTime?: pulumi.Input<string | undefined>;
+        /**
+         * Identifier of the backup to restore from. The backup must have been taken from a DB cluster.
+         *
+         * **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
+         */
+        sourceDbBackupId: pulumi.Input<string>;
     }
 
     export interface DbClusterTimeouts {
@@ -108829,6 +109025,25 @@ export namespace timestreaminfluxdb {
         update?: pulumi.Input<string | undefined>;
     }
 
+    export interface DbInstanceDbBackupConfiguration {
+        /**
+         * Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+         */
+        customSchedule?: pulumi.Input<string | undefined>;
+        /**
+         * Whether this automated backup configuration is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * Number of days to retain automated backups. Valid values are `1` to `365`.
+         */
+        retentionDays: pulumi.Input<number>;
+        /**
+         * Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+         */
+        type: pulumi.Input<string>;
+    }
+
     export interface DbInstanceLogDeliveryConfiguration {
         /**
          * Configuration for S3 bucket log delivery.
@@ -108843,8 +109058,6 @@ export namespace timestreaminfluxdb {
         bucketName: pulumi.Input<string>;
         /**
          * Whether log delivery to the S3 bucket is enabled.
-         *
-         * **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
          */
         enabled: pulumi.Input<boolean>;
     }
@@ -108858,6 +109071,23 @@ export namespace timestreaminfluxdb {
          * IANA timezone identifier for the maintenance window. For example, `America/New_York` or `UTC`.
          */
         timezone: pulumi.Input<string>;
+    }
+
+    export interface DbInstanceRestore {
+        /**
+         * Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+         */
+        restoreMode?: pulumi.Input<string | undefined>;
+        /**
+         * Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+         */
+        restoreToTime?: pulumi.Input<string | undefined>;
+        /**
+         * Identifier of the backup to restore from.
+         *
+         * **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
+         */
+        sourceDbBackupId: pulumi.Input<string>;
     }
 
     export interface DbInstanceTimeouts {
@@ -108874,6 +109104,7 @@ export namespace timestreaminfluxdb {
          */
         update?: pulumi.Input<string | undefined>;
     }
+
 }
 
 export namespace timestreamquery {

@@ -51,7 +51,7 @@ export interface GetServerlessSecurityPolicyArgs {
  */
 export interface GetServerlessSecurityPolicyResult {
     /**
-     * The date the security policy was created.
+     * Date the security policy was created.
      */
     readonly createdDate: string;
     /**
@@ -63,12 +63,12 @@ export interface GetServerlessSecurityPolicyResult {
      */
     readonly id: string;
     /**
-     * The date the security policy was last modified.
+     * Date the security policy was last modified.
      */
     readonly lastModifiedDate: string;
     readonly name: string;
     /**
-     * The JSON policy document without any whitespaces.
+     * JSON policy document without any whitespaces.
      */
     readonly policy: string;
     /**

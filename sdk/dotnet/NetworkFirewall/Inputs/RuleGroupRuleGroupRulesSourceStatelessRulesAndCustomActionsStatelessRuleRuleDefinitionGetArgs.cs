@@ -25,7 +25,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         }
 
         /// <summary>
-        /// A configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See Match Attributes below for details.
+        /// Configuration block containing criteria for AWS Network Firewall to use to inspect an individual packet in stateless rule inspection. See `MatchAttributes` below for details.
         /// </summary>
         [Input("matchAttributes", required: true)]
         public Input<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesGetArgs> MatchAttributes { get; set; } = null!;

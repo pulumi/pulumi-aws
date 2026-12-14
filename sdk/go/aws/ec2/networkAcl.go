@@ -95,23 +95,23 @@ import (
 type NetworkAcl struct {
 	pulumi.CustomResourceState
 
-	// The ARN of the network ACL
+	// ARN of the network ACL
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Specifies an egress rule. Parameters defined below.
+	// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Egress NetworkAclEgressArrayOutput `pulumi:"egress"`
-	// Specifies an ingress rule. Parameters defined below.
+	// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Ingress NetworkAclIngressArrayOutput `pulumi:"ingress"`
-	// The ID of the AWS account that owns the network ACL.
+	// ID of the AWS account that owns the network ACL.
 	OwnerId pulumi.StringOutput `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// A list of Subnet IDs to apply the ACL to
+	// List of Subnet IDs to apply the ACL to.
 	SubnetIds pulumi.StringArrayOutput `pulumi:"subnetIds"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
-	// The ID of the associated VPC.
+	// ID of the associated VPC.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 }
 
@@ -148,44 +148,44 @@ func GetNetworkAcl(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkAcl resources.
 type networkAclState struct {
-	// The ARN of the network ACL
+	// ARN of the network ACL
 	Arn *string `pulumi:"arn"`
-	// Specifies an egress rule. Parameters defined below.
+	// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Egress []NetworkAclEgress `pulumi:"egress"`
-	// Specifies an ingress rule. Parameters defined below.
+	// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Ingress []NetworkAclIngress `pulumi:"ingress"`
-	// The ID of the AWS account that owns the network ACL.
+	// ID of the AWS account that owns the network ACL.
 	OwnerId *string `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A list of Subnet IDs to apply the ACL to
+	// List of Subnet IDs to apply the ACL to.
 	SubnetIds []string `pulumi:"subnetIds"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
-	// The ID of the associated VPC.
+	// ID of the associated VPC.
 	VpcId *string `pulumi:"vpcId"`
 }
 
 type NetworkAclState struct {
-	// The ARN of the network ACL
+	// ARN of the network ACL
 	Arn pulumi.StringPtrInput
-	// Specifies an egress rule. Parameters defined below.
+	// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Egress NetworkAclEgressArrayInput
-	// Specifies an ingress rule. Parameters defined below.
+	// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Ingress NetworkAclIngressArrayInput
-	// The ID of the AWS account that owns the network ACL.
+	// ID of the AWS account that owns the network ACL.
 	OwnerId pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A list of Subnet IDs to apply the ACL to
+	// List of Subnet IDs to apply the ACL to.
 	SubnetIds pulumi.StringArrayInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
-	// The ID of the associated VPC.
+	// ID of the associated VPC.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -200,33 +200,33 @@ func NetworkAclExists(ctx *pulumi.Context,
 }
 
 type networkAclArgs struct {
-	// Specifies an egress rule. Parameters defined below.
+	// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Egress []NetworkAclEgress `pulumi:"egress"`
-	// Specifies an ingress rule. Parameters defined below.
+	// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Ingress []NetworkAclIngress `pulumi:"ingress"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A list of Subnet IDs to apply the ACL to
+	// List of Subnet IDs to apply the ACL to.
 	SubnetIds []string `pulumi:"subnetIds"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the associated VPC.
+	// ID of the associated VPC.
 	VpcId string `pulumi:"vpcId"`
 }
 
 // The set of arguments for constructing a NetworkAcl resource.
 type NetworkAclArgs struct {
-	// Specifies an egress rule. Parameters defined below.
+	// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Egress NetworkAclEgressArrayInput
-	// Specifies an ingress rule. Parameters defined below.
+	// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 	Ingress NetworkAclIngressArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A list of Subnet IDs to apply the ACL to
+	// List of Subnet IDs to apply the ACL to.
 	SubnetIds pulumi.StringArrayInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// The ID of the associated VPC.
+	// ID of the associated VPC.
 	VpcId pulumi.StringInput
 }
 
@@ -317,22 +317,22 @@ func (o NetworkAclOutput) ToNetworkAclOutputWithContext(ctx context.Context) Net
 	return o
 }
 
-// The ARN of the network ACL
+// ARN of the network ACL
 func (o NetworkAclOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Specifies an egress rule. Parameters defined below.
+// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 func (o NetworkAclOutput) Egress() NetworkAclEgressArrayOutput {
 	return o.ApplyT(func(v *NetworkAcl) NetworkAclEgressArrayOutput { return v.Egress }).(NetworkAclEgressArrayOutput)
 }
 
-// Specifies an ingress rule. Parameters defined below.
+// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
 func (o NetworkAclOutput) Ingress() NetworkAclIngressArrayOutput {
 	return o.ApplyT(func(v *NetworkAcl) NetworkAclIngressArrayOutput { return v.Ingress }).(NetworkAclIngressArrayOutput)
 }
 
-// The ID of the AWS account that owns the network ACL.
+// ID of the AWS account that owns the network ACL.
 func (o NetworkAclOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringOutput { return v.OwnerId }).(pulumi.StringOutput)
 }
@@ -342,22 +342,22 @@ func (o NetworkAclOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// A list of Subnet IDs to apply the ACL to
+// List of Subnet IDs to apply the ACL to.
 func (o NetworkAclOutput) SubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringArrayOutput { return v.SubnetIds }).(pulumi.StringArrayOutput)
 }
 
-// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o NetworkAclOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o NetworkAclOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
 
-// The ID of the associated VPC.
+// ID of the associated VPC.
 func (o NetworkAclOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAcl) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

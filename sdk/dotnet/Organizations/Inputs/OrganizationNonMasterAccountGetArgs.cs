@@ -43,7 +43,7 @@ namespace Pulumi.Aws.Organizations.Inputs
         public Input<string>? JoinedTimestamp { get; set; }
 
         /// <summary>
-        /// Name of the policy type.
+        /// Name of the root.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

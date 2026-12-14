@@ -19,7 +19,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         public Input<string> Action { get; set; } = null!;
 
         /// <summary>
-        /// A configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See Header below for details.
+        /// Configuration block containing the stateful 5-tuple inspection criteria for the rule, used to inspect traffic flows. See `Header` below for details.
         /// </summary>
         [Input("header", required: true)]
         public Input<Inputs.RuleGroupRuleGroupRulesSourceStatefulRuleHeaderArgs> Header { get; set; } = null!;
@@ -28,7 +28,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs>? _ruleOptions;
 
         /// <summary>
-        /// Set of configuration blocks containing additional settings for a stateful rule. See Rule Option below for details.
+        /// Set of configuration blocks containing additional settings for a stateful rule. See `RuleOption` below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupRuleGroupRulesSourceStatefulRuleRuleOptionArgs> RuleOptions
         {

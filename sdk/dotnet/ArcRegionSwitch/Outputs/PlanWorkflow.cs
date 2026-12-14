@@ -22,7 +22,7 @@ namespace Pulumi.Aws.ArcRegionSwitch.Outputs
         /// </summary>
         public readonly string? WorkflowDescription;
         /// <summary>
-        /// Action to perform. Valid values: `Activate`, `Deactivate`.
+        /// Action to perform. Valid values: `Activate`, `Deactivate`, `postRecovery`.
         /// </summary>
         public readonly string WorkflowTargetAction;
         /// <summary>

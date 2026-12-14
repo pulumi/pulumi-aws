@@ -36,9 +36,9 @@ class PipelineArgs:
         """
         The set of arguments for constructing a Pipeline resource.
 
-        :param pulumi.Input[_builtins.int] max_units: The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
-        :param pulumi.Input[_builtins.int] min_units: The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
-        :param pulumi.Input[_builtins.str] pipeline_configuration_body: The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
+        :param pulumi.Input[_builtins.int] max_units: Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.int] min_units: Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.str] pipeline_configuration_body: Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
         :param pulumi.Input[_builtins.str] pipeline_name: Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
                
                The following arguments are optional:
@@ -47,7 +47,7 @@ class PipelineArgs:
         :param pulumi.Input['PipelineLogPublishingOptionsArgs'] log_publishing_options: Key-value pairs to configure log publishing. See `log_publishing_options` below.
         :param pulumi.Input[_builtins.str] pipeline_role_arn: ARN of the IAM role that grants the pipeline permission to access AWS resources.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input['PipelineVpcOptionsArgs'] vpc_options: Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint. See `vpc_options` below.
         """
         pulumi.set(__self__, "max_units", max_units)
@@ -75,7 +75,7 @@ class PipelineArgs:
     @pulumi.getter(name="maxUnits")
     def max_units(self) -> pulumi.Input[_builtins.int]:
         """
-        The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
         """
         return pulumi.get(self, "max_units")
 
@@ -87,7 +87,7 @@ class PipelineArgs:
     @pulumi.getter(name="minUnits")
     def min_units(self) -> pulumi.Input[_builtins.int]:
         """
-        The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         """
         return pulumi.get(self, "min_units")
 
@@ -99,7 +99,7 @@ class PipelineArgs:
     @pulumi.getter(name="pipelineConfigurationBody")
     def pipeline_configuration_body(self) -> pulumi.Input[_builtins.str]:
         """
-        The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
+        Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
         """
         return pulumi.get(self, "pipeline_configuration_body")
 
@@ -185,7 +185,7 @@ class PipelineArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -238,18 +238,18 @@ class _PipelineState:
 
         :param pulumi.Input['PipelineBufferOptionsArgs'] buffer_options: Key-value pairs to configure persistent buffering for the pipeline. See `buffer_options` below.
         :param pulumi.Input['PipelineEncryptionAtRestOptionsArgs'] encryption_at_rest_options: Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryption_at_rest_options` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ingest_endpoint_urls: The list of ingestion endpoints for the pipeline, which you can send data to.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ingest_endpoint_urls: List of ingestion endpoints for the pipeline, which you can send data to.
         :param pulumi.Input['PipelineLogPublishingOptionsArgs'] log_publishing_options: Key-value pairs to configure log publishing. See `log_publishing_options` below.
-        :param pulumi.Input[_builtins.int] max_units: The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
-        :param pulumi.Input[_builtins.int] min_units: The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.int] max_units: Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.int] min_units: Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         :param pulumi.Input[_builtins.str] pipeline_arn: ARN of the pipeline.
-        :param pulumi.Input[_builtins.str] pipeline_configuration_body: The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
+        :param pulumi.Input[_builtins.str] pipeline_configuration_body: Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
         :param pulumi.Input[_builtins.str] pipeline_name: Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] pipeline_role_arn: ARN of the IAM role that grants the pipeline permission to access AWS resources.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input['PipelineVpcOptionsArgs'] vpc_options: Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint. See `vpc_options` below.
         """
         if buffer_options is not None:
@@ -311,7 +311,7 @@ class _PipelineState:
     @pulumi.getter(name="ingestEndpointUrls")
     def ingest_endpoint_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of ingestion endpoints for the pipeline, which you can send data to.
+        List of ingestion endpoints for the pipeline, which you can send data to.
         """
         return pulumi.get(self, "ingest_endpoint_urls")
 
@@ -335,7 +335,7 @@ class _PipelineState:
     @pulumi.getter(name="maxUnits")
     def max_units(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
         """
         return pulumi.get(self, "max_units")
 
@@ -347,7 +347,7 @@ class _PipelineState:
     @pulumi.getter(name="minUnits")
     def min_units(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         """
         return pulumi.get(self, "min_units")
 
@@ -371,7 +371,7 @@ class _PipelineState:
     @pulumi.getter(name="pipelineConfigurationBody")
     def pipeline_configuration_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
+        Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
         """
         return pulumi.get(self, "pipeline_configuration_body")
 
@@ -421,7 +421,7 @@ class _PipelineState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -564,15 +564,15 @@ class Pipeline(pulumi.CustomResource):
         :param pulumi.Input[Union['PipelineBufferOptionsArgs', 'PipelineBufferOptionsArgsDict', 'outputs.PipelineBufferOptions']] buffer_options: Key-value pairs to configure persistent buffering for the pipeline. See `buffer_options` below.
         :param pulumi.Input[Union['PipelineEncryptionAtRestOptionsArgs', 'PipelineEncryptionAtRestOptionsArgsDict', 'outputs.PipelineEncryptionAtRestOptions']] encryption_at_rest_options: Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryption_at_rest_options` below.
         :param pulumi.Input[Union['PipelineLogPublishingOptionsArgs', 'PipelineLogPublishingOptionsArgsDict', 'outputs.PipelineLogPublishingOptions']] log_publishing_options: Key-value pairs to configure log publishing. See `log_publishing_options` below.
-        :param pulumi.Input[_builtins.int] max_units: The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
-        :param pulumi.Input[_builtins.int] min_units: The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
-        :param pulumi.Input[_builtins.str] pipeline_configuration_body: The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
+        :param pulumi.Input[_builtins.int] max_units: Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.int] min_units: Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.str] pipeline_configuration_body: Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
         :param pulumi.Input[_builtins.str] pipeline_name: Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] pipeline_role_arn: ARN of the IAM role that grants the pipeline permission to access AWS resources.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Union['PipelineVpcOptionsArgs', 'PipelineVpcOptionsArgsDict', 'outputs.PipelineVpcOptions']] vpc_options: Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint. See `vpc_options` below.
         """
         ...
@@ -754,18 +754,18 @@ class Pipeline(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['PipelineBufferOptionsArgs', 'PipelineBufferOptionsArgsDict', 'outputs.PipelineBufferOptions']] buffer_options: Key-value pairs to configure persistent buffering for the pipeline. See `buffer_options` below.
         :param pulumi.Input[Union['PipelineEncryptionAtRestOptionsArgs', 'PipelineEncryptionAtRestOptionsArgsDict', 'outputs.PipelineEncryptionAtRestOptions']] encryption_at_rest_options: Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryption_at_rest_options` below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ingest_endpoint_urls: The list of ingestion endpoints for the pipeline, which you can send data to.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ingest_endpoint_urls: List of ingestion endpoints for the pipeline, which you can send data to.
         :param pulumi.Input[Union['PipelineLogPublishingOptionsArgs', 'PipelineLogPublishingOptionsArgsDict', 'outputs.PipelineLogPublishingOptions']] log_publishing_options: Key-value pairs to configure log publishing. See `log_publishing_options` below.
-        :param pulumi.Input[_builtins.int] max_units: The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
-        :param pulumi.Input[_builtins.int] min_units: The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.int] max_units: Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        :param pulumi.Input[_builtins.int] min_units: Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         :param pulumi.Input[_builtins.str] pipeline_arn: ARN of the pipeline.
-        :param pulumi.Input[_builtins.str] pipeline_configuration_body: The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
+        :param pulumi.Input[_builtins.str] pipeline_configuration_body: Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
         :param pulumi.Input[_builtins.str] pipeline_name: Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] pipeline_role_arn: ARN of the IAM role that grants the pipeline permission to access AWS resources.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Union['PipelineVpcOptionsArgs', 'PipelineVpcOptionsArgsDict', 'outputs.PipelineVpcOptions']] vpc_options: Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint. See `vpc_options` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -845,7 +845,7 @@ class Pipeline(pulumi.CustomResource):
     @pulumi.getter(name="ingestEndpointUrls")
     def ingest_endpoint_urls(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The list of ingestion endpoints for the pipeline, which you can send data to.
+        List of ingestion endpoints for the pipeline, which you can send data to.
         """
         return pulumi.get(self, "ingest_endpoint_urls")
 
@@ -861,7 +861,7 @@ class Pipeline(pulumi.CustomResource):
     @pulumi.getter(name="maxUnits")
     def max_units(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
         """
         return pulumi.get(self, "max_units")
 
@@ -869,7 +869,7 @@ class Pipeline(pulumi.CustomResource):
     @pulumi.getter(name="minUnits")
     def min_units(self) -> pulumi.Output[_builtins.int]:
         """
-        The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         """
         return pulumi.get(self, "min_units")
 
@@ -885,7 +885,7 @@ class Pipeline(pulumi.CustomResource):
     @pulumi.getter(name="pipelineConfigurationBody")
     def pipeline_configuration_body(self) -> pulumi.Output[_builtins.str]:
         """
-        The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
+        Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\\n`.
         """
         return pulumi.get(self, "pipeline_configuration_body")
 
@@ -919,7 +919,7 @@ class Pipeline(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the pipeline. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 

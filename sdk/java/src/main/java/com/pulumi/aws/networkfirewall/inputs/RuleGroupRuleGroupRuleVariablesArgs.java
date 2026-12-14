@@ -18,14 +18,14 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
     public static final RuleGroupRuleGroupRuleVariablesArgs Empty = new RuleGroupRuleGroupRuleVariablesArgs();
 
     /**
-     * Set of configuration blocks that define IP address information. See IP Sets below for details.
+     * Set of configuration blocks that define IP address information. See `ipSets` below for details.
      * 
      */
     @Import(name="ipSets")
     private @Nullable Output<List<RuleGroupRuleGroupRuleVariablesIpSetArgs>> ipSets;
 
     /**
-     * @return Set of configuration blocks that define IP address information. See IP Sets below for details.
+     * @return Set of configuration blocks that define IP address information. See `ipSets` below for details.
      * 
      */
     public Optional<Output<List<RuleGroupRuleGroupRuleVariablesIpSetArgs>>> ipSets() {
@@ -33,14 +33,14 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
     }
 
     /**
-     * Set of configuration blocks that define port range information. See Port Sets below for details.
+     * Set of configuration blocks that define port range information. See `portSets` below for details.
      * 
      */
     @Import(name="portSets")
     private @Nullable Output<List<RuleGroupRuleGroupRuleVariablesPortSetArgs>> portSets;
 
     /**
-     * @return Set of configuration blocks that define port range information. See Port Sets below for details.
+     * @return Set of configuration blocks that define port range information. See `portSets` below for details.
      * 
      */
     public Optional<Output<List<RuleGroupRuleGroupRuleVariablesPortSetArgs>>> portSets() {
@@ -73,7 +73,7 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param ipSets Set of configuration blocks that define IP address information. See IP Sets below for details.
+         * @param ipSets Set of configuration blocks that define IP address information. See `ipSets` below for details.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param ipSets Set of configuration blocks that define IP address information. See IP Sets below for details.
+         * @param ipSets Set of configuration blocks that define IP address information. See `ipSets` below for details.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param ipSets Set of configuration blocks that define IP address information. See IP Sets below for details.
+         * @param ipSets Set of configuration blocks that define IP address information. See `ipSets` below for details.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param portSets Set of configuration blocks that define port range information. See Port Sets below for details.
+         * @param portSets Set of configuration blocks that define port range information. See `portSets` below for details.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param portSets Set of configuration blocks that define port range information. See Port Sets below for details.
+         * @param portSets Set of configuration blocks that define port range information. See `portSets` below for details.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class RuleGroupRuleGroupRuleVariablesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param portSets Set of configuration blocks that define port range information. See Port Sets below for details.
+         * @param portSets Set of configuration blocks that define port range information. See `portSets` below for details.
          * 
          * @return builder
          * 

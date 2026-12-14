@@ -23,7 +23,7 @@ public final class GetDomainEbsOption {
      */
     private Integer iops;
     /**
-     * @return The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+     * @return Throughput (in MiB/s) of the EBS volumes attached to data nodes.
      * 
      */
     private Integer throughput;
@@ -54,7 +54,7 @@ public final class GetDomainEbsOption {
         return this.iops;
     }
     /**
-     * @return The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+     * @return Throughput (in MiB/s) of the EBS volumes attached to data nodes.
      * 
      */
     public Integer throughput() {

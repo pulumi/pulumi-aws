@@ -109,124 +109,112 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/networkAclRule:NetworkAclRule")
 public class NetworkAclRule extends com.pulumi.resources.CustomResource {
     /**
-     * The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+     * Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
      * 
      */
     @Export(name="cidrBlock", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> cidrBlock;
 
     /**
-     * @return The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+     * @return Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
      * 
      */
     public Output<Optional<String>> cidrBlock() {
         return Codegen.optional(this.cidrBlock);
     }
     /**
-     * Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+     * Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
      * 
      */
     @Export(name="egress", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> egress;
 
     /**
-     * @return Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+     * @return Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
      * 
      */
     public Output<Optional<Boolean>> egress() {
         return Codegen.optional(this.egress);
     }
     /**
-     * The from port to match.
+     * From port to match.
      * 
      */
     @Export(name="fromPort", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> fromPort;
 
     /**
-     * @return The from port to match.
+     * @return From port to match.
      * 
      */
     public Output<Optional<Integer>> fromPort() {
         return Codegen.optional(this.fromPort);
     }
     /**
-     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-     * 
-     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-     * 
-     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-     * 
-     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     @Export(name="icmpCode", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> icmpCode;
 
     /**
-     * @return ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-     * 
-     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-     * 
-     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-     * 
-     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * @return ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     public Output<Optional<Integer>> icmpCode() {
         return Codegen.optional(this.icmpCode);
     }
     /**
-     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     @Export(name="icmpType", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> icmpType;
 
     /**
-     * @return ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+     * @return ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
      * 
      */
     public Output<Optional<Integer>> icmpType() {
         return Codegen.optional(this.icmpType);
     }
     /**
-     * The IPv6 CIDR block to allow or deny.
+     * IPv6 CIDR block to allow or deny.
      * 
      */
     @Export(name="ipv6CidrBlock", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ipv6CidrBlock;
 
     /**
-     * @return The IPv6 CIDR block to allow or deny.
+     * @return IPv6 CIDR block to allow or deny.
      * 
      */
     public Output<Optional<String>> ipv6CidrBlock() {
         return Codegen.optional(this.ipv6CidrBlock);
     }
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      * 
      */
     @Export(name="networkAclId", refs={String.class}, tree="[0]")
     private Output<String> networkAclId;
 
     /**
-     * @return The ID of the network ACL.
+     * @return ID of the network ACL.
      * 
      */
     public Output<String> networkAclId() {
         return this.networkAclId;
     }
     /**
-     * The protocol. A value of -1 means all protocols.
+     * Protocol. A value of -1 means all protocols.
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output<String> protocol;
 
     /**
-     * @return The protocol. A value of -1 means all protocols.
+     * @return Protocol. A value of -1 means all protocols.
      * 
      */
     public Output<String> protocol() {
@@ -247,42 +235,54 @@ public class NetworkAclRule extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+     * Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
      * 
      */
     @Export(name="ruleAction", refs={String.class}, tree="[0]")
     private Output<String> ruleAction;
 
     /**
-     * @return Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+     * @return Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
      * 
      */
     public Output<String> ruleAction() {
         return this.ruleAction;
     }
     /**
-     * The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+     * Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
      * 
      */
     @Export(name="ruleNumber", refs={Integer.class}, tree="[0]")
     private Output<Integer> ruleNumber;
 
     /**
-     * @return The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+     * @return Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
      * 
      */
     public Output<Integer> ruleNumber() {
         return this.ruleNumber;
     }
     /**
-     * The to port to match.
+     * To port to match.
+     * 
+     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+     * 
+     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+     * 
+     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      * 
      */
     @Export(name="toPort", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> toPort;
 
     /**
-     * @return The to port to match.
+     * @return To port to match.
+     * 
+     * &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+     * 
+     * &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+     * 
+     * &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      * 
      */
     public Output<Optional<Integer>> toPort() {

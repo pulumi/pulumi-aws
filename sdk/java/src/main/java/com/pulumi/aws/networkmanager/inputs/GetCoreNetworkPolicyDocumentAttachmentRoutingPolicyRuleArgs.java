@@ -36,14 +36,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
     }
 
     /**
-     * A block argument. Detailed below.
+     * Block argument. Detailed below.
      * 
      */
     @Import(name="conditions", required=true)
     private Output<List<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs>> conditions;
 
     /**
-     * @return A block argument. Detailed below.
+     * @return Block argument. Detailed below.
      * 
      */
     public Output<List<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleConditionArgs>> conditions() {
@@ -51,14 +51,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
     }
 
     /**
-     * A user-defined description that further helps identify the rule.
+     * User-defined description that further helps identify the rule.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A user-defined description that further helps identify the rule.
+     * @return User-defined description that further helps identify the rule.
      * 
      */
     public Optional<Output<String>> description() {
@@ -66,14 +66,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
     }
 
     /**
-     * A set of AWS Region codes where this rule applies.
+     * Set of AWS Region codes where this rule applies.
      * 
      */
     @Import(name="edgeLocations")
     private @Nullable Output<List<String>> edgeLocations;
 
     /**
-     * @return A set of AWS Region codes where this rule applies.
+     * @return Set of AWS Region codes where this rule applies.
      * 
      */
     public Optional<Output<List<String>>> edgeLocations() {
@@ -81,14 +81,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
     }
 
     /**
-     * An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+     * Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
      * 
      */
     @Import(name="ruleNumber", required=true)
     private Output<Integer> ruleNumber;
 
     /**
-     * @return An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+     * @return Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
      * 
      */
     public Output<Integer> ruleNumber() {
@@ -145,7 +145,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param conditions A block argument. Detailed below.
+         * @param conditions Block argument. Detailed below.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param conditions A block argument. Detailed below.
+         * @param conditions Block argument. Detailed below.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param conditions A block argument. Detailed below.
+         * @param conditions Block argument. Detailed below.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param description A user-defined description that further helps identify the rule.
+         * @param description User-defined description that further helps identify the rule.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param description A user-defined description that further helps identify the rule.
+         * @param description User-defined description that further helps identify the rule.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param edgeLocations A set of AWS Region codes where this rule applies.
+         * @param edgeLocations Set of AWS Region codes where this rule applies.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param edgeLocations A set of AWS Region codes where this rule applies.
+         * @param edgeLocations Set of AWS Region codes where this rule applies.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param edgeLocations A set of AWS Region codes where this rule applies.
+         * @param edgeLocations Set of AWS Region codes where this rule applies.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param ruleNumber An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+         * @param ruleNumber Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleArgs e
         }
 
         /**
-         * @param ruleNumber An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+         * @param ruleNumber Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
          * 
          * @return builder
          * 

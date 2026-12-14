@@ -91,14 +91,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:opensearch/domainPolicy:DomainPolicy")
 public class DomainPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * IAM policy document specifying the access policies for the domain
+     * IAM policy document specifying the access policies for the domain.
      * 
      */
     @Export(name="accessPolicies", refs={String.class}, tree="[0]")
     private Output<String> accessPolicies;
 
     /**
-     * @return IAM policy document specifying the access policies for the domain
+     * @return IAM policy document specifying the access policies for the domain.
      * 
      */
     public Output<String> accessPolicies() {

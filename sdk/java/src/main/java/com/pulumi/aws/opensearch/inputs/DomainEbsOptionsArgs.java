@@ -49,14 +49,14 @@ public final class DomainEbsOptionsArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+     * Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
      * 
      */
     @Import(name="throughput")
     private @Nullable Output<Integer> throughput;
 
     /**
-     * @return Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+     * @return Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
      * 
      */
     public Optional<Output<Integer>> throughput() {
@@ -64,14 +64,14 @@ public final class DomainEbsOptionsArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Size of EBS volumes attached to data nodes (in GiB).
+     * Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
      * 
      */
     @Import(name="volumeSize")
     private @Nullable Output<Integer> volumeSize;
 
     /**
-     * @return Size of EBS volumes attached to data nodes (in GiB).
+     * @return Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
      * 
      */
     public Optional<Output<Integer>> volumeSize() {
@@ -164,7 +164,7 @@ public final class DomainEbsOptionsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param throughput Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+         * @param throughput Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class DomainEbsOptionsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param throughput Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+         * @param throughput Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class DomainEbsOptionsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param volumeSize Size of EBS volumes attached to data nodes (in GiB).
+         * @param volumeSize Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class DomainEbsOptionsArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param volumeSize Size of EBS volumes attached to data nodes (in GiB).
+         * @param volumeSize Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
          * 
          * @return builder
          * 

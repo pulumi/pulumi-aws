@@ -76,25 +76,25 @@ namespace Pulumi.Aws.Networkflowmonitor
         public Output<string> ScopeArn { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier for the scope that includes the resources you want to get data results for.
+        /// Identifier for the scope that includes the resources you want to get data results for.
         /// </summary>
         [Output("scopeId")]
         public Output<string> ScopeId { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
 
         /// <summary>
-        /// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        /// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -160,7 +160,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -172,7 +172,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputList<Inputs.ScopeTargetArgs>? _targets;
 
         /// <summary>
-        /// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        /// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -206,7 +206,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         public Input<string>? ScopeArn { get; set; }
 
         /// <summary>
-        /// The identifier for the scope that includes the resources you want to get data results for.
+        /// Identifier for the scope that includes the resources you want to get data results for.
         /// </summary>
         [Input("scopeId")]
         public Input<string>? ScopeId { get; set; }
@@ -215,7 +215,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -227,7 +227,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {
@@ -239,7 +239,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputList<Inputs.ScopeTargetGetArgs>? _targets;
 
         /// <summary>
-        /// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+        /// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
         /// 
         /// The following arguments are optional:
         /// </summary>

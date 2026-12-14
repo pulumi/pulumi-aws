@@ -11,27 +11,51 @@ import java.util.Objects;
 
 @CustomType
 public final class GetNetworkManagedServiceS3Access {
+    /**
+     * @return Domain name for which the DNS queries are forwarded.
+     * 
+     */
     private String domainName;
+    /**
+     * @return List of IPv4 addresses for the Amazon STS access.
+     * 
+     */
     private List<String> ipv4Addresses;
+    /**
+     * @return Endpoint policy for the Amazon S3 access.
+     * 
+     */
     private String s3PolicyDocument;
     /**
-     * @return Status of the network resource.
+     * @return Status of the Zero-ETL access.
      * 
      */
     private String status;
 
     private GetNetworkManagedServiceS3Access() {}
+    /**
+     * @return Domain name for which the DNS queries are forwarded.
+     * 
+     */
     public String domainName() {
         return this.domainName;
     }
+    /**
+     * @return List of IPv4 addresses for the Amazon STS access.
+     * 
+     */
     public List<String> ipv4Addresses() {
         return this.ipv4Addresses;
     }
+    /**
+     * @return Endpoint policy for the Amazon S3 access.
+     * 
+     */
     public String s3PolicyDocument() {
         return this.s3PolicyDocument;
     }
     /**
-     * @return Status of the network resource.
+     * @return Status of the Zero-ETL access.
      * 
      */
     public String status() {

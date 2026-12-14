@@ -28,8 +28,8 @@ class NatGatewayEipAssociationArgs:
         """
         The set of arguments for constructing a NatGatewayEipAssociation resource.
 
-        :param pulumi.Input[_builtins.str] allocation_id: The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        :param pulumi.Input[_builtins.str] allocation_id: ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: ID of the NAT Gateway to associate the Elastic IP Allocation to.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -45,7 +45,7 @@ class NatGatewayEipAssociationArgs:
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        ID of the Elastic IP Allocation to associate with the NAT Gateway.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -57,7 +57,7 @@ class NatGatewayEipAssociationArgs:
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        ID of the NAT Gateway to associate the Elastic IP Allocation to.
 
         The following arguments are optional:
         """
@@ -100,8 +100,9 @@ class _NatGatewayEipAssociationState:
         """
         Input properties used for looking up and filtering NatGatewayEipAssociation resources.
 
-        :param pulumi.Input[_builtins.str] allocation_id: The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        :param pulumi.Input[_builtins.str] allocation_id: ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        :param pulumi.Input[_builtins.str] association_id: ID of the association between the Elastic IP address and the NAT Gateway.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: ID of the NAT Gateway to associate the Elastic IP Allocation to.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -121,7 +122,7 @@ class _NatGatewayEipAssociationState:
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        ID of the Elastic IP Allocation to associate with the NAT Gateway.
         """
         return pulumi.get(self, "allocation_id")
 
@@ -132,6 +133,9 @@ class _NatGatewayEipAssociationState:
     @_builtins.property
     @pulumi.getter(name="associationId")
     def association_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the association between the Elastic IP address and the NAT Gateway.
+        """
         return pulumi.get(self, "association_id")
 
     @association_id.setter
@@ -142,7 +146,7 @@ class _NatGatewayEipAssociationState:
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        ID of the NAT Gateway to associate the Elastic IP Allocation to.
 
         The following arguments are optional:
         """
@@ -214,8 +218,8 @@ class NatGatewayEipAssociation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] allocation_id: The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        :param pulumi.Input[_builtins.str] allocation_id: ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: ID of the NAT Gateway to associate the Elastic IP Allocation to.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -312,8 +316,9 @@ class NatGatewayEipAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] allocation_id: The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        :param pulumi.Input[_builtins.str] allocation_id: ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        :param pulumi.Input[_builtins.str] association_id: ID of the association between the Elastic IP address and the NAT Gateway.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: ID of the NAT Gateway to associate the Elastic IP Allocation to.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -349,20 +354,23 @@ class NatGatewayEipAssociation(pulumi.CustomResource):
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        ID of the Elastic IP Allocation to associate with the NAT Gateway.
         """
         return pulumi.get(self, "allocation_id")
 
     @_builtins.property
     @pulumi.getter(name="associationId")
     def association_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the association between the Elastic IP address and the NAT Gateway.
+        """
         return pulumi.get(self, "association_id")
 
     @_builtins.property
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        ID of the NAT Gateway to associate the Elastic IP Allocation to.
 
         The following arguments are optional:
         """

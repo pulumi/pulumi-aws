@@ -16,14 +16,14 @@ public final class FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs e
     public static final FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs Empty = new FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs();
 
     /**
-     * The unique identifier of the transit gateway attachment.
+     * Unique identifier of the transit gateway attachment.
      * 
      */
     @Import(name="attachmentId")
     private @Nullable Output<String> attachmentId;
 
     /**
-     * @return The unique identifier of the transit gateway attachment.
+     * @return Unique identifier of the transit gateway attachment.
      * 
      */
     public Optional<Output<String>> attachmentId() {
@@ -55,7 +55,7 @@ public final class FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs e
         }
 
         /**
-         * @param attachmentId The unique identifier of the transit gateway attachment.
+         * @param attachmentId Unique identifier of the transit gateway attachment.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class FirewallFirewallStatusTransitGatewayAttachmentSyncStateArgs e
         }
 
         /**
-         * @param attachmentId The unique identifier of the transit gateway attachment.
+         * @param attachmentId Unique identifier of the transit gateway attachment.
          * 
          * @return builder
          * 

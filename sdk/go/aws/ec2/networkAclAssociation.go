@@ -55,11 +55,11 @@ import (
 type NetworkAclAssociation struct {
 	pulumi.CustomResourceState
 
-	// The ID of the network ACL.
+	// ID of the network ACL.
 	NetworkAclId pulumi.StringOutput `pulumi:"networkAclId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The ID of the associated Subnet.
+	// ID of the associated Subnet.
 	SubnetId pulumi.StringOutput `pulumi:"subnetId"`
 }
 
@@ -99,20 +99,20 @@ func GetNetworkAclAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkAclAssociation resources.
 type networkAclAssociationState struct {
-	// The ID of the network ACL.
+	// ID of the network ACL.
 	NetworkAclId *string `pulumi:"networkAclId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ID of the associated Subnet.
+	// ID of the associated Subnet.
 	SubnetId *string `pulumi:"subnetId"`
 }
 
 type NetworkAclAssociationState struct {
-	// The ID of the network ACL.
+	// ID of the network ACL.
 	NetworkAclId pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ID of the associated Subnet.
+	// ID of the associated Subnet.
 	SubnetId pulumi.StringPtrInput
 }
 
@@ -127,21 +127,21 @@ func NetworkAclAssociationExists(ctx *pulumi.Context,
 }
 
 type networkAclAssociationArgs struct {
-	// The ID of the network ACL.
+	// ID of the network ACL.
 	NetworkAclId string `pulumi:"networkAclId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ID of the associated Subnet.
+	// ID of the associated Subnet.
 	SubnetId string `pulumi:"subnetId"`
 }
 
 // The set of arguments for constructing a NetworkAclAssociation resource.
 type NetworkAclAssociationArgs struct {
-	// The ID of the network ACL.
+	// ID of the network ACL.
 	NetworkAclId pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ID of the associated Subnet.
+	// ID of the associated Subnet.
 	SubnetId pulumi.StringInput
 }
 
@@ -232,7 +232,7 @@ func (o NetworkAclAssociationOutput) ToNetworkAclAssociationOutputWithContext(ct
 	return o
 }
 
-// The ID of the network ACL.
+// ID of the network ACL.
 func (o NetworkAclAssociationOutput) NetworkAclId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAclAssociation) pulumi.StringOutput { return v.NetworkAclId }).(pulumi.StringOutput)
 }
@@ -242,7 +242,7 @@ func (o NetworkAclAssociationOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAclAssociation) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID of the associated Subnet.
+// ID of the associated Subnet.
 func (o NetworkAclAssociationOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkAclAssociation) pulumi.StringOutput { return v.SubnetId }).(pulumi.StringOutput)
 }

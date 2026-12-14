@@ -13,15 +13,45 @@ namespace Pulumi.Aws.Odb.Outputs
     [OutputType]
     public sealed class GetNetworkManagedServiceResult
     {
+        /// <summary>
+        /// Cross-region S3 restore sources access configuration. See `CrossRegionS3RestoreSourcesAccess` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccessResult> CrossRegionS3RestoreSourcesAccesses;
+        /// <summary>
+        /// Amazon KMS access configuration. See `KmsAccess` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceKmsAccessResult> KmsAccesses;
+        /// <summary>
+        /// Managed S3 backup access configuration. See `ManagedS3BackupAccess` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceManagedS3BackupAccessResult> ManagedS3BackupAccesses;
+        /// <summary>
+        /// List of IPv4 CIDR ranges used by the managed services.
+        /// </summary>
         public readonly ImmutableArray<string> ManagedServiceIpv4Cidrs;
+        /// <summary>
+        /// ARN of the resource gateway.
+        /// </summary>
         public readonly string ResourceGatewayArn;
+        /// <summary>
+        /// Amazon S3 access configuration. See `S3Access` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceS3AccessResult> S3Accesses;
+        /// <summary>
+        /// ARN of the service network.
+        /// </summary>
         public readonly string ServiceNetworkArn;
+        /// <summary>
+        /// Service network endpoint configuration. See `ServiceNetworkEndpoint` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceServiceNetworkEndpointResult> ServiceNetworkEndpoints;
+        /// <summary>
+        /// Amazon STS access configuration. See `StsAccess` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceStsAccessResult> StsAccesses;
+        /// <summary>
+        /// Zero-ETL access configuration. See `ZeroTlAccess` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkManagedServiceZeroTlAccessResult> ZeroTlAccesses;
 
         [OutputConstructor]

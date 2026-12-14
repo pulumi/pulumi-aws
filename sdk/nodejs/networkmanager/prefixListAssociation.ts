@@ -90,15 +90,15 @@ export class PrefixListAssociation extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the core network to associate the prefix list with.
+     * ID of the core network to associate the prefix list with.
      */
     declare public readonly coreNetworkId: pulumi.Output<string>;
     /**
-     * An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+     * Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
      */
     declare public readonly prefixListAlias: pulumi.Output<string>;
     /**
-     * The ARN of the EC2 managed prefix list to associate with the core network.
+     * ARN of the EC2 managed prefix list to associate with the core network.
      */
     declare public readonly prefixListArn: pulumi.Output<string>;
 
@@ -143,15 +143,15 @@ export class PrefixListAssociation extends pulumi.CustomResource {
  */
 export interface PrefixListAssociationState {
     /**
-     * The ID of the core network to associate the prefix list with.
+     * ID of the core network to associate the prefix list with.
      */
     coreNetworkId?: pulumi.Input<string | undefined>;
     /**
-     * An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+     * Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
      */
     prefixListAlias?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the EC2 managed prefix list to associate with the core network.
+     * ARN of the EC2 managed prefix list to associate with the core network.
      */
     prefixListArn?: pulumi.Input<string | undefined>;
 }
@@ -161,15 +161,15 @@ export interface PrefixListAssociationState {
  */
 export interface PrefixListAssociationArgs {
     /**
-     * The ID of the core network to associate the prefix list with.
+     * ID of the core network to associate the prefix list with.
      */
     coreNetworkId: pulumi.Input<string>;
     /**
-     * An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+     * Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
      */
     prefixListAlias: pulumi.Input<string>;
     /**
-     * The ARN of the EC2 managed prefix list to associate with the core network.
+     * ARN of the EC2 managed prefix list to associate with the core network.
      */
     prefixListArn: pulumi.Input<string>;
 }

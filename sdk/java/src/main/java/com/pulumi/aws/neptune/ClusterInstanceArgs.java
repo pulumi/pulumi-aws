@@ -20,16 +20,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     public static final ClusterInstanceArgs Empty = new ClusterInstanceArgs();
 
     /**
-     * Specifies whether any instance modifications
-     * are applied immediately, or during the next maintenance window. Default is`false`.
+     * Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
      * 
      */
     @Import(name="applyImmediately")
     private @Nullable Output<Boolean> applyImmediately;
 
     /**
-     * @return Specifies whether any instance modifications
-     * are applied immediately, or during the next maintenance window. Default is`false`.
+     * @return Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
      * 
      */
     public Optional<Output<Boolean>> applyImmediately() {
@@ -37,14 +35,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+     * Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
      * 
      */
     @Import(name="autoMinorVersionUpgrade")
     private @Nullable Output<Boolean> autoMinorVersionUpgrade;
 
     /**
-     * @return Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+     * @return Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
      * 
      */
     public Optional<Output<Boolean>> autoMinorVersionUpgrade() {
@@ -52,14 +50,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The EC2 Availability Zone that the neptune instance is created in.
+     * EC2 Availability Zone that the neptune instance is created in.
      * 
      */
     @Import(name="availabilityZone")
     private @Nullable Output<String> availabilityZone;
 
     /**
-     * @return The EC2 Availability Zone that the neptune instance is created in.
+     * @return EC2 Availability Zone that the neptune instance is created in.
      * 
      */
     public Optional<Output<String>> availabilityZone() {
@@ -67,14 +65,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+     * Identifier of the `aws.neptune.Cluster` in which to launch this instance.
      * 
      */
     @Import(name="clusterIdentifier", required=true)
     private Output<String> clusterIdentifier;
 
     /**
-     * @return The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+     * @return Identifier of the `aws.neptune.Cluster` in which to launch this instance.
      * 
      */
     public Output<String> clusterIdentifier() {
@@ -82,14 +80,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+     * Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+     * @return Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -97,14 +95,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The neptune engine version. Currently configuring this argument has no effect.
+     * Neptune engine version. Currently configuring this argument has no effect.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return The neptune engine version. Currently configuring this argument has no effect.
+     * @return Neptune engine version. Currently configuring this argument has no effect.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -112,14 +110,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+     * Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
      * 
      */
     @Import(name="identifier")
     private @Nullable Output<String> identifier;
 
     /**
-     * @return The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+     * @return Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
      * 
      */
     public Optional<Output<String>> identifier() {
@@ -142,14 +140,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The instance class to use.
+     * Instance class to use.
      * 
      */
     @Import(name="instanceClass", required=true)
     private Output<String> instanceClass;
 
     /**
-     * @return The instance class to use.
+     * @return Instance class to use.
      * 
      */
     public Output<String> instanceClass() {
@@ -157,14 +155,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The name of the neptune parameter group to associate with this instance.
+     * Name of the neptune parameter group to associate with this instance.
      * 
      */
     @Import(name="neptuneParameterGroupName")
     private @Nullable Output<String> neptuneParameterGroupName;
 
     /**
-     * @return The name of the neptune parameter group to associate with this instance.
+     * @return Name of the neptune parameter group to associate with this instance.
      * 
      */
     public Optional<Output<String>> neptuneParameterGroupName() {
@@ -172,14 +170,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+     * Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
      * 
      */
     @Import(name="neptuneSubnetGroupName")
     private @Nullable Output<String> neptuneSubnetGroupName;
 
     /**
-     * @return A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+     * @return Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
      * 
      */
     public Optional<Output<String>> neptuneSubnetGroupName() {
@@ -187,14 +185,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The port on which the DB accepts connections. Defaults to `8182`.
+     * Port on which the DB accepts connections. Defaults to `8182`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return The port on which the DB accepts connections. Defaults to `8182`.
+     * @return Port on which the DB accepts connections. Defaults to `8182`.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -202,14 +200,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
+     * Daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
      * 
      */
     @Import(name="preferredBackupWindow")
     private @Nullable Output<String> preferredBackupWindow;
 
     /**
-     * @return The daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
+     * @return Daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
      * 
      */
     public Optional<Output<String>> preferredBackupWindow() {
@@ -217,16 +215,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The window to perform maintenance in.
-     * Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
+     * Window to perform maintenance in. Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
      * 
      */
     @Import(name="preferredMaintenanceWindow")
     private @Nullable Output<String> preferredMaintenanceWindow;
 
     /**
-     * @return The window to perform maintenance in.
-     * Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
+     * @return Window to perform maintenance in. Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
      * 
      */
     public Optional<Output<String>> preferredMaintenanceWindow() {
@@ -279,14 +275,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Determines whether a final DB snapshot is created before the DB instance is deleted.
+     * Whether a final DB snapshot is created before the DB instance is deleted.
      * 
      */
     @Import(name="skipFinalSnapshot")
     private @Nullable Output<Boolean> skipFinalSnapshot;
 
     /**
-     * @return Determines whether a final DB snapshot is created before the DB instance is deleted.
+     * @return Whether a final DB snapshot is created before the DB instance is deleted.
      * 
      */
     public Optional<Output<Boolean>> skipFinalSnapshot() {
@@ -294,14 +290,14 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -351,8 +347,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param applyImmediately Specifies whether any instance modifications
-         * are applied immediately, or during the next maintenance window. Default is`false`.
+         * @param applyImmediately Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
          * 
          * @return builder
          * 
@@ -363,8 +358,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param applyImmediately Specifies whether any instance modifications
-         * are applied immediately, or during the next maintenance window. Default is`false`.
+         * @param applyImmediately Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
          * 
          * @return builder
          * 
@@ -374,7 +368,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param autoMinorVersionUpgrade Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+         * @param autoMinorVersionUpgrade Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
          * 
          * @return builder
          * 
@@ -385,7 +379,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param autoMinorVersionUpgrade Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+         * @param autoMinorVersionUpgrade Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
          * 
          * @return builder
          * 
@@ -395,7 +389,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param availabilityZone The EC2 Availability Zone that the neptune instance is created in.
+         * @param availabilityZone EC2 Availability Zone that the neptune instance is created in.
          * 
          * @return builder
          * 
@@ -406,7 +400,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param availabilityZone The EC2 Availability Zone that the neptune instance is created in.
+         * @param availabilityZone EC2 Availability Zone that the neptune instance is created in.
          * 
          * @return builder
          * 
@@ -416,7 +410,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param clusterIdentifier The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+         * @param clusterIdentifier Identifier of the `aws.neptune.Cluster` in which to launch this instance.
          * 
          * @return builder
          * 
@@ -427,7 +421,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param clusterIdentifier The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+         * @param clusterIdentifier Identifier of the `aws.neptune.Cluster` in which to launch this instance.
          * 
          * @return builder
          * 
@@ -437,7 +431,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param engine The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+         * @param engine Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
          * 
          * @return builder
          * 
@@ -448,7 +442,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param engine The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+         * @param engine Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
          * 
          * @return builder
          * 
@@ -458,7 +452,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param engineVersion The neptune engine version. Currently configuring this argument has no effect.
+         * @param engineVersion Neptune engine version. Currently configuring this argument has no effect.
          * 
          * @return builder
          * 
@@ -469,7 +463,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param engineVersion The neptune engine version. Currently configuring this argument has no effect.
+         * @param engineVersion Neptune engine version. Currently configuring this argument has no effect.
          * 
          * @return builder
          * 
@@ -479,7 +473,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param identifier The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+         * @param identifier Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
          * 
          * @return builder
          * 
@@ -490,7 +484,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param identifier The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+         * @param identifier Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.
          * 
          * @return builder
          * 
@@ -521,7 +515,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param instanceClass The instance class to use.
+         * @param instanceClass Instance class to use.
          * 
          * @return builder
          * 
@@ -532,7 +526,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param instanceClass The instance class to use.
+         * @param instanceClass Instance class to use.
          * 
          * @return builder
          * 
@@ -542,7 +536,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param neptuneParameterGroupName The name of the neptune parameter group to associate with this instance.
+         * @param neptuneParameterGroupName Name of the neptune parameter group to associate with this instance.
          * 
          * @return builder
          * 
@@ -553,7 +547,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param neptuneParameterGroupName The name of the neptune parameter group to associate with this instance.
+         * @param neptuneParameterGroupName Name of the neptune parameter group to associate with this instance.
          * 
          * @return builder
          * 
@@ -563,7 +557,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param neptuneSubnetGroupName A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+         * @param neptuneSubnetGroupName Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
          * 
          * @return builder
          * 
@@ -574,7 +568,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param neptuneSubnetGroupName A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+         * @param neptuneSubnetGroupName Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
          * 
          * @return builder
          * 
@@ -584,7 +578,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port The port on which the DB accepts connections. Defaults to `8182`.
+         * @param port Port on which the DB accepts connections. Defaults to `8182`.
          * 
          * @return builder
          * 
@@ -595,7 +589,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port The port on which the DB accepts connections. Defaults to `8182`.
+         * @param port Port on which the DB accepts connections. Defaults to `8182`.
          * 
          * @return builder
          * 
@@ -605,7 +599,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param preferredBackupWindow The daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
+         * @param preferredBackupWindow Daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
          * 
          * @return builder
          * 
@@ -616,7 +610,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param preferredBackupWindow The daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
+         * @param preferredBackupWindow Daily time range during which automated backups are created if automated backups are enabled. Eg: &#34;04:00-09:00&#34;
          * 
          * @return builder
          * 
@@ -626,8 +620,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param preferredMaintenanceWindow The window to perform maintenance in.
-         * Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
+         * @param preferredMaintenanceWindow Window to perform maintenance in. Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
          * 
          * @return builder
          * 
@@ -638,8 +631,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param preferredMaintenanceWindow The window to perform maintenance in.
-         * Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
+         * @param preferredMaintenanceWindow Window to perform maintenance in. Syntax: &#34;ddd:hh24:mi-ddd:hh24:mi&#34;. Eg: &#34;Mon:00:00-Mon:03:00&#34;.
          * 
          * @return builder
          * 
@@ -712,7 +704,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param skipFinalSnapshot Determines whether a final DB snapshot is created before the DB instance is deleted.
+         * @param skipFinalSnapshot Whether a final DB snapshot is created before the DB instance is deleted.
          * 
          * @return builder
          * 
@@ -723,7 +715,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param skipFinalSnapshot Determines whether a final DB snapshot is created before the DB instance is deleted.
+         * @param skipFinalSnapshot Whether a final DB snapshot is created before the DB instance is deleted.
          * 
          * @return builder
          * 
@@ -733,7 +725,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tags A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -744,7 +736,7 @@ public final class ClusterInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param tags A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 

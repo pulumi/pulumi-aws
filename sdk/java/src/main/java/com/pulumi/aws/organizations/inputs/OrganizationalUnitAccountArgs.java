@@ -61,14 +61,14 @@ public final class OrganizationalUnitAccountArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The name for the organizational unit
+     * Name for the organizational unit
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name for the organizational unit
+     * @return Name for the organizational unit
      * 
      */
     public Optional<Output<String>> name() {
@@ -166,7 +166,7 @@ public final class OrganizationalUnitAccountArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name The name for the organizational unit
+         * @param name Name for the organizational unit
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class OrganizationalUnitAccountArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name The name for the organizational unit
+         * @param name Name for the organizational unit
          * 
          * @return builder
          * 

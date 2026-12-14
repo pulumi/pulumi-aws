@@ -17,6 +17,9 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// Connect peer core network address.
         /// </summary>
         public readonly string? CoreNetworkAddress;
+        /// <summary>
+        /// Core network ASN.
+        /// </summary>
         public readonly int? CoreNetworkAsn;
         /// <summary>
         /// Connect peer address.
@@ -25,7 +28,7 @@ namespace Pulumi.Aws.NetworkManager.Outputs
         /// </summary>
         public readonly string? PeerAddress;
         /// <summary>
-        /// Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+        /// Peer ASN.
         /// </summary>
         public readonly string? PeerAsn;
 

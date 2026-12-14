@@ -17,14 +17,14 @@ public final class NetworkInterfaceAttachmentState extends com.pulumi.resources.
     public static final NetworkInterfaceAttachmentState Empty = new NetworkInterfaceAttachmentState();
 
     /**
-     * The ENI Attachment ID.
+     * ENI Attachment ID.
      * 
      */
     @Import(name="attachmentId")
     private @Nullable Output<String> attachmentId;
 
     /**
-     * @return The ENI Attachment ID.
+     * @return ENI Attachment ID.
      * 
      */
     public Optional<Output<String>> attachmentId() {
@@ -107,14 +107,14 @@ public final class NetworkInterfaceAttachmentState extends com.pulumi.resources.
     }
 
     /**
-     * The status of the Network Interface Attachment.
+     * Status of the Network Interface Attachment.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Network Interface Attachment.
+     * @return Status of the Network Interface Attachment.
      * 
      */
     public Optional<Output<String>> status() {
@@ -152,7 +152,7 @@ public final class NetworkInterfaceAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param attachmentId The ENI Attachment ID.
+         * @param attachmentId ENI Attachment ID.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class NetworkInterfaceAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param attachmentId The ENI Attachment ID.
+         * @param attachmentId ENI Attachment ID.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class NetworkInterfaceAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the Network Interface Attachment.
+         * @param status Status of the Network Interface Attachment.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class NetworkInterfaceAttachmentState extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the Network Interface Attachment.
+         * @param status Status of the Network Interface Attachment.
          * 
          * @return builder
          * 

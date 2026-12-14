@@ -77,7 +77,7 @@ import (
 type InboundConnectionAccepter struct {
 	pulumi.CustomResourceState
 
-	// Specifies the ID of the connection to accept.
+	// ID of the connection to accept.
 	ConnectionId pulumi.StringOutput `pulumi:"connectionId"`
 	// Status of the connection request.
 	ConnectionStatus pulumi.StringOutput `pulumi:"connectionStatus"`
@@ -118,7 +118,7 @@ func GetInboundConnectionAccepter(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering InboundConnectionAccepter resources.
 type inboundConnectionAccepterState struct {
-	// Specifies the ID of the connection to accept.
+	// ID of the connection to accept.
 	ConnectionId *string `pulumi:"connectionId"`
 	// Status of the connection request.
 	ConnectionStatus *string `pulumi:"connectionStatus"`
@@ -127,7 +127,7 @@ type inboundConnectionAccepterState struct {
 }
 
 type InboundConnectionAccepterState struct {
-	// Specifies the ID of the connection to accept.
+	// ID of the connection to accept.
 	ConnectionId pulumi.StringPtrInput
 	// Status of the connection request.
 	ConnectionStatus pulumi.StringPtrInput
@@ -146,7 +146,7 @@ func InboundConnectionAccepterExists(ctx *pulumi.Context,
 }
 
 type inboundConnectionAccepterArgs struct {
-	// Specifies the ID of the connection to accept.
+	// ID of the connection to accept.
 	ConnectionId string `pulumi:"connectionId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -154,7 +154,7 @@ type inboundConnectionAccepterArgs struct {
 
 // The set of arguments for constructing a InboundConnectionAccepter resource.
 type InboundConnectionAccepterArgs struct {
-	// Specifies the ID of the connection to accept.
+	// ID of the connection to accept.
 	ConnectionId pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -247,7 +247,7 @@ func (o InboundConnectionAccepterOutput) ToInboundConnectionAccepterOutputWithCo
 	return o
 }
 
-// Specifies the ID of the connection to accept.
+// ID of the connection to accept.
 func (o InboundConnectionAccepterOutput) ConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InboundConnectionAccepter) pulumi.StringOutput { return v.ConnectionId }).(pulumi.StringOutput)
 }
