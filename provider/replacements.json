@@ -1803,6 +1803,10 @@
     {
       "old": "[1]: https://www.terraform.io/docs/configuration/meta-arguments/count.html",
       "new": ""
+    },
+    {
+      "old": "* `identifier` - (Optional, Forces new resource) Identifier for the neptune instance, if omitted, Terraform will assign a random, unique identifier.\n",
+      "new": "* `identifier` - (Optional, Forces new resource) Identifier for the neptune instance, if omitted, TODO will assign a random, unique identifier.\n"
     }
   ],
   "neptune_global_cluster.html.markdown": [
@@ -1943,6 +1947,10 @@
     {
       "old": "In Terraform v1.12.0 and later, the `import` block can be used with the `identity` attribute. For example:\n",
       "new": ""
+    },
+    {
+      "old": "* `role_name` - (Optional) Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so Terraform cannot perform drift detection on its value and will always show a difference for a configured value after import unless `ignore_changes` is used.\n",
+      "new": "* `role_name` - (Optional) Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so TODO cannot perform drift detection on its value and will always show a difference for a configured value after import unless `ignore_changes` is used.\n"
     }
   ],
   "partition.html.markdown": [

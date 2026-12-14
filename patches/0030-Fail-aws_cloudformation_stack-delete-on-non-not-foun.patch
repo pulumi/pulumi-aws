@@ -12,7 +12,7 @@ Only treat a "does not exist" ValidationError as already deleted.
 Upstream issue: hashicorp/terraform-provider-aws#48411
 
 diff --git a/internal/service/cloudformation/stack.go b/internal/service/cloudformation/stack.go
-index 8770b9dcd88b..e1968b6dbaea 100644
+index 052df6151f33..d989c34fe046 100644
 --- a/internal/service/cloudformation/stack.go
 +++ b/internal/service/cloudformation/stack.go
 @@ -360,7 +360,9 @@ func resourceStackDelete(ctx context.Context, d *schema.ResourceData, meta any)
