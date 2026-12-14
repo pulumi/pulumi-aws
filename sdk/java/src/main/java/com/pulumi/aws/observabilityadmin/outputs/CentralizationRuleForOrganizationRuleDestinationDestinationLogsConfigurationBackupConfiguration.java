@@ -11,27 +11,19 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration {
-    /**
-     * @return ARN of the KMS key to use for backup encryption.
-     * 
-     */
     private @Nullable String kmsKeyArn;
     /**
-     * @return AWS region for backup storage.
+     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     private @Nullable String region;
 
     private CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration() {}
-    /**
-     * @return ARN of the KMS key to use for backup encryption.
-     * 
-     */
     public Optional<String> kmsKeyArn() {
         return Optional.ofNullable(this.kmsKeyArn);
     }
     /**
-     * @return AWS region for backup storage.
+     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     public Optional<String> region() {

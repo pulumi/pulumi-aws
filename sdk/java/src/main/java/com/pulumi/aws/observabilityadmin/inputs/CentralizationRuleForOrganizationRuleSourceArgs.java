@@ -50,14 +50,14 @@ public final class CentralizationRuleForOrganizationRuleSourceArgs extends com.p
     }
 
     /**
-     * Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+     * Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
      * 
      */
     @Import(name="sourceLogsConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationArgs> sourceLogsConfiguration;
 
     /**
-     * @return Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+     * @return Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationArgs>> sourceLogsConfiguration() {
@@ -65,14 +65,14 @@ public final class CentralizationRuleForOrganizationRuleSourceArgs extends com.p
     }
 
     /**
-     * Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+     * Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
      * 
      */
     @Import(name="sourceMetricsConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationArgs> sourceMetricsConfiguration;
 
     /**
-     * @return Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+     * @return Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationArgs>> sourceMetricsConfiguration() {
@@ -159,7 +159,7 @@ public final class CentralizationRuleForOrganizationRuleSourceArgs extends com.p
         }
 
         /**
-         * @param sourceLogsConfiguration Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+         * @param sourceLogsConfiguration Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class CentralizationRuleForOrganizationRuleSourceArgs extends com.p
         }
 
         /**
-         * @param sourceLogsConfiguration Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+         * @param sourceLogsConfiguration Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class CentralizationRuleForOrganizationRuleSourceArgs extends com.p
         }
 
         /**
-         * @param sourceMetricsConfiguration Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+         * @param sourceMetricsConfiguration Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class CentralizationRuleForOrganizationRuleSourceArgs extends com.p
         }
 
         /**
-         * @param sourceMetricsConfiguration Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+         * @param sourceMetricsConfiguration Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
          * 
          * @return builder
          * 

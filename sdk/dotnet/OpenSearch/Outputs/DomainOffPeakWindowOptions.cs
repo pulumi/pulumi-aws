@@ -17,6 +17,9 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// Enabled disabled toggle for off-peak update window.
         /// </summary>
         public readonly bool? Enabled;
+        /// <summary>
+        /// Configuration block for the off-peak window. Detailed below.
+        /// </summary>
         public readonly Outputs.DomainOffPeakWindowOptionsOffPeakWindow? OffPeakWindow;
 
         [OutputConstructor]

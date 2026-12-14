@@ -11,9 +11,17 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class RuleGroupRuleGroupReferenceSets {
+    /**
+     * @return Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+     * 
+     */
     private @Nullable List<RuleGroupRuleGroupReferenceSetsIpSetReference> ipSetReferences;
 
     private RuleGroupRuleGroupReferenceSets() {}
+    /**
+     * @return Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
+     * 
+     */
     public List<RuleGroupRuleGroupReferenceSetsIpSetReference> ipSetReferences() {
         return this.ipSetReferences == null ? List.of() : this.ipSetReferences;
     }

@@ -37,7 +37,7 @@ public final class OrganizationAccount {
      */
     private @Nullable String joinedTimestamp;
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     private @Nullable String name;
@@ -92,7 +92,7 @@ public final class OrganizationAccount {
         return Optional.ofNullable(this.joinedTimestamp);
     }
     /**
-     * @return Name of the policy type.
+     * @return Name of the root.
      * 
      */
     public Optional<String> name() {

@@ -18,45 +18,125 @@ import java.util.Objects;
 
 @CustomType
 public final class GetNetworkManagedService {
+    /**
+     * @return Cross-region S3 restore sources access configuration. See `crossRegionS3RestoreSourcesAccess` Block below.
+     * 
+     */
     private List<GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess> crossRegionS3RestoreSourcesAccesses;
+    /**
+     * @return Amazon KMS access configuration. See `kmsAccess` Block below.
+     * 
+     */
     private List<GetNetworkManagedServiceKmsAccess> kmsAccesses;
+    /**
+     * @return Managed S3 backup access configuration. See `managedS3BackupAccess` Block below.
+     * 
+     */
     private List<GetNetworkManagedServiceManagedS3BackupAccess> managedS3BackupAccesses;
+    /**
+     * @return List of IPv4 CIDR ranges used by the managed services.
+     * 
+     */
     private List<String> managedServiceIpv4Cidrs;
+    /**
+     * @return ARN of the resource gateway.
+     * 
+     */
     private String resourceGatewayArn;
+    /**
+     * @return Amazon S3 access configuration. See `s3Access` Block below.
+     * 
+     */
     private List<GetNetworkManagedServiceS3Access> s3Accesses;
+    /**
+     * @return ARN of the service network.
+     * 
+     */
     private String serviceNetworkArn;
+    /**
+     * @return Service network endpoint configuration. See `serviceNetworkEndpoint` Block below.
+     * 
+     */
     private List<GetNetworkManagedServiceServiceNetworkEndpoint> serviceNetworkEndpoints;
+    /**
+     * @return Amazon STS access configuration. See `stsAccess` Block below.
+     * 
+     */
     private List<GetNetworkManagedServiceStsAccess> stsAccesses;
+    /**
+     * @return Zero-ETL access configuration. See `zeroTlAccess` Block below.
+     * 
+     */
     private List<GetNetworkManagedServiceZeroTlAccess> zeroTlAccesses;
 
     private GetNetworkManagedService() {}
+    /**
+     * @return Cross-region S3 restore sources access configuration. See `crossRegionS3RestoreSourcesAccess` Block below.
+     * 
+     */
     public List<GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess> crossRegionS3RestoreSourcesAccesses() {
         return this.crossRegionS3RestoreSourcesAccesses;
     }
+    /**
+     * @return Amazon KMS access configuration. See `kmsAccess` Block below.
+     * 
+     */
     public List<GetNetworkManagedServiceKmsAccess> kmsAccesses() {
         return this.kmsAccesses;
     }
+    /**
+     * @return Managed S3 backup access configuration. See `managedS3BackupAccess` Block below.
+     * 
+     */
     public List<GetNetworkManagedServiceManagedS3BackupAccess> managedS3BackupAccesses() {
         return this.managedS3BackupAccesses;
     }
+    /**
+     * @return List of IPv4 CIDR ranges used by the managed services.
+     * 
+     */
     public List<String> managedServiceIpv4Cidrs() {
         return this.managedServiceIpv4Cidrs;
     }
+    /**
+     * @return ARN of the resource gateway.
+     * 
+     */
     public String resourceGatewayArn() {
         return this.resourceGatewayArn;
     }
+    /**
+     * @return Amazon S3 access configuration. See `s3Access` Block below.
+     * 
+     */
     public List<GetNetworkManagedServiceS3Access> s3Accesses() {
         return this.s3Accesses;
     }
+    /**
+     * @return ARN of the service network.
+     * 
+     */
     public String serviceNetworkArn() {
         return this.serviceNetworkArn;
     }
+    /**
+     * @return Service network endpoint configuration. See `serviceNetworkEndpoint` Block below.
+     * 
+     */
     public List<GetNetworkManagedServiceServiceNetworkEndpoint> serviceNetworkEndpoints() {
         return this.serviceNetworkEndpoints;
     }
+    /**
+     * @return Amazon STS access configuration. See `stsAccess` Block below.
+     * 
+     */
     public List<GetNetworkManagedServiceStsAccess> stsAccesses() {
         return this.stsAccesses;
     }
+    /**
+     * @return Zero-ETL access configuration. See `zeroTlAccess` Block below.
+     * 
+     */
     public List<GetNetworkManagedServiceZeroTlAccess> zeroTlAccesses() {
         return this.zeroTlAccesses;
     }

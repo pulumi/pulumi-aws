@@ -13,7 +13,13 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableResult
     {
+        /// <summary>
+        /// Set of IP addresses. See `IpSet` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSetResult> IpSets;
+        /// <summary>
+        /// Alphanumeric string that identifies the `IpSet`.
+        /// </summary>
         public readonly string Key;
 
         [OutputConstructor]

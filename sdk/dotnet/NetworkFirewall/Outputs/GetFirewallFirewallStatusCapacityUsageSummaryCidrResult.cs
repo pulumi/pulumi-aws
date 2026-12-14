@@ -18,7 +18,7 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
         /// </summary>
         public readonly int AvailableCidrCount;
         /// <summary>
-        /// The list of IP set references used by a firewall.
+        /// List of IP set references used by a firewall.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReferenceResult> IpSetReferences;
         /// <summary>

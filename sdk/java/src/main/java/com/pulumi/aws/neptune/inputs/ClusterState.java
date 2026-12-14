@@ -486,14 +486,14 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      * 
      */
     @Import(name="serverlessV2ScalingConfiguration")
     private @Nullable Output<ClusterServerlessV2ScalingConfigurationArgs> serverlessV2ScalingConfiguration;
 
     /**
-     * @return If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+     * @return If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
      * 
      */
     public Optional<Output<ClusterServerlessV2ScalingConfigurationArgs>> serverlessV2ScalingConfiguration() {
@@ -1359,7 +1359,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+         * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -1370,7 +1370,7 @@ public final class ClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+         * @param serverlessV2ScalingConfiguration If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
          * 
          * @return builder
          * 

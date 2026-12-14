@@ -88,7 +88,7 @@ class GetOrganizationResult:
     @pulumi.getter(name="awsServiceAccessPrincipals")
     def aws_service_access_principals(self) -> Sequence[_builtins.str]:
         """
-        A list of AWS service principal names that have integration enabled with your organization. Organization must have `feature_set` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+        List of AWS service principal names that have integration enabled with your organization. Organization must have `feature_set` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
         """
         return pulumi.get(self, "aws_service_access_principals")
 
@@ -96,7 +96,7 @@ class GetOrganizationResult:
     @pulumi.getter(name="enabledPolicyTypes")
     def enabled_policy_types(self) -> Sequence[_builtins.str]:
         """
-        A list of Organizations policy types that are enabled in the Organization Root. Organization must have `feature_set` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+        List of Organizations policy types that are enabled in the Organization Root. Organization must have `feature_set` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
         """
         return pulumi.get(self, "enabled_policy_types")
 
@@ -128,7 +128,7 @@ class GetOrganizationResult:
     @pulumi.getter(name="masterAccountEmail")
     def master_account_email(self) -> _builtins.str:
         """
-        The email address that is associated with the AWS account that is designated as the master account for the organization.
+        Email address that is associated with the AWS account that is designated as the master account for the organization.
         """
         return pulumi.get(self, "master_account_email")
 

@@ -15,6 +15,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -239,6 +240,90 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Post-Recovery Workflow
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.arcregionswitch.Plan;
+ * import com.pulumi.aws.arcregionswitch.PlanArgs;
+ * import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowArgs;
+ * import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepArgs;
+ * import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs;
+ * import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs;
+ * import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepCustomActionLambdaConfigArgs;
+ * import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepCustomActionLambdaConfigLambdaArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var postRecovery = new Plan("postRecovery", PlanArgs.builder()
+ *             .workflows(            
+ *                 PlanWorkflowArgs.builder()
+ *                     .steps(PlanWorkflowStepArgs.builder()
+ *                         .ec2AsgCapacityIncreaseConfigs(PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs.builder()
+ *                             .asgs(PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs.builder()
+ *                                 .arn(example.get("arn"))
+ *                                 .build())
+ *                             .capacityMonitoringApproach("sampledMaxInLast24Hours")
+ *                             .targetPercent(100)
+ *                             .waitElbTargetGroupHealthy("enabled")
+ *                             .build())
+ *                         .name("ec2-scaling")
+ *                         .executionBlockType("EC2AutoScaling")
+ *                         .build())
+ *                     .workflowTargetAction("activate")
+ *                     .workflowTargetRegion("us-west-2")
+ *                     .build(),
+ *                 PlanWorkflowArgs.builder()
+ *                     .steps(PlanWorkflowStepArgs.builder()
+ *                         .customActionLambdaConfigs(PlanWorkflowStepCustomActionLambdaConfigArgs.builder()
+ *                             .lambdas(PlanWorkflowStepCustomActionLambdaConfigLambdaArgs.builder()
+ *                                 .arn(exampleAwsLambdaFunction.get("arn"))
+ *                                 .payload(serializeJson(
+ *                                     jsonObject(
+ *                                         jsonProperty("action", "post-recovery")
+ *                                     )))
+ *                                 .build())
+ *                             .regionToRun("activeRegion")
+ *                             .retryIntervalMinutes(5.0)
+ *                             .timeoutMinutes(30)
+ *                             .build())
+ *                         .name("post-recovery-lambda")
+ *                         .executionBlockType("CustomActionLambda")
+ *                         .build())
+ *                     .workflowTargetAction("postRecovery")
+ *                     .workflowDescription("Restore cross-region read replicas after recovery")
+ *                     .build())
+ *             .name("post-recovery-plan")
+ *             .executionRole(exampleAwsIamRole.get("arn"))
+ *             .recoveryApproach("activePassive")
+ *             .regions(            
+ *                 "us-east-1",
+ *                 "us-west-2")
+ *             .primaryRegion("us-east-1")
+ *             .serviceQuotaChecksEnabled(true)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * ### Identity Schema
@@ -412,6 +497,20 @@ public class Plan extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<PlanReportConfiguration>>> reportConfigurations() {
         return Codegen.optional(this.reportConfigurations);
+    }
+    /**
+     * Whether to enable service quota checks for the plan.
+     * 
+     */
+    @Export(name="serviceQuotaChecksEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> serviceQuotaChecksEnabled;
+
+    /**
+     * @return Whether to enable service quota checks for the plan.
+     * 
+     */
+    public Output<Boolean> serviceQuotaChecksEnabled() {
+        return this.serviceQuotaChecksEnabled;
     }
     /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

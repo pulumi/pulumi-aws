@@ -25,7 +25,7 @@ public final class GetFirewallFirewallStatus {
      */
     private String configurationSyncStateSummary;
     /**
-     * @return The current status of the firewall endpoint instantiation in the subnet.
+     * @return Current status of the firewall endpoint instantiation in the subnet.
      * 
      */
     private String status;
@@ -56,7 +56,7 @@ public final class GetFirewallFirewallStatus {
         return this.configurationSyncStateSummary;
     }
     /**
-     * @return The current status of the firewall endpoint instantiation in the subnet.
+     * @return Current status of the firewall endpoint instantiation in the subnet.
      * 
      */
     public String status() {

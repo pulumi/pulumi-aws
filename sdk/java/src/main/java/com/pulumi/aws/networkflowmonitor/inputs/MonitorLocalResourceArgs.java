@@ -15,14 +15,14 @@ public final class MonitorLocalResourceArgs extends com.pulumi.resources.Resourc
     public static final MonitorLocalResourceArgs Empty = new MonitorLocalResourceArgs();
 
     /**
-     * The identifier of the resource. For VPC resources, this is the VPC ARN.
+     * Identifier of the resource. For VPC resources, this is the VPC ARN.
      * 
      */
     @Import(name="identifier", required=true)
     private Output<String> identifier;
 
     /**
-     * @return The identifier of the resource. For VPC resources, this is the VPC ARN.
+     * @return Identifier of the resource. For VPC resources, this is the VPC ARN.
      * 
      */
     public Output<String> identifier() {
@@ -30,14 +30,14 @@ public final class MonitorLocalResourceArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+     * Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+     * @return Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
      * 
      */
     public Output<String> type() {
@@ -70,7 +70,7 @@ public final class MonitorLocalResourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param identifier The identifier of the resource. For VPC resources, this is the VPC ARN.
+         * @param identifier Identifier of the resource. For VPC resources, this is the VPC ARN.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class MonitorLocalResourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param identifier The identifier of the resource. For VPC resources, this is the VPC ARN.
+         * @param identifier Identifier of the resource. For VPC resources, this is the VPC ARN.
          * 
          * @return builder
          * 
@@ -91,7 +91,7 @@ public final class MonitorLocalResourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+         * @param type Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class MonitorLocalResourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+         * @param type Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
          * 
          * @return builder
          * 

@@ -13,6 +13,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class NetworkInterfaceAttachment {
+    /**
+     * @return ID of the network interface attachment.
+     * 
+     */
     private @Nullable String attachmentId;
     /**
      * @return Integer to define the devices index.
@@ -31,6 +35,10 @@ public final class NetworkInterfaceAttachment {
     private @Nullable Integer networkCardIndex;
 
     private NetworkInterfaceAttachment() {}
+    /**
+     * @return ID of the network interface attachment.
+     * 
+     */
     public Optional<String> attachmentId() {
         return Optional.ofNullable(this.attachmentId);
     }

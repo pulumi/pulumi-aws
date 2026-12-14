@@ -64,7 +64,7 @@ class PipelineBufferOptionsArgs:
 class PipelineEncryptionAtRestOptionsArgsDict(TypedDict):
     kms_key_arn: pulumi.Input[_builtins.str]
     """
-    The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+    ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
     """
 
 @pulumi.input_type
@@ -72,7 +72,7 @@ class PipelineEncryptionAtRestOptionsArgs:
     def __init__(__self__, *,
                  kms_key_arn: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] kms_key_arn: The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
         """
         pulumi.set(__self__, "kms_key_arn", kms_key_arn)
 
@@ -80,7 +80,7 @@ class PipelineEncryptionAtRestOptionsArgs:
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> pulumi.Input[_builtins.str]:
         """
-        The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+        ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
         """
         return pulumi.get(self, "kms_key_arn")
 
@@ -189,7 +189,7 @@ class PipelineEndpointVpcOptionsArgs:
 class PipelineLogPublishingOptionsArgsDict(TypedDict):
     cloudwatch_log_destination: NotRequired[pulumi.Input[Optional['PipelineLogPublishingOptionsCloudwatchLogDestinationArgsDict']]]
     """
-    The destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatch_log_destination` below.
+    Destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatch_log_destination` below.
     """
     is_logging_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -202,7 +202,7 @@ class PipelineLogPublishingOptionsArgs:
                  cloudwatch_log_destination: pulumi.Input[Optional['PipelineLogPublishingOptionsCloudwatchLogDestinationArgs']] = None,
                  is_logging_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input['PipelineLogPublishingOptionsCloudwatchLogDestinationArgs'] cloudwatch_log_destination: The destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatch_log_destination` below.
+        :param pulumi.Input['PipelineLogPublishingOptionsCloudwatchLogDestinationArgs'] cloudwatch_log_destination: Destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatch_log_destination` below.
         :param pulumi.Input[_builtins.bool] is_logging_enabled: Whether logs should be published.
         """
         if cloudwatch_log_destination is not None:
@@ -214,7 +214,7 @@ class PipelineLogPublishingOptionsArgs:
     @pulumi.getter(name="cloudwatchLogDestination")
     def cloudwatch_log_destination(self) -> pulumi.Input[Optional['PipelineLogPublishingOptionsCloudwatchLogDestinationArgs']]:
         """
-        The destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatch_log_destination` below.
+        Destination for OpenSearch Ingestion logs sent to Amazon CloudWatch Logs. This parameter is required if IsLoggingEnabled is set to true. See `cloudwatch_log_destination` below.
         """
         return pulumi.get(self, "cloudwatch_log_destination")
 
@@ -238,7 +238,7 @@ class PipelineLogPublishingOptionsArgs:
 class PipelineLogPublishingOptionsCloudwatchLogDestinationArgsDict(TypedDict):
     log_group: pulumi.Input[_builtins.str]
     """
-    The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+    Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
     """
 
 @pulumi.input_type
@@ -246,7 +246,7 @@ class PipelineLogPublishingOptionsCloudwatchLogDestinationArgs:
     def __init__(__self__, *,
                  log_group: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] log_group: The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+        :param pulumi.Input[_builtins.str] log_group: Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
         """
         pulumi.set(__self__, "log_group", log_group)
 
@@ -254,7 +254,7 @@ class PipelineLogPublishingOptionsCloudwatchLogDestinationArgs:
     @pulumi.getter(name="logGroup")
     def log_group(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+        Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
         """
         return pulumi.get(self, "log_group")
 
@@ -335,11 +335,11 @@ class PipelineTimeoutsArgs:
 class PipelineVpcOptionsArgsDict(TypedDict):
     subnet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    A list of subnet IDs associated with the VPC endpoint.
+    List of subnet IDs associated with the VPC endpoint.
     """
     security_group_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    A list of security groups associated with the VPC endpoint.
+    List of security groups associated with the VPC endpoint.
     """
     vpc_endpoint_management: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -353,8 +353,8 @@ class PipelineVpcOptionsArgs:
                  security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vpc_endpoint_management: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: A list of subnet IDs associated with the VPC endpoint.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security groups associated with the VPC endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: List of subnet IDs associated with the VPC endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: List of security groups associated with the VPC endpoint.
         :param pulumi.Input[_builtins.str] vpc_endpoint_management: Whether you or Amazon OpenSearch Ingestion service create and manage the VPC endpoint configured for the pipeline. Valid values are `CUSTOMER` or `SERVICE`
         """
         pulumi.set(__self__, "subnet_ids", subnet_ids)
@@ -367,7 +367,7 @@ class PipelineVpcOptionsArgs:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        A list of subnet IDs associated with the VPC endpoint.
+        List of subnet IDs associated with the VPC endpoint.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -379,7 +379,7 @@ class PipelineVpcOptionsArgs:
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of security groups associated with the VPC endpoint.
+        List of security groups associated with the VPC endpoint.
         """
         return pulumi.get(self, "security_group_ids")
 

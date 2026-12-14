@@ -11,13 +11,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference {
+    /**
+     * @return Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+     * 
+     */
     private Integer priority;
+    /**
+     * @return ARN of the stateless rule group.
+     * 
+     */
     private String resourceArn;
 
     private GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference() {}
+    /**
+     * @return Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+     * 
+     */
     public Integer priority() {
         return this.priority;
     }
+    /**
+     * @return ARN of the stateless rule group.
+     * 
+     */
     public String resourceArn() {
         return this.resourceArn;
     }

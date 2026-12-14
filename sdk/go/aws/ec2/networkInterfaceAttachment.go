@@ -52,7 +52,7 @@ import (
 type NetworkInterfaceAttachment struct {
 	pulumi.CustomResourceState
 
-	// The ENI Attachment ID.
+	// ENI Attachment ID.
 	AttachmentId pulumi.StringOutput `pulumi:"attachmentId"`
 	// Network interface index (int).
 	DeviceIndex pulumi.IntOutput `pulumi:"deviceIndex"`
@@ -64,7 +64,7 @@ type NetworkInterfaceAttachment struct {
 	NetworkInterfaceId pulumi.StringOutput `pulumi:"networkInterfaceId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The status of the Network Interface Attachment.
+	// Status of the Network Interface Attachment.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -107,7 +107,7 @@ func GetNetworkInterfaceAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkInterfaceAttachment resources.
 type networkInterfaceAttachmentState struct {
-	// The ENI Attachment ID.
+	// ENI Attachment ID.
 	AttachmentId *string `pulumi:"attachmentId"`
 	// Network interface index (int).
 	DeviceIndex *int `pulumi:"deviceIndex"`
@@ -119,12 +119,12 @@ type networkInterfaceAttachmentState struct {
 	NetworkInterfaceId *string `pulumi:"networkInterfaceId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The status of the Network Interface Attachment.
+	// Status of the Network Interface Attachment.
 	Status *string `pulumi:"status"`
 }
 
 type NetworkInterfaceAttachmentState struct {
-	// The ENI Attachment ID.
+	// ENI Attachment ID.
 	AttachmentId pulumi.StringPtrInput
 	// Network interface index (int).
 	DeviceIndex pulumi.IntPtrInput
@@ -136,7 +136,7 @@ type NetworkInterfaceAttachmentState struct {
 	NetworkInterfaceId pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The status of the Network Interface Attachment.
+	// Status of the Network Interface Attachment.
 	Status pulumi.StringPtrInput
 }
 
@@ -264,7 +264,7 @@ func (o NetworkInterfaceAttachmentOutput) ToNetworkInterfaceAttachmentOutputWith
 	return o
 }
 
-// The ENI Attachment ID.
+// ENI Attachment ID.
 func (o NetworkInterfaceAttachmentOutput) AttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfaceAttachment) pulumi.StringOutput { return v.AttachmentId }).(pulumi.StringOutput)
 }
@@ -294,7 +294,7 @@ func (o NetworkInterfaceAttachmentOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfaceAttachment) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The status of the Network Interface Attachment.
+// Status of the Network Interface Attachment.
 func (o NetworkInterfaceAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfaceAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

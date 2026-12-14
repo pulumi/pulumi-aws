@@ -15,14 +15,14 @@ public final class FirewallAvailabilityZoneMappingArgs extends com.pulumi.resour
     public static final FirewallAvailabilityZoneMappingArgs Empty = new FirewallAvailabilityZoneMappingArgs();
 
     /**
-     * The ID of the Availability Zone where the firewall endpoint is located..
+     * ID of the Availability Zone where the firewall endpoint is located.
      * 
      */
     @Import(name="availabilityZoneId", required=true)
     private Output<String> availabilityZoneId;
 
     /**
-     * @return The ID of the Availability Zone where the firewall endpoint is located..
+     * @return ID of the Availability Zone where the firewall endpoint is located.
      * 
      */
     public Output<String> availabilityZoneId() {
@@ -54,7 +54,7 @@ public final class FirewallAvailabilityZoneMappingArgs extends com.pulumi.resour
         }
 
         /**
-         * @param availabilityZoneId The ID of the Availability Zone where the firewall endpoint is located..
+         * @param availabilityZoneId ID of the Availability Zone where the firewall endpoint is located.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class FirewallAvailabilityZoneMappingArgs extends com.pulumi.resour
         }
 
         /**
-         * @param availabilityZoneId The ID of the Availability Zone where the firewall endpoint is located..
+         * @param availabilityZoneId ID of the Availability Zone where the firewall endpoint is located.
          * 
          * @return builder
          * 

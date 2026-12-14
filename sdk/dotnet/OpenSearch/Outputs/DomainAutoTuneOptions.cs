@@ -18,7 +18,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly string DesiredState;
         /// <summary>
-        /// Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+        /// Configuration block for Auto-Tune maintenance windows. Required if `RollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
         /// 
         /// **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `MaintenanceSchedule` configuration blocks cannot be specified when `UseOffPeakWindow` is set to `True`.
         /// </summary>

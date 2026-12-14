@@ -25,7 +25,7 @@ class DomainPolicyArgs:
         """
         The set of arguments for constructing a DomainPolicy resource.
 
-        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain
+        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -38,7 +38,7 @@ class DomainPolicyArgs:
     @pulumi.getter(name="accessPolicies")
     def access_policies(self) -> pulumi.Input[_builtins.str]:
         """
-        IAM policy document specifying the access policies for the domain
+        IAM policy document specifying the access policies for the domain.
         """
         return pulumi.get(self, "access_policies")
 
@@ -80,7 +80,7 @@ class _DomainPolicyState:
         """
         Input properties used for looking up and filtering DomainPolicy resources.
 
-        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain
+        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -95,7 +95,7 @@ class _DomainPolicyState:
     @pulumi.getter(name="accessPolicies")
     def access_policies(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IAM policy document specifying the access policies for the domain
+        IAM policy document specifying the access policies for the domain.
         """
         return pulumi.get(self, "access_policies")
 
@@ -180,7 +180,7 @@ class DomainPolicy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain
+        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -284,7 +284,7 @@ class DomainPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain
+        :param pulumi.Input[_builtins.str] access_policies: IAM policy document specifying the access policies for the domain.
         :param pulumi.Input[_builtins.str] domain_name: Name of the domain.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
@@ -313,7 +313,7 @@ class DomainPolicy(pulumi.CustomResource):
     @pulumi.getter(name="accessPolicies")
     def access_policies(self) -> pulumi.Output[_builtins.str]:
         """
-        IAM policy document specifying the access policies for the domain
+        IAM policy document specifying the access policies for the domain.
         """
         return pulumi.get(self, "access_policies")
 

@@ -130,9 +130,9 @@ type LookupOrganizationResult struct {
 	Accounts []GetOrganizationAccount `pulumi:"accounts"`
 	// ARN of the root.
 	Arn string `pulumi:"arn"`
-	// A list of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+	// List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
 	AwsServiceAccessPrincipals []string `pulumi:"awsServiceAccessPrincipals"`
-	// A list of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+	// List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
 	EnabledPolicyTypes []string `pulumi:"enabledPolicyTypes"`
 	// FeatureSet of the organization.
 	FeatureSet string `pulumi:"featureSet"`
@@ -140,7 +140,7 @@ type LookupOrganizationResult struct {
 	Id string `pulumi:"id"`
 	// ARN of the account that is designated as the master account for the organization.
 	MasterAccountArn string `pulumi:"masterAccountArn"`
-	// The email address that is associated with the AWS account that is designated as the master account for the organization.
+	// Email address that is associated with the AWS account that is designated as the master account for the organization.
 	MasterAccountEmail string `pulumi:"masterAccountEmail"`
 	// Unique identifier (ID) of the master account of an organization.
 	MasterAccountId string `pulumi:"masterAccountId"`
@@ -193,12 +193,12 @@ func (o LookupOrganizationResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOrganizationResult) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// A list of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+// List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
 func (o LookupOrganizationResultOutput) AwsServiceAccessPrincipals() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationResult) []string { return v.AwsServiceAccessPrincipals }).(pulumi.StringArrayOutput)
 }
 
-// A list of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+// List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
 func (o LookupOrganizationResultOutput) EnabledPolicyTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationResult) []string { return v.EnabledPolicyTypes }).(pulumi.StringArrayOutput)
 }
@@ -218,7 +218,7 @@ func (o LookupOrganizationResultOutput) MasterAccountArn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOrganizationResult) string { return v.MasterAccountArn }).(pulumi.StringOutput)
 }
 
-// The email address that is associated with the AWS account that is designated as the master account for the organization.
+// Email address that is associated with the AWS account that is designated as the master account for the organization.
 func (o LookupOrganizationResultOutput) MasterAccountEmail() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOrganizationResult) string { return v.MasterAccountEmail }).(pulumi.StringOutput)
 }

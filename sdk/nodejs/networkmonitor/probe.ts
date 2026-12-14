@@ -76,30 +76,36 @@ export class Probe extends pulumi.CustomResource {
         return obj['__pulumiType'] === Probe.__pulumiType;
     }
 
+    /**
+     * Address family of the probe. Valid values are `IPV4` and `IPV6`.
+     */
     declare public /*out*/ readonly addressFamily: pulumi.Output<string>;
     /**
-     * The ARN of the attachment.
+     * ARN of the attachment.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The destination IP address. This must be either IPV4 or IPV6.
+     * Destination IP address. This must be either IPV4 or IPV6.
      */
     declare public readonly destination: pulumi.Output<string>;
     /**
-     * The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      */
     declare public readonly destinationPort: pulumi.Output<number | undefined>;
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      */
     declare public readonly monitorName: pulumi.Output<string>;
     /**
-     * The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      */
     declare public readonly packetSize: pulumi.Output<number>;
+    /**
+     * ID of the probe.
+     */
     declare public /*out*/ readonly probeId: pulumi.Output<string>;
     /**
-     * The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
@@ -107,7 +113,7 @@ export class Probe extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The ARN of the subnet.
+     * ARN of the subnet.
      */
     declare public readonly sourceArn: pulumi.Output<string>;
     /**
@@ -115,9 +121,12 @@ export class Probe extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
+    /**
+     * ID of the VPC associated with the probe's subnet.
+     */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
 
     /**
@@ -183,30 +192,36 @@ export class Probe extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Probe resources.
  */
 export interface ProbeState {
+    /**
+     * Address family of the probe. Valid values are `IPV4` and `IPV6`.
+     */
     addressFamily?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the attachment.
+     * ARN of the attachment.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The destination IP address. This must be either IPV4 or IPV6.
+     * Destination IP address. This must be either IPV4 or IPV6.
      */
     destination?: pulumi.Input<string | undefined>;
     /**
-     * The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      */
     destinationPort?: pulumi.Input<number | undefined>;
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      */
     monitorName?: pulumi.Input<string | undefined>;
     /**
-     * The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      */
     packetSize?: pulumi.Input<number | undefined>;
+    /**
+     * ID of the probe.
+     */
     probeId?: pulumi.Input<string | undefined>;
     /**
-     * The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -214,7 +229,7 @@ export interface ProbeState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the subnet.
+     * ARN of the subnet.
      */
     sourceArn?: pulumi.Input<string | undefined>;
     /**
@@ -222,9 +237,12 @@ export interface ProbeState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * ID of the VPC associated with the probe's subnet.
+     */
     vpcId?: pulumi.Input<string | undefined>;
 }
 
@@ -233,23 +251,23 @@ export interface ProbeState {
  */
 export interface ProbeArgs {
     /**
-     * The destination IP address. This must be either IPV4 or IPV6.
+     * Destination IP address. This must be either IPV4 or IPV6.
      */
     destination: pulumi.Input<string>;
     /**
-     * The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      */
     destinationPort?: pulumi.Input<number | undefined>;
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      */
     monitorName: pulumi.Input<string>;
     /**
-     * The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      */
     packetSize?: pulumi.Input<number | undefined>;
     /**
-     * The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      */
     protocol: pulumi.Input<string>;
     /**
@@ -257,7 +275,7 @@ export interface ProbeArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the subnet.
+     * ARN of the subnet.
      */
     sourceArn: pulumi.Input<string>;
     /**

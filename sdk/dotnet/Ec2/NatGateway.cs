@@ -225,7 +225,7 @@ namespace Pulumi.Aws.Ec2
     public partial class NatGateway : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
+        /// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
         /// </summary>
         [Output("allocationId")]
         public Output<string?> AllocationId { get; private set; } = null!;
@@ -237,19 +237,19 @@ namespace Pulumi.Aws.Ec2
         public Output<string> AssociationId { get; private set; } = null!;
 
         /// <summary>
-        /// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+        /// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
         /// </summary>
         [Output("autoProvisionZones")]
         public Output<string> AutoProvisionZones { get; private set; } = null!;
 
         /// <summary>
-        /// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        /// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
         /// </summary>
         [Output("autoScalingIps")]
         public Output<string> AutoScalingIps { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `Zonal` and `Regional`. Defaults to `Zonal`.
+        /// Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `Zonal` and `Regional`. Defaults to `Zonal`.
         /// </summary>
         [Output("availabilityMode")]
         public Output<string> AvailabilityMode { get; private set; } = null!;
@@ -273,7 +273,7 @@ namespace Pulumi.Aws.Ec2
         public Output<string> NetworkInterfaceId { get; private set; } = null!;
 
         /// <summary>
-        /// The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        /// Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         /// </summary>
         [Output("privateIp")]
         public Output<string> PrivateIp { get; private set; } = null!;
@@ -296,6 +296,9 @@ namespace Pulumi.Aws.Ec2
         [Output("regionalNatGatewayAddresses")]
         public Output<ImmutableArray<Outputs.NatGatewayRegionalNatGatewayAddress>> RegionalNatGatewayAddresses { get; private set; } = null!;
 
+        /// <summary>
+        /// (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+        /// </summary>
         [Output("regionalNatGatewayAutoMode")]
         public Output<string> RegionalNatGatewayAutoMode { get; private set; } = null!;
 
@@ -306,37 +309,37 @@ namespace Pulumi.Aws.Ec2
         public Output<string> RouteTableId { get; private set; } = null!;
 
         /// <summary>
-        /// A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        /// List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
         /// </summary>
         [Output("secondaryAllocationIds")]
         public Output<ImmutableArray<string>> SecondaryAllocationIds { get; private set; } = null!;
 
         /// <summary>
-        /// The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        /// Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
         /// </summary>
         [Output("secondaryPrivateIpAddressCount")]
         public Output<int> SecondaryPrivateIpAddressCount { get; private set; } = null!;
 
         /// <summary>
-        /// A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        /// List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
         /// </summary>
         [Output("secondaryPrivateIpAddresses")]
         public Output<ImmutableArray<string>> SecondaryPrivateIpAddresses { get; private set; } = null!;
 
         /// <summary>
-        /// The Subnet ID of the subnet in which to place the NAT Gateway. Required when `AvailabilityMode` is set to `Zonal`. Must not be set when `AvailabilityMode` is set to `Regional`.
+        /// Subnet ID of the subnet in which to place the NAT Gateway. Required when `AvailabilityMode` is set to `Zonal`. Must not be set when `AvailabilityMode` is set to `Regional`.
         /// </summary>
         [Output("subnetId")]
         public Output<string?> SubnetId { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the resource. .If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -394,13 +397,13 @@ namespace Pulumi.Aws.Ec2
     public sealed class NatGatewayArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
+        /// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
         /// </summary>
         [Input("allocationId")]
         public Input<string>? AllocationId { get; set; }
 
         /// <summary>
-        /// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `Zonal` and `Regional`. Defaults to `Zonal`.
+        /// Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `Zonal` and `Regional`. Defaults to `Zonal`.
         /// </summary>
         [Input("availabilityMode")]
         public Input<string>? AvailabilityMode { get; set; }
@@ -424,7 +427,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? ConnectivityType { get; set; }
 
         /// <summary>
-        /// The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        /// Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         /// </summary>
         [Input("privateIp")]
         public Input<string>? PrivateIp { get; set; }
@@ -439,7 +442,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<string>? _secondaryAllocationIds;
 
         /// <summary>
-        /// A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        /// List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
         /// </summary>
         public InputList<string> SecondaryAllocationIds
         {
@@ -448,7 +451,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        /// Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
         /// </summary>
         [Input("secondaryPrivateIpAddressCount")]
         public Input<int>? SecondaryPrivateIpAddressCount { get; set; }
@@ -457,7 +460,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<string>? _secondaryPrivateIpAddresses;
 
         /// <summary>
-        /// A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        /// List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
         /// </summary>
         public InputList<string> SecondaryPrivateIpAddresses
         {
@@ -466,7 +469,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// The Subnet ID of the subnet in which to place the NAT Gateway. Required when `AvailabilityMode` is set to `Zonal`. Must not be set when `AvailabilityMode` is set to `Regional`.
+        /// Subnet ID of the subnet in which to place the NAT Gateway. Required when `AvailabilityMode` is set to `Zonal`. Must not be set when `AvailabilityMode` is set to `Regional`.
         /// </summary>
         [Input("subnetId")]
         public Input<string>? SubnetId { get; set; }
@@ -475,7 +478,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. .If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -498,7 +501,7 @@ namespace Pulumi.Aws.Ec2
     public sealed class NatGatewayState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
+        /// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `ConnectivityType` is set to `Public` and `AvailabilityMode` is set to `Zonal`. When `AvailabilityMode` is set to `Regional`, this must not be set; instead, use the `AvailabilityZoneAddress` block to specify EIPs for each AZ.
         /// </summary>
         [Input("allocationId")]
         public Input<string>? AllocationId { get; set; }
@@ -510,19 +513,19 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? AssociationId { get; set; }
 
         /// <summary>
-        /// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+        /// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
         /// </summary>
         [Input("autoProvisionZones")]
         public Input<string>? AutoProvisionZones { get; set; }
 
         /// <summary>
-        /// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        /// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
         /// </summary>
         [Input("autoScalingIps")]
         public Input<string>? AutoScalingIps { get; set; }
 
         /// <summary>
-        /// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `Zonal` and `Regional`. Defaults to `Zonal`.
+        /// Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `Zonal` and `Regional`. Defaults to `Zonal`.
         /// </summary>
         [Input("availabilityMode")]
         public Input<string>? AvailabilityMode { get; set; }
@@ -552,7 +555,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? NetworkInterfaceId { get; set; }
 
         /// <summary>
-        /// The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+        /// Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
         /// </summary>
         [Input("privateIp")]
         public Input<string>? PrivateIp { get; set; }
@@ -581,6 +584,9 @@ namespace Pulumi.Aws.Ec2
             set => _regionalNatGatewayAddresses = value;
         }
 
+        /// <summary>
+        /// (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+        /// </summary>
         [Input("regionalNatGatewayAutoMode")]
         public Input<string>? RegionalNatGatewayAutoMode { get; set; }
 
@@ -594,7 +600,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<string>? _secondaryAllocationIds;
 
         /// <summary>
-        /// A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+        /// List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
         /// </summary>
         public InputList<string> SecondaryAllocationIds
         {
@@ -603,7 +609,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+        /// Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
         /// </summary>
         [Input("secondaryPrivateIpAddressCount")]
         public Input<int>? SecondaryPrivateIpAddressCount { get; set; }
@@ -612,7 +618,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<string>? _secondaryPrivateIpAddresses;
 
         /// <summary>
-        /// A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+        /// List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
         /// </summary>
         public InputList<string> SecondaryPrivateIpAddresses
         {
@@ -621,7 +627,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// The Subnet ID of the subnet in which to place the NAT Gateway. Required when `AvailabilityMode` is set to `Zonal`. Must not be set when `AvailabilityMode` is set to `Regional`.
+        /// Subnet ID of the subnet in which to place the NAT Gateway. Required when `AvailabilityMode` is set to `Zonal`. Must not be set when `AvailabilityMode` is set to `Regional`.
         /// </summary>
         [Input("subnetId")]
         public Input<string>? SubnetId { get; set; }
@@ -630,7 +636,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. .If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -642,7 +648,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

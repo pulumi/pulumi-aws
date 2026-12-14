@@ -41,6 +41,11 @@ public final class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
      * 
      */
     private @Nullable PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful ungraceful;
+    /**
+     * @return Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    private @Nullable String waitElbTargetGroupHealthy;
 
     private PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig() {}
     /**
@@ -78,6 +83,13 @@ public final class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
     public Optional<PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful> ungraceful() {
         return Optional.ofNullable(this.ungraceful);
     }
+    /**
+     * @return Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    public Optional<String> waitElbTargetGroupHealthy() {
+        return Optional.ofNullable(this.waitElbTargetGroupHealthy);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -93,6 +105,7 @@ public final class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
         private @Nullable Integer targetPercent;
         private @Nullable Integer timeoutMinutes;
         private @Nullable PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful ungraceful;
+        private @Nullable String waitElbTargetGroupHealthy;
         public Builder() {}
         public Builder(PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -101,6 +114,7 @@ public final class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
     	      this.targetPercent = defaults.targetPercent;
     	      this.timeoutMinutes = defaults.timeoutMinutes;
     	      this.ungraceful = defaults.ungraceful;
+    	      this.waitElbTargetGroupHealthy = defaults.waitElbTargetGroupHealthy;
         }
 
         @CustomType.Setter
@@ -138,6 +152,12 @@ public final class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
             this.ungraceful = ungraceful;
             return this;
         }
+        @CustomType.Setter
+        public Builder waitElbTargetGroupHealthy(@Nullable String waitElbTargetGroupHealthy) {
+
+            this.waitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
+            return this;
+        }
         public PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig build() {
             final var _resultValue = new PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig();
             _resultValue.capacityMonitoringApproach = capacityMonitoringApproach;
@@ -145,6 +165,7 @@ public final class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
             _resultValue.targetPercent = targetPercent;
             _resultValue.timeoutMinutes = timeoutMinutes;
             _resultValue.ungraceful = ungraceful;
+            _resultValue.waitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
             return _resultValue;
         }
     }

@@ -22,7 +22,7 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
         /// </summary>
         public readonly string ConfigurationSyncStateSummary;
         /// <summary>
-        /// The current status of the firewall endpoint instantiation in the subnet.
+        /// Current status of the firewall endpoint instantiation in the subnet.
         /// </summary>
         public readonly string Status;
         /// <summary>

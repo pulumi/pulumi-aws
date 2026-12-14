@@ -138,14 +138,14 @@ public final class SiteToSiteVpnAttachmentState extends com.pulumi.resources.Res
     }
 
     /**
-     * The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      * 
      */
     @Import(name="routingPolicyLabel")
     private @Nullable Output<String> routingPolicyLabel;
 
     /**
-     * @return The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * @return Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      * 
      */
     public Optional<Output<String>> routingPolicyLabel() {
@@ -437,7 +437,7 @@ public final class SiteToSiteVpnAttachmentState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param routingPolicyLabel The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+         * @param routingPolicyLabel Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class SiteToSiteVpnAttachmentState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param routingPolicyLabel The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+         * @param routingPolicyLabel Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
          * 
          * @return builder
          * 

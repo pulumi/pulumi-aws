@@ -33,6 +33,10 @@ namespace Pulumi.Aws.ArcRegionSwitch.Outputs
         /// Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
         /// </summary>
         public readonly Outputs.PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful? Ungraceful;
+        /// <summary>
+        /// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `Enabled`, `Disabled`.
+        /// </summary>
+        public readonly string? WaitElbTargetGroupHealthy;
 
         [OutputConstructor]
         private PlanWorkflowStepEcsCapacityIncreaseConfig(
@@ -44,13 +48,16 @@ namespace Pulumi.Aws.ArcRegionSwitch.Outputs
 
             int? timeoutMinutes,
 
-            Outputs.PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful? ungraceful)
+            Outputs.PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful? ungraceful,
+
+            string? waitElbTargetGroupHealthy)
         {
             CapacityMonitoringApproach = capacityMonitoringApproach;
             Services = services;
             TargetPercent = targetPercent;
             TimeoutMinutes = timeoutMinutes;
             Ungraceful = ungraceful;
+            WaitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
         }
     }
 }

@@ -29,14 +29,14 @@ public final class GetPoliciesForTargetPlainArgs extends com.pulumi.resources.In
     }
 
     /**
-     * The root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
+     * Root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
      * 
      */
     @Import(name="targetId", required=true)
     private String targetId;
 
     /**
-     * @return The root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
+     * @return Root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
      * 
      */
     public String targetId() {
@@ -80,7 +80,7 @@ public final class GetPoliciesForTargetPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param targetId The root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
+         * @param targetId Root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
          * 
          * @return builder
          * 

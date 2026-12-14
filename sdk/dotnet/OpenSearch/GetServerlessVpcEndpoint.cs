@@ -94,7 +94,7 @@ namespace Pulumi.Aws.OpenSearch
         public string? Region { get; set; }
 
         /// <summary>
-        /// The unique identifier of the endpoint.
+        /// Unique identifier of the endpoint.
         /// </summary>
         [Input("vpcEndpointId", required: true)]
         public string VpcEndpointId { get; set; } = null!;
@@ -114,7 +114,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The unique identifier of the endpoint.
+        /// Unique identifier of the endpoint.
         /// </summary>
         [Input("vpcEndpointId", required: true)]
         public Input<string> VpcEndpointId { get; set; } = null!;
@@ -130,7 +130,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class GetServerlessVpcEndpointResult
     {
         /// <summary>
-        /// The date the endpoint was created.
+        /// Date the endpoint was created.
         /// </summary>
         public readonly string CreatedDate;
         /// <summary>
@@ -138,21 +138,21 @@ namespace Pulumi.Aws.OpenSearch
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the endpoint.
+        /// Name of the endpoint.
         /// </summary>
         public readonly string Name;
         public readonly string Region;
         /// <summary>
-        /// The IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
+        /// IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// The IDs of the subnets from which you access OpenSearch Serverless.
+        /// IDs of the subnets from which you access OpenSearch Serverless.
         /// </summary>
         public readonly ImmutableArray<string> SubnetIds;
         public readonly string VpcEndpointId;
         /// <summary>
-        /// The ID of the VPC from which you access OpenSearch Serverless.
+        /// ID of the VPC from which you access OpenSearch Serverless.
         /// </summary>
         public readonly string VpcId;
 

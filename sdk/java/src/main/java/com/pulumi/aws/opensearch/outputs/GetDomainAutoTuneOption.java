@@ -19,7 +19,7 @@ public final class GetDomainAutoTuneOption {
      */
     private String desiredState;
     /**
-     * @return A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+     * @return List of the nested configurations for the Auto-Tune maintenance windows of the domain.
      * 
      */
     private List<GetDomainAutoTuneOptionMaintenanceSchedule> maintenanceSchedules;
@@ -43,7 +43,7 @@ public final class GetDomainAutoTuneOption {
         return this.desiredState;
     }
     /**
-     * @return A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+     * @return List of the nested configurations for the Auto-Tune maintenance windows of the domain.
      * 
      */
     public List<GetDomainAutoTuneOptionMaintenanceSchedule> maintenanceSchedules() {

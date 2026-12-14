@@ -29,9 +29,9 @@ class NetworkInterfacePermissionArgs:
         """
         The set of arguments for constructing a NetworkInterfacePermission resource.
 
-        :param pulumi.Input[_builtins.str] aws_account_id: The Amazon Web Services account ID.
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface.
-        :param pulumi.Input[_builtins.str] permission: The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        :param pulumi.Input[_builtins.str] aws_account_id: Amazon Web Services account ID.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface.
+        :param pulumi.Input[_builtins.str] permission: Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "aws_account_id", aws_account_id)
@@ -46,7 +46,7 @@ class NetworkInterfacePermissionArgs:
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The Amazon Web Services account ID.
+        Amazon Web Services account ID.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -58,7 +58,7 @@ class NetworkInterfacePermissionArgs:
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the network interface.
+        ID of the network interface.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -70,7 +70,7 @@ class NetworkInterfacePermissionArgs:
     @pulumi.getter
     def permission(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         """
         return pulumi.get(self, "permission")
 
@@ -112,10 +112,10 @@ class _NetworkInterfacePermissionState:
         """
         Input properties used for looking up and filtering NetworkInterfacePermission resources.
 
-        :param pulumi.Input[_builtins.str] aws_account_id: The Amazon Web Services account ID.
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface.
+        :param pulumi.Input[_builtins.str] aws_account_id: Amazon Web Services account ID.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface.
         :param pulumi.Input[_builtins.str] network_interface_permission_id: ENI permission ID.
-        :param pulumi.Input[_builtins.str] permission: The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        :param pulumi.Input[_builtins.str] permission: Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if aws_account_id is not None:
@@ -135,7 +135,7 @@ class _NetworkInterfacePermissionState:
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Amazon Web Services account ID.
+        Amazon Web Services account ID.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -147,7 +147,7 @@ class _NetworkInterfacePermissionState:
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the network interface.
+        ID of the network interface.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -171,7 +171,7 @@ class _NetworkInterfacePermissionState:
     @pulumi.getter
     def permission(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         """
         return pulumi.get(self, "permission")
 
@@ -247,9 +247,9 @@ class NetworkInterfacePermission(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aws_account_id: The Amazon Web Services account ID.
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface.
-        :param pulumi.Input[_builtins.str] permission: The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        :param pulumi.Input[_builtins.str] aws_account_id: Amazon Web Services account ID.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface.
+        :param pulumi.Input[_builtins.str] permission: Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -354,10 +354,10 @@ class NetworkInterfacePermission(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aws_account_id: The Amazon Web Services account ID.
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface.
+        :param pulumi.Input[_builtins.str] aws_account_id: Amazon Web Services account ID.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface.
         :param pulumi.Input[_builtins.str] network_interface_permission_id: ENI permission ID.
-        :param pulumi.Input[_builtins.str] permission: The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        :param pulumi.Input[_builtins.str] permission: Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -394,7 +394,7 @@ class NetworkInterfacePermission(pulumi.CustomResource):
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Amazon Web Services account ID.
+        Amazon Web Services account ID.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -402,7 +402,7 @@ class NetworkInterfacePermission(pulumi.CustomResource):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the network interface.
+        ID of the network interface.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -418,7 +418,7 @@ class NetworkInterfacePermission(pulumi.CustomResource):
     @pulumi.getter
     def permission(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+        Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
         """
         return pulumi.get(self, "permission")
 

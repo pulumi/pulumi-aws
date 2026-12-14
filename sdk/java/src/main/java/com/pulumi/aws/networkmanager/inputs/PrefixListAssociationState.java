@@ -16,14 +16,14 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
     public static final PrefixListAssociationState Empty = new PrefixListAssociationState();
 
     /**
-     * The ID of the core network to associate the prefix list with.
+     * ID of the core network to associate the prefix list with.
      * 
      */
     @Import(name="coreNetworkId")
     private @Nullable Output<String> coreNetworkId;
 
     /**
-     * @return The ID of the core network to associate the prefix list with.
+     * @return ID of the core network to associate the prefix list with.
      * 
      */
     public Optional<Output<String>> coreNetworkId() {
@@ -31,14 +31,14 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
     }
 
     /**
-     * An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+     * Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
      * 
      */
     @Import(name="prefixListAlias")
     private @Nullable Output<String> prefixListAlias;
 
     /**
-     * @return An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+     * @return Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
      * 
      */
     public Optional<Output<String>> prefixListAlias() {
@@ -46,14 +46,14 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ARN of the EC2 managed prefix list to associate with the core network.
+     * ARN of the EC2 managed prefix list to associate with the core network.
      * 
      */
     @Import(name="prefixListArn")
     private @Nullable Output<String> prefixListArn;
 
     /**
-     * @return The ARN of the EC2 managed prefix list to associate with the core network.
+     * @return ARN of the EC2 managed prefix list to associate with the core network.
      * 
      */
     public Optional<Output<String>> prefixListArn() {
@@ -87,7 +87,7 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param coreNetworkId The ID of the core network to associate the prefix list with.
+         * @param coreNetworkId ID of the core network to associate the prefix list with.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param coreNetworkId The ID of the core network to associate the prefix list with.
+         * @param coreNetworkId ID of the core network to associate the prefix list with.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param prefixListAlias An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+         * @param prefixListAlias Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param prefixListAlias An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+         * @param prefixListAlias Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param prefixListArn The ARN of the EC2 managed prefix list to associate with the core network.
+         * @param prefixListArn ARN of the EC2 managed prefix list to associate with the core network.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class PrefixListAssociationState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param prefixListArn The ARN of the EC2 managed prefix list to associate with the core network.
+         * @param prefixListArn ARN of the EC2 managed prefix list to associate with the core network.
          * 
          * @return builder
          * 

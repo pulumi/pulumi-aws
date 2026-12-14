@@ -25,13 +25,13 @@ public final class GetOutpostResult {
      */
     private String availabilityZoneId;
     /**
-     * @return The description of the Outpost.
+     * @return Description of the Outpost.
      * 
      */
     private String description;
     private String id;
     /**
-     * @return The life cycle status.
+     * @return Life cycle status.
      * 
      */
     private String lifecycleStatus;
@@ -44,17 +44,17 @@ public final class GetOutpostResult {
      */
     private String siteArn;
     /**
-     * @return The ID of the site.
+     * @return ID of the site.
      * 
      */
     private String siteId;
     /**
-     * @return The hardware type.
+     * @return Hardware type.
      * 
      */
     private String supportedHardwareType;
     /**
-     * @return The Outpost tags.
+     * @return Outpost tags.
      * 
      */
     private Map<String,String> tags;
@@ -78,7 +78,7 @@ public final class GetOutpostResult {
         return this.availabilityZoneId;
     }
     /**
-     * @return The description of the Outpost.
+     * @return Description of the Outpost.
      * 
      */
     public String description() {
@@ -88,7 +88,7 @@ public final class GetOutpostResult {
         return this.id;
     }
     /**
-     * @return The life cycle status.
+     * @return Life cycle status.
      * 
      */
     public String lifecycleStatus() {
@@ -111,21 +111,21 @@ public final class GetOutpostResult {
         return this.siteArn;
     }
     /**
-     * @return The ID of the site.
+     * @return ID of the site.
      * 
      */
     public String siteId() {
         return this.siteId;
     }
     /**
-     * @return The hardware type.
+     * @return Hardware type.
      * 
      */
     public String supportedHardwareType() {
         return this.supportedHardwareType;
     }
     /**
-     * @return The Outpost tags.
+     * @return Outpost tags.
      * 
      */
     public Map<String,String> tags() {

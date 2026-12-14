@@ -14,9 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type ApplicationAppConfig struct {
-	// The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+	// Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
 	Key *string `pulumi:"key"`
-	// The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+	// Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
 	Value *string `pulumi:"value"`
 }
 
@@ -32,9 +32,9 @@ type ApplicationAppConfigInput interface {
 }
 
 type ApplicationAppConfigArgs struct {
-	// The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+	// Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+	// Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -89,12 +89,12 @@ func (o ApplicationAppConfigOutput) ToApplicationAppConfigOutputWithContext(ctx 
 	return o
 }
 
-// The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+// Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
 func (o ApplicationAppConfigOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationAppConfig) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+// Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
 func (o ApplicationAppConfigOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationAppConfig) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -122,7 +122,7 @@ func (o ApplicationAppConfigArrayOutput) Index(i pulumi.IntInput) ApplicationApp
 type ApplicationDataSource struct {
 	// ARN of the OpenSearch domain or collection. Must be between 20 and 2048 characters.
 	DataSourceArn *string `pulumi:"dataSourceArn"`
-	// A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+	// Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
 	DataSourceDescription *string `pulumi:"dataSourceDescription"`
 }
 
@@ -140,7 +140,7 @@ type ApplicationDataSourceInput interface {
 type ApplicationDataSourceArgs struct {
 	// ARN of the OpenSearch domain or collection. Must be between 20 and 2048 characters.
 	DataSourceArn pulumi.StringPtrInput `pulumi:"dataSourceArn"`
-	// A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+	// Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
 	DataSourceDescription pulumi.StringPtrInput `pulumi:"dataSourceDescription"`
 }
 
@@ -200,7 +200,7 @@ func (o ApplicationDataSourceOutput) DataSourceArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationDataSource) *string { return v.DataSourceArn }).(pulumi.StringPtrOutput)
 }
 
-// A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+// Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
 func (o ApplicationDataSourceOutput) DataSourceDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationDataSource) *string { return v.DataSourceDescription }).(pulumi.StringPtrOutput)
 }
@@ -226,12 +226,12 @@ func (o ApplicationDataSourceArrayOutput) Index(i pulumi.IntInput) ApplicationDa
 }
 
 type ApplicationIamIdentityCenterOptions struct {
-	// Specifies whether IAM Identity Center is enabled or disabled.
+	// Whether IAM Identity Center is enabled or disabled.
 	Enabled                         *bool   `pulumi:"enabled"`
 	IamIdentityCenterApplicationArn *string `pulumi:"iamIdentityCenterApplicationArn"`
 	// ARN of the IAM Identity Center instance. Must be between 20 and 2048 characters.
 	IamIdentityCenterInstanceArn *string `pulumi:"iamIdentityCenterInstanceArn"`
-	// The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+	// ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
 	IamRoleForIdentityCenterApplicationArn *string `pulumi:"iamRoleForIdentityCenterApplicationArn"`
 }
 
@@ -247,12 +247,12 @@ type ApplicationIamIdentityCenterOptionsInput interface {
 }
 
 type ApplicationIamIdentityCenterOptionsArgs struct {
-	// Specifies whether IAM Identity Center is enabled or disabled.
+	// Whether IAM Identity Center is enabled or disabled.
 	Enabled                         pulumi.BoolPtrInput   `pulumi:"enabled"`
 	IamIdentityCenterApplicationArn pulumi.StringPtrInput `pulumi:"iamIdentityCenterApplicationArn"`
 	// ARN of the IAM Identity Center instance. Must be between 20 and 2048 characters.
 	IamIdentityCenterInstanceArn pulumi.StringPtrInput `pulumi:"iamIdentityCenterInstanceArn"`
-	// The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+	// ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
 	IamRoleForIdentityCenterApplicationArn pulumi.StringPtrInput `pulumi:"iamRoleForIdentityCenterApplicationArn"`
 }
 
@@ -333,7 +333,7 @@ func (o ApplicationIamIdentityCenterOptionsOutput) ToApplicationIamIdentityCente
 	}).(ApplicationIamIdentityCenterOptionsPtrOutput)
 }
 
-// Specifies whether IAM Identity Center is enabled or disabled.
+// Whether IAM Identity Center is enabled or disabled.
 func (o ApplicationIamIdentityCenterOptionsOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ApplicationIamIdentityCenterOptions) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -347,7 +347,7 @@ func (o ApplicationIamIdentityCenterOptionsOutput) IamIdentityCenterInstanceArn(
 	return o.ApplyT(func(v ApplicationIamIdentityCenterOptions) *string { return v.IamIdentityCenterInstanceArn }).(pulumi.StringPtrOutput)
 }
 
-// The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+// ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
 func (o ApplicationIamIdentityCenterOptionsOutput) IamRoleForIdentityCenterApplicationArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationIamIdentityCenterOptions) *string { return v.IamRoleForIdentityCenterApplicationArn }).(pulumi.StringPtrOutput)
 }
@@ -376,7 +376,7 @@ func (o ApplicationIamIdentityCenterOptionsPtrOutput) Elem() ApplicationIamIdent
 	}).(ApplicationIamIdentityCenterOptionsOutput)
 }
 
-// Specifies whether IAM Identity Center is enabled or disabled.
+// Whether IAM Identity Center is enabled or disabled.
 func (o ApplicationIamIdentityCenterOptionsPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ApplicationIamIdentityCenterOptions) *bool {
 		if v == nil {
@@ -405,7 +405,7 @@ func (o ApplicationIamIdentityCenterOptionsPtrOutput) IamIdentityCenterInstanceA
 	}).(pulumi.StringPtrOutput)
 }
 
-// The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+// ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
 func (o ApplicationIamIdentityCenterOptionsPtrOutput) IamRoleForIdentityCenterApplicationArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationIamIdentityCenterOptions) *string {
 		if v == nil {
@@ -1479,7 +1479,7 @@ func (o DomainAimlOptionsPtrOutput) ServerlessVectorAcceleration() DomainAimlOpt
 }
 
 type DomainAimlOptionsNaturalLanguageQueryGenerationOptions struct {
-	// The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+	// Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
 	DesiredState *string `pulumi:"desiredState"`
 }
 
@@ -1495,7 +1495,7 @@ type DomainAimlOptionsNaturalLanguageQueryGenerationOptionsInput interface {
 }
 
 type DomainAimlOptionsNaturalLanguageQueryGenerationOptionsArgs struct {
-	// The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+	// Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
 	DesiredState pulumi.StringPtrInput `pulumi:"desiredState"`
 }
 
@@ -1576,7 +1576,7 @@ func (o DomainAimlOptionsNaturalLanguageQueryGenerationOptionsOutput) ToDomainAi
 	}).(DomainAimlOptionsNaturalLanguageQueryGenerationOptionsPtrOutput)
 }
 
-// The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+// Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
 func (o DomainAimlOptionsNaturalLanguageQueryGenerationOptionsOutput) DesiredState() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainAimlOptionsNaturalLanguageQueryGenerationOptions) *string { return v.DesiredState }).(pulumi.StringPtrOutput)
 }
@@ -1605,7 +1605,7 @@ func (o DomainAimlOptionsNaturalLanguageQueryGenerationOptionsPtrOutput) Elem() 
 	}).(DomainAimlOptionsNaturalLanguageQueryGenerationOptionsOutput)
 }
 
-// The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+// Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
 func (o DomainAimlOptionsNaturalLanguageQueryGenerationOptionsPtrOutput) DesiredState() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainAimlOptionsNaturalLanguageQueryGenerationOptions) *string {
 		if v == nil {
@@ -1892,7 +1892,7 @@ func (o DomainAimlOptionsServerlessVectorAccelerationPtrOutput) Enabled() pulumi
 type DomainAutoTuneOptions struct {
 	// Auto-Tune desired state for the domain. Valid values: `ENABLED` or `DISABLED`.
 	DesiredState string `pulumi:"desiredState"`
-	// Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+	// Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
 	//
 	// **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
 	MaintenanceSchedules []DomainAutoTuneOptionsMaintenanceSchedule `pulumi:"maintenanceSchedules"`
@@ -1916,7 +1916,7 @@ type DomainAutoTuneOptionsInput interface {
 type DomainAutoTuneOptionsArgs struct {
 	// Auto-Tune desired state for the domain. Valid values: `ENABLED` or `DISABLED`.
 	DesiredState pulumi.StringInput `pulumi:"desiredState"`
-	// Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+	// Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
 	//
 	// **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
 	MaintenanceSchedules DomainAutoTuneOptionsMaintenanceScheduleArrayInput `pulumi:"maintenanceSchedules"`
@@ -2008,7 +2008,7 @@ func (o DomainAutoTuneOptionsOutput) DesiredState() pulumi.StringOutput {
 	return o.ApplyT(func(v DomainAutoTuneOptions) string { return v.DesiredState }).(pulumi.StringOutput)
 }
 
-// Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+// Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
 //
 // **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
 func (o DomainAutoTuneOptionsOutput) MaintenanceSchedules() DomainAutoTuneOptionsMaintenanceScheduleArrayOutput {
@@ -2061,7 +2061,7 @@ func (o DomainAutoTuneOptionsPtrOutput) DesiredState() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+// Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
 //
 // **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
 func (o DomainAutoTuneOptionsPtrOutput) MaintenanceSchedules() DomainAutoTuneOptionsMaintenanceScheduleArrayOutput {
@@ -2094,7 +2094,7 @@ func (o DomainAutoTuneOptionsPtrOutput) UseOffPeakWindow() pulumi.BoolPtrOutput 
 }
 
 type DomainAutoTuneOptionsMaintenanceSchedule struct {
-	// A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+	// Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
 	CronExpressionForRecurrence string `pulumi:"cronExpressionForRecurrence"`
 	// Configuration block for the duration of the Auto-Tune maintenance window. Detailed below.
 	Duration DomainAutoTuneOptionsMaintenanceScheduleDuration `pulumi:"duration"`
@@ -2114,7 +2114,7 @@ type DomainAutoTuneOptionsMaintenanceScheduleInput interface {
 }
 
 type DomainAutoTuneOptionsMaintenanceScheduleArgs struct {
-	// A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+	// Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
 	CronExpressionForRecurrence pulumi.StringInput `pulumi:"cronExpressionForRecurrence"`
 	// Configuration block for the duration of the Auto-Tune maintenance window. Detailed below.
 	Duration DomainAutoTuneOptionsMaintenanceScheduleDurationInput `pulumi:"duration"`
@@ -2173,7 +2173,7 @@ func (o DomainAutoTuneOptionsMaintenanceScheduleOutput) ToDomainAutoTuneOptionsM
 	return o
 }
 
-// A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+// Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
 func (o DomainAutoTuneOptionsMaintenanceScheduleOutput) CronExpressionForRecurrence() pulumi.StringOutput {
 	return o.ApplyT(func(v DomainAutoTuneOptionsMaintenanceSchedule) string { return v.CronExpressionForRecurrence }).(pulumi.StringOutput)
 }
@@ -2213,7 +2213,7 @@ func (o DomainAutoTuneOptionsMaintenanceScheduleArrayOutput) Index(i pulumi.IntI
 type DomainAutoTuneOptionsMaintenanceScheduleDuration struct {
 	// Unit of time specifying the duration of an Auto-Tune maintenance window. Valid values: `HOURS`.
 	Unit string `pulumi:"unit"`
-	// An integer specifying the value of the duration of an Auto-Tune maintenance window.
+	// Integer specifying the value of the duration of an Auto-Tune maintenance window.
 	Value int `pulumi:"value"`
 }
 
@@ -2231,7 +2231,7 @@ type DomainAutoTuneOptionsMaintenanceScheduleDurationInput interface {
 type DomainAutoTuneOptionsMaintenanceScheduleDurationArgs struct {
 	// Unit of time specifying the duration of an Auto-Tune maintenance window. Valid values: `HOURS`.
 	Unit pulumi.StringInput `pulumi:"unit"`
-	// An integer specifying the value of the duration of an Auto-Tune maintenance window.
+	// Integer specifying the value of the duration of an Auto-Tune maintenance window.
 	Value pulumi.IntInput `pulumi:"value"`
 }
 
@@ -2266,7 +2266,7 @@ func (o DomainAutoTuneOptionsMaintenanceScheduleDurationOutput) Unit() pulumi.St
 	return o.ApplyT(func(v DomainAutoTuneOptionsMaintenanceScheduleDuration) string { return v.Unit }).(pulumi.StringOutput)
 }
 
-// An integer specifying the value of the duration of an Auto-Tune maintenance window.
+// Integer specifying the value of the duration of an Auto-Tune maintenance window.
 func (o DomainAutoTuneOptionsMaintenanceScheduleDurationOutput) Value() pulumi.IntOutput {
 	return o.ApplyT(func(v DomainAutoTuneOptionsMaintenanceScheduleDuration) int { return v.Value }).(pulumi.IntOutput)
 }
@@ -2884,7 +2884,7 @@ type DomainClusterConfigNodeOptionNodeConfig struct {
 	Count *int `pulumi:"count"`
 	// Whether a particular node type is enabled.
 	Enabled *bool `pulumi:"enabled"`
-	// The instance type of a particular node type in the cluster.
+	// Instance type of a particular node type in the cluster.
 	Type *string `pulumi:"type"`
 }
 
@@ -2904,7 +2904,7 @@ type DomainClusterConfigNodeOptionNodeConfigArgs struct {
 	Count pulumi.IntPtrInput `pulumi:"count"`
 	// Whether a particular node type is enabled.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
-	// The instance type of a particular node type in the cluster.
+	// Instance type of a particular node type in the cluster.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -2995,7 +2995,7 @@ func (o DomainClusterConfigNodeOptionNodeConfigOutput) Enabled() pulumi.BoolPtrO
 	return o.ApplyT(func(v DomainClusterConfigNodeOptionNodeConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
-// The instance type of a particular node type in the cluster.
+// Instance type of a particular node type in the cluster.
 func (o DomainClusterConfigNodeOptionNodeConfigOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainClusterConfigNodeOptionNodeConfig) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -3044,7 +3044,7 @@ func (o DomainClusterConfigNodeOptionNodeConfigPtrOutput) Enabled() pulumi.BoolP
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The instance type of a particular node type in the cluster.
+// Instance type of a particular node type in the cluster.
 func (o DomainClusterConfigNodeOptionNodeConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainClusterConfigNodeOptionNodeConfig) *string {
 		if v == nil {
@@ -3740,9 +3740,9 @@ type DomainEbsOptions struct {
 	EbsEnabled bool `pulumi:"ebsEnabled"`
 	// Baseline input/output (I/O) performance of EBS volumes attached to data nodes. Applicable only for the GP3 and Provisioned IOPS EBS volume types.
 	Iops *int `pulumi:"iops"`
-	// Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+	// Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
 	Throughput *int `pulumi:"throughput"`
-	// Size of EBS volumes attached to data nodes (in GiB).
+	// Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
 	VolumeSize *int `pulumi:"volumeSize"`
 	// Type of EBS volumes attached to data nodes.
 	VolumeType *string `pulumi:"volumeType"`
@@ -3764,9 +3764,9 @@ type DomainEbsOptionsArgs struct {
 	EbsEnabled pulumi.BoolInput `pulumi:"ebsEnabled"`
 	// Baseline input/output (I/O) performance of EBS volumes attached to data nodes. Applicable only for the GP3 and Provisioned IOPS EBS volume types.
 	Iops pulumi.IntPtrInput `pulumi:"iops"`
-	// Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+	// Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
 	Throughput pulumi.IntPtrInput `pulumi:"throughput"`
-	// Size of EBS volumes attached to data nodes (in GiB).
+	// Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
 	VolumeSize pulumi.IntPtrInput `pulumi:"volumeSize"`
 	// Type of EBS volumes attached to data nodes.
 	VolumeType pulumi.StringPtrInput `pulumi:"volumeType"`
@@ -3859,12 +3859,12 @@ func (o DomainEbsOptionsOutput) Iops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainEbsOptions) *int { return v.Iops }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+// Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
 func (o DomainEbsOptionsOutput) Throughput() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainEbsOptions) *int { return v.Throughput }).(pulumi.IntPtrOutput)
 }
 
-// Size of EBS volumes attached to data nodes (in GiB).
+// Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
 func (o DomainEbsOptionsOutput) VolumeSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainEbsOptions) *int { return v.VolumeSize }).(pulumi.IntPtrOutput)
 }
@@ -3918,7 +3918,7 @@ func (o DomainEbsOptionsPtrOutput) Iops() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+// Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
 func (o DomainEbsOptionsPtrOutput) Throughput() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainEbsOptions) *int {
 		if v == nil {
@@ -3928,7 +3928,7 @@ func (o DomainEbsOptionsPtrOutput) Throughput() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Size of EBS volumes attached to data nodes (in GiB).
+// Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
 func (o DomainEbsOptionsPtrOutput) VolumeSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainEbsOptions) *int {
 		if v == nil {
@@ -4544,7 +4544,8 @@ func (o DomainNodeToNodeEncryptionPtrOutput) Enabled() pulumi.BoolPtrOutput {
 
 type DomainOffPeakWindowOptions struct {
 	// Enabled disabled toggle for off-peak update window.
-	Enabled       *bool                                    `pulumi:"enabled"`
+	Enabled *bool `pulumi:"enabled"`
+	// Configuration block for the off-peak window. Detailed below.
 	OffPeakWindow *DomainOffPeakWindowOptionsOffPeakWindow `pulumi:"offPeakWindow"`
 }
 
@@ -4561,7 +4562,8 @@ type DomainOffPeakWindowOptionsInput interface {
 
 type DomainOffPeakWindowOptionsArgs struct {
 	// Enabled disabled toggle for off-peak update window.
-	Enabled       pulumi.BoolPtrInput                             `pulumi:"enabled"`
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Configuration block for the off-peak window. Detailed below.
 	OffPeakWindow DomainOffPeakWindowOptionsOffPeakWindowPtrInput `pulumi:"offPeakWindow"`
 }
 
@@ -4647,6 +4649,7 @@ func (o DomainOffPeakWindowOptionsOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DomainOffPeakWindowOptions) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
+// Configuration block for the off-peak window. Detailed below.
 func (o DomainOffPeakWindowOptionsOutput) OffPeakWindow() DomainOffPeakWindowOptionsOffPeakWindowPtrOutput {
 	return o.ApplyT(func(v DomainOffPeakWindowOptions) *DomainOffPeakWindowOptionsOffPeakWindow { return v.OffPeakWindow }).(DomainOffPeakWindowOptionsOffPeakWindowPtrOutput)
 }
@@ -4685,6 +4688,7 @@ func (o DomainOffPeakWindowOptionsPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Configuration block for the off-peak window. Detailed below.
 func (o DomainOffPeakWindowOptionsPtrOutput) OffPeakWindow() DomainOffPeakWindowOptionsOffPeakWindowPtrOutput {
 	return o.ApplyT(func(v *DomainOffPeakWindowOptions) *DomainOffPeakWindowOptionsOffPeakWindow {
 		if v == nil {
@@ -4695,7 +4699,7 @@ func (o DomainOffPeakWindowOptionsPtrOutput) OffPeakWindow() DomainOffPeakWindow
 }
 
 type DomainOffPeakWindowOptionsOffPeakWindow struct {
-	// 10h window for updates
+	// Configuration block for the 10-hour window for updates. Detailed below.
 	WindowStartTime *DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime `pulumi:"windowStartTime"`
 }
 
@@ -4711,7 +4715,7 @@ type DomainOffPeakWindowOptionsOffPeakWindowInput interface {
 }
 
 type DomainOffPeakWindowOptionsOffPeakWindowArgs struct {
-	// 10h window for updates
+	// Configuration block for the 10-hour window for updates. Detailed below.
 	WindowStartTime DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrInput `pulumi:"windowStartTime"`
 }
 
@@ -4792,7 +4796,7 @@ func (o DomainOffPeakWindowOptionsOffPeakWindowOutput) ToDomainOffPeakWindowOpti
 	}).(DomainOffPeakWindowOptionsOffPeakWindowPtrOutput)
 }
 
-// 10h window for updates
+// Configuration block for the 10-hour window for updates. Detailed below.
 func (o DomainOffPeakWindowOptionsOffPeakWindowOutput) WindowStartTime() DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrOutput {
 	return o.ApplyT(func(v DomainOffPeakWindowOptionsOffPeakWindow) *DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime {
 		return v.WindowStartTime
@@ -4823,7 +4827,7 @@ func (o DomainOffPeakWindowOptionsOffPeakWindowPtrOutput) Elem() DomainOffPeakWi
 	}).(DomainOffPeakWindowOptionsOffPeakWindowOutput)
 }
 
-// 10h window for updates
+// Configuration block for the 10-hour window for updates. Detailed below.
 func (o DomainOffPeakWindowOptionsOffPeakWindowPtrOutput) WindowStartTime() DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrOutput {
 	return o.ApplyT(func(v *DomainOffPeakWindowOptionsOffPeakWindow) *DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime {
 		if v == nil {
@@ -4834,9 +4838,9 @@ func (o DomainOffPeakWindowOptionsOffPeakWindowPtrOutput) WindowStartTime() Doma
 }
 
 type DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime struct {
-	// Starting hour of the 10-hour window for updates
+	// Starting hour of the 10-hour window for updates.
 	Hours *int `pulumi:"hours"`
-	// Starting minute of the 10-hour window for updates
+	// Starting minute of the 10-hour window for updates.
 	Minutes *int `pulumi:"minutes"`
 }
 
@@ -4852,9 +4856,9 @@ type DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeInput interface {
 }
 
 type DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs struct {
-	// Starting hour of the 10-hour window for updates
+	// Starting hour of the 10-hour window for updates.
 	Hours pulumi.IntPtrInput `pulumi:"hours"`
-	// Starting minute of the 10-hour window for updates
+	// Starting minute of the 10-hour window for updates.
 	Minutes pulumi.IntPtrInput `pulumi:"minutes"`
 }
 
@@ -4935,12 +4939,12 @@ func (o DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeOutput) ToDomainOf
 	}).(DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrOutput)
 }
 
-// Starting hour of the 10-hour window for updates
+// Starting hour of the 10-hour window for updates.
 func (o DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeOutput) Hours() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime) *int { return v.Hours }).(pulumi.IntPtrOutput)
 }
 
-// Starting minute of the 10-hour window for updates
+// Starting minute of the 10-hour window for updates.
 func (o DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeOutput) Minutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime) *int { return v.Minutes }).(pulumi.IntPtrOutput)
 }
@@ -4969,7 +4973,7 @@ func (o DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrOutput) Elem() 
 	}).(DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeOutput)
 }
 
-// Starting hour of the 10-hour window for updates
+// Starting hour of the 10-hour window for updates.
 func (o DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrOutput) Hours() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime) *int {
 		if v == nil {
@@ -4979,7 +4983,7 @@ func (o DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrOutput) Hours()
 	}).(pulumi.IntPtrOutput)
 }
 
-// Starting minute of the 10-hour window for updates
+// Starting minute of the 10-hour window for updates.
 func (o DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimePtrOutput) Minutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime) *int {
 		if v == nil {
@@ -4994,9 +4998,9 @@ type DomainSamlOptionsSamlOptions struct {
 	Enabled *bool `pulumi:"enabled"`
 	// Information from your identity provider.
 	Idp *DomainSamlOptionsSamlOptionsIdp `pulumi:"idp"`
-	// This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+	// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 	MasterBackendRole *string `pulumi:"masterBackendRole"`
-	// This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+	// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 	MasterUserName *string `pulumi:"masterUserName"`
 	// Element of the SAML assertion to use for backend roles. Default is roles.
 	RolesKey *string `pulumi:"rolesKey"`
@@ -5022,9 +5026,9 @@ type DomainSamlOptionsSamlOptionsArgs struct {
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Information from your identity provider.
 	Idp DomainSamlOptionsSamlOptionsIdpPtrInput `pulumi:"idp"`
-	// This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+	// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 	MasterBackendRole pulumi.StringPtrInput `pulumi:"masterBackendRole"`
-	// This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+	// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 	MasterUserName pulumi.StringPtrInput `pulumi:"masterUserName"`
 	// Element of the SAML assertion to use for backend roles. Default is roles.
 	RolesKey pulumi.StringPtrInput `pulumi:"rolesKey"`
@@ -5121,12 +5125,12 @@ func (o DomainSamlOptionsSamlOptionsOutput) Idp() DomainSamlOptionsSamlOptionsId
 	return o.ApplyT(func(v DomainSamlOptionsSamlOptions) *DomainSamlOptionsSamlOptionsIdp { return v.Idp }).(DomainSamlOptionsSamlOptionsIdpPtrOutput)
 }
 
-// This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 func (o DomainSamlOptionsSamlOptionsOutput) MasterBackendRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainSamlOptionsSamlOptions) *string { return v.MasterBackendRole }).(pulumi.StringPtrOutput)
 }
 
-// This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 func (o DomainSamlOptionsSamlOptionsOutput) MasterUserName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainSamlOptionsSamlOptions) *string { return v.MasterUserName }).(pulumi.StringPtrOutput)
 }
@@ -5190,7 +5194,7 @@ func (o DomainSamlOptionsSamlOptionsPtrOutput) Idp() DomainSamlOptionsSamlOption
 	}).(DomainSamlOptionsSamlOptionsIdpPtrOutput)
 }
 
-// This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 func (o DomainSamlOptionsSamlOptionsPtrOutput) MasterBackendRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainSamlOptionsSamlOptions) *string {
 		if v == nil {
@@ -5200,7 +5204,7 @@ func (o DomainSamlOptionsSamlOptionsPtrOutput) MasterBackendRole() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
 func (o DomainSamlOptionsSamlOptionsPtrOutput) MasterUserName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DomainSamlOptionsSamlOptions) *string {
 		if v == nil {
@@ -5867,7 +5871,7 @@ func (o DomainVpcOptionsPtrOutput) VpcId() pulumi.StringPtrOutput {
 type OutboundConnectionConnectionProperties struct {
 	// Configuration block for cross cluster search.
 	CrossClusterSearch *OutboundConnectionConnectionPropertiesCrossClusterSearch `pulumi:"crossClusterSearch"`
-	// The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+	// Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
 	Endpoint *string `pulumi:"endpoint"`
 }
 
@@ -5885,7 +5889,7 @@ type OutboundConnectionConnectionPropertiesInput interface {
 type OutboundConnectionConnectionPropertiesArgs struct {
 	// Configuration block for cross cluster search.
 	CrossClusterSearch OutboundConnectionConnectionPropertiesCrossClusterSearchPtrInput `pulumi:"crossClusterSearch"`
-	// The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+	// Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
 }
 
@@ -5973,7 +5977,7 @@ func (o OutboundConnectionConnectionPropertiesOutput) CrossClusterSearch() Outbo
 	}).(OutboundConnectionConnectionPropertiesCrossClusterSearchPtrOutput)
 }
 
-// The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+// Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
 func (o OutboundConnectionConnectionPropertiesOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OutboundConnectionConnectionProperties) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
@@ -6012,7 +6016,7 @@ func (o OutboundConnectionConnectionPropertiesPtrOutput) CrossClusterSearch() Ou
 	}).(OutboundConnectionConnectionPropertiesCrossClusterSearchPtrOutput)
 }
 
-// The endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
+// Endpoint of the remote domain, is only set when `connectionMode` is `VPC_ENDPOINT` and `acceptConnection` is `TRUE`.
 func (o OutboundConnectionConnectionPropertiesPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutboundConnectionConnectionProperties) *string {
 		if v == nil {
@@ -6160,11 +6164,11 @@ func (o OutboundConnectionConnectionPropertiesCrossClusterSearchPtrOutput) SkipU
 }
 
 type OutboundConnectionLocalDomainInfo struct {
-	// The name of the local domain.
+	// Name of the local domain.
 	DomainName string `pulumi:"domainName"`
-	// The Account ID of the owner of the local domain.
+	// Account ID of the owner of the local domain.
 	OwnerId string `pulumi:"ownerId"`
-	// The region of the local domain.
+	// Region of the local domain.
 	Region string `pulumi:"region"`
 }
 
@@ -6180,11 +6184,11 @@ type OutboundConnectionLocalDomainInfoInput interface {
 }
 
 type OutboundConnectionLocalDomainInfoArgs struct {
-	// The name of the local domain.
+	// Name of the local domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The Account ID of the owner of the local domain.
+	// Account ID of the owner of the local domain.
 	OwnerId pulumi.StringInput `pulumi:"ownerId"`
-	// The region of the local domain.
+	// Region of the local domain.
 	Region pulumi.StringInput `pulumi:"region"`
 }
 
@@ -6265,17 +6269,17 @@ func (o OutboundConnectionLocalDomainInfoOutput) ToOutboundConnectionLocalDomain
 	}).(OutboundConnectionLocalDomainInfoPtrOutput)
 }
 
-// The name of the local domain.
+// Name of the local domain.
 func (o OutboundConnectionLocalDomainInfoOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v OutboundConnectionLocalDomainInfo) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The Account ID of the owner of the local domain.
+// Account ID of the owner of the local domain.
 func (o OutboundConnectionLocalDomainInfoOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v OutboundConnectionLocalDomainInfo) string { return v.OwnerId }).(pulumi.StringOutput)
 }
 
-// The region of the local domain.
+// Region of the local domain.
 func (o OutboundConnectionLocalDomainInfoOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v OutboundConnectionLocalDomainInfo) string { return v.Region }).(pulumi.StringOutput)
 }
@@ -6304,7 +6308,7 @@ func (o OutboundConnectionLocalDomainInfoPtrOutput) Elem() OutboundConnectionLoc
 	}).(OutboundConnectionLocalDomainInfoOutput)
 }
 
-// The name of the local domain.
+// Name of the local domain.
 func (o OutboundConnectionLocalDomainInfoPtrOutput) DomainName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutboundConnectionLocalDomainInfo) *string {
 		if v == nil {
@@ -6314,7 +6318,7 @@ func (o OutboundConnectionLocalDomainInfoPtrOutput) DomainName() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Account ID of the owner of the local domain.
+// Account ID of the owner of the local domain.
 func (o OutboundConnectionLocalDomainInfoPtrOutput) OwnerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutboundConnectionLocalDomainInfo) *string {
 		if v == nil {
@@ -6324,7 +6328,7 @@ func (o OutboundConnectionLocalDomainInfoPtrOutput) OwnerId() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The region of the local domain.
+// Region of the local domain.
 func (o OutboundConnectionLocalDomainInfoPtrOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutboundConnectionLocalDomainInfo) *string {
 		if v == nil {
@@ -6335,11 +6339,11 @@ func (o OutboundConnectionLocalDomainInfoPtrOutput) Region() pulumi.StringPtrOut
 }
 
 type OutboundConnectionRemoteDomainInfo struct {
-	// The name of the remote domain.
+	// Name of the remote domain.
 	DomainName string `pulumi:"domainName"`
-	// The Account ID of the owner of the remote domain.
+	// Account ID of the owner of the remote domain.
 	OwnerId string `pulumi:"ownerId"`
-	// The region of the remote domain.
+	// Region of the remote domain.
 	Region string `pulumi:"region"`
 }
 
@@ -6355,11 +6359,11 @@ type OutboundConnectionRemoteDomainInfoInput interface {
 }
 
 type OutboundConnectionRemoteDomainInfoArgs struct {
-	// The name of the remote domain.
+	// Name of the remote domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The Account ID of the owner of the remote domain.
+	// Account ID of the owner of the remote domain.
 	OwnerId pulumi.StringInput `pulumi:"ownerId"`
-	// The region of the remote domain.
+	// Region of the remote domain.
 	Region pulumi.StringInput `pulumi:"region"`
 }
 
@@ -6440,17 +6444,17 @@ func (o OutboundConnectionRemoteDomainInfoOutput) ToOutboundConnectionRemoteDoma
 	}).(OutboundConnectionRemoteDomainInfoPtrOutput)
 }
 
-// The name of the remote domain.
+// Name of the remote domain.
 func (o OutboundConnectionRemoteDomainInfoOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v OutboundConnectionRemoteDomainInfo) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The Account ID of the owner of the remote domain.
+// Account ID of the owner of the remote domain.
 func (o OutboundConnectionRemoteDomainInfoOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v OutboundConnectionRemoteDomainInfo) string { return v.OwnerId }).(pulumi.StringOutput)
 }
 
-// The region of the remote domain.
+// Region of the remote domain.
 func (o OutboundConnectionRemoteDomainInfoOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v OutboundConnectionRemoteDomainInfo) string { return v.Region }).(pulumi.StringOutput)
 }
@@ -6479,7 +6483,7 @@ func (o OutboundConnectionRemoteDomainInfoPtrOutput) Elem() OutboundConnectionRe
 	}).(OutboundConnectionRemoteDomainInfoOutput)
 }
 
-// The name of the remote domain.
+// Name of the remote domain.
 func (o OutboundConnectionRemoteDomainInfoPtrOutput) DomainName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutboundConnectionRemoteDomainInfo) *string {
 		if v == nil {
@@ -6489,7 +6493,7 @@ func (o OutboundConnectionRemoteDomainInfoPtrOutput) DomainName() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Account ID of the owner of the remote domain.
+// Account ID of the owner of the remote domain.
 func (o OutboundConnectionRemoteDomainInfoPtrOutput) OwnerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutboundConnectionRemoteDomainInfo) *string {
 		if v == nil {
@@ -6499,7 +6503,7 @@ func (o OutboundConnectionRemoteDomainInfoPtrOutput) OwnerId() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// The region of the remote domain.
+// Region of the remote domain.
 func (o OutboundConnectionRemoteDomainInfoPtrOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutboundConnectionRemoteDomainInfo) *string {
 		if v == nil {
@@ -6510,7 +6514,7 @@ func (o OutboundConnectionRemoteDomainInfoPtrOutput) Region() pulumi.StringPtrOu
 }
 
 type PackagePackageSource struct {
-	// The name of the Amazon S3 bucket containing the package.
+	// Name of the Amazon S3 bucket containing the package.
 	S3BucketName string `pulumi:"s3BucketName"`
 	// Key (file name) of the package.
 	S3Key string `pulumi:"s3Key"`
@@ -6528,7 +6532,7 @@ type PackagePackageSourceInput interface {
 }
 
 type PackagePackageSourceArgs struct {
-	// The name of the Amazon S3 bucket containing the package.
+	// Name of the Amazon S3 bucket containing the package.
 	S3BucketName pulumi.StringInput `pulumi:"s3BucketName"`
 	// Key (file name) of the package.
 	S3Key pulumi.StringInput `pulumi:"s3Key"`
@@ -6611,7 +6615,7 @@ func (o PackagePackageSourceOutput) ToPackagePackageSourcePtrOutputWithContext(c
 	}).(PackagePackageSourcePtrOutput)
 }
 
-// The name of the Amazon S3 bucket containing the package.
+// Name of the Amazon S3 bucket containing the package.
 func (o PackagePackageSourceOutput) S3BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v PackagePackageSource) string { return v.S3BucketName }).(pulumi.StringOutput)
 }
@@ -6645,7 +6649,7 @@ func (o PackagePackageSourcePtrOutput) Elem() PackagePackageSourceOutput {
 	}).(PackagePackageSourceOutput)
 }
 
-// The name of the Amazon S3 bucket containing the package.
+// Name of the Amazon S3 bucket containing the package.
 func (o PackagePackageSourcePtrOutput) S3BucketName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PackagePackageSource) *string {
 		if v == nil {
@@ -7849,12 +7853,14 @@ func (o ServerlessVpcEndpointTimeoutsPtrOutput) Update() pulumi.StringPtrOutput 
 }
 
 type VpcEndpointVpcOptions struct {
+	// Availability Zones associated with the VPC endpoint.
 	AvailabilityZones []string `pulumi:"availabilityZones"`
-	// The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+	// List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+	// List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
 	SubnetIds []string `pulumi:"subnetIds"`
-	VpcId     *string  `pulumi:"vpcId"`
+	// ID of the VPC associated with the endpoint.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 // VpcEndpointVpcOptionsInput is an input type that accepts VpcEndpointVpcOptionsArgs and VpcEndpointVpcOptionsOutput values.
@@ -7869,12 +7875,14 @@ type VpcEndpointVpcOptionsInput interface {
 }
 
 type VpcEndpointVpcOptionsArgs struct {
+	// Availability Zones associated with the VPC endpoint.
 	AvailabilityZones pulumi.StringArrayInput `pulumi:"availabilityZones"`
-	// The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+	// List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
 	SecurityGroupIds pulumi.StringArrayInput `pulumi:"securityGroupIds"`
-	// A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+	// List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
 	SubnetIds pulumi.StringArrayInput `pulumi:"subnetIds"`
-	VpcId     pulumi.StringPtrInput   `pulumi:"vpcId"`
+	// ID of the VPC associated with the endpoint.
+	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
 }
 
 func (VpcEndpointVpcOptionsArgs) ElementType() reflect.Type {
@@ -7954,20 +7962,22 @@ func (o VpcEndpointVpcOptionsOutput) ToVpcEndpointVpcOptionsPtrOutputWithContext
 	}).(VpcEndpointVpcOptionsPtrOutput)
 }
 
+// Availability Zones associated with the VPC endpoint.
 func (o VpcEndpointVpcOptionsOutput) AvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v VpcEndpointVpcOptions) []string { return v.AvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
-// The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+// List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
 func (o VpcEndpointVpcOptionsOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v VpcEndpointVpcOptions) []string { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+// List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
 func (o VpcEndpointVpcOptionsOutput) SubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v VpcEndpointVpcOptions) []string { return v.SubnetIds }).(pulumi.StringArrayOutput)
 }
 
+// ID of the VPC associated with the endpoint.
 func (o VpcEndpointVpcOptionsOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VpcEndpointVpcOptions) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
@@ -7996,6 +8006,7 @@ func (o VpcEndpointVpcOptionsPtrOutput) Elem() VpcEndpointVpcOptionsOutput {
 	}).(VpcEndpointVpcOptionsOutput)
 }
 
+// Availability Zones associated with the VPC endpoint.
 func (o VpcEndpointVpcOptionsPtrOutput) AvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *VpcEndpointVpcOptions) []string {
 		if v == nil {
@@ -8005,7 +8016,7 @@ func (o VpcEndpointVpcOptionsPtrOutput) AvailabilityZones() pulumi.StringArrayOu
 	}).(pulumi.StringArrayOutput)
 }
 
-// The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+// List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
 func (o VpcEndpointVpcOptionsPtrOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *VpcEndpointVpcOptions) []string {
 		if v == nil {
@@ -8015,7 +8026,7 @@ func (o VpcEndpointVpcOptionsPtrOutput) SecurityGroupIds() pulumi.StringArrayOut
 	}).(pulumi.StringArrayOutput)
 }
 
-// A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+// List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
 func (o VpcEndpointVpcOptionsPtrOutput) SubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *VpcEndpointVpcOptions) []string {
 		if v == nil {
@@ -8025,6 +8036,7 @@ func (o VpcEndpointVpcOptionsPtrOutput) SubnetIds() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
+// ID of the VPC associated with the endpoint.
 func (o VpcEndpointVpcOptionsPtrOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VpcEndpointVpcOptions) *string {
 		if v == nil {
@@ -8296,7 +8308,7 @@ func (o GetDomainAdvancedSecurityOptionJwtOptionArrayOutput) Index(i pulumi.IntI
 type GetDomainAutoTuneOption struct {
 	// Auto-Tune desired state for the domain.
 	DesiredState string `pulumi:"desiredState"`
-	// A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+	// List of the nested configurations for the Auto-Tune maintenance windows of the domain.
 	MaintenanceSchedules []GetDomainAutoTuneOptionMaintenanceSchedule `pulumi:"maintenanceSchedules"`
 	// Whether the domain is set to roll back to default Auto-Tune settings when disabling Auto-Tune.
 	RollbackOnDisable string `pulumi:"rollbackOnDisable"`
@@ -8318,7 +8330,7 @@ type GetDomainAutoTuneOptionInput interface {
 type GetDomainAutoTuneOptionArgs struct {
 	// Auto-Tune desired state for the domain.
 	DesiredState pulumi.StringInput `pulumi:"desiredState"`
-	// A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+	// List of the nested configurations for the Auto-Tune maintenance windows of the domain.
 	MaintenanceSchedules GetDomainAutoTuneOptionMaintenanceScheduleArrayInput `pulumi:"maintenanceSchedules"`
 	// Whether the domain is set to roll back to default Auto-Tune settings when disabling Auto-Tune.
 	RollbackOnDisable pulumi.StringInput `pulumi:"rollbackOnDisable"`
@@ -8382,7 +8394,7 @@ func (o GetDomainAutoTuneOptionOutput) DesiredState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainAutoTuneOption) string { return v.DesiredState }).(pulumi.StringOutput)
 }
 
-// A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+// List of the nested configurations for the Auto-Tune maintenance windows of the domain.
 func (o GetDomainAutoTuneOptionOutput) MaintenanceSchedules() GetDomainAutoTuneOptionMaintenanceScheduleArrayOutput {
 	return o.ApplyT(func(v GetDomainAutoTuneOption) []GetDomainAutoTuneOptionMaintenanceSchedule {
 		return v.MaintenanceSchedules
@@ -8647,7 +8659,7 @@ type GetDomainClusterConfig struct {
 	ColdStorageOptions []GetDomainClusterConfigColdStorageOption `pulumi:"coldStorageOptions"`
 	// Number of dedicated master nodes in the cluster.
 	DedicatedMasterCount int `pulumi:"dedicatedMasterCount"`
-	// Indicates whether dedicated master nodes are enabled for the cluster.
+	// Whether dedicated master nodes are enabled for the cluster.
 	DedicatedMasterEnabled bool `pulumi:"dedicatedMasterEnabled"`
 	// Instance type of the dedicated master nodes in the cluster.
 	DedicatedMasterType string `pulumi:"dedicatedMasterType"`
@@ -8667,7 +8679,7 @@ type GetDomainClusterConfig struct {
 	WarmType string `pulumi:"warmType"`
 	// Configuration block containing zone awareness settings.
 	ZoneAwarenessConfigs []GetDomainClusterConfigZoneAwarenessConfig `pulumi:"zoneAwarenessConfigs"`
-	// Indicates whether zone awareness is enabled.
+	// Whether zone awareness is enabled.
 	ZoneAwarenessEnabled bool `pulumi:"zoneAwarenessEnabled"`
 }
 
@@ -8687,7 +8699,7 @@ type GetDomainClusterConfigArgs struct {
 	ColdStorageOptions GetDomainClusterConfigColdStorageOptionArrayInput `pulumi:"coldStorageOptions"`
 	// Number of dedicated master nodes in the cluster.
 	DedicatedMasterCount pulumi.IntInput `pulumi:"dedicatedMasterCount"`
-	// Indicates whether dedicated master nodes are enabled for the cluster.
+	// Whether dedicated master nodes are enabled for the cluster.
 	DedicatedMasterEnabled pulumi.BoolInput `pulumi:"dedicatedMasterEnabled"`
 	// Instance type of the dedicated master nodes in the cluster.
 	DedicatedMasterType pulumi.StringInput `pulumi:"dedicatedMasterType"`
@@ -8707,7 +8719,7 @@ type GetDomainClusterConfigArgs struct {
 	WarmType pulumi.StringInput `pulumi:"warmType"`
 	// Configuration block containing zone awareness settings.
 	ZoneAwarenessConfigs GetDomainClusterConfigZoneAwarenessConfigArrayInput `pulumi:"zoneAwarenessConfigs"`
-	// Indicates whether zone awareness is enabled.
+	// Whether zone awareness is enabled.
 	ZoneAwarenessEnabled pulumi.BoolInput `pulumi:"zoneAwarenessEnabled"`
 }
 
@@ -8772,7 +8784,7 @@ func (o GetDomainClusterConfigOutput) DedicatedMasterCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainClusterConfig) int { return v.DedicatedMasterCount }).(pulumi.IntOutput)
 }
 
-// Indicates whether dedicated master nodes are enabled for the cluster.
+// Whether dedicated master nodes are enabled for the cluster.
 func (o GetDomainClusterConfigOutput) DedicatedMasterEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainClusterConfig) bool { return v.DedicatedMasterEnabled }).(pulumi.BoolOutput)
 }
@@ -8824,7 +8836,7 @@ func (o GetDomainClusterConfigOutput) ZoneAwarenessConfigs() GetDomainClusterCon
 	}).(GetDomainClusterConfigZoneAwarenessConfigArrayOutput)
 }
 
-// Indicates whether zone awareness is enabled.
+// Whether zone awareness is enabled.
 func (o GetDomainClusterConfigOutput) ZoneAwarenessEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainClusterConfig) bool { return v.ZoneAwarenessEnabled }).(pulumi.BoolOutput)
 }
@@ -9059,7 +9071,7 @@ type GetDomainClusterConfigNodeOptionNodeConfig struct {
 	Count int `pulumi:"count"`
 	// Enabled disabled toggle for off-peak update window
 	Enabled bool `pulumi:"enabled"`
-	// The instance type of a particular node type in the cluster.
+	// Instance type of a particular node type in the cluster.
 	Type string `pulumi:"type"`
 }
 
@@ -9079,7 +9091,7 @@ type GetDomainClusterConfigNodeOptionNodeConfigArgs struct {
 	Count pulumi.IntInput `pulumi:"count"`
 	// Enabled disabled toggle for off-peak update window
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The instance type of a particular node type in the cluster.
+	// Instance type of a particular node type in the cluster.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -9144,7 +9156,7 @@ func (o GetDomainClusterConfigNodeOptionNodeConfigOutput) Enabled() pulumi.BoolO
 	return o.ApplyT(func(v GetDomainClusterConfigNodeOptionNodeConfig) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The instance type of a particular node type in the cluster.
+// Instance type of a particular node type in the cluster.
 func (o GetDomainClusterConfigNodeOptionNodeConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainClusterConfigNodeOptionNodeConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -9492,7 +9504,7 @@ type GetDomainEbsOption struct {
 	EbsEnabled bool `pulumi:"ebsEnabled"`
 	// Baseline input/output (I/O) performance of EBS volumes attached to data nodes.
 	Iops int `pulumi:"iops"`
-	// The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+	// Throughput (in MiB/s) of the EBS volumes attached to data nodes.
 	Throughput int `pulumi:"throughput"`
 	// Size of EBS volumes attached to data nodes (in GB).
 	VolumeSize int `pulumi:"volumeSize"`
@@ -9516,7 +9528,7 @@ type GetDomainEbsOptionArgs struct {
 	EbsEnabled pulumi.BoolInput `pulumi:"ebsEnabled"`
 	// Baseline input/output (I/O) performance of EBS volumes attached to data nodes.
 	Iops pulumi.IntInput `pulumi:"iops"`
-	// The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+	// Throughput (in MiB/s) of the EBS volumes attached to data nodes.
 	Throughput pulumi.IntInput `pulumi:"throughput"`
 	// Size of EBS volumes attached to data nodes (in GB).
 	VolumeSize pulumi.IntInput `pulumi:"volumeSize"`
@@ -9585,7 +9597,7 @@ func (o GetDomainEbsOptionOutput) Iops() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainEbsOption) int { return v.Iops }).(pulumi.IntOutput)
 }
 
-// The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+// Throughput (in MiB/s) of the EBS volumes attached to data nodes.
 func (o GetDomainEbsOptionOutput) Throughput() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainEbsOption) int { return v.Throughput }).(pulumi.IntOutput)
 }
@@ -10782,7 +10794,7 @@ type GetServerlessCollectionGroupsCollectionGroupSummary struct {
 	Name string `pulumi:"name"`
 	// Number of collections currently associated with the collection group.
 	NumberOfCollections int `pulumi:"numberOfCollections"`
-	// Indicates whether standby replicas are used for collections in the group.
+	// Whether standby replicas are used for collections in the group.
 	StandbyReplicas string `pulumi:"standbyReplicas"`
 }
 
@@ -10810,7 +10822,7 @@ type GetServerlessCollectionGroupsCollectionGroupSummaryArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// Number of collections currently associated with the collection group.
 	NumberOfCollections pulumi.IntInput `pulumi:"numberOfCollections"`
-	// Indicates whether standby replicas are used for collections in the group.
+	// Whether standby replicas are used for collections in the group.
 	StandbyReplicas pulumi.StringInput `pulumi:"standbyReplicas"`
 }
 
@@ -10897,7 +10909,7 @@ func (o GetServerlessCollectionGroupsCollectionGroupSummaryOutput) NumberOfColle
 	return o.ApplyT(func(v GetServerlessCollectionGroupsCollectionGroupSummary) int { return v.NumberOfCollections }).(pulumi.IntOutput)
 }
 
-// Indicates whether standby replicas are used for collections in the group.
+// Whether standby replicas are used for collections in the group.
 func (o GetServerlessCollectionGroupsCollectionGroupSummaryOutput) StandbyReplicas() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessCollectionGroupsCollectionGroupSummary) string { return v.StandbyReplicas }).(pulumi.StringOutput)
 }

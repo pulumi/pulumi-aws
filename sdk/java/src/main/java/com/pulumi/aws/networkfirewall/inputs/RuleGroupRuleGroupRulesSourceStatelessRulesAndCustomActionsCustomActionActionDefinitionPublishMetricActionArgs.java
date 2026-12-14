@@ -16,14 +16,14 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCu
     public static final RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs Empty = new RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionArgs();
 
     /**
-     * Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+     * Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
      * 
      */
     @Import(name="dimensions", required=true)
     private Output<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs>> dimensions;
 
     /**
-     * @return Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+     * @return Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
      * 
      */
     public Output<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomActionActionDefinitionPublishMetricActionDimensionArgs>> dimensions() {
@@ -55,7 +55,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCu
         }
 
         /**
-         * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+         * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCu
         }
 
         /**
-         * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+         * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
          * 
          * @return builder
          * 
@@ -76,7 +76,7 @@ public final class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCu
         }
 
         /**
-         * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for details.
+         * @param dimensions Set of configuration blocks containing the dimension settings to use for Amazon CloudWatch custom metrics. See `dimension` below for details.
          * 
          * @return builder
          * 

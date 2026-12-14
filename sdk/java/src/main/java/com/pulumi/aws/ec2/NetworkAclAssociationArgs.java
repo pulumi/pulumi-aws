@@ -17,14 +17,14 @@ public final class NetworkAclAssociationArgs extends com.pulumi.resources.Resour
     public static final NetworkAclAssociationArgs Empty = new NetworkAclAssociationArgs();
 
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      * 
      */
     @Import(name="networkAclId", required=true)
     private Output<String> networkAclId;
 
     /**
-     * @return The ID of the network ACL.
+     * @return ID of the network ACL.
      * 
      */
     public Output<String> networkAclId() {
@@ -47,14 +47,14 @@ public final class NetworkAclAssociationArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The ID of the associated Subnet.
+     * ID of the associated Subnet.
      * 
      */
     @Import(name="subnetId", required=true)
     private Output<String> subnetId;
 
     /**
-     * @return The ID of the associated Subnet.
+     * @return ID of the associated Subnet.
      * 
      */
     public Output<String> subnetId() {
@@ -88,7 +88,7 @@ public final class NetworkAclAssociationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param networkAclId The ID of the network ACL.
+         * @param networkAclId ID of the network ACL.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class NetworkAclAssociationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param networkAclId The ID of the network ACL.
+         * @param networkAclId ID of the network ACL.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class NetworkAclAssociationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param subnetId The ID of the associated Subnet.
+         * @param subnetId ID of the associated Subnet.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class NetworkAclAssociationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param subnetId The ID of the associated Subnet.
+         * @param subnetId ID of the associated Subnet.
          * 
          * @return builder
          * 

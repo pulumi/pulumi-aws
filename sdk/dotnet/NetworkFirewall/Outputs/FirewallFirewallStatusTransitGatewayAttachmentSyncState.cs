@@ -14,7 +14,7 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class FirewallFirewallStatusTransitGatewayAttachmentSyncState
     {
         /// <summary>
-        /// The unique identifier of the transit gateway attachment.
+        /// Unique identifier of the transit gateway attachment.
         /// </summary>
         public readonly string? AttachmentId;
 

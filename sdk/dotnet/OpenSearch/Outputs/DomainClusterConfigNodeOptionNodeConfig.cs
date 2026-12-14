@@ -22,7 +22,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
-        /// The instance type of a particular node type in the cluster.
+        /// Instance type of a particular node type in the cluster.
         /// </summary>
         public readonly string? Type;
 

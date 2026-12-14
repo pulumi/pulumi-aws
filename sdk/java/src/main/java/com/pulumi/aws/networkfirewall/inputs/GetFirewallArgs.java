@@ -17,14 +17,14 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetFirewallArgs Empty = new GetFirewallArgs();
 
     /**
-     * ARN of the firewall.
+     * ARN of the firewall. One or more of `arn` and `name` is required.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return ARN of the firewall.
+     * @return ARN of the firewall. One or more of `arn` and `name` is required.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -47,18 +47,14 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Descriptive name of the firewall.
-     * 
-     * One or more of `arn` and `name` is required.
+     * Descriptive name of the firewall. One or more of `arn` and `name` is required.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Descriptive name of the firewall.
-     * 
-     * One or more of `arn` and `name` is required.
+     * @return Descriptive name of the firewall. One or more of `arn` and `name` is required.
      * 
      */
     public Optional<Output<String>> name() {
@@ -124,7 +120,7 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param arn ARN of the firewall.
+         * @param arn ARN of the firewall. One or more of `arn` and `name` is required.
          * 
          * @return builder
          * 
@@ -135,7 +131,7 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param arn ARN of the firewall.
+         * @param arn ARN of the firewall. One or more of `arn` and `name` is required.
          * 
          * @return builder
          * 
@@ -166,9 +162,7 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param name Descriptive name of the firewall.
-         * 
-         * One or more of `arn` and `name` is required.
+         * @param name Descriptive name of the firewall. One or more of `arn` and `name` is required.
          * 
          * @return builder
          * 
@@ -179,9 +173,7 @@ public final class GetFirewallArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param name Descriptive name of the firewall.
-         * 
-         * One or more of `arn` and `name` is required.
+         * @param name Descriptive name of the firewall. One or more of `arn` and `name` is required.
          * 
          * @return builder
          * 

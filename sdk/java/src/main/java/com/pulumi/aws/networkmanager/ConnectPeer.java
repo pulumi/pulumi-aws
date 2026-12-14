@@ -259,14 +259,14 @@ public class ConnectPeer extends com.pulumi.resources.CustomResource {
         return this.bgpOptions;
     }
     /**
-     * Configuration of the Connect peer.
+     * Configuration of the Connect peer. See `configuration` Block for details.
      * 
      */
     @Export(name="configurations", refs={List.class,ConnectPeerConfiguration.class}, tree="[0,1]")
     private Output<List<ConnectPeerConfiguration>> configurations;
 
     /**
-     * @return Configuration of the Connect peer.
+     * @return Configuration of the Connect peer. See `configuration` Block for details.
      * 
      */
     public Output<List<ConnectPeerConfiguration>> configurations() {

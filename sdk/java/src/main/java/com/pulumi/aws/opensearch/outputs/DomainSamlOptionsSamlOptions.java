@@ -25,12 +25,12 @@ public final class DomainSamlOptionsSamlOptions {
      */
     private @Nullable DomainSamlOptionsSamlOptionsIdp idp;
     /**
-     * @return This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * @return Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     private @Nullable String masterBackendRole;
     /**
-     * @return This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * @return Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     private @Nullable String masterUserName;
@@ -66,14 +66,14 @@ public final class DomainSamlOptionsSamlOptions {
         return Optional.ofNullable(this.idp);
     }
     /**
-     * @return This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * @return Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     public Optional<String> masterBackendRole() {
         return Optional.ofNullable(this.masterBackendRole);
     }
     /**
-     * @return This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+     * @return Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
      * 
      */
     public Optional<String> masterUserName() {

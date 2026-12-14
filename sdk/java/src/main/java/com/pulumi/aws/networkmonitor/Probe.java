@@ -77,97 +77,113 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="aws:networkmonitor/probe:Probe")
 public class Probe extends com.pulumi.resources.CustomResource {
+    /**
+     * Address family of the probe. Valid values are `IPV4` and `IPV6`.
+     * 
+     */
     @Export(name="addressFamily", refs={String.class}, tree="[0]")
     private Output<String> addressFamily;
 
+    /**
+     * @return Address family of the probe. Valid values are `IPV4` and `IPV6`.
+     * 
+     */
     public Output<String> addressFamily() {
         return this.addressFamily;
     }
     /**
-     * The ARN of the attachment.
+     * ARN of the attachment.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the attachment.
+     * @return ARN of the attachment.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The destination IP address. This must be either IPV4 or IPV6.
+     * Destination IP address. This must be either IPV4 or IPV6.
      * 
      */
     @Export(name="destination", refs={String.class}, tree="[0]")
     private Output<String> destination;
 
     /**
-     * @return The destination IP address. This must be either IPV4 or IPV6.
+     * @return Destination IP address. This must be either IPV4 or IPV6.
      * 
      */
     public Output<String> destination() {
         return this.destination;
     }
     /**
-     * The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      * 
      */
     @Export(name="destinationPort", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> destinationPort;
 
     /**
-     * @return The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+     * @return Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
      * 
      */
     public Output<Optional<Integer>> destinationPort() {
         return Codegen.optional(this.destinationPort);
     }
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      * 
      */
     @Export(name="monitorName", refs={String.class}, tree="[0]")
     private Output<String> monitorName;
 
     /**
-     * @return The name of the monitor.
+     * @return Name of the monitor.
      * 
      */
     public Output<String> monitorName() {
         return this.monitorName;
     }
     /**
-     * The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      * 
      */
     @Export(name="packetSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> packetSize;
 
     /**
-     * @return The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+     * @return Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
      * 
      */
     public Output<Integer> packetSize() {
         return this.packetSize;
     }
+    /**
+     * ID of the probe.
+     * 
+     */
     @Export(name="probeId", refs={String.class}, tree="[0]")
     private Output<String> probeId;
 
+    /**
+     * @return ID of the probe.
+     * 
+     */
     public Output<String> probeId() {
         return this.probeId;
     }
     /**
-     * The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      * 
      */
     @Export(name="protocol", refs={String.class}, tree="[0]")
     private Output<String> protocol;
 
     /**
-     * @return The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+     * @return Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
      * 
      */
     public Output<String> protocol() {
@@ -188,14 +204,14 @@ public class Probe extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * The ARN of the subnet.
+     * ARN of the subnet.
      * 
      */
     @Export(name="sourceArn", refs={String.class}, tree="[0]")
     private Output<String> sourceArn;
 
     /**
-     * @return The ARN of the subnet.
+     * @return ARN of the subnet.
      * 
      */
     public Output<String> sourceArn() {
@@ -216,22 +232,30 @@ public class Probe extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
         return this.tagsAll;
     }
+    /**
+     * ID of the VPC associated with the probe&#39;s subnet.
+     * 
+     */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
+    /**
+     * @return ID of the VPC associated with the probe&#39;s subnet.
+     * 
+     */
     public Output<String> vpcId() {
         return this.vpcId;
     }

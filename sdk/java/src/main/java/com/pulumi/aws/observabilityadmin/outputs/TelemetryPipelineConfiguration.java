@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class TelemetryPipelineConfiguration {
     /**
-     * @return The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+     * @return Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
      * 
      */
     private String body;
 
     private TelemetryPipelineConfiguration() {}
     /**
-     * @return The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+     * @return Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
      * 
      */
     public String body() {

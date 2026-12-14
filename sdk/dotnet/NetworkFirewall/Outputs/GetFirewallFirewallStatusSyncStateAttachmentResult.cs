@@ -14,19 +14,19 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class GetFirewallFirewallStatusSyncStateAttachmentResult
     {
         /// <summary>
-        /// The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+        /// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
-        /// The current status of the firewall endpoint instantiation in the subnet.
+        /// Current status of the firewall endpoint instantiation in the subnet.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// A message providing additional information about the current status.
+        /// Message providing additional information about the current status.
         /// </summary>
         public readonly string StatusMessage;
         /// <summary>
-        /// The unique identifier for the subnet.
+        /// Unique identifier for the subnet.
         /// </summary>
         public readonly string SubnetId;
 

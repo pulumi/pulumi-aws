@@ -92,7 +92,7 @@ class GetOutpostResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Outpost.
+        Description of the Outpost.
         """
         return pulumi.get(self, "description")
 
@@ -105,7 +105,7 @@ class GetOutpostResult:
     @pulumi.getter(name="lifecycleStatus")
     def lifecycle_status(self) -> _builtins.str:
         """
-        The life cycle status.
+        Life cycle status.
         """
         return pulumi.get(self, "lifecycle_status")
 
@@ -136,7 +136,7 @@ class GetOutpostResult:
     @pulumi.getter(name="siteId")
     def site_id(self) -> _builtins.str:
         """
-        The ID of the site.
+        ID of the site.
         """
         return pulumi.get(self, "site_id")
 
@@ -144,7 +144,7 @@ class GetOutpostResult:
     @pulumi.getter(name="supportedHardwareType")
     def supported_hardware_type(self) -> _builtins.str:
         """
-        The hardware type.
+        Hardware type.
         """
         return pulumi.get(self, "supported_hardware_type")
 
@@ -152,7 +152,7 @@ class GetOutpostResult:
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The Outpost tags.
+        Outpost tags.
         """
         return pulumi.get(self, "tags")
 
@@ -203,7 +203,7 @@ def get_outpost(arn: Optional[_builtins.str] = None,
     :param _builtins.str name: Name of the Outpost.
     :param _builtins.str owner_id: AWS Account identifier of the Outpost owner.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-    :param Mapping[str, _builtins.str] tags: The Outpost tags.
+    :param Mapping[str, _builtins.str] tags: Outpost tags.
     """
     __args__ = dict()
     __args__['arn'] = arn
@@ -254,7 +254,7 @@ def get_outpost_output(arn: pulumi.Input[Optional[Optional[_builtins.str]]] = No
     :param _builtins.str name: Name of the Outpost.
     :param _builtins.str owner_id: AWS Account identifier of the Outpost owner.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-    :param Mapping[str, _builtins.str] tags: The Outpost tags.
+    :param Mapping[str, _builtins.str] tags: Outpost tags.
     """
     __args__ = dict()
     __args__['arn'] = arn

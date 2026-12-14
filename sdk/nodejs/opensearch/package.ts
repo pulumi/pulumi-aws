@@ -86,7 +86,7 @@ export class Package extends pulumi.CustomResource {
     }
 
     /**
-     * The current version of the package.
+     * Current version of the package.
      */
     declare public /*out*/ readonly availablePackageVersion: pulumi.Output<string>;
     /**
@@ -97,6 +97,9 @@ export class Package extends pulumi.CustomResource {
      * Description of the package.
      */
     declare public readonly packageDescription: pulumi.Output<string | undefined>;
+    /**
+     * ID of the package.
+     */
     declare public /*out*/ readonly packageId: pulumi.Output<string>;
     /**
      * Unique name for the package.
@@ -107,7 +110,7 @@ export class Package extends pulumi.CustomResource {
      */
     declare public readonly packageSource: pulumi.Output<outputs.opensearch.PackagePackageSource>;
     /**
-     * The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+     * Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
      */
     declare public readonly packageType: pulumi.Output<string>;
     /**
@@ -166,7 +169,7 @@ export class Package extends pulumi.CustomResource {
  */
 export interface PackageState {
     /**
-     * The current version of the package.
+     * Current version of the package.
      */
     availablePackageVersion?: pulumi.Input<string | undefined>;
     /**
@@ -177,6 +180,9 @@ export interface PackageState {
      * Description of the package.
      */
     packageDescription?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the package.
+     */
     packageId?: pulumi.Input<string | undefined>;
     /**
      * Unique name for the package.
@@ -187,7 +193,7 @@ export interface PackageState {
      */
     packageSource?: pulumi.Input<inputs.opensearch.PackagePackageSource | undefined>;
     /**
-     * The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+     * Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
      */
     packageType?: pulumi.Input<string | undefined>;
     /**
@@ -217,7 +223,7 @@ export interface PackageArgs {
      */
     packageSource: pulumi.Input<inputs.opensearch.PackagePackageSource>;
     /**
-     * The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+     * Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
      */
     packageType: pulumi.Input<string>;
     /**

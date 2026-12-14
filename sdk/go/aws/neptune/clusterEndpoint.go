@@ -54,13 +54,13 @@ type ClusterEndpoint struct {
 
 	// Neptune Cluster Endpoint ARN.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The identifier of the endpoint.
+	// Identifier of the endpoint.
 	ClusterEndpointIdentifier pulumi.StringOutput `pulumi:"clusterEndpointIdentifier"`
-	// The DB cluster identifier of the DB cluster associated with the endpoint.
+	// DB cluster identifier of the DB cluster associated with the endpoint.
 	ClusterIdentifier pulumi.StringOutput `pulumi:"clusterIdentifier"`
-	// The DNS address of the endpoint.
+	// DNS address of the endpoint.
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
-	// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+	// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
 	EndpointType pulumi.StringOutput `pulumi:"endpointType"`
 	// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
 	ExcludedMembers pulumi.StringArrayOutput `pulumi:"excludedMembers"`
@@ -68,9 +68,9 @@ type ClusterEndpoint struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// List of DB instance identifiers that are part of the custom endpoint group.
 	StaticMembers pulumi.StringArrayOutput `pulumi:"staticMembers"`
-	// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -115,13 +115,13 @@ func GetClusterEndpoint(ctx *pulumi.Context,
 type clusterEndpointState struct {
 	// Neptune Cluster Endpoint ARN.
 	Arn *string `pulumi:"arn"`
-	// The identifier of the endpoint.
+	// Identifier of the endpoint.
 	ClusterEndpointIdentifier *string `pulumi:"clusterEndpointIdentifier"`
-	// The DB cluster identifier of the DB cluster associated with the endpoint.
+	// DB cluster identifier of the DB cluster associated with the endpoint.
 	ClusterIdentifier *string `pulumi:"clusterIdentifier"`
-	// The DNS address of the endpoint.
+	// DNS address of the endpoint.
 	Endpoint *string `pulumi:"endpoint"`
-	// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+	// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
 	EndpointType *string `pulumi:"endpointType"`
 	// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
 	ExcludedMembers []string `pulumi:"excludedMembers"`
@@ -129,22 +129,22 @@ type clusterEndpointState struct {
 	Region *string `pulumi:"region"`
 	// List of DB instance identifiers that are part of the custom endpoint group.
 	StaticMembers []string `pulumi:"staticMembers"`
-	// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type ClusterEndpointState struct {
 	// Neptune Cluster Endpoint ARN.
 	Arn pulumi.StringPtrInput
-	// The identifier of the endpoint.
+	// Identifier of the endpoint.
 	ClusterEndpointIdentifier pulumi.StringPtrInput
-	// The DB cluster identifier of the DB cluster associated with the endpoint.
+	// DB cluster identifier of the DB cluster associated with the endpoint.
 	ClusterIdentifier pulumi.StringPtrInput
-	// The DNS address of the endpoint.
+	// DNS address of the endpoint.
 	Endpoint pulumi.StringPtrInput
-	// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+	// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
 	EndpointType pulumi.StringPtrInput
 	// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
 	ExcludedMembers pulumi.StringArrayInput
@@ -152,9 +152,9 @@ type ClusterEndpointState struct {
 	Region pulumi.StringPtrInput
 	// List of DB instance identifiers that are part of the custom endpoint group.
 	StaticMembers pulumi.StringArrayInput
-	// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -169,11 +169,11 @@ func ClusterEndpointExists(ctx *pulumi.Context,
 }
 
 type clusterEndpointArgs struct {
-	// The identifier of the endpoint.
+	// Identifier of the endpoint.
 	ClusterEndpointIdentifier string `pulumi:"clusterEndpointIdentifier"`
-	// The DB cluster identifier of the DB cluster associated with the endpoint.
+	// DB cluster identifier of the DB cluster associated with the endpoint.
 	ClusterIdentifier string `pulumi:"clusterIdentifier"`
-	// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+	// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
 	EndpointType string `pulumi:"endpointType"`
 	// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
 	ExcludedMembers []string `pulumi:"excludedMembers"`
@@ -181,17 +181,17 @@ type clusterEndpointArgs struct {
 	Region *string `pulumi:"region"`
 	// List of DB instance identifiers that are part of the custom endpoint group.
 	StaticMembers []string `pulumi:"staticMembers"`
-	// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a ClusterEndpoint resource.
 type ClusterEndpointArgs struct {
-	// The identifier of the endpoint.
+	// Identifier of the endpoint.
 	ClusterEndpointIdentifier pulumi.StringInput
-	// The DB cluster identifier of the DB cluster associated with the endpoint.
+	// DB cluster identifier of the DB cluster associated with the endpoint.
 	ClusterIdentifier pulumi.StringInput
-	// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+	// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
 	EndpointType pulumi.StringInput
 	// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
 	ExcludedMembers pulumi.StringArrayInput
@@ -199,7 +199,7 @@ type ClusterEndpointArgs struct {
 	Region pulumi.StringPtrInput
 	// List of DB instance identifiers that are part of the custom endpoint group.
 	StaticMembers pulumi.StringArrayInput
-	// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 }
 
@@ -295,22 +295,22 @@ func (o ClusterEndpointOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The identifier of the endpoint.
+// Identifier of the endpoint.
 func (o ClusterEndpointOutput) ClusterEndpointIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringOutput { return v.ClusterEndpointIdentifier }).(pulumi.StringOutput)
 }
 
-// The DB cluster identifier of the DB cluster associated with the endpoint.
+// DB cluster identifier of the DB cluster associated with the endpoint.
 func (o ClusterEndpointOutput) ClusterIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringOutput { return v.ClusterIdentifier }).(pulumi.StringOutput)
 }
 
-// The DNS address of the endpoint.
+// DNS address of the endpoint.
 func (o ClusterEndpointOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
 func (o ClusterEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringOutput { return v.EndpointType }).(pulumi.StringOutput)
 }
@@ -330,12 +330,12 @@ func (o ClusterEndpointOutput) StaticMembers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringArrayOutput { return v.StaticMembers }).(pulumi.StringArrayOutput)
 }
 
-// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o ClusterEndpointOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o ClusterEndpointOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ClusterEndpoint) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

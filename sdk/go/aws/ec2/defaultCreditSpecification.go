@@ -51,7 +51,7 @@ type DefaultCreditSpecification struct {
 
 	// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
 	CpuCredits pulumi.StringOutput `pulumi:"cpuCredits"`
-	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
 	InstanceFamily pulumi.StringOutput `pulumi:"instanceFamily"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringOutput                         `pulumi:"region"`
@@ -96,7 +96,7 @@ func GetDefaultCreditSpecification(ctx *pulumi.Context,
 type defaultCreditSpecificationState struct {
 	// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
 	CpuCredits *string `pulumi:"cpuCredits"`
-	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
 	InstanceFamily *string `pulumi:"instanceFamily"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   *string                             `pulumi:"region"`
@@ -106,7 +106,7 @@ type defaultCreditSpecificationState struct {
 type DefaultCreditSpecificationState struct {
 	// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
 	CpuCredits pulumi.StringPtrInput
-	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
 	InstanceFamily pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringPtrInput
@@ -126,7 +126,7 @@ func DefaultCreditSpecificationExists(ctx *pulumi.Context,
 type defaultCreditSpecificationArgs struct {
 	// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
 	CpuCredits string `pulumi:"cpuCredits"`
-	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
 	InstanceFamily string `pulumi:"instanceFamily"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   *string                             `pulumi:"region"`
@@ -137,7 +137,7 @@ type defaultCreditSpecificationArgs struct {
 type DefaultCreditSpecificationArgs struct {
 	// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
 	CpuCredits pulumi.StringInput
-	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+	// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
 	InstanceFamily pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringPtrInput
@@ -236,7 +236,7 @@ func (o DefaultCreditSpecificationOutput) CpuCredits() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefaultCreditSpecification) pulumi.StringOutput { return v.CpuCredits }).(pulumi.StringOutput)
 }
 
-// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
 func (o DefaultCreditSpecificationOutput) InstanceFamily() pulumi.StringOutput {
 	return o.ApplyT(func(v *DefaultCreditSpecification) pulumi.StringOutput { return v.InstanceFamily }).(pulumi.StringOutput)
 }

@@ -17,17 +17,17 @@ public final class GetPolicyResult {
      */
     private String arn;
     /**
-     * @return Indicates if a policy is an AWS managed policy.
+     * @return Whether the policy is an AWS managed policy.
      * 
      */
     private Boolean awsManaged;
     /**
-     * @return The text content of the policy.
+     * @return Text content of the policy.
      * 
      */
     private String content;
     /**
-     * @return The description of the policy.
+     * @return Description of the policy.
      * 
      */
     private String description;
@@ -37,13 +37,13 @@ public final class GetPolicyResult {
      */
     private String id;
     /**
-     * @return The friendly name of the policy.
+     * @return Friendly name of the policy.
      * 
      */
     private String name;
     private String policyId;
     /**
-     * @return The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+     * @return Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
      * 
      */
     private String type;
@@ -57,21 +57,21 @@ public final class GetPolicyResult {
         return this.arn;
     }
     /**
-     * @return Indicates if a policy is an AWS managed policy.
+     * @return Whether the policy is an AWS managed policy.
      * 
      */
     public Boolean awsManaged() {
         return this.awsManaged;
     }
     /**
-     * @return The text content of the policy.
+     * @return Text content of the policy.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The description of the policy.
+     * @return Description of the policy.
      * 
      */
     public String description() {
@@ -85,7 +85,7 @@ public final class GetPolicyResult {
         return this.id;
     }
     /**
-     * @return The friendly name of the policy.
+     * @return Friendly name of the policy.
      * 
      */
     public String name() {
@@ -95,7 +95,7 @@ public final class GetPolicyResult {
         return this.policyId;
     }
     /**
-     * @return The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+     * @return Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
      * 
      */
     public String type() {

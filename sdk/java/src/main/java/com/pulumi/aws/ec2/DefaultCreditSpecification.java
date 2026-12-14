@@ -76,14 +76,14 @@ public class DefaultCreditSpecification extends com.pulumi.resources.CustomResou
         return this.cpuCredits;
     }
     /**
-     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+     * Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
      * 
      */
     @Export(name="instanceFamily", refs={String.class}, tree="[0]")
     private Output<String> instanceFamily;
 
     /**
-     * @return Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+     * @return Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
      * 
      */
     public Output<String> instanceFamily() {

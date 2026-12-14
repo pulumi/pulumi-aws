@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCoreNetworkPolicyDocumentSegmentActionVia {
     /**
-     * @return A list of strings. The network function group to use for the service insertion action.
+     * @return List of strings. The network function group to use for the service insertion action.
      * 
      */
     private @Nullable List<String> networkFunctionGroups;
     /**
-     * @return Any edge overrides and the preferred edge to use.
+     * @return Any edge overrides and the preferred edge to use. Detailed below.
      * 
      */
     private @Nullable List<GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride> withEdgeOverrides;
 
     private GetCoreNetworkPolicyDocumentSegmentActionVia() {}
     /**
-     * @return A list of strings. The network function group to use for the service insertion action.
+     * @return List of strings. The network function group to use for the service insertion action.
      * 
      */
     public List<String> networkFunctionGroups() {
         return this.networkFunctionGroups == null ? List.of() : this.networkFunctionGroups;
     }
     /**
-     * @return Any edge overrides and the preferred edge to use.
+     * @return Any edge overrides and the preferred edge to use. Detailed below.
      * 
      */
     public List<GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride> withEdgeOverrides() {

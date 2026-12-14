@@ -106,41 +106,35 @@ export class NetworkAclRule extends pulumi.CustomResource {
     }
 
     /**
-     * The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+     * Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
      */
     declare public readonly cidrBlock: pulumi.Output<string | undefined>;
     /**
-     * Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+     * Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
      */
     declare public readonly egress: pulumi.Output<boolean | undefined>;
     /**
-     * The from port to match.
+     * From port to match.
      */
     declare public readonly fromPort: pulumi.Output<number | undefined>;
     /**
-     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-     *
-     * > **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-     *
-     * > **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-     *
-     * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
      */
     declare public readonly icmpCode: pulumi.Output<number | undefined>;
     /**
-     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
      */
     declare public readonly icmpType: pulumi.Output<number | undefined>;
     /**
-     * The IPv6 CIDR block to allow or deny.
+     * IPv6 CIDR block to allow or deny.
      */
     declare public readonly ipv6CidrBlock: pulumi.Output<string | undefined>;
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      */
     declare public readonly networkAclId: pulumi.Output<string>;
     /**
-     * The protocol. A value of -1 means all protocols.
+     * Protocol. A value of -1 means all protocols.
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
@@ -148,15 +142,21 @@ export class NetworkAclRule extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+     * Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
      */
     declare public readonly ruleAction: pulumi.Output<string>;
     /**
-     * The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+     * Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
      */
     declare public readonly ruleNumber: pulumi.Output<number>;
     /**
-     * The to port to match.
+     * To port to match.
+     *
+     * > **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+     *
+     * > **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+     *
+     * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      */
     declare public readonly toPort: pulumi.Output<number | undefined>;
 
@@ -222,41 +222,35 @@ export class NetworkAclRule extends pulumi.CustomResource {
  */
 export interface NetworkAclRuleState {
     /**
-     * The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+     * Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+     * Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
      */
     egress?: pulumi.Input<boolean | undefined>;
     /**
-     * The from port to match.
+     * From port to match.
      */
     fromPort?: pulumi.Input<number | undefined>;
     /**
-     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-     *
-     * > **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-     *
-     * > **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-     *
-     * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
      */
     icmpCode?: pulumi.Input<number | undefined>;
     /**
-     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
      */
     icmpType?: pulumi.Input<number | undefined>;
     /**
-     * The IPv6 CIDR block to allow or deny.
+     * IPv6 CIDR block to allow or deny.
      */
     ipv6CidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      */
     networkAclId?: pulumi.Input<string | undefined>;
     /**
-     * The protocol. A value of -1 means all protocols.
+     * Protocol. A value of -1 means all protocols.
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -264,15 +258,21 @@ export interface NetworkAclRuleState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+     * Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
      */
     ruleAction?: pulumi.Input<string | undefined>;
     /**
-     * The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+     * Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
      */
     ruleNumber?: pulumi.Input<number | undefined>;
     /**
-     * The to port to match.
+     * To port to match.
+     *
+     * > **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+     *
+     * > **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+     *
+     * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      */
     toPort?: pulumi.Input<number | undefined>;
 }
@@ -282,41 +282,35 @@ export interface NetworkAclRuleState {
  */
 export interface NetworkAclRuleArgs {
     /**
-     * The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+     * Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+     * Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
      */
     egress?: pulumi.Input<boolean | undefined>;
     /**
-     * The from port to match.
+     * From port to match.
      */
     fromPort?: pulumi.Input<number | undefined>;
     /**
-     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
-     *
-     * > **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
-     *
-     * > **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
-     *
-     * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
+     * ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
      */
     icmpCode?: pulumi.Input<number | undefined>;
     /**
-     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
+     * ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
      */
     icmpType?: pulumi.Input<number | undefined>;
     /**
-     * The IPv6 CIDR block to allow or deny.
+     * IPv6 CIDR block to allow or deny.
      */
     ipv6CidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      */
     networkAclId: pulumi.Input<string>;
     /**
-     * The protocol. A value of -1 means all protocols.
+     * Protocol. A value of -1 means all protocols.
      */
     protocol: pulumi.Input<string>;
     /**
@@ -324,15 +318,21 @@ export interface NetworkAclRuleArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+     * Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
      */
     ruleAction: pulumi.Input<string>;
     /**
-     * The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+     * Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
      */
     ruleNumber: pulumi.Input<number>;
     /**
-     * The to port to match.
+     * To port to match.
+     *
+     * > **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
+     *
+     * > **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
+     *
+     * > Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
      */
     toPort?: pulumi.Input<number | undefined>;
 }

@@ -14,11 +14,11 @@ namespace Pulumi.Aws.Organizations.Outputs
     public sealed class GetOrganizationalUnitDescendantAccountsAccountResult
     {
         /// <summary>
-        /// The ARN of the account.
+        /// ARN of the account.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// The email address associated with the AWS account.
+        /// Email address associated with the AWS account.
         /// </summary>
         public readonly string Email;
         /// <summary>

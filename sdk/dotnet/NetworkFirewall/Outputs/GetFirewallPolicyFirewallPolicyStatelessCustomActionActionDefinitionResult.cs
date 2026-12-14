@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionResult
     {
+        /// <summary>
+        /// Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `PublishMetricAction` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionResult> PublishMetricActions;
 
         [OutputConstructor]

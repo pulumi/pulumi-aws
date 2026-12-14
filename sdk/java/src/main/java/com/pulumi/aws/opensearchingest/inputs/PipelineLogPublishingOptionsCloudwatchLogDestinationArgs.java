@@ -15,14 +15,14 @@ public final class PipelineLogPublishingOptionsCloudwatchLogDestinationArgs exte
     public static final PipelineLogPublishingOptionsCloudwatchLogDestinationArgs Empty = new PipelineLogPublishingOptionsCloudwatchLogDestinationArgs();
 
     /**
-     * The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+     * Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
      * 
      */
     @Import(name="logGroup", required=true)
     private Output<String> logGroup;
 
     /**
-     * @return The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+     * @return Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
      * 
      */
     public Output<String> logGroup() {
@@ -54,7 +54,7 @@ public final class PipelineLogPublishingOptionsCloudwatchLogDestinationArgs exte
         }
 
         /**
-         * @param logGroup The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+         * @param logGroup Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class PipelineLogPublishingOptionsCloudwatchLogDestinationArgs exte
         }
 
         /**
-         * @param logGroup The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+         * @param logGroup Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
          * 
          * @return builder
          * 

@@ -26,10 +26,10 @@ class MonitorArgs:
         """
         The set of arguments for constructing a Monitor resource.
 
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.int] aggregation_period: The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        :param pulumi.Input[_builtins.int] aggregation_period: Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value tags for the monitor. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -45,7 +45,7 @@ class MonitorArgs:
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the monitor.
+        Name of the monitor.
 
         The following arguments are optional:
         """
@@ -59,7 +59,7 @@ class MonitorArgs:
     @pulumi.getter(name="aggregationPeriod")
     def aggregation_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
         """
         return pulumi.get(self, "aggregation_period")
 
@@ -104,14 +104,14 @@ class _MonitorState:
         """
         Input properties used for looking up and filtering Monitor resources.
 
-        :param pulumi.Input[_builtins.int] aggregation_period: The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the monitor.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
+        :param pulumi.Input[_builtins.int] aggregation_period: Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        :param pulumi.Input[_builtins.str] arn: ARN of the monitor.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value tags for the monitor. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if aggregation_period is not None:
             pulumi.set(__self__, "aggregation_period", aggregation_period)
@@ -130,7 +130,7 @@ class _MonitorState:
     @pulumi.getter(name="aggregationPeriod")
     def aggregation_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
         """
         return pulumi.get(self, "aggregation_period")
 
@@ -142,7 +142,7 @@ class _MonitorState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the monitor.
+        ARN of the monitor.
         """
         return pulumi.get(self, "arn")
 
@@ -154,7 +154,7 @@ class _MonitorState:
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the monitor.
+        Name of the monitor.
 
         The following arguments are optional:
         """
@@ -192,7 +192,7 @@ class _MonitorState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -239,8 +239,8 @@ class Monitor(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] aggregation_period: The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
+        :param pulumi.Input[_builtins.int] aggregation_period: Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -336,14 +336,14 @@ class Monitor(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] aggregation_period: The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the monitor.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor.
+        :param pulumi.Input[_builtins.int] aggregation_period: Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        :param pulumi.Input[_builtins.str] arn: ARN of the monitor.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value tags for the monitor. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -379,7 +379,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="aggregationPeriod")
     def aggregation_period(self) -> pulumi.Output[_builtins.int]:
         """
-        The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+        Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
         """
         return pulumi.get(self, "aggregation_period")
 
@@ -387,7 +387,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the monitor.
+        ARN of the monitor.
         """
         return pulumi.get(self, "arn")
 
@@ -395,7 +395,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the monitor.
+        Name of the monitor.
 
         The following arguments are optional:
         """
@@ -421,7 +421,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

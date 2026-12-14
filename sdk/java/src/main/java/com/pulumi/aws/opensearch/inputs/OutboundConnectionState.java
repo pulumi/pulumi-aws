@@ -35,14 +35,14 @@ public final class OutboundConnectionState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Specifies the connection alias that will be used by the customer for this connection.
+     * Connection alias that will be used by the customer for this connection.
      * 
      */
     @Import(name="connectionAlias")
     private @Nullable Output<String> connectionAlias;
 
     /**
-     * @return Specifies the connection alias that will be used by the customer for this connection.
+     * @return Connection alias that will be used by the customer for this connection.
      * 
      */
     public Optional<Output<String>> connectionAlias() {
@@ -50,14 +50,14 @@ public final class OutboundConnectionState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+     * Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
      * 
      */
     @Import(name="connectionMode")
     private @Nullable Output<String> connectionMode;
 
     /**
-     * @return Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+     * @return Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
      * 
      */
     public Optional<Output<String>> connectionMode() {
@@ -192,7 +192,7 @@ public final class OutboundConnectionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectionAlias Specifies the connection alias that will be used by the customer for this connection.
+         * @param connectionAlias Connection alias that will be used by the customer for this connection.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class OutboundConnectionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectionAlias Specifies the connection alias that will be used by the customer for this connection.
+         * @param connectionAlias Connection alias that will be used by the customer for this connection.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class OutboundConnectionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectionMode Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+         * @param connectionMode Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class OutboundConnectionState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectionMode Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+         * @param connectionMode Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
          * 
          * @return builder
          * 

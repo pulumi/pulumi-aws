@@ -22,22 +22,22 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule {
      */
     private GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction action;
     /**
-     * @return A block argument. Detailed below.
+     * @return Block argument. Detailed below.
      * 
      */
     private List<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition> conditions;
     /**
-     * @return A user-defined description that further helps identify the rule.
+     * @return User-defined description that further helps identify the rule.
      * 
      */
     private @Nullable String description;
     /**
-     * @return A set of AWS Region codes where this rule applies.
+     * @return Set of AWS Region codes where this rule applies.
      * 
      */
     private @Nullable List<String> edgeLocations;
     /**
-     * @return An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+     * @return Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
      * 
      */
     private Integer ruleNumber;
@@ -51,28 +51,28 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule {
         return this.action;
     }
     /**
-     * @return A block argument. Detailed below.
+     * @return Block argument. Detailed below.
      * 
      */
     public List<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition> conditions() {
         return this.conditions;
     }
     /**
-     * @return A user-defined description that further helps identify the rule.
+     * @return User-defined description that further helps identify the rule.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return A set of AWS Region codes where this rule applies.
+     * @return Set of AWS Region codes where this rule applies.
      * 
      */
     public List<String> edgeLocations() {
         return this.edgeLocations == null ? List.of() : this.edgeLocations;
     }
     /**
-     * @return An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+     * @return Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
      * 
      */
     public Integer ruleNumber() {

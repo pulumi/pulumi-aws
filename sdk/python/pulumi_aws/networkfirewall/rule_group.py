@@ -33,15 +33,15 @@ class RuleGroupArgs:
         """
         The set of arguments for constructing a RuleGroup resource.
 
-        :param pulumi.Input[_builtins.int] capacity: The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        :param pulumi.Input[_builtins.int] capacity: Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
         :param pulumi.Input[_builtins.str] type: Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the rule group.
-        :param pulumi.Input['RuleGroupEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the rule group.
+        :param pulumi.Input['RuleGroupEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input['RuleGroupRuleGroupArgs'] rule_group: A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
-        :param pulumi.Input[_builtins.str] rules: The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input['RuleGroupRuleGroupArgs'] rule_group: Configuration block that defines the rule group rules. Required unless `rules` is specified. See `rule_group` below for details.
+        :param pulumi.Input[_builtins.str] rules: Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "capacity", capacity)
         pulumi.set(__self__, "type", type)
@@ -64,7 +64,7 @@ class RuleGroupArgs:
     @pulumi.getter
     def capacity(self) -> pulumi.Input[_builtins.int]:
         """
-        The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
         """
         return pulumi.get(self, "capacity")
 
@@ -88,7 +88,7 @@ class RuleGroupArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly description of the rule group.
+        Friendly description of the rule group.
         """
         return pulumi.get(self, "description")
 
@@ -100,7 +100,7 @@ class RuleGroupArgs:
     @pulumi.getter(name="encryptionConfiguration")
     def encryption_configuration(self) -> pulumi.Input[Optional['RuleGroupEncryptionConfigurationArgs']]:
         """
-        KMS encryption configuration settings. See Encryption Configuration below for details.
+        KMS encryption configuration settings. See `encryption_configuration` below for details.
         """
         return pulumi.get(self, "encryption_configuration")
 
@@ -112,7 +112,7 @@ class RuleGroupArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly name of the rule group.
+        Friendly name of the rule group.
         """
         return pulumi.get(self, "name")
 
@@ -136,7 +136,7 @@ class RuleGroupArgs:
     @pulumi.getter(name="ruleGroup")
     def rule_group(self) -> pulumi.Input[Optional['RuleGroupRuleGroupArgs']]:
         """
-        A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+        Configuration block that defines the rule group rules. Required unless `rules` is specified. See `rule_group` below for details.
         """
         return pulumi.get(self, "rule_group")
 
@@ -148,7 +148,7 @@ class RuleGroupArgs:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
+        Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
         """
         return pulumi.get(self, "rules")
 
@@ -160,7 +160,7 @@ class RuleGroupArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -188,17 +188,17 @@ class _RuleGroupState:
         Input properties used for looking up and filtering RuleGroup resources.
 
         :param pulumi.Input[_builtins.str] arn: ARN that identifies the rule group.
-        :param pulumi.Input[_builtins.int] capacity: The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the rule group.
-        :param pulumi.Input['RuleGroupEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group.
+        :param pulumi.Input[_builtins.int] capacity: Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the rule group.
+        :param pulumi.Input['RuleGroupEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input['RuleGroupRuleGroupArgs'] rule_group: A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
-        :param pulumi.Input[_builtins.str] rules: The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input['RuleGroupRuleGroupArgs'] rule_group: Configuration block that defines the rule group rules. Required unless `rules` is specified. See `rule_group` below for details.
+        :param pulumi.Input[_builtins.str] rules: Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] type: Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
-        :param pulumi.Input[_builtins.str] update_token: A string token used when updating the rule group.
+        :param pulumi.Input[_builtins.str] update_token: String token used when updating the rule group.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -241,7 +241,7 @@ class _RuleGroupState:
     @pulumi.getter
     def capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
         """
         return pulumi.get(self, "capacity")
 
@@ -253,7 +253,7 @@ class _RuleGroupState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly description of the rule group.
+        Friendly description of the rule group.
         """
         return pulumi.get(self, "description")
 
@@ -265,7 +265,7 @@ class _RuleGroupState:
     @pulumi.getter(name="encryptionConfiguration")
     def encryption_configuration(self) -> pulumi.Input[Optional['RuleGroupEncryptionConfigurationArgs']]:
         """
-        KMS encryption configuration settings. See Encryption Configuration below for details.
+        KMS encryption configuration settings. See `encryption_configuration` below for details.
         """
         return pulumi.get(self, "encryption_configuration")
 
@@ -277,7 +277,7 @@ class _RuleGroupState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly name of the rule group.
+        Friendly name of the rule group.
         """
         return pulumi.get(self, "name")
 
@@ -301,7 +301,7 @@ class _RuleGroupState:
     @pulumi.getter(name="ruleGroup")
     def rule_group(self) -> pulumi.Input[Optional['RuleGroupRuleGroupArgs']]:
         """
-        A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+        Configuration block that defines the rule group rules. Required unless `rules` is specified. See `rule_group` below for details.
         """
         return pulumi.get(self, "rule_group")
 
@@ -313,7 +313,7 @@ class _RuleGroupState:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
+        Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
         """
         return pulumi.get(self, "rules")
 
@@ -325,7 +325,7 @@ class _RuleGroupState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -337,7 +337,7 @@ class _RuleGroupState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -361,7 +361,7 @@ class _RuleGroupState:
     @pulumi.getter(name="updateToken")
     def update_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A string token used when updating the rule group.
+        String token used when updating the rule group.
         """
         return pulumi.get(self, "update_token")
 
@@ -712,14 +712,14 @@ class RuleGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] capacity: The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the rule group.
-        :param pulumi.Input[Union['RuleGroupEncryptionConfigurationArgs', 'RuleGroupEncryptionConfigurationArgsDict', 'outputs.RuleGroupEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group.
+        :param pulumi.Input[_builtins.int] capacity: Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the rule group.
+        :param pulumi.Input[Union['RuleGroupEncryptionConfigurationArgs', 'RuleGroupEncryptionConfigurationArgsDict', 'outputs.RuleGroupEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Union['RuleGroupRuleGroupArgs', 'RuleGroupRuleGroupArgsDict', 'outputs.RuleGroupRuleGroup']] rule_group: A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
-        :param pulumi.Input[_builtins.str] rules: The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Union['RuleGroupRuleGroupArgs', 'RuleGroupRuleGroupArgsDict', 'outputs.RuleGroupRuleGroup']] rule_group: Configuration block that defines the rule group rules. Required unless `rules` is specified. See `rule_group` below for details.
+        :param pulumi.Input[_builtins.str] rules: Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] type: Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
         """
         ...
@@ -1131,17 +1131,17 @@ class RuleGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN that identifies the rule group.
-        :param pulumi.Input[_builtins.int] capacity: The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the rule group.
-        :param pulumi.Input[Union['RuleGroupEncryptionConfigurationArgs', 'RuleGroupEncryptionConfigurationArgsDict', 'outputs.RuleGroupEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group.
+        :param pulumi.Input[_builtins.int] capacity: Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the rule group.
+        :param pulumi.Input[Union['RuleGroupEncryptionConfigurationArgs', 'RuleGroupEncryptionConfigurationArgsDict', 'outputs.RuleGroupEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Union['RuleGroupRuleGroupArgs', 'RuleGroupRuleGroupArgsDict', 'outputs.RuleGroupRuleGroup']] rule_group: A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
-        :param pulumi.Input[_builtins.str] rules: The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Union['RuleGroupRuleGroupArgs', 'RuleGroupRuleGroupArgsDict', 'outputs.RuleGroupRuleGroup']] rule_group: Configuration block that defines the rule group rules. Required unless `rules` is specified. See `rule_group` below for details.
+        :param pulumi.Input[_builtins.str] rules: Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] type: Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
-        :param pulumi.Input[_builtins.str] update_token: A string token used when updating the rule group.
+        :param pulumi.Input[_builtins.str] update_token: String token used when updating the rule group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1203,7 +1203,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter
     def capacity(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
+        Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
         """
         return pulumi.get(self, "capacity")
 
@@ -1211,7 +1211,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A friendly description of the rule group.
+        Friendly description of the rule group.
         """
         return pulumi.get(self, "description")
 
@@ -1219,7 +1219,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="encryptionConfiguration")
     def encryption_configuration(self) -> pulumi.Output[Optional['outputs.RuleGroupEncryptionConfiguration']]:
         """
-        KMS encryption configuration settings. See Encryption Configuration below for details.
+        KMS encryption configuration settings. See `encryption_configuration` below for details.
         """
         return pulumi.get(self, "encryption_configuration")
 
@@ -1227,7 +1227,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        A friendly name of the rule group.
+        Friendly name of the rule group.
         """
         return pulumi.get(self, "name")
 
@@ -1243,7 +1243,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="ruleGroup")
     def rule_group(self) -> pulumi.Output['outputs.RuleGroupRuleGroup']:
         """
-        A configuration block that defines the rule group rules. Required unless `rules` is specified. See Rule Group below for details.
+        Configuration block that defines the rule group rules. Required unless `rules` is specified. See `rule_group` below for details.
         """
         return pulumi.get(self, "rule_group")
 
@@ -1251,7 +1251,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter
     def rules(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
+        Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `rule_group` is specified.
         """
         return pulumi.get(self, "rules")
 
@@ -1259,7 +1259,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of key:value pairs to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -1267,7 +1267,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -1283,7 +1283,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="updateToken")
     def update_token(self) -> pulumi.Output[_builtins.str]:
         """
-        A string token used when updating the rule group.
+        String token used when updating the rule group.
         """
         return pulumi.get(self, "update_token")
 

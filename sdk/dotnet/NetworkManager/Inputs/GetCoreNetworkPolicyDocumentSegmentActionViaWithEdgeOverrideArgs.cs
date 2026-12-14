@@ -16,7 +16,7 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         private InputList<ImmutableArray<string>>? _edgeSets;
 
         /// <summary>
-        /// A list of a list of strings. The list of edges associated with the network function group.
+        /// List of lists of strings. The list of edges associated with the network function group.
         /// </summary>
         public InputList<ImmutableArray<string>> EdgeSets
         {
@@ -25,14 +25,14 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         }
 
         /// <summary>
-        /// The preferred edge to use.
+        /// Preferred edge to use.
         /// </summary>
         [Input("useEdge")]
         [Obsolete(@"use_edge is deprecated. Use UseEdgeLocation instead.")]
         public Input<string>? UseEdge { get; set; }
 
         /// <summary>
-        /// The preferred edge to use.
+        /// Preferred edge to use.
         /// </summary>
         [Input("useEdgeLocation")]
         public Input<string>? UseEdgeLocation { get; set; }

@@ -175,11 +175,11 @@ namespace Pulumi.Aws.OpenSearch
         public readonly string Name;
         public readonly string Region;
         /// <summary>
-        /// Indicates whether standby replicas should be used for collections in this group.
+        /// Whether standby replicas should be used for collections in this group.
         /// </summary>
         public readonly string StandbyReplicas;
         /// <summary>
-        /// A map of tags assigned to the collection group.
+        /// Map of tags assigned to the collection group.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
 

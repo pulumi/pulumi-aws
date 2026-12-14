@@ -13,7 +13,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
     public sealed class DomainAutoTuneOptionsMaintenanceScheduleGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+        /// Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
         /// </summary>
         [Input("cronExpressionForRecurrence", required: true)]
         public Input<string> CronExpressionForRecurrence { get; set; } = null!;

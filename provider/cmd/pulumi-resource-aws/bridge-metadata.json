@@ -15402,6 +15402,44 @@
                 "current": "aws:connect/vocabulary:Vocabulary",
                 "majorVersion": 7
             },
+            "aws_continuum_collector": {
+                "current": "aws:continuum/collector:Collector",
+                "majorVersion": 7,
+                "fields": {
+                    "kubernetes_cluster_role": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "aws_continuum_integration": {
+                "current": "aws:continuum/integration:Integration",
+                "majorVersion": 7,
+                "fields": {
+                    "provider_configuration": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "github": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "authorization": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                },
+                                "gitlab": {
+                                    "maxItemsOne": true
+                                },
+                                "s3": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "aws_controltower_baseline": {
                 "current": "aws:controltower/baseline:Baseline",
                 "majorVersion": 7,
@@ -20660,6 +20698,10 @@
                         "maxItemsOne": true
                     }
                 }
+            },
+            "aws_eventbridgev2_event_bus": {
+                "current": "aws:eventbridgev2/eventBus:EventBus",
+                "majorVersion": 7
             },
             "aws_evidently_feature": {
                 "current": "aws:evidently/feature:Feature",
@@ -173857,10 +173899,25 @@
                 "current": "aws:synthetics/groupAssociation:GroupAssociation",
                 "majorVersion": 7
             },
+            "aws_timestreaminfluxdb_db_backup": {
+                "current": "aws:timestreaminfluxdb/dbBackup:DbBackup",
+                "majorVersion": 7,
+                "fields": {
+                    "vpc_security_group_ids": {
+                        "maxItemsOne": false
+                    },
+                    "vpc_subnet_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "aws_timestreaminfluxdb_db_cluster": {
                 "current": "aws:timestreaminfluxdb/dbCluster:DbCluster",
                 "majorVersion": 7,
                 "fields": {
+                    "db_backup_configuration": {
+                        "maxItemsOne": false
+                    },
                     "log_delivery_configuration": {
                         "maxItemsOne": true,
                         "elem": {
@@ -173872,6 +173929,9 @@
                         }
                     },
                     "maintenance_schedule": {
+                        "maxItemsOne": true
+                    },
+                    "restore": {
                         "maxItemsOne": true
                     },
                     "vpc_security_group_ids": {
@@ -173886,6 +173946,9 @@
                 "current": "aws:timestreaminfluxdb/dbInstance:DbInstance",
                 "majorVersion": 7,
                 "fields": {
+                    "db_backup_configuration": {
+                        "maxItemsOne": false
+                    },
                     "log_delivery_configuration": {
                         "maxItemsOne": true,
                         "elem": {
@@ -173897,6 +173960,9 @@
                         }
                     },
                     "maintenance_schedule": {
+                        "maxItemsOne": true
+                    },
+                    "restore": {
                         "maxItemsOne": true
                     },
                     "vpc_security_group_ids": {
@@ -336056,6 +336122,15 @@
                     }
                 }
             },
+            "aws_timestreaminfluxdb_db_backups": {
+                "current": "aws:timestreaminfluxdb/getDbBackups:getDbBackups",
+                "majorVersion": 7,
+                "fields": {
+                    "backups": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "aws_timestreamwrite_database": {
                 "current": "aws:timestreamwrite/getDatabase:getDatabase",
                 "majorVersion": 7
@@ -336965,6 +337040,11 @@
                     "sub_slot_setting": false
                 }
             },
+            "aws_redshift_idc_application": {
+                "maxItemsOneOverrides": {
+                    "service_integration": true
+                }
+            },
             "aws_s3_bucket": {
                 "renames": [
                     "aws:s3/bucketV2:BucketV2"
@@ -337477,6 +337557,12 @@
                     "kind": "missing"
                 }
             },
+            "aws_continuum_collector": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "aws_continuum_integration": {},
             "aws_controltower_baseline": {
                 "computeID": {
                     "kind": "missing"
@@ -337687,6 +337773,11 @@
                 }
             },
             "aws_elasticache_serverless_cache": {},
+            "aws_eventbridgev2_event_bus": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "aws_fis_safety_lever_state": {
                 "computeID": {
                     "kind": "missing"
@@ -338545,6 +338636,7 @@
                 }
             },
             "aws_ssoadmin_trusted_token_issuer": {},
+            "aws_timestreaminfluxdb_db_backup": {},
             "aws_timestreaminfluxdb_db_cluster": {},
             "aws_timestreaminfluxdb_db_instance": {},
             "aws_timestreamquery_scheduled_query": {
@@ -339193,6 +339285,8 @@
             "aws:connect/userHierarchyGroup:UserHierarchyGroup": 0,
             "aws:connect/userHierarchyStructure:UserHierarchyStructure": 0,
             "aws:connect/vocabulary:Vocabulary": 0,
+            "aws:continuum/collector:Collector": 1,
+            "aws:continuum/integration:Integration": 1,
             "aws:controltower/baseline:Baseline": 1,
             "aws:controltower/controlTowerControl:ControlTowerControl": 0,
             "aws:controltower/landingZone:LandingZone": 0,
@@ -339550,6 +339644,7 @@
             "aws:emrcontainers/jobTemplate:JobTemplate": 0,
             "aws:emrcontainers/virtualCluster:VirtualCluster": 0,
             "aws:emrserverless/application:Application": 0,
+            "aws:eventbridgev2/eventBus:EventBus": 1,
             "aws:evidently/feature:Feature": 0,
             "aws:evidently/launch:Launch": 0,
             "aws:evidently/project:Project": 0,
@@ -340444,6 +340539,7 @@
             "aws:synthetics/canary:Canary": 0,
             "aws:synthetics/group:Group": 0,
             "aws:synthetics/groupAssociation:GroupAssociation": 0,
+            "aws:timestreaminfluxdb/dbBackup:DbBackup": 1,
             "aws:timestreaminfluxdb/dbCluster:DbCluster": 1,
             "aws:timestreaminfluxdb/dbInstance:DbInstance": 1,
             "aws:timestreamquery/scheduledQuery:ScheduledQuery": 1,
@@ -341233,6 +341329,7 @@
             "aws:storagegateway/getLocalDisk:getLocalDisk": 0,
             "aws:synthetics/getRuntimeVersion:getRuntimeVersion": 1,
             "aws:synthetics/getRuntimeVersions:getRuntimeVersions": 1,
+            "aws:timestreaminfluxdb/getDbBackups:getDbBackups": 1,
             "aws:timestreamwrite/getDatabase:getDatabase": 1,
             "aws:timestreamwrite/getTable:getTable": 1,
             "aws:transfer/getConnector:getConnector": 1,
@@ -341340,6 +341437,8 @@
             "aws:cloudwatchomni/view:View": 1,
             "aws:codebuild/project:Project": 1,
             "aws:codepipeline/pipeline:Pipeline": 1,
+            "aws:continuum/collector:Collector": 1,
+            "aws:continuum/integration:Integration": 1,
             "aws:devopsagent/agentSpace:AgentSpace": 1,
             "aws:devopsagent/asset:Asset": 1,
             "aws:devopsagent/assetFile:AssetFile": 1,
@@ -341356,6 +341455,7 @@
             "aws:dynamodb/globalSecondaryIndex:GlobalSecondaryIndex": 1,
             "aws:dynamodb/table:Table": 1,
             "aws:dynamodb/tableItem:TableItem": 1,
+            "aws:ebs/encryptionByDefault:EncryptionByDefault": 1,
             "aws:ebs/volume:Volume": 1,
             "aws:ec2/amiLaunchPermission:AmiLaunchPermission": 1,
             "aws:ec2/defaultSecurityGroup:DefaultSecurityGroup": 1,
@@ -341400,6 +341500,7 @@
             "aws:eks/cluster:Cluster": 1,
             "aws:eks/nodeGroup:NodeGroup": 1,
             "aws:elb/loadBalancer:LoadBalancer": 1,
+            "aws:eventbridgev2/eventBus:EventBus": 1,
             "aws:fis/safetyLeverState:SafetyLeverState": 1,
             "aws:glue/catalog:Catalog": 1,
             "aws:glue/catalogTable:CatalogTable": 1,
@@ -341547,6 +341648,7 @@
             "aws:ssoadmin/accountAssignment:AccountAssignment": 1,
             "aws:ssoadmin/managedPolicyAttachment:ManagedPolicyAttachment": 1,
             "aws:ssoadmin/region:Region": 1,
+            "aws:timestreaminfluxdb/dbBackup:DbBackup": 1,
             "aws:vpc/securityGroupEgressRule:SecurityGroupEgressRule": 1,
             "aws:vpc/securityGroupIngressRule:SecurityGroupIngressRule": 1,
             "aws:wafv2/ipSet:IpSet": 1,

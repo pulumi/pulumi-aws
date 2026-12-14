@@ -16,14 +16,14 @@ public final class NetworkInterfaceSecurityGroupAttachmentState extends com.pulu
     public static final NetworkInterfaceSecurityGroupAttachmentState Empty = new NetworkInterfaceSecurityGroupAttachmentState();
 
     /**
-     * The ID of the network interface to attach to.
+     * ID of the network interface to attach to.
      * 
      */
     @Import(name="networkInterfaceId")
     private @Nullable Output<String> networkInterfaceId;
 
     /**
-     * @return The ID of the network interface to attach to.
+     * @return ID of the network interface to attach to.
      * 
      */
     public Optional<Output<String>> networkInterfaceId() {
@@ -46,14 +46,14 @@ public final class NetworkInterfaceSecurityGroupAttachmentState extends com.pulu
     }
 
     /**
-     * The ID of the security group.
+     * ID of the security group.
      * 
      */
     @Import(name="securityGroupId")
     private @Nullable Output<String> securityGroupId;
 
     /**
-     * @return The ID of the security group.
+     * @return ID of the security group.
      * 
      */
     public Optional<Output<String>> securityGroupId() {
@@ -87,7 +87,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentState extends com.pulu
         }
 
         /**
-         * @param networkInterfaceId The ID of the network interface to attach to.
+         * @param networkInterfaceId ID of the network interface to attach to.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentState extends com.pulu
         }
 
         /**
-         * @param networkInterfaceId The ID of the network interface to attach to.
+         * @param networkInterfaceId ID of the network interface to attach to.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentState extends com.pulu
         }
 
         /**
-         * @param securityGroupId The ID of the security group.
+         * @param securityGroupId ID of the security group.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class NetworkInterfaceSecurityGroupAttachmentState extends com.pulu
         }
 
         /**
-         * @param securityGroupId The ID of the security group.
+         * @param securityGroupId ID of the security group.
          * 
          * @return builder
          * 

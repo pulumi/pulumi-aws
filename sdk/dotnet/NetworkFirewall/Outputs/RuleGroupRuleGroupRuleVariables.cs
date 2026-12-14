@@ -14,11 +14,11 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class RuleGroupRuleGroupRuleVariables
     {
         /// <summary>
-        /// Set of configuration blocks that define IP address information. See IP Sets below for details.
+        /// Set of configuration blocks that define IP address information. See `IpSets` below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.RuleGroupRuleGroupRuleVariablesIpSet> IpSets;
         /// <summary>
-        /// Set of configuration blocks that define port range information. See Port Sets below for details.
+        /// Set of configuration blocks that define port range information. See `PortSets` below for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.RuleGroupRuleGroupRuleVariablesPortSet> PortSets;
 

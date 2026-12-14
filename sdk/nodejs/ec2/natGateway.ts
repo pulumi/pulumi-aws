@@ -176,7 +176,7 @@ export class NatGateway extends pulumi.CustomResource {
     }
 
     /**
-     * The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+     * Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
      */
     declare public readonly allocationId: pulumi.Output<string | undefined>;
     /**
@@ -184,15 +184,15 @@ export class NatGateway extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly associationId: pulumi.Output<string>;
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+     * (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
      */
     declare public /*out*/ readonly autoProvisionZones: pulumi.Output<string>;
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+     * (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
      */
     declare public /*out*/ readonly autoScalingIps: pulumi.Output<string>;
     /**
-     * Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+     * Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
      */
     declare public readonly availabilityMode: pulumi.Output<string>;
     /**
@@ -208,7 +208,7 @@ export class NatGateway extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly networkInterfaceId: pulumi.Output<string>;
     /**
-     * The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+     * Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
      */
     declare public readonly privateIp: pulumi.Output<string>;
     /**
@@ -223,33 +223,36 @@ export class NatGateway extends pulumi.CustomResource {
      * (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
      */
     declare public /*out*/ readonly regionalNatGatewayAddresses: pulumi.Output<outputs.ec2.NatGatewayRegionalNatGatewayAddress[]>;
+    /**
+     * (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+     */
     declare public /*out*/ readonly regionalNatGatewayAutoMode: pulumi.Output<string>;
     /**
      * (regional NAT gateways only) ID of the automatically created route table.
      */
     declare public /*out*/ readonly routeTableId: pulumi.Output<string>;
     /**
-     * A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+     * List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
      */
     declare public readonly secondaryAllocationIds: pulumi.Output<string[]>;
     /**
-     * The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+     * Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
      */
     declare public readonly secondaryPrivateIpAddressCount: pulumi.Output<number>;
     /**
-     * A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+     * List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
      */
     declare public readonly secondaryPrivateIpAddresses: pulumi.Output<string[]>;
     /**
-     * The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+     * Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
      */
     declare public readonly subnetId: pulumi.Output<string | undefined>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
@@ -325,7 +328,7 @@ export class NatGateway extends pulumi.CustomResource {
  */
 export interface NatGatewayState {
     /**
-     * The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+     * Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
      */
     allocationId?: pulumi.Input<string | undefined>;
     /**
@@ -333,15 +336,15 @@ export interface NatGatewayState {
      */
     associationId?: pulumi.Input<string | undefined>;
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+     * (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
      */
     autoProvisionZones?: pulumi.Input<string | undefined>;
     /**
-     * (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+     * (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
      */
     autoScalingIps?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+     * Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
      */
     availabilityMode?: pulumi.Input<string | undefined>;
     /**
@@ -357,7 +360,7 @@ export interface NatGatewayState {
      */
     networkInterfaceId?: pulumi.Input<string | undefined>;
     /**
-     * The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+     * Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
      */
     privateIp?: pulumi.Input<string | undefined>;
     /**
@@ -372,33 +375,36 @@ export interface NatGatewayState {
      * (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
      */
     regionalNatGatewayAddresses?: pulumi.Input<pulumi.Input<inputs.ec2.NatGatewayRegionalNatGatewayAddress>[] | undefined>;
+    /**
+     * (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
+     */
     regionalNatGatewayAutoMode?: pulumi.Input<string | undefined>;
     /**
      * (regional NAT gateways only) ID of the automatically created route table.
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
-     * A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+     * List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
      */
     secondaryAllocationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+     * Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
      */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+     * List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
      */
     secondaryPrivateIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+     * Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
      */
     subnetId?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -412,11 +418,11 @@ export interface NatGatewayState {
  */
 export interface NatGatewayArgs {
     /**
-     * The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+     * Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
      */
     allocationId?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+     * Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
      */
     availabilityMode?: pulumi.Input<string | undefined>;
     /**
@@ -428,7 +434,7 @@ export interface NatGatewayArgs {
      */
     connectivityType?: pulumi.Input<string | undefined>;
     /**
-     * The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+     * Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
      */
     privateIp?: pulumi.Input<string | undefined>;
     /**
@@ -436,23 +442,23 @@ export interface NatGatewayArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+     * List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
      */
     secondaryAllocationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+     * Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
      */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+     * List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
      */
     secondaryPrivateIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+     * Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
      */
     subnetId?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**

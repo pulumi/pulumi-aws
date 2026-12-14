@@ -870,7 +870,7 @@ export class Function extends pulumi.CustomResource {
      */
     declare public readonly tenancyConfig: pulumi.Output<outputs.lambda.FunctionTenancyConfig | undefined>;
     /**
-     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
      */
     declare public readonly timeout: pulumi.Output<number | undefined>;
     /**
@@ -1219,7 +1219,7 @@ export interface FunctionState {
      */
     tenancyConfig?: pulumi.Input<inputs.lambda.FunctionTenancyConfig | undefined>;
     /**
-     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
      */
     timeout?: pulumi.Input<number | undefined>;
     /**
@@ -1399,7 +1399,7 @@ export interface FunctionArgs {
      */
     tenancyConfig?: pulumi.Input<inputs.lambda.FunctionTenancyConfig | undefined>;
     /**
-     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
      */
     timeout?: pulumi.Input<number | undefined>;
     /**

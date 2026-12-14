@@ -26,7 +26,7 @@ namespace Pulumi.Aws.Organizations.Outputs
         /// </summary>
         public readonly string? Id;
         /// <summary>
-        /// The name for the organizational unit
+        /// Name for the organizational unit
         /// </summary>
         public readonly string? Name;
 

@@ -95,6 +95,21 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfigArgs extends com.pul
         return Optional.ofNullable(this.ungraceful);
     }
 
+    /**
+     * Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    @Import(name="waitElbTargetGroupHealthy")
+    private @Nullable Output<String> waitElbTargetGroupHealthy;
+
+    /**
+     * @return Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    public Optional<Output<String>> waitElbTargetGroupHealthy() {
+        return Optional.ofNullable(this.waitElbTargetGroupHealthy);
+    }
+
     private PlanWorkflowStepEcsCapacityIncreaseConfigArgs() {}
 
     private PlanWorkflowStepEcsCapacityIncreaseConfigArgs(PlanWorkflowStepEcsCapacityIncreaseConfigArgs $) {
@@ -103,6 +118,7 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfigArgs extends com.pul
         this.targetPercent = $.targetPercent;
         this.timeoutMinutes = $.timeoutMinutes;
         this.ungraceful = $.ungraceful;
+        this.waitElbTargetGroupHealthy = $.waitElbTargetGroupHealthy;
     }
 
     public static Builder builder() {
@@ -236,6 +252,27 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfigArgs extends com.pul
          */
         public Builder ungraceful(PlanWorkflowStepEcsCapacityIncreaseConfigUngracefulArgs ungraceful) {
             return ungraceful(Output.of(ungraceful));
+        }
+
+        /**
+         * @param waitElbTargetGroupHealthy Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitElbTargetGroupHealthy(@Nullable Output<String> waitElbTargetGroupHealthy) {
+            $.waitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
+            return this;
+        }
+
+        /**
+         * @param waitElbTargetGroupHealthy Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder waitElbTargetGroupHealthy(String waitElbTargetGroupHealthy) {
+            return waitElbTargetGroupHealthy(Output.of(waitElbTargetGroupHealthy));
         }
 
         public PlanWorkflowStepEcsCapacityIncreaseConfigArgs build() {

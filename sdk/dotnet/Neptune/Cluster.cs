@@ -47,6 +47,41 @@ namespace Pulumi.Aws.Neptune
     /// &gt; **Note:** AWS Neptune does not support user name/password–based access control.
     /// See the AWS [Docs](https://docs.aws.amazon.com/neptune/latest/userguide/limits.html) for more information.
     /// 
+    /// ### Neptune Serverless
+    /// 
+    /// **Neptune serverless has some limitations. Please see the [limitations on the AWS documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html#neptune-serverless-limitations) before jumping into Neptune Serverless.**
+    /// 
+    /// Neptune serverless requires that the `EngineVersion` attribute must be `1.2.0.1` or above. Also, you need to provide a cluster parameter group compatible with the family `neptune1.2`. In the example below, the default cluster parameter group is used.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Aws.Neptune.Cluster("example", new()
+    ///     {
+    ///         ServerlessV2ScalingConfiguration = new() { },
+    ///         ClusterIdentifier = "neptune-cluster-development",
+    ///         Engine = "neptune",
+    ///         EngineVersion = "1.2.0.1",
+    ///         NeptuneClusterParameterGroupName = "default.neptune1.2",
+    ///         SkipFinalSnapshot = true,
+    ///         ApplyImmediately = true,
+    ///     });
+    /// 
+    ///     var exampleClusterInstance = new Aws.Neptune.ClusterInstance("example", new()
+    ///     {
+    ///         ClusterIdentifier = example.ClusterIdentifier,
+    ///         InstanceClass = "db.serverless",
+    ///         NeptuneParameterGroupName = "default.neptune1.2",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Using `pulumi import`, import `aws.neptune.Cluster` using the cluster identifier. For example:
@@ -245,7 +280,7 @@ namespace Pulumi.Aws.Neptune
         public Output<string?> ReplicationSourceIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        /// If set, create the Neptune cluster as a serverless one. See `ServerlessV2ScalingConfiguration` Block below.
         /// </summary>
         [Output("serverlessV2ScalingConfiguration")]
         public Output<Outputs.ClusterServerlessV2ScalingConfiguration?> ServerlessV2ScalingConfiguration { get; private set; } = null!;
@@ -507,7 +542,7 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? ReplicationSourceIdentifier { get; set; }
 
         /// <summary>
-        /// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        /// If set, create the Neptune cluster as a serverless one. See `ServerlessV2ScalingConfiguration` Block below.
         /// </summary>
         [Input("serverlessV2ScalingConfiguration")]
         public Input<Inputs.ClusterServerlessV2ScalingConfigurationArgs>? ServerlessV2ScalingConfiguration { get; set; }
@@ -779,7 +814,7 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? ReplicationSourceIdentifier { get; set; }
 
         /// <summary>
-        /// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+        /// If set, create the Neptune cluster as a serverless one. See `ServerlessV2ScalingConfiguration` Block below.
         /// </summary>
         [Input("serverlessV2ScalingConfiguration")]
         public Input<Inputs.ClusterServerlessV2ScalingConfigurationGetArgs>? ServerlessV2ScalingConfiguration { get; set; }

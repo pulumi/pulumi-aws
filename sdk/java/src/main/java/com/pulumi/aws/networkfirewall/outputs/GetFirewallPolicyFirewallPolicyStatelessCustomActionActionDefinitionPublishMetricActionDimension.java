@@ -10,9 +10,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension {
+    /**
+     * @return String value used in the custom metric dimension.
+     * 
+     */
     private String value;
 
     private GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension() {}
+    /**
+     * @return String value used in the custom metric dimension.
+     * 
+     */
     public String value() {
         return this.value;
     }

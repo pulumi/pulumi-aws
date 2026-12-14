@@ -25,8 +25,8 @@ class ClusterSnapshotArgs:
         """
         The set of arguments for constructing a ClusterSnapshot resource.
 
-        :param pulumi.Input[_builtins.str] db_cluster_identifier: The DB Cluster Identifier from which to take the snapshot.
-        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: The Identifier for the snapshot.
+        :param pulumi.Input[_builtins.str] db_cluster_identifier: DB Cluster Identifier from which to take the snapshot.
+        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: Identifier for the snapshot.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "db_cluster_identifier", db_cluster_identifier)
@@ -38,7 +38,7 @@ class ClusterSnapshotArgs:
     @pulumi.getter(name="dbClusterIdentifier")
     def db_cluster_identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The DB Cluster Identifier from which to take the snapshot.
+        DB Cluster Identifier from which to take the snapshot.
         """
         return pulumi.get(self, "db_cluster_identifier")
 
@@ -50,7 +50,7 @@ class ClusterSnapshotArgs:
     @pulumi.getter(name="dbClusterSnapshotIdentifier")
     def db_cluster_snapshot_identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The Identifier for the snapshot.
+        Identifier for the snapshot.
         """
         return pulumi.get(self, "db_cluster_snapshot_identifier")
 
@@ -93,20 +93,22 @@ class _ClusterSnapshotState:
         """
         Input properties used for looking up and filtering ClusterSnapshot resources.
 
-        :param pulumi.Input[_builtins.int] allocated_storage: Specifies the allocated storage size in gigabytes (GB).
+        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage size in gigabytes (GB).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] availability_zones: List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
-        :param pulumi.Input[_builtins.str] db_cluster_identifier: The DB Cluster Identifier from which to take the snapshot.
+        :param pulumi.Input[_builtins.str] db_cluster_identifier: DB Cluster Identifier from which to take the snapshot.
         :param pulumi.Input[_builtins.str] db_cluster_snapshot_arn: ARN for the DB Cluster Snapshot.
-        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: The Identifier for the snapshot.
-        :param pulumi.Input[_builtins.str] engine: Specifies the name of the database engine.
+        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: Identifier for the snapshot.
+        :param pulumi.Input[_builtins.str] engine: Name of the database engine.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine for this DB cluster snapshot.
         :param pulumi.Input[_builtins.str] kms_key_id: If storage_encrypted is true, the AWS KMS key identifier for the encrypted DB cluster snapshot.
         :param pulumi.Input[_builtins.str] license_model: License model information for the restored DB cluster.
         :param pulumi.Input[_builtins.int] port: Port that the DB cluster was listening on at the time of the snapshot.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] status: The status of this DB Cluster Snapshot.
-        :param pulumi.Input[_builtins.bool] storage_encrypted: Specifies whether the DB cluster snapshot is encrypted.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID associated with the DB cluster snapshot.
+        :param pulumi.Input[_builtins.str] snapshot_type: Type of the DB cluster snapshot.
+        :param pulumi.Input[_builtins.str] source_db_cluster_snapshot_arn: DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+        :param pulumi.Input[_builtins.str] status: Status of this DB Cluster Snapshot.
+        :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the DB cluster snapshot is encrypted.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC ID associated with the DB cluster snapshot.
         """
         if allocated_storage is not None:
             pulumi.set(__self__, "allocated_storage", allocated_storage)
@@ -145,7 +147,7 @@ class _ClusterSnapshotState:
     @pulumi.getter(name="allocatedStorage")
     def allocated_storage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the allocated storage size in gigabytes (GB).
+        Allocated storage size in gigabytes (GB).
         """
         return pulumi.get(self, "allocated_storage")
 
@@ -169,7 +171,7 @@ class _ClusterSnapshotState:
     @pulumi.getter(name="dbClusterIdentifier")
     def db_cluster_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The DB Cluster Identifier from which to take the snapshot.
+        DB Cluster Identifier from which to take the snapshot.
         """
         return pulumi.get(self, "db_cluster_identifier")
 
@@ -193,7 +195,7 @@ class _ClusterSnapshotState:
     @pulumi.getter(name="dbClusterSnapshotIdentifier")
     def db_cluster_snapshot_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Identifier for the snapshot.
+        Identifier for the snapshot.
         """
         return pulumi.get(self, "db_cluster_snapshot_identifier")
 
@@ -205,7 +207,7 @@ class _ClusterSnapshotState:
     @pulumi.getter
     def engine(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the name of the database engine.
+        Name of the database engine.
         """
         return pulumi.get(self, "engine")
 
@@ -276,6 +278,9 @@ class _ClusterSnapshotState:
     @_builtins.property
     @pulumi.getter(name="snapshotType")
     def snapshot_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the DB cluster snapshot.
+        """
         return pulumi.get(self, "snapshot_type")
 
     @snapshot_type.setter
@@ -285,6 +290,9 @@ class _ClusterSnapshotState:
     @_builtins.property
     @pulumi.getter(name="sourceDbClusterSnapshotArn")
     def source_db_cluster_snapshot_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+        """
         return pulumi.get(self, "source_db_cluster_snapshot_arn")
 
     @source_db_cluster_snapshot_arn.setter
@@ -295,7 +303,7 @@ class _ClusterSnapshotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of this DB Cluster Snapshot.
+        Status of this DB Cluster Snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -307,7 +315,7 @@ class _ClusterSnapshotState:
     @pulumi.getter(name="storageEncrypted")
     def storage_encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the DB cluster snapshot is encrypted.
+        Whether the DB cluster snapshot is encrypted.
         """
         return pulumi.get(self, "storage_encrypted")
 
@@ -319,7 +327,7 @@ class _ClusterSnapshotState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPC ID associated with the DB cluster snapshot.
+        VPC ID associated with the DB cluster snapshot.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -363,8 +371,8 @@ class ClusterSnapshot(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] db_cluster_identifier: The DB Cluster Identifier from which to take the snapshot.
-        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: The Identifier for the snapshot.
+        :param pulumi.Input[_builtins.str] db_cluster_identifier: DB Cluster Identifier from which to take the snapshot.
+        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: Identifier for the snapshot.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -476,20 +484,22 @@ class ClusterSnapshot(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] allocated_storage: Specifies the allocated storage size in gigabytes (GB).
+        :param pulumi.Input[_builtins.int] allocated_storage: Allocated storage size in gigabytes (GB).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] availability_zones: List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
-        :param pulumi.Input[_builtins.str] db_cluster_identifier: The DB Cluster Identifier from which to take the snapshot.
+        :param pulumi.Input[_builtins.str] db_cluster_identifier: DB Cluster Identifier from which to take the snapshot.
         :param pulumi.Input[_builtins.str] db_cluster_snapshot_arn: ARN for the DB Cluster Snapshot.
-        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: The Identifier for the snapshot.
-        :param pulumi.Input[_builtins.str] engine: Specifies the name of the database engine.
+        :param pulumi.Input[_builtins.str] db_cluster_snapshot_identifier: Identifier for the snapshot.
+        :param pulumi.Input[_builtins.str] engine: Name of the database engine.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine for this DB cluster snapshot.
         :param pulumi.Input[_builtins.str] kms_key_id: If storage_encrypted is true, the AWS KMS key identifier for the encrypted DB cluster snapshot.
         :param pulumi.Input[_builtins.str] license_model: License model information for the restored DB cluster.
         :param pulumi.Input[_builtins.int] port: Port that the DB cluster was listening on at the time of the snapshot.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] status: The status of this DB Cluster Snapshot.
-        :param pulumi.Input[_builtins.bool] storage_encrypted: Specifies whether the DB cluster snapshot is encrypted.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID associated with the DB cluster snapshot.
+        :param pulumi.Input[_builtins.str] snapshot_type: Type of the DB cluster snapshot.
+        :param pulumi.Input[_builtins.str] source_db_cluster_snapshot_arn: DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+        :param pulumi.Input[_builtins.str] status: Status of this DB Cluster Snapshot.
+        :param pulumi.Input[_builtins.bool] storage_encrypted: Whether the DB cluster snapshot is encrypted.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC ID associated with the DB cluster snapshot.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -555,7 +565,7 @@ class ClusterSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="allocatedStorage")
     def allocated_storage(self) -> pulumi.Output[_builtins.int]:
         """
-        Specifies the allocated storage size in gigabytes (GB).
+        Allocated storage size in gigabytes (GB).
         """
         return pulumi.get(self, "allocated_storage")
 
@@ -571,7 +581,7 @@ class ClusterSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterIdentifier")
     def db_cluster_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The DB Cluster Identifier from which to take the snapshot.
+        DB Cluster Identifier from which to take the snapshot.
         """
         return pulumi.get(self, "db_cluster_identifier")
 
@@ -587,7 +597,7 @@ class ClusterSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="dbClusterSnapshotIdentifier")
     def db_cluster_snapshot_identifier(self) -> pulumi.Output[_builtins.str]:
         """
-        The Identifier for the snapshot.
+        Identifier for the snapshot.
         """
         return pulumi.get(self, "db_cluster_snapshot_identifier")
 
@@ -595,7 +605,7 @@ class ClusterSnapshot(pulumi.CustomResource):
     @pulumi.getter
     def engine(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies the name of the database engine.
+        Name of the database engine.
         """
         return pulumi.get(self, "engine")
 
@@ -642,18 +652,24 @@ class ClusterSnapshot(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="snapshotType")
     def snapshot_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Type of the DB cluster snapshot.
+        """
         return pulumi.get(self, "snapshot_type")
 
     @_builtins.property
     @pulumi.getter(name="sourceDbClusterSnapshotArn")
     def source_db_cluster_snapshot_arn(self) -> pulumi.Output[_builtins.str]:
+        """
+        DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+        """
         return pulumi.get(self, "source_db_cluster_snapshot_arn")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of this DB Cluster Snapshot.
+        Status of this DB Cluster Snapshot.
         """
         return pulumi.get(self, "status")
 
@@ -661,7 +677,7 @@ class ClusterSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="storageEncrypted")
     def storage_encrypted(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether the DB cluster snapshot is encrypted.
+        Whether the DB cluster snapshot is encrypted.
         """
         return pulumi.get(self, "storage_encrypted")
 
@@ -669,7 +685,7 @@ class ClusterSnapshot(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The VPC ID associated with the DB cluster snapshot.
+        VPC ID associated with the DB cluster snapshot.
         """
         return pulumi.get(self, "vpc_id")
 

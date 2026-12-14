@@ -16,14 +16,14 @@ public final class ApplicationAppConfigArgs extends com.pulumi.resources.Resourc
     public static final ApplicationAppConfigArgs Empty = new ApplicationAppConfigArgs();
 
     /**
-     * The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+     * Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
      * 
      */
     @Import(name="key")
     private @Nullable Output<String> key;
 
     /**
-     * @return The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+     * @return Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
      * 
      */
     public Optional<Output<String>> key() {
@@ -31,14 +31,14 @@ public final class ApplicationAppConfigArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+     * Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+     * @return Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
      * 
      */
     public Optional<Output<String>> value() {
@@ -71,7 +71,7 @@ public final class ApplicationAppConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param key The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+         * @param key Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ApplicationAppConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param key The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+         * @param key Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class ApplicationAppConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param value The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+         * @param value Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ApplicationAppConfigArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param value The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+         * @param value Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
          * 
          * @return builder
          * 

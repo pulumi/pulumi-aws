@@ -19,7 +19,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         public Input<string> Unit { get; set; } = null!;
 
         /// <summary>
-        /// An integer specifying the value of the duration of an Auto-Tune maintenance window.
+        /// Integer specifying the value of the duration of an Auto-Tune maintenance window.
         /// </summary>
         [Input("value", required: true)]
         public Input<int> Value { get; set; } = null!;

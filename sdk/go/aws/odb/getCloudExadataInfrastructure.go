@@ -96,8 +96,7 @@ type LookupCloudExadataInfrastructureResult struct {
 	DbServerVersion string `pulumi:"dbServerVersion"`
 	// Display name of the Exadata infrastructure.
 	DisplayName string `pulumi:"displayName"`
-	// Unique identifier of the Exadata infrastructure.
-	Id string `pulumi:"id"`
+	Id          string `pulumi:"id"`
 	// Oracle Cloud Identifier (OCID) of the last maintenance run for the Exadata infrastructure.
 	LastMaintenanceRunId string `pulumi:"lastMaintenanceRunId"`
 	// Scheduling details of the maintenance window. Patching and system updates take place during the maintenance window.
@@ -261,7 +260,6 @@ func (o LookupCloudExadataInfrastructureResultOutput) DisplayName() pulumi.Strin
 	return o.ApplyT(func(v LookupCloudExadataInfrastructureResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Unique identifier of the Exadata infrastructure.
 func (o LookupCloudExadataInfrastructureResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCloudExadataInfrastructureResult) string { return v.Id }).(pulumi.StringOutput)
 }

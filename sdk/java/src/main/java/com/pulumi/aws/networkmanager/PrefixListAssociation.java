@@ -89,42 +89,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:networkmanager/prefixListAssociation:PrefixListAssociation")
 public class PrefixListAssociation extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the core network to associate the prefix list with.
+     * ID of the core network to associate the prefix list with.
      * 
      */
     @Export(name="coreNetworkId", refs={String.class}, tree="[0]")
     private Output<String> coreNetworkId;
 
     /**
-     * @return The ID of the core network to associate the prefix list with.
+     * @return ID of the core network to associate the prefix list with.
      * 
      */
     public Output<String> coreNetworkId() {
         return this.coreNetworkId;
     }
     /**
-     * An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+     * Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
      * 
      */
     @Export(name="prefixListAlias", refs={String.class}, tree="[0]")
     private Output<String> prefixListAlias;
 
     /**
-     * @return An alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
+     * @return Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
      * 
      */
     public Output<String> prefixListAlias() {
         return this.prefixListAlias;
     }
     /**
-     * The ARN of the EC2 managed prefix list to associate with the core network.
+     * ARN of the EC2 managed prefix list to associate with the core network.
      * 
      */
     @Export(name="prefixListArn", refs={String.class}, tree="[0]")
     private Output<String> prefixListArn;
 
     /**
-     * @return The ARN of the EC2 managed prefix list to associate with the core network.
+     * @return ARN of the EC2 managed prefix list to associate with the core network.
      * 
      */
     public Output<String> prefixListArn() {

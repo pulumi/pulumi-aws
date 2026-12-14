@@ -40,14 +40,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+     * Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
      * 
      */
     @Import(name="policyVariables")
     private @Nullable Output<FirewallPolicyFirewallPolicyPolicyVariablesArgs> policyVariables;
 
     /**
-     * @return . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+     * @return Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
      * 
      */
     public Optional<Output<FirewallPolicyFirewallPolicyPolicyVariablesArgs>> policyVariables() {
@@ -55,14 +55,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+     * Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
      * 
      */
     @Import(name="route53ResolvedIpValidation")
     private @Nullable Output<FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs> route53ResolvedIpValidation;
 
     /**
-     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
      * 
      */
     public Optional<Output<FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs>> route53ResolvedIpValidation() {
@@ -85,14 +85,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+     * Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
      * 
      */
     @Import(name="statefulEngineOptions")
     private @Nullable Output<FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs> statefulEngineOptions;
 
     /**
-     * @return A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+     * @return Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
      * 
      */
     public Optional<Output<FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs>> statefulEngineOptions() {
@@ -100,14 +100,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+     * Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
      * 
      */
     @Import(name="statefulRuleGroupReferences")
     private @Nullable Output<List<FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs>> statefulRuleGroupReferences;
 
     /**
-     * @return Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+     * @return Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
      * 
      */
     public Optional<Output<List<FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs>>> statefulRuleGroupReferences() {
@@ -115,14 +115,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+     * Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
      * 
      */
     @Import(name="statelessCustomActions")
     private @Nullable Output<List<FirewallPolicyFirewallPolicyStatelessCustomActionArgs>> statelessCustomActions;
 
     /**
-     * @return Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+     * @return Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
      * 
      */
     public Optional<Output<List<FirewallPolicyFirewallPolicyStatelessCustomActionArgs>>> statelessCustomActions() {
@@ -130,16 +130,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     @Import(name="statelessDefaultActions", required=true)
     private Output<List<String>> statelessDefaultActions;
 
     /**
-     * @return Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * @return Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     public Output<List<String>> statelessDefaultActions() {
@@ -147,16 +145,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     @Import(name="statelessFragmentDefaultActions", required=true)
     private Output<List<String>> statelessFragmentDefaultActions;
 
     /**
-     * @return Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * @return Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     public Output<List<String>> statelessFragmentDefaultActions() {
@@ -164,14 +160,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+     * Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
      * 
      */
     @Import(name="statelessRuleGroupReferences")
     private @Nullable Output<List<FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs>> statelessRuleGroupReferences;
 
     /**
-     * @return Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+     * @return Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
      * 
      */
     public Optional<Output<List<FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs>>> statelessRuleGroupReferences() {
@@ -179,14 +175,14 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
+     * ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
      * 
      */
     @Import(name="tlsInspectionConfigurationArn")
     private @Nullable Output<String> tlsInspectionConfigurationArn;
 
     /**
-     * @return The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
+     * @return ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
      * 
      */
     public Optional<Output<String>> tlsInspectionConfigurationArn() {
@@ -249,7 +245,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param policyVariables . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+         * @param policyVariables Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
          * 
          * @return builder
          * 
@@ -260,7 +256,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param policyVariables . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+         * @param policyVariables Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
          * 
          * @return builder
          * 
@@ -270,7 +266,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param route53ResolvedIpValidation Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+         * @param route53ResolvedIpValidation Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
          * 
          * @return builder
          * 
@@ -281,7 +277,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param route53ResolvedIpValidation Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+         * @param route53ResolvedIpValidation Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
          * 
          * @return builder
          * 
@@ -322,7 +318,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statefulEngineOptions A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+         * @param statefulEngineOptions Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
          * 
          * @return builder
          * 
@@ -333,7 +329,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statefulEngineOptions A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+         * @param statefulEngineOptions Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
          * 
          * @return builder
          * 
@@ -343,7 +339,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+         * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
          * 
          * @return builder
          * 
@@ -354,7 +350,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+         * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
          * 
          * @return builder
          * 
@@ -364,7 +360,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+         * @param statefulRuleGroupReferences Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
          * 
          * @return builder
          * 
@@ -374,7 +370,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+         * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
          * 
          * @return builder
          * 
@@ -385,7 +381,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+         * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
          * 
          * @return builder
          * 
@@ -395,7 +391,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+         * @param statelessCustomActions Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
          * 
          * @return builder
          * 
@@ -405,8 +401,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessDefaultActions Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * @param statelessDefaultActions Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          * 
          * @return builder
          * 
@@ -417,8 +412,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessDefaultActions Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * @param statelessDefaultActions Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          * 
          * @return builder
          * 
@@ -428,8 +422,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessDefaultActions Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * @param statelessDefaultActions Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          * 
          * @return builder
          * 
@@ -439,8 +432,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessFragmentDefaultActions Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * @param statelessFragmentDefaultActions Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          * 
          * @return builder
          * 
@@ -451,8 +443,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessFragmentDefaultActions Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * @param statelessFragmentDefaultActions Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          * 
          * @return builder
          * 
@@ -462,8 +453,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessFragmentDefaultActions Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-         * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+         * @param statelessFragmentDefaultActions Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
          * 
          * @return builder
          * 
@@ -473,7 +463,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+         * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
          * 
          * @return builder
          * 
@@ -484,7 +474,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+         * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
          * 
          * @return builder
          * 
@@ -494,7 +484,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+         * @param statelessRuleGroupReferences Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
          * 
          * @return builder
          * 
@@ -504,7 +494,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param tlsInspectionConfigurationArn The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
+         * @param tlsInspectionConfigurationArn ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
          * 
          * @return builder
          * 
@@ -515,7 +505,7 @@ public final class FirewallPolicyFirewallPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param tlsInspectionConfigurationArn The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
+         * @param tlsInspectionConfigurationArn ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
          * 
          * @return builder
          * 

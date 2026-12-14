@@ -73,14 +73,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:organizations/delegatedAdministrator:DelegatedAdministrator")
 public class DelegatedAdministrator extends com.pulumi.resources.CustomResource {
     /**
-     * The account ID number of the member account in the organization to register as a delegated administrator.
+     * Account ID number of the member account in the organization to register as a delegated administrator.
      * 
      */
     @Export(name="accountId", refs={String.class}, tree="[0]")
     private Output<String> accountId;
 
     /**
-     * @return The account ID number of the member account in the organization to register as a delegated administrator.
+     * @return Account ID number of the member account in the organization to register as a delegated administrator.
      * 
      */
     public Output<String> accountId() {
@@ -101,98 +101,98 @@ public class DelegatedAdministrator extends com.pulumi.resources.CustomResource 
         return this.arn;
     }
     /**
-     * The date when the account was made a delegated administrator.
+     * Date when the account was made a delegated administrator.
      * 
      */
     @Export(name="delegationEnabledDate", refs={String.class}, tree="[0]")
     private Output<String> delegationEnabledDate;
 
     /**
-     * @return The date when the account was made a delegated administrator.
+     * @return Date when the account was made a delegated administrator.
      * 
      */
     public Output<String> delegationEnabledDate() {
         return this.delegationEnabledDate;
     }
     /**
-     * The email address that is associated with the delegated administrator&#39;s AWS account.
+     * Email address that is associated with the delegated administrator&#39;s AWS account.
      * 
      */
     @Export(name="email", refs={String.class}, tree="[0]")
     private Output<String> email;
 
     /**
-     * @return The email address that is associated with the delegated administrator&#39;s AWS account.
+     * @return Email address that is associated with the delegated administrator&#39;s AWS account.
      * 
      */
     public Output<String> email() {
         return this.email;
     }
     /**
-     * The method by which the delegated administrator&#39;s account joined the organization.
+     * Method by which the delegated administrator&#39;s account joined the organization.
      * 
      */
     @Export(name="joinedMethod", refs={String.class}, tree="[0]")
     private Output<String> joinedMethod;
 
     /**
-     * @return The method by which the delegated administrator&#39;s account joined the organization.
+     * @return Method by which the delegated administrator&#39;s account joined the organization.
      * 
      */
     public Output<String> joinedMethod() {
         return this.joinedMethod;
     }
     /**
-     * The date when the delegated administrator&#39;s account became a part of the organization.
+     * Date when the delegated administrator&#39;s account became a part of the organization.
      * 
      */
     @Export(name="joinedTimestamp", refs={String.class}, tree="[0]")
     private Output<String> joinedTimestamp;
 
     /**
-     * @return The date when the delegated administrator&#39;s account became a part of the organization.
+     * @return Date when the delegated administrator&#39;s account became a part of the organization.
      * 
      */
     public Output<String> joinedTimestamp() {
         return this.joinedTimestamp;
     }
     /**
-     * The friendly name of the delegated administrator&#39;s account.
+     * Friendly name of the delegated administrator&#39;s account.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The friendly name of the delegated administrator&#39;s account.
+     * @return Friendly name of the delegated administrator&#39;s account.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * Service principal of the AWS service for which you want to make the member account a delegated administrator.
      * 
      */
     @Export(name="servicePrincipal", refs={String.class}, tree="[0]")
     private Output<String> servicePrincipal;
 
     /**
-     * @return The service principal of the AWS service for which you want to make the member account a delegated administrator.
+     * @return Service principal of the AWS service for which you want to make the member account a delegated administrator.
      * 
      */
     public Output<String> servicePrincipal() {
         return this.servicePrincipal;
     }
     /**
-     * The status of the delegated administrator&#39;s account in the organization.
+     * Status of the delegated administrator&#39;s account in the organization.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the delegated administrator&#39;s account in the organization.
+     * @return Status of the delegated administrator&#39;s account in the organization.
      * 
      */
     public Output<String> status() {

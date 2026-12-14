@@ -15,7 +15,7 @@ namespace Pulumi.Aws.Ec2.Inputs
         /// <summary>
         /// The credit option for CPU usage.
         /// Can be `Standard` or `Unlimited`.
-        /// T3 instances are launched as `Unlimited` by default.
+        /// T3, T3a, T4g, T8i, and T9g instances are launched as `Unlimited` by default.
         /// T2 instances are launched as `Standard` by default.
         /// </summary>
         [Input("cpuCredits")]

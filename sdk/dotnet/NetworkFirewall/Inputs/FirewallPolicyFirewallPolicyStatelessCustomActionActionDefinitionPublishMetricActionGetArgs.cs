@@ -16,7 +16,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionGetArgs>? _dimensions;
 
         /// <summary>
-        /// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See Dimension below for more details.
+        /// Set of configuration blocks describing dimension settings to use for Amazon CloudWatch custom metrics. See `Dimension` Block below for more details.
         /// </summary>
         public InputList<Inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimensionGetArgs> Dimensions
         {

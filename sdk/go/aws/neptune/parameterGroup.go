@@ -59,21 +59,21 @@ type ParameterGroup struct {
 
 	// Neptune parameter group ARN.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+	// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The family of the Neptune parameter group.
+	// Family of the Neptune parameter group.
 	Family pulumi.StringOutput `pulumi:"family"`
-	// The name of the Neptune parameter.
+	// Name of the Neptune parameter group.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
 	NamePrefix pulumi.StringOutput `pulumi:"namePrefix"`
-	// A list of Neptune parameters to apply.
+	// List of Neptune parameters to apply.
 	Parameters ParameterGroupParameterArrayOutput `pulumi:"parameters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -112,42 +112,42 @@ func GetParameterGroup(ctx *pulumi.Context,
 type parameterGroupState struct {
 	// Neptune parameter group ARN.
 	Arn *string `pulumi:"arn"`
-	// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+	// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
 	Description *string `pulumi:"description"`
-	// The family of the Neptune parameter group.
+	// Family of the Neptune parameter group.
 	Family *string `pulumi:"family"`
-	// The name of the Neptune parameter.
+	// Name of the Neptune parameter group.
 	Name *string `pulumi:"name"`
 	// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
 	NamePrefix *string `pulumi:"namePrefix"`
-	// A list of Neptune parameters to apply.
+	// List of Neptune parameters to apply.
 	Parameters []ParameterGroupParameter `pulumi:"parameters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type ParameterGroupState struct {
 	// Neptune parameter group ARN.
 	Arn pulumi.StringPtrInput
-	// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+	// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
 	Description pulumi.StringPtrInput
-	// The family of the Neptune parameter group.
+	// Family of the Neptune parameter group.
 	Family pulumi.StringPtrInput
-	// The name of the Neptune parameter.
+	// Name of the Neptune parameter group.
 	Name pulumi.StringPtrInput
 	// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
 	NamePrefix pulumi.StringPtrInput
-	// A list of Neptune parameters to apply.
+	// List of Neptune parameters to apply.
 	Parameters ParameterGroupParameterArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -162,37 +162,37 @@ func ParameterGroupExists(ctx *pulumi.Context,
 }
 
 type parameterGroupArgs struct {
-	// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+	// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
 	Description *string `pulumi:"description"`
-	// The family of the Neptune parameter group.
+	// Family of the Neptune parameter group.
 	Family string `pulumi:"family"`
-	// The name of the Neptune parameter.
+	// Name of the Neptune parameter group.
 	Name *string `pulumi:"name"`
 	// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
 	NamePrefix *string `pulumi:"namePrefix"`
-	// A list of Neptune parameters to apply.
+	// List of Neptune parameters to apply.
 	Parameters []ParameterGroupParameter `pulumi:"parameters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a ParameterGroup resource.
 type ParameterGroupArgs struct {
-	// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+	// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
 	Description pulumi.StringPtrInput
-	// The family of the Neptune parameter group.
+	// Family of the Neptune parameter group.
 	Family pulumi.StringInput
-	// The name of the Neptune parameter.
+	// Name of the Neptune parameter group.
 	Name pulumi.StringPtrInput
 	// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
 	NamePrefix pulumi.StringPtrInput
-	// A list of Neptune parameters to apply.
+	// List of Neptune parameters to apply.
 	Parameters ParameterGroupParameterArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 }
 
@@ -288,17 +288,17 @@ func (o ParameterGroupOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
 func (o ParameterGroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The family of the Neptune parameter group.
+// Family of the Neptune parameter group.
 func (o ParameterGroupOutput) Family() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.Family }).(pulumi.StringOutput)
 }
 
-// The name of the Neptune parameter.
+// Name of the Neptune parameter group.
 func (o ParameterGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -308,7 +308,7 @@ func (o ParameterGroupOutput) NamePrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.NamePrefix }).(pulumi.StringOutput)
 }
 
-// A list of Neptune parameters to apply.
+// List of Neptune parameters to apply.
 func (o ParameterGroupOutput) Parameters() ParameterGroupParameterArrayOutput {
 	return o.ApplyT(func(v *ParameterGroup) ParameterGroupParameterArrayOutput { return v.Parameters }).(ParameterGroupParameterArrayOutput)
 }
@@ -318,12 +318,12 @@ func (o ParameterGroupOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o ParameterGroupOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o ParameterGroupOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ParameterGroup) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

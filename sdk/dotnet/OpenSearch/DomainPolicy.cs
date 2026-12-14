@@ -91,7 +91,7 @@ namespace Pulumi.Aws.OpenSearch
     public partial class DomainPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// IAM policy document specifying the access policies for the domain
+        /// IAM policy document specifying the access policies for the domain.
         /// </summary>
         [Output("accessPolicies")]
         public Output<string> AccessPolicies { get; private set; } = null!;
@@ -155,7 +155,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class DomainPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// IAM policy document specifying the access policies for the domain
+        /// IAM policy document specifying the access policies for the domain.
         /// </summary>
         [Input("accessPolicies", required: true)]
         public Input<string> AccessPolicies { get; set; } = null!;
@@ -181,7 +181,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class DomainPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// IAM policy document specifying the access policies for the domain
+        /// IAM policy document specifying the access policies for the domain.
         /// </summary>
         [Input("accessPolicies")]
         public Input<string>? AccessPolicies { get; set; }

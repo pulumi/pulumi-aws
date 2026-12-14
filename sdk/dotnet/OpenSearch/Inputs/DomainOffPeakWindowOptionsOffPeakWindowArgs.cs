@@ -13,7 +13,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
     public sealed class DomainOffPeakWindowOptionsOffPeakWindowArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// 10h window for updates
+        /// Configuration block for the 10-hour window for updates. Detailed below.
         /// </summary>
         [Input("windowStartTime")]
         public Input<Inputs.DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs>? WindowStartTime { get; set; }

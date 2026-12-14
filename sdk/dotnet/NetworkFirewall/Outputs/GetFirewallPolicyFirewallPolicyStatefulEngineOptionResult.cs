@@ -13,8 +13,17 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatefulEngineOptionResult
     {
+        /// <summary>
+        /// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `FlowTimeouts` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutResult> FlowTimeouts;
+        /// <summary>
+        /// How the order of stateful rule evaluation is managed for the policy.
+        /// </summary>
         public readonly string RuleOrder;
+        /// <summary>
+        /// How traffic that has broken midstream is treated.
+        /// </summary>
         public readonly string StreamExceptionPolicy;
 
         [OutputConstructor]

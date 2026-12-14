@@ -81,7 +81,7 @@ export class FirewallTransitGatewayAttachmentAccepter extends pulumi.CustomResou
     declare public readonly region: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.networkfirewall.FirewallTransitGatewayAttachmentAccepterTimeouts | undefined>;
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      */
     declare public readonly transitGatewayAttachmentId: pulumi.Output<string>;
 
@@ -125,7 +125,7 @@ export interface FirewallTransitGatewayAttachmentAccepterState {
     region?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.FirewallTransitGatewayAttachmentAccepterTimeouts | undefined>;
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      */
     transitGatewayAttachmentId?: pulumi.Input<string | undefined>;
 }
@@ -140,7 +140,7 @@ export interface FirewallTransitGatewayAttachmentAccepterArgs {
     region?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.FirewallTransitGatewayAttachmentAccepterTimeouts | undefined>;
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      */
     transitGatewayAttachmentId: pulumi.Input<string>;
 }

@@ -193,14 +193,14 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.encryptionAtRestOptions);
     }
     /**
-     * The list of ingestion endpoints for the pipeline, which you can send data to.
+     * List of ingestion endpoints for the pipeline, which you can send data to.
      * 
      */
     @Export(name="ingestEndpointUrls", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> ingestEndpointUrls;
 
     /**
-     * @return The list of ingestion endpoints for the pipeline, which you can send data to.
+     * @return List of ingestion endpoints for the pipeline, which you can send data to.
      * 
      */
     public Output<List<String>> ingestEndpointUrls() {
@@ -221,28 +221,28 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.logPublishingOptions);
     }
     /**
-     * The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     @Export(name="maxUnits", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxUnits;
 
     /**
-     * @return The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * @return Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     public Output<Integer> maxUnits() {
         return this.maxUnits;
     }
     /**
-     * The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     @Export(name="minUnits", refs={Integer.class}, tree="[0]")
     private Output<Integer> minUnits;
 
     /**
-     * @return The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+     * @return Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
      * 
      */
     public Output<Integer> minUnits() {
@@ -263,14 +263,14 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return this.pipelineArn;
     }
     /**
-     * The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+     * Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
      * 
      */
     @Export(name="pipelineConfigurationBody", refs={String.class}, tree="[0]")
     private Output<String> pipelineConfigurationBody;
 
     /**
-     * @return The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
+     * @return Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `&#92;n`.
      * 
      */
     public Output<String> pipelineConfigurationBody() {
@@ -323,14 +323,14 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {

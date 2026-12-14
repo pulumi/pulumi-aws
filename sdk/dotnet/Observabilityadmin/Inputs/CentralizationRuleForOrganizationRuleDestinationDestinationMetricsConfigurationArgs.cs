@@ -13,7 +13,7 @@ namespace Pulumi.Aws.Observabilityadmin.Inputs
     public sealed class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Configuration block for metrics backup settings. See `DestinationMetricsBackupConfiguration` below.
+        /// Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
         /// </summary>
         [Input("backupConfiguration")]
         public Input<Inputs.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs>? BackupConfiguration { get; set; }

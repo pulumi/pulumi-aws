@@ -26,7 +26,7 @@ func LookupPolicy(ctx *pulumi.Context, args *LookupPolicyArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getPolicy.
 type LookupPolicyArgs struct {
-	// The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+	// Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
 	PolicyId string `pulumi:"policyId"`
 }
 
@@ -34,18 +34,18 @@ type LookupPolicyArgs struct {
 type LookupPolicyResult struct {
 	// ARN of the policy.
 	Arn string `pulumi:"arn"`
-	// Indicates if a policy is an AWS managed policy.
+	// Whether the policy is an AWS managed policy.
 	AwsManaged bool `pulumi:"awsManaged"`
-	// The text content of the policy.
+	// Text content of the policy.
 	Content string `pulumi:"content"`
-	// The description of the policy.
+	// Description of the policy.
 	Description string `pulumi:"description"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The friendly name of the policy.
+	// Friendly name of the policy.
 	Name     string `pulumi:"name"`
 	PolicyId string `pulumi:"policyId"`
-	// The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+	// Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
 	Type string `pulumi:"type"`
 }
 
@@ -56,7 +56,7 @@ func LookupPolicyOutput(ctx *pulumi.Context, args LookupPolicyOutputArgs, opts .
 
 // A collection of arguments for invoking getPolicy.
 type LookupPolicyOutputArgs struct {
-	// The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+	// Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
 }
 
@@ -84,17 +84,17 @@ func (o LookupPolicyResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPolicyResult) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Indicates if a policy is an AWS managed policy.
+// Whether the policy is an AWS managed policy.
 func (o LookupPolicyResultOutput) AwsManaged() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupPolicyResult) bool { return v.AwsManaged }).(pulumi.BoolOutput)
 }
 
-// The text content of the policy.
+// Text content of the policy.
 func (o LookupPolicyResultOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPolicyResult) string { return v.Content }).(pulumi.StringOutput)
 }
 
-// The description of the policy.
+// Description of the policy.
 func (o LookupPolicyResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPolicyResult) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -104,7 +104,7 @@ func (o LookupPolicyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPolicyResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The friendly name of the policy.
+// Friendly name of the policy.
 func (o LookupPolicyResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPolicyResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -113,7 +113,7 @@ func (o LookupPolicyResultOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPolicyResult) string { return v.PolicyId }).(pulumi.StringOutput)
 }
 
-// The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+// Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
 func (o LookupPolicyResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPolicyResult) string { return v.Type }).(pulumi.StringOutput)
 }

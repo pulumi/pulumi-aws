@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Observabilityadmin.Outputs
     public sealed class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration
     {
         /// <summary>
-        /// Configuration block for metrics backup settings. See `DestinationMetricsBackupConfiguration` below.
+        /// Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
         /// </summary>
         public readonly Outputs.CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration? BackupConfiguration;
 

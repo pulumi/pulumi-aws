@@ -17,9 +17,17 @@ public final class NetworkInterfaceAttachmentArgs extends com.pulumi.resources.R
 
     public static final NetworkInterfaceAttachmentArgs Empty = new NetworkInterfaceAttachmentArgs();
 
+    /**
+     * ID of the network interface attachment.
+     * 
+     */
     @Import(name="attachmentId")
     private @Nullable Output<String> attachmentId;
 
+    /**
+     * @return ID of the network interface attachment.
+     * 
+     */
     public Optional<Output<String>> attachmentId() {
         return Optional.ofNullable(this.attachmentId);
     }
@@ -96,11 +104,23 @@ public final class NetworkInterfaceAttachmentArgs extends com.pulumi.resources.R
             $ = new NetworkInterfaceAttachmentArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param attachmentId ID of the network interface attachment.
+         * 
+         * @return builder
+         * 
+         */
         public Builder attachmentId(@Nullable Output<String> attachmentId) {
             $.attachmentId = attachmentId;
             return this;
         }
 
+        /**
+         * @param attachmentId ID of the network interface attachment.
+         * 
+         * @return builder
+         * 
+         */
         public Builder attachmentId(String attachmentId) {
             return attachmentId(Output.of(attachmentId));
         }

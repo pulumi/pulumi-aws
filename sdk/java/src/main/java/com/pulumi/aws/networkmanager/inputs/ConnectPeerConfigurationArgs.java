@@ -17,9 +17,17 @@ public final class ConnectPeerConfigurationArgs extends com.pulumi.resources.Res
 
     public static final ConnectPeerConfigurationArgs Empty = new ConnectPeerConfigurationArgs();
 
+    /**
+     * BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+     * 
+     */
     @Import(name="bgpConfigurations")
     private @Nullable Output<List<ConnectPeerConfigurationBgpConfigurationArgs>> bgpConfigurations;
 
+    /**
+     * @return BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+     * 
+     */
     public Optional<Output<List<ConnectPeerConfigurationBgpConfigurationArgs>>> bgpConfigurations() {
         return Optional.ofNullable(this.bgpConfigurations);
     }
@@ -73,9 +81,17 @@ public final class ConnectPeerConfigurationArgs extends com.pulumi.resources.Res
         return Optional.ofNullable(this.peerAddress);
     }
 
+    /**
+     * Tunnel protocol used for the Connect peer.
+     * 
+     */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
+    /**
+     * @return Tunnel protocol used for the Connect peer.
+     * 
+     */
     public Optional<Output<String>> protocol() {
         return Optional.ofNullable(this.protocol);
     }
@@ -108,15 +124,33 @@ public final class ConnectPeerConfigurationArgs extends com.pulumi.resources.Res
             $ = new ConnectPeerConfigurationArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param bgpConfigurations BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder bgpConfigurations(@Nullable Output<List<ConnectPeerConfigurationBgpConfigurationArgs>> bgpConfigurations) {
             $.bgpConfigurations = bgpConfigurations;
             return this;
         }
 
+        /**
+         * @param bgpConfigurations BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder bgpConfigurations(List<ConnectPeerConfigurationBgpConfigurationArgs> bgpConfigurations) {
             return bgpConfigurations(Output.of(bgpConfigurations));
         }
 
+        /**
+         * @param bgpConfigurations BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder bgpConfigurations(ConnectPeerConfigurationBgpConfigurationArgs... bgpConfigurations) {
             return bgpConfigurations(List.of(bgpConfigurations));
         }
@@ -198,11 +232,23 @@ public final class ConnectPeerConfigurationArgs extends com.pulumi.resources.Res
             return peerAddress(Output.of(peerAddress));
         }
 
+        /**
+         * @param protocol Tunnel protocol used for the Connect peer.
+         * 
+         * @return builder
+         * 
+         */
         public Builder protocol(@Nullable Output<String> protocol) {
             $.protocol = protocol;
             return this;
         }
 
+        /**
+         * @param protocol Tunnel protocol used for the Connect peer.
+         * 
+         * @return builder
+         * 
+         */
         public Builder protocol(String protocol) {
             return protocol(Output.of(protocol));
         }

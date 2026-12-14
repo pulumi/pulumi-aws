@@ -21,14 +21,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     public static final MonitorState Empty = new MonitorState();
 
     /**
-     * The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+     * Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
      * 
      */
     @Import(name="localResources")
     private @Nullable Output<List<MonitorLocalResourceArgs>> localResources;
 
     /**
-     * @return The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+     * @return Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
      * 
      */
     public Optional<Output<List<MonitorLocalResourceArgs>>> localResources() {
@@ -51,14 +51,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the monitor. Cannot be changed after creation.
+     * Name of the monitor. Cannot be changed after creation.
      * 
      */
     @Import(name="monitorName")
     private @Nullable Output<String> monitorName;
 
     /**
-     * @return The name of the monitor. Cannot be changed after creation.
+     * @return Name of the monitor. Cannot be changed after creation.
      * 
      */
     public Optional<Output<String>> monitorName() {
@@ -81,14 +81,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+     * Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
      * 
      */
     @Import(name="remoteResources")
     private @Nullable Output<List<MonitorRemoteResourceArgs>> remoteResources;
 
     /**
-     * @return The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+     * @return Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
      * 
      */
     public Optional<Output<List<MonitorRemoteResourceArgs>>> remoteResources() {
@@ -115,14 +115,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -130,14 +130,14 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -184,7 +184,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param localResources The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+         * @param localResources Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param localResources The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+         * @param localResources Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param localResources The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+         * @param localResources Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor. Cannot be changed after creation.
+         * @param monitorName Name of the monitor. Cannot be changed after creation.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param monitorName The name of the monitor. Cannot be changed after creation.
+         * @param monitorName Name of the monitor. Cannot be changed after creation.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remoteResources The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+         * @param remoteResources Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remoteResources The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+         * @param remoteResources Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remoteResources The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+         * @param remoteResources Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class MonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

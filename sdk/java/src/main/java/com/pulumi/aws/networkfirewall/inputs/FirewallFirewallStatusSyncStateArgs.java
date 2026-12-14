@@ -33,14 +33,14 @@ public final class FirewallFirewallStatusSyncStateArgs extends com.pulumi.resour
     }
 
     /**
-     * The Availability Zone where the subnet is configured.
+     * Availability Zone where the subnet is configured.
      * 
      */
     @Import(name="availabilityZone")
     private @Nullable Output<String> availabilityZone;
 
     /**
-     * @return The Availability Zone where the subnet is configured.
+     * @return Availability Zone where the subnet is configured.
      * 
      */
     public Optional<Output<String>> availabilityZone() {
@@ -104,7 +104,7 @@ public final class FirewallFirewallStatusSyncStateArgs extends com.pulumi.resour
         }
 
         /**
-         * @param availabilityZone The Availability Zone where the subnet is configured.
+         * @param availabilityZone Availability Zone where the subnet is configured.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class FirewallFirewallStatusSyncStateArgs extends com.pulumi.resour
         }
 
         /**
-         * @param availabilityZone The Availability Zone where the subnet is configured.
+         * @param availabilityZone Availability Zone where the subnet is configured.
          * 
          * @return builder
          * 

@@ -118,28 +118,28 @@ public class NetworkInterface extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      * 
      */
     @Export(name="attachments", refs={List.class,NetworkInterfaceAttachment.class}, tree="[0,1]")
     private Output<List<NetworkInterfaceAttachment>> attachments;
 
     /**
-     * @return Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * @return Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      * 
      */
     public Output<List<NetworkInterfaceAttachment>> attachments() {
         return this.attachments;
     }
     /**
-     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      * 
      */
     @Export(name="connectionTrackingSpecification", refs={NetworkInterfaceConnectionTrackingSpecification.class}, tree="[0]")
     private Output<NetworkInterfaceConnectionTrackingSpecification> connectionTrackingSpecification;
 
     /**
-     * @return Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * @return Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      * 
      */
     public Output<NetworkInterfaceConnectionTrackingSpecification> connectionTrackingSpecification() {
@@ -160,14 +160,14 @@ public class NetworkInterface extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      * 
      */
     @Export(name="enaSrdSpecification", refs={NetworkInterfaceEnaSrdSpecification.class}, tree="[0]")
     private Output</* @Nullable */ NetworkInterfaceEnaSrdSpecification> enaSrdSpecification;
 
     /**
-     * @return Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * @return Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      * 
      */
     public Output<Optional<NetworkInterfaceEnaSrdSpecification>> enaSrdSpecification() {
@@ -327,9 +327,17 @@ public class NetworkInterface extends com.pulumi.resources.CustomResource {
     public Output<String> macAddress() {
         return this.macAddress;
     }
+    /**
+     * ARN of the Outpost.
+     * 
+     */
     @Export(name="outpostArn", refs={String.class}, tree="[0]")
     private Output<String> outpostArn;
 
+    /**
+     * @return ARN of the Outpost.
+     * 
+     */
     public Output<String> outpostArn() {
         return this.outpostArn;
     }
@@ -361,9 +369,17 @@ public class NetworkInterface extends com.pulumi.resources.CustomResource {
     public Output<String> privateDnsName() {
         return this.privateDnsName;
     }
+    /**
+     * Primary private IP address of the network interface within the subnet.
+     * 
+     */
     @Export(name="privateIp", refs={String.class}, tree="[0]")
     private Output<String> privateIp;
 
+    /**
+     * @return Primary private IP address of the network interface within the subnet.
+     * 
+     */
     public Output<String> privateIp() {
         return this.privateIp;
     }

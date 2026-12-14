@@ -13,6 +13,9 @@ namespace Pulumi.Aws.Ec2.Outputs
     [OutputType]
     public sealed class NetworkInterfaceAttachment
     {
+        /// <summary>
+        /// ID of the network interface attachment.
+        /// </summary>
         public readonly string? AttachmentId;
         /// <summary>
         /// Integer to define the devices index.

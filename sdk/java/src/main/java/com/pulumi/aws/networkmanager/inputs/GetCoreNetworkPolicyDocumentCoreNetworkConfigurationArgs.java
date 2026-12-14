@@ -35,14 +35,14 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
     }
 
     /**
-     * Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
+     * Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
      * 
      */
     @Import(name="dnsSupport")
     private @Nullable Output<Boolean> dnsSupport;
 
     /**
-     * @return Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
+     * @return Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
      * 
      */
     public Optional<Output<Boolean>> dnsSupport() {
@@ -50,14 +50,14 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
     }
 
     /**
-     * A block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
+     * Block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
      * 
      */
     @Import(name="edgeLocations", required=true)
     private Output<List<GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs>> edgeLocations;
 
     /**
-     * @return A block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
+     * @return Block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
      * 
      */
     public Output<List<GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocationArgs>> edgeLocations() {
@@ -65,14 +65,14 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
     }
 
     /**
-     * The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+     * Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
      * 
      */
     @Import(name="insideCidrBlocks")
     private @Nullable Output<List<String>> insideCidrBlocks;
 
     /**
-     * @return The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+     * @return Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
      * 
      */
     public Optional<Output<List<String>>> insideCidrBlocks() {
@@ -80,14 +80,14 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
     }
 
     /**
-     * — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+     * Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
      * 
      */
     @Import(name="securityGroupReferencingSupport")
     private @Nullable Output<Boolean> securityGroupReferencingSupport;
 
     /**
-     * @return — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+     * @return Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
      * 
      */
     public Optional<Output<Boolean>> securityGroupReferencingSupport() {
@@ -95,14 +95,14 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
     }
 
     /**
-     * Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+     * Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
      * 
      */
     @Import(name="vpnEcmpSupport")
     private @Nullable Output<Boolean> vpnEcmpSupport;
 
     /**
-     * @return Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+     * @return Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
      * 
      */
     public Optional<Output<Boolean>> vpnEcmpSupport() {
@@ -170,7 +170,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param dnsSupport Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
+         * @param dnsSupport Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param dnsSupport Indicates whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
+         * @param dnsSupport Whether DNS resolution is enabled for the core network. The value can be either `true` or `false`. When set to `true`, DNS resolution is enabled for VPCs attached to the core network, allowing resources in different VPCs to resolve each other&#39;s domain names. The default is `true`.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param edgeLocations A block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
+         * @param edgeLocations Block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param edgeLocations A block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
+         * @param edgeLocations Block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param edgeLocations A block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
+         * @param edgeLocations Block value of AWS Region locations where you&#39;re creating Core Network Edges. Detailed below.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param insideCidrBlocks The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+         * @param insideCidrBlocks Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param insideCidrBlocks The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+         * @param insideCidrBlocks Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param insideCidrBlocks The Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. an Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
+         * @param insideCidrBlocks Classless Inter-Domain Routing (CIDR) block range used to create tunnels for AWS Transit Gateway Connect. The format is standard AWS CIDR range (for example, `10.0.1.0/24`). You can optionally define the inside CIDR in the Core Network Edges section per Region. The minimum is a `/24` for IPv4 or `/64` for IPv6. You can provide multiple `/24` subnets or a larger CIDR range. If you define a larger CIDR range, new Core Network Edges will be automatically assigned `/24` and `/64` subnets from the larger CIDR. An Inside CIDR block is required for attaching Connect attachments to a Core Network Edge.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param securityGroupReferencingSupport — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+         * @param securityGroupReferencingSupport Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param securityGroupReferencingSupport — (Optional) Indicates whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
+         * @param securityGroupReferencingSupport Whether security group referencing is enabled for the core network. The value can be either `true` or `false`. When set to `true`, security groups in one VPC can reference security groups in another VPC attached to the core network, enabling more flexible security configurations across your network. The default is `false`.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param vpnEcmpSupport Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+         * @param vpnEcmpSupport Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationArgs exte
         }
 
         /**
-         * @param vpnEcmpSupport Indicates whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
+         * @param vpnEcmpSupport Whether the core network forwards traffic over multiple equal-cost routes using VPN. The value can be either `true` or `false`. The default is `true`.
          * 
          * @return builder
          * 

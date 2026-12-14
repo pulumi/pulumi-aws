@@ -92,13 +92,13 @@ namespace Pulumi.Aws.Ec2
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+        /// Configuration block to define the attachment of the ENI. See `Attachment` Block below for more details!
         /// </summary>
         [Output("attachments")]
         public Output<ImmutableArray<Outputs.NetworkInterfaceAttachment>> Attachments { get; private set; } = null!;
 
         /// <summary>
-        /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `ConnectionTrackingSpecification` Block below for more details.
         /// </summary>
         [Output("connectionTrackingSpecification")]
         public Output<Outputs.NetworkInterfaceConnectionTrackingSpecification> ConnectionTrackingSpecification { get; private set; } = null!;
@@ -110,7 +110,7 @@ namespace Pulumi.Aws.Ec2
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `EnaSrdSpecification` Block below for more details.
         /// </summary>
         [Output("enaSrdSpecification")]
         public Output<Outputs.NetworkInterfaceEnaSrdSpecification?> EnaSrdSpecification { get; private set; } = null!;
@@ -181,6 +181,9 @@ namespace Pulumi.Aws.Ec2
         [Output("macAddress")]
         public Output<string> MacAddress { get; private set; } = null!;
 
+        /// <summary>
+        /// ARN of the Outpost.
+        /// </summary>
         [Output("outpostArn")]
         public Output<string> OutpostArn { get; private set; } = null!;
 
@@ -196,6 +199,9 @@ namespace Pulumi.Aws.Ec2
         [Output("privateDnsName")]
         public Output<string> PrivateDnsName { get; private set; } = null!;
 
+        /// <summary>
+        /// Primary private IP address of the network interface within the subnet.
+        /// </summary>
         [Output("privateIp")]
         public Output<string> PrivateIp { get; private set; } = null!;
 
@@ -311,7 +317,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<Inputs.NetworkInterfaceAttachmentArgs>? _attachments;
 
         /// <summary>
-        /// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+        /// Configuration block to define the attachment of the ENI. See `Attachment` Block below for more details!
         /// </summary>
         public InputList<Inputs.NetworkInterfaceAttachmentArgs> Attachments
         {
@@ -320,7 +326,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `ConnectionTrackingSpecification` Block below for more details.
         /// </summary>
         [Input("connectionTrackingSpecification")]
         public Input<Inputs.NetworkInterfaceConnectionTrackingSpecificationArgs>? ConnectionTrackingSpecification { get; set; }
@@ -332,7 +338,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `EnaSrdSpecification` Block below for more details.
         /// </summary>
         [Input("enaSrdSpecification")]
         public Input<Inputs.NetworkInterfaceEnaSrdSpecificationArgs>? EnaSrdSpecification { get; set; }
@@ -421,6 +427,9 @@ namespace Pulumi.Aws.Ec2
             set => _ipv6Prefixes = value;
         }
 
+        /// <summary>
+        /// Primary private IP address of the network interface within the subnet.
+        /// </summary>
         [Input("privateIp")]
         public Input<string>? PrivateIp { get; set; }
 
@@ -522,7 +531,7 @@ namespace Pulumi.Aws.Ec2
         private InputList<Inputs.NetworkInterfaceAttachmentGetArgs>? _attachments;
 
         /// <summary>
-        /// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+        /// Configuration block to define the attachment of the ENI. See `Attachment` Block below for more details!
         /// </summary>
         public InputList<Inputs.NetworkInterfaceAttachmentGetArgs> Attachments
         {
@@ -531,7 +540,7 @@ namespace Pulumi.Aws.Ec2
         }
 
         /// <summary>
-        /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+        /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `ConnectionTrackingSpecification` Block below for more details.
         /// </summary>
         [Input("connectionTrackingSpecification")]
         public Input<Inputs.NetworkInterfaceConnectionTrackingSpecificationGetArgs>? ConnectionTrackingSpecification { get; set; }
@@ -543,7 +552,7 @@ namespace Pulumi.Aws.Ec2
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+        /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `EnaSrdSpecification` Block below for more details.
         /// </summary>
         [Input("enaSrdSpecification")]
         public Input<Inputs.NetworkInterfaceEnaSrdSpecificationGetArgs>? EnaSrdSpecification { get; set; }
@@ -638,6 +647,9 @@ namespace Pulumi.Aws.Ec2
         [Input("macAddress")]
         public Input<string>? MacAddress { get; set; }
 
+        /// <summary>
+        /// ARN of the Outpost.
+        /// </summary>
         [Input("outpostArn")]
         public Input<string>? OutpostArn { get; set; }
 
@@ -653,6 +665,9 @@ namespace Pulumi.Aws.Ec2
         [Input("privateDnsName")]
         public Input<string>? PrivateDnsName { get; set; }
 
+        /// <summary>
+        /// Primary private IP address of the network interface within the subnet.
+        /// </summary>
         [Input("privateIp")]
         public Input<string>? PrivateIp { get; set; }
 

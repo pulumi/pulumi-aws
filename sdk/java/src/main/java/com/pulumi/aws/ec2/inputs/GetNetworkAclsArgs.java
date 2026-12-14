@@ -49,16 +49,14 @@ public final class GetNetworkAclsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Map of tags, each pair of which must exactly match
-     * a pair on the desired network ACLs.
+     * Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return Map of tags, each pair of which must exactly match
-     * a pair on the desired network ACLs.
+     * @return Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -160,8 +158,7 @@ public final class GetNetworkAclsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags Map of tags, each pair of which must exactly match
-         * a pair on the desired network ACLs.
+         * @param tags Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
          * 
          * @return builder
          * 
@@ -172,8 +169,7 @@ public final class GetNetworkAclsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags Map of tags, each pair of which must exactly match
-         * a pair on the desired network ACLs.
+         * @param tags Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
          * 
          * @return builder
          * 

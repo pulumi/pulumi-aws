@@ -19,13 +19,13 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         public Input<bool>? EnableTlsSessionHolding { get; set; }
 
         /// <summary>
-        /// . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+        /// Variables that you can use to override default Suricata settings in your firewall policy. See `RuleVariables` Block for details.
         /// </summary>
         [Input("policyVariables")]
         public Input<Inputs.FirewallPolicyFirewallPolicyPolicyVariablesArgs>? PolicyVariables { get; set; }
 
         /// <summary>
-        /// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+        /// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `Route53ResolvedIpValidation` Block below for details.
         /// </summary>
         [Input("route53ResolvedIpValidation")]
         public Input<Inputs.FirewallPolicyFirewallPolicyRoute53ResolvedIpValidationArgs>? Route53ResolvedIpValidation { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         }
 
         /// <summary>
-        /// A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+        /// Configuration block that defines options on how the policy handles stateful rules. See `StatefulEngineOptions` Block below for details.
         /// </summary>
         [Input("statefulEngineOptions")]
         public Input<Inputs.FirewallPolicyFirewallPolicyStatefulEngineOptionsArgs>? StatefulEngineOptions { get; set; }
@@ -52,7 +52,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs>? _statefulRuleGroupReferences;
 
         /// <summary>
-        /// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+        /// Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `StatefulRuleGroupReference` Block below for details.
         /// </summary>
         public InputList<Inputs.FirewallPolicyFirewallPolicyStatefulRuleGroupReferenceArgs> StatefulRuleGroupReferences
         {
@@ -64,7 +64,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.FirewallPolicyFirewallPolicyStatelessCustomActionArgs>? _statelessCustomActions;
 
         /// <summary>
-        /// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `StatelessDefaultActions`. See Stateless Custom Action below for details.
+        /// Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy's `StatelessDefaultActions`. See `StatelessCustomAction` Block below for details.
         /// </summary>
         public InputList<Inputs.FirewallPolicyFirewallPolicyStatelessCustomActionArgs> StatelessCustomActions
         {
@@ -76,8 +76,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<string>? _statelessDefaultActions;
 
         /// <summary>
-        /// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-        /// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        /// Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
         /// </summary>
         public InputList<string> StatelessDefaultActions
         {
@@ -89,8 +88,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<string>? _statelessFragmentDefaultActions;
 
         /// <summary>
-        /// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-        /// In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+        /// Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
         /// </summary>
         public InputList<string> StatelessFragmentDefaultActions
         {
@@ -102,7 +100,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs>? _statelessRuleGroupReferences;
 
         /// <summary>
-        /// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+        /// Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `StatelessRuleGroupReference` Block below for details.
         /// </summary>
         public InputList<Inputs.FirewallPolicyFirewallPolicyStatelessRuleGroupReferenceArgs> StatelessRuleGroupReferences
         {
@@ -111,7 +109,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         }
 
         /// <summary>
-        /// The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
+        /// ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. "You can only add a TLS inspection configuration to a new policy, not to an existing policy."  This cannot be removed from a FW Policy.
         /// </summary>
         [Input("tlsInspectionConfigurationArn")]
         public Input<string>? TlsInspectionConfigurationArn { get; set; }

@@ -16,14 +16,14 @@ public final class GraphVectorSearchConfigurationArgs extends com.pulumi.resourc
     public static final GraphVectorSearchConfigurationArgs Empty = new GraphVectorSearchConfigurationArgs();
 
     /**
-     * Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+     * Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
      * 
      */
     @Import(name="vectorSearchDimension")
     private @Nullable Output<Integer> vectorSearchDimension;
 
     /**
-     * @return Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+     * @return Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
      * 
      */
     public Optional<Output<Integer>> vectorSearchDimension() {
@@ -55,7 +55,7 @@ public final class GraphVectorSearchConfigurationArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param vectorSearchDimension Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+         * @param vectorSearchDimension Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class GraphVectorSearchConfigurationArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param vectorSearchDimension Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+         * @param vectorSearchDimension Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
          * 
          * @return builder
          * 

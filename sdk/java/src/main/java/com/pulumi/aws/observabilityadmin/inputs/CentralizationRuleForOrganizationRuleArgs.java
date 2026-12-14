@@ -16,14 +16,14 @@ public final class CentralizationRuleForOrganizationRuleArgs extends com.pulumi.
     public static final CentralizationRuleForOrganizationRuleArgs Empty = new CentralizationRuleForOrganizationRuleArgs();
 
     /**
-     * Configuration block for the destination where telemetry will be centralized. See `destination` below.
+     * Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
      * 
      */
     @Import(name="destination", required=true)
     private Output<CentralizationRuleForOrganizationRuleDestinationArgs> destination;
 
     /**
-     * @return Configuration block for the destination where telemetry will be centralized. See `destination` below.
+     * @return Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
      * 
      */
     public Output<CentralizationRuleForOrganizationRuleDestinationArgs> destination() {
@@ -31,14 +31,14 @@ public final class CentralizationRuleForOrganizationRuleArgs extends com.pulumi.
     }
 
     /**
-     * Configuration block for the source of logs to be centralized. See `source` below.
+     * Configuration block for the source of logs to be centralized. See `source` Block below.
      * 
      */
     @Import(name="source", required=true)
     private Output<CentralizationRuleForOrganizationRuleSourceArgs> source;
 
     /**
-     * @return Configuration block for the source of logs to be centralized. See `source` below.
+     * @return Configuration block for the source of logs to be centralized. See `source` Block below.
      * 
      */
     public Output<CentralizationRuleForOrganizationRuleSourceArgs> source() {
@@ -71,7 +71,7 @@ public final class CentralizationRuleForOrganizationRuleArgs extends com.pulumi.
         }
 
         /**
-         * @param destination Configuration block for the destination where telemetry will be centralized. See `destination` below.
+         * @param destination Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class CentralizationRuleForOrganizationRuleArgs extends com.pulumi.
         }
 
         /**
-         * @param destination Configuration block for the destination where telemetry will be centralized. See `destination` below.
+         * @param destination Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class CentralizationRuleForOrganizationRuleArgs extends com.pulumi.
         }
 
         /**
-         * @param source Configuration block for the source of logs to be centralized. See `source` below.
+         * @param source Configuration block for the source of logs to be centralized. See `source` Block below.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class CentralizationRuleForOrganizationRuleArgs extends com.pulumi.
         }
 
         /**
-         * @param source Configuration block for the source of logs to be centralized. See `source` below.
+         * @param source Configuration block for the source of logs to be centralized. See `source` Block below.
          * 
          * @return builder
          * 

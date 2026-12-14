@@ -16,14 +16,14 @@ public final class FirewallFirewallStatusSyncStateAttachmentArgs extends com.pul
     public static final FirewallFirewallStatusSyncStateAttachmentArgs Empty = new FirewallFirewallStatusSyncStateAttachmentArgs();
 
     /**
-     * The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+     * Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
      * 
      */
     @Import(name="endpointId")
     private @Nullable Output<String> endpointId;
 
     /**
-     * @return The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+     * @return Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
      * 
      */
     public Optional<Output<String>> endpointId() {
@@ -31,14 +31,14 @@ public final class FirewallFirewallStatusSyncStateAttachmentArgs extends com.pul
     }
 
     /**
-     * The unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
+     * Unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
      * 
      */
     @Import(name="subnetId")
     private @Nullable Output<String> subnetId;
 
     /**
-     * @return The unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
+     * @return Unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
      * 
      */
     public Optional<Output<String>> subnetId() {
@@ -71,7 +71,7 @@ public final class FirewallFirewallStatusSyncStateAttachmentArgs extends com.pul
         }
 
         /**
-         * @param endpointId The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+         * @param endpointId Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class FirewallFirewallStatusSyncStateAttachmentArgs extends com.pul
         }
 
         /**
-         * @param endpointId The identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+         * @param endpointId Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class FirewallFirewallStatusSyncStateAttachmentArgs extends com.pul
         }
 
         /**
-         * @param subnetId The unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
+         * @param subnetId Unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class FirewallFirewallStatusSyncStateAttachmentArgs extends com.pul
         }
 
         /**
-         * @param subnetId The unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
+         * @param subnetId Unique identifier of the subnet that you&#39;ve specified to be used for a firewall endpoint.
          * 
          * @return builder
          * 

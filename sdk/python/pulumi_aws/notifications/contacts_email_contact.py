@@ -25,15 +25,11 @@ class ContactsEmailContactArgs:
         """
         The set of arguments for constructing a ContactsEmailContact resource.
 
-        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email
-               pattern.
-        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-               characters, underscores, tildes, periods, and hyphens.
+        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
+        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider
-               `default_tags` configuration block
-               present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "email_address", email_address)
         if name is not None:
@@ -45,8 +41,7 @@ class ContactsEmailContactArgs:
     @pulumi.getter(name="emailAddress")
     def email_address(self) -> pulumi.Input[_builtins.str]:
         """
-        Email address for the contact. Must be between 6 and 254 characters and match an email
-        pattern.
+        Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
         """
         return pulumi.get(self, "email_address")
 
@@ -58,8 +53,7 @@ class ContactsEmailContactArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-        characters, underscores, tildes, periods, and hyphens.
+        Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 
         The following arguments are optional:
         """
@@ -73,9 +67,7 @@ class ContactsEmailContactArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of tags to assign to the resource. If configured with a provider
-        `default_tags` configuration block
-        present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -96,17 +88,12 @@ class _ContactsEmailContactState:
         Input properties used for looking up and filtering ContactsEmailContact resources.
 
         :param pulumi.Input[_builtins.str] arn: ARN of the Email Contact.
-        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email
-               pattern.
-        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-               characters, underscores, tildes, periods, and hyphens.
+        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
+        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider
-               `default_tags` configuration block
-               present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider
-               `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -135,8 +122,7 @@ class _ContactsEmailContactState:
     @pulumi.getter(name="emailAddress")
     def email_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Email address for the contact. Must be between 6 and 254 characters and match an email
-        pattern.
+        Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
         """
         return pulumi.get(self, "email_address")
 
@@ -148,8 +134,7 @@ class _ContactsEmailContactState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-        characters, underscores, tildes, periods, and hyphens.
+        Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 
         The following arguments are optional:
         """
@@ -163,9 +148,7 @@ class _ContactsEmailContactState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of tags to assign to the resource. If configured with a provider
-        `default_tags` configuration block
-        present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -177,8 +160,7 @@ class _ContactsEmailContactState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of tags assigned to the resource, including those inherited from the provider
-        `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -227,15 +209,11 @@ class ContactsEmailContact(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email
-               pattern.
-        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-               characters, underscores, tildes, periods, and hyphens.
+        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
+        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider
-               `default_tags` configuration block
-               present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
     @overload
@@ -328,17 +306,12 @@ class ContactsEmailContact(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN of the Email Contact.
-        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email
-               pattern.
-        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-               characters, underscores, tildes, periods, and hyphens.
+        :param pulumi.Input[_builtins.str] email_address: Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
+        :param pulumi.Input[_builtins.str] name: Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider
-               `default_tags` configuration block
-               present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider
-               `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -379,8 +352,7 @@ class ContactsEmailContact(pulumi.CustomResource):
     @pulumi.getter(name="emailAddress")
     def email_address(self) -> pulumi.Output[_builtins.str]:
         """
-        Email address for the contact. Must be between 6 and 254 characters and match an email
-        pattern.
+        Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
         """
         return pulumi.get(self, "email_address")
 
@@ -388,8 +360,7 @@ class ContactsEmailContact(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-        characters, underscores, tildes, periods, and hyphens.
+        Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
 
         The following arguments are optional:
         """
@@ -399,9 +370,7 @@ class ContactsEmailContact(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Map of tags to assign to the resource. If configured with a provider
-        `default_tags` configuration block
-        present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -409,8 +378,7 @@ class ContactsEmailContact(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Map of tags assigned to the resource, including those inherited from the provider
-        `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

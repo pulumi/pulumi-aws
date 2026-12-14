@@ -31,10 +31,10 @@ class VpcEndpointAssociationArgs:
         """
         The set of arguments for constructing a VpcEndpointAssociation resource.
 
-        :param pulumi.Input[_builtins.str] firewall_arn: The ARN that identifies the firewall.
-        :param pulumi.Input['VpcEndpointAssociationSubnetMappingArgs'] subnet_mapping: The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
-        :param pulumi.Input[_builtins.str] vpc_id: The unique identifier of the VPC for the endpoint association.
-        :param pulumi.Input[_builtins.str] description: A description of the VPC endpoint association.
+        :param pulumi.Input[_builtins.str] firewall_arn: ARN that identifies the firewall.
+        :param pulumi.Input['VpcEndpointAssociationSubnetMappingArgs'] subnet_mapping: ID for a subnet that's used in an association with a firewall. See `subnet_mapping` Block below for details.
+        :param pulumi.Input[_builtins.str] vpc_id: Unique identifier of the VPC for the endpoint association.
+        :param pulumi.Input[_builtins.str] description: Description of the VPC endpoint association.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -54,7 +54,7 @@ class VpcEndpointAssociationArgs:
     @pulumi.getter(name="firewallArn")
     def firewall_arn(self) -> pulumi.Input[_builtins.str]:
         """
-        The ARN that identifies the firewall.
+        ARN that identifies the firewall.
         """
         return pulumi.get(self, "firewall_arn")
 
@@ -66,7 +66,7 @@ class VpcEndpointAssociationArgs:
     @pulumi.getter(name="subnetMapping")
     def subnet_mapping(self) -> pulumi.Input['VpcEndpointAssociationSubnetMappingArgs']:
         """
-        The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        ID for a subnet that's used in an association with a firewall. See `subnet_mapping` Block below for details.
         """
         return pulumi.get(self, "subnet_mapping")
 
@@ -78,7 +78,7 @@ class VpcEndpointAssociationArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier of the VPC for the endpoint association.
+        Unique identifier of the VPC for the endpoint association.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -90,7 +90,7 @@ class VpcEndpointAssociationArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A description of the VPC endpoint association.
+        Description of the VPC endpoint association.
         """
         return pulumi.get(self, "description")
 
@@ -149,16 +149,16 @@ class _VpcEndpointAssociationState:
         """
         Input properties used for looking up and filtering VpcEndpointAssociation resources.
 
-        :param pulumi.Input[_builtins.str] description: A description of the VPC endpoint association.
-        :param pulumi.Input[_builtins.str] firewall_arn: The ARN that identifies the firewall.
+        :param pulumi.Input[_builtins.str] description: Description of the VPC endpoint association.
+        :param pulumi.Input[_builtins.str] firewall_arn: ARN that identifies the firewall.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input['VpcEndpointAssociationSubnetMappingArgs'] subnet_mapping: The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        :param pulumi.Input['VpcEndpointAssociationSubnetMappingArgs'] subnet_mapping: ID for a subnet that's used in an association with a firewall. See `subnet_mapping` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] vpc_endpoint_association_arn: ARN of the VPC Endpoint Association.
-        :param pulumi.Input[_builtins.str] vpc_endpoint_association_id: The unique identifier of the VPC endpoint association.
+        :param pulumi.Input[_builtins.str] vpc_endpoint_association_id: Unique identifier of the VPC endpoint association.
         :param pulumi.Input[Sequence[pulumi.Input['VpcEndpointAssociationVpcEndpointAssociationStatusArgs']]] vpc_endpoint_association_statuses: Nested list of information about the current status of the VPC Endpoint Association.
-        :param pulumi.Input[_builtins.str] vpc_id: The unique identifier of the VPC for the endpoint association.
+        :param pulumi.Input[_builtins.str] vpc_id: Unique identifier of the VPC for the endpoint association.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -187,7 +187,7 @@ class _VpcEndpointAssociationState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A description of the VPC endpoint association.
+        Description of the VPC endpoint association.
         """
         return pulumi.get(self, "description")
 
@@ -199,7 +199,7 @@ class _VpcEndpointAssociationState:
     @pulumi.getter(name="firewallArn")
     def firewall_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN that identifies the firewall.
+        ARN that identifies the firewall.
         """
         return pulumi.get(self, "firewall_arn")
 
@@ -223,7 +223,7 @@ class _VpcEndpointAssociationState:
     @pulumi.getter(name="subnetMapping")
     def subnet_mapping(self) -> pulumi.Input[Optional['VpcEndpointAssociationSubnetMappingArgs']]:
         """
-        The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        ID for a subnet that's used in an association with a firewall. See `subnet_mapping` Block below for details.
         """
         return pulumi.get(self, "subnet_mapping")
 
@@ -247,7 +247,7 @@ class _VpcEndpointAssociationState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -280,7 +280,7 @@ class _VpcEndpointAssociationState:
     @pulumi.getter(name="vpcEndpointAssociationId")
     def vpc_endpoint_association_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the VPC endpoint association.
+        Unique identifier of the VPC endpoint association.
         """
         return pulumi.get(self, "vpc_endpoint_association_id")
 
@@ -304,7 +304,7 @@ class _VpcEndpointAssociationState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the VPC for the endpoint association.
+        Unique identifier of the VPC for the endpoint association.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -362,12 +362,12 @@ class VpcEndpointAssociation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: A description of the VPC endpoint association.
-        :param pulumi.Input[_builtins.str] firewall_arn: The ARN that identifies the firewall.
+        :param pulumi.Input[_builtins.str] description: Description of the VPC endpoint association.
+        :param pulumi.Input[_builtins.str] firewall_arn: ARN that identifies the firewall.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Union['VpcEndpointAssociationSubnetMappingArgs', 'VpcEndpointAssociationSubnetMappingArgsDict', 'outputs.VpcEndpointAssociationSubnetMapping']] subnet_mapping: The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        :param pulumi.Input[Union['VpcEndpointAssociationSubnetMappingArgs', 'VpcEndpointAssociationSubnetMappingArgsDict', 'outputs.VpcEndpointAssociationSubnetMapping']] subnet_mapping: ID for a subnet that's used in an association with a firewall. See `subnet_mapping` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[_builtins.str] vpc_id: The unique identifier of the VPC for the endpoint association.
+        :param pulumi.Input[_builtins.str] vpc_id: Unique identifier of the VPC for the endpoint association.
         """
         ...
     @overload
@@ -484,16 +484,16 @@ class VpcEndpointAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: A description of the VPC endpoint association.
-        :param pulumi.Input[_builtins.str] firewall_arn: The ARN that identifies the firewall.
+        :param pulumi.Input[_builtins.str] description: Description of the VPC endpoint association.
+        :param pulumi.Input[_builtins.str] firewall_arn: ARN that identifies the firewall.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Union['VpcEndpointAssociationSubnetMappingArgs', 'VpcEndpointAssociationSubnetMappingArgsDict', 'outputs.VpcEndpointAssociationSubnetMapping']] subnet_mapping: The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        :param pulumi.Input[Union['VpcEndpointAssociationSubnetMappingArgs', 'VpcEndpointAssociationSubnetMappingArgsDict', 'outputs.VpcEndpointAssociationSubnetMapping']] subnet_mapping: ID for a subnet that's used in an association with a firewall. See `subnet_mapping` Block below for details.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] vpc_endpoint_association_arn: ARN of the VPC Endpoint Association.
-        :param pulumi.Input[_builtins.str] vpc_endpoint_association_id: The unique identifier of the VPC endpoint association.
+        :param pulumi.Input[_builtins.str] vpc_endpoint_association_id: Unique identifier of the VPC endpoint association.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VpcEndpointAssociationVpcEndpointAssociationStatusArgs', 'VpcEndpointAssociationVpcEndpointAssociationStatusArgsDict', 'outputs.VpcEndpointAssociationVpcEndpointAssociationStatus']]]] vpc_endpoint_association_statuses: Nested list of information about the current status of the VPC Endpoint Association.
-        :param pulumi.Input[_builtins.str] vpc_id: The unique identifier of the VPC for the endpoint association.
+        :param pulumi.Input[_builtins.str] vpc_id: Unique identifier of the VPC for the endpoint association.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -544,7 +544,7 @@ class VpcEndpointAssociation(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A description of the VPC endpoint association.
+        Description of the VPC endpoint association.
         """
         return pulumi.get(self, "description")
 
@@ -552,7 +552,7 @@ class VpcEndpointAssociation(pulumi.CustomResource):
     @pulumi.getter(name="firewallArn")
     def firewall_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN that identifies the firewall.
+        ARN that identifies the firewall.
         """
         return pulumi.get(self, "firewall_arn")
 
@@ -568,7 +568,7 @@ class VpcEndpointAssociation(pulumi.CustomResource):
     @pulumi.getter(name="subnetMapping")
     def subnet_mapping(self) -> pulumi.Output['outputs.VpcEndpointAssociationSubnetMapping']:
         """
-        The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+        ID for a subnet that's used in an association with a firewall. See `subnet_mapping` Block below for details.
         """
         return pulumi.get(self, "subnet_mapping")
 
@@ -584,7 +584,7 @@ class VpcEndpointAssociation(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -605,7 +605,7 @@ class VpcEndpointAssociation(pulumi.CustomResource):
     @pulumi.getter(name="vpcEndpointAssociationId")
     def vpc_endpoint_association_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the VPC endpoint association.
+        Unique identifier of the VPC endpoint association.
         """
         return pulumi.get(self, "vpc_endpoint_association_id")
 
@@ -621,7 +621,7 @@ class VpcEndpointAssociation(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the VPC for the endpoint association.
+        Unique identifier of the VPC for the endpoint association.
         """
         return pulumi.get(self, "vpc_id")
 

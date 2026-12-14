@@ -81,24 +81,21 @@ public class ContactsEmailContact extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * Email address for the contact. Must be between 6 and 254 characters and match an email
-     * pattern.
+     * Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
      * 
      */
     @Export(name="emailAddress", refs={String.class}, tree="[0]")
     private Output<String> emailAddress;
 
     /**
-     * @return Email address for the contact. Must be between 6 and 254 characters and match an email
-     * pattern.
+     * @return Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
      * 
      */
     public Output<String> emailAddress() {
         return this.emailAddress;
     }
     /**
-     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-     * characters, underscores, tildes, periods, and hyphens.
+     * Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
      * 
      * The following arguments are optional:
      * 
@@ -107,8 +104,7 @@ public class ContactsEmailContact extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-     * characters, underscores, tildes, periods, and hyphens.
+     * @return Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
      * 
      * The following arguments are optional:
      * 
@@ -117,34 +113,28 @@ public class ContactsEmailContact extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Map of tags to assign to the resource. If configured with a provider
-     * `defaultTags` configuration block
-     * present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return Map of tags to assign to the resource. If configured with a provider
-     * `defaultTags` configuration block
-     * present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * Map of tags assigned to the resource, including those inherited from the provider
-     * `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return Map of tags assigned to the resource, including those inherited from the provider
-     * `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

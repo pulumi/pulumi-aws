@@ -159,17 +159,17 @@ type Pipeline struct {
 	BufferOptions PipelineBufferOptionsPtrOutput `pulumi:"bufferOptions"`
 	// Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryptionAtRestOptions` below.
 	EncryptionAtRestOptions PipelineEncryptionAtRestOptionsPtrOutput `pulumi:"encryptionAtRestOptions"`
-	// The list of ingestion endpoints for the pipeline, which you can send data to.
+	// List of ingestion endpoints for the pipeline, which you can send data to.
 	IngestEndpointUrls pulumi.StringArrayOutput `pulumi:"ingestEndpointUrls"`
 	// Key-value pairs to configure log publishing. See `logPublishingOptions` below.
 	LogPublishingOptions PipelineLogPublishingOptionsPtrOutput `pulumi:"logPublishingOptions"`
-	// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MaxUnits pulumi.IntOutput `pulumi:"maxUnits"`
-	// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MinUnits pulumi.IntOutput `pulumi:"minUnits"`
 	// ARN of the pipeline.
 	PipelineArn pulumi.StringOutput `pulumi:"pipelineArn"`
-	// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+	// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
 	PipelineConfigurationBody pulumi.StringOutput `pulumi:"pipelineConfigurationBody"`
 	// Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
 	//
@@ -179,7 +179,7 @@ type Pipeline struct {
 	PipelineRoleArn pulumi.StringOutput `pulumi:"pipelineRoleArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapOutput    `pulumi:"tags"`
 	TagsAll  pulumi.StringMapOutput    `pulumi:"tagsAll"`
 	Timeouts PipelineTimeoutsPtrOutput `pulumi:"timeouts"`
@@ -233,17 +233,17 @@ type pipelineState struct {
 	BufferOptions *PipelineBufferOptions `pulumi:"bufferOptions"`
 	// Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryptionAtRestOptions` below.
 	EncryptionAtRestOptions *PipelineEncryptionAtRestOptions `pulumi:"encryptionAtRestOptions"`
-	// The list of ingestion endpoints for the pipeline, which you can send data to.
+	// List of ingestion endpoints for the pipeline, which you can send data to.
 	IngestEndpointUrls []string `pulumi:"ingestEndpointUrls"`
 	// Key-value pairs to configure log publishing. See `logPublishingOptions` below.
 	LogPublishingOptions *PipelineLogPublishingOptions `pulumi:"logPublishingOptions"`
-	// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MaxUnits *int `pulumi:"maxUnits"`
-	// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MinUnits *int `pulumi:"minUnits"`
 	// ARN of the pipeline.
 	PipelineArn *string `pulumi:"pipelineArn"`
-	// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+	// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
 	PipelineConfigurationBody *string `pulumi:"pipelineConfigurationBody"`
 	// Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
 	//
@@ -253,7 +253,7 @@ type pipelineState struct {
 	PipelineRoleArn *string `pulumi:"pipelineRoleArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string `pulumi:"tags"`
 	TagsAll  map[string]string `pulumi:"tagsAll"`
 	Timeouts *PipelineTimeouts `pulumi:"timeouts"`
@@ -266,17 +266,17 @@ type PipelineState struct {
 	BufferOptions PipelineBufferOptionsPtrInput
 	// Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryptionAtRestOptions` below.
 	EncryptionAtRestOptions PipelineEncryptionAtRestOptionsPtrInput
-	// The list of ingestion endpoints for the pipeline, which you can send data to.
+	// List of ingestion endpoints for the pipeline, which you can send data to.
 	IngestEndpointUrls pulumi.StringArrayInput
 	// Key-value pairs to configure log publishing. See `logPublishingOptions` below.
 	LogPublishingOptions PipelineLogPublishingOptionsPtrInput
-	// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MaxUnits pulumi.IntPtrInput
-	// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MinUnits pulumi.IntPtrInput
 	// ARN of the pipeline.
 	PipelineArn pulumi.StringPtrInput
-	// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+	// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
 	PipelineConfigurationBody pulumi.StringPtrInput
 	// Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
 	//
@@ -286,7 +286,7 @@ type PipelineState struct {
 	PipelineRoleArn pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	TagsAll  pulumi.StringMapInput
 	Timeouts PipelineTimeoutsPtrInput
@@ -311,11 +311,11 @@ type pipelineArgs struct {
 	EncryptionAtRestOptions *PipelineEncryptionAtRestOptions `pulumi:"encryptionAtRestOptions"`
 	// Key-value pairs to configure log publishing. See `logPublishingOptions` below.
 	LogPublishingOptions *PipelineLogPublishingOptions `pulumi:"logPublishingOptions"`
-	// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MaxUnits int `pulumi:"maxUnits"`
-	// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MinUnits int `pulumi:"minUnits"`
-	// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+	// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
 	PipelineConfigurationBody string `pulumi:"pipelineConfigurationBody"`
 	// Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
 	//
@@ -325,7 +325,7 @@ type pipelineArgs struct {
 	PipelineRoleArn *string `pulumi:"pipelineRoleArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string `pulumi:"tags"`
 	Timeouts *PipelineTimeouts `pulumi:"timeouts"`
 	// Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint. See `vpcOptions` below.
@@ -340,11 +340,11 @@ type PipelineArgs struct {
 	EncryptionAtRestOptions PipelineEncryptionAtRestOptionsPtrInput
 	// Key-value pairs to configure log publishing. See `logPublishingOptions` below.
 	LogPublishingOptions PipelineLogPublishingOptionsPtrInput
-	// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MaxUnits pulumi.IntInput
-	// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+	// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
 	MinUnits pulumi.IntInput
-	// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+	// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
 	PipelineConfigurationBody pulumi.StringInput
 	// Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
 	//
@@ -354,7 +354,7 @@ type PipelineArgs struct {
 	PipelineRoleArn pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts PipelineTimeoutsPtrInput
 	// Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint. See `vpcOptions` below.
@@ -458,7 +458,7 @@ func (o PipelineOutput) EncryptionAtRestOptions() PipelineEncryptionAtRestOption
 	return o.ApplyT(func(v *Pipeline) PipelineEncryptionAtRestOptionsPtrOutput { return v.EncryptionAtRestOptions }).(PipelineEncryptionAtRestOptionsPtrOutput)
 }
 
-// The list of ingestion endpoints for the pipeline, which you can send data to.
+// List of ingestion endpoints for the pipeline, which you can send data to.
 func (o PipelineOutput) IngestEndpointUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringArrayOutput { return v.IngestEndpointUrls }).(pulumi.StringArrayOutput)
 }
@@ -468,12 +468,12 @@ func (o PipelineOutput) LogPublishingOptions() PipelineLogPublishingOptionsPtrOu
 	return o.ApplyT(func(v *Pipeline) PipelineLogPublishingOptionsPtrOutput { return v.LogPublishingOptions }).(PipelineLogPublishingOptionsPtrOutput)
 }
 
-// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
 func (o PipelineOutput) MaxUnits() pulumi.IntOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.IntOutput { return v.MaxUnits }).(pulumi.IntOutput)
 }
 
-// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
 func (o PipelineOutput) MinUnits() pulumi.IntOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.IntOutput { return v.MinUnits }).(pulumi.IntOutput)
 }
@@ -483,7 +483,7 @@ func (o PipelineOutput) PipelineArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.PipelineArn }).(pulumi.StringOutput)
 }
 
-// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
 func (o PipelineOutput) PipelineConfigurationBody() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.PipelineConfigurationBody }).(pulumi.StringOutput)
 }
@@ -505,7 +505,7 @@ func (o PipelineOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o PipelineOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }

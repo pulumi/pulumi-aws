@@ -514,7 +514,7 @@ class PlanWorkflow(dict):
                  workflow_description: Optional[_builtins.str] = None,
                  workflow_target_region: Optional[_builtins.str] = None):
         """
-        :param _builtins.str workflow_target_action: Action to perform. Valid values: `activate`, `deactivate`.
+        :param _builtins.str workflow_target_action: Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
         :param Sequence['PlanWorkflowStepArgs'] steps: Steps in the workflow. See `workflow.step` Block for details.
         :param _builtins.str workflow_description: Description of the workflow.
         :param _builtins.str workflow_target_region: Target region for the workflow.
@@ -531,7 +531,7 @@ class PlanWorkflow(dict):
     @pulumi.getter(name="workflowTargetAction")
     def workflow_target_action(self) -> _builtins.str:
         """
-        Action to perform. Valid values: `activate`, `deactivate`.
+        Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
         """
         return pulumi.get(self, "workflow_target_action")
 
@@ -1358,17 +1358,21 @@ class PlanWorkflowStepCustomActionLambdaConfigLambda(dict):
     def __init__(__self__, *,
                  arn: _builtins.str,
                  cross_account_role: Optional[_builtins.str] = None,
-                 external_id: Optional[_builtins.str] = None):
+                 external_id: Optional[_builtins.str] = None,
+                 payload: Optional[_builtins.str] = None):
         """
         :param _builtins.str arn: ARN of the Lambda function.
         :param _builtins.str cross_account_role: ARN of the cross-account role to assume.
         :param _builtins.str external_id: External ID for cross-account role assumption.
+        :param _builtins.str payload: Custom payload passed to the Lambda invocation.
         """
         pulumi.set(__self__, "arn", arn)
         if cross_account_role is not None:
             pulumi.set(__self__, "cross_account_role", cross_account_role)
         if external_id is not None:
             pulumi.set(__self__, "external_id", external_id)
+        if payload is not None:
+            pulumi.set(__self__, "payload", payload)
 
     @_builtins.property
     @pulumi.getter
@@ -1393,6 +1397,14 @@ class PlanWorkflowStepCustomActionLambdaConfigLambda(dict):
         External ID for cross-account role assumption.
         """
         return pulumi.get(self, "external_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def payload(self) -> Optional[_builtins.str]:
+        """
+        Custom payload passed to the Lambda invocation.
+        """
+        return pulumi.get(self, "payload")
 
 
 @pulumi.output_type
@@ -1543,6 +1555,8 @@ class PlanWorkflowStepEc2AsgCapacityIncreaseConfig(dict):
             suggest = "target_percent"
         elif key == "timeoutMinutes":
             suggest = "timeout_minutes"
+        elif key == "waitElbTargetGroupHealthy":
+            suggest = "wait_elb_target_group_healthy"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in PlanWorkflowStepEc2AsgCapacityIncreaseConfig. Access the value via the '{suggest}' property getter instead.")
@@ -1560,13 +1574,15 @@ class PlanWorkflowStepEc2AsgCapacityIncreaseConfig(dict):
                  asgs: Optional[Sequence['outputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsg']] = None,
                  target_percent: Optional[_builtins.int] = None,
                  timeout_minutes: Optional[_builtins.int] = None,
-                 ungraceful: Optional['outputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngraceful'] = None):
+                 ungraceful: Optional['outputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngraceful'] = None,
+                 wait_elb_target_group_healthy: Optional[_builtins.str] = None):
         """
         :param _builtins.str capacity_monitoring_approach: Capacity monitoring approach. Valid values: `sampledMaxInLast24Hours`, `autoscalingMaxInLast24Hours`.
         :param Sequence['PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs'] asgs: Auto Scaling group configuration. See `asg` Block for details.
         :param _builtins.int target_percent: Target capacity percentage.
         :param _builtins.int timeout_minutes: Timeout in minutes.
         :param 'PlanWorkflowStepEc2AsgCapacityIncreaseConfigUngracefulArgs' ungraceful: Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
+        :param _builtins.str wait_elb_target_group_healthy: Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
         """
         pulumi.set(__self__, "capacity_monitoring_approach", capacity_monitoring_approach)
         if asgs is not None:
@@ -1577,6 +1593,8 @@ class PlanWorkflowStepEc2AsgCapacityIncreaseConfig(dict):
             pulumi.set(__self__, "timeout_minutes", timeout_minutes)
         if ungraceful is not None:
             pulumi.set(__self__, "ungraceful", ungraceful)
+        if wait_elb_target_group_healthy is not None:
+            pulumi.set(__self__, "wait_elb_target_group_healthy", wait_elb_target_group_healthy)
 
     @_builtins.property
     @pulumi.getter(name="capacityMonitoringApproach")
@@ -1617,6 +1635,14 @@ class PlanWorkflowStepEc2AsgCapacityIncreaseConfig(dict):
         Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
         """
         return pulumi.get(self, "ungraceful")
+
+    @_builtins.property
+    @pulumi.getter(name="waitElbTargetGroupHealthy")
+    def wait_elb_target_group_healthy(self) -> Optional[_builtins.str]:
+        """
+        Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+        """
+        return pulumi.get(self, "wait_elb_target_group_healthy")
 
 
 @pulumi.output_type
@@ -1726,6 +1752,8 @@ class PlanWorkflowStepEcsCapacityIncreaseConfig(dict):
             suggest = "target_percent"
         elif key == "timeoutMinutes":
             suggest = "timeout_minutes"
+        elif key == "waitElbTargetGroupHealthy":
+            suggest = "wait_elb_target_group_healthy"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in PlanWorkflowStepEcsCapacityIncreaseConfig. Access the value via the '{suggest}' property getter instead.")
@@ -1743,13 +1771,15 @@ class PlanWorkflowStepEcsCapacityIncreaseConfig(dict):
                  services: Optional[Sequence['outputs.PlanWorkflowStepEcsCapacityIncreaseConfigService']] = None,
                  target_percent: Optional[_builtins.int] = None,
                  timeout_minutes: Optional[_builtins.int] = None,
-                 ungraceful: Optional['outputs.PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful'] = None):
+                 ungraceful: Optional['outputs.PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful'] = None,
+                 wait_elb_target_group_healthy: Optional[_builtins.str] = None):
         """
         :param _builtins.str capacity_monitoring_approach: Capacity monitoring approach. Valid values: `sampledMaxInLast24Hours`, `containerInsightsMaxInLast24Hours`.
         :param Sequence['PlanWorkflowStepEcsCapacityIncreaseConfigServiceArgs'] services: ECS service configuration. See `service` Block for details.
         :param _builtins.int target_percent: Target capacity percentage.
         :param _builtins.int timeout_minutes: Timeout in minutes.
         :param 'PlanWorkflowStepEcsCapacityIncreaseConfigUngracefulArgs' ungraceful: Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
+        :param _builtins.str wait_elb_target_group_healthy: Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
         """
         pulumi.set(__self__, "capacity_monitoring_approach", capacity_monitoring_approach)
         if services is not None:
@@ -1760,6 +1790,8 @@ class PlanWorkflowStepEcsCapacityIncreaseConfig(dict):
             pulumi.set(__self__, "timeout_minutes", timeout_minutes)
         if ungraceful is not None:
             pulumi.set(__self__, "ungraceful", ungraceful)
+        if wait_elb_target_group_healthy is not None:
+            pulumi.set(__self__, "wait_elb_target_group_healthy", wait_elb_target_group_healthy)
 
     @_builtins.property
     @pulumi.getter(name="capacityMonitoringApproach")
@@ -1800,6 +1832,14 @@ class PlanWorkflowStepEcsCapacityIncreaseConfig(dict):
         Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
         """
         return pulumi.get(self, "ungraceful")
+
+    @_builtins.property
+    @pulumi.getter(name="waitElbTargetGroupHealthy")
+    def wait_elb_target_group_healthy(self) -> Optional[_builtins.str]:
+        """
+        Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+        """
+        return pulumi.get(self, "wait_elb_target_group_healthy")
 
 
 @pulumi.output_type
@@ -3533,17 +3573,21 @@ class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda(dict):
     def __init__(__self__, *,
                  arn: _builtins.str,
                  cross_account_role: Optional[_builtins.str] = None,
-                 external_id: Optional[_builtins.str] = None):
+                 external_id: Optional[_builtins.str] = None,
+                 payload: Optional[_builtins.str] = None):
         """
         :param _builtins.str arn: ARN of the Lambda function.
         :param _builtins.str cross_account_role: ARN of the cross-account role to assume.
         :param _builtins.str external_id: External ID for cross-account role assumption.
+        :param _builtins.str payload: Custom payload passed to the Lambda invocation.
         """
         pulumi.set(__self__, "arn", arn)
         if cross_account_role is not None:
             pulumi.set(__self__, "cross_account_role", cross_account_role)
         if external_id is not None:
             pulumi.set(__self__, "external_id", external_id)
+        if payload is not None:
+            pulumi.set(__self__, "payload", payload)
 
     @_builtins.property
     @pulumi.getter
@@ -3568,6 +3612,14 @@ class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambda(dict):
         External ID for cross-account role assumption.
         """
         return pulumi.get(self, "external_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def payload(self) -> Optional[_builtins.str]:
+        """
+        Custom payload passed to the Lambda invocation.
+        """
+        return pulumi.get(self, "payload")
 
 
 @pulumi.output_type
@@ -3718,6 +3770,8 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig(dict):
             suggest = "target_percent"
         elif key == "timeoutMinutes":
             suggest = "timeout_minutes"
+        elif key == "waitElbTargetGroupHealthy":
+            suggest = "wait_elb_target_group_healthy"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig. Access the value via the '{suggest}' property getter instead.")
@@ -3735,13 +3789,15 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig(dict):
                  asgs: Optional[Sequence['outputs.PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigAsg']] = None,
                  target_percent: Optional[_builtins.int] = None,
                  timeout_minutes: Optional[_builtins.int] = None,
-                 ungraceful: Optional['outputs.PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful'] = None):
+                 ungraceful: Optional['outputs.PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful'] = None,
+                 wait_elb_target_group_healthy: Optional[_builtins.str] = None):
         """
         :param _builtins.str capacity_monitoring_approach: Capacity monitoring approach. Valid values: `sampledMaxInLast24Hours`, `autoscalingMaxInLast24Hours`.
         :param Sequence['PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigAsgArgs'] asgs: Auto Scaling group configuration. See `asg` Block for details.
         :param _builtins.int target_percent: Target capacity percentage.
         :param _builtins.int timeout_minutes: Timeout in minutes.
         :param 'PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngracefulArgs' ungraceful: Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
+        :param _builtins.str wait_elb_target_group_healthy: Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
         """
         pulumi.set(__self__, "capacity_monitoring_approach", capacity_monitoring_approach)
         if asgs is not None:
@@ -3752,6 +3808,8 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig(dict):
             pulumi.set(__self__, "timeout_minutes", timeout_minutes)
         if ungraceful is not None:
             pulumi.set(__self__, "ungraceful", ungraceful)
+        if wait_elb_target_group_healthy is not None:
+            pulumi.set(__self__, "wait_elb_target_group_healthy", wait_elb_target_group_healthy)
 
     @_builtins.property
     @pulumi.getter(name="capacityMonitoringApproach")
@@ -3792,6 +3850,14 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig(dict):
         Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
         """
         return pulumi.get(self, "ungraceful")
+
+    @_builtins.property
+    @pulumi.getter(name="waitElbTargetGroupHealthy")
+    def wait_elb_target_group_healthy(self) -> Optional[_builtins.str]:
+        """
+        Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+        """
+        return pulumi.get(self, "wait_elb_target_group_healthy")
 
 
 @pulumi.output_type
@@ -3901,6 +3967,8 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig(dict):
             suggest = "target_percent"
         elif key == "timeoutMinutes":
             suggest = "timeout_minutes"
+        elif key == "waitElbTargetGroupHealthy":
+            suggest = "wait_elb_target_group_healthy"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig. Access the value via the '{suggest}' property getter instead.")
@@ -3918,13 +3986,15 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig(dict):
                  services: Optional[Sequence['outputs.PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigService']] = None,
                  target_percent: Optional[_builtins.int] = None,
                  timeout_minutes: Optional[_builtins.int] = None,
-                 ungraceful: Optional['outputs.PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful'] = None):
+                 ungraceful: Optional['outputs.PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful'] = None,
+                 wait_elb_target_group_healthy: Optional[_builtins.str] = None):
         """
         :param _builtins.str capacity_monitoring_approach: Capacity monitoring approach. Valid values: `sampledMaxInLast24Hours`, `containerInsightsMaxInLast24Hours`.
         :param Sequence['PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigServiceArgs'] services: ECS service configuration. See `service` Block for details.
         :param _builtins.int target_percent: Target capacity percentage.
         :param _builtins.int timeout_minutes: Timeout in minutes.
         :param 'PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngracefulArgs' ungraceful: Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
+        :param _builtins.str wait_elb_target_group_healthy: Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
         """
         pulumi.set(__self__, "capacity_monitoring_approach", capacity_monitoring_approach)
         if services is not None:
@@ -3935,6 +4005,8 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig(dict):
             pulumi.set(__self__, "timeout_minutes", timeout_minutes)
         if ungraceful is not None:
             pulumi.set(__self__, "ungraceful", ungraceful)
+        if wait_elb_target_group_healthy is not None:
+            pulumi.set(__self__, "wait_elb_target_group_healthy", wait_elb_target_group_healthy)
 
     @_builtins.property
     @pulumi.getter(name="capacityMonitoringApproach")
@@ -3975,6 +4047,14 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig(dict):
         Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
         """
         return pulumi.get(self, "ungraceful")
+
+    @_builtins.property
+    @pulumi.getter(name="waitElbTargetGroupHealthy")
+    def wait_elb_target_group_healthy(self) -> Optional[_builtins.str]:
+        """
+        Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+        """
+        return pulumi.get(self, "wait_elb_target_group_healthy")
 
 
 @pulumi.output_type

@@ -92,13 +92,13 @@ type NetworkInterface struct {
 
 	// ARN of the network interface.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+	// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
 	Attachments NetworkInterfaceAttachmentTypeArrayOutput `pulumi:"attachments"`
-	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
 	ConnectionTrackingSpecification NetworkInterfaceConnectionTrackingSpecificationOutput `pulumi:"connectionTrackingSpecification"`
 	// Description for the network interface.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
 	EnaSrdSpecification NetworkInterfaceEnaSrdSpecificationPtrOutput `pulumi:"enaSrdSpecification"`
 	// Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
 	EnablePrimaryIpv6 pulumi.BoolOutput `pulumi:"enablePrimaryIpv6"`
@@ -122,12 +122,14 @@ type NetworkInterface struct {
 	Ipv6Prefixes pulumi.StringArrayOutput `pulumi:"ipv6Prefixes"`
 	// MAC address of the network interface.
 	MacAddress pulumi.StringOutput `pulumi:"macAddress"`
+	// ARN of the Outpost.
 	OutpostArn pulumi.StringOutput `pulumi:"outpostArn"`
 	// AWS account ID of the owner of the network interface.
 	OwnerId pulumi.StringOutput `pulumi:"ownerId"`
 	// Private DNS name of the network interface (IPv4).
 	PrivateDnsName pulumi.StringOutput `pulumi:"privateDnsName"`
-	PrivateIp      pulumi.StringOutput `pulumi:"privateIp"`
+	// Primary private IP address of the network interface within the subnet.
+	PrivateIp pulumi.StringOutput `pulumi:"privateIp"`
 	// Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
 	PrivateIpListEnabled pulumi.BoolPtrOutput `pulumi:"privateIpListEnabled"`
 	// List of private IPs to assign to the ENI in sequential order. Requires setting `privateIpListEnabled` to `true`.
@@ -187,13 +189,13 @@ func GetNetworkInterface(ctx *pulumi.Context,
 type networkInterfaceState struct {
 	// ARN of the network interface.
 	Arn *string `pulumi:"arn"`
-	// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+	// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
 	Attachments []NetworkInterfaceAttachmentType `pulumi:"attachments"`
-	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
 	ConnectionTrackingSpecification *NetworkInterfaceConnectionTrackingSpecification `pulumi:"connectionTrackingSpecification"`
 	// Description for the network interface.
 	Description *string `pulumi:"description"`
-	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
 	EnaSrdSpecification *NetworkInterfaceEnaSrdSpecification `pulumi:"enaSrdSpecification"`
 	// Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
 	EnablePrimaryIpv6 *bool `pulumi:"enablePrimaryIpv6"`
@@ -217,12 +219,14 @@ type networkInterfaceState struct {
 	Ipv6Prefixes []string `pulumi:"ipv6Prefixes"`
 	// MAC address of the network interface.
 	MacAddress *string `pulumi:"macAddress"`
+	// ARN of the Outpost.
 	OutpostArn *string `pulumi:"outpostArn"`
 	// AWS account ID of the owner of the network interface.
 	OwnerId *string `pulumi:"ownerId"`
 	// Private DNS name of the network interface (IPv4).
 	PrivateDnsName *string `pulumi:"privateDnsName"`
-	PrivateIp      *string `pulumi:"privateIp"`
+	// Primary private IP address of the network interface within the subnet.
+	PrivateIp *string `pulumi:"privateIp"`
 	// Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
 	PrivateIpListEnabled *bool `pulumi:"privateIpListEnabled"`
 	// List of private IPs to assign to the ENI in sequential order. Requires setting `privateIpListEnabled` to `true`.
@@ -250,13 +254,13 @@ type networkInterfaceState struct {
 type NetworkInterfaceState struct {
 	// ARN of the network interface.
 	Arn pulumi.StringPtrInput
-	// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+	// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
 	Attachments NetworkInterfaceAttachmentTypeArrayInput
-	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
 	ConnectionTrackingSpecification NetworkInterfaceConnectionTrackingSpecificationPtrInput
 	// Description for the network interface.
 	Description pulumi.StringPtrInput
-	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
 	EnaSrdSpecification NetworkInterfaceEnaSrdSpecificationPtrInput
 	// Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
 	EnablePrimaryIpv6 pulumi.BoolPtrInput
@@ -280,12 +284,14 @@ type NetworkInterfaceState struct {
 	Ipv6Prefixes pulumi.StringArrayInput
 	// MAC address of the network interface.
 	MacAddress pulumi.StringPtrInput
+	// ARN of the Outpost.
 	OutpostArn pulumi.StringPtrInput
 	// AWS account ID of the owner of the network interface.
 	OwnerId pulumi.StringPtrInput
 	// Private DNS name of the network interface (IPv4).
 	PrivateDnsName pulumi.StringPtrInput
-	PrivateIp      pulumi.StringPtrInput
+	// Primary private IP address of the network interface within the subnet.
+	PrivateIp pulumi.StringPtrInput
 	// Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
 	PrivateIpListEnabled pulumi.BoolPtrInput
 	// List of private IPs to assign to the ENI in sequential order. Requires setting `privateIpListEnabled` to `true`.
@@ -321,13 +327,13 @@ func NetworkInterfaceExists(ctx *pulumi.Context,
 }
 
 type networkInterfaceArgs struct {
-	// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+	// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
 	Attachments []NetworkInterfaceAttachmentType `pulumi:"attachments"`
-	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
 	ConnectionTrackingSpecification *NetworkInterfaceConnectionTrackingSpecification `pulumi:"connectionTrackingSpecification"`
 	// Description for the network interface.
 	Description *string `pulumi:"description"`
-	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
 	EnaSrdSpecification *NetworkInterfaceEnaSrdSpecification `pulumi:"enaSrdSpecification"`
 	// Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
 	EnablePrimaryIpv6 *bool `pulumi:"enablePrimaryIpv6"`
@@ -349,7 +355,8 @@ type networkInterfaceArgs struct {
 	Ipv6PrefixCount *int `pulumi:"ipv6PrefixCount"`
 	// One or more IPv6 prefixes assigned to the network interface.
 	Ipv6Prefixes []string `pulumi:"ipv6Prefixes"`
-	PrivateIp    *string  `pulumi:"privateIp"`
+	// Primary private IP address of the network interface within the subnet.
+	PrivateIp *string `pulumi:"privateIp"`
 	// Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
 	PrivateIpListEnabled *bool `pulumi:"privateIpListEnabled"`
 	// List of private IPs to assign to the ENI in sequential order. Requires setting `privateIpListEnabled` to `true`.
@@ -374,13 +381,13 @@ type networkInterfaceArgs struct {
 
 // The set of arguments for constructing a NetworkInterface resource.
 type NetworkInterfaceArgs struct {
-	// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+	// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
 	Attachments NetworkInterfaceAttachmentTypeArrayInput
-	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+	// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
 	ConnectionTrackingSpecification NetworkInterfaceConnectionTrackingSpecificationPtrInput
 	// Description for the network interface.
 	Description pulumi.StringPtrInput
-	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+	// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
 	EnaSrdSpecification NetworkInterfaceEnaSrdSpecificationPtrInput
 	// Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
 	EnablePrimaryIpv6 pulumi.BoolPtrInput
@@ -402,7 +409,8 @@ type NetworkInterfaceArgs struct {
 	Ipv6PrefixCount pulumi.IntPtrInput
 	// One or more IPv6 prefixes assigned to the network interface.
 	Ipv6Prefixes pulumi.StringArrayInput
-	PrivateIp    pulumi.StringPtrInput
+	// Primary private IP address of the network interface within the subnet.
+	PrivateIp pulumi.StringPtrInput
 	// Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
 	PrivateIpListEnabled pulumi.BoolPtrInput
 	// List of private IPs to assign to the ENI in sequential order. Requires setting `privateIpListEnabled` to `true`.
@@ -517,12 +525,12 @@ func (o NetworkInterfaceOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterface) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
 func (o NetworkInterfaceOutput) Attachments() NetworkInterfaceAttachmentTypeArrayOutput {
 	return o.ApplyT(func(v *NetworkInterface) NetworkInterfaceAttachmentTypeArrayOutput { return v.Attachments }).(NetworkInterfaceAttachmentTypeArrayOutput)
 }
 
-// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
 func (o NetworkInterfaceOutput) ConnectionTrackingSpecification() NetworkInterfaceConnectionTrackingSpecificationOutput {
 	return o.ApplyT(func(v *NetworkInterface) NetworkInterfaceConnectionTrackingSpecificationOutput {
 		return v.ConnectionTrackingSpecification
@@ -534,7 +542,7 @@ func (o NetworkInterfaceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkInterface) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
 func (o NetworkInterfaceOutput) EnaSrdSpecification() NetworkInterfaceEnaSrdSpecificationPtrOutput {
 	return o.ApplyT(func(v *NetworkInterface) NetworkInterfaceEnaSrdSpecificationPtrOutput { return v.EnaSrdSpecification }).(NetworkInterfaceEnaSrdSpecificationPtrOutput)
 }
@@ -594,6 +602,7 @@ func (o NetworkInterfaceOutput) MacAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterface) pulumi.StringOutput { return v.MacAddress }).(pulumi.StringOutput)
 }
 
+// ARN of the Outpost.
 func (o NetworkInterfaceOutput) OutpostArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterface) pulumi.StringOutput { return v.OutpostArn }).(pulumi.StringOutput)
 }
@@ -608,6 +617,7 @@ func (o NetworkInterfaceOutput) PrivateDnsName() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterface) pulumi.StringOutput { return v.PrivateDnsName }).(pulumi.StringOutput)
 }
 
+// Primary private IP address of the network interface within the subnet.
 func (o NetworkInterfaceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterface) pulumi.StringOutput { return v.PrivateIp }).(pulumi.StringOutput)
 }

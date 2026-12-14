@@ -33,6 +33,10 @@ namespace Pulumi.Aws.ArcRegionSwitch.Outputs
         /// Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
         /// </summary>
         public readonly Outputs.PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful? Ungraceful;
+        /// <summary>
+        /// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `Enabled`, `Disabled`.
+        /// </summary>
+        public readonly string? WaitElbTargetGroupHealthy;
 
         [OutputConstructor]
         private PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig(
@@ -44,13 +48,16 @@ namespace Pulumi.Aws.ArcRegionSwitch.Outputs
 
             int? timeoutMinutes,
 
-            Outputs.PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful? ungraceful)
+            Outputs.PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful? ungraceful,
+
+            string? waitElbTargetGroupHealthy)
         {
             Asgs = asgs;
             CapacityMonitoringApproach = capacityMonitoringApproach;
             TargetPercent = targetPercent;
             TimeoutMinutes = timeoutMinutes;
             Ungraceful = ungraceful;
+            WaitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
         }
     }
 }

@@ -45,7 +45,7 @@ namespace Pulumi.Aws.Notifications
     public partial class ManagedNotificationAccountContactAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        /// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         /// </summary>
         [Output("contactIdentifier")]
         public Output<string> ContactIdentifier { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.Aws.Notifications
     public sealed class ManagedNotificationAccountContactAssociationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        /// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         /// </summary>
         [Input("contactIdentifier", required: true)]
         public Input<string> ContactIdentifier { get; set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.Aws.Notifications
     public sealed class ManagedNotificationAccountContactAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+        /// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
         /// </summary>
         [Input("contactIdentifier")]
         public Input<string>? ContactIdentifier { get; set; }

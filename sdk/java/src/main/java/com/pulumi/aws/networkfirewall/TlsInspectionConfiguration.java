@@ -429,28 +429,28 @@ public class TlsInspectionConfiguration extends com.pulumi.resources.CustomResou
         return this.arn;
     }
     /**
-     * Certificate Manager certificate block. See Certificate Authority below for details.
+     * Certificate Manager certificate block. See `certificateAuthority` Block below for details.
      * 
      */
     @Export(name="certificateAuthorities", refs={List.class,TlsInspectionConfigurationCertificateAuthority.class}, tree="[0,1]")
     private Output<List<TlsInspectionConfigurationCertificateAuthority>> certificateAuthorities;
 
     /**
-     * @return Certificate Manager certificate block. See Certificate Authority below for details.
+     * @return Certificate Manager certificate block. See `certificateAuthority` Block below for details.
      * 
      */
     public Output<List<TlsInspectionConfigurationCertificateAuthority>> certificateAuthorities() {
         return this.certificateAuthorities;
     }
     /**
-     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+     * List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
      * 
      */
     @Export(name="certificates", refs={List.class,TlsInspectionConfigurationCertificate.class}, tree="[0,1]")
     private Output<List<TlsInspectionConfigurationCertificate>> certificates;
 
     /**
-     * @return List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+     * @return List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
      * 
      */
     public Output<List<TlsInspectionConfigurationCertificate>> certificates() {
@@ -526,9 +526,17 @@ public class TlsInspectionConfiguration extends com.pulumi.resources.CustomResou
     public Output<String> region() {
         return this.region;
     }
+    /**
+     * Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * 
+     */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
+    /**
+     * @return Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * 
+     */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
@@ -563,14 +571,14 @@ public class TlsInspectionConfiguration extends com.pulumi.resources.CustomResou
         return this.tlsInspectionConfiguration;
     }
     /**
-     * A unique identifier for the TLS inspection configuration.
+     * Unique identifier for the TLS inspection configuration.
      * 
      */
     @Export(name="tlsInspectionConfigurationId", refs={String.class}, tree="[0]")
     private Output<String> tlsInspectionConfigurationId;
 
     /**
-     * @return A unique identifier for the TLS inspection configuration.
+     * @return Unique identifier for the TLS inspection configuration.
      * 
      */
     public Output<String> tlsInspectionConfigurationId() {

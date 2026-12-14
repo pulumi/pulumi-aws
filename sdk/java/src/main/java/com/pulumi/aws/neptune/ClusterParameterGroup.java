@@ -72,56 +72,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:neptune/clusterParameterGroup:ClusterParameterGroup")
 public class ClusterParameterGroup extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the neptune cluster parameter group.
+     * ARN of the neptune cluster parameter group.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the neptune cluster parameter group.
+     * @return ARN of the neptune cluster parameter group.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The description of the neptune cluster parameter group. Defaults to &#34;Managed by Pulumi&#34;.
+     * Description of the neptune cluster parameter group. Defaults to &#34;Managed by Pulumi&#34;.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the neptune cluster parameter group. Defaults to &#34;Managed by Pulumi&#34;.
+     * @return Description of the neptune cluster parameter group. Defaults to &#34;Managed by Pulumi&#34;.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The family of the neptune cluster parameter group.
+     * Family of the neptune cluster parameter group.
      * 
      */
     @Export(name="family", refs={String.class}, tree="[0]")
     private Output<String> family;
 
     /**
-     * @return The family of the neptune cluster parameter group.
+     * @return Family of the neptune cluster parameter group.
      * 
      */
     public Output<String> family() {
         return this.family;
     }
     /**
-     * The name of the neptune parameter.
+     * Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name of the neptune parameter.
+     * @return Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
      * 
      */
     public Output<String> name() {
@@ -142,14 +142,14 @@ public class ClusterParameterGroup extends com.pulumi.resources.CustomResource {
         return this.namePrefix;
     }
     /**
-     * A list of neptune parameters to apply.
+     * List of neptune parameters to apply. See `parameter` Block below.
      * 
      */
     @Export(name="parameters", refs={List.class,ClusterParameterGroupParameter.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ClusterParameterGroupParameter>> parameters;
 
     /**
-     * @return A list of neptune parameters to apply.
+     * @return List of neptune parameters to apply. See `parameter` Block below.
      * 
      */
     public Output<Optional<List<ClusterParameterGroupParameter>>> parameters() {
@@ -170,28 +170,28 @@ public class ClusterParameterGroup extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

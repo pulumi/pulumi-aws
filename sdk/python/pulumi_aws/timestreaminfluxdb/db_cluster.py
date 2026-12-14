@@ -21,11 +21,10 @@ __all__ = ['DbClusterArgs', 'DbCluster']
 @pulumi.input_type
 class DbClusterArgs:
     def __init__(__self__, *,
-                 db_instance_type: pulumi.Input[_builtins.str],
-                 vpc_security_group_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 vpc_subnet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  allocated_storage: pulumi.Input[Optional[_builtins.int]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 db_backup_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]]] = None,
+                 db_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  db_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -39,19 +38,19 @@ class DbClusterArgs:
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  publicly_accessible: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 restore: pulumi.Input[Optional['DbClusterRestoreArgs']] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional['DbClusterTimeoutsArgs']] = None,
-                 username: pulumi.Input[Optional[_builtins.str]] = None):
+                 username: pulumi.Input[Optional[_builtins.str]] = None,
+                 vpc_security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 vpc_subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a DbCluster resource.
 
-        :param pulumi.Input[_builtins.str] db_instance_type: Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security group IDs to associate with the cluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_subnet_ids: List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-               
-               The following arguments are optional:
         :param pulumi.Input[_builtins.int] allocated_storage: Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `db_storage_type` places restrictions on this argument's minimum value. The following is a list of `db_storage_type` values and the corresponding minimum value for `allocated_storage`: ` "InfluxIOIncludedT1":  `20` ,  `"InfluxIOIncludedT2" and ` "InfluxIOIncludedT3":  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] bucket: Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
+        :param pulumi.Input[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]] db_backup_configurations: Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `db_backup_configuration` Block below.
+        :param pulumi.Input[_builtins.str] db_instance_type: Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
         :param pulumi.Input[_builtins.str] db_parameter_group_identifier: ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `db_parameter_group_identifier`, removing `db_parameter_group_identifier` will cause the cluster to be destroyed and recreated.
         :param pulumi.Input[_builtins.str] db_storage_type: Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use ` "InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for  `allocated_storage` is 400.
         :param pulumi.Input[_builtins.str] deployment_type: Type of cluster to create. Valid options are: `"MULTI_NODE_READ_REPLICAS"`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
@@ -59,22 +58,30 @@ class DbClusterArgs:
         :param pulumi.Input['DbClusterLogDeliveryConfigurationArgs'] log_delivery_configuration: Configuration for sending InfluxDB engine logs to a specified S3 bucket. This argument is updatable.
         :param pulumi.Input['DbClusterMaintenanceScheduleArgs'] maintenance_schedule: Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] name: Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+               
+               > **Note:** When the `restore` block is configured, `allocated_storage`, `db_instance_type`, `db_storage_type`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `db_instance_type` can be set to update the DB cluster in-place. `name` is always required, and `vpc_security_group_ids` and `vpc_subnet_ids` may optionally be provided to override the values from the backup.
+               
+               The following arguments are optional:
         :param pulumi.Input[_builtins.str] network_type: Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
         :param pulumi.Input[_builtins.str] organization: Name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users. Along with `bucket`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] password: Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group) as the AWS API rejects it.
         :param pulumi.Input[_builtins.int] port: Port on which the cluster accepts connections. Valid values: `1024`-`65535`. Cannot be `2375`-`2376`, `7788`-`7799`, `8090`, or `51678`-`51680`. This argument is updatable.
         :param pulumi.Input[_builtins.bool] publicly_accessible: Whether to configure the DB cluster with a public IP to facilitate access. Other resources, such as a VPC, a subnet, an internet gateway, and a route table with routes, are also required to enable public access, in addition to this argument. See "Usage with Public Internet Access Enabled" for an example configuration with all required resources for public internet access.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input['DbClusterRestoreArgs'] restore: Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] username: Username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security group IDs to associate with the cluster.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_subnet_ids: List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
         """
-        pulumi.set(__self__, "db_instance_type", db_instance_type)
-        pulumi.set(__self__, "vpc_security_group_ids", vpc_security_group_ids)
-        pulumi.set(__self__, "vpc_subnet_ids", vpc_subnet_ids)
         if allocated_storage is not None:
             pulumi.set(__self__, "allocated_storage", allocated_storage)
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
+        if db_backup_configurations is not None:
+            pulumi.set(__self__, "db_backup_configurations", db_backup_configurations)
+        if db_instance_type is not None:
+            pulumi.set(__self__, "db_instance_type", db_instance_type)
         if db_parameter_group_identifier is not None:
             pulumi.set(__self__, "db_parameter_group_identifier", db_parameter_group_identifier)
         if db_storage_type is not None:
@@ -101,50 +108,18 @@ class DbClusterArgs:
             pulumi.set(__self__, "publicly_accessible", publicly_accessible)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if restore is not None:
+            pulumi.set(__self__, "restore", restore)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if timeouts is not None:
             pulumi.set(__self__, "timeouts", timeouts)
         if username is not None:
             pulumi.set(__self__, "username", username)
-
-    @_builtins.property
-    @pulumi.getter(name="dbInstanceType")
-    def db_instance_type(self) -> pulumi.Input[_builtins.str]:
-        """
-        Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
-        """
-        return pulumi.get(self, "db_instance_type")
-
-    @db_instance_type.setter
-    def db_instance_type(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "db_instance_type", value)
-
-    @_builtins.property
-    @pulumi.getter(name="vpcSecurityGroupIds")
-    def vpc_security_group_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        """
-        List of VPC security group IDs to associate with the cluster.
-        """
-        return pulumi.get(self, "vpc_security_group_ids")
-
-    @vpc_security_group_ids.setter
-    def vpc_security_group_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "vpc_security_group_ids", value)
-
-    @_builtins.property
-    @pulumi.getter(name="vpcSubnetIds")
-    def vpc_subnet_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        """
-        List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-
-        The following arguments are optional:
-        """
-        return pulumi.get(self, "vpc_subnet_ids")
-
-    @vpc_subnet_ids.setter
-    def vpc_subnet_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "vpc_subnet_ids", value)
+        if vpc_security_group_ids is not None:
+            pulumi.set(__self__, "vpc_security_group_ids", vpc_security_group_ids)
+        if vpc_subnet_ids is not None:
+            pulumi.set(__self__, "vpc_subnet_ids", vpc_subnet_ids)
 
     @_builtins.property
     @pulumi.getter(name="allocatedStorage")
@@ -169,6 +144,30 @@ class DbClusterArgs:
     @bucket.setter
     def bucket(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dbBackupConfigurations")
+    def db_backup_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]]]:
+        """
+        Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `db_backup_configuration` Block below.
+        """
+        return pulumi.get(self, "db_backup_configurations")
+
+    @db_backup_configurations.setter
+    def db_backup_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]]]):
+        pulumi.set(self, "db_backup_configurations", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dbInstanceType")
+    def db_instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
+        """
+        return pulumi.get(self, "db_instance_type")
+
+    @db_instance_type.setter
+    def db_instance_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "db_instance_type", value)
 
     @_builtins.property
     @pulumi.getter(name="dbParameterGroupIdentifier")
@@ -247,6 +246,10 @@ class DbClusterArgs:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+
+        > **Note:** When the `restore` block is configured, `allocated_storage`, `db_instance_type`, `db_storage_type`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `db_instance_type` can be set to update the DB cluster in-place. `name` is always required, and `vpc_security_group_ids` and `vpc_subnet_ids` may optionally be provided to override the values from the backup.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "name")
 
@@ -328,6 +331,18 @@ class DbClusterArgs:
 
     @_builtins.property
     @pulumi.getter
+    def restore(self) -> pulumi.Input[Optional['DbClusterRestoreArgs']]:
+        """
+        Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+        """
+        return pulumi.get(self, "restore")
+
+    @restore.setter
+    def restore(self, value: pulumi.Input[Optional['DbClusterRestoreArgs']]):
+        pulumi.set(self, "restore", value)
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -359,6 +374,30 @@ class DbClusterArgs:
     def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
+    @_builtins.property
+    @pulumi.getter(name="vpcSecurityGroupIds")
+    def vpc_security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of VPC security group IDs to associate with the cluster.
+        """
+        return pulumi.get(self, "vpc_security_group_ids")
+
+    @vpc_security_group_ids.setter
+    def vpc_security_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "vpc_security_group_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcSubnetIds")
+    def vpc_subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
+        """
+        return pulumi.get(self, "vpc_subnet_ids")
+
+    @vpc_subnet_ids.setter
+    def vpc_subnet_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "vpc_subnet_ids", value)
+
 
 @pulumi.input_type
 class _DbClusterState:
@@ -366,6 +405,7 @@ class _DbClusterState:
                  allocated_storage: pulumi.Input[Optional[_builtins.int]] = None,
                  arn: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 db_backup_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]]] = None,
                  db_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  db_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -384,6 +424,8 @@ class _DbClusterState:
                  publicly_accessible: pulumi.Input[Optional[_builtins.bool]] = None,
                  reader_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 restore: pulumi.Input[Optional['DbClusterRestoreArgs']] = None,
+                 restored_from_db_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional['DbClusterTimeoutsArgs']] = None,
@@ -396,6 +438,7 @@ class _DbClusterState:
         :param pulumi.Input[_builtins.int] allocated_storage: Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `db_storage_type` places restrictions on this argument's minimum value. The following is a list of `db_storage_type` values and the corresponding minimum value for `allocated_storage`: ` "InfluxIOIncludedT1":  `20` ,  `"InfluxIOIncludedT2" and ` "InfluxIOIncludedT3":  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] arn: ARN of the Timestream for InfluxDB cluster.
         :param pulumi.Input[_builtins.str] bucket: Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
+        :param pulumi.Input[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]] db_backup_configurations: Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `db_backup_configuration` Block below.
         :param pulumi.Input[_builtins.str] db_instance_type: Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
         :param pulumi.Input[_builtins.str] db_parameter_group_identifier: ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `db_parameter_group_identifier`, removing `db_parameter_group_identifier` will cause the cluster to be destroyed and recreated.
         :param pulumi.Input[_builtins.str] db_storage_type: Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use ` "InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for  `allocated_storage` is 400.
@@ -407,6 +450,10 @@ class _DbClusterState:
         :param pulumi.Input['DbClusterLogDeliveryConfigurationArgs'] log_delivery_configuration: Configuration for sending InfluxDB engine logs to a specified S3 bucket. This argument is updatable.
         :param pulumi.Input['DbClusterMaintenanceScheduleArgs'] maintenance_schedule: Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] name: Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+               
+               > **Note:** When the `restore` block is configured, `allocated_storage`, `db_instance_type`, `db_storage_type`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `db_instance_type` can be set to update the DB cluster in-place. `name` is always required, and `vpc_security_group_ids` and `vpc_subnet_ids` may optionally be provided to override the values from the backup.
+               
+               The following arguments are optional:
         :param pulumi.Input[_builtins.str] network_type: Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
         :param pulumi.Input[_builtins.str] organization: Name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users. Along with `bucket`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] password: Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group) as the AWS API rejects it.
@@ -414,13 +461,13 @@ class _DbClusterState:
         :param pulumi.Input[_builtins.bool] publicly_accessible: Whether to configure the DB cluster with a public IP to facilitate access. Other resources, such as a VPC, a subnet, an internet gateway, and a route table with routes, are also required to enable public access, in addition to this argument. See "Usage with Public Internet Access Enabled" for an example configuration with all required resources for public internet access.
         :param pulumi.Input[_builtins.str] reader_endpoint: Endpoint used to connect to the Timestream for InfluxDB cluster for read-only operations.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input['DbClusterRestoreArgs'] restore: Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+        :param pulumi.Input[_builtins.str] restored_from_db_backup_id: ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] username: Username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security group IDs to associate with the cluster.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_subnet_ids: List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-               
-               The following arguments are optional:
         """
         if allocated_storage is not None:
             pulumi.set(__self__, "allocated_storage", allocated_storage)
@@ -428,6 +475,8 @@ class _DbClusterState:
             pulumi.set(__self__, "arn", arn)
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
+        if db_backup_configurations is not None:
+            pulumi.set(__self__, "db_backup_configurations", db_backup_configurations)
         if db_instance_type is not None:
             pulumi.set(__self__, "db_instance_type", db_instance_type)
         if db_parameter_group_identifier is not None:
@@ -464,6 +513,10 @@ class _DbClusterState:
             pulumi.set(__self__, "reader_endpoint", reader_endpoint)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if restore is not None:
+            pulumi.set(__self__, "restore", restore)
+        if restored_from_db_backup_id is not None:
+            pulumi.set(__self__, "restored_from_db_backup_id", restored_from_db_backup_id)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if tags_all is not None:
@@ -512,6 +565,18 @@ class _DbClusterState:
     @bucket.setter
     def bucket(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dbBackupConfigurations")
+    def db_backup_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]]]:
+        """
+        Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `db_backup_configuration` Block below.
+        """
+        return pulumi.get(self, "db_backup_configurations")
+
+    @db_backup_configurations.setter
+    def db_backup_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DbClusterDbBackupConfigurationArgs']]]]):
+        pulumi.set(self, "db_backup_configurations", value)
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceType")
@@ -638,6 +703,10 @@ class _DbClusterState:
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+
+        > **Note:** When the `restore` block is configured, `allocated_storage`, `db_instance_type`, `db_storage_type`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `db_instance_type` can be set to update the DB cluster in-place. `name` is always required, and `vpc_security_group_ids` and `vpc_subnet_ids` may optionally be provided to override the values from the backup.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "name")
 
@@ -731,6 +800,30 @@ class _DbClusterState:
 
     @_builtins.property
     @pulumi.getter
+    def restore(self) -> pulumi.Input[Optional['DbClusterRestoreArgs']]:
+        """
+        Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+        """
+        return pulumi.get(self, "restore")
+
+    @restore.setter
+    def restore(self, value: pulumi.Input[Optional['DbClusterRestoreArgs']]):
+        pulumi.set(self, "restore", value)
+
+    @_builtins.property
+    @pulumi.getter(name="restoredFromDbBackupId")
+    def restored_from_db_backup_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+        """
+        return pulumi.get(self, "restored_from_db_backup_id")
+
+    @restored_from_db_backup_id.setter
+    def restored_from_db_backup_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "restored_from_db_backup_id", value)
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -791,8 +884,6 @@ class _DbClusterState:
     def vpc_subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-
-        The following arguments are optional:
         """
         return pulumi.get(self, "vpc_subnet_ids")
 
@@ -809,6 +900,7 @@ class DbCluster(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allocated_storage: pulumi.Input[Optional[_builtins.int]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 db_backup_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbClusterDbBackupConfigurationArgs', 'DbClusterDbBackupConfigurationArgsDict', 'outputs.DbClusterDbBackupConfiguration']]]]] = None,
                  db_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  db_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -823,6 +915,7 @@ class DbCluster(pulumi.CustomResource):
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  publicly_accessible: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 restore: pulumi.Input[Optional[Union['DbClusterRestoreArgs', 'DbClusterRestoreArgsDict', 'outputs.DbClusterRestore']]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional[Union['DbClusterTimeoutsArgs', 'DbClusterTimeoutsArgsDict', 'outputs.DbClusterTimeouts']]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
@@ -958,6 +1051,58 @@ class DbCluster(pulumi.CustomResource):
             vpc_security_group_ids=[example_aws_security_group["id"]])
         ```
 
+        ### Usage with Automated Backups
+
+        You can define up to four automated backup schedules for a DB cluster. Each schedule has its own type and retention period.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.timestreaminfluxdb.DbCluster("example",
+            db_backup_configurations=[{
+                "enabled": True,
+                "type": "DAILY",
+                "retention_days": 7,
+            }],
+            allocated_storage=20,
+            bucket="example-bucket-name",
+            db_instance_type="db.influx.medium",
+            username="admin",
+            password="example-password",
+            organization="organization",
+            vpc_subnet_ids=[
+                example1["id"],
+                example2["id"],
+            ],
+            vpc_security_group_ids=[example_aws_security_group["id"]],
+            name="example-db-cluster")
+        ```
+
+        ### Usage with Restore
+
+        You can create a DB cluster by restoring an existing backup that was taken from a cluster. When the `restore` block is configured, the source configuration is inherited from the backup and must be omitted when the DB cluster is created.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.timestreaminfluxdb.DbBackup("example",
+            db_resource_id=source["id"],
+            name="example-backup")
+        example_db_cluster = aws.timestreaminfluxdb.DbCluster("example",
+            restore={
+                "source_db_backup_id": example.id,
+                "restore_mode": "NEW_RESOURCE",
+            },
+            name="example-db-cluster-restored",
+            vpc_subnet_ids=[
+                example1["id"],
+                example2["id"],
+            ],
+            vpc_security_group_ids=[example_aws_security_group["id"]])
+        ```
+
         ### Cluster Type Requirements
 
         #### InfluxDB V2 Clusters (default)
@@ -1008,6 +1153,7 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] allocated_storage: Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `db_storage_type` places restrictions on this argument's minimum value. The following is a list of `db_storage_type` values and the corresponding minimum value for `allocated_storage`: ` "InfluxIOIncludedT1":  `20` ,  `"InfluxIOIncludedT2" and ` "InfluxIOIncludedT3":  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] bucket: Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterDbBackupConfigurationArgs', 'DbClusterDbBackupConfigurationArgsDict', 'outputs.DbClusterDbBackupConfiguration']]]] db_backup_configurations: Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `db_backup_configuration` Block below.
         :param pulumi.Input[_builtins.str] db_instance_type: Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
         :param pulumi.Input[_builtins.str] db_parameter_group_identifier: ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `db_parameter_group_identifier`, removing `db_parameter_group_identifier` will cause the cluster to be destroyed and recreated.
         :param pulumi.Input[_builtins.str] db_storage_type: Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use ` "InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for  `allocated_storage` is 400.
@@ -1016,24 +1162,27 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[Union['DbClusterLogDeliveryConfigurationArgs', 'DbClusterLogDeliveryConfigurationArgsDict', 'outputs.DbClusterLogDeliveryConfiguration']] log_delivery_configuration: Configuration for sending InfluxDB engine logs to a specified S3 bucket. This argument is updatable.
         :param pulumi.Input[Union['DbClusterMaintenanceScheduleArgs', 'DbClusterMaintenanceScheduleArgsDict', 'outputs.DbClusterMaintenanceSchedule']] maintenance_schedule: Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] name: Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+               
+               > **Note:** When the `restore` block is configured, `allocated_storage`, `db_instance_type`, `db_storage_type`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `db_instance_type` can be set to update the DB cluster in-place. `name` is always required, and `vpc_security_group_ids` and `vpc_subnet_ids` may optionally be provided to override the values from the backup.
+               
+               The following arguments are optional:
         :param pulumi.Input[_builtins.str] network_type: Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
         :param pulumi.Input[_builtins.str] organization: Name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users. Along with `bucket`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] password: Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group) as the AWS API rejects it.
         :param pulumi.Input[_builtins.int] port: Port on which the cluster accepts connections. Valid values: `1024`-`65535`. Cannot be `2375`-`2376`, `7788`-`7799`, `8090`, or `51678`-`51680`. This argument is updatable.
         :param pulumi.Input[_builtins.bool] publicly_accessible: Whether to configure the DB cluster with a public IP to facilitate access. Other resources, such as a VPC, a subnet, an internet gateway, and a route table with routes, are also required to enable public access, in addition to this argument. See "Usage with Public Internet Access Enabled" for an example configuration with all required resources for public internet access.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input[Union['DbClusterRestoreArgs', 'DbClusterRestoreArgsDict', 'outputs.DbClusterRestore']] restore: Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] username: Username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security group IDs to associate with the cluster.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_subnet_ids: List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-               
-               The following arguments are optional:
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: DbClusterArgs,
+                 args: Optional[DbClusterArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Resource for managing an Amazon Timestream for InfluxDB read-replica cluster.
@@ -1164,6 +1313,58 @@ class DbCluster(pulumi.CustomResource):
             vpc_security_group_ids=[example_aws_security_group["id"]])
         ```
 
+        ### Usage with Automated Backups
+
+        You can define up to four automated backup schedules for a DB cluster. Each schedule has its own type and retention period.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.timestreaminfluxdb.DbCluster("example",
+            db_backup_configurations=[{
+                "enabled": True,
+                "type": "DAILY",
+                "retention_days": 7,
+            }],
+            allocated_storage=20,
+            bucket="example-bucket-name",
+            db_instance_type="db.influx.medium",
+            username="admin",
+            password="example-password",
+            organization="organization",
+            vpc_subnet_ids=[
+                example1["id"],
+                example2["id"],
+            ],
+            vpc_security_group_ids=[example_aws_security_group["id"]],
+            name="example-db-cluster")
+        ```
+
+        ### Usage with Restore
+
+        You can create a DB cluster by restoring an existing backup that was taken from a cluster. When the `restore` block is configured, the source configuration is inherited from the backup and must be omitted when the DB cluster is created.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.timestreaminfluxdb.DbBackup("example",
+            db_resource_id=source["id"],
+            name="example-backup")
+        example_db_cluster = aws.timestreaminfluxdb.DbCluster("example",
+            restore={
+                "source_db_backup_id": example.id,
+                "restore_mode": "NEW_RESOURCE",
+            },
+            name="example-db-cluster-restored",
+            vpc_subnet_ids=[
+                example1["id"],
+                example2["id"],
+            ],
+            vpc_security_group_ids=[example_aws_security_group["id"]])
+        ```
+
         ### Cluster Type Requirements
 
         #### InfluxDB V2 Clusters (default)
@@ -1227,6 +1428,7 @@ class DbCluster(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allocated_storage: pulumi.Input[Optional[_builtins.int]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 db_backup_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbClusterDbBackupConfigurationArgs', 'DbClusterDbBackupConfigurationArgsDict', 'outputs.DbClusterDbBackupConfiguration']]]]] = None,
                  db_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  db_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1241,6 +1443,7 @@ class DbCluster(pulumi.CustomResource):
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  publicly_accessible: pulumi.Input[Optional[_builtins.bool]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 restore: pulumi.Input[Optional[Union['DbClusterRestoreArgs', 'DbClusterRestoreArgsDict', 'outputs.DbClusterRestore']]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional[Union['DbClusterTimeoutsArgs', 'DbClusterTimeoutsArgsDict', 'outputs.DbClusterTimeouts']]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1257,8 +1460,7 @@ class DbCluster(pulumi.CustomResource):
 
             __props__.__dict__["allocated_storage"] = allocated_storage
             __props__.__dict__["bucket"] = bucket
-            if db_instance_type is None and not opts.urn:
-                raise TypeError("Missing required property 'db_instance_type'")
+            __props__.__dict__["db_backup_configurations"] = db_backup_configurations
             __props__.__dict__["db_instance_type"] = db_instance_type
             __props__.__dict__["db_parameter_group_identifier"] = db_parameter_group_identifier
             __props__.__dict__["db_storage_type"] = db_storage_type
@@ -1273,20 +1475,18 @@ class DbCluster(pulumi.CustomResource):
             __props__.__dict__["port"] = port
             __props__.__dict__["publicly_accessible"] = publicly_accessible
             __props__.__dict__["region"] = region
+            __props__.__dict__["restore"] = restore
             __props__.__dict__["tags"] = tags
             __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["username"] = username
-            if vpc_security_group_ids is None and not opts.urn:
-                raise TypeError("Missing required property 'vpc_security_group_ids'")
             __props__.__dict__["vpc_security_group_ids"] = vpc_security_group_ids
-            if vpc_subnet_ids is None and not opts.urn:
-                raise TypeError("Missing required property 'vpc_subnet_ids'")
             __props__.__dict__["vpc_subnet_ids"] = vpc_subnet_ids
             __props__.__dict__["arn"] = None
             __props__.__dict__["endpoint"] = None
             __props__.__dict__["engine_type"] = None
             __props__.__dict__["influx_auth_parameters_secret_arn"] = None
             __props__.__dict__["reader_endpoint"] = None
+            __props__.__dict__["restored_from_db_backup_id"] = None
             __props__.__dict__["tags_all"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
@@ -1303,6 +1503,7 @@ class DbCluster(pulumi.CustomResource):
             allocated_storage: pulumi.Input[Optional[_builtins.int]] = None,
             arn: pulumi.Input[Optional[_builtins.str]] = None,
             bucket: pulumi.Input[Optional[_builtins.str]] = None,
+            db_backup_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbClusterDbBackupConfigurationArgs', 'DbClusterDbBackupConfigurationArgsDict', 'outputs.DbClusterDbBackupConfiguration']]]]] = None,
             db_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
             db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
             db_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1321,6 +1522,8 @@ class DbCluster(pulumi.CustomResource):
             publicly_accessible: pulumi.Input[Optional[_builtins.bool]] = None,
             reader_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            restore: pulumi.Input[Optional[Union['DbClusterRestoreArgs', 'DbClusterRestoreArgsDict', 'outputs.DbClusterRestore']]] = None,
+            restored_from_db_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['DbClusterTimeoutsArgs', 'DbClusterTimeoutsArgsDict', 'outputs.DbClusterTimeouts']]] = None,
@@ -1337,6 +1540,7 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] allocated_storage: Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `db_storage_type` places restrictions on this argument's minimum value. The following is a list of `db_storage_type` values and the corresponding minimum value for `allocated_storage`: ` "InfluxIOIncludedT1":  `20` ,  `"InfluxIOIncludedT2" and ` "InfluxIOIncludedT3":  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] arn: ARN of the Timestream for InfluxDB cluster.
         :param pulumi.Input[_builtins.str] bucket: Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbClusterDbBackupConfigurationArgs', 'DbClusterDbBackupConfigurationArgsDict', 'outputs.DbClusterDbBackupConfiguration']]]] db_backup_configurations: Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `db_backup_configuration` Block below.
         :param pulumi.Input[_builtins.str] db_instance_type: Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
         :param pulumi.Input[_builtins.str] db_parameter_group_identifier: ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `db_parameter_group_identifier`, removing `db_parameter_group_identifier` will cause the cluster to be destroyed and recreated.
         :param pulumi.Input[_builtins.str] db_storage_type: Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use ` "InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for  `allocated_storage` is 400.
@@ -1348,6 +1552,10 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[Union['DbClusterLogDeliveryConfigurationArgs', 'DbClusterLogDeliveryConfigurationArgsDict', 'outputs.DbClusterLogDeliveryConfiguration']] log_delivery_configuration: Configuration for sending InfluxDB engine logs to a specified S3 bucket. This argument is updatable.
         :param pulumi.Input[Union['DbClusterMaintenanceScheduleArgs', 'DbClusterMaintenanceScheduleArgsDict', 'outputs.DbClusterMaintenanceSchedule']] maintenance_schedule: Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] name: Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+               
+               > **Note:** When the `restore` block is configured, `allocated_storage`, `db_instance_type`, `db_storage_type`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `db_instance_type` can be set to update the DB cluster in-place. `name` is always required, and `vpc_security_group_ids` and `vpc_subnet_ids` may optionally be provided to override the values from the backup.
+               
+               The following arguments are optional:
         :param pulumi.Input[_builtins.str] network_type: Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
         :param pulumi.Input[_builtins.str] organization: Name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users. Along with `bucket`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[_builtins.str] password: Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group) as the AWS API rejects it.
@@ -1355,13 +1563,13 @@ class DbCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] publicly_accessible: Whether to configure the DB cluster with a public IP to facilitate access. Other resources, such as a VPC, a subnet, an internet gateway, and a route table with routes, are also required to enable public access, in addition to this argument. See "Usage with Public Internet Access Enabled" for an example configuration with all required resources for public internet access.
         :param pulumi.Input[_builtins.str] reader_endpoint: Endpoint used to connect to the Timestream for InfluxDB cluster for read-only operations.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input[Union['DbClusterRestoreArgs', 'DbClusterRestoreArgsDict', 'outputs.DbClusterRestore']] restore: Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+        :param pulumi.Input[_builtins.str] restored_from_db_backup_id: ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] username: Username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_security_group_ids: List of VPC security group IDs to associate with the cluster.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vpc_subnet_ids: List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-               
-               The following arguments are optional:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1370,6 +1578,7 @@ class DbCluster(pulumi.CustomResource):
         __props__.__dict__["allocated_storage"] = allocated_storage
         __props__.__dict__["arn"] = arn
         __props__.__dict__["bucket"] = bucket
+        __props__.__dict__["db_backup_configurations"] = db_backup_configurations
         __props__.__dict__["db_instance_type"] = db_instance_type
         __props__.__dict__["db_parameter_group_identifier"] = db_parameter_group_identifier
         __props__.__dict__["db_storage_type"] = db_storage_type
@@ -1388,6 +1597,8 @@ class DbCluster(pulumi.CustomResource):
         __props__.__dict__["publicly_accessible"] = publicly_accessible
         __props__.__dict__["reader_endpoint"] = reader_endpoint
         __props__.__dict__["region"] = region
+        __props__.__dict__["restore"] = restore
+        __props__.__dict__["restored_from_db_backup_id"] = restored_from_db_backup_id
         __props__.__dict__["tags"] = tags
         __props__.__dict__["tags_all"] = tags_all
         __props__.__dict__["timeouts"] = timeouts
@@ -1402,6 +1613,7 @@ class DbCluster(pulumi.CustomResource):
             allocated_storage: pulumi.Input[Optional[_builtins.int]] = None,
             arn: pulumi.Input[Optional[_builtins.str]] = None,
             bucket: pulumi.Input[Optional[_builtins.str]] = None,
+            db_backup_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DbClusterDbBackupConfigurationArgs', 'DbClusterDbBackupConfigurationArgsDict', 'outputs.DbClusterDbBackupConfiguration']]]]] = None,
             db_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
             db_parameter_group_identifier: pulumi.Input[Optional[_builtins.str]] = None,
             db_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1420,6 +1632,8 @@ class DbCluster(pulumi.CustomResource):
             publicly_accessible: pulumi.Input[Optional[_builtins.bool]] = None,
             reader_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
+            restore: pulumi.Input[Optional[Union['DbClusterRestoreArgs', 'DbClusterRestoreArgsDict', 'outputs.DbClusterRestore']]] = None,
+            restored_from_db_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['DbClusterTimeoutsArgs', 'DbClusterTimeoutsArgsDict', 'outputs.DbClusterTimeouts']]] = None,
@@ -1430,6 +1644,7 @@ class DbCluster(pulumi.CustomResource):
         __props__["allocatedStorage"] = allocated_storage
         __props__["arn"] = arn
         __props__["bucket"] = bucket
+        __props__["dbBackupConfigurations"] = db_backup_configurations
         __props__["dbInstanceType"] = db_instance_type
         __props__["dbParameterGroupIdentifier"] = db_parameter_group_identifier
         __props__["dbStorageType"] = db_storage_type
@@ -1448,6 +1663,8 @@ class DbCluster(pulumi.CustomResource):
         __props__["publiclyAccessible"] = publicly_accessible
         __props__["readerEndpoint"] = reader_endpoint
         __props__["region"] = region
+        __props__["restore"] = restore
+        __props__["restoredFromDbBackupId"] = restored_from_db_backup_id
         __props__["tags"] = tags
         __props__["tagsAll"] = tags_all
         __props__["timeouts"] = timeouts
@@ -1458,7 +1675,7 @@ class DbCluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="allocatedStorage")
-    def allocated_storage(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def allocated_storage(self) -> pulumi.Output[_builtins.int]:
         """
         Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `db_storage_type` places restrictions on this argument's minimum value. The following is a list of `db_storage_type` values and the corresponding minimum value for `allocated_storage`: ` "InfluxIOIncludedT1":  `20` ,  `"InfluxIOIncludedT2" and ` "InfluxIOIncludedT3":  `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         """
@@ -1479,6 +1696,14 @@ class DbCluster(pulumi.CustomResource):
         Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influx_auth_parameters_secret_arn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
         """
         return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="dbBackupConfigurations")
+    def db_backup_configurations(self) -> pulumi.Output[Optional[Sequence['outputs.DbClusterDbBackupConfiguration']]]:
+        """
+        Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `db_backup_configuration` Block below.
+        """
+        return pulumi.get(self, "db_backup_configurations")
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceType")
@@ -1565,6 +1790,10 @@ class DbCluster(pulumi.CustomResource):
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+
+        > **Note:** When the `restore` block is configured, `allocated_storage`, `db_instance_type`, `db_storage_type`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `db_instance_type` can be set to update the DB cluster in-place. `name` is always required, and `vpc_security_group_ids` and `vpc_subnet_ids` may optionally be provided to override the values from the backup.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "name")
 
@@ -1626,6 +1855,22 @@ class DbCluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
+    def restore(self) -> pulumi.Output[Optional['outputs.DbClusterRestore']]:
+        """
+        Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+        """
+        return pulumi.get(self, "restore")
+
+    @_builtins.property
+    @pulumi.getter(name="restoredFromDbBackupId")
+    def restored_from_db_backup_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+        """
+        return pulumi.get(self, "restored_from_db_backup_id")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
         Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -1666,8 +1911,6 @@ class DbCluster(pulumi.CustomResource):
     def vpc_subnet_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-
-        The following arguments are optional:
         """
         return pulumi.get(self, "vpc_subnet_ids")
 

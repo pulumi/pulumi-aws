@@ -13,13 +13,13 @@ namespace Pulumi.Aws.Ec2.Inputs
     public sealed class NetworkInterfaceEnaSrdSpecificationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Indicates whether ENA Express is enabled for the network interface.
+        /// Whether ENA Express is enabled for the network interface.
         /// </summary>
         [Input("enaSrdEnabled")]
         public Input<bool>? EnaSrdEnabled { get; set; }
 
         /// <summary>
-        /// Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+        /// Configures ENA Express for UDP network traffic. See `EnaSrdUdpSpecification` Block below for more details.
         /// </summary>
         [Input("enaSrdUdpSpecification")]
         public Input<Inputs.NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecificationGetArgs>? EnaSrdUdpSpecification { get; set; }

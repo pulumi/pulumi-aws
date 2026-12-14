@@ -26,12 +26,12 @@ public final class FirewallPolicyFirewallPolicy {
      */
     private @Nullable Boolean enableTlsSessionHolding;
     /**
-     * @return . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+     * @return Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
      * 
      */
     private @Nullable FirewallPolicyFirewallPolicyPolicyVariables policyVariables;
     /**
-     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
      * 
      */
     private @Nullable FirewallPolicyFirewallPolicyRoute53ResolvedIpValidation route53ResolvedIpValidation;
@@ -41,39 +41,37 @@ public final class FirewallPolicyFirewallPolicy {
      */
     private @Nullable List<String> statefulDefaultActions;
     /**
-     * @return A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+     * @return Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
      * 
      */
     private @Nullable FirewallPolicyFirewallPolicyStatefulEngineOptions statefulEngineOptions;
     /**
-     * @return Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+     * @return Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
      * 
      */
     private @Nullable List<FirewallPolicyFirewallPolicyStatefulRuleGroupReference> statefulRuleGroupReferences;
     /**
-     * @return Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+     * @return Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
      * 
      */
     private @Nullable List<FirewallPolicyFirewallPolicyStatelessCustomAction> statelessCustomActions;
     /**
-     * @return Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * @return Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     private List<String> statelessDefaultActions;
     /**
-     * @return Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * @return Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     private List<String> statelessFragmentDefaultActions;
     /**
-     * @return Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+     * @return Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
      * 
      */
     private @Nullable List<FirewallPolicyFirewallPolicyStatelessRuleGroupReference> statelessRuleGroupReferences;
     /**
-     * @return The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
+     * @return ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
      * 
      */
     private @Nullable String tlsInspectionConfigurationArn;
@@ -87,14 +85,14 @@ public final class FirewallPolicyFirewallPolicy {
         return Optional.ofNullable(this.enableTlsSessionHolding);
     }
     /**
-     * @return . Contains variables that you can use to override default Suricata settings in your firewall policy. See Rule Variables for details.
+     * @return Variables that you can use to override default Suricata settings in your firewall policy. See `ruleVariables` Block for details.
      * 
      */
     public Optional<FirewallPolicyFirewallPolicyPolicyVariables> policyVariables() {
         return Optional.ofNullable(this.policyVariables);
     }
     /**
-     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See Route 53 Resolved IP Validation below for details.
+     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below for details.
      * 
      */
     public Optional<FirewallPolicyFirewallPolicyRoute53ResolvedIpValidation> route53ResolvedIpValidation() {
@@ -108,51 +106,49 @@ public final class FirewallPolicyFirewallPolicy {
         return this.statefulDefaultActions == null ? List.of() : this.statefulDefaultActions;
     }
     /**
-     * @return A configuration block that defines options on how the policy handles stateful rules. See Stateful Engine Options below for details.
+     * @return Configuration block that defines options on how the policy handles stateful rules. See `statefulEngineOptions` Block below for details.
      * 
      */
     public Optional<FirewallPolicyFirewallPolicyStatefulEngineOptions> statefulEngineOptions() {
         return Optional.ofNullable(this.statefulEngineOptions);
     }
     /**
-     * @return Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See Stateful Rule Group Reference below for details.
+     * @return Set of configuration blocks containing references to the stateful rule groups that are used in the policy. See `statefulRuleGroupReference` Block below for details.
      * 
      */
     public List<FirewallPolicyFirewallPolicyStatefulRuleGroupReference> statefulRuleGroupReferences() {
         return this.statefulRuleGroupReferences == null ? List.of() : this.statefulRuleGroupReferences;
     }
     /**
-     * @return Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See Stateless Custom Action below for details.
+     * @return Set of configuration blocks describing the custom action definitions that are available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below for details.
      * 
      */
     public List<FirewallPolicyFirewallPolicyStatelessCustomAction> statelessCustomActions() {
         return this.statelessCustomActions == null ? List.of() : this.statelessCustomActions;
     }
     /**
-     * @return Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * @return Set of actions to take on a packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     public List<String> statelessDefaultActions() {
         return this.statelessDefaultActions;
     }
     /**
-     * @return Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`.
-     * In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+     * @return Set of actions to take on a fragmented packet if it does not match any of the stateless rules in the policy. You must specify one of the standard actions including: `aws:drop`, `aws:pass`, or `aws:forward_to_sfe`. In addition, you can specify custom actions that are compatible with your standard action choice. If you want non-matching packets to be forwarded for stateful inspection, specify `aws:forward_to_sfe`.
      * 
      */
     public List<String> statelessFragmentDefaultActions() {
         return this.statelessFragmentDefaultActions;
     }
     /**
-     * @return Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See Stateless Rule Group Reference below for details.
+     * @return Set of configuration blocks containing references to the stateless rule groups that are used in the policy. See `statelessRuleGroupReference` Block below for details.
      * 
      */
     public List<FirewallPolicyFirewallPolicyStatelessRuleGroupReference> statelessRuleGroupReferences() {
         return this.statelessRuleGroupReferences == null ? List.of() : this.statelessRuleGroupReferences;
     }
     /**
-     * @return The (ARN) of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
+     * @return ARN of the TLS Inspection policy to attach to the FW Policy.  This must be added at creation of the resource per AWS documentation. &#34;You can only add a TLS inspection configuration to a new policy, not to an existing policy.&#34;  This cannot be removed from a FW Policy.
      * 
      */
     public Optional<String> tlsInspectionConfigurationArn() {

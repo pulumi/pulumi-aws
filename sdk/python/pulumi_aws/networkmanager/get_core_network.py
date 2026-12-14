@@ -92,7 +92,7 @@ class GetCoreNetworkResult:
     @pulumi.getter
     def edges(self) -> Sequence['outputs.GetCoreNetworkEdgeResult']:
         """
-        Edges within a core network. See `edges` Attribute Reference for details.
+        Edges within a core network. See `edges` Block for details.
         """
         return pulumi.get(self, "edges")
 
@@ -108,7 +108,7 @@ class GetCoreNetworkResult:
     @pulumi.getter(name="networkFunctionGroups")
     def network_function_groups(self) -> Sequence['outputs.GetCoreNetworkNetworkFunctionGroupResult']:
         """
-        Network function groups associated with the core network. See `network_function_groups` Attribute Reference for details.
+        Network function groups associated with the core network. See `network_function_groups` Block for details.
         """
         return pulumi.get(self, "network_function_groups")
 
@@ -116,7 +116,7 @@ class GetCoreNetworkResult:
     @pulumi.getter
     def segments(self) -> Sequence['outputs.GetCoreNetworkSegmentResult']:
         """
-        Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+        Segments associated with the network function group. See `network_function_groups.segments` Block for details.
         """
         return pulumi.get(self, "segments")
 

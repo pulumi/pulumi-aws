@@ -14,6 +14,10 @@ namespace Pulumi.Aws.OpenSearch.Inputs
     {
         [Input("availabilityZones")]
         private InputList<string>? _availabilityZones;
+
+        /// <summary>
+        /// Availability Zones associated with the VPC endpoint.
+        /// </summary>
         public InputList<string> AvailabilityZones
         {
             get => _availabilityZones ?? (_availabilityZones = new InputList<string>());
@@ -24,7 +28,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         private InputList<string>? _securityGroupIds;
 
         /// <summary>
-        /// The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+        /// List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
         /// </summary>
         public InputList<string> SecurityGroupIds
         {
@@ -36,7 +40,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         private InputList<string>? _subnetIds;
 
         /// <summary>
-        /// A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+        /// List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
         /// </summary>
         public InputList<string> SubnetIds
         {
@@ -44,6 +48,9 @@ namespace Pulumi.Aws.OpenSearch.Inputs
             set => _subnetIds = value;
         }
 
+        /// <summary>
+        /// ID of the VPC associated with the endpoint.
+        /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 

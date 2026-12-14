@@ -12,13 +12,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatelessCustomAction {
+    /**
+     * @return Custom action associated with the `actionName`. See `actionDefinition` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition> actionDefinitions;
+    /**
+     * @return Name of the custom action.
+     * 
+     */
     private String actionName;
 
     private GetFirewallPolicyFirewallPolicyStatelessCustomAction() {}
+    /**
+     * @return Custom action associated with the `actionName`. See `actionDefinition` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition> actionDefinitions() {
         return this.actionDefinitions;
     }
+    /**
+     * @return Name of the custom action.
+     * 
+     */
     public String actionName() {
         return this.actionName;
     }

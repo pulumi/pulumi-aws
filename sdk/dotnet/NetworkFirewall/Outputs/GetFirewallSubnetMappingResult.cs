@@ -14,7 +14,7 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     public sealed class GetFirewallSubnetMappingResult
     {
         /// <summary>
-        /// The unique identifier for the subnet.
+        /// Unique identifier for the subnet.
         /// </summary>
         public readonly string SubnetId;
 

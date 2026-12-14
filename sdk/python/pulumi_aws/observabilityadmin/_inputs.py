@@ -132,11 +132,11 @@ __all__ = [
 class CentralizationRuleForOrganizationRuleArgsDict(TypedDict):
     destination: pulumi.Input['CentralizationRuleForOrganizationRuleDestinationArgsDict']
     """
-    Configuration block for the destination where telemetry will be centralized. See `destination` below.
+    Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
     """
     source: pulumi.Input['CentralizationRuleForOrganizationRuleSourceArgsDict']
     """
-    Configuration block for the source of logs to be centralized. See `source` below.
+    Configuration block for the source of logs to be centralized. See `source` Block below.
     """
 
 @pulumi.input_type
@@ -145,8 +145,8 @@ class CentralizationRuleForOrganizationRuleArgs:
                  destination: pulumi.Input['CentralizationRuleForOrganizationRuleDestinationArgs'],
                  source: pulumi.Input['CentralizationRuleForOrganizationRuleSourceArgs']):
         """
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationArgs'] destination: Configuration block for the destination where telemetry will be centralized. See `destination` below.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleSourceArgs'] source: Configuration block for the source of logs to be centralized. See `source` below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationArgs'] destination: Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleSourceArgs'] source: Configuration block for the source of logs to be centralized. See `source` Block below.
         """
         pulumi.set(__self__, "destination", destination)
         pulumi.set(__self__, "source", source)
@@ -155,7 +155,7 @@ class CentralizationRuleForOrganizationRuleArgs:
     @pulumi.getter
     def destination(self) -> pulumi.Input['CentralizationRuleForOrganizationRuleDestinationArgs']:
         """
-        Configuration block for the destination where telemetry will be centralized. See `destination` below.
+        Configuration block for the destination where telemetry will be centralized. See `destination` Block below.
         """
         return pulumi.get(self, "destination")
 
@@ -167,7 +167,7 @@ class CentralizationRuleForOrganizationRuleArgs:
     @pulumi.getter
     def source(self) -> pulumi.Input['CentralizationRuleForOrganizationRuleSourceArgs']:
         """
-        Configuration block for the source of logs to be centralized. See `source` below.
+        Configuration block for the source of logs to be centralized. See `source` Block below.
         """
         return pulumi.get(self, "source")
 
@@ -187,11 +187,11 @@ class CentralizationRuleForOrganizationRuleDestinationArgsDict(TypedDict):
     """
     destination_logs_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgsDict']]]
     """
-    Configuration block for destination logs settings. See `destination_logs_configuration` below.
+    Configuration block for destination logs settings. See `destination_logs_configuration` Block below.
     """
     destination_metrics_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgsDict']]]
     """
-    Configuration block for destination metrics settings. See `destination_metrics_configuration` below.
+    Configuration block for destination metrics settings. See `destination_metrics_configuration` Block below.
     """
 
 @pulumi.input_type
@@ -204,8 +204,8 @@ class CentralizationRuleForOrganizationRuleDestinationArgs:
         """
         :param pulumi.Input[_builtins.str] account: AWS account ID where telemetry will be centralized.
         :param pulumi.Input[_builtins.str] region: AWS region where telemetry will be centralized.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs'] destination_logs_configuration: Configuration block for destination logs settings. See `destination_logs_configuration` below.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs'] destination_metrics_configuration: Configuration block for destination metrics settings. See `destination_metrics_configuration` below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs'] destination_logs_configuration: Configuration block for destination logs settings. See `destination_logs_configuration` Block below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs'] destination_metrics_configuration: Configuration block for destination metrics settings. See `destination_metrics_configuration` Block below.
         """
         pulumi.set(__self__, "account", account)
         pulumi.set(__self__, "region", region)
@@ -242,7 +242,7 @@ class CentralizationRuleForOrganizationRuleDestinationArgs:
     @pulumi.getter(name="destinationLogsConfiguration")
     def destination_logs_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs']]:
         """
-        Configuration block for destination logs settings. See `destination_logs_configuration` below.
+        Configuration block for destination logs settings. See `destination_logs_configuration` Block below.
         """
         return pulumi.get(self, "destination_logs_configuration")
 
@@ -254,7 +254,7 @@ class CentralizationRuleForOrganizationRuleDestinationArgs:
     @pulumi.getter(name="destinationMetricsConfiguration")
     def destination_metrics_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgs']]:
         """
-        Configuration block for destination metrics settings. See `destination_metrics_configuration` below.
+        Configuration block for destination metrics settings. See `destination_metrics_configuration` Block below.
         """
         return pulumi.get(self, "destination_metrics_configuration")
 
@@ -266,19 +266,19 @@ class CentralizationRuleForOrganizationRuleDestinationArgs:
 class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgsDict(TypedDict):
     backup_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgsDict']]]
     """
-    Configuration block for backup settings. See `backup_configuration` below.
+    Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
     """
     log_group_name_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgsDict']]]
     """
-    Configuration block for a naming pattern for destination log groups created during centralization. See `log_group_name_configuration` below.
+    Configuration block for a naming pattern for destination log groups created during centralization. See `log_group_name_configuration` Block below.
     """
     logs_encryption_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgsDict']]]
     """
-    Configuration block for logs encryption settings. See `logs_encryption_configuration` below.
+    Configuration block for logs encryption settings. See `logs_encryption_configuration` Block below.
     """
     tag_propagation_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgsDict']]]
     """
-    Configuration block for propagating source resource tags to centralized destination log groups. See `tag_propagation_configuration` below.
+    Configuration block for propagating source resource tags to centralized destination log groups. See `tag_propagation_configuration` Block below.
     """
 
 @pulumi.input_type
@@ -289,10 +289,10 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
                  logs_encryption_configuration: pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs']] = None,
                  tag_propagation_configuration: pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs']] = None):
         """
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs'] backup_configuration: Configuration block for backup settings. See `backup_configuration` below.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgs'] log_group_name_configuration: Configuration block for a naming pattern for destination log groups created during centralization. See `log_group_name_configuration` below.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs'] logs_encryption_configuration: Configuration block for logs encryption settings. See `logs_encryption_configuration` below.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs'] tag_propagation_configuration: Configuration block for propagating source resource tags to centralized destination log groups. See `tag_propagation_configuration` below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs'] backup_configuration: Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgs'] log_group_name_configuration: Configuration block for a naming pattern for destination log groups created during centralization. See `log_group_name_configuration` Block below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs'] logs_encryption_configuration: Configuration block for logs encryption settings. See `logs_encryption_configuration` Block below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs'] tag_propagation_configuration: Configuration block for propagating source resource tags to centralized destination log groups. See `tag_propagation_configuration` Block below.
         """
         if backup_configuration is not None:
             pulumi.set(__self__, "backup_configuration", backup_configuration)
@@ -307,7 +307,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     @pulumi.getter(name="backupConfiguration")
     def backup_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs']]:
         """
-        Configuration block for backup settings. See `backup_configuration` below.
+        Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
         """
         return pulumi.get(self, "backup_configuration")
 
@@ -319,7 +319,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     @pulumi.getter(name="logGroupNameConfiguration")
     def log_group_name_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgs']]:
         """
-        Configuration block for a naming pattern for destination log groups created during centralization. See `log_group_name_configuration` below.
+        Configuration block for a naming pattern for destination log groups created during centralization. See `log_group_name_configuration` Block below.
         """
         return pulumi.get(self, "log_group_name_configuration")
 
@@ -331,7 +331,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     @pulumi.getter(name="logsEncryptionConfiguration")
     def logs_encryption_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs']]:
         """
-        Configuration block for logs encryption settings. See `logs_encryption_configuration` below.
+        Configuration block for logs encryption settings. See `logs_encryption_configuration` Block below.
         """
         return pulumi.get(self, "logs_encryption_configuration")
 
@@ -343,7 +343,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     @pulumi.getter(name="tagPropagationConfiguration")
     def tag_propagation_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs']]:
         """
-        Configuration block for propagating source resource tags to centralized destination log groups. See `tag_propagation_configuration` below.
+        Configuration block for propagating source resource tags to centralized destination log groups. See `tag_propagation_configuration` Block below.
         """
         return pulumi.get(self, "tag_propagation_configuration")
 
@@ -354,12 +354,9 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
 
 class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgsDict(TypedDict):
     kms_key_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    ARN of the KMS key to use for backup encryption.
-    """
     region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    AWS region for backup storage.
+    Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     """
 
 @pulumi.input_type
@@ -368,8 +365,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
                  kms_key_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key to use for backup encryption.
-        :param pulumi.Input[_builtins.str] region: AWS region for backup storage.
+        :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if kms_key_arn is not None:
             pulumi.set(__self__, "kms_key_arn", kms_key_arn)
@@ -379,9 +375,6 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     @_builtins.property
     @pulumi.getter(name="kmsKeyArn")
     def kms_key_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        ARN of the KMS key to use for backup encryption.
-        """
         return pulumi.get(self, "kms_key_arn")
 
     @kms_key_arn.setter
@@ -392,7 +385,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     @pulumi.getter
     def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AWS region for backup storage.
+        Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         return pulumi.get(self, "region")
 
@@ -440,7 +433,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     """
     encryption_scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Determines which newly created destination log groups are encrypted with `kms_key_arn` when `encryption_strategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryption_strategy` is `AWS_OWNED`.
+    Scope controlling which newly created destination log groups are encrypted with `kms_key_arn` when `encryption_strategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryption_strategy` is `AWS_OWNED`.
     """
     kms_key_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -457,7 +450,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
         """
         :param pulumi.Input[_builtins.str] encryption_strategy: Encryption strategy for logs. Valid values: `AWS_OWNED`, `CUSTOMER_MANAGED`.
         :param pulumi.Input[_builtins.str] encryption_conflict_resolution_strategy: Strategy for resolving encryption conflicts. Valid values: `ALLOW`, `SKIP`.
-        :param pulumi.Input[_builtins.str] encryption_scope: Determines which newly created destination log groups are encrypted with `kms_key_arn` when `encryption_strategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryption_strategy` is `AWS_OWNED`.
+        :param pulumi.Input[_builtins.str] encryption_scope: Scope controlling which newly created destination log groups are encrypted with `kms_key_arn` when `encryption_strategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryption_strategy` is `AWS_OWNED`.
         :param pulumi.Input[_builtins.str] kms_key_arn: ARN of the KMS key to use for encryption when `encryption_strategy` is `CUSTOMER_MANAGED`.
         """
         pulumi.set(__self__, "encryption_strategy", encryption_strategy)
@@ -496,7 +489,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
     @pulumi.getter(name="encryptionScope")
     def encryption_scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Determines which newly created destination log groups are encrypted with `kms_key_arn` when `encryption_strategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryption_strategy` is `AWS_OWNED`.
+        Scope controlling which newly created destination log groups are encrypted with `kms_key_arn` when `encryption_strategy` is `CUSTOMER_MANAGED`. Valid values: `ENCRYPTED_SOURCE_ONLY` (default), `NEW_DESTINATION_LOG_GROUPS`. Not valid when `encryption_strategy` is `AWS_OWNED`.
         """
         return pulumi.get(self, "encryption_scope")
 
@@ -568,7 +561,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurati
 class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationArgsDict(TypedDict):
     backup_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgsDict']]]
     """
-    Configuration block for metrics backup settings. See `destination_metrics_backup_configuration` below.
+    Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
     """
 
 @pulumi.input_type
@@ -576,7 +569,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigur
     def __init__(__self__, *,
                  backup_configuration: pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs']] = None):
         """
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs'] backup_configuration: Configuration block for metrics backup settings. See `destination_metrics_backup_configuration` below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs'] backup_configuration: Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
         """
         if backup_configuration is not None:
             pulumi.set(__self__, "backup_configuration", backup_configuration)
@@ -585,7 +578,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigur
     @pulumi.getter(name="backupConfiguration")
     def backup_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs']]:
         """
-        Configuration block for metrics backup settings. See `destination_metrics_backup_configuration` below.
+        Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
         """
         return pulumi.get(self, "backup_configuration")
 
@@ -597,7 +590,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigur
 class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgsDict(TypedDict):
     region: pulumi.Input[_builtins.str]
     """
-    AWS region for backup storage.
+    Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     """
 
 @pulumi.input_type
@@ -605,7 +598,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigur
     def __init__(__self__, *,
                  region: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] region: AWS region for backup storage.
+        :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "region", region)
 
@@ -613,7 +606,7 @@ class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigur
     @pulumi.getter
     def region(self) -> pulumi.Input[_builtins.str]:
         """
-        AWS region for backup storage.
+        Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         return pulumi.get(self, "region")
 
@@ -633,11 +626,11 @@ class CentralizationRuleForOrganizationRuleSourceArgsDict(TypedDict):
     """
     source_logs_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationArgsDict']]]
     """
-    Configuration block for source logs settings. See `source_logs_configuration` below.
+    Configuration block for source logs settings. See `source_logs_configuration` Block below.
     """
     source_metrics_configuration: NotRequired[pulumi.Input[Optional['CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationArgsDict']]]
     """
-    Configuration block for source metrics settings. See `source_metrics_configuration` below.
+    Configuration block for source metrics settings. See `source_metrics_configuration` Block below.
     """
 
 @pulumi.input_type
@@ -650,8 +643,8 @@ class CentralizationRuleForOrganizationRuleSourceArgs:
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: Set of AWS regions from which to centralize telemetry. Must contain at least one region.
         :param pulumi.Input[_builtins.str] scope: Scope defining which resources to include. Use organization ID format: `OrganizationId = 'o-example123456'`.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationArgs'] source_logs_configuration: Configuration block for source logs settings. See `source_logs_configuration` below.
-        :param pulumi.Input['CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationArgs'] source_metrics_configuration: Configuration block for source metrics settings. See `source_metrics_configuration` below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationArgs'] source_logs_configuration: Configuration block for source logs settings. See `source_logs_configuration` Block below.
+        :param pulumi.Input['CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationArgs'] source_metrics_configuration: Configuration block for source metrics settings. See `source_metrics_configuration` Block below.
         """
         pulumi.set(__self__, "regions", regions)
         pulumi.set(__self__, "scope", scope)
@@ -688,7 +681,7 @@ class CentralizationRuleForOrganizationRuleSourceArgs:
     @pulumi.getter(name="sourceLogsConfiguration")
     def source_logs_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleSourceSourceLogsConfigurationArgs']]:
         """
-        Configuration block for source logs settings. See `source_logs_configuration` below.
+        Configuration block for source logs settings. See `source_logs_configuration` Block below.
         """
         return pulumi.get(self, "source_logs_configuration")
 
@@ -700,7 +693,7 @@ class CentralizationRuleForOrganizationRuleSourceArgs:
     @pulumi.getter(name="sourceMetricsConfiguration")
     def source_metrics_configuration(self) -> pulumi.Input[Optional['CentralizationRuleForOrganizationRuleSourceSourceMetricsConfigurationArgs']]:
         """
-        Configuration block for source metrics settings. See `source_metrics_configuration` below.
+        Configuration block for source metrics settings. See `source_metrics_configuration` Block below.
         """
         return pulumi.get(self, "source_metrics_configuration")
 
@@ -1101,7 +1094,7 @@ class TelemetryEvaluationTimeoutsArgs:
 class TelemetryPipelineConfigurationArgsDict(TypedDict):
     body: pulumi.Input[_builtins.str]
     """
-    The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+    Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
     """
 
 @pulumi.input_type
@@ -1109,7 +1102,7 @@ class TelemetryPipelineConfigurationArgs:
     def __init__(__self__, *,
                  body: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] body: The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+        :param pulumi.Input[_builtins.str] body: Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
         """
         pulumi.set(__self__, "body", body)
 
@@ -1117,7 +1110,7 @@ class TelemetryPipelineConfigurationArgs:
     @pulumi.getter
     def body(self) -> pulumi.Input[_builtins.str]:
         """
-        The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+        Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
         """
         return pulumi.get(self, "body")
 

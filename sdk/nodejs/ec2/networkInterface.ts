@@ -107,11 +107,11 @@ export class NetworkInterface extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      */
     declare public readonly attachments: pulumi.Output<outputs.ec2.NetworkInterfaceAttachment[]>;
     /**
-     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      */
     declare public readonly connectionTrackingSpecification: pulumi.Output<outputs.ec2.NetworkInterfaceConnectionTrackingSpecification>;
     /**
@@ -119,7 +119,7 @@ export class NetworkInterface extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      */
     declare public readonly enaSrdSpecification: pulumi.Output<outputs.ec2.NetworkInterfaceEnaSrdSpecification | undefined>;
     /**
@@ -166,6 +166,9 @@ export class NetworkInterface extends pulumi.CustomResource {
      * MAC address of the network interface.
      */
     declare public /*out*/ readonly macAddress: pulumi.Output<string>;
+    /**
+     * ARN of the Outpost.
+     */
     declare public /*out*/ readonly outpostArn: pulumi.Output<string>;
     /**
      * AWS account ID of the owner of the network interface.
@@ -175,6 +178,9 @@ export class NetworkInterface extends pulumi.CustomResource {
      * Private DNS name of the network interface (IPv4).
      */
     declare public /*out*/ readonly privateDnsName: pulumi.Output<string>;
+    /**
+     * Primary private IP address of the network interface within the subnet.
+     */
     declare public readonly privateIp: pulumi.Output<string>;
     /**
      * Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
@@ -312,11 +318,11 @@ export interface NetworkInterfaceState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      */
     attachments?: pulumi.Input<pulumi.Input<inputs.ec2.NetworkInterfaceAttachment>[] | undefined>;
     /**
-     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      */
     connectionTrackingSpecification?: pulumi.Input<inputs.ec2.NetworkInterfaceConnectionTrackingSpecification | undefined>;
     /**
@@ -324,7 +330,7 @@ export interface NetworkInterfaceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      */
     enaSrdSpecification?: pulumi.Input<inputs.ec2.NetworkInterfaceEnaSrdSpecification | undefined>;
     /**
@@ -371,6 +377,9 @@ export interface NetworkInterfaceState {
      * MAC address of the network interface.
      */
     macAddress?: pulumi.Input<string | undefined>;
+    /**
+     * ARN of the Outpost.
+     */
     outpostArn?: pulumi.Input<string | undefined>;
     /**
      * AWS account ID of the owner of the network interface.
@@ -380,6 +389,9 @@ export interface NetworkInterfaceState {
      * Private DNS name of the network interface (IPv4).
      */
     privateDnsName?: pulumi.Input<string | undefined>;
+    /**
+     * Primary private IP address of the network interface within the subnet.
+     */
     privateIp?: pulumi.Input<string | undefined>;
     /**
      * Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
@@ -430,11 +442,11 @@ export interface NetworkInterfaceState {
  */
 export interface NetworkInterfaceArgs {
     /**
-     * Configuration block to define the attachment of the ENI. See Attachment below for more details!
+     * Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
      */
     attachments?: pulumi.Input<pulumi.Input<inputs.ec2.NetworkInterfaceAttachment>[] | undefined>;
     /**
-     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+     * Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
      */
     connectionTrackingSpecification?: pulumi.Input<inputs.ec2.NetworkInterfaceConnectionTrackingSpecification | undefined>;
     /**
@@ -442,7 +454,7 @@ export interface NetworkInterfaceArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+     * Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
      */
     enaSrdSpecification?: pulumi.Input<inputs.ec2.NetworkInterfaceEnaSrdSpecification | undefined>;
     /**
@@ -485,6 +497,9 @@ export interface NetworkInterfaceArgs {
      * One or more IPv6 prefixes assigned to the network interface.
      */
     ipv6Prefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Primary private IP address of the network interface within the subnet.
+     */
     privateIp?: pulumi.Input<string | undefined>;
     /**
      * Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.

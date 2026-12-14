@@ -11,9 +11,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyPolicyVariable {
+    /**
+     * @return Variables used to override default Suricata settings. See `ruleVariables` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable> ruleVariables;
 
     private GetFirewallPolicyFirewallPolicyPolicyVariable() {}
+    /**
+     * @return Variables used to override default Suricata settings. See `ruleVariables` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable> ruleVariables() {
         return this.ruleVariables;
     }

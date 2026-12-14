@@ -13,6 +13,286 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DbBackupTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+}
+
+// DbBackupTimeoutsInput is an input type that accepts DbBackupTimeoutsArgs and DbBackupTimeoutsOutput values.
+// You can construct a concrete instance of `DbBackupTimeoutsInput` via:
+//
+//	DbBackupTimeoutsArgs{...}
+type DbBackupTimeoutsInput interface {
+	pulumi.Input
+
+	ToDbBackupTimeoutsOutput() DbBackupTimeoutsOutput
+	ToDbBackupTimeoutsOutputWithContext(context.Context) DbBackupTimeoutsOutput
+}
+
+type DbBackupTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (DbBackupTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbBackupTimeouts)(nil)).Elem()
+}
+
+func (i DbBackupTimeoutsArgs) ToDbBackupTimeoutsOutput() DbBackupTimeoutsOutput {
+	return i.ToDbBackupTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DbBackupTimeoutsArgs) ToDbBackupTimeoutsOutputWithContext(ctx context.Context) DbBackupTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbBackupTimeoutsOutput)
+}
+
+func (i DbBackupTimeoutsArgs) ToDbBackupTimeoutsPtrOutput() DbBackupTimeoutsPtrOutput {
+	return i.ToDbBackupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DbBackupTimeoutsArgs) ToDbBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbBackupTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbBackupTimeoutsOutput).ToDbBackupTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DbBackupTimeoutsPtrInput is an input type that accepts DbBackupTimeoutsArgs, DbBackupTimeoutsPtr and DbBackupTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DbBackupTimeoutsPtrInput` via:
+//
+//	        DbBackupTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbBackupTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDbBackupTimeoutsPtrOutput() DbBackupTimeoutsPtrOutput
+	ToDbBackupTimeoutsPtrOutputWithContext(context.Context) DbBackupTimeoutsPtrOutput
+}
+
+type dbBackupTimeoutsPtrType DbBackupTimeoutsArgs
+
+func DbBackupTimeoutsPtr(v *DbBackupTimeoutsArgs) DbBackupTimeoutsPtrInput {
+	return (*dbBackupTimeoutsPtrType)(v)
+}
+
+func (*dbBackupTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbBackupTimeouts)(nil)).Elem()
+}
+
+func (i *dbBackupTimeoutsPtrType) ToDbBackupTimeoutsPtrOutput() DbBackupTimeoutsPtrOutput {
+	return i.ToDbBackupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *dbBackupTimeoutsPtrType) ToDbBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbBackupTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbBackupTimeoutsPtrOutput)
+}
+
+type DbBackupTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DbBackupTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbBackupTimeouts)(nil)).Elem()
+}
+
+func (o DbBackupTimeoutsOutput) ToDbBackupTimeoutsOutput() DbBackupTimeoutsOutput {
+	return o
+}
+
+func (o DbBackupTimeoutsOutput) ToDbBackupTimeoutsOutputWithContext(ctx context.Context) DbBackupTimeoutsOutput {
+	return o
+}
+
+func (o DbBackupTimeoutsOutput) ToDbBackupTimeoutsPtrOutput() DbBackupTimeoutsPtrOutput {
+	return o.ToDbBackupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DbBackupTimeoutsOutput) ToDbBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbBackupTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbBackupTimeouts) *DbBackupTimeouts {
+		return &v
+	}).(DbBackupTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DbBackupTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbBackupTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DbBackupTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbBackupTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type DbBackupTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DbBackupTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbBackupTimeouts)(nil)).Elem()
+}
+
+func (o DbBackupTimeoutsPtrOutput) ToDbBackupTimeoutsPtrOutput() DbBackupTimeoutsPtrOutput {
+	return o
+}
+
+func (o DbBackupTimeoutsPtrOutput) ToDbBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbBackupTimeoutsPtrOutput {
+	return o
+}
+
+func (o DbBackupTimeoutsPtrOutput) Elem() DbBackupTimeoutsOutput {
+	return o.ApplyT(func(v *DbBackupTimeouts) DbBackupTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DbBackupTimeouts
+		return ret
+	}).(DbBackupTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DbBackupTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbBackupTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DbBackupTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbBackupTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbClusterDbBackupConfiguration struct {
+	// Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+	CustomSchedule *string `pulumi:"customSchedule"`
+	// Whether this automated backup configuration is enabled.
+	Enabled bool `pulumi:"enabled"`
+	// Number of days to retain automated backups. Valid values are `1` to `365`.
+	RetentionDays int `pulumi:"retentionDays"`
+	// Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+	Type string `pulumi:"type"`
+}
+
+// DbClusterDbBackupConfigurationInput is an input type that accepts DbClusterDbBackupConfigurationArgs and DbClusterDbBackupConfigurationOutput values.
+// You can construct a concrete instance of `DbClusterDbBackupConfigurationInput` via:
+//
+//	DbClusterDbBackupConfigurationArgs{...}
+type DbClusterDbBackupConfigurationInput interface {
+	pulumi.Input
+
+	ToDbClusterDbBackupConfigurationOutput() DbClusterDbBackupConfigurationOutput
+	ToDbClusterDbBackupConfigurationOutputWithContext(context.Context) DbClusterDbBackupConfigurationOutput
+}
+
+type DbClusterDbBackupConfigurationArgs struct {
+	// Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+	CustomSchedule pulumi.StringPtrInput `pulumi:"customSchedule"`
+	// Whether this automated backup configuration is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Number of days to retain automated backups. Valid values are `1` to `365`.
+	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
+	// Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (DbClusterDbBackupConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbClusterDbBackupConfiguration)(nil)).Elem()
+}
+
+func (i DbClusterDbBackupConfigurationArgs) ToDbClusterDbBackupConfigurationOutput() DbClusterDbBackupConfigurationOutput {
+	return i.ToDbClusterDbBackupConfigurationOutputWithContext(context.Background())
+}
+
+func (i DbClusterDbBackupConfigurationArgs) ToDbClusterDbBackupConfigurationOutputWithContext(ctx context.Context) DbClusterDbBackupConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterDbBackupConfigurationOutput)
+}
+
+// DbClusterDbBackupConfigurationArrayInput is an input type that accepts DbClusterDbBackupConfigurationArray and DbClusterDbBackupConfigurationArrayOutput values.
+// You can construct a concrete instance of `DbClusterDbBackupConfigurationArrayInput` via:
+//
+//	DbClusterDbBackupConfigurationArray{ DbClusterDbBackupConfigurationArgs{...} }
+type DbClusterDbBackupConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToDbClusterDbBackupConfigurationArrayOutput() DbClusterDbBackupConfigurationArrayOutput
+	ToDbClusterDbBackupConfigurationArrayOutputWithContext(context.Context) DbClusterDbBackupConfigurationArrayOutput
+}
+
+type DbClusterDbBackupConfigurationArray []DbClusterDbBackupConfigurationInput
+
+func (DbClusterDbBackupConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbClusterDbBackupConfiguration)(nil)).Elem()
+}
+
+func (i DbClusterDbBackupConfigurationArray) ToDbClusterDbBackupConfigurationArrayOutput() DbClusterDbBackupConfigurationArrayOutput {
+	return i.ToDbClusterDbBackupConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i DbClusterDbBackupConfigurationArray) ToDbClusterDbBackupConfigurationArrayOutputWithContext(ctx context.Context) DbClusterDbBackupConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterDbBackupConfigurationArrayOutput)
+}
+
+type DbClusterDbBackupConfigurationOutput struct{ *pulumi.OutputState }
+
+func (DbClusterDbBackupConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbClusterDbBackupConfiguration)(nil)).Elem()
+}
+
+func (o DbClusterDbBackupConfigurationOutput) ToDbClusterDbBackupConfigurationOutput() DbClusterDbBackupConfigurationOutput {
+	return o
+}
+
+func (o DbClusterDbBackupConfigurationOutput) ToDbClusterDbBackupConfigurationOutputWithContext(ctx context.Context) DbClusterDbBackupConfigurationOutput {
+	return o
+}
+
+// Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+func (o DbClusterDbBackupConfigurationOutput) CustomSchedule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbClusterDbBackupConfiguration) *string { return v.CustomSchedule }).(pulumi.StringPtrOutput)
+}
+
+// Whether this automated backup configuration is enabled.
+func (o DbClusterDbBackupConfigurationOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v DbClusterDbBackupConfiguration) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Number of days to retain automated backups. Valid values are `1` to `365`.
+func (o DbClusterDbBackupConfigurationOutput) RetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v DbClusterDbBackupConfiguration) int { return v.RetentionDays }).(pulumi.IntOutput)
+}
+
+// Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+func (o DbClusterDbBackupConfigurationOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v DbClusterDbBackupConfiguration) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type DbClusterDbBackupConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (DbClusterDbBackupConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbClusterDbBackupConfiguration)(nil)).Elem()
+}
+
+func (o DbClusterDbBackupConfigurationArrayOutput) ToDbClusterDbBackupConfigurationArrayOutput() DbClusterDbBackupConfigurationArrayOutput {
+	return o
+}
+
+func (o DbClusterDbBackupConfigurationArrayOutput) ToDbClusterDbBackupConfigurationArrayOutputWithContext(ctx context.Context) DbClusterDbBackupConfigurationArrayOutput {
+	return o
+}
+
+func (o DbClusterDbBackupConfigurationArrayOutput) Index(i pulumi.IntInput) DbClusterDbBackupConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbClusterDbBackupConfiguration {
+		return vs[0].([]DbClusterDbBackupConfiguration)[vs[1].(int)]
+	}).(DbClusterDbBackupConfigurationOutput)
+}
+
 type DbClusterLogDeliveryConfiguration struct {
 	// Configuration for S3 bucket log delivery.
 	S3Configuration *DbClusterLogDeliveryConfigurationS3Configuration `pulumi:"s3Configuration"`
@@ -156,8 +436,6 @@ type DbClusterLogDeliveryConfigurationS3Configuration struct {
 	// Name of the S3 bucket to deliver logs to.
 	BucketName string `pulumi:"bucketName"`
 	// Whether log delivery to the S3 bucket is enabled.
-	//
-	// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -176,8 +454,6 @@ type DbClusterLogDeliveryConfigurationS3ConfigurationArgs struct {
 	// Name of the S3 bucket to deliver logs to.
 	BucketName pulumi.StringInput `pulumi:"bucketName"`
 	// Whether log delivery to the S3 bucket is enabled.
-	//
-	// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -264,8 +540,6 @@ func (o DbClusterLogDeliveryConfigurationS3ConfigurationOutput) BucketName() pul
 }
 
 // Whether log delivery to the S3 bucket is enabled.
-//
-// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
 func (o DbClusterLogDeliveryConfigurationS3ConfigurationOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v DbClusterLogDeliveryConfigurationS3Configuration) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -305,8 +579,6 @@ func (o DbClusterLogDeliveryConfigurationS3ConfigurationPtrOutput) BucketName() 
 }
 
 // Whether log delivery to the S3 bucket is enabled.
-//
-// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
 func (o DbClusterLogDeliveryConfigurationS3ConfigurationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DbClusterLogDeliveryConfigurationS3Configuration) *bool {
 		if v == nil {
@@ -469,6 +741,189 @@ func (o DbClusterMaintenanceSchedulePtrOutput) Timezone() pulumi.StringPtrOutput
 			return nil
 		}
 		return &v.Timezone
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbClusterRestore struct {
+	// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+	RestoreMode *string `pulumi:"restoreMode"`
+	// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+	RestoreToTime *string `pulumi:"restoreToTime"`
+	// Identifier of the backup to restore from. The backup must have been taken from a DB cluster.
+	//
+	// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
+	SourceDbBackupId string `pulumi:"sourceDbBackupId"`
+}
+
+// DbClusterRestoreInput is an input type that accepts DbClusterRestoreArgs and DbClusterRestoreOutput values.
+// You can construct a concrete instance of `DbClusterRestoreInput` via:
+//
+//	DbClusterRestoreArgs{...}
+type DbClusterRestoreInput interface {
+	pulumi.Input
+
+	ToDbClusterRestoreOutput() DbClusterRestoreOutput
+	ToDbClusterRestoreOutputWithContext(context.Context) DbClusterRestoreOutput
+}
+
+type DbClusterRestoreArgs struct {
+	// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+	RestoreMode pulumi.StringPtrInput `pulumi:"restoreMode"`
+	// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+	RestoreToTime pulumi.StringPtrInput `pulumi:"restoreToTime"`
+	// Identifier of the backup to restore from. The backup must have been taken from a DB cluster.
+	//
+	// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
+	SourceDbBackupId pulumi.StringInput `pulumi:"sourceDbBackupId"`
+}
+
+func (DbClusterRestoreArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbClusterRestore)(nil)).Elem()
+}
+
+func (i DbClusterRestoreArgs) ToDbClusterRestoreOutput() DbClusterRestoreOutput {
+	return i.ToDbClusterRestoreOutputWithContext(context.Background())
+}
+
+func (i DbClusterRestoreArgs) ToDbClusterRestoreOutputWithContext(ctx context.Context) DbClusterRestoreOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterRestoreOutput)
+}
+
+func (i DbClusterRestoreArgs) ToDbClusterRestorePtrOutput() DbClusterRestorePtrOutput {
+	return i.ToDbClusterRestorePtrOutputWithContext(context.Background())
+}
+
+func (i DbClusterRestoreArgs) ToDbClusterRestorePtrOutputWithContext(ctx context.Context) DbClusterRestorePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterRestoreOutput).ToDbClusterRestorePtrOutputWithContext(ctx)
+}
+
+// DbClusterRestorePtrInput is an input type that accepts DbClusterRestoreArgs, DbClusterRestorePtr and DbClusterRestorePtrOutput values.
+// You can construct a concrete instance of `DbClusterRestorePtrInput` via:
+//
+//	        DbClusterRestoreArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbClusterRestorePtrInput interface {
+	pulumi.Input
+
+	ToDbClusterRestorePtrOutput() DbClusterRestorePtrOutput
+	ToDbClusterRestorePtrOutputWithContext(context.Context) DbClusterRestorePtrOutput
+}
+
+type dbClusterRestorePtrType DbClusterRestoreArgs
+
+func DbClusterRestorePtr(v *DbClusterRestoreArgs) DbClusterRestorePtrInput {
+	return (*dbClusterRestorePtrType)(v)
+}
+
+func (*dbClusterRestorePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbClusterRestore)(nil)).Elem()
+}
+
+func (i *dbClusterRestorePtrType) ToDbClusterRestorePtrOutput() DbClusterRestorePtrOutput {
+	return i.ToDbClusterRestorePtrOutputWithContext(context.Background())
+}
+
+func (i *dbClusterRestorePtrType) ToDbClusterRestorePtrOutputWithContext(ctx context.Context) DbClusterRestorePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterRestorePtrOutput)
+}
+
+type DbClusterRestoreOutput struct{ *pulumi.OutputState }
+
+func (DbClusterRestoreOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbClusterRestore)(nil)).Elem()
+}
+
+func (o DbClusterRestoreOutput) ToDbClusterRestoreOutput() DbClusterRestoreOutput {
+	return o
+}
+
+func (o DbClusterRestoreOutput) ToDbClusterRestoreOutputWithContext(ctx context.Context) DbClusterRestoreOutput {
+	return o
+}
+
+func (o DbClusterRestoreOutput) ToDbClusterRestorePtrOutput() DbClusterRestorePtrOutput {
+	return o.ToDbClusterRestorePtrOutputWithContext(context.Background())
+}
+
+func (o DbClusterRestoreOutput) ToDbClusterRestorePtrOutputWithContext(ctx context.Context) DbClusterRestorePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbClusterRestore) *DbClusterRestore {
+		return &v
+	}).(DbClusterRestorePtrOutput)
+}
+
+// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+func (o DbClusterRestoreOutput) RestoreMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbClusterRestore) *string { return v.RestoreMode }).(pulumi.StringPtrOutput)
+}
+
+// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+func (o DbClusterRestoreOutput) RestoreToTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbClusterRestore) *string { return v.RestoreToTime }).(pulumi.StringPtrOutput)
+}
+
+// Identifier of the backup to restore from. The backup must have been taken from a DB cluster.
+//
+// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
+func (o DbClusterRestoreOutput) SourceDbBackupId() pulumi.StringOutput {
+	return o.ApplyT(func(v DbClusterRestore) string { return v.SourceDbBackupId }).(pulumi.StringOutput)
+}
+
+type DbClusterRestorePtrOutput struct{ *pulumi.OutputState }
+
+func (DbClusterRestorePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbClusterRestore)(nil)).Elem()
+}
+
+func (o DbClusterRestorePtrOutput) ToDbClusterRestorePtrOutput() DbClusterRestorePtrOutput {
+	return o
+}
+
+func (o DbClusterRestorePtrOutput) ToDbClusterRestorePtrOutputWithContext(ctx context.Context) DbClusterRestorePtrOutput {
+	return o
+}
+
+func (o DbClusterRestorePtrOutput) Elem() DbClusterRestoreOutput {
+	return o.ApplyT(func(v *DbClusterRestore) DbClusterRestore {
+		if v != nil {
+			return *v
+		}
+		var ret DbClusterRestore
+		return ret
+	}).(DbClusterRestoreOutput)
+}
+
+// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+func (o DbClusterRestorePtrOutput) RestoreMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbClusterRestore) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RestoreMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+func (o DbClusterRestorePtrOutput) RestoreToTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbClusterRestore) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RestoreToTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Identifier of the backup to restore from. The backup must have been taken from a DB cluster.
+//
+// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `dbInstanceType`, `failoverMode`, and `tags`. Changes to any other argument after a cluster has been deployed will cause destruction and re-creation of the cluster. Additionally, when `dbParameterGroupIdentifier` is added to a cluster or modified, the cluster will be updated in-place but if `dbParameterGroupIdentifier` is removed from a cluster, the cluster will be destroyed and re-created.
+func (o DbClusterRestorePtrOutput) SourceDbBackupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbClusterRestore) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceDbBackupId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -647,6 +1102,130 @@ func (o DbClusterTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type DbInstanceDbBackupConfiguration struct {
+	// Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+	CustomSchedule *string `pulumi:"customSchedule"`
+	// Whether this automated backup configuration is enabled.
+	Enabled bool `pulumi:"enabled"`
+	// Number of days to retain automated backups. Valid values are `1` to `365`.
+	RetentionDays int `pulumi:"retentionDays"`
+	// Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+	Type string `pulumi:"type"`
+}
+
+// DbInstanceDbBackupConfigurationInput is an input type that accepts DbInstanceDbBackupConfigurationArgs and DbInstanceDbBackupConfigurationOutput values.
+// You can construct a concrete instance of `DbInstanceDbBackupConfigurationInput` via:
+//
+//	DbInstanceDbBackupConfigurationArgs{...}
+type DbInstanceDbBackupConfigurationInput interface {
+	pulumi.Input
+
+	ToDbInstanceDbBackupConfigurationOutput() DbInstanceDbBackupConfigurationOutput
+	ToDbInstanceDbBackupConfigurationOutputWithContext(context.Context) DbInstanceDbBackupConfigurationOutput
+}
+
+type DbInstanceDbBackupConfigurationArgs struct {
+	// Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+	CustomSchedule pulumi.StringPtrInput `pulumi:"customSchedule"`
+	// Whether this automated backup configuration is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Number of days to retain automated backups. Valid values are `1` to `365`.
+	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
+	// Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (DbInstanceDbBackupConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbInstanceDbBackupConfiguration)(nil)).Elem()
+}
+
+func (i DbInstanceDbBackupConfigurationArgs) ToDbInstanceDbBackupConfigurationOutput() DbInstanceDbBackupConfigurationOutput {
+	return i.ToDbInstanceDbBackupConfigurationOutputWithContext(context.Background())
+}
+
+func (i DbInstanceDbBackupConfigurationArgs) ToDbInstanceDbBackupConfigurationOutputWithContext(ctx context.Context) DbInstanceDbBackupConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceDbBackupConfigurationOutput)
+}
+
+// DbInstanceDbBackupConfigurationArrayInput is an input type that accepts DbInstanceDbBackupConfigurationArray and DbInstanceDbBackupConfigurationArrayOutput values.
+// You can construct a concrete instance of `DbInstanceDbBackupConfigurationArrayInput` via:
+//
+//	DbInstanceDbBackupConfigurationArray{ DbInstanceDbBackupConfigurationArgs{...} }
+type DbInstanceDbBackupConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToDbInstanceDbBackupConfigurationArrayOutput() DbInstanceDbBackupConfigurationArrayOutput
+	ToDbInstanceDbBackupConfigurationArrayOutputWithContext(context.Context) DbInstanceDbBackupConfigurationArrayOutput
+}
+
+type DbInstanceDbBackupConfigurationArray []DbInstanceDbBackupConfigurationInput
+
+func (DbInstanceDbBackupConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbInstanceDbBackupConfiguration)(nil)).Elem()
+}
+
+func (i DbInstanceDbBackupConfigurationArray) ToDbInstanceDbBackupConfigurationArrayOutput() DbInstanceDbBackupConfigurationArrayOutput {
+	return i.ToDbInstanceDbBackupConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i DbInstanceDbBackupConfigurationArray) ToDbInstanceDbBackupConfigurationArrayOutputWithContext(ctx context.Context) DbInstanceDbBackupConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceDbBackupConfigurationArrayOutput)
+}
+
+type DbInstanceDbBackupConfigurationOutput struct{ *pulumi.OutputState }
+
+func (DbInstanceDbBackupConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbInstanceDbBackupConfiguration)(nil)).Elem()
+}
+
+func (o DbInstanceDbBackupConfigurationOutput) ToDbInstanceDbBackupConfigurationOutput() DbInstanceDbBackupConfigurationOutput {
+	return o
+}
+
+func (o DbInstanceDbBackupConfigurationOutput) ToDbInstanceDbBackupConfigurationOutputWithContext(ctx context.Context) DbInstanceDbBackupConfigurationOutput {
+	return o
+}
+
+// Cron expression defining the backup schedule. Required when `type` is `CUSTOM_SCHEDULE` and must not be set otherwise.
+func (o DbInstanceDbBackupConfigurationOutput) CustomSchedule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbInstanceDbBackupConfiguration) *string { return v.CustomSchedule }).(pulumi.StringPtrOutput)
+}
+
+// Whether this automated backup configuration is enabled.
+func (o DbInstanceDbBackupConfigurationOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v DbInstanceDbBackupConfiguration) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Number of days to retain automated backups. Valid values are `1` to `365`.
+func (o DbInstanceDbBackupConfigurationOutput) RetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v DbInstanceDbBackupConfiguration) int { return v.RetentionDays }).(pulumi.IntOutput)
+}
+
+// Automated backup schedule type. Valid values are `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `CUSTOM_SCHEDULE`, and `CONTINUOUS`.
+func (o DbInstanceDbBackupConfigurationOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v DbInstanceDbBackupConfiguration) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type DbInstanceDbBackupConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (DbInstanceDbBackupConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbInstanceDbBackupConfiguration)(nil)).Elem()
+}
+
+func (o DbInstanceDbBackupConfigurationArrayOutput) ToDbInstanceDbBackupConfigurationArrayOutput() DbInstanceDbBackupConfigurationArrayOutput {
+	return o
+}
+
+func (o DbInstanceDbBackupConfigurationArrayOutput) ToDbInstanceDbBackupConfigurationArrayOutputWithContext(ctx context.Context) DbInstanceDbBackupConfigurationArrayOutput {
+	return o
+}
+
+func (o DbInstanceDbBackupConfigurationArrayOutput) Index(i pulumi.IntInput) DbInstanceDbBackupConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbInstanceDbBackupConfiguration {
+		return vs[0].([]DbInstanceDbBackupConfiguration)[vs[1].(int)]
+	}).(DbInstanceDbBackupConfigurationOutput)
+}
+
 type DbInstanceLogDeliveryConfiguration struct {
 	// Configuration for S3 bucket log delivery.
 	S3Configuration *DbInstanceLogDeliveryConfigurationS3Configuration `pulumi:"s3Configuration"`
@@ -790,8 +1369,6 @@ type DbInstanceLogDeliveryConfigurationS3Configuration struct {
 	// Name of the S3 bucket to deliver logs to.
 	BucketName string `pulumi:"bucketName"`
 	// Whether log delivery to the S3 bucket is enabled.
-	//
-	// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -810,8 +1387,6 @@ type DbInstanceLogDeliveryConfigurationS3ConfigurationArgs struct {
 	// Name of the S3 bucket to deliver logs to.
 	BucketName pulumi.StringInput `pulumi:"bucketName"`
 	// Whether log delivery to the S3 bucket is enabled.
-	//
-	// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -898,8 +1473,6 @@ func (o DbInstanceLogDeliveryConfigurationS3ConfigurationOutput) BucketName() pu
 }
 
 // Whether log delivery to the S3 bucket is enabled.
-//
-// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
 func (o DbInstanceLogDeliveryConfigurationS3ConfigurationOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v DbInstanceLogDeliveryConfigurationS3Configuration) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -939,8 +1512,6 @@ func (o DbInstanceLogDeliveryConfigurationS3ConfigurationPtrOutput) BucketName()
 }
 
 // Whether log delivery to the S3 bucket is enabled.
-//
-// **Note**: The following arguments do updates in-place: `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
 func (o DbInstanceLogDeliveryConfigurationS3ConfigurationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DbInstanceLogDeliveryConfigurationS3Configuration) *bool {
 		if v == nil {
@@ -1103,6 +1674,189 @@ func (o DbInstanceMaintenanceSchedulePtrOutput) Timezone() pulumi.StringPtrOutpu
 			return nil
 		}
 		return &v.Timezone
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbInstanceRestore struct {
+	// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+	RestoreMode *string `pulumi:"restoreMode"`
+	// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+	RestoreToTime *string `pulumi:"restoreToTime"`
+	// Identifier of the backup to restore from.
+	//
+	// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
+	SourceDbBackupId string `pulumi:"sourceDbBackupId"`
+}
+
+// DbInstanceRestoreInput is an input type that accepts DbInstanceRestoreArgs and DbInstanceRestoreOutput values.
+// You can construct a concrete instance of `DbInstanceRestoreInput` via:
+//
+//	DbInstanceRestoreArgs{...}
+type DbInstanceRestoreInput interface {
+	pulumi.Input
+
+	ToDbInstanceRestoreOutput() DbInstanceRestoreOutput
+	ToDbInstanceRestoreOutputWithContext(context.Context) DbInstanceRestoreOutput
+}
+
+type DbInstanceRestoreArgs struct {
+	// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+	RestoreMode pulumi.StringPtrInput `pulumi:"restoreMode"`
+	// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+	RestoreToTime pulumi.StringPtrInput `pulumi:"restoreToTime"`
+	// Identifier of the backup to restore from.
+	//
+	// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
+	SourceDbBackupId pulumi.StringInput `pulumi:"sourceDbBackupId"`
+}
+
+func (DbInstanceRestoreArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbInstanceRestore)(nil)).Elem()
+}
+
+func (i DbInstanceRestoreArgs) ToDbInstanceRestoreOutput() DbInstanceRestoreOutput {
+	return i.ToDbInstanceRestoreOutputWithContext(context.Background())
+}
+
+func (i DbInstanceRestoreArgs) ToDbInstanceRestoreOutputWithContext(ctx context.Context) DbInstanceRestoreOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceRestoreOutput)
+}
+
+func (i DbInstanceRestoreArgs) ToDbInstanceRestorePtrOutput() DbInstanceRestorePtrOutput {
+	return i.ToDbInstanceRestorePtrOutputWithContext(context.Background())
+}
+
+func (i DbInstanceRestoreArgs) ToDbInstanceRestorePtrOutputWithContext(ctx context.Context) DbInstanceRestorePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceRestoreOutput).ToDbInstanceRestorePtrOutputWithContext(ctx)
+}
+
+// DbInstanceRestorePtrInput is an input type that accepts DbInstanceRestoreArgs, DbInstanceRestorePtr and DbInstanceRestorePtrOutput values.
+// You can construct a concrete instance of `DbInstanceRestorePtrInput` via:
+//
+//	        DbInstanceRestoreArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbInstanceRestorePtrInput interface {
+	pulumi.Input
+
+	ToDbInstanceRestorePtrOutput() DbInstanceRestorePtrOutput
+	ToDbInstanceRestorePtrOutputWithContext(context.Context) DbInstanceRestorePtrOutput
+}
+
+type dbInstanceRestorePtrType DbInstanceRestoreArgs
+
+func DbInstanceRestorePtr(v *DbInstanceRestoreArgs) DbInstanceRestorePtrInput {
+	return (*dbInstanceRestorePtrType)(v)
+}
+
+func (*dbInstanceRestorePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbInstanceRestore)(nil)).Elem()
+}
+
+func (i *dbInstanceRestorePtrType) ToDbInstanceRestorePtrOutput() DbInstanceRestorePtrOutput {
+	return i.ToDbInstanceRestorePtrOutputWithContext(context.Background())
+}
+
+func (i *dbInstanceRestorePtrType) ToDbInstanceRestorePtrOutputWithContext(ctx context.Context) DbInstanceRestorePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbInstanceRestorePtrOutput)
+}
+
+type DbInstanceRestoreOutput struct{ *pulumi.OutputState }
+
+func (DbInstanceRestoreOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbInstanceRestore)(nil)).Elem()
+}
+
+func (o DbInstanceRestoreOutput) ToDbInstanceRestoreOutput() DbInstanceRestoreOutput {
+	return o
+}
+
+func (o DbInstanceRestoreOutput) ToDbInstanceRestoreOutputWithContext(ctx context.Context) DbInstanceRestoreOutput {
+	return o
+}
+
+func (o DbInstanceRestoreOutput) ToDbInstanceRestorePtrOutput() DbInstanceRestorePtrOutput {
+	return o.ToDbInstanceRestorePtrOutputWithContext(context.Background())
+}
+
+func (o DbInstanceRestoreOutput) ToDbInstanceRestorePtrOutputWithContext(ctx context.Context) DbInstanceRestorePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbInstanceRestore) *DbInstanceRestore {
+		return &v
+	}).(DbInstanceRestorePtrOutput)
+}
+
+// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+func (o DbInstanceRestoreOutput) RestoreMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbInstanceRestore) *string { return v.RestoreMode }).(pulumi.StringPtrOutput)
+}
+
+// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+func (o DbInstanceRestoreOutput) RestoreToTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbInstanceRestore) *string { return v.RestoreToTime }).(pulumi.StringPtrOutput)
+}
+
+// Identifier of the backup to restore from.
+//
+// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
+func (o DbInstanceRestoreOutput) SourceDbBackupId() pulumi.StringOutput {
+	return o.ApplyT(func(v DbInstanceRestore) string { return v.SourceDbBackupId }).(pulumi.StringOutput)
+}
+
+type DbInstanceRestorePtrOutput struct{ *pulumi.OutputState }
+
+func (DbInstanceRestorePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbInstanceRestore)(nil)).Elem()
+}
+
+func (o DbInstanceRestorePtrOutput) ToDbInstanceRestorePtrOutput() DbInstanceRestorePtrOutput {
+	return o
+}
+
+func (o DbInstanceRestorePtrOutput) ToDbInstanceRestorePtrOutputWithContext(ctx context.Context) DbInstanceRestorePtrOutput {
+	return o
+}
+
+func (o DbInstanceRestorePtrOutput) Elem() DbInstanceRestoreOutput {
+	return o.ApplyT(func(v *DbInstanceRestore) DbInstanceRestore {
+		if v != nil {
+			return *v
+		}
+		var ret DbInstanceRestore
+		return ret
+	}).(DbInstanceRestoreOutput)
+}
+
+// Whether to restore to a new resource (`NEW_RESOURCE`, the default) or replace an existing resource (`REPLACE_EXISTING`). Only `NEW_RESOURCE` is currently supported.
+func (o DbInstanceRestorePtrOutput) RestoreMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbInstanceRestore) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RestoreMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Point in time to restore to, in RFC3339 format. Only applies to `CONTINUOUS` backups.
+func (o DbInstanceRestorePtrOutput) RestoreToTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbInstanceRestore) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RestoreToTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Identifier of the backup to restore from.
+//
+// **Note**: The following arguments do updates in-place: `dbBackupConfiguration`, `dbParameterGroupIdentifier`, `logDeliveryConfiguration`, `maintenanceSchedule`, `port`, `deploymentType`, `dbInstanceType`, and `tags`. Changes to any other argument after a DB instance has been deployed will cause destruction and re-creation of the DB instance. Additionally, when `dbParameterGroupIdentifier` is added to a DB instance or modified, the DB instance will be updated in-place but if `dbParameterGroupIdentifier` is removed from a DB instance, the DB instance will be destroyed and re-created.
+func (o DbInstanceRestorePtrOutput) SourceDbBackupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbInstanceRestore) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceDbBackupId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -1281,37 +2035,248 @@ func (o DbInstanceTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type GetDbBackupsBackup struct {
+	// ARN of the backup.
+	Arn string `pulumi:"arn"`
+	// Time when the backup was created, in RFC3339 format.
+	CreatedAt string `pulumi:"createdAt"`
+	// ID of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned.
+	DbResourceId string `pulumi:"dbResourceId"`
+	// Deployment type of the resource that the backup was created from.
+	DeploymentType string `pulumi:"deploymentType"`
+	// Engine type of the resource that the backup was created from.
+	EngineType string `pulumi:"engineType"`
+	// Date after which the backup will be automatically deleted.
+	ExpiresAfter string `pulumi:"expiresAfter"`
+	// ID of the backup.
+	Id string `pulumi:"id"`
+	// AWS KMS key ARN used for encryption of the resource at the time of backup.
+	KmsKeyId string `pulumi:"kmsKeyId"`
+	// Customer-provided name of the backup.
+	Name string `pulumi:"name"`
+	// Status of the backup.
+	Status string `pulumi:"status"`
+	// Type of backup.
+	Type string `pulumi:"type"`
+}
+
+// GetDbBackupsBackupInput is an input type that accepts GetDbBackupsBackupArgs and GetDbBackupsBackupOutput values.
+// You can construct a concrete instance of `GetDbBackupsBackupInput` via:
+//
+//	GetDbBackupsBackupArgs{...}
+type GetDbBackupsBackupInput interface {
+	pulumi.Input
+
+	ToGetDbBackupsBackupOutput() GetDbBackupsBackupOutput
+	ToGetDbBackupsBackupOutputWithContext(context.Context) GetDbBackupsBackupOutput
+}
+
+type GetDbBackupsBackupArgs struct {
+	// ARN of the backup.
+	Arn pulumi.StringInput `pulumi:"arn"`
+	// Time when the backup was created, in RFC3339 format.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// ID of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned.
+	DbResourceId pulumi.StringInput `pulumi:"dbResourceId"`
+	// Deployment type of the resource that the backup was created from.
+	DeploymentType pulumi.StringInput `pulumi:"deploymentType"`
+	// Engine type of the resource that the backup was created from.
+	EngineType pulumi.StringInput `pulumi:"engineType"`
+	// Date after which the backup will be automatically deleted.
+	ExpiresAfter pulumi.StringInput `pulumi:"expiresAfter"`
+	// ID of the backup.
+	Id pulumi.StringInput `pulumi:"id"`
+	// AWS KMS key ARN used for encryption of the resource at the time of backup.
+	KmsKeyId pulumi.StringInput `pulumi:"kmsKeyId"`
+	// Customer-provided name of the backup.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Status of the backup.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Type of backup.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetDbBackupsBackupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbBackupsBackup)(nil)).Elem()
+}
+
+func (i GetDbBackupsBackupArgs) ToGetDbBackupsBackupOutput() GetDbBackupsBackupOutput {
+	return i.ToGetDbBackupsBackupOutputWithContext(context.Background())
+}
+
+func (i GetDbBackupsBackupArgs) ToGetDbBackupsBackupOutputWithContext(ctx context.Context) GetDbBackupsBackupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbBackupsBackupOutput)
+}
+
+// GetDbBackupsBackupArrayInput is an input type that accepts GetDbBackupsBackupArray and GetDbBackupsBackupArrayOutput values.
+// You can construct a concrete instance of `GetDbBackupsBackupArrayInput` via:
+//
+//	GetDbBackupsBackupArray{ GetDbBackupsBackupArgs{...} }
+type GetDbBackupsBackupArrayInput interface {
+	pulumi.Input
+
+	ToGetDbBackupsBackupArrayOutput() GetDbBackupsBackupArrayOutput
+	ToGetDbBackupsBackupArrayOutputWithContext(context.Context) GetDbBackupsBackupArrayOutput
+}
+
+type GetDbBackupsBackupArray []GetDbBackupsBackupInput
+
+func (GetDbBackupsBackupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbBackupsBackup)(nil)).Elem()
+}
+
+func (i GetDbBackupsBackupArray) ToGetDbBackupsBackupArrayOutput() GetDbBackupsBackupArrayOutput {
+	return i.ToGetDbBackupsBackupArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbBackupsBackupArray) ToGetDbBackupsBackupArrayOutputWithContext(ctx context.Context) GetDbBackupsBackupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbBackupsBackupArrayOutput)
+}
+
+type GetDbBackupsBackupOutput struct{ *pulumi.OutputState }
+
+func (GetDbBackupsBackupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbBackupsBackup)(nil)).Elem()
+}
+
+func (o GetDbBackupsBackupOutput) ToGetDbBackupsBackupOutput() GetDbBackupsBackupOutput {
+	return o
+}
+
+func (o GetDbBackupsBackupOutput) ToGetDbBackupsBackupOutputWithContext(ctx context.Context) GetDbBackupsBackupOutput {
+	return o
+}
+
+// ARN of the backup.
+func (o GetDbBackupsBackupOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+// Time when the backup was created, in RFC3339 format.
+func (o GetDbBackupsBackupOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// ID of the DB instance or DB cluster to list backups for. If omitted, all backups in the account and Region are returned.
+func (o GetDbBackupsBackupOutput) DbResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.DbResourceId }).(pulumi.StringOutput)
+}
+
+// Deployment type of the resource that the backup was created from.
+func (o GetDbBackupsBackupOutput) DeploymentType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.DeploymentType }).(pulumi.StringOutput)
+}
+
+// Engine type of the resource that the backup was created from.
+func (o GetDbBackupsBackupOutput) EngineType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.EngineType }).(pulumi.StringOutput)
+}
+
+// Date after which the backup will be automatically deleted.
+func (o GetDbBackupsBackupOutput) ExpiresAfter() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.ExpiresAfter }).(pulumi.StringOutput)
+}
+
+// ID of the backup.
+func (o GetDbBackupsBackupOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// AWS KMS key ARN used for encryption of the resource at the time of backup.
+func (o GetDbBackupsBackupOutput) KmsKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.KmsKeyId }).(pulumi.StringOutput)
+}
+
+// Customer-provided name of the backup.
+func (o GetDbBackupsBackupOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Status of the backup.
+func (o GetDbBackupsBackupOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Type of backup.
+func (o GetDbBackupsBackupOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbBackupsBackup) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetDbBackupsBackupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbBackupsBackupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbBackupsBackup)(nil)).Elem()
+}
+
+func (o GetDbBackupsBackupArrayOutput) ToGetDbBackupsBackupArrayOutput() GetDbBackupsBackupArrayOutput {
+	return o
+}
+
+func (o GetDbBackupsBackupArrayOutput) ToGetDbBackupsBackupArrayOutputWithContext(ctx context.Context) GetDbBackupsBackupArrayOutput {
+	return o
+}
+
+func (o GetDbBackupsBackupArrayOutput) Index(i pulumi.IntInput) GetDbBackupsBackupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbBackupsBackup {
+		return vs[0].([]GetDbBackupsBackup)[vs[1].(int)]
+	}).(GetDbBackupsBackupOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DbBackupTimeoutsInput)(nil)).Elem(), DbBackupTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbBackupTimeoutsPtrInput)(nil)).Elem(), DbBackupTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterDbBackupConfigurationInput)(nil)).Elem(), DbClusterDbBackupConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterDbBackupConfigurationArrayInput)(nil)).Elem(), DbClusterDbBackupConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterLogDeliveryConfigurationInput)(nil)).Elem(), DbClusterLogDeliveryConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterLogDeliveryConfigurationPtrInput)(nil)).Elem(), DbClusterLogDeliveryConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterLogDeliveryConfigurationS3ConfigurationInput)(nil)).Elem(), DbClusterLogDeliveryConfigurationS3ConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterLogDeliveryConfigurationS3ConfigurationPtrInput)(nil)).Elem(), DbClusterLogDeliveryConfigurationS3ConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterMaintenanceScheduleInput)(nil)).Elem(), DbClusterMaintenanceScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterMaintenanceSchedulePtrInput)(nil)).Elem(), DbClusterMaintenanceScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterRestoreInput)(nil)).Elem(), DbClusterRestoreArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterRestorePtrInput)(nil)).Elem(), DbClusterRestoreArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterTimeoutsInput)(nil)).Elem(), DbClusterTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterTimeoutsPtrInput)(nil)).Elem(), DbClusterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceDbBackupConfigurationInput)(nil)).Elem(), DbInstanceDbBackupConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceDbBackupConfigurationArrayInput)(nil)).Elem(), DbInstanceDbBackupConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceLogDeliveryConfigurationInput)(nil)).Elem(), DbInstanceLogDeliveryConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceLogDeliveryConfigurationPtrInput)(nil)).Elem(), DbInstanceLogDeliveryConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceLogDeliveryConfigurationS3ConfigurationInput)(nil)).Elem(), DbInstanceLogDeliveryConfigurationS3ConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceLogDeliveryConfigurationS3ConfigurationPtrInput)(nil)).Elem(), DbInstanceLogDeliveryConfigurationS3ConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceMaintenanceScheduleInput)(nil)).Elem(), DbInstanceMaintenanceScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceMaintenanceSchedulePtrInput)(nil)).Elem(), DbInstanceMaintenanceScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceRestoreInput)(nil)).Elem(), DbInstanceRestoreArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceRestorePtrInput)(nil)).Elem(), DbInstanceRestoreArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceTimeoutsInput)(nil)).Elem(), DbInstanceTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceTimeoutsPtrInput)(nil)).Elem(), DbInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbBackupsBackupInput)(nil)).Elem(), GetDbBackupsBackupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbBackupsBackupArrayInput)(nil)).Elem(), GetDbBackupsBackupArray{})
+	pulumi.RegisterOutputType(DbBackupTimeoutsOutput{})
+	pulumi.RegisterOutputType(DbBackupTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DbClusterDbBackupConfigurationOutput{})
+	pulumi.RegisterOutputType(DbClusterDbBackupConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(DbClusterLogDeliveryConfigurationOutput{})
 	pulumi.RegisterOutputType(DbClusterLogDeliveryConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DbClusterLogDeliveryConfigurationS3ConfigurationOutput{})
 	pulumi.RegisterOutputType(DbClusterLogDeliveryConfigurationS3ConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DbClusterMaintenanceScheduleOutput{})
 	pulumi.RegisterOutputType(DbClusterMaintenanceSchedulePtrOutput{})
+	pulumi.RegisterOutputType(DbClusterRestoreOutput{})
+	pulumi.RegisterOutputType(DbClusterRestorePtrOutput{})
 	pulumi.RegisterOutputType(DbClusterTimeoutsOutput{})
 	pulumi.RegisterOutputType(DbClusterTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DbInstanceDbBackupConfigurationOutput{})
+	pulumi.RegisterOutputType(DbInstanceDbBackupConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(DbInstanceLogDeliveryConfigurationOutput{})
 	pulumi.RegisterOutputType(DbInstanceLogDeliveryConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DbInstanceLogDeliveryConfigurationS3ConfigurationOutput{})
 	pulumi.RegisterOutputType(DbInstanceLogDeliveryConfigurationS3ConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DbInstanceMaintenanceScheduleOutput{})
 	pulumi.RegisterOutputType(DbInstanceMaintenanceSchedulePtrOutput{})
+	pulumi.RegisterOutputType(DbInstanceRestoreOutput{})
+	pulumi.RegisterOutputType(DbInstanceRestorePtrOutput{})
 	pulumi.RegisterOutputType(DbInstanceTimeoutsOutput{})
 	pulumi.RegisterOutputType(DbInstanceTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(GetDbBackupsBackupOutput{})
+	pulumi.RegisterOutputType(GetDbBackupsBackupArrayOutput{})
 }

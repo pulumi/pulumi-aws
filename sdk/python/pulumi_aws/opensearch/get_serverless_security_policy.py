@@ -59,7 +59,7 @@ class GetServerlessSecurityPolicyResult:
     @pulumi.getter(name="createdDate")
     def created_date(self) -> _builtins.str:
         """
-        The date the security policy was created.
+        Date the security policy was created.
         """
         return pulumi.get(self, "created_date")
 
@@ -83,7 +83,7 @@ class GetServerlessSecurityPolicyResult:
     @pulumi.getter(name="lastModifiedDate")
     def last_modified_date(self) -> _builtins.str:
         """
-        The date the security policy was last modified.
+        Date the security policy was last modified.
         """
         return pulumi.get(self, "last_modified_date")
 
@@ -96,7 +96,7 @@ class GetServerlessSecurityPolicyResult:
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The JSON policy document without any whitespaces.
+        JSON policy document without any whitespaces.
         """
         return pulumi.get(self, "policy")
 

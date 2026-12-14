@@ -63,12 +63,12 @@ type LookupServerlessLifecyclePolicyArgs struct {
 
 // A collection of values returned by getServerlessLifecyclePolicy.
 type LookupServerlessLifecyclePolicyResult struct {
-	// The date the lifecycle policy was created.
+	// Date the lifecycle policy was created.
 	CreatedDate string `pulumi:"createdDate"`
 	// Description of the policy. Typically used to store information about the permissions defined in the policy.
 	Description string `pulumi:"description"`
 	Id          string `pulumi:"id"`
-	// The date the lifecycle policy was last modified.
+	// Date the lifecycle policy was last modified.
 	LastModifiedDate string `pulumi:"lastModifiedDate"`
 	Name             string `pulumi:"name"`
 	// JSON policy document to use as the content for the new policy.
@@ -113,7 +113,7 @@ func (o LookupServerlessLifecyclePolicyResultOutput) ToLookupServerlessLifecycle
 	return o
 }
 
-// The date the lifecycle policy was created.
+// Date the lifecycle policy was created.
 func (o LookupServerlessLifecyclePolicyResultOutput) CreatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessLifecyclePolicyResult) string { return v.CreatedDate }).(pulumi.StringOutput)
 }
@@ -127,7 +127,7 @@ func (o LookupServerlessLifecyclePolicyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessLifecyclePolicyResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The date the lifecycle policy was last modified.
+// Date the lifecycle policy was last modified.
 func (o LookupServerlessLifecyclePolicyResultOutput) LastModifiedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServerlessLifecyclePolicyResult) string { return v.LastModifiedDate }).(pulumi.StringOutput)
 }

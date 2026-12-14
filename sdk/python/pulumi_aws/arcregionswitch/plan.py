@@ -31,6 +31,7 @@ class PlanArgs:
                  recovery_time_objective_minutes: pulumi.Input[Optional[_builtins.int]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  report_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['PlanReportConfigurationArgs']]]] = None,
+                 service_quota_checks_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional['PlanTimeoutsArgs']] = None,
                  triggers: pulumi.Input[Optional[Sequence[pulumi.Input['PlanTriggerArgs']]]] = None,
@@ -48,6 +49,7 @@ class PlanArgs:
         :param pulumi.Input[_builtins.int] recovery_time_objective_minutes: Recovery time objective in minutes.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input['PlanReportConfigurationArgs']]] report_configurations: Configuration for automated execution reports. See `report_configuration` Block for details.
+        :param pulumi.Input[_builtins.bool] service_quota_checks_enabled: Whether to enable service quota checks for the plan.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Sequence[pulumi.Input['PlanTriggerArgs']]] triggers: Triggers that can initiate the plan execution. See `triggers` Block for details.
         :param pulumi.Input[Sequence[pulumi.Input['PlanWorkflowArgs']]] workflows: Workflows that define the steps to execute. See `workflow` Block for details.
@@ -74,6 +76,8 @@ class PlanArgs:
             pulumi.set(__self__, "region", region)
         if report_configurations is not None:
             pulumi.set(__self__, "report_configurations", report_configurations)
+        if service_quota_checks_enabled is not None:
+            pulumi.set(__self__, "service_quota_checks_enabled", service_quota_checks_enabled)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if timeouts is not None:
@@ -205,6 +209,18 @@ class PlanArgs:
         pulumi.set(self, "report_configurations", value)
 
     @_builtins.property
+    @pulumi.getter(name="serviceQuotaChecksEnabled")
+    def service_quota_checks_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable service quota checks for the plan.
+        """
+        return pulumi.get(self, "service_quota_checks_enabled")
+
+    @service_quota_checks_enabled.setter
+    def service_quota_checks_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "service_quota_checks_enabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -266,6 +282,7 @@ class _PlanState:
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  report_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['PlanReportConfigurationArgs']]]] = None,
+                 service_quota_checks_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional['PlanTimeoutsArgs']] = None,
@@ -285,6 +302,7 @@ class _PlanState:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: List of AWS regions involved in the plan. Must contain at least 2 regions.
         :param pulumi.Input[Sequence[pulumi.Input['PlanReportConfigurationArgs']]] report_configurations: Configuration for automated execution reports. See `report_configuration` Block for details.
+        :param pulumi.Input[_builtins.bool] service_quota_checks_enabled: Whether to enable service quota checks for the plan.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[Sequence[pulumi.Input['PlanTriggerArgs']]] triggers: Triggers that can initiate the plan execution. See `triggers` Block for details.
@@ -317,6 +335,8 @@ class _PlanState:
             pulumi.set(__self__, "regions", regions)
         if report_configurations is not None:
             pulumi.set(__self__, "report_configurations", report_configurations)
+        if service_quota_checks_enabled is not None:
+            pulumi.set(__self__, "service_quota_checks_enabled", service_quota_checks_enabled)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if tags_all is not None:
@@ -462,6 +482,18 @@ class _PlanState:
         pulumi.set(self, "report_configurations", value)
 
     @_builtins.property
+    @pulumi.getter(name="serviceQuotaChecksEnabled")
+    def service_quota_checks_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable service quota checks for the plan.
+        """
+        return pulumi.get(self, "service_quota_checks_enabled")
+
+    @service_quota_checks_enabled.setter
+    def service_quota_checks_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "service_quota_checks_enabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -537,6 +569,7 @@ class Plan(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  report_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PlanReportConfigurationArgs', 'PlanReportConfigurationArgsDict', 'outputs.PlanReportConfiguration']]]]] = None,
+                 service_quota_checks_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional[Union['PlanTimeoutsArgs', 'PlanTimeoutsArgsDict', 'outputs.PlanTimeouts']]] = None,
                  triggers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PlanTriggerArgs', 'PlanTriggerArgsDict', 'outputs.PlanTrigger']]]]] = None,
@@ -699,6 +732,62 @@ class Plan(pulumi.CustomResource):
             })
         ```
 
+        ### Post-Recovery Workflow
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_aws as aws
+
+        post_recovery = aws.arcregionswitch.Plan("post_recovery",
+            workflows=[
+                {
+                    "steps": [{
+                        "ec2_asg_capacity_increase_configs": [{
+                            "asgs": [{
+                                "arn": example["arn"],
+                            }],
+                            "capacity_monitoring_approach": "sampledMaxInLast24Hours",
+                            "target_percent": 100,
+                            "wait_elb_target_group_healthy": "enabled",
+                        }],
+                        "name": "ec2-scaling",
+                        "execution_block_type": "EC2AutoScaling",
+                    }],
+                    "workflow_target_action": "activate",
+                    "workflow_target_region": "us-west-2",
+                },
+                {
+                    "steps": [{
+                        "custom_action_lambda_configs": [{
+                            "lambdas": [{
+                                "arn": example_aws_lambda_function["arn"],
+                                "payload": json.dumps({
+                                    "action": "post-recovery",
+                                }),
+                            }],
+                            "region_to_run": "activeRegion",
+                            "retry_interval_minutes": float(5),
+                            "timeout_minutes": 30,
+                        }],
+                        "name": "post-recovery-lambda",
+                        "execution_block_type": "CustomActionLambda",
+                    }],
+                    "workflow_target_action": "postRecovery",
+                    "workflow_description": "Restore cross-region read replicas after recovery",
+                },
+            ],
+            name="post-recovery-plan",
+            execution_role=example_aws_iam_role["arn"],
+            recovery_approach="activePassive",
+            regions=[
+                "us-east-1",
+                "us-west-2",
+            ],
+            primary_region="us-east-1",
+            service_quota_checks_enabled=True)
+        ```
+
         ## Import
 
         ### Identity Schema
@@ -726,6 +815,7 @@ class Plan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: List of AWS regions involved in the plan. Must contain at least 2 regions.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PlanReportConfigurationArgs', 'PlanReportConfigurationArgsDict', 'outputs.PlanReportConfiguration']]]] report_configurations: Configuration for automated execution reports. See `report_configuration` Block for details.
+        :param pulumi.Input[_builtins.bool] service_quota_checks_enabled: Whether to enable service quota checks for the plan.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PlanTriggerArgs', 'PlanTriggerArgsDict', 'outputs.PlanTrigger']]]] triggers: Triggers that can initiate the plan execution. See `triggers` Block for details.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PlanWorkflowArgs', 'PlanWorkflowArgsDict', 'outputs.PlanWorkflow']]]] workflows: Workflows that define the steps to execute. See `workflow` Block for details.
@@ -895,6 +985,62 @@ class Plan(pulumi.CustomResource):
             })
         ```
 
+        ### Post-Recovery Workflow
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_aws as aws
+
+        post_recovery = aws.arcregionswitch.Plan("post_recovery",
+            workflows=[
+                {
+                    "steps": [{
+                        "ec2_asg_capacity_increase_configs": [{
+                            "asgs": [{
+                                "arn": example["arn"],
+                            }],
+                            "capacity_monitoring_approach": "sampledMaxInLast24Hours",
+                            "target_percent": 100,
+                            "wait_elb_target_group_healthy": "enabled",
+                        }],
+                        "name": "ec2-scaling",
+                        "execution_block_type": "EC2AutoScaling",
+                    }],
+                    "workflow_target_action": "activate",
+                    "workflow_target_region": "us-west-2",
+                },
+                {
+                    "steps": [{
+                        "custom_action_lambda_configs": [{
+                            "lambdas": [{
+                                "arn": example_aws_lambda_function["arn"],
+                                "payload": json.dumps({
+                                    "action": "post-recovery",
+                                }),
+                            }],
+                            "region_to_run": "activeRegion",
+                            "retry_interval_minutes": float(5),
+                            "timeout_minutes": 30,
+                        }],
+                        "name": "post-recovery-lambda",
+                        "execution_block_type": "CustomActionLambda",
+                    }],
+                    "workflow_target_action": "postRecovery",
+                    "workflow_description": "Restore cross-region read replicas after recovery",
+                },
+            ],
+            name="post-recovery-plan",
+            execution_role=example_aws_iam_role["arn"],
+            recovery_approach="activePassive",
+            regions=[
+                "us-east-1",
+                "us-west-2",
+            ],
+            primary_region="us-east-1",
+            service_quota_checks_enabled=True)
+        ```
+
         ## Import
 
         ### Identity Schema
@@ -935,6 +1081,7 @@ class Plan(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  report_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PlanReportConfigurationArgs', 'PlanReportConfigurationArgsDict', 'outputs.PlanReportConfiguration']]]]] = None,
+                 service_quota_checks_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional[Union['PlanTimeoutsArgs', 'PlanTimeoutsArgsDict', 'outputs.PlanTimeouts']]] = None,
                  triggers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PlanTriggerArgs', 'PlanTriggerArgsDict', 'outputs.PlanTrigger']]]]] = None,
@@ -964,6 +1111,7 @@ class Plan(pulumi.CustomResource):
                 raise TypeError("Missing required property 'regions'")
             __props__.__dict__["regions"] = regions
             __props__.__dict__["report_configurations"] = report_configurations
+            __props__.__dict__["service_quota_checks_enabled"] = service_quota_checks_enabled
             __props__.__dict__["tags"] = tags
             __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["triggers"] = triggers
@@ -991,6 +1139,7 @@ class Plan(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             report_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PlanReportConfigurationArgs', 'PlanReportConfigurationArgsDict', 'outputs.PlanReportConfiguration']]]]] = None,
+            service_quota_checks_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['PlanTimeoutsArgs', 'PlanTimeoutsArgsDict', 'outputs.PlanTimeouts']]] = None,
@@ -1014,6 +1163,7 @@ class Plan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: List of AWS regions involved in the plan. Must contain at least 2 regions.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PlanReportConfigurationArgs', 'PlanReportConfigurationArgsDict', 'outputs.PlanReportConfiguration']]]] report_configurations: Configuration for automated execution reports. See `report_configuration` Block for details.
+        :param pulumi.Input[_builtins.bool] service_quota_checks_enabled: Whether to enable service quota checks for the plan.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PlanTriggerArgs', 'PlanTriggerArgsDict', 'outputs.PlanTrigger']]]] triggers: Triggers that can initiate the plan execution. See `triggers` Block for details.
@@ -1036,6 +1186,7 @@ class Plan(pulumi.CustomResource):
         __props__.__dict__["region"] = region
         __props__.__dict__["regions"] = regions
         __props__.__dict__["report_configurations"] = report_configurations
+        __props__.__dict__["service_quota_checks_enabled"] = service_quota_checks_enabled
         __props__.__dict__["tags"] = tags
         __props__.__dict__["tags_all"] = tags_all
         __props__.__dict__["timeouts"] = timeouts
@@ -1057,6 +1208,7 @@ class Plan(pulumi.CustomResource):
             region: pulumi.Input[Optional[_builtins.str]] = None,
             regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             report_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PlanReportConfigurationArgs', 'PlanReportConfigurationArgsDict', 'outputs.PlanReportConfiguration']]]]] = None,
+            service_quota_checks_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['PlanTimeoutsArgs', 'PlanTimeoutsArgsDict', 'outputs.PlanTimeouts']]] = None,
@@ -1074,6 +1226,7 @@ class Plan(pulumi.CustomResource):
         __props__["region"] = region
         __props__["regions"] = regions
         __props__["reportConfigurations"] = report_configurations
+        __props__["serviceQuotaChecksEnabled"] = service_quota_checks_enabled
         __props__["tags"] = tags
         __props__["tagsAll"] = tags_all
         __props__["timeouts"] = timeouts
@@ -1169,6 +1322,14 @@ class Plan(pulumi.CustomResource):
         Configuration for automated execution reports. See `report_configuration` Block for details.
         """
         return pulumi.get(self, "report_configurations")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceQuotaChecksEnabled")
+    def service_quota_checks_enabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether to enable service quota checks for the plan.
+        """
+        return pulumi.get(self, "service_quota_checks_enabled")
 
     @_builtins.property
     @pulumi.getter

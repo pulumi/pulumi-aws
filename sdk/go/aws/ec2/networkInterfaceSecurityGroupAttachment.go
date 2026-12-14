@@ -144,11 +144,11 @@ import (
 type NetworkInterfaceSecurityGroupAttachment struct {
 	pulumi.CustomResourceState
 
-	// The ID of the network interface to attach to.
+	// ID of the network interface to attach to.
 	NetworkInterfaceId pulumi.StringOutput `pulumi:"networkInterfaceId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The ID of the security group.
+	// ID of the security group.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
 }
 
@@ -188,20 +188,20 @@ func GetNetworkInterfaceSecurityGroupAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkInterfaceSecurityGroupAttachment resources.
 type networkInterfaceSecurityGroupAttachmentState struct {
-	// The ID of the network interface to attach to.
+	// ID of the network interface to attach to.
 	NetworkInterfaceId *string `pulumi:"networkInterfaceId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ID of the security group.
+	// ID of the security group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 }
 
 type NetworkInterfaceSecurityGroupAttachmentState struct {
-	// The ID of the network interface to attach to.
+	// ID of the network interface to attach to.
 	NetworkInterfaceId pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ID of the security group.
+	// ID of the security group.
 	SecurityGroupId pulumi.StringPtrInput
 }
 
@@ -216,21 +216,21 @@ func NetworkInterfaceSecurityGroupAttachmentExists(ctx *pulumi.Context,
 }
 
 type networkInterfaceSecurityGroupAttachmentArgs struct {
-	// The ID of the network interface to attach to.
+	// ID of the network interface to attach to.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The ID of the security group.
+	// ID of the security group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
 }
 
 // The set of arguments for constructing a NetworkInterfaceSecurityGroupAttachment resource.
 type NetworkInterfaceSecurityGroupAttachmentArgs struct {
-	// The ID of the network interface to attach to.
+	// ID of the network interface to attach to.
 	NetworkInterfaceId pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The ID of the security group.
+	// ID of the security group.
 	SecurityGroupId pulumi.StringInput
 }
 
@@ -321,7 +321,7 @@ func (o NetworkInterfaceSecurityGroupAttachmentOutput) ToNetworkInterfaceSecurit
 	return o
 }
 
-// The ID of the network interface to attach to.
+// ID of the network interface to attach to.
 func (o NetworkInterfaceSecurityGroupAttachmentOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfaceSecurityGroupAttachment) pulumi.StringOutput { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
@@ -331,7 +331,7 @@ func (o NetworkInterfaceSecurityGroupAttachmentOutput) Region() pulumi.StringOut
 	return o.ApplyT(func(v *NetworkInterfaceSecurityGroupAttachment) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ID of the security group.
+// ID of the security group.
 func (o NetworkInterfaceSecurityGroupAttachmentOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfaceSecurityGroupAttachment) pulumi.StringOutput { return v.SecurityGroupId }).(pulumi.StringOutput)
 }

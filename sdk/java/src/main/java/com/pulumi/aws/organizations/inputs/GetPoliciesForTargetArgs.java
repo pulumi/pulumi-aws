@@ -30,14 +30,14 @@ public final class GetPoliciesForTargetArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * The root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
+     * Root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
      * 
      */
     @Import(name="targetId", required=true)
     private Output<String> targetId;
 
     /**
-     * @return The root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
+     * @return Root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
      * 
      */
     public Output<String> targetId() {
@@ -91,7 +91,7 @@ public final class GetPoliciesForTargetArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param targetId The root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
+         * @param targetId Root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class GetPoliciesForTargetArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param targetId The root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
+         * @param targetId Root (string that begins with &#34;r-&#34; followed by 4-32 lowercase letters or digits), account (12 digit string), or Organizational Unit (string starting with &#34;ou-&#34; followed by 4-32 lowercase letters or digits. This string is followed by a second &#34;-&#34; dash and from 8-32 additional lowercase letters or digits.)
          * 
          * @return builder
          * 

@@ -19,12 +19,12 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroup {
      */
     private @Nullable String description;
     /**
-     * @return This identifies the network function group container.
+     * @return Name of the network function group container.
      * 
      */
     private String name;
     /**
-     * @return This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+     * @return Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
      * 
      */
     private Boolean requireAttachmentAcceptance;
@@ -38,14 +38,14 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroup {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return This identifies the network function group container.
+     * @return Name of the network function group container.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+     * @return Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
      * 
      */
     public Boolean requireAttachmentAcceptance() {

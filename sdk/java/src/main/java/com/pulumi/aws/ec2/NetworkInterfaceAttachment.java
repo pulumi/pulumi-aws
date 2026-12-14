@@ -64,14 +64,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/networkInterfaceAttachment:NetworkInterfaceAttachment")
 public class NetworkInterfaceAttachment extends com.pulumi.resources.CustomResource {
     /**
-     * The ENI Attachment ID.
+     * ENI Attachment ID.
      * 
      */
     @Export(name="attachmentId", refs={String.class}, tree="[0]")
     private Output<String> attachmentId;
 
     /**
-     * @return The ENI Attachment ID.
+     * @return ENI Attachment ID.
      * 
      */
     public Output<String> attachmentId() {
@@ -148,14 +148,14 @@ public class NetworkInterfaceAttachment extends com.pulumi.resources.CustomResou
         return this.region;
     }
     /**
-     * The status of the Network Interface Attachment.
+     * Status of the Network Interface Attachment.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Network Interface Attachment.
+     * @return Status of the Network Interface Attachment.
      * 
      */
     public Output<String> status() {

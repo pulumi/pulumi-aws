@@ -139,7 +139,7 @@ namespace Pulumi.Aws.OpenSearchIngest
         public Output<Outputs.PipelineEncryptionAtRestOptions?> EncryptionAtRestOptions { get; private set; } = null!;
 
         /// <summary>
-        /// The list of ingestion endpoints for the pipeline, which you can send data to.
+        /// List of ingestion endpoints for the pipeline, which you can send data to.
         /// </summary>
         [Output("ingestEndpointUrls")]
         public Output<ImmutableArray<string>> IngestEndpointUrls { get; private set; } = null!;
@@ -151,13 +151,13 @@ namespace Pulumi.Aws.OpenSearchIngest
         public Output<Outputs.PipelineLogPublishingOptions?> LogPublishingOptions { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        /// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
         /// </summary>
         [Output("maxUnits")]
         public Output<int> MaxUnits { get; private set; } = null!;
 
         /// <summary>
-        /// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        /// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         /// </summary>
         [Output("minUnits")]
         public Output<int> MinUnits { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.Aws.OpenSearchIngest
         public Output<string> PipelineArn { get; private set; } = null!;
 
         /// <summary>
-        /// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+        /// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
         /// </summary>
         [Output("pipelineConfigurationBody")]
         public Output<string> PipelineConfigurationBody { get; private set; } = null!;
@@ -195,7 +195,7 @@ namespace Pulumi.Aws.OpenSearchIngest
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the pipeline. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the pipeline. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
@@ -277,19 +277,19 @@ namespace Pulumi.Aws.OpenSearchIngest
         public Input<Inputs.PipelineLogPublishingOptionsArgs>? LogPublishingOptions { get; set; }
 
         /// <summary>
-        /// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        /// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
         /// </summary>
         [Input("maxUnits", required: true)]
         public Input<int> MaxUnits { get; set; } = null!;
 
         /// <summary>
-        /// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        /// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         /// </summary>
         [Input("minUnits", required: true)]
         public Input<int> MinUnits { get; set; } = null!;
 
         /// <summary>
-        /// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+        /// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
         /// </summary>
         [Input("pipelineConfigurationBody", required: true)]
         public Input<string> PipelineConfigurationBody { get; set; } = null!;
@@ -318,7 +318,7 @@ namespace Pulumi.Aws.OpenSearchIngest
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the pipeline. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the pipeline. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -359,7 +359,7 @@ namespace Pulumi.Aws.OpenSearchIngest
         private InputList<string>? _ingestEndpointUrls;
 
         /// <summary>
-        /// The list of ingestion endpoints for the pipeline, which you can send data to.
+        /// List of ingestion endpoints for the pipeline, which you can send data to.
         /// </summary>
         public InputList<string> IngestEndpointUrls
         {
@@ -374,13 +374,13 @@ namespace Pulumi.Aws.OpenSearchIngest
         public Input<Inputs.PipelineLogPublishingOptionsGetArgs>? LogPublishingOptions { get; set; }
 
         /// <summary>
-        /// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+        /// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
         /// </summary>
         [Input("maxUnits")]
         public Input<int>? MaxUnits { get; set; }
 
         /// <summary>
-        /// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+        /// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
         /// </summary>
         [Input("minUnits")]
         public Input<int>? MinUnits { get; set; }
@@ -392,7 +392,7 @@ namespace Pulumi.Aws.OpenSearchIngest
         public Input<string>? PipelineArn { get; set; }
 
         /// <summary>
-        /// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+        /// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
         /// </summary>
         [Input("pipelineConfigurationBody")]
         public Input<string>? PipelineConfigurationBody { get; set; }
@@ -421,7 +421,7 @@ namespace Pulumi.Aws.OpenSearchIngest
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the pipeline. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the pipeline. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
