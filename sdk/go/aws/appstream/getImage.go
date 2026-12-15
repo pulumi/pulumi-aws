@@ -72,7 +72,7 @@ type GetImageResult struct {
 	Applications []GetImageApplication `pulumi:"applications"`
 	// Version of the AppStream 2.0 agent to use for instances that are launched from this image. Has a maximum length of 100 characters.
 	AppstreamAgentVersion string `pulumi:"appstreamAgentVersion"`
-	// ARN of the image.
+	// ARN of the application.
 	Arn string `pulumi:"arn"`
 	// ARN of the image from which the image was created.
 	BaseImageArn string `pulumi:"baseImageArn"`
@@ -154,7 +154,7 @@ func (o GetImageResultOutput) AppstreamAgentVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.AppstreamAgentVersion }).(pulumi.StringOutput)
 }
 
-// ARN of the image.
+// ARN of the application.
 func (o GetImageResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageResult) string { return v.Arn }).(pulumi.StringOutput)
 }

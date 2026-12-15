@@ -77,7 +77,8 @@ type PackageAssociation struct {
 	// Name of the domain to associate the package with.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
 	// Internal ID of the package to associate with a domain.
-	PackageId     pulumi.StringOutput `pulumi:"packageId"`
+	PackageId pulumi.StringOutput `pulumi:"packageId"`
+	// Reference path for the package.
 	ReferencePath pulumi.StringOutput `pulumi:"referencePath"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -122,7 +123,8 @@ type packageAssociationState struct {
 	// Name of the domain to associate the package with.
 	DomainName *string `pulumi:"domainName"`
 	// Internal ID of the package to associate with a domain.
-	PackageId     *string `pulumi:"packageId"`
+	PackageId *string `pulumi:"packageId"`
+	// Reference path for the package.
 	ReferencePath *string `pulumi:"referencePath"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -132,7 +134,8 @@ type PackageAssociationState struct {
 	// Name of the domain to associate the package with.
 	DomainName pulumi.StringPtrInput
 	// Internal ID of the package to associate with a domain.
-	PackageId     pulumi.StringPtrInput
+	PackageId pulumi.StringPtrInput
+	// Reference path for the package.
 	ReferencePath pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -264,6 +267,7 @@ func (o PackageAssociationOutput) PackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PackageAssociation) pulumi.StringOutput { return v.PackageId }).(pulumi.StringOutput)
 }
 
+// Reference path for the package.
 func (o PackageAssociationOutput) ReferencePath() pulumi.StringOutput {
 	return o.ApplyT(func(v *PackageAssociation) pulumi.StringOutput { return v.ReferencePath }).(pulumi.StringOutput)
 }

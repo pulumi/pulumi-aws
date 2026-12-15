@@ -34,6 +34,8 @@ namespace Pulumi.Aws.Cognito
     /// 
     /// ### Enabling SMS and Software Token Multi-Factor Authentication
     /// 
+    /// The IAM role in `SnsCallerArn` must trust Amazon Cognito, with an `sts:ExternalId` condition matching `ExternalId`, and allow `sns:Publish`.
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -42,12 +44,56 @@ namespace Pulumi.Aws.Cognito
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
+    ///     var assumeRole = Aws.Iam.GetPolicyDocument.Invoke(new()
+    ///     {
+    ///         Statements = new[]
+    ///         {
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Conditions = new[]
+    ///                 {
+    ///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementConditionInputArgs
+    ///                     {
+    ///                         Test = "StringEquals",
+    ///                         Variable = "sts:ExternalId",
+    ///                         Values = new[]
+    ///                         {
+    ///                             "example",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Principals = new[]
+    ///                 {
+    ///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementPrincipalInputArgs
+    ///                     {
+    ///                         Type = "Service",
+    ///                         Identifiers = new[]
+    ///                         {
+    ///                             "cognito-idp.amazonaws.com",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Effect = "Allow",
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "sts:AssumeRole",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleRole = new Aws.Iam.Role("example", new()
+    ///     {
+    ///         Name = "example-cognito-sms",
+    ///         AssumeRolePolicy = assumeRole.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
+    ///     });
+    /// 
     ///     var example = new Aws.Cognito.UserPool("example", new()
     ///     {
     ///         SmsConfiguration = new Aws.Cognito.Inputs.UserPoolSmsConfigurationArgs
     ///         {
     ///             ExternalId = "example",
-    ///             SnsCallerArn = exampleAwsIamRole.Arn,
+    ///             SnsCallerArn = exampleRole.Arn,
     ///             SnsRegion = "us-east-1",
     ///         },
     ///         SoftwareTokenMfaConfiguration = new Aws.Cognito.Inputs.UserPoolSoftwareTokenMfaConfigurationArgs
@@ -56,6 +102,32 @@ namespace Pulumi.Aws.Cognito
     ///         },
     ///         MfaConfiguration = "ON",
     ///         SmsAuthenticationMessage = "Your code is {####}",
+    ///     });
+    /// 
+    ///     var snsPublish = Aws.Iam.GetPolicyDocument.Invoke(new()
+    ///     {
+    ///         Statements = new[]
+    ///         {
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Effect = "Allow",
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "sns:Publish",
+    ///                 },
+    ///                 Resources = new[]
+    ///                 {
+    ///                     "*",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleRolePolicy = new Aws.Iam.RolePolicy("example", new()
+    ///     {
+    ///         Name = "sns-publish",
+    ///         Role = exampleRole.Id,
+    ///         Policy = snsPublish.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
     ///     });
     /// 
     /// });
@@ -90,6 +162,45 @@ namespace Pulumi.Aws.Cognito
     ///             },
     ///         },
     ///         Name = "mypool",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Lambda Triggers
+    /// 
+    /// Each Lambda function used as a trigger must grant Amazon Cognito permission to invoke it. Access token customization with `PreTokenGenerationConfig` `LambdaVersion` `V2_0` or `V3_0` requires the `ESSENTIALS` or `PLUS` `UserPoolTier`.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Aws.Cognito.UserPool("example", new()
+    ///     {
+    ///         LambdaConfig = new Aws.Cognito.Inputs.UserPoolLambdaConfigArgs
+    ///         {
+    ///             PreTokenGenerationConfig = new Aws.Cognito.Inputs.UserPoolLambdaConfigPreTokenGenerationConfigArgs
+    ///             {
+    ///                 LambdaArn = exampleAwsLambdaFunction.Arn,
+    ///                 LambdaVersion = "V2_0",
+    ///             },
+    ///             PreSignUp = exampleAwsLambdaFunction.Arn,
+    ///             PostConfirmation = exampleAwsLambdaFunction.Arn,
+    ///         },
+    ///         Name = "example",
+    ///         UserPoolTier = "ESSENTIALS",
+    ///     });
+    /// 
+    ///     var examplePermission = new Aws.Lambda.Permission("example", new()
+    ///     {
+    ///         Action = "lambda:InvokeFunction",
+    ///         Function = exampleAwsLambdaFunction.FunctionName,
+    ///         Principal = "cognito-idp.amazonaws.com",
+    ///         SourceArn = example.Arn,
     ///     });
     /// 
     /// });

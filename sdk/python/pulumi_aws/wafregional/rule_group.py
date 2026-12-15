@@ -29,9 +29,9 @@ class RuleGroupArgs:
         """
         The set of arguments for constructing a RuleGroup resource.
 
-        :param pulumi.Input[_builtins.str] metric_name: A friendly name for the metrics from the rule group
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupActivatedRuleArgs']]] activated_rules: A list of activated rules, see below
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group
+        :param pulumi.Input[_builtins.str] metric_name: Friendly name for the metrics from the rule group.
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupActivatedRuleArgs']]] activated_rules: List of activated rules. See `activated_rule` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -49,7 +49,7 @@ class RuleGroupArgs:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[_builtins.str]:
         """
-        A friendly name for the metrics from the rule group
+        Friendly name for the metrics from the rule group.
         """
         return pulumi.get(self, "metric_name")
 
@@ -61,7 +61,7 @@ class RuleGroupArgs:
     @pulumi.getter(name="activatedRules")
     def activated_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupActivatedRuleArgs']]]]:
         """
-        A list of activated rules, see below
+        List of activated rules. See `activated_rule` Block below for details.
         """
         return pulumi.get(self, "activated_rules")
 
@@ -73,7 +73,7 @@ class RuleGroupArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly name of the rule group
+        Friendly name of the rule group.
         """
         return pulumi.get(self, "name")
 
@@ -119,13 +119,13 @@ class _RuleGroupState:
         """
         Input properties used for looking up and filtering RuleGroup resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupActivatedRuleArgs']]] activated_rules: A list of activated rules, see below
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF Regional Rule Group.
-        :param pulumi.Input[_builtins.str] metric_name: A friendly name for the metrics from the rule group
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group
+        :param pulumi.Input[Sequence[pulumi.Input['RuleGroupActivatedRuleArgs']]] activated_rules: List of activated rules. See `activated_rule` Block below for details.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF Regional Rule Group.
+        :param pulumi.Input[_builtins.str] metric_name: Friendly name for the metrics from the rule group.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if activated_rules is not None:
             pulumi.set(__self__, "activated_rules", activated_rules)
@@ -146,7 +146,7 @@ class _RuleGroupState:
     @pulumi.getter(name="activatedRules")
     def activated_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleGroupActivatedRuleArgs']]]]:
         """
-        A list of activated rules, see below
+        List of activated rules. See `activated_rule` Block below for details.
         """
         return pulumi.get(self, "activated_rules")
 
@@ -158,7 +158,7 @@ class _RuleGroupState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the WAF Regional Rule Group.
+        ARN of the WAF Regional Rule Group.
         """
         return pulumi.get(self, "arn")
 
@@ -170,7 +170,7 @@ class _RuleGroupState:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly name for the metrics from the rule group
+        Friendly name for the metrics from the rule group.
         """
         return pulumi.get(self, "metric_name")
 
@@ -182,7 +182,7 @@ class _RuleGroupState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly name of the rule group
+        Friendly name of the rule group.
         """
         return pulumi.get(self, "name")
 
@@ -218,7 +218,7 @@ class _RuleGroupState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -274,9 +274,9 @@ class RuleGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RuleGroupActivatedRuleArgs', 'RuleGroupActivatedRuleArgsDict', 'outputs.RuleGroupActivatedRule']]]] activated_rules: A list of activated rules, see below
-        :param pulumi.Input[_builtins.str] metric_name: A friendly name for the metrics from the rule group
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RuleGroupActivatedRuleArgs', 'RuleGroupActivatedRuleArgsDict', 'outputs.RuleGroupActivatedRule']]]] activated_rules: List of activated rules. See `activated_rule` Block below for details.
+        :param pulumi.Input[_builtins.str] metric_name: Friendly name for the metrics from the rule group.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -381,13 +381,13 @@ class RuleGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RuleGroupActivatedRuleArgs', 'RuleGroupActivatedRuleArgsDict', 'outputs.RuleGroupActivatedRule']]]] activated_rules: A list of activated rules, see below
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF Regional Rule Group.
-        :param pulumi.Input[_builtins.str] metric_name: A friendly name for the metrics from the rule group
-        :param pulumi.Input[_builtins.str] name: A friendly name of the rule group
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RuleGroupActivatedRuleArgs', 'RuleGroupActivatedRuleArgsDict', 'outputs.RuleGroupActivatedRule']]]] activated_rules: List of activated rules. See `activated_rule` Block below for details.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF Regional Rule Group.
+        :param pulumi.Input[_builtins.str] metric_name: Friendly name for the metrics from the rule group.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the rule group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -426,7 +426,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="activatedRules")
     def activated_rules(self) -> pulumi.Output[Optional[Sequence['outputs.RuleGroupActivatedRule']]]:
         """
-        A list of activated rules, see below
+        List of activated rules. See `activated_rule` Block below for details.
         """
         return pulumi.get(self, "activated_rules")
 
@@ -434,7 +434,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the WAF Regional Rule Group.
+        ARN of the WAF Regional Rule Group.
         """
         return pulumi.get(self, "arn")
 
@@ -442,7 +442,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Output[_builtins.str]:
         """
-        A friendly name for the metrics from the rule group
+        Friendly name for the metrics from the rule group.
         """
         return pulumi.get(self, "metric_name")
 
@@ -450,7 +450,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        A friendly name of the rule group
+        Friendly name of the rule group.
         """
         return pulumi.get(self, "name")
 
@@ -474,7 +474,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

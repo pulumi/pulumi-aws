@@ -18,14 +18,14 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
     public static final IpSetState Empty = new IpSetState();
 
     /**
-     * Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+     * Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
      * 
      */
     @Import(name="addresses")
     private @Nullable Output<List<String>> addresses;
 
     /**
-     * @return Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+     * @return Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
      * 
      */
     public Optional<Output<List<String>>> addresses() {
@@ -48,14 +48,14 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A friendly description of the IP set.
+     * Friendly description of the IP set.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A friendly description of the IP set.
+     * @return Friendly description of the IP set.
      * 
      */
     public Optional<Output<String>> description() {
@@ -77,22 +77,30 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.ipAddressVersion);
     }
 
+    /**
+     * Token used for optimistic locking of the IP set.
+     * 
+     */
     @Import(name="lockToken")
     private @Nullable Output<String> lockToken;
 
+    /**
+     * @return Token used for optimistic locking of the IP set.
+     * 
+     */
     public Optional<Output<String>> lockToken() {
         return Optional.ofNullable(this.lockToken);
     }
 
     /**
-     * A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * @return Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -130,14 +138,14 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
      * 
      */
     @Import(name="scope")
     private @Nullable Output<String> scope;
 
     /**
-     * @return Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+     * @return Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
      * 
      */
     public Optional<Output<String>> scope() {
@@ -145,14 +153,14 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -160,14 +168,14 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -209,7 +217,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addresses Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+         * @param addresses Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
          * 
          * @return builder
          * 
@@ -220,7 +228,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addresses Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+         * @param addresses Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
          * 
          * @return builder
          * 
@@ -230,7 +238,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addresses Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+         * @param addresses Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
          * 
          * @return builder
          * 
@@ -261,7 +269,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description A friendly description of the IP set.
+         * @param description Friendly description of the IP set.
          * 
          * @return builder
          * 
@@ -272,7 +280,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description A friendly description of the IP set.
+         * @param description Friendly description of the IP set.
          * 
          * @return builder
          * 
@@ -302,17 +310,29 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
             return ipAddressVersion(Output.of(ipAddressVersion));
         }
 
+        /**
+         * @param lockToken Token used for optimistic locking of the IP set.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lockToken(@Nullable Output<String> lockToken) {
             $.lockToken = lockToken;
             return this;
         }
 
+        /**
+         * @param lockToken Token used for optimistic locking of the IP set.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lockToken(String lockToken) {
             return lockToken(Output.of(lockToken));
         }
 
         /**
-         * @param name A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+         * @param name Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
          * 
          * @return builder
          * 
@@ -323,7 +343,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+         * @param name Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
          * 
          * @return builder
          * 
@@ -375,7 +395,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scope Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+         * @param scope Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
          * 
          * @return builder
          * 
@@ -386,7 +406,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scope Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+         * @param scope Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
          * 
          * @return builder
          * 
@@ -396,7 +416,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -407,7 +427,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -417,7 +437,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -428,7 +448,7 @@ public final class IpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

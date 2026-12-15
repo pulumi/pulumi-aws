@@ -250,6 +250,8 @@ class GatewayAssociationProposal(pulumi.CustomResource):
             associated_gateway_id=example_aws_vpn_gateway["id"])
         ```
 
+        For an example of how to create a VPN Gateway in one AWS account, create a Direct Connect Gateway in a second AWS account, and associate the VPN Gateway with the Direct Connect Gateway, see the `directconnect.GatewayAssociation` resource.
+
         ## Import
 
         Using a proposal ID, Direct Connect Gateway ID and associated gateway ID separated by `/`:
@@ -300,6 +302,8 @@ class GatewayAssociationProposal(pulumi.CustomResource):
             dx_gateway_owner_account_id=example_aws_dx_gateway["ownerAccountId"],
             associated_gateway_id=example_aws_vpn_gateway["id"])
         ```
+
+        For an example of how to create a VPN Gateway in one AWS account, create a Direct Connect Gateway in a second AWS account, and associate the VPN Gateway with the Direct Connect Gateway, see the `directconnect.GatewayAssociation` resource.
 
         ## Import
 

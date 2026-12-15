@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetOrganizationalUnitChildAccountsAccount {
     /**
-     * @return The ARN of the account.
+     * @return ARN of the account.
      * 
      */
     private String arn;
     /**
-     * @return The email address associated with the AWS account.
+     * @return Email address associated with the AWS account.
      * 
      */
     private String email;
@@ -36,7 +36,7 @@ public final class GetOrganizationalUnitChildAccountsAccount {
      */
     private String joinedTimestamp;
     /**
-     * @return The friendly name of the account.
+     * @return Friendly name of the account.
      * 
      */
     private String name;
@@ -56,14 +56,14 @@ public final class GetOrganizationalUnitChildAccountsAccount {
 
     private GetOrganizationalUnitChildAccountsAccount() {}
     /**
-     * @return The ARN of the account.
+     * @return ARN of the account.
      * 
      */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return The email address associated with the AWS account.
+     * @return Email address associated with the AWS account.
      * 
      */
     public String email() {
@@ -91,7 +91,7 @@ public final class GetOrganizationalUnitChildAccountsAccount {
         return this.joinedTimestamp;
     }
     /**
-     * @return The friendly name of the account.
+     * @return Friendly name of the account.
      * 
      */
     public String name() {

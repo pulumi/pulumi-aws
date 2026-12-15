@@ -14,7 +14,11 @@ namespace Pulumi.Aws.NetworkSecurityManager.Outputs
     public sealed class PolicyConfiguration
     {
         /// <summary>
-        /// Whether to automatically remediate noncompliant resources.
+        /// Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `IgwFirewallConfig` below.
+        /// </summary>
+        public readonly Outputs.PolicyConfigurationIgwFirewallConfig? IgwFirewallConfig;
+        /// <summary>
+        /// Whether to automatically remediate noncompliant resources. Must be `True` for `IGW_FIREWALL` policies.
         /// </summary>
         public readonly bool RemediationEnabled;
         /// <summary>
@@ -28,12 +32,15 @@ namespace Pulumi.Aws.NetworkSecurityManager.Outputs
 
         [OutputConstructor]
         private PolicyConfiguration(
+            Outputs.PolicyConfigurationIgwFirewallConfig? igwFirewallConfig,
+
             bool remediationEnabled,
 
             bool resourcesCleanUp,
 
             Outputs.PolicyConfigurationWafConfig? wafConfig)
         {
+            IgwFirewallConfig = igwFirewallConfig;
             RemediationEnabled = remediationEnabled;
             ResourcesCleanUp = resourcesCleanUp;
             WafConfig = wafConfig;

@@ -18,14 +18,14 @@ public final class RegexMatchSetState extends com.pulumi.resources.ResourceArgs 
     public static final RegexMatchSetState Empty = new RegexMatchSetState();
 
     /**
-     * The name or description of the Regex Match Set.
+     * Name or description of the Regex Match Set.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the Regex Match Set.
+     * @return Name or description of the Regex Match Set.
      * 
      */
     public Optional<Output<String>> name() {
@@ -33,14 +33,14 @@ public final class RegexMatchSetState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
      * 
      */
     @Import(name="regexMatchTuples")
     private @Nullable Output<List<RegexMatchSetRegexMatchTupleArgs>> regexMatchTuples;
 
     /**
-     * @return The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+     * @return Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
      * 
      */
     public Optional<Output<List<RegexMatchSetRegexMatchTupleArgs>>> regexMatchTuples() {
@@ -89,7 +89,7 @@ public final class RegexMatchSetState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name The name or description of the Regex Match Set.
+         * @param name Name or description of the Regex Match Set.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class RegexMatchSetState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name The name or description of the Regex Match Set.
+         * @param name Name or description of the Regex Match Set.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class RegexMatchSetState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regexMatchTuples The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+         * @param regexMatchTuples Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class RegexMatchSetState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regexMatchTuples The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+         * @param regexMatchTuples Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class RegexMatchSetState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param regexMatchTuples The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+         * @param regexMatchTuples Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
          * 
          * @return builder
          * 

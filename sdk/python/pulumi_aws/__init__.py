@@ -163,6 +163,8 @@ if typing.TYPE_CHECKING:
     config = __config
     import pulumi_aws.connect as __connect
     connect = __connect
+    import pulumi_aws.continuum as __continuum
+    continuum = __continuum
     import pulumi_aws.controltower as __controltower
     controltower = __controltower
     import pulumi_aws.costexplorer as __costexplorer
@@ -243,6 +245,8 @@ if typing.TYPE_CHECKING:
     emrcontainers = __emrcontainers
     import pulumi_aws.emrserverless as __emrserverless
     emrserverless = __emrserverless
+    import pulumi_aws.eventbridgev2 as __eventbridgev2
+    eventbridgev2 = __eventbridgev2
     import pulumi_aws.evidently as __evidently
     evidently = __evidently
     import pulumi_aws.finspace as __finspace
@@ -583,6 +587,7 @@ else:
     computeoptimizer = _utilities.lazy_import('pulumi_aws.computeoptimizer')
     config = _utilities.lazy_import('pulumi_aws.config')
     connect = _utilities.lazy_import('pulumi_aws.connect')
+    continuum = _utilities.lazy_import('pulumi_aws.continuum')
     controltower = _utilities.lazy_import('pulumi_aws.controltower')
     costexplorer = _utilities.lazy_import('pulumi_aws.costexplorer')
     costoptimizationhub = _utilities.lazy_import('pulumi_aws.costoptimizationhub')
@@ -623,6 +628,7 @@ else:
     emr = _utilities.lazy_import('pulumi_aws.emr')
     emrcontainers = _utilities.lazy_import('pulumi_aws.emrcontainers')
     emrserverless = _utilities.lazy_import('pulumi_aws.emrserverless')
+    eventbridgev2 = _utilities.lazy_import('pulumi_aws.eventbridgev2')
     evidently = _utilities.lazy_import('pulumi_aws.evidently')
     finspace = _utilities.lazy_import('pulumi_aws.finspace')
     fis = _utilities.lazy_import('pulumi_aws.fis')
@@ -3421,6 +3427,14 @@ _utilities.register(
  },
  {
   "pkg": "aws",
+  "mod": "cloudwatchomni/alert",
+  "fqn": "pulumi_aws.cloudwatchomni",
+  "classes": {
+   "aws:cloudwatchomni/alert:Alert": "Alert"
+  }
+ },
+ {
+  "pkg": "aws",
   "mod": "cloudwatchomni/dashboard",
   "fqn": "pulumi_aws.cloudwatchomni",
   "classes": {
@@ -3433,6 +3447,14 @@ _utilities.register(
   "fqn": "pulumi_aws.cloudwatchomni",
   "classes": {
    "aws:cloudwatchomni/domain:Domain": "Domain"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "cloudwatchomni/organizationAccessGrant",
+  "fqn": "pulumi_aws.cloudwatchomni",
+  "classes": {
+   "aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant": "OrganizationAccessGrant"
   }
  },
  {
@@ -3997,6 +4019,22 @@ _utilities.register(
  },
  {
   "pkg": "aws",
+  "mod": "continuum/collector",
+  "fqn": "pulumi_aws.continuum",
+  "classes": {
+   "aws:continuum/collector:Collector": "Collector"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "continuum/integration",
+  "fqn": "pulumi_aws.continuum",
+  "classes": {
+   "aws:continuum/integration:Integration": "Integration"
+  }
+ },
+ {
+  "pkg": "aws",
   "mod": "controltower/baseline",
   "fqn": "pulumi_aws.controltower",
   "classes": {
@@ -4457,6 +4495,14 @@ _utilities.register(
   "fqn": "pulumi_aws.devopsagent",
   "classes": {
    "aws:devopsagent/asset:Asset": "Asset"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "devopsagent/assetFile",
+  "fqn": "pulumi_aws.devopsagent",
+  "classes": {
+   "aws:devopsagent/assetFile:AssetFile": "AssetFile"
   }
  },
  {
@@ -6841,6 +6887,14 @@ _utilities.register(
   "fqn": "pulumi_aws.emrserverless",
   "classes": {
    "aws:emrserverless/application:Application": "Application"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "eventbridgev2/eventBus",
+  "fqn": "pulumi_aws.eventbridgev2",
+  "classes": {
+   "aws:eventbridgev2/eventBus:EventBus": "EventBus"
   }
  },
  {
@@ -10445,6 +10499,14 @@ _utilities.register(
  },
  {
   "pkg": "aws",
+  "mod": "pinpoint/smsvoicev2AccountDefaultProtectConfiguration",
+  "fqn": "pulumi_aws.pinpoint",
+  "classes": {
+   "aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration": "Smsvoicev2AccountDefaultProtectConfiguration"
+  }
+ },
+ {
+  "pkg": "aws",
   "mod": "pinpoint/smsvoicev2ConfigurationSet",
   "fqn": "pulumi_aws.pinpoint",
   "classes": {
@@ -10497,6 +10559,14 @@ _utilities.register(
   "fqn": "pulumi_aws.pinpoint",
   "classes": {
    "aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration": "Smsvoicev2ProtectConfiguration"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "pinpoint/smsvoicev2ProtectConfigurationAssociation",
+  "fqn": "pulumi_aws.pinpoint",
+  "classes": {
+   "aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation": "Smsvoicev2ProtectConfigurationAssociation"
   }
  },
  {
@@ -13977,6 +14047,14 @@ _utilities.register(
   "fqn": "pulumi_aws.synthetics",
   "classes": {
    "aws:synthetics/groupAssociation:GroupAssociation": "GroupAssociation"
+  }
+ },
+ {
+  "pkg": "aws",
+  "mod": "timestreaminfluxdb/dbBackup",
+  "fqn": "pulumi_aws.timestreaminfluxdb",
+  "classes": {
+   "aws:timestreaminfluxdb/dbBackup:DbBackup": "DbBackup"
   }
  },
  {

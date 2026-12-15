@@ -18,14 +18,14 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
     public static final ByteMatchSetState Empty = new ByteMatchSetState();
 
     /**
-     * ARN of the byte match set.
+     * ARN of the Byte Match Set.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return ARN of the byte match set.
+     * @return ARN of the Byte Match Set.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -33,18 +33,14 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      * 
      */
     @Import(name="byteMatchTuples")
     private @Nullable Output<List<ByteMatchSetByteMatchTupleArgs>> byteMatchTuples;
 
     /**
-     * @return Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * @return Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      * 
      */
     public Optional<Output<List<ByteMatchSetByteMatchTupleArgs>>> byteMatchTuples() {
@@ -52,14 +48,14 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description of the Byte Match Set.
+     * Name or description of the Byte Match Set.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the Byte Match Set.
+     * @return Name or description of the Byte Match Set.
      * 
      */
     public Optional<Output<String>> name() {
@@ -93,7 +89,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn ARN of the byte match set.
+         * @param arn ARN of the Byte Match Set.
          * 
          * @return builder
          * 
@@ -104,7 +100,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn ARN of the byte match set.
+         * @param arn ARN of the Byte Match Set.
          * 
          * @return builder
          * 
@@ -114,9 +110,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param byteMatchTuples Specifies the bytes (typically a string that corresponds
-         * with ASCII characters) that you want to search for in web requests,
-         * the location in requests that you want to search, and other settings.
+         * @param byteMatchTuples Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -127,9 +121,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param byteMatchTuples Specifies the bytes (typically a string that corresponds
-         * with ASCII characters) that you want to search for in web requests,
-         * the location in requests that you want to search, and other settings.
+         * @param byteMatchTuples Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -139,9 +131,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param byteMatchTuples Specifies the bytes (typically a string that corresponds
-         * with ASCII characters) that you want to search for in web requests,
-         * the location in requests that you want to search, and other settings.
+         * @param byteMatchTuples Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -151,7 +141,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the Byte Match Set.
+         * @param name Name or description of the Byte Match Set.
          * 
          * @return builder
          * 
@@ -162,7 +152,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the Byte Match Set.
+         * @param name Name or description of the Byte Match Set.
          * 
          * @return builder
          * 

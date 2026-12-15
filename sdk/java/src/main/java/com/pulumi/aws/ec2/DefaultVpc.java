@@ -6,6 +6,7 @@ package com.pulumi.aws.ec2;
 import com.pulumi.aws.Utilities;
 import com.pulumi.aws.ec2.DefaultVpcArgs;
 import com.pulumi.aws.ec2.inputs.DefaultVpcState;
+import com.pulumi.aws.ec2.outputs.DefaultVpcNetworkFirewallAssociation;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -13,6 +14,7 @@ import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -224,6 +226,20 @@ public class DefaultVpc extends com.pulumi.resources.CustomResource {
 
     public Output<String> mainRouteTableId() {
         return this.mainRouteTableId;
+    }
+    /**
+     * Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+     * 
+     */
+    @Export(name="networkFirewallAssociations", refs={List.class,DefaultVpcNetworkFirewallAssociation.class}, tree="[0,1]")
+    private Output<List<DefaultVpcNetworkFirewallAssociation>> networkFirewallAssociations;
+
+    /**
+     * @return Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn&#39;t have one. See `aws.ec2.Vpc` for its attributes.
+     * 
+     */
+    public Output<List<DefaultVpcNetworkFirewallAssociation>> networkFirewallAssociations() {
+        return this.networkFirewallAssociations;
     }
     @Export(name="ownerId", refs={String.class}, tree="[0]")
     private Output<String> ownerId;

@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['VpcArgs', 'Vpc']
 
@@ -271,6 +273,7 @@ class _VpcState:
                  ipv6_ipam_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv6_netmask_length: pulumi.Input[Optional[_builtins.int]] = None,
                  main_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_firewall_associations: pulumi.Input[Optional[Sequence[pulumi.Input['VpcNetworkFirewallAssociationArgs']]]] = None,
                  owner_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -297,6 +300,7 @@ class _VpcState:
         :param pulumi.Input[_builtins.str] ipv6_ipam_pool_id: IPAM Pool ID for a IPv6 pool. Conflicts with `assign_generated_ipv6_cidr_block`.
         :param pulumi.Input[_builtins.int] ipv6_netmask_length: Netmask length to request from IPAM Pool. Conflicts with `ipv6_cidr_block`. This can be omitted if IPAM pool as a `allocation_default_netmask_length` set. Valid values are from `44` to `60` in increments of 4.
         :param pulumi.Input[_builtins.str] main_route_table_id: ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `ec2.MainRouteTableAssociation`.
+        :param pulumi.Input[Sequence[pulumi.Input['VpcNetworkFirewallAssociationArgs']]] network_firewall_associations: Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `network_firewall_association` below.
         :param pulumi.Input[_builtins.str] owner_id: ID of the AWS account that owns the VPC.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -340,6 +344,8 @@ class _VpcState:
             pulumi.set(__self__, "ipv6_netmask_length", ipv6_netmask_length)
         if main_route_table_id is not None:
             pulumi.set(__self__, "main_route_table_id", main_route_table_id)
+        if network_firewall_associations is not None:
+            pulumi.set(__self__, "network_firewall_associations", network_firewall_associations)
         if owner_id is not None:
             pulumi.set(__self__, "owner_id", owner_id)
         if region is not None:
@@ -576,6 +582,18 @@ class _VpcState:
     @main_route_table_id.setter
     def main_route_table_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "main_route_table_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkFirewallAssociations")
+    def network_firewall_associations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VpcNetworkFirewallAssociationArgs']]]]:
+        """
+        Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `network_firewall_association` below.
+        """
+        return pulumi.get(self, "network_firewall_associations")
+
+    @network_firewall_associations.setter
+    def network_firewall_associations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['VpcNetworkFirewallAssociationArgs']]]]):
+        pulumi.set(self, "network_firewall_associations", value)
 
     @_builtins.property
     @pulumi.getter(name="ownerId")
@@ -875,6 +893,7 @@ class Vpc(pulumi.CustomResource):
             __props__.__dict__["dhcp_options_id"] = None
             __props__.__dict__["ipv6_association_id"] = None
             __props__.__dict__["main_route_table_id"] = None
+            __props__.__dict__["network_firewall_associations"] = None
             __props__.__dict__["owner_id"] = None
             __props__.__dict__["tags_all"] = None
         super(Vpc, __self__).__init__(
@@ -906,6 +925,7 @@ class Vpc(pulumi.CustomResource):
             ipv6_ipam_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
             ipv6_netmask_length: pulumi.Input[Optional[_builtins.int]] = None,
             main_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
+            network_firewall_associations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcNetworkFirewallAssociationArgs', 'VpcNetworkFirewallAssociationArgsDict', 'outputs.VpcNetworkFirewallAssociation']]]]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -936,6 +956,7 @@ class Vpc(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ipv6_ipam_pool_id: IPAM Pool ID for a IPv6 pool. Conflicts with `assign_generated_ipv6_cidr_block`.
         :param pulumi.Input[_builtins.int] ipv6_netmask_length: Netmask length to request from IPAM Pool. Conflicts with `ipv6_cidr_block`. This can be omitted if IPAM pool as a `allocation_default_netmask_length` set. Valid values are from `44` to `60` in increments of 4.
         :param pulumi.Input[_builtins.str] main_route_table_id: ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `ec2.MainRouteTableAssociation`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['VpcNetworkFirewallAssociationArgs', 'VpcNetworkFirewallAssociationArgsDict', 'outputs.VpcNetworkFirewallAssociation']]]] network_firewall_associations: Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `network_firewall_association` below.
         :param pulumi.Input[_builtins.str] owner_id: ID of the AWS account that owns the VPC.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -964,6 +985,7 @@ class Vpc(pulumi.CustomResource):
         __props__.__dict__["ipv6_ipam_pool_id"] = ipv6_ipam_pool_id
         __props__.__dict__["ipv6_netmask_length"] = ipv6_netmask_length
         __props__.__dict__["main_route_table_id"] = main_route_table_id
+        __props__.__dict__["network_firewall_associations"] = network_firewall_associations
         __props__.__dict__["owner_id"] = owner_id
         __props__.__dict__["region"] = region
         __props__.__dict__["tags"] = tags
@@ -992,6 +1014,7 @@ class Vpc(pulumi.CustomResource):
             ipv6_ipam_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
             ipv6_netmask_length: pulumi.Input[Optional[_builtins.int]] = None,
             main_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
+            network_firewall_associations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['VpcNetworkFirewallAssociationArgs', 'VpcNetworkFirewallAssociationArgsDict', 'outputs.VpcNetworkFirewallAssociation']]]]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1016,6 +1039,7 @@ class Vpc(pulumi.CustomResource):
         __props__["ipv6IpamPoolId"] = ipv6_ipam_pool_id
         __props__["ipv6NetmaskLength"] = ipv6_netmask_length
         __props__["mainRouteTableId"] = main_route_table_id
+        __props__["networkFirewallAssociations"] = network_firewall_associations
         __props__["ownerId"] = owner_id
         __props__["region"] = region
         __props__["tags"] = tags
@@ -1173,6 +1197,14 @@ class Vpc(pulumi.CustomResource):
         ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `ec2.MainRouteTableAssociation`.
         """
         return pulumi.get(self, "main_route_table_id")
+
+    @_builtins.property
+    @pulumi.getter(name="networkFirewallAssociations")
+    def network_firewall_associations(self) -> pulumi.Output[Sequence['outputs.VpcNetworkFirewallAssociation']]:
+        """
+        Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `network_firewall_association` below.
+        """
+        return pulumi.get(self, "network_firewall_associations")
 
     @_builtins.property
     @pulumi.getter(name="ownerId")

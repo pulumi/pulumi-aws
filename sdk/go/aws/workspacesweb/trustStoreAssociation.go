@@ -77,12 +77,12 @@ type TrustStoreAssociation struct {
 	pulumi.CustomResourceState
 
 	// ARN of the portal to associate with the trust store. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringOutput `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// ARN of the trust store to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	TrustStoreArn pulumi.StringOutput `pulumi:"trustStoreArn"`
 }
 
@@ -123,23 +123,23 @@ func GetTrustStoreAssociation(ctx *pulumi.Context,
 // Input properties used for looking up and filtering TrustStoreAssociation resources.
 type trustStoreAssociationState struct {
 	// ARN of the portal to associate with the trust store. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn *string `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// ARN of the trust store to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	TrustStoreArn *string `pulumi:"trustStoreArn"`
 }
 
 type TrustStoreAssociationState struct {
 	// ARN of the portal to associate with the trust store. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// ARN of the trust store to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	TrustStoreArn pulumi.StringPtrInput
 }
 
@@ -155,24 +155,24 @@ func TrustStoreAssociationExists(ctx *pulumi.Context,
 
 type trustStoreAssociationArgs struct {
 	// ARN of the portal to associate with the trust store. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn string `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// ARN of the trust store to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	TrustStoreArn string `pulumi:"trustStoreArn"`
 }
 
 // The set of arguments for constructing a TrustStoreAssociation resource.
 type TrustStoreAssociationArgs struct {
 	// ARN of the portal to associate with the trust store. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// ARN of the trust store to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	TrustStoreArn pulumi.StringInput
 }
 
@@ -264,8 +264,6 @@ func (o TrustStoreAssociationOutput) ToTrustStoreAssociationOutputWithContext(ct
 }
 
 // ARN of the portal to associate with the trust store. Forces replacement if changed.
-//
-// The following arguments are optional:
 func (o TrustStoreAssociationOutput) PortalArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrustStoreAssociation) pulumi.StringOutput { return v.PortalArn }).(pulumi.StringOutput)
 }
@@ -276,6 +274,8 @@ func (o TrustStoreAssociationOutput) Region() pulumi.StringOutput {
 }
 
 // ARN of the trust store to associate with the portal. Forces replacement if changed.
+//
+// The following arguments are optional:
 func (o TrustStoreAssociationOutput) TrustStoreArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *TrustStoreAssociation) pulumi.StringOutput { return v.TrustStoreArn }).(pulumi.StringOutput)
 }

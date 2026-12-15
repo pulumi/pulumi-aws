@@ -105,7 +105,7 @@ public final class GetGroupResult {
      */
     private List<GetGroupMixedInstancesPolicy> mixedInstancesPolicies;
     /**
-     * @return Name of the Auto Scaling group.
+     * @return Name of the launch template.
      * 
      */
     private String name;
@@ -297,7 +297,7 @@ public final class GetGroupResult {
         return this.mixedInstancesPolicies;
     }
     /**
-     * @return Name of the Auto Scaling group.
+     * @return Name of the launch template.
      * 
      */
     public String name() {

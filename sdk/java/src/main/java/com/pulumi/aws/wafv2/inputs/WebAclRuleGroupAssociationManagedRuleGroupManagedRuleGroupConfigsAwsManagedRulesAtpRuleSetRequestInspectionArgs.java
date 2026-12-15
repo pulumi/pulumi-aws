@@ -18,47 +18,31 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
 
     public static final WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionArgs Empty = new WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionArgs();
 
-    /**
-     * Details about your login page password field. See below.
-     * 
-     */
     @Import(name="passwordField")
     private @Nullable Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldArgs> passwordField;
 
-    /**
-     * @return Details about your login page password field. See below.
-     * 
-     */
     public Optional<Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldArgs>> passwordField() {
         return Optional.ofNullable(this.passwordField);
     }
 
     /**
-     * Payload type for your login endpoint, either JSON or form encoded.
+     * Payload type for inspection, either JSON or FORM_ENCODED.
      * 
      */
     @Import(name="payloadType", required=true)
     private Output<String> payloadType;
 
     /**
-     * @return Payload type for your login endpoint, either JSON or form encoded.
+     * @return Payload type for inspection, either JSON or FORM_ENCODED.
      * 
      */
     public Output<String> payloadType() {
         return this.payloadType;
     }
 
-    /**
-     * Details about your login page username field. See below.
-     * 
-     */
     @Import(name="usernameField")
     private @Nullable Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldArgs> usernameField;
 
-    /**
-     * @return Details about your login page username field. See below.
-     * 
-     */
     public Optional<Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldArgs>> usernameField() {
         return Optional.ofNullable(this.usernameField);
     }
@@ -89,29 +73,17 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
             $ = new WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param passwordField Details about your login page password field. See below.
-         * 
-         * @return builder
-         * 
-         */
         public Builder passwordField(@Nullable Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldArgs> passwordField) {
             $.passwordField = passwordField;
             return this;
         }
 
-        /**
-         * @param passwordField Details about your login page password field. See below.
-         * 
-         * @return builder
-         * 
-         */
         public Builder passwordField(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordFieldArgs passwordField) {
             return passwordField(Output.of(passwordField));
         }
 
         /**
-         * @param payloadType Payload type for your login endpoint, either JSON or form encoded.
+         * @param payloadType Payload type for inspection, either JSON or FORM_ENCODED.
          * 
          * @return builder
          * 
@@ -122,7 +94,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param payloadType Payload type for your login endpoint, either JSON or form encoded.
+         * @param payloadType Payload type for inspection, either JSON or FORM_ENCODED.
          * 
          * @return builder
          * 
@@ -131,23 +103,11 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
             return payloadType(Output.of(payloadType));
         }
 
-        /**
-         * @param usernameField Details about your login page username field. See below.
-         * 
-         * @return builder
-         * 
-         */
         public Builder usernameField(@Nullable Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldArgs> usernameField) {
             $.usernameField = usernameField;
             return this;
         }
 
-        /**
-         * @param usernameField Details about your login page username field. See below.
-         * 
-         * @return builder
-         * 
-         */
         public Builder usernameField(WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameFieldArgs usernameField) {
             return usernameField(Output.of(usernameField));
         }

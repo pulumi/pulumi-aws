@@ -56,13 +56,13 @@ namespace Pulumi.Aws.WafRegional
     public partial class ByteMatchSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+        /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `ByteMatchTuples` Block below for details.
         /// </summary>
         [Output("byteMatchTuples")]
         public Output<ImmutableArray<Outputs.ByteMatchSetByteMatchTuple>> ByteMatchTuples { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description of the ByteMatchSet.
+        /// Name or description of the ByteMatchSet.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<Inputs.ByteMatchSetByteMatchTupleArgs>? _byteMatchTuples;
 
         /// <summary>
-        /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+        /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `ByteMatchTuples` Block below for details.
         /// </summary>
         public InputList<Inputs.ByteMatchSetByteMatchTupleArgs> ByteMatchTuples
         {
@@ -132,7 +132,7 @@ namespace Pulumi.Aws.WafRegional
         }
 
         /// <summary>
-        /// The name or description of the ByteMatchSet.
+        /// Name or description of the ByteMatchSet.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -155,7 +155,7 @@ namespace Pulumi.Aws.WafRegional
         private InputList<Inputs.ByteMatchSetByteMatchTupleGetArgs>? _byteMatchTuples;
 
         /// <summary>
-        /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+        /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `ByteMatchTuples` Block below for details.
         /// </summary>
         public InputList<Inputs.ByteMatchSetByteMatchTupleGetArgs> ByteMatchTuples
         {
@@ -164,7 +164,7 @@ namespace Pulumi.Aws.WafRegional
         }
 
         /// <summary>
-        /// The name or description of the ByteMatchSet.
+        /// Name or description of the ByteMatchSet.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

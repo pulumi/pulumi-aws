@@ -75,46 +75,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:waf/byteMatchSet:ByteMatchSet")
 public class ByteMatchSet extends com.pulumi.resources.CustomResource {
     /**
-     * ARN of the byte match set.
+     * ARN of the Byte Match Set.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return ARN of the byte match set.
+     * @return ARN of the Byte Match Set.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      * 
      */
     @Export(name="byteMatchTuples", refs={List.class,ByteMatchSetByteMatchTuple.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ByteMatchSetByteMatchTuple>> byteMatchTuples;
 
     /**
-     * @return Specifies the bytes (typically a string that corresponds
-     * with ASCII characters) that you want to search for in web requests,
-     * the location in requests that you want to search, and other settings.
+     * @return Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
      * 
      */
     public Output<Optional<List<ByteMatchSetByteMatchTuple>>> byteMatchTuples() {
         return Codegen.optional(this.byteMatchTuples);
     }
     /**
-     * The name or description of the Byte Match Set.
+     * Name or description of the Byte Match Set.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the Byte Match Set.
+     * @return Name or description of the Byte Match Set.
      * 
      */
     public Output<String> name() {

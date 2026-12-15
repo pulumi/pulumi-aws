@@ -72,14 +72,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafregional/sqlInjectionMatchSet:SqlInjectionMatchSet")
 public class SqlInjectionMatchSet extends com.pulumi.resources.CustomResource {
     /**
-     * The name or description of the SizeConstraintSet.
+     * Name or description of the SQL Injection Match Set.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the SizeConstraintSet.
+     * @return Name or description of the SQL Injection Match Set.
      * 
      */
     public Output<String> name() {
@@ -100,14 +100,14 @@ public class SqlInjectionMatchSet extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sqlInjectionMatchTuple` Block below for details.
      * 
      */
     @Export(name="sqlInjectionMatchTuples", refs={List.class,SqlInjectionMatchSetSqlInjectionMatchTuple.class}, tree="[0,1]")
     private Output</* @Nullable */ List<SqlInjectionMatchSetSqlInjectionMatchTuple>> sqlInjectionMatchTuples;
 
     /**
-     * @return The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * @return Parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header. See `sqlInjectionMatchTuple` Block below for details.
      * 
      */
     public Output<Optional<List<SqlInjectionMatchSetSqlInjectionMatchTuple>>> sqlInjectionMatchTuples() {

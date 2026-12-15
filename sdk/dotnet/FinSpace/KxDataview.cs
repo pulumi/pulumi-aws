@@ -44,6 +44,9 @@ namespace Pulumi.Aws.FinSpace
     ///         Description = "Terraform managed Kx Dataview",
     ///         AzMode = "SINGLE",
     ///         AutoUpdate = true,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "24h", update: "24h", delete: "12h"),
     ///     });
     /// 
     /// });

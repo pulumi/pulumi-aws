@@ -13,8 +13,17 @@ namespace Pulumi.Aws.Workspaces.Outputs
     [OutputType]
     public sealed class GetDirectorySamlPropertyResult
     {
+        /// <summary>
+        /// Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
+        /// </summary>
         public readonly string RelayStateParameterName;
+        /// <summary>
+        /// Status of SAML 2.0 authentication.
+        /// </summary>
         public readonly string Status;
+        /// <summary>
+        /// SAML 2.0 identity provider (IdP) user access URL.
+        /// </summary>
         public readonly string UserAccessUrl;
 
         [OutputConstructor]

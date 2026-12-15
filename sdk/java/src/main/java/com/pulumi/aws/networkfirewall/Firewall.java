@@ -129,7 +129,109 @@ import javax.annotation.Nullable;
  * 
  * ### Transit Gateway Attached Firewall (Cross Account)
  * 
- * A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+ * This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+ * 
+ * &gt; **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.AwsFunctions;
+ * import com.pulumi.aws.inputs.GetCallerIdentityArgs;
+ * import com.pulumi.aws.inputs.GetAvailabilityZonesArgs;
+ * import com.pulumi.aws.inputs.GetAvailabilityZonesFilterArgs;
+ * import com.pulumi.aws.ec2transitgateway.TransitGateway;
+ * import com.pulumi.aws.ram.ResourceShare;
+ * import com.pulumi.aws.ram.ResourceShareArgs;
+ * import com.pulumi.aws.ram.ResourceAssociation;
+ * import com.pulumi.aws.ram.ResourceAssociationArgs;
+ * import com.pulumi.aws.ram.PrincipalAssociation;
+ * import com.pulumi.aws.ram.PrincipalAssociationArgs;
+ * import com.pulumi.aws.networkfirewall.FirewallPolicy;
+ * import com.pulumi.aws.networkfirewall.FirewallPolicyArgs;
+ * import com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyArgs;
+ * import com.pulumi.aws.networkfirewall.Firewall;
+ * import com.pulumi.aws.networkfirewall.FirewallArgs;
+ * import com.pulumi.aws.networkfirewall.inputs.FirewallAvailabilityZoneMappingArgs;
+ * import com.pulumi.aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter;
+ * import com.pulumi.aws.networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var firewallOwner = AwsFunctions.getCallerIdentity(GetCallerIdentityArgs.builder()
+ *             .build());
+ * 
+ *         final var available = AwsFunctions.getAvailabilityZones(GetAvailabilityZonesArgs.builder()
+ *             .filters(GetAvailabilityZonesFilterArgs.builder()
+ *                 .name("opt-in-status")
+ *                 .values("opt-in-not-required")
+ *                 .build())
+ *             .state("available")
+ *             .build());
+ * 
+ *         // Accepter's side: create and share the Transit Gateway.
+ *         var example = new TransitGateway("example");
+ * 
+ *         var exampleResourceShare = new ResourceShare("exampleResourceShare", ResourceShareArgs.builder()
+ *             .name("example")
+ *             .build());
+ * 
+ *         var exampleResourceAssociation = new ResourceAssociation("exampleResourceAssociation", ResourceAssociationArgs.builder()
+ *             .resourceArn(example.arn())
+ *             .resourceShareArn(exampleResourceShare.arn())
+ *             .build());
+ * 
+ *         var examplePrincipalAssociation = new PrincipalAssociation("examplePrincipalAssociation", PrincipalAssociationArgs.builder()
+ *             .principal(firewallOwner.accountId())
+ *             .resourceShareArn(exampleResourceShare.arn())
+ *             .build());
+ * 
+ *         // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+ *         var exampleFirewallPolicy = new FirewallPolicy("exampleFirewallPolicy", FirewallPolicyArgs.builder()
+ *             .firewallPolicy(FirewallPolicyFirewallPolicyArgs.builder()
+ *                 .statelessFragmentDefaultActions("aws:drop")
+ *                 .statelessDefaultActions("aws:pass")
+ *                 .build())
+ *             .name("example")
+ *             .build());
+ * 
+ *         var exampleFirewall = new Firewall("exampleFirewall", FirewallArgs.builder()
+ *             .availabilityZoneMappings(FirewallAvailabilityZoneMappingArgs.builder()
+ *                 .availabilityZoneId(available.zoneIds()[0])
+ *                 .build())
+ *             .name("example")
+ *             .firewallPolicyArn(exampleFirewallPolicy.arn())
+ *             .transitGatewayId(example.id())
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(                
+ *                     examplePrincipalAssociation,
+ *                     exampleResourceAssociation)
+ *                 .build());
+ * 
+ *         // Accepter's side: accept the attachment.
+ *         var exampleFirewallTransitGatewayAttachmentAccepter = new FirewallTransitGatewayAttachmentAccepter("exampleFirewallTransitGatewayAttachmentAccepter", FirewallTransitGatewayAttachmentAccepterArgs.builder()
+ *             .transitGatewayAttachmentId(exampleFirewall.firewallStatuses().applyValue(_firewallStatuses -> _firewallStatuses.get(0).transitGatewayAttachmentSyncStates().get(0).attachmentId()))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
  * 
  * ## Import
  * 
@@ -157,56 +259,56 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+     * Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
      * 
      */
     @Export(name="availabilityZoneChangeProtection", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> availabilityZoneChangeProtection;
 
     /**
-     * @return A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+     * @return Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
      * 
      */
     public Output<Optional<Boolean>> availabilityZoneChangeProtection() {
         return Codegen.optional(this.availabilityZoneChangeProtection);
     }
     /**
-     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
      * 
      */
     @Export(name="availabilityZoneMappings", refs={List.class,FirewallAvailabilityZoneMapping.class}, tree="[0,1]")
     private Output<List<FirewallAvailabilityZoneMapping>> availabilityZoneMappings;
 
     /**
-     * @return Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+     * @return Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
      * 
      */
     public Output<List<FirewallAvailabilityZoneMapping>> availabilityZoneMappings() {
         return this.availabilityZoneMappings;
     }
     /**
-     * A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
      * 
      */
     @Export(name="deleteProtection", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> deleteProtection;
 
     /**
-     * @return A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+     * @return Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
      * 
      */
     public Output<Optional<Boolean>> deleteProtection() {
         return Codegen.optional(this.deleteProtection);
     }
     /**
-     * A friendly description of the firewall.
+     * Friendly description of the firewall.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return A friendly description of the firewall.
+     * @return Friendly description of the firewall.
      * 
      */
     public Output<Optional<String>> description() {
@@ -227,14 +329,14 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enabledAnalysisTypes);
     }
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     @Export(name="encryptionConfiguration", refs={FirewallEncryptionConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ FirewallEncryptionConfiguration> encryptionConfiguration;
 
     /**
-     * @return KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @return KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     public Output<Optional<FirewallEncryptionConfiguration>> encryptionConfiguration() {
@@ -255,14 +357,14 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return this.firewallPolicyArn;
     }
     /**
-     * A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
      * 
      */
     @Export(name="firewallPolicyChangeProtection", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> firewallPolicyChangeProtection;
 
     /**
-     * @return A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+     * @return Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
      * 
      */
     public Output<Optional<Boolean>> firewallPolicyChangeProtection() {
@@ -283,14 +385,14 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return this.firewallStatuses;
     }
     /**
-     * A friendly name of the firewall.
+     * Friendly name of the firewall.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return A friendly name of the firewall.
+     * @return Friendly name of the firewall.
      * 
      */
     public Output<String> name() {
@@ -311,28 +413,28 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
      * 
      */
     @Export(name="subnetChangeProtection", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> subnetChangeProtection;
 
     /**
-     * @return A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+     * @return Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
      * 
      */
     public Output<Optional<Boolean>> subnetChangeProtection() {
         return Codegen.optional(this.subnetChangeProtection);
     }
     /**
-     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
      * 
      */
     @Export(name="subnetMappings", refs={List.class,FirewallSubnetMapping.class}, tree="[0,1]")
     private Output</* @Nullable */ List<FirewallSubnetMapping>> subnetMappings;
 
     /**
-     * @return Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+     * @return Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
      * 
      */
     public Output<Optional<List<FirewallSubnetMapping>>> subnetMappings() {
@@ -353,14 +455,14 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
@@ -381,28 +483,28 @@ public class Firewall extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.transitGatewayId);
     }
     /**
-     * The AWS account ID that owns the transit gateway.
+     * AWS account ID that owns the transit gateway.
      * 
      */
     @Export(name="transitGatewayOwnerAccountId", refs={String.class}, tree="[0]")
     private Output<String> transitGatewayOwnerAccountId;
 
     /**
-     * @return The AWS account ID that owns the transit gateway.
+     * @return AWS account ID that owns the transit gateway.
      * 
      */
     public Output<String> transitGatewayOwnerAccountId() {
         return this.transitGatewayOwnerAccountId;
     }
     /**
-     * A string token used when updating a firewall.
+     * String token used when updating a firewall.
      * 
      */
     @Export(name="updateToken", refs={String.class}, tree="[0]")
     private Output<String> updateToken;
 
     /**
-     * @return A string token used when updating a firewall.
+     * @return String token used when updating a firewall.
      * 
      */
     public Output<String> updateToken() {

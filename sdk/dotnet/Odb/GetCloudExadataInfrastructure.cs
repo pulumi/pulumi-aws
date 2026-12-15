@@ -209,9 +209,6 @@ namespace Pulumi.Aws.Odb
         /// Display name of the Exadata infrastructure.
         /// </summary>
         public readonly string DisplayName;
-        /// <summary>
-        /// Unique identifier of the Exadata infrastructure.
-        /// </summary>
         public readonly string Id;
         /// <summary>
         /// Oracle Cloud Identifier (OCID) of the last maintenance run for the Exadata infrastructure.

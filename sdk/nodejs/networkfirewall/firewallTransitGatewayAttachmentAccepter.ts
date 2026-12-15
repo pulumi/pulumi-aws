@@ -23,10 +23,10 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aws from "@pulumi/aws";
  *
- * const example = new aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", {transitGatewayAttachmentId: exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncState[0].attachmentId});
+ * const example = new aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", {transitGatewayAttachmentId: exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncStates[0].attachmentId});
  * ```
  *
- * A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+ * For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `aws.networkfirewall.Firewall` resource.
  *
  * ## Import
  *
@@ -81,7 +81,7 @@ export class FirewallTransitGatewayAttachmentAccepter extends pulumi.CustomResou
     declare public readonly region: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.networkfirewall.FirewallTransitGatewayAttachmentAccepterTimeouts | undefined>;
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      */
     declare public readonly transitGatewayAttachmentId: pulumi.Output<string>;
 
@@ -125,7 +125,7 @@ export interface FirewallTransitGatewayAttachmentAccepterState {
     region?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.FirewallTransitGatewayAttachmentAccepterTimeouts | undefined>;
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      */
     transitGatewayAttachmentId?: pulumi.Input<string | undefined>;
 }
@@ -140,7 +140,7 @@ export interface FirewallTransitGatewayAttachmentAccepterArgs {
     region?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.networkfirewall.FirewallTransitGatewayAttachmentAccepterTimeouts | undefined>;
     /**
-     * The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+     * Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
      */
     transitGatewayAttachmentId: pulumi.Input<string>;
 }

@@ -132,7 +132,7 @@ namespace Pulumi.Aws.LightSail
         public Output<string> PrivateKey { get; private set; } = null!;
 
         /// <summary>
-        /// Public key material. This public key will be imported into Lightsail.
+        /// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         /// </summary>
         [Output("publicKey")]
         public Output<string> PublicKey { get; private set; } = null!;
@@ -226,7 +226,7 @@ namespace Pulumi.Aws.LightSail
         public Input<string>? PgpKey { get; set; }
 
         /// <summary>
-        /// Public key material. This public key will be imported into Lightsail.
+        /// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         /// </summary>
         [Input("publicKey")]
         public Input<string>? PublicKey { get; set; }
@@ -318,7 +318,7 @@ namespace Pulumi.Aws.LightSail
         }
 
         /// <summary>
-        /// Public key material. This public key will be imported into Lightsail.
+        /// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         /// </summary>
         [Input("publicKey")]
         public Input<string>? PublicKey { get; set; }

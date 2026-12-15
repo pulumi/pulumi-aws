@@ -150,19 +150,19 @@ export class WebAcl extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL.
+     * Action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      */
     declare public readonly defaultAction: pulumi.Output<outputs.wafregional.WebAclDefaultAction>;
     /**
-     * Configuration block to enable WAF logging. Detailed below.
+     * Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      */
     declare public readonly loggingConfiguration: pulumi.Output<outputs.wafregional.WebAclLoggingConfiguration | undefined>;
     /**
-     * The name or description for the Amazon CloudWatch metric of this web ACL.
+     * Name or description for the Amazon CloudWatch metric of this web ACL.
      */
     declare public readonly metricName: pulumi.Output<string>;
     /**
-     * The name or description of the web ACL.
+     * Name or description of the web ACL.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -170,7 +170,7 @@ export class WebAcl extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Set of configuration blocks containing rules for the web ACL. Detailed below.
+     * Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
      */
     declare public readonly rules: pulumi.Output<outputs.wafregional.WebAclRule[] | undefined>;
     /**
@@ -178,7 +178,7 @@ export class WebAcl extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -236,19 +236,19 @@ export interface WebAclState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL.
+     * Action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      */
     defaultAction?: pulumi.Input<inputs.wafregional.WebAclDefaultAction | undefined>;
     /**
-     * Configuration block to enable WAF logging. Detailed below.
+     * Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      */
     loggingConfiguration?: pulumi.Input<inputs.wafregional.WebAclLoggingConfiguration | undefined>;
     /**
-     * The name or description for the Amazon CloudWatch metric of this web ACL.
+     * Name or description for the Amazon CloudWatch metric of this web ACL.
      */
     metricName?: pulumi.Input<string | undefined>;
     /**
-     * The name or description of the web ACL.
+     * Name or description of the web ACL.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface WebAclState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Set of configuration blocks containing rules for the web ACL. Detailed below.
+     * Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
      */
     rules?: pulumi.Input<pulumi.Input<inputs.wafregional.WebAclRule>[] | undefined>;
     /**
@@ -264,7 +264,7 @@ export interface WebAclState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -274,19 +274,19 @@ export interface WebAclState {
  */
 export interface WebAclArgs {
     /**
-     * The action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL.
+     * Action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      */
     defaultAction: pulumi.Input<inputs.wafregional.WebAclDefaultAction>;
     /**
-     * Configuration block to enable WAF logging. Detailed below.
+     * Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      */
     loggingConfiguration?: pulumi.Input<inputs.wafregional.WebAclLoggingConfiguration | undefined>;
     /**
-     * The name or description for the Amazon CloudWatch metric of this web ACL.
+     * Name or description for the Amazon CloudWatch metric of this web ACL.
      */
     metricName: pulumi.Input<string>;
     /**
-     * The name or description of the web ACL.
+     * Name or description of the web ACL.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -294,7 +294,7 @@ export interface WebAclArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Set of configuration blocks containing rules for the web ACL. Detailed below.
+     * Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
      */
     rules?: pulumi.Input<pulumi.Input<inputs.wafregional.WebAclRule>[] | undefined>;
     /**

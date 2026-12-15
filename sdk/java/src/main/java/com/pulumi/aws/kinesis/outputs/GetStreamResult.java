@@ -50,10 +50,6 @@ public final class GetStreamResult {
      * 
      */
     private Integer maxRecordSizeInKib;
-    /**
-     * @return Name of the Kinesis Stream.
-     * 
-     */
     private String name;
     /**
      * @return List of shard IDs in the OPEN state. See [Shard State](https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.html#kinesis-using-sdk-java-resharding-data-routing) for more.
@@ -142,10 +138,6 @@ public final class GetStreamResult {
     public Integer maxRecordSizeInKib() {
         return this.maxRecordSizeInKib;
     }
-    /**
-     * @return Name of the Kinesis Stream.
-     * 
-     */
     public String name() {
         return this.name;
     }

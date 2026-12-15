@@ -5,7 +5,7 @@ Subject: [PATCH] Suppress Cognito IdP provider details default diffs
 
 
 diff --git a/internal/service/cognitoidp/identity_provider.go b/internal/service/cognitoidp/identity_provider.go
-index 4cc88b544a22..d904fe43b4b2 100644
+index 7ce5c971607a..b09e8c196415 100644
 --- a/internal/service/cognitoidp/identity_provider.go
 +++ b/internal/service/cognitoidp/identity_provider.go
 @@ -9,6 +9,7 @@ import (
@@ -15,7 +15,7 @@ index 4cc88b544a22..d904fe43b4b2 100644
 +	"maps"
  	"strings"
  
- 	"github.com/YakDriver/regexache"
+ 	"github.com/aws/aws-sdk-go-v2/aws"
 @@ -63,9 +64,10 @@ func resourceIdentityProvider() *schema.Resource {
  					},
  				},

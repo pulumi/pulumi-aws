@@ -85,7 +85,7 @@ export class SizeConstraintSet extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      */
     declare public readonly sizeConstraints: pulumi.Output<outputs.waf.SizeConstraintSetSizeConstraint[] | undefined>;
 
@@ -129,7 +129,7 @@ export interface SizeConstraintSetState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      */
     sizeConstraints?: pulumi.Input<pulumi.Input<inputs.waf.SizeConstraintSetSizeConstraint>[] | undefined>;
 }
@@ -143,7 +143,7 @@ export interface SizeConstraintSetArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      */
     sizeConstraints?: pulumi.Input<pulumi.Input<inputs.waf.SizeConstraintSetSizeConstraint>[] | undefined>;
 }

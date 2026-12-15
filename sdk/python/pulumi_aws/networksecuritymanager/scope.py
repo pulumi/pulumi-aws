@@ -26,6 +26,7 @@ class ScopeArgs:
                  is_published: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 specialized_scope_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Scope resource.
@@ -37,6 +38,7 @@ class ScopeArgs:
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the scope. When `true`, the scope is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published scope, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the scope.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        :param pulumi.Input[_builtins.str] specialized_scope_type: Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnet_connectivity_override`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "scope_configuration", scope_configuration)
@@ -48,6 +50,8 @@ class ScopeArgs:
             pulumi.set(__self__, "name", name)
         if region is not None:
             pulumi.set(__self__, "region", region)
+        if specialized_scope_type is not None:
+            pulumi.set(__self__, "specialized_scope_type", specialized_scope_type)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -114,6 +118,18 @@ class ScopeArgs:
         pulumi.set(self, "region", value)
 
     @_builtins.property
+    @pulumi.getter(name="specializedScopeType")
+    def specialized_scope_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnet_connectivity_override`.
+        """
+        return pulumi.get(self, "specialized_scope_type")
+
+    @specialized_scope_type.setter
+    def specialized_scope_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "specialized_scope_type", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -135,6 +151,7 @@ class _ScopeState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  scope_configuration: pulumi.Input[Optional['ScopeScopeConfigurationArgs']] = None,
+                 specialized_scope_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
@@ -148,6 +165,7 @@ class _ScopeState:
         :param pulumi.Input['ScopeScopeConfigurationArgs'] scope_configuration: Accounts and resources that are in scope. See `scope_configuration` Block below.
                
                The following arguments are optional:
+        :param pulumi.Input[_builtins.str] specialized_scope_type: Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnet_connectivity_override`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
@@ -163,6 +181,8 @@ class _ScopeState:
             pulumi.set(__self__, "region", region)
         if scope_configuration is not None:
             pulumi.set(__self__, "scope_configuration", scope_configuration)
+        if specialized_scope_type is not None:
+            pulumi.set(__self__, "specialized_scope_type", specialized_scope_type)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if tags_all is not None:
@@ -243,6 +263,18 @@ class _ScopeState:
         pulumi.set(self, "scope_configuration", value)
 
     @_builtins.property
+    @pulumi.getter(name="specializedScopeType")
+    def specialized_scope_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnet_connectivity_override`.
+        """
+        return pulumi.get(self, "specialized_scope_type")
+
+    @specialized_scope_type.setter
+    def specialized_scope_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "specialized_scope_type", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -278,6 +310,7 @@ class Scope(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  scope_configuration: pulumi.Input[Optional[Union['ScopeScopeConfigurationArgs', 'ScopeScopeConfigurationArgsDict', 'outputs.ScopeScopeConfiguration']]] = None,
+                 specialized_scope_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
@@ -378,6 +411,7 @@ class Scope(pulumi.CustomResource):
         :param pulumi.Input[Union['ScopeScopeConfigurationArgs', 'ScopeScopeConfigurationArgsDict', 'outputs.ScopeScopeConfiguration']] scope_configuration: Accounts and resources that are in scope. See `scope_configuration` Block below.
                
                The following arguments are optional:
+        :param pulumi.Input[_builtins.str] specialized_scope_type: Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnet_connectivity_override`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
@@ -495,6 +529,7 @@ class Scope(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  scope_configuration: pulumi.Input[Optional[Union['ScopeScopeConfigurationArgs', 'ScopeScopeConfigurationArgsDict', 'outputs.ScopeScopeConfiguration']]] = None,
+                 specialized_scope_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -512,6 +547,7 @@ class Scope(pulumi.CustomResource):
             if scope_configuration is None and not opts.urn:
                 raise TypeError("Missing required property 'scope_configuration'")
             __props__.__dict__["scope_configuration"] = scope_configuration
+            __props__.__dict__["specialized_scope_type"] = specialized_scope_type
             __props__.__dict__["tags"] = tags
             __props__.__dict__["arn"] = None
             __props__.__dict__["tags_all"] = None
@@ -531,6 +567,7 @@ class Scope(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             scope_configuration: pulumi.Input[Optional[Union['ScopeScopeConfigurationArgs', 'ScopeScopeConfigurationArgsDict', 'outputs.ScopeScopeConfiguration']]] = None,
+            specialized_scope_type: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'Scope':
         """
@@ -548,6 +585,7 @@ class Scope(pulumi.CustomResource):
         :param pulumi.Input[Union['ScopeScopeConfigurationArgs', 'ScopeScopeConfigurationArgsDict', 'outputs.ScopeScopeConfiguration']] scope_configuration: Accounts and resources that are in scope. See `scope_configuration` Block below.
                
                The following arguments are optional:
+        :param pulumi.Input[_builtins.str] specialized_scope_type: Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnet_connectivity_override`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
@@ -561,6 +599,7 @@ class Scope(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["region"] = region
         __props__.__dict__["scope_configuration"] = scope_configuration
+        __props__.__dict__["specialized_scope_type"] = specialized_scope_type
         __props__.__dict__["tags"] = tags
         __props__.__dict__["tags_all"] = tags_all
         return Scope(resource_name, opts=opts, __props__=__props__)
@@ -574,6 +613,7 @@ class Scope(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             scope_configuration: pulumi.Input[Optional[Union['ScopeScopeConfigurationArgs', 'ScopeScopeConfigurationArgsDict', 'outputs.ScopeScopeConfiguration']]] = None,
+            specialized_scope_type: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -583,6 +623,7 @@ class Scope(pulumi.CustomResource):
         __props__["name"] = name
         __props__["region"] = region
         __props__["scopeConfiguration"] = scope_configuration
+        __props__["specializedScopeType"] = specialized_scope_type
         __props__["tags"] = tags
         __props__["tagsAll"] = tags_all
         return pulumi.runtime.exists_resource(None, 'aws:networksecuritymanager/scope:Scope', id, __props__, opts or pulumi.ResourceOptions())
@@ -636,6 +677,14 @@ class Scope(pulumi.CustomResource):
         The following arguments are optional:
         """
         return pulumi.get(self, "scope_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="specializedScopeType")
+    def specialized_scope_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `subnet_connectivity_override`.
+        """
+        return pulumi.get(self, "specialized_scope_type")
 
     @_builtins.property
     @pulumi.getter

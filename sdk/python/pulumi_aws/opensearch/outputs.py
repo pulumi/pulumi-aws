@@ -103,8 +103,8 @@ class ApplicationAppConfig(dict):
                  key: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str key: The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
-        :param _builtins.str value: The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+        :param _builtins.str key: Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+        :param _builtins.str value: Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -115,7 +115,7 @@ class ApplicationAppConfig(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+        Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
         """
         return pulumi.get(self, "key")
 
@@ -123,7 +123,7 @@ class ApplicationAppConfig(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+        Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
         """
         return pulumi.get(self, "value")
 
@@ -154,7 +154,7 @@ class ApplicationDataSource(dict):
                  data_source_description: Optional[_builtins.str] = None):
         """
         :param _builtins.str data_source_arn: ARN of the OpenSearch domain or collection. Must be between 20 and 2048 characters.
-        :param _builtins.str data_source_description: A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+        :param _builtins.str data_source_description: Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
         """
         if data_source_arn is not None:
             pulumi.set(__self__, "data_source_arn", data_source_arn)
@@ -173,7 +173,7 @@ class ApplicationDataSource(dict):
     @pulumi.getter(name="dataSourceDescription")
     def data_source_description(self) -> Optional[_builtins.str]:
         """
-        A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+        Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
         """
         return pulumi.get(self, "data_source_description")
 
@@ -207,9 +207,9 @@ class ApplicationIamIdentityCenterOptions(dict):
                  iam_identity_center_instance_arn: Optional[_builtins.str] = None,
                  iam_role_for_identity_center_application_arn: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enabled: Specifies whether IAM Identity Center is enabled or disabled.
+        :param _builtins.bool enabled: Whether IAM Identity Center is enabled or disabled.
         :param _builtins.str iam_identity_center_instance_arn: ARN of the IAM Identity Center instance. Must be between 20 and 2048 characters.
-        :param _builtins.str iam_role_for_identity_center_application_arn: The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+        :param _builtins.str iam_role_for_identity_center_application_arn: ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -224,7 +224,7 @@ class ApplicationIamIdentityCenterOptions(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether IAM Identity Center is enabled or disabled.
+        Whether IAM Identity Center is enabled or disabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -245,7 +245,7 @@ class ApplicationIamIdentityCenterOptions(dict):
     @pulumi.getter(name="iamRoleForIdentityCenterApplicationArn")
     def iam_role_for_identity_center_application_arn(self) -> Optional[_builtins.str]:
         """
-        The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+        ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
         """
         return pulumi.get(self, "iam_role_for_identity_center_application_arn")
 
@@ -668,7 +668,7 @@ class DomainAimlOptionsNaturalLanguageQueryGenerationOptions(dict):
     def __init__(__self__, *,
                  desired_state: Optional[_builtins.str] = None):
         """
-        :param _builtins.str desired_state: The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+        :param _builtins.str desired_state: Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
         """
         if desired_state is not None:
             pulumi.set(__self__, "desired_state", desired_state)
@@ -677,7 +677,7 @@ class DomainAimlOptionsNaturalLanguageQueryGenerationOptions(dict):
     @pulumi.getter(name="desiredState")
     def desired_state(self) -> Optional[_builtins.str]:
         """
-        The desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
+        Desired state of the natural language query generation feature. Valid values are `ENABLED` and `DISABLED`.
         """
         return pulumi.get(self, "desired_state")
 
@@ -752,7 +752,7 @@ class DomainAutoTuneOptions(dict):
                  use_off_peak_window: Optional[_builtins.bool] = None):
         """
         :param _builtins.str desired_state: Auto-Tune desired state for the domain. Valid values: `ENABLED` or `DISABLED`.
-        :param Sequence['DomainAutoTuneOptionsMaintenanceScheduleArgs'] maintenance_schedules: Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+        :param Sequence['DomainAutoTuneOptionsMaintenanceScheduleArgs'] maintenance_schedules: Configuration block for Auto-Tune maintenance windows. Required if `rollback_on_disable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
                
                **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenance_schedule` configuration blocks cannot be specified when `use_off_peak_window` is set to `true`.
         :param _builtins.str rollback_on_disable: Whether to roll back to default Auto-Tune settings when disabling Auto-Tune. Valid values: `DEFAULT_ROLLBACK` or `NO_ROLLBACK`.
@@ -778,7 +778,7 @@ class DomainAutoTuneOptions(dict):
     @pulumi.getter(name="maintenanceSchedules")
     def maintenance_schedules(self) -> Optional[Sequence['outputs.DomainAutoTuneOptionsMaintenanceSchedule']]:
         """
-        Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+        Configuration block for Auto-Tune maintenance windows. Required if `rollback_on_disable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
 
         **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenance_schedule` configuration blocks cannot be specified when `use_off_peak_window` is set to `true`.
         """
@@ -827,7 +827,7 @@ class DomainAutoTuneOptionsMaintenanceSchedule(dict):
                  duration: 'outputs.DomainAutoTuneOptionsMaintenanceScheduleDuration',
                  start_at: _builtins.str):
         """
-        :param _builtins.str cron_expression_for_recurrence: A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+        :param _builtins.str cron_expression_for_recurrence: Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
         :param 'DomainAutoTuneOptionsMaintenanceScheduleDurationArgs' duration: Configuration block for the duration of the Auto-Tune maintenance window. Detailed below.
         :param _builtins.str start_at: Date and time at which to start the Auto-Tune maintenance schedule in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8).
         """
@@ -839,7 +839,7 @@ class DomainAutoTuneOptionsMaintenanceSchedule(dict):
     @pulumi.getter(name="cronExpressionForRecurrence")
     def cron_expression_for_recurrence(self) -> _builtins.str:
         """
-        A cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
+        Cron expression specifying the recurrence pattern for an Auto-Tune maintenance schedule.
         """
         return pulumi.get(self, "cron_expression_for_recurrence")
 
@@ -867,7 +867,7 @@ class DomainAutoTuneOptionsMaintenanceScheduleDuration(dict):
                  value: _builtins.int):
         """
         :param _builtins.str unit: Unit of time specifying the duration of an Auto-Tune maintenance window. Valid values: `HOURS`.
-        :param _builtins.int value: An integer specifying the value of the duration of an Auto-Tune maintenance window.
+        :param _builtins.int value: Integer specifying the value of the duration of an Auto-Tune maintenance window.
         """
         pulumi.set(__self__, "unit", unit)
         pulumi.set(__self__, "value", value)
@@ -884,7 +884,7 @@ class DomainAutoTuneOptionsMaintenanceScheduleDuration(dict):
     @pulumi.getter
     def value(self) -> _builtins.int:
         """
-        An integer specifying the value of the duration of an Auto-Tune maintenance window.
+        Integer specifying the value of the duration of an Auto-Tune maintenance window.
         """
         return pulumi.get(self, "value")
 
@@ -1171,7 +1171,7 @@ class DomainClusterConfigNodeOptionNodeConfig(dict):
         """
         :param _builtins.int count: Number of nodes of a particular node type in the cluster.
         :param _builtins.bool enabled: Whether a particular node type is enabled.
-        :param _builtins.str type: The instance type of a particular node type in the cluster.
+        :param _builtins.str type: Instance type of a particular node type in the cluster.
         """
         if count is not None:
             pulumi.set(__self__, "count", count)
@@ -1200,7 +1200,7 @@ class DomainClusterConfigNodeOptionNodeConfig(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The instance type of a particular node type in the cluster.
+        Instance type of a particular node type in the cluster.
         """
         return pulumi.get(self, "type")
 
@@ -1473,8 +1473,8 @@ class DomainEbsOptions(dict):
         """
         :param _builtins.bool ebs_enabled: Whether EBS volumes are attached to data nodes in the domain.
         :param _builtins.int iops: Baseline input/output (I/O) performance of EBS volumes attached to data nodes. Applicable only for the GP3 and Provisioned IOPS EBS volume types.
-        :param _builtins.int throughput: Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
-        :param _builtins.int volume_size: Size of EBS volumes attached to data nodes (in GiB).
+        :param _builtins.int throughput: Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volume_type` is set to `gp3`. Applicable only for the gp3 volume type.
+        :param _builtins.int volume_size: Size of EBS volumes attached to data nodes (in GiB). Required if `ebs_enabled` is set to `true`.
         :param _builtins.str volume_type: Type of EBS volumes attached to data nodes.
         """
         pulumi.set(__self__, "ebs_enabled", ebs_enabled)
@@ -1507,7 +1507,7 @@ class DomainEbsOptions(dict):
     @pulumi.getter
     def throughput(self) -> Optional[_builtins.int]:
         """
-        Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+        Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volume_type` is set to `gp3`. Applicable only for the gp3 volume type.
         """
         return pulumi.get(self, "throughput")
 
@@ -1515,7 +1515,7 @@ class DomainEbsOptions(dict):
     @pulumi.getter(name="volumeSize")
     def volume_size(self) -> Optional[_builtins.int]:
         """
-        Size of EBS volumes attached to data nodes (in GiB).
+        Size of EBS volumes attached to data nodes (in GiB). Required if `ebs_enabled` is set to `true`.
         """
         return pulumi.get(self, "volume_size")
 
@@ -1747,6 +1747,7 @@ class DomainOffPeakWindowOptions(dict):
                  off_peak_window: Optional['outputs.DomainOffPeakWindowOptionsOffPeakWindow'] = None):
         """
         :param _builtins.bool enabled: Enabled disabled toggle for off-peak update window.
+        :param 'DomainOffPeakWindowOptionsOffPeakWindowArgs' off_peak_window: Configuration block for the off-peak window. Detailed below.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -1764,6 +1765,9 @@ class DomainOffPeakWindowOptions(dict):
     @_builtins.property
     @pulumi.getter(name="offPeakWindow")
     def off_peak_window(self) -> Optional['outputs.DomainOffPeakWindowOptionsOffPeakWindow']:
+        """
+        Configuration block for the off-peak window. Detailed below.
+        """
         return pulumi.get(self, "off_peak_window")
 
 
@@ -1789,7 +1793,7 @@ class DomainOffPeakWindowOptionsOffPeakWindow(dict):
     def __init__(__self__, *,
                  window_start_time: Optional['outputs.DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime'] = None):
         """
-        :param 'DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs' window_start_time: 10h window for updates
+        :param 'DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs' window_start_time: Configuration block for the 10-hour window for updates. Detailed below.
         """
         if window_start_time is not None:
             pulumi.set(__self__, "window_start_time", window_start_time)
@@ -1798,7 +1802,7 @@ class DomainOffPeakWindowOptionsOffPeakWindow(dict):
     @pulumi.getter(name="windowStartTime")
     def window_start_time(self) -> Optional['outputs.DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime']:
         """
-        10h window for updates
+        Configuration block for the 10-hour window for updates. Detailed below.
         """
         return pulumi.get(self, "window_start_time")
 
@@ -1809,8 +1813,8 @@ class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime(dict):
                  hours: Optional[_builtins.int] = None,
                  minutes: Optional[_builtins.int] = None):
         """
-        :param _builtins.int hours: Starting hour of the 10-hour window for updates
-        :param _builtins.int minutes: Starting minute of the 10-hour window for updates
+        :param _builtins.int hours: Starting hour of the 10-hour window for updates.
+        :param _builtins.int minutes: Starting minute of the 10-hour window for updates.
         """
         if hours is not None:
             pulumi.set(__self__, "hours", hours)
@@ -1821,7 +1825,7 @@ class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime(dict):
     @pulumi.getter
     def hours(self) -> Optional[_builtins.int]:
         """
-        Starting hour of the 10-hour window for updates
+        Starting hour of the 10-hour window for updates.
         """
         return pulumi.get(self, "hours")
 
@@ -1829,7 +1833,7 @@ class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime(dict):
     @pulumi.getter
     def minutes(self) -> Optional[_builtins.int]:
         """
-        Starting minute of the 10-hour window for updates
+        Starting minute of the 10-hour window for updates.
         """
         return pulumi.get(self, "minutes")
 
@@ -1872,8 +1876,8 @@ class DomainSamlOptionsSamlOptions(dict):
         """
         :param _builtins.bool enabled: Whether SAML authentication is enabled.
         :param 'DomainSamlOptionsSamlOptionsIdpArgs' idp: Information from your identity provider.
-        :param _builtins.str master_backend_role: This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
-        :param _builtins.str master_user_name: This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+        :param _builtins.str master_backend_role: Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
+        :param _builtins.str master_user_name: Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
         :param _builtins.str roles_key: Element of the SAML assertion to use for backend roles. Default is roles.
         :param _builtins.int session_timeout_minutes: Duration of a session in minutes after a user logs in. Default is 60. Maximum value is 1,440.
         :param _builtins.str subject_key: Element of the SAML assertion to use for username. Default is NameID.
@@ -1913,7 +1917,7 @@ class DomainSamlOptionsSamlOptions(dict):
     @pulumi.getter(name="masterBackendRole")
     def master_backend_role(self) -> Optional[_builtins.str]:
         """
-        This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+        Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
         """
         return pulumi.get(self, "master_backend_role")
 
@@ -1921,7 +1925,7 @@ class DomainSamlOptionsSamlOptions(dict):
     @pulumi.getter(name="masterUserName")
     def master_user_name(self) -> Optional[_builtins.str]:
         """
-        This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+        Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
         """
         return pulumi.get(self, "master_user_name")
 
@@ -2171,7 +2175,7 @@ class OutboundConnectionConnectionProperties(dict):
                  endpoint: Optional[_builtins.str] = None):
         """
         :param 'OutboundConnectionConnectionPropertiesCrossClusterSearchArgs' cross_cluster_search: Configuration block for cross cluster search.
-        :param _builtins.str endpoint: The endpoint of the remote domain, is only set when `connection_mode` is `VPC_ENDPOINT` and `accept_connection` is `TRUE`.
+        :param _builtins.str endpoint: Endpoint of the remote domain, is only set when `connection_mode` is `VPC_ENDPOINT` and `accept_connection` is `TRUE`.
         """
         if cross_cluster_search is not None:
             pulumi.set(__self__, "cross_cluster_search", cross_cluster_search)
@@ -2190,7 +2194,7 @@ class OutboundConnectionConnectionProperties(dict):
     @pulumi.getter
     def endpoint(self) -> Optional[_builtins.str]:
         """
-        The endpoint of the remote domain, is only set when `connection_mode` is `VPC_ENDPOINT` and `accept_connection` is `TRUE`.
+        Endpoint of the remote domain, is only set when `connection_mode` is `VPC_ENDPOINT` and `accept_connection` is `TRUE`.
         """
         return pulumi.get(self, "endpoint")
 
@@ -2257,9 +2261,9 @@ class OutboundConnectionLocalDomainInfo(dict):
                  owner_id: _builtins.str,
                  region: _builtins.str):
         """
-        :param _builtins.str domain_name: The name of the local domain.
-        :param _builtins.str owner_id: The Account ID of the owner of the local domain.
-        :param _builtins.str region: The region of the local domain.
+        :param _builtins.str domain_name: Name of the local domain.
+        :param _builtins.str owner_id: Account ID of the owner of the local domain.
+        :param _builtins.str region: Region of the local domain.
         """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "owner_id", owner_id)
@@ -2269,7 +2273,7 @@ class OutboundConnectionLocalDomainInfo(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The name of the local domain.
+        Name of the local domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -2277,7 +2281,7 @@ class OutboundConnectionLocalDomainInfo(dict):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
         """
-        The Account ID of the owner of the local domain.
+        Account ID of the owner of the local domain.
         """
         return pulumi.get(self, "owner_id")
 
@@ -2285,7 +2289,7 @@ class OutboundConnectionLocalDomainInfo(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The region of the local domain.
+        Region of the local domain.
         """
         return pulumi.get(self, "region")
 
@@ -2316,9 +2320,9 @@ class OutboundConnectionRemoteDomainInfo(dict):
                  owner_id: _builtins.str,
                  region: _builtins.str):
         """
-        :param _builtins.str domain_name: The name of the remote domain.
-        :param _builtins.str owner_id: The Account ID of the owner of the remote domain.
-        :param _builtins.str region: The region of the remote domain.
+        :param _builtins.str domain_name: Name of the remote domain.
+        :param _builtins.str owner_id: Account ID of the owner of the remote domain.
+        :param _builtins.str region: Region of the remote domain.
         """
         pulumi.set(__self__, "domain_name", domain_name)
         pulumi.set(__self__, "owner_id", owner_id)
@@ -2328,7 +2332,7 @@ class OutboundConnectionRemoteDomainInfo(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The name of the remote domain.
+        Name of the remote domain.
         """
         return pulumi.get(self, "domain_name")
 
@@ -2336,7 +2340,7 @@ class OutboundConnectionRemoteDomainInfo(dict):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
         """
-        The Account ID of the owner of the remote domain.
+        Account ID of the owner of the remote domain.
         """
         return pulumi.get(self, "owner_id")
 
@@ -2344,7 +2348,7 @@ class OutboundConnectionRemoteDomainInfo(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The region of the remote domain.
+        Region of the remote domain.
         """
         return pulumi.get(self, "region")
 
@@ -2374,7 +2378,7 @@ class PackagePackageSource(dict):
                  s3_bucket_name: _builtins.str,
                  s3_key: _builtins.str):
         """
-        :param _builtins.str s3_bucket_name: The name of the Amazon S3 bucket containing the package.
+        :param _builtins.str s3_bucket_name: Name of the Amazon S3 bucket containing the package.
         :param _builtins.str s3_key: Key (file name) of the package.
         """
         pulumi.set(__self__, "s3_bucket_name", s3_bucket_name)
@@ -2384,7 +2388,7 @@ class PackagePackageSource(dict):
     @pulumi.getter(name="s3BucketName")
     def s3_bucket_name(self) -> _builtins.str:
         """
-        The name of the Amazon S3 bucket containing the package.
+        Name of the Amazon S3 bucket containing the package.
         """
         return pulumi.get(self, "s3_bucket_name")
 
@@ -2847,8 +2851,10 @@ class VpcEndpointVpcOptions(dict):
                  security_group_ids: Optional[Sequence[_builtins.str]] = None,
                  vpc_id: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.str] subnet_ids: A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
-        :param Sequence[_builtins.str] security_group_ids: The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+        :param Sequence[_builtins.str] subnet_ids: List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+        :param Sequence[_builtins.str] availability_zones: Availability Zones associated with the VPC endpoint.
+        :param Sequence[_builtins.str] security_group_ids: List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+        :param _builtins.str vpc_id: ID of the VPC associated with the endpoint.
         """
         pulumi.set(__self__, "subnet_ids", subnet_ids)
         if availability_zones is not None:
@@ -2862,26 +2868,32 @@ class VpcEndpointVpcOptions(dict):
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+        List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
         """
         return pulumi.get(self, "subnet_ids")
 
     @_builtins.property
     @pulumi.getter(name="availabilityZones")
     def availability_zones(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Availability Zones associated with the VPC endpoint.
+        """
         return pulumi.get(self, "availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+        List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
         """
         return pulumi.get(self, "security_group_ids")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
+        """
+        ID of the VPC associated with the endpoint.
+        """
         return pulumi.get(self, "vpc_id")
 
 
@@ -3007,7 +3019,7 @@ class GetDomainAutoTuneOptionResult(dict):
                  use_off_peak_window: _builtins.bool):
         """
         :param _builtins.str desired_state: Auto-Tune desired state for the domain.
-        :param Sequence['GetDomainAutoTuneOptionMaintenanceScheduleArgs'] maintenance_schedules: A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+        :param Sequence['GetDomainAutoTuneOptionMaintenanceScheduleArgs'] maintenance_schedules: List of the nested configurations for the Auto-Tune maintenance windows of the domain.
         :param _builtins.str rollback_on_disable: Whether the domain is set to roll back to default Auto-Tune settings when disabling Auto-Tune.
         :param _builtins.bool use_off_peak_window: Whether to schedule Auto-Tune optimizations that require blue/green deployments during the domain's configured daily off-peak window.
         """
@@ -3028,7 +3040,7 @@ class GetDomainAutoTuneOptionResult(dict):
     @pulumi.getter(name="maintenanceSchedules")
     def maintenance_schedules(self) -> Sequence['outputs.GetDomainAutoTuneOptionMaintenanceScheduleResult']:
         """
-        A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+        List of the nested configurations for the Auto-Tune maintenance windows of the domain.
         """
         return pulumi.get(self, "maintenance_schedules")
 
@@ -3137,7 +3149,7 @@ class GetDomainClusterConfigResult(dict):
         """
         :param Sequence['GetDomainClusterConfigColdStorageOptionArgs'] cold_storage_options: Configuration block containing cold storage configuration.
         :param _builtins.int dedicated_master_count: Number of dedicated master nodes in the cluster.
-        :param _builtins.bool dedicated_master_enabled: Indicates whether dedicated master nodes are enabled for the cluster.
+        :param _builtins.bool dedicated_master_enabled: Whether dedicated master nodes are enabled for the cluster.
         :param _builtins.str dedicated_master_type: Instance type of the dedicated master nodes in the cluster.
         :param _builtins.int instance_count: Number of instances in the cluster.
         :param _builtins.str instance_type: Instance type of data nodes in the cluster.
@@ -3146,7 +3158,7 @@ class GetDomainClusterConfigResult(dict):
         :param _builtins.int warm_count: Number of warm nodes in the cluster.
         :param _builtins.str warm_type: Instance type for the OpenSearch cluster's warm nodes.
         :param Sequence['GetDomainClusterConfigZoneAwarenessConfigArgs'] zone_awareness_configs: Configuration block containing zone awareness settings.
-        :param _builtins.bool zone_awareness_enabled: Indicates whether zone awareness is enabled.
+        :param _builtins.bool zone_awareness_enabled: Whether zone awareness is enabled.
         :param _builtins.bool warm_enabled: Warm storage is enabled.
         """
         pulumi.set(__self__, "cold_storage_options", cold_storage_options)
@@ -3184,7 +3196,7 @@ class GetDomainClusterConfigResult(dict):
     @pulumi.getter(name="dedicatedMasterEnabled")
     def dedicated_master_enabled(self) -> _builtins.bool:
         """
-        Indicates whether dedicated master nodes are enabled for the cluster.
+        Whether dedicated master nodes are enabled for the cluster.
         """
         return pulumi.get(self, "dedicated_master_enabled")
 
@@ -3256,7 +3268,7 @@ class GetDomainClusterConfigResult(dict):
     @pulumi.getter(name="zoneAwarenessEnabled")
     def zone_awareness_enabled(self) -> _builtins.bool:
         """
-        Indicates whether zone awareness is enabled.
+        Whether zone awareness is enabled.
         """
         return pulumi.get(self, "zone_awareness_enabled")
 
@@ -3325,7 +3337,7 @@ class GetDomainClusterConfigNodeOptionNodeConfigResult(dict):
         """
         :param _builtins.int count: Number of nodes of a particular node type in the cluster.
         :param _builtins.bool enabled: Enabled disabled toggle for off-peak update window
-        :param _builtins.str type: The instance type of a particular node type in the cluster.
+        :param _builtins.str type: Instance type of a particular node type in the cluster.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "enabled", enabled)
@@ -3351,7 +3363,7 @@ class GetDomainClusterConfigNodeOptionNodeConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The instance type of a particular node type in the cluster.
+        Instance type of a particular node type in the cluster.
         """
         return pulumi.get(self, "type")
 
@@ -3454,7 +3466,7 @@ class GetDomainEbsOptionResult(dict):
         """
         :param _builtins.bool ebs_enabled: Whether EBS volumes are attached to data nodes in the domain.
         :param _builtins.int iops: Baseline input/output (I/O) performance of EBS volumes attached to data nodes.
-        :param _builtins.int throughput: The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+        :param _builtins.int throughput: Throughput (in MiB/s) of the EBS volumes attached to data nodes.
         :param _builtins.int volume_size: Size of EBS volumes attached to data nodes (in GB).
         :param _builtins.str volume_type: Type of EBS volumes attached to data nodes.
         """
@@ -3484,7 +3496,7 @@ class GetDomainEbsOptionResult(dict):
     @pulumi.getter
     def throughput(self) -> _builtins.int:
         """
-        The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+        Throughput (in MiB/s) of the EBS volumes attached to data nodes.
         """
         return pulumi.get(self, "throughput")
 
@@ -3870,7 +3882,7 @@ class GetServerlessCollectionGroupsCollectionGroupSummaryResult(dict):
         :param _builtins.str id: Unique identifier for the collection group.
         :param _builtins.str name: Name of the collection group.
         :param _builtins.int number_of_collections: Number of collections currently associated with the collection group.
-        :param _builtins.str standby_replicas: Indicates whether standby replicas are used for collections in the group.
+        :param _builtins.str standby_replicas: Whether standby replicas are used for collections in the group.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "capacity_limits", capacity_limits)
@@ -3932,7 +3944,7 @@ class GetServerlessCollectionGroupsCollectionGroupSummaryResult(dict):
     @pulumi.getter(name="standbyReplicas")
     def standby_replicas(self) -> _builtins.str:
         """
-        Indicates whether standby replicas are used for collections in the group.
+        Whether standby replicas are used for collections in the group.
         """
         return pulumi.get(self, "standby_replicas")
 

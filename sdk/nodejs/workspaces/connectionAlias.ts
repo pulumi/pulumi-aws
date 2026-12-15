@@ -69,11 +69,11 @@ export class ConnectionAlias extends pulumi.CustomResource {
     }
 
     /**
-     * The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      */
     declare public readonly connectionString: pulumi.Output<string>;
     /**
-     * The identifier of the Amazon Web Services account that owns the connection alias.
+     * Identifier of the Amazon Web Services account that owns the connection alias.
      */
     declare public /*out*/ readonly ownerAccountId: pulumi.Output<string>;
     /**
@@ -81,15 +81,15 @@ export class ConnectionAlias extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * The current state of the connection alias.
+     * Current state of the connection alias.
      */
     declare public /*out*/ readonly state: pulumi.Output<string>;
     /**
-     * A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     declare public readonly timeouts: pulumi.Output<outputs.workspaces.ConnectionAliasTimeouts | undefined>;
@@ -137,11 +137,11 @@ export class ConnectionAlias extends pulumi.CustomResource {
  */
 export interface ConnectionAliasState {
     /**
-     * The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
-     * The identifier of the Amazon Web Services account that owns the connection alias.
+     * Identifier of the Amazon Web Services account that owns the connection alias.
      */
     ownerAccountId?: pulumi.Input<string | undefined>;
     /**
@@ -149,15 +149,15 @@ export interface ConnectionAliasState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The current state of the connection alias.
+     * Current state of the connection alias.
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.workspaces.ConnectionAliasTimeouts | undefined>;
@@ -168,7 +168,7 @@ export interface ConnectionAliasState {
  */
 export interface ConnectionAliasArgs {
     /**
-     * The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      */
     connectionString: pulumi.Input<string>;
     /**
@@ -176,7 +176,7 @@ export interface ConnectionAliasArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     timeouts?: pulumi.Input<inputs.workspaces.ConnectionAliasTimeouts | undefined>;

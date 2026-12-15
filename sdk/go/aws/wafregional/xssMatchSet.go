@@ -63,11 +63,11 @@ import (
 type XssMatchSet struct {
 	pulumi.CustomResourceState
 
-	// The name of the set
+	// Name of the set.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
 	XssMatchTuples XssMatchSetXssMatchTupleArrayOutput `pulumi:"xssMatchTuples"`
 }
 
@@ -101,20 +101,20 @@ func GetXssMatchSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering XssMatchSet resources.
 type xssMatchSetState struct {
-	// The name of the set
+	// Name of the set.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
 	XssMatchTuples []XssMatchSetXssMatchTuple `pulumi:"xssMatchTuples"`
 }
 
 type XssMatchSetState struct {
-	// The name of the set
+	// Name of the set.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
 	XssMatchTuples XssMatchSetXssMatchTupleArrayInput
 }
 
@@ -129,21 +129,21 @@ func XssMatchSetExists(ctx *pulumi.Context,
 }
 
 type xssMatchSetArgs struct {
-	// The name of the set
+	// Name of the set.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
 	XssMatchTuples []XssMatchSetXssMatchTuple `pulumi:"xssMatchTuples"`
 }
 
 // The set of arguments for constructing a XssMatchSet resource.
 type XssMatchSetArgs struct {
-	// The name of the set
+	// Name of the set.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
 	XssMatchTuples XssMatchSetXssMatchTupleArrayInput
 }
 
@@ -234,7 +234,7 @@ func (o XssMatchSetOutput) ToXssMatchSetOutputWithContext(ctx context.Context) X
 	return o
 }
 
-// The name of the set
+// Name of the set.
 func (o XssMatchSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *XssMatchSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -244,7 +244,7 @@ func (o XssMatchSetOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *XssMatchSet) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The parts of web requests that you want to inspect for cross-site scripting attacks.
+// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
 func (o XssMatchSetOutput) XssMatchTuples() XssMatchSetXssMatchTupleArrayOutput {
 	return o.ApplyT(func(v *XssMatchSet) XssMatchSetXssMatchTupleArrayOutput { return v.XssMatchTuples }).(XssMatchSetXssMatchTupleArrayOutput)
 }

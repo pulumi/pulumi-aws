@@ -44,11 +44,9 @@ namespace Pulumi.Aws.Acm
     ///     });
     /// 
     ///     var exampleRecord = new List&lt;Aws.Route53.Record&gt;();
-    ///     foreach (var range in exampleCertificate.DomainValidationOptions.Apply(domainValidationOptions =&gt; domainValidationOptions.ToDictionary(item =&gt; {
-    ///         var dvo = item.Value;
+    ///     foreach (var range in exampleCertificate.DomainValidationOptions.Apply(domainValidationOptions =&gt; domainValidationOptions.ToDictionary(dvo =&gt; {
     ///         return dvo.DomainName;
-    ///     }, item =&gt; {
-    ///         var dvo = item.Value;
+    ///     }, dvo =&gt; {
     ///         return 
     ///         {
     ///             { "name", dvo.ResourceRecordName },
@@ -73,8 +71,7 @@ namespace Pulumi.Aws.Acm
     ///     var exampleCertificateValidation = new Aws.Acm.CertificateValidation("example", new()
     ///     {
     ///         CertificateArn = exampleCertificate.Arn,
-    ///         ValidationRecordFqdns = exampleRecord.Apply(exampleRecord =&gt; (exampleRecord).Values.Select(record =&gt; 
-    ///         {
+    ///         ValidationRecordFqdns = exampleRecord.Apply(exampleRecord =&gt; (exampleRecord).Values.Select(record =&gt; {
     ///             return record.Fqdn;
     ///         }).ToList()),
     ///     });
@@ -125,11 +122,9 @@ namespace Pulumi.Aws.Acm
     ///     {
     ///         var domainValidationOptions = values.Item1;
     ///         var @value = values.Item2;
-    ///         return domainValidationOptions.ToDictionary(item =&gt; {
-    ///             var dvo = item.Value;
+    ///         return domainValidationOptions.ToDictionary(dvo =&gt; {
     ///             return dvo.DomainName;
-    ///         }, item =&gt; {
-    ///             var dvo = item.Value;
+    ///         }, dvo =&gt; {
     ///             return 
     ///             {
     ///                 { "name", dvo.ResourceRecordName },
@@ -156,8 +151,7 @@ namespace Pulumi.Aws.Acm
     ///     var exampleCertificateValidation = new Aws.Acm.CertificateValidation("example", new()
     ///     {
     ///         CertificateArn = example.Arn,
-    ///         ValidationRecordFqdns = exampleRecord.Apply(exampleRecord =&gt; (exampleRecord).Values.Select(record =&gt; 
-    ///         {
+    ///         ValidationRecordFqdns = exampleRecord.Apply(exampleRecord =&gt; (exampleRecord).Values.Select(record =&gt; {
     ///             return record.Fqdn;
     ///         }).ToList()),
     ///     });

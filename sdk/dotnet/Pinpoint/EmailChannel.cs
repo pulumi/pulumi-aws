@@ -114,42 +114,49 @@ namespace Pulumi.Aws.Pinpoint
         /// Application ID.
         /// </summary>
         [Output("applicationId")]
+        [Obsolete(@"application_id is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<string> ApplicationId { get; private set; } = null!;
 
         /// <summary>
         /// ARN of the Amazon SES configuration set that you want to apply to messages that you send through the channel.
         /// </summary>
         [Output("configurationSet")]
+        [Obsolete(@"configuration_set is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<string?> ConfigurationSet { get; private set; } = null!;
 
         /// <summary>
         /// Whether the channel is enabled or disabled. Defaults to `True`.
         /// </summary>
         [Output("enabled")]
+        [Obsolete(@"enabled is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<bool?> Enabled { get; private set; } = null!;
 
         /// <summary>
         /// Email address used to send emails from. You can use email only (`user@example.com`) or friendly address (`User &lt;user@example.com&gt;`). This field comply with [RFC 5322](https://www.ietf.org/rfc/rfc5322.txt).
         /// </summary>
         [Output("fromAddress")]
+        [Obsolete(@"from_address is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<string> FromAddress { get; private set; } = null!;
 
         /// <summary>
         /// ARN of an identity verified with SES.
         /// </summary>
         [Output("identity")]
+        [Obsolete(@"identity is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<string> Identity { get; private set; } = null!;
 
         /// <summary>
         /// (**Deprecated**) Messages per second that can be sent.
         /// </summary>
         [Output("messagesPerSecond")]
+        [Obsolete(@"messages_per_second is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<int> MessagesPerSecond { get; private set; } = null!;
 
         /// <summary>
         /// ARN of an IAM role for AWS End User Messaging to use to send email from your campaigns or journeys through Amazon SES.
         /// </summary>
         [Output("orchestrationSendingRoleArn")]
+        [Obsolete(@"orchestration_sending_role_arn is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<string?> OrchestrationSendingRoleArn { get; private set; } = null!;
 
         /// <summary>
@@ -162,6 +169,7 @@ namespace Pulumi.Aws.Pinpoint
         /// ARN of an IAM Role used to submit events to Mobile Analytics' event ingestion service.
         /// </summary>
         [Output("roleArn")]
+        [Obsolete(@"role_arn is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Output<string?> RoleArn { get; private set; } = null!;
 
 
@@ -214,36 +222,42 @@ namespace Pulumi.Aws.Pinpoint
         /// Application ID.
         /// </summary>
         [Input("applicationId", required: true)]
+        [Obsolete(@"application_id is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string> ApplicationId { get; set; } = null!;
 
         /// <summary>
         /// ARN of the Amazon SES configuration set that you want to apply to messages that you send through the channel.
         /// </summary>
         [Input("configurationSet")]
+        [Obsolete(@"configuration_set is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? ConfigurationSet { get; set; }
 
         /// <summary>
         /// Whether the channel is enabled or disabled. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
+        [Obsolete(@"enabled is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
         /// Email address used to send emails from. You can use email only (`user@example.com`) or friendly address (`User &lt;user@example.com&gt;`). This field comply with [RFC 5322](https://www.ietf.org/rfc/rfc5322.txt).
         /// </summary>
         [Input("fromAddress", required: true)]
+        [Obsolete(@"from_address is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string> FromAddress { get; set; } = null!;
 
         /// <summary>
         /// ARN of an identity verified with SES.
         /// </summary>
         [Input("identity", required: true)]
+        [Obsolete(@"identity is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string> Identity { get; set; } = null!;
 
         /// <summary>
         /// ARN of an IAM role for AWS End User Messaging to use to send email from your campaigns or journeys through Amazon SES.
         /// </summary>
         [Input("orchestrationSendingRoleArn")]
+        [Obsolete(@"orchestration_sending_role_arn is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? OrchestrationSendingRoleArn { get; set; }
 
         /// <summary>
@@ -256,6 +270,7 @@ namespace Pulumi.Aws.Pinpoint
         /// ARN of an IAM Role used to submit events to Mobile Analytics' event ingestion service.
         /// </summary>
         [Input("roleArn")]
+        [Obsolete(@"role_arn is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? RoleArn { get; set; }
 
         public EmailChannelArgs()
@@ -270,42 +285,49 @@ namespace Pulumi.Aws.Pinpoint
         /// Application ID.
         /// </summary>
         [Input("applicationId")]
+        [Obsolete(@"application_id is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? ApplicationId { get; set; }
 
         /// <summary>
         /// ARN of the Amazon SES configuration set that you want to apply to messages that you send through the channel.
         /// </summary>
         [Input("configurationSet")]
+        [Obsolete(@"configuration_set is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? ConfigurationSet { get; set; }
 
         /// <summary>
         /// Whether the channel is enabled or disabled. Defaults to `True`.
         /// </summary>
         [Input("enabled")]
+        [Obsolete(@"enabled is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
         /// Email address used to send emails from. You can use email only (`user@example.com`) or friendly address (`User &lt;user@example.com&gt;`). This field comply with [RFC 5322](https://www.ietf.org/rfc/rfc5322.txt).
         /// </summary>
         [Input("fromAddress")]
+        [Obsolete(@"from_address is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? FromAddress { get; set; }
 
         /// <summary>
         /// ARN of an identity verified with SES.
         /// </summary>
         [Input("identity")]
+        [Obsolete(@"identity is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? Identity { get; set; }
 
         /// <summary>
         /// (**Deprecated**) Messages per second that can be sent.
         /// </summary>
         [Input("messagesPerSecond")]
+        [Obsolete(@"messages_per_second is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<int>? MessagesPerSecond { get; set; }
 
         /// <summary>
         /// ARN of an IAM role for AWS End User Messaging to use to send email from your campaigns or journeys through Amazon SES.
         /// </summary>
         [Input("orchestrationSendingRoleArn")]
+        [Obsolete(@"orchestration_sending_role_arn is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? OrchestrationSendingRoleArn { get; set; }
 
         /// <summary>
@@ -318,6 +340,7 @@ namespace Pulumi.Aws.Pinpoint
         /// ARN of an IAM Role used to submit events to Mobile Analytics' event ingestion service.
         /// </summary>
         [Input("roleArn")]
+        [Obsolete(@"role_arn is deprecated. AWS End User Messaging email features are being discontinued on October 30, 2026. Migrate to Amazon SES.")]
         public Input<string>? RoleArn { get; set; }
 
         public EmailChannelState()

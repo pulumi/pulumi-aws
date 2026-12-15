@@ -77,8 +77,6 @@ export class TrustStoreAssociation extends pulumi.CustomResource {
 
     /**
      * ARN of the portal to associate with the trust store. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     declare public readonly portalArn: pulumi.Output<string>;
     /**
@@ -87,6 +85,8 @@ export class TrustStoreAssociation extends pulumi.CustomResource {
     declare public readonly region: pulumi.Output<string>;
     /**
      * ARN of the trust store to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     declare public readonly trustStoreArn: pulumi.Output<string>;
 
@@ -129,8 +129,6 @@ export class TrustStoreAssociation extends pulumi.CustomResource {
 export interface TrustStoreAssociationState {
     /**
      * ARN of the portal to associate with the trust store. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     portalArn?: pulumi.Input<string | undefined>;
     /**
@@ -139,6 +137,8 @@ export interface TrustStoreAssociationState {
     region?: pulumi.Input<string | undefined>;
     /**
      * ARN of the trust store to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     trustStoreArn?: pulumi.Input<string | undefined>;
 }
@@ -149,8 +149,6 @@ export interface TrustStoreAssociationState {
 export interface TrustStoreAssociationArgs {
     /**
      * ARN of the portal to associate with the trust store. Forces replacement if changed.
-     *
-     * The following arguments are optional:
      */
     portalArn: pulumi.Input<string>;
     /**
@@ -159,6 +157,8 @@ export interface TrustStoreAssociationArgs {
     region?: pulumi.Input<string | undefined>;
     /**
      * ARN of the trust store to associate with the portal. Forces replacement if changed.
+     *
+     * The following arguments are optional:
      */
     trustStoreArn: pulumi.Input<string>;
 }

@@ -18,6 +18,8 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
+ * ### Basic Usage
+ * 
  * The following example below creates an HSM module in CloudHSM cluster.
  * 
  * <pre>
@@ -53,6 +55,59 @@ import javax.annotation.Nullable;
  *             .clusterId(cluster.clusterId())
  *             .build());
  * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Cluster Certificate Signing Request
+ * 
+ * A cluster&#39;s certificate signing request (CSR) is only available after the first HSM is added to the cluster. This example creates a cluster and its first HSM, then reads the CSR with the `aws.cloudhsmv2.Cluster` data source. Sign the CSR and initialize the cluster outside of Terraform.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.cloudhsmv2.Cluster;
+ * import com.pulumi.aws.cloudhsmv2.ClusterArgs;
+ * import com.pulumi.aws.cloudhsmv2.Hsm;
+ * import com.pulumi.aws.cloudhsmv2.HsmArgs;
+ * import com.pulumi.aws.cloudhsmv2.Cloudhsmv2Functions;
+ * import com.pulumi.aws.cloudhsmv2.inputs.GetClusterArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleCluster = new Cluster("exampleCluster", ClusterArgs.builder()
+ *             .hsmType("hsm2m.medium")
+ *             .mode("FIPS")
+ *             .subnetIds(            
+ *                 example1.get("id"),
+ *                 example2.get("id"))
+ *             .build());
+ * 
+ *         var exampleHsm = new Hsm("exampleHsm", HsmArgs.builder()
+ *             .clusterId(exampleCluster.clusterId())
+ *             .subnetId(example1.get("id"))
+ *             .build());
+ * 
+ *         final var example = Cloudhsmv2Functions.getCluster(GetClusterArgs.builder()
+ *             .clusterId(exampleCluster.clusterId())
+ *             .build());
+ * 
+ *         ctx.export("clusterCsr", example.applyValue(_example -> _example.clusterCertificates().get(0).clusterCsr()));
  *     }
  * }
  * }

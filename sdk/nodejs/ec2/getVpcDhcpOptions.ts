@@ -84,9 +84,6 @@ export interface GetVpcDhcpOptionsResult {
      * ARN of the DHCP Options Set.
      */
     readonly arn: string;
-    /**
-     * EC2 DHCP Options ID
-     */
     readonly dhcpOptionsId: string;
     /**
      * Suffix domain name to used when resolving non Fully Qualified Domain NamesE.g., the `search` value in the `/etc/resolv.conf` file.

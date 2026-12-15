@@ -13,7 +13,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
     public sealed class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See Publish Metric Action below for details.
+        /// Configuration block describing the stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. You can pair this custom action with any of the standard stateless rule actions. See `PublishMetricAction` Block below for details.
         /// </summary>
         [Input("publishMetricAction", required: true)]
         public Input<Inputs.FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionGetArgs> PublishMetricAction { get; set; } = null!;

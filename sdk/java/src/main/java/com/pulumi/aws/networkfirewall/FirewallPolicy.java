@@ -381,56 +381,56 @@ public class FirewallPolicy extends com.pulumi.resources.CustomResource {
         return this.arn;
     }
     /**
-     * A friendly description of the firewall policy.
+     * Friendly description of the firewall policy.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return A friendly description of the firewall policy.
+     * @return Friendly description of the firewall policy.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     @Export(name="encryptionConfiguration", refs={FirewallPolicyEncryptionConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ FirewallPolicyEncryptionConfiguration> encryptionConfiguration;
 
     /**
-     * @return KMS encryption configuration settings. See Encryption Configuration below for details.
+     * @return KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      * 
      */
     public Output<Optional<FirewallPolicyEncryptionConfiguration>> encryptionConfiguration() {
         return Codegen.optional(this.encryptionConfiguration);
     }
     /**
-     * A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * 
      */
     @Export(name="firewallPolicy", refs={FirewallPolicyFirewallPolicy.class}, tree="[0]")
     private Output<FirewallPolicyFirewallPolicy> firewallPolicy;
 
     /**
-     * @return A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+     * @return Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
      * 
      */
     public Output<FirewallPolicyFirewallPolicy> firewallPolicy() {
         return this.firewallPolicy;
     }
     /**
-     * A friendly name of the firewall policy.
+     * Friendly name of the firewall policy.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return A friendly name of the firewall policy.
+     * @return Friendly name of the firewall policy.
      * 
      */
     public Output<String> name() {
@@ -465,28 +465,28 @@ public class FirewallPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
         return this.tagsAll;
     }
     /**
-     * A string token used when updating a firewall policy.
+     * String token used when updating a firewall policy.
      * 
      */
     @Export(name="updateToken", refs={String.class}, tree="[0]")
     private Output<String> updateToken;
 
     /**
-     * @return A string token used when updating a firewall policy.
+     * @return String token used when updating a firewall policy.
      * 
      */
     public Output<String> updateToken() {

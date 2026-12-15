@@ -31,8 +31,9 @@ type GetAttachmentsArgs struct {
 	// One or more configuration blocks containing name-values filters. Detailed below.
 	Filters []GetAttachmentsFilter `pulumi:"filters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region *string           `pulumi:"region"`
-	Tags   map[string]string `pulumi:"tags"`
+	Region *string `pulumi:"region"`
+	// Map of tags, each pair of which must exactly match a pair on the desired transit gateway attachments.
+	Tags map[string]string `pulumi:"tags"`
 }
 
 // A collection of values returned by getAttachments.
@@ -57,7 +58,8 @@ type GetAttachmentsOutputArgs struct {
 	Filters GetAttachmentsFilterArrayInput `pulumi:"filters"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	Tags   pulumi.StringMapInput `pulumi:"tags"`
+	// Map of tags, each pair of which must exactly match a pair on the desired transit gateway attachments.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
 func (GetAttachmentsOutputArgs) ElementType() reflect.Type {

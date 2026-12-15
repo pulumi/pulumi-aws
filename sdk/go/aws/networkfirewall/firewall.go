@@ -100,7 +100,113 @@ import (
 //
 // ### Transit Gateway Attached Firewall (Cross Account)
 //
-// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `networkfirewall.Firewall` and `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+// This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+//
+// > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2transitgateway"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/networkfirewall"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ram"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			firewallOwner, err := aws.GetCallerIdentity(ctx, &aws.GetCallerIdentityArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			available, err := aws.GetAvailabilityZones(ctx, &aws.GetAvailabilityZonesArgs{
+//				Filters: []aws.GetAvailabilityZonesFilter{
+//					{
+//						Name: "opt-in-status",
+//						Values: []string{
+//							"opt-in-not-required",
+//						},
+//					},
+//				},
+//				State: pulumi.StringRef("available"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: create and share the Transit Gateway.
+//			example, err := ec2transitgateway.NewTransitGateway(ctx, "example", nil)
+//			if err != nil {
+//				return err
+//			}
+//			exampleResourceShare, err := ram.NewResourceShare(ctx, "example", &ram.ResourceShareArgs{
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleResourceAssociation, err := ram.NewResourceAssociation(ctx, "example", &ram.ResourceAssociationArgs{
+//				ResourceArn:      example.Arn,
+//				ResourceShareArn: exampleResourceShare.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			examplePrincipalAssociation, err := ram.NewPrincipalAssociation(ctx, "example", &ram.PrincipalAssociationArgs{
+//				Principal:        pulumi.String(firewallOwner.AccountId),
+//				ResourceShareArn: exampleResourceShare.Arn,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+//			exampleFirewallPolicy, err := networkfirewall.NewFirewallPolicy(ctx, "example", &networkfirewall.FirewallPolicyArgs{
+//				FirewallPolicy: &networkfirewall.FirewallPolicyFirewallPolicyArgs{
+//					StatelessFragmentDefaultActions: pulumi.StringArray{
+//						pulumi.String("aws:drop"),
+//					},
+//					StatelessDefaultActions: pulumi.StringArray{
+//						pulumi.String("aws:pass"),
+//					},
+//				},
+//				Name: pulumi.String("example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleFirewall, err := networkfirewall.NewFirewall(ctx, "example", &networkfirewall.FirewallArgs{
+//				AvailabilityZoneMappings: networkfirewall.FirewallAvailabilityZoneMappingArray{
+//					&networkfirewall.FirewallAvailabilityZoneMappingArgs{
+//						AvailabilityZoneId: pulumi.String(available.ZoneIds[0]),
+//					},
+//				},
+//				Name:              pulumi.String("example"),
+//				FirewallPolicyArn: exampleFirewallPolicy.Arn,
+//				TransitGatewayId:  example.ID(),
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				examplePrincipalAssociation,
+//				exampleResourceAssociation,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: accept the attachment.
+//			_, err = networkfirewall.NewFirewallTransitGatewayAttachmentAccepter(ctx, "example", &networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs{
+//				TransitGatewayAttachmentId: exampleFirewall.FirewallStatuses.ApplyT(func(firewallStatuses []networkfirewall.FirewallFirewallStatus) (*string, error) {
+//					return firewallStatuses[0].TransitGatewayAttachmentSyncStates[0].AttachmentId, nil
+//				}).(pulumi.StringPtrOutput),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 //
 // ## Import
 //
@@ -114,41 +220,41 @@ type Firewall struct {
 
 	// ARN that identifies the firewall.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+	// Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
 	AvailabilityZoneChangeProtection pulumi.BoolPtrOutput `pulumi:"availabilityZoneChangeProtection"`
-	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
 	AvailabilityZoneMappings FirewallAvailabilityZoneMappingArrayOutput `pulumi:"availabilityZoneMappings"`
-	// A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
 	DeleteProtection pulumi.BoolPtrOutput `pulumi:"deleteProtection"`
-	// A friendly description of the firewall.
+	// Friendly description of the firewall.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Set of types for which to collect analysis metrics. See [Reporting on network traffic in Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/reporting.html) for details on how to use the data. Valid values: `TLS_SNI`, `HTTP_HOST`. Defaults to `[]`.
 	EnabledAnalysisTypes pulumi.StringArrayOutput `pulumi:"enabledAnalysisTypes"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration FirewallEncryptionConfigurationPtrOutput `pulumi:"encryptionConfiguration"`
 	// ARN of the VPC Firewall policy.
 	FirewallPolicyArn pulumi.StringOutput `pulumi:"firewallPolicyArn"`
-	// A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
 	FirewallPolicyChangeProtection pulumi.BoolPtrOutput `pulumi:"firewallPolicyChangeProtection"`
 	// Nested list of information about the current status of the firewall.
 	FirewallStatuses FirewallFirewallStatusArrayOutput `pulumi:"firewallStatuses"`
-	// A friendly name of the firewall.
+	// Friendly name of the firewall.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
 	SubnetChangeProtection pulumi.BoolPtrOutput `pulumi:"subnetChangeProtection"`
-	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
 	SubnetMappings FirewallSubnetMappingArrayOutput `pulumi:"subnetMappings"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 	// . Required when creating a transit gateway-attached firewall. The unique identifier of the transit gateway to attach to this firewall. You can provide either a transit gateway from your account or one that has been shared with you through AWS Resource Access Manager
 	TransitGatewayId pulumi.StringPtrOutput `pulumi:"transitGatewayId"`
-	// The AWS account ID that owns the transit gateway.
+	// AWS account ID that owns the transit gateway.
 	TransitGatewayOwnerAccountId pulumi.StringOutput `pulumi:"transitGatewayOwnerAccountId"`
-	// A string token used when updating a firewall.
+	// String token used when updating a firewall.
 	UpdateToken pulumi.StringOutput `pulumi:"updateToken"`
 	// Required when creating a VPC attached firewall. The unique identifier of the VPC where AWS Network Firewall should create the firewall.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
@@ -189,41 +295,41 @@ func GetFirewall(ctx *pulumi.Context,
 type firewallState struct {
 	// ARN that identifies the firewall.
 	Arn *string `pulumi:"arn"`
-	// A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+	// Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
 	AvailabilityZoneChangeProtection *bool `pulumi:"availabilityZoneChangeProtection"`
-	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
 	AvailabilityZoneMappings []FirewallAvailabilityZoneMapping `pulumi:"availabilityZoneMappings"`
-	// A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
-	// A friendly description of the firewall.
+	// Friendly description of the firewall.
 	Description *string `pulumi:"description"`
 	// Set of types for which to collect analysis metrics. See [Reporting on network traffic in Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/reporting.html) for details on how to use the data. Valid values: `TLS_SNI`, `HTTP_HOST`. Defaults to `[]`.
 	EnabledAnalysisTypes []string `pulumi:"enabledAnalysisTypes"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration *FirewallEncryptionConfiguration `pulumi:"encryptionConfiguration"`
 	// ARN of the VPC Firewall policy.
 	FirewallPolicyArn *string `pulumi:"firewallPolicyArn"`
-	// A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
 	FirewallPolicyChangeProtection *bool `pulumi:"firewallPolicyChangeProtection"`
 	// Nested list of information about the current status of the firewall.
 	FirewallStatuses []FirewallFirewallStatus `pulumi:"firewallStatuses"`
-	// A friendly name of the firewall.
+	// Friendly name of the firewall.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
 	SubnetChangeProtection *bool `pulumi:"subnetChangeProtection"`
-	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
 	SubnetMappings []FirewallSubnetMapping `pulumi:"subnetMappings"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 	// . Required when creating a transit gateway-attached firewall. The unique identifier of the transit gateway to attach to this firewall. You can provide either a transit gateway from your account or one that has been shared with you through AWS Resource Access Manager
 	TransitGatewayId *string `pulumi:"transitGatewayId"`
-	// The AWS account ID that owns the transit gateway.
+	// AWS account ID that owns the transit gateway.
 	TransitGatewayOwnerAccountId *string `pulumi:"transitGatewayOwnerAccountId"`
-	// A string token used when updating a firewall.
+	// String token used when updating a firewall.
 	UpdateToken *string `pulumi:"updateToken"`
 	// Required when creating a VPC attached firewall. The unique identifier of the VPC where AWS Network Firewall should create the firewall.
 	VpcId *string `pulumi:"vpcId"`
@@ -232,41 +338,41 @@ type firewallState struct {
 type FirewallState struct {
 	// ARN that identifies the firewall.
 	Arn pulumi.StringPtrInput
-	// A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+	// Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
 	AvailabilityZoneChangeProtection pulumi.BoolPtrInput
-	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
 	AvailabilityZoneMappings FirewallAvailabilityZoneMappingArrayInput
-	// A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
 	DeleteProtection pulumi.BoolPtrInput
-	// A friendly description of the firewall.
+	// Friendly description of the firewall.
 	Description pulumi.StringPtrInput
 	// Set of types for which to collect analysis metrics. See [Reporting on network traffic in Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/reporting.html) for details on how to use the data. Valid values: `TLS_SNI`, `HTTP_HOST`. Defaults to `[]`.
 	EnabledAnalysisTypes pulumi.StringArrayInput
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration FirewallEncryptionConfigurationPtrInput
 	// ARN of the VPC Firewall policy.
 	FirewallPolicyArn pulumi.StringPtrInput
-	// A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
 	FirewallPolicyChangeProtection pulumi.BoolPtrInput
 	// Nested list of information about the current status of the firewall.
 	FirewallStatuses FirewallFirewallStatusArrayInput
-	// A friendly name of the firewall.
+	// Friendly name of the firewall.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
 	SubnetChangeProtection pulumi.BoolPtrInput
-	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
 	SubnetMappings FirewallSubnetMappingArrayInput
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 	// . Required when creating a transit gateway-attached firewall. The unique identifier of the transit gateway to attach to this firewall. You can provide either a transit gateway from your account or one that has been shared with you through AWS Resource Access Manager
 	TransitGatewayId pulumi.StringPtrInput
-	// The AWS account ID that owns the transit gateway.
+	// AWS account ID that owns the transit gateway.
 	TransitGatewayOwnerAccountId pulumi.StringPtrInput
-	// A string token used when updating a firewall.
+	// String token used when updating a firewall.
 	UpdateToken pulumi.StringPtrInput
 	// Required when creating a VPC attached firewall. The unique identifier of the VPC where AWS Network Firewall should create the firewall.
 	VpcId pulumi.StringPtrInput
@@ -283,29 +389,29 @@ func FirewallExists(ctx *pulumi.Context,
 }
 
 type firewallArgs struct {
-	// A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+	// Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
 	AvailabilityZoneChangeProtection *bool `pulumi:"availabilityZoneChangeProtection"`
-	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
 	AvailabilityZoneMappings []FirewallAvailabilityZoneMapping `pulumi:"availabilityZoneMappings"`
-	// A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
-	// A friendly description of the firewall.
+	// Friendly description of the firewall.
 	Description *string `pulumi:"description"`
 	// Set of types for which to collect analysis metrics. See [Reporting on network traffic in Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/reporting.html) for details on how to use the data. Valid values: `TLS_SNI`, `HTTP_HOST`. Defaults to `[]`.
 	EnabledAnalysisTypes []string `pulumi:"enabledAnalysisTypes"`
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration *FirewallEncryptionConfiguration `pulumi:"encryptionConfiguration"`
 	// ARN of the VPC Firewall policy.
 	FirewallPolicyArn string `pulumi:"firewallPolicyArn"`
-	// A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
 	FirewallPolicyChangeProtection *bool `pulumi:"firewallPolicyChangeProtection"`
-	// A friendly name of the firewall.
+	// Friendly name of the firewall.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
 	SubnetChangeProtection *bool `pulumi:"subnetChangeProtection"`
-	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
 	SubnetMappings []FirewallSubnetMapping `pulumi:"subnetMappings"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
@@ -317,29 +423,29 @@ type firewallArgs struct {
 
 // The set of arguments for constructing a Firewall resource.
 type FirewallArgs struct {
-	// A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+	// Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
 	AvailabilityZoneChangeProtection pulumi.BoolPtrInput
-	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+	// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
 	AvailabilityZoneMappings FirewallAvailabilityZoneMappingArrayInput
-	// A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
 	DeleteProtection pulumi.BoolPtrInput
-	// A friendly description of the firewall.
+	// Friendly description of the firewall.
 	Description pulumi.StringPtrInput
 	// Set of types for which to collect analysis metrics. See [Reporting on network traffic in Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/reporting.html) for details on how to use the data. Valid values: `TLS_SNI`, `HTTP_HOST`. Defaults to `[]`.
 	EnabledAnalysisTypes pulumi.StringArrayInput
-	// KMS encryption configuration settings. See Encryption Configuration below for details.
+	// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 	EncryptionConfiguration FirewallEncryptionConfigurationPtrInput
 	// ARN of the VPC Firewall policy.
 	FirewallPolicyArn pulumi.StringInput
-	// A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
 	FirewallPolicyChangeProtection pulumi.BoolPtrInput
-	// A friendly name of the firewall.
+	// Friendly name of the firewall.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+	// Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
 	SubnetChangeProtection pulumi.BoolPtrInput
-	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+	// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
 	SubnetMappings FirewallSubnetMappingArrayInput
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
@@ -441,22 +547,22 @@ func (o FirewallOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+// Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
 func (o FirewallOutput) AvailabilityZoneChangeProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.AvailabilityZoneChangeProtection }).(pulumi.BoolPtrOutput)
 }
 
-// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
 func (o FirewallOutput) AvailabilityZoneMappings() FirewallAvailabilityZoneMappingArrayOutput {
 	return o.ApplyT(func(v *Firewall) FirewallAvailabilityZoneMappingArrayOutput { return v.AvailabilityZoneMappings }).(FirewallAvailabilityZoneMappingArrayOutput)
 }
 
-// A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+// Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
 func (o FirewallOutput) DeleteProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.DeleteProtection }).(pulumi.BoolPtrOutput)
 }
 
-// A friendly description of the firewall.
+// Friendly description of the firewall.
 func (o FirewallOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -466,7 +572,7 @@ func (o FirewallOutput) EnabledAnalysisTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringArrayOutput { return v.EnabledAnalysisTypes }).(pulumi.StringArrayOutput)
 }
 
-// KMS encryption configuration settings. See Encryption Configuration below for details.
+// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
 func (o FirewallOutput) EncryptionConfiguration() FirewallEncryptionConfigurationPtrOutput {
 	return o.ApplyT(func(v *Firewall) FirewallEncryptionConfigurationPtrOutput { return v.EncryptionConfiguration }).(FirewallEncryptionConfigurationPtrOutput)
 }
@@ -476,7 +582,7 @@ func (o FirewallOutput) FirewallPolicyArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.FirewallPolicyArn }).(pulumi.StringOutput)
 }
 
-// A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+// Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
 func (o FirewallOutput) FirewallPolicyChangeProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.FirewallPolicyChangeProtection }).(pulumi.BoolPtrOutput)
 }
@@ -486,7 +592,7 @@ func (o FirewallOutput) FirewallStatuses() FirewallFirewallStatusArrayOutput {
 	return o.ApplyT(func(v *Firewall) FirewallFirewallStatusArrayOutput { return v.FirewallStatuses }).(FirewallFirewallStatusArrayOutput)
 }
 
-// A friendly name of the firewall.
+// Friendly name of the firewall.
 func (o FirewallOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -496,12 +602,12 @@ func (o FirewallOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+// Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
 func (o FirewallOutput) SubnetChangeProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.SubnetChangeProtection }).(pulumi.BoolPtrOutput)
 }
 
-// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
 func (o FirewallOutput) SubnetMappings() FirewallSubnetMappingArrayOutput {
 	return o.ApplyT(func(v *Firewall) FirewallSubnetMappingArrayOutput { return v.SubnetMappings }).(FirewallSubnetMappingArrayOutput)
 }
@@ -511,7 +617,7 @@ func (o FirewallOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o FirewallOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
@@ -521,12 +627,12 @@ func (o FirewallOutput) TransitGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringPtrOutput { return v.TransitGatewayId }).(pulumi.StringPtrOutput)
 }
 
-// The AWS account ID that owns the transit gateway.
+// AWS account ID that owns the transit gateway.
 func (o FirewallOutput) TransitGatewayOwnerAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.TransitGatewayOwnerAccountId }).(pulumi.StringOutput)
 }
 
-// A string token used when updating a firewall.
+// String token used when updating a firewall.
 func (o FirewallOutput) UpdateToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringOutput { return v.UpdateToken }).(pulumi.StringOutput)
 }

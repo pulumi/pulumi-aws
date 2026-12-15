@@ -6,6 +6,7 @@ package com.pulumi.aws.networkfirewall.outputs;
 import com.pulumi.aws.networkfirewall.outputs.GetFirewallAvailabilityZoneMapping;
 import com.pulumi.aws.networkfirewall.outputs.GetFirewallEncryptionConfiguration;
 import com.pulumi.aws.networkfirewall.outputs.GetFirewallFirewallStatus;
+import com.pulumi.aws.networkfirewall.outputs.GetFirewallIgwFirewallConfiguration;
 import com.pulumi.aws.networkfirewall.outputs.GetFirewallSubnetMapping;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -17,13 +18,9 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallResult {
-    /**
-     * @return ARN of the firewall.
-     * 
-     */
     private String arn;
     /**
-     * @return Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+     * @return Whether the firewall is protected against changes to its Availability Zone configuration.
      * 
      */
     private Boolean availabilityZoneChangeProtection;
@@ -33,7 +30,7 @@ public final class GetFirewallResult {
      */
     private List<GetFirewallAvailabilityZoneMapping> availabilityZoneMappings;
     /**
-     * @return A flag indicating whether the firewall is protected against deletion.
+     * @return Whether the firewall is protected against deletion.
      * 
      */
     private Boolean deleteProtection;
@@ -58,7 +55,7 @@ public final class GetFirewallResult {
      */
     private String firewallPolicyArn;
     /**
-     * @return A flag indicating whether the firewall is protected against a change to the firewall policy association.
+     * @return Whether the firewall is protected against a change to the firewall policy association.
      * 
      */
     private Boolean firewallPolicyChangeProtection;
@@ -67,19 +64,21 @@ public final class GetFirewallResult {
      * 
      */
     private List<GetFirewallFirewallStatus> firewallStatuses;
+    private String firewallType;
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
     private String id;
     /**
-     * @return Descriptive name of the firewall.
+     * @return Internet gateway firewall settings. Only set for internet gateway firewalls.
      * 
      */
+    private List<GetFirewallIgwFirewallConfiguration> igwFirewallConfigurations;
     private String name;
     private String region;
     /**
-     * @return A flag indicating whether the firewall is protected against changes to the subnet associations.
+     * @return Whether the firewall is protected against changes to the subnet associations.
      * 
      */
     private Boolean subnetChangeProtection;
@@ -94,12 +93,12 @@ public final class GetFirewallResult {
      */
     private Map<String,String> tags;
     /**
-     * @return The unique identifier of the transit gateway associated with this firewall.
+     * @return Unique identifier of the transit gateway associated with this firewall.
      * 
      */
     private String transitGatewayId;
     /**
-     * @return The AWS account ID that owns the transit gateway.
+     * @return AWS account ID that owns the transit gateway.
      * 
      */
     private String transitGatewayOwnerAccountId;
@@ -115,15 +114,11 @@ public final class GetFirewallResult {
     private String vpcId;
 
     private GetFirewallResult() {}
-    /**
-     * @return ARN of the firewall.
-     * 
-     */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+     * @return Whether the firewall is protected against changes to its Availability Zone configuration.
      * 
      */
     public Boolean availabilityZoneChangeProtection() {
@@ -137,7 +132,7 @@ public final class GetFirewallResult {
         return this.availabilityZoneMappings;
     }
     /**
-     * @return A flag indicating whether the firewall is protected against deletion.
+     * @return Whether the firewall is protected against deletion.
      * 
      */
     public Boolean deleteProtection() {
@@ -172,7 +167,7 @@ public final class GetFirewallResult {
         return this.firewallPolicyArn;
     }
     /**
-     * @return A flag indicating whether the firewall is protected against a change to the firewall policy association.
+     * @return Whether the firewall is protected against a change to the firewall policy association.
      * 
      */
     public Boolean firewallPolicyChangeProtection() {
@@ -185,6 +180,9 @@ public final class GetFirewallResult {
     public List<GetFirewallFirewallStatus> firewallStatuses() {
         return this.firewallStatuses;
     }
+    public String firewallType() {
+        return this.firewallType;
+    }
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
@@ -193,9 +191,12 @@ public final class GetFirewallResult {
         return this.id;
     }
     /**
-     * @return Descriptive name of the firewall.
+     * @return Internet gateway firewall settings. Only set for internet gateway firewalls.
      * 
      */
+    public List<GetFirewallIgwFirewallConfiguration> igwFirewallConfigurations() {
+        return this.igwFirewallConfigurations;
+    }
     public String name() {
         return this.name;
     }
@@ -203,7 +204,7 @@ public final class GetFirewallResult {
         return this.region;
     }
     /**
-     * @return A flag indicating whether the firewall is protected against changes to the subnet associations.
+     * @return Whether the firewall is protected against changes to the subnet associations.
      * 
      */
     public Boolean subnetChangeProtection() {
@@ -224,14 +225,14 @@ public final class GetFirewallResult {
         return this.tags;
     }
     /**
-     * @return The unique identifier of the transit gateway associated with this firewall.
+     * @return Unique identifier of the transit gateway associated with this firewall.
      * 
      */
     public String transitGatewayId() {
         return this.transitGatewayId;
     }
     /**
-     * @return The AWS account ID that owns the transit gateway.
+     * @return AWS account ID that owns the transit gateway.
      * 
      */
     public String transitGatewayOwnerAccountId() {
@@ -271,7 +272,9 @@ public final class GetFirewallResult {
         private String firewallPolicyArn;
         private Boolean firewallPolicyChangeProtection;
         private List<GetFirewallFirewallStatus> firewallStatuses;
+        private String firewallType;
         private String id;
+        private List<GetFirewallIgwFirewallConfiguration> igwFirewallConfigurations;
         private String name;
         private String region;
         private Boolean subnetChangeProtection;
@@ -294,7 +297,9 @@ public final class GetFirewallResult {
     	      this.firewallPolicyArn = defaults.firewallPolicyArn;
     	      this.firewallPolicyChangeProtection = defaults.firewallPolicyChangeProtection;
     	      this.firewallStatuses = defaults.firewallStatuses;
+    	      this.firewallType = defaults.firewallType;
     	      this.id = defaults.id;
+    	      this.igwFirewallConfigurations = defaults.igwFirewallConfigurations;
     	      this.name = defaults.name;
     	      this.region = defaults.region;
     	      this.subnetChangeProtection = defaults.subnetChangeProtection;
@@ -399,12 +404,31 @@ public final class GetFirewallResult {
             return firewallStatuses(List.of(firewallStatuses));
         }
         @CustomType.Setter
+        public Builder firewallType(String firewallType) {
+            if (firewallType == null) {
+              throw new MissingRequiredPropertyException("GetFirewallResult", "firewallType");
+            }
+            this.firewallType = firewallType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetFirewallResult", "id");
             }
             this.id = id;
             return this;
+        }
+        @CustomType.Setter
+        public Builder igwFirewallConfigurations(List<GetFirewallIgwFirewallConfiguration> igwFirewallConfigurations) {
+            if (igwFirewallConfigurations == null) {
+              throw new MissingRequiredPropertyException("GetFirewallResult", "igwFirewallConfigurations");
+            }
+            this.igwFirewallConfigurations = igwFirewallConfigurations;
+            return this;
+        }
+        public Builder igwFirewallConfigurations(GetFirewallIgwFirewallConfiguration... igwFirewallConfigurations) {
+            return igwFirewallConfigurations(List.of(igwFirewallConfigurations));
         }
         @CustomType.Setter
         public Builder name(String name) {
@@ -493,7 +517,9 @@ public final class GetFirewallResult {
             _resultValue.firewallPolicyArn = firewallPolicyArn;
             _resultValue.firewallPolicyChangeProtection = firewallPolicyChangeProtection;
             _resultValue.firewallStatuses = firewallStatuses;
+            _resultValue.firewallType = firewallType;
             _resultValue.id = id;
+            _resultValue.igwFirewallConfigurations = igwFirewallConfigurations;
             _resultValue.name = name;
             _resultValue.region = region;
             _resultValue.subnetChangeProtection = subnetChangeProtection;

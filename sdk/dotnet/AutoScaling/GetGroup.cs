@@ -198,7 +198,7 @@ namespace Pulumi.Aws.AutoScaling
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGroupMixedInstancesPolicyResult> MixedInstancesPolicies;
         /// <summary>
-        /// Name of the Auto Scaling group.
+        /// Name of the launch template.
         /// </summary>
         public readonly string Name;
         /// <summary>

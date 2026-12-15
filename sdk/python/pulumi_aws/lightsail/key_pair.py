@@ -31,7 +31,7 @@ class KeyPairArgs:
         :param pulumi.Input[_builtins.str] name: Name of the Lightsail Key Pair. If omitted, the provider will assign a random, unique name. Conflicts with `name_prefix`.
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
         :param pulumi.Input[_builtins.str] pgp_key: PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
-        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail.
+        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
                
@@ -90,7 +90,7 @@ class KeyPairArgs:
     @pulumi.getter(name="publicKey")
     def public_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Public key material. This public key will be imported into Lightsail.
+        Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         """
         return pulumi.get(self, "public_key")
 
@@ -151,7 +151,7 @@ class _KeyPairState:
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
         :param pulumi.Input[_builtins.str] pgp_key: PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
         :param pulumi.Input[_builtins.str] private_key: Private key, base64 encoded. This is only populated when creating a new key, and when no `pgp_key` is provided.
-        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail.
+        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
                
@@ -283,7 +283,7 @@ class _KeyPairState:
     @pulumi.getter(name="publicKey")
     def public_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Public key material. This public key will be imported into Lightsail.
+        Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         """
         return pulumi.get(self, "public_key")
 
@@ -392,7 +392,7 @@ class KeyPair(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Name of the Lightsail Key Pair. If omitted, the provider will assign a random, unique name. Conflicts with `name_prefix`.
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
         :param pulumi.Input[_builtins.str] pgp_key: PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
-        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail.
+        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
                
@@ -529,7 +529,7 @@ class KeyPair(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
         :param pulumi.Input[_builtins.str] pgp_key: PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
         :param pulumi.Input[_builtins.str] private_key: Private key, base64 encoded. This is only populated when creating a new key, and when no `pgp_key` is provided.
-        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail.
+        :param pulumi.Input[_builtins.str] public_key: Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
                
@@ -652,7 +652,7 @@ class KeyPair(pulumi.CustomResource):
     @pulumi.getter(name="publicKey")
     def public_key(self) -> pulumi.Output[_builtins.str]:
         """
-        Public key material. This public key will be imported into Lightsail.
+        Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
         """
         return pulumi.get(self, "public_key")
 

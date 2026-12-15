@@ -89,10 +89,8 @@ type LookupProfilesProfileArgs struct {
 // A collection of values returned by getProfilesProfile.
 type LookupProfilesProfileResult struct {
 	// ARN of the Profile.
-	Arn string `pulumi:"arn"`
-	// ID of the Profile.
-	Id string `pulumi:"id"`
-	// Name of the Profile.
+	Arn  string `pulumi:"arn"`
+	Id   string `pulumi:"id"`
 	Name string `pulumi:"name"`
 	// ID of the AWS account that owns the Profile.
 	OwnerId string `pulumi:"ownerId"`
@@ -146,12 +144,10 @@ func (o LookupProfilesProfileResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProfilesProfileResult) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// ID of the Profile.
 func (o LookupProfilesProfileResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProfilesProfileResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the Profile.
 func (o LookupProfilesProfileResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProfilesProfileResult) string { return v.Name }).(pulumi.StringOutput)
 }

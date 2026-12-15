@@ -13,13 +13,13 @@ namespace Pulumi.Aws.OpenSearch.Inputs
     public sealed class ApplicationAppConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
+        /// Configuration item to set. Valid values are `opensearchDashboards.dashboardAdmin.users` and `opensearchDashboards.dashboardAdmin.groups`.
         /// </summary>
         [Input("key")]
         public Input<string>? Key { get; set; }
 
         /// <summary>
-        /// The value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
+        /// Value assigned to the configuration key, such as an IAM user ARN or group name. Must be between 1 and 4096 characters.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }

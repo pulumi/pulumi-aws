@@ -15,14 +15,14 @@ public final class GetOrganizationalUnitDescendantAccountsArgs extends com.pulum
     public static final GetOrganizationalUnitDescendantAccountsArgs Empty = new GetOrganizationalUnitDescendantAccountsArgs();
 
     /**
-     * The parent ID of the accounts.
+     * Parent ID of the accounts.
      * 
      */
     @Import(name="parentId", required=true)
     private Output<String> parentId;
 
     /**
-     * @return The parent ID of the accounts.
+     * @return Parent ID of the accounts.
      * 
      */
     public Output<String> parentId() {
@@ -54,7 +54,7 @@ public final class GetOrganizationalUnitDescendantAccountsArgs extends com.pulum
         }
 
         /**
-         * @param parentId The parent ID of the accounts.
+         * @param parentId Parent ID of the accounts.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class GetOrganizationalUnitDescendantAccountsArgs extends com.pulum
         }
 
         /**
-         * @param parentId The parent ID of the accounts.
+         * @param parentId Parent ID of the accounts.
          * 
          * @return builder
          * 

@@ -120,11 +120,11 @@ import (
 type PolicyAttachment struct {
 	pulumi.CustomResourceState
 
-	// The unique identifier (ID) of the policy that you want to attach to the target.
+	// Unique identifier (ID) of the policy that you want to attach to the target.
 	PolicyId pulumi.StringOutput `pulumi:"policyId"`
 	// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
 	SkipDestroy pulumi.BoolPtrOutput `pulumi:"skipDestroy"`
-	// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+	// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
 	TargetId pulumi.StringOutput `pulumi:"targetId"`
 }
 
@@ -164,20 +164,20 @@ func GetPolicyAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PolicyAttachment resources.
 type policyAttachmentState struct {
-	// The unique identifier (ID) of the policy that you want to attach to the target.
+	// Unique identifier (ID) of the policy that you want to attach to the target.
 	PolicyId *string `pulumi:"policyId"`
 	// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
 	SkipDestroy *bool `pulumi:"skipDestroy"`
-	// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+	// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
 	TargetId *string `pulumi:"targetId"`
 }
 
 type PolicyAttachmentState struct {
-	// The unique identifier (ID) of the policy that you want to attach to the target.
+	// Unique identifier (ID) of the policy that you want to attach to the target.
 	PolicyId pulumi.StringPtrInput
 	// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
 	SkipDestroy pulumi.BoolPtrInput
-	// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+	// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
 	TargetId pulumi.StringPtrInput
 }
 
@@ -192,21 +192,21 @@ func PolicyAttachmentExists(ctx *pulumi.Context,
 }
 
 type policyAttachmentArgs struct {
-	// The unique identifier (ID) of the policy that you want to attach to the target.
+	// Unique identifier (ID) of the policy that you want to attach to the target.
 	PolicyId string `pulumi:"policyId"`
 	// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
 	SkipDestroy *bool `pulumi:"skipDestroy"`
-	// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+	// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
 	TargetId string `pulumi:"targetId"`
 }
 
 // The set of arguments for constructing a PolicyAttachment resource.
 type PolicyAttachmentArgs struct {
-	// The unique identifier (ID) of the policy that you want to attach to the target.
+	// Unique identifier (ID) of the policy that you want to attach to the target.
 	PolicyId pulumi.StringInput
 	// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
 	SkipDestroy pulumi.BoolPtrInput
-	// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+	// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
 	TargetId pulumi.StringInput
 }
 
@@ -297,7 +297,7 @@ func (o PolicyAttachmentOutput) ToPolicyAttachmentOutputWithContext(ctx context.
 	return o
 }
 
-// The unique identifier (ID) of the policy that you want to attach to the target.
+// Unique identifier (ID) of the policy that you want to attach to the target.
 func (o PolicyAttachmentOutput) PolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyAttachment) pulumi.StringOutput { return v.PolicyId }).(pulumi.StringOutput)
 }
@@ -307,7 +307,7 @@ func (o PolicyAttachmentOutput) SkipDestroy() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PolicyAttachment) pulumi.BoolPtrOutput { return v.SkipDestroy }).(pulumi.BoolPtrOutput)
 }
 
-// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
 func (o PolicyAttachmentOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyAttachment) pulumi.StringOutput { return v.TargetId }).(pulumi.StringOutput)
 }

@@ -27,7 +27,7 @@ class FirewallTransitGatewayAttachmentAccepterArgs:
         """
         The set of arguments for constructing a FirewallTransitGatewayAttachmentAccepter resource.
 
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "transit_gateway_attachment_id", transit_gateway_attachment_id)
@@ -40,7 +40,7 @@ class FirewallTransitGatewayAttachmentAccepterArgs:
     @pulumi.getter(name="transitGatewayAttachmentId")
     def transit_gateway_attachment_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         return pulumi.get(self, "transit_gateway_attachment_id")
 
@@ -80,7 +80,7 @@ class _FirewallTransitGatewayAttachmentAccepterState:
         Input properties used for looking up and filtering FirewallTransitGatewayAttachmentAccepter resources.
 
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         if region is not None:
             pulumi.set(__self__, "region", region)
@@ -114,7 +114,7 @@ class _FirewallTransitGatewayAttachmentAccepterState:
     @pulumi.getter(name="transitGatewayAttachmentId")
     def transit_gateway_attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         return pulumi.get(self, "transit_gateway_attachment_id")
 
@@ -149,10 +149,10 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
         import pulumi
         import pulumi_aws as aws
 
-        example = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_aws_networkfirewall_firewall["firewallStatus"][0]["transitGatewayAttachmentSyncState"][0]["attachmentId"])
+        example = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_aws_networkfirewall_firewall["firewallStatus"][0]["transitGatewayAttachmentSyncStates"][0]["attachmentId"])
         ```
 
-        A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `networkfirewall.Firewall` and `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+        For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `networkfirewall.Firewall` resource.
 
         ## Import
 
@@ -166,7 +166,7 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         ...
     @overload
@@ -190,10 +190,10 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
         import pulumi
         import pulumi_aws as aws
 
-        example = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_aws_networkfirewall_firewall["firewallStatus"][0]["transitGatewayAttachmentSyncState"][0]["attachmentId"])
+        example = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_aws_networkfirewall_firewall["firewallStatus"][0]["transitGatewayAttachmentSyncStates"][0]["attachmentId"])
         ```
 
-        A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `networkfirewall.Firewall` and `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+        For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `networkfirewall.Firewall` resource.
 
         ## Import
 
@@ -257,7 +257,7 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        :param pulumi.Input[_builtins.str] transit_gateway_attachment_id: Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -297,7 +297,7 @@ class FirewallTransitGatewayAttachmentAccepter(pulumi.CustomResource):
     @pulumi.getter(name="transitGatewayAttachmentId")
     def transit_gateway_attachment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         """
         return pulumi.get(self, "transit_gateway_attachment_id")
 

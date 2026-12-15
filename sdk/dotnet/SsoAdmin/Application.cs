@@ -102,6 +102,7 @@ namespace Pulumi.Aws.SsoAdmin
         /// (**Deprecated** Reference `Arn` instead) ARN of the application.
         /// </summary>
         [Output("applicationArn")]
+        [Obsolete(@"Use 'arn' instead. This attribute will be removed in a future version of the provider.")]
         public Output<string> ApplicationArn { get; private set; } = null!;
 
         /// <summary>
@@ -298,6 +299,7 @@ namespace Pulumi.Aws.SsoAdmin
         /// (**Deprecated** Reference `Arn` instead) ARN of the application.
         /// </summary>
         [Input("applicationArn")]
+        [Obsolete(@"Use 'arn' instead. This attribute will be removed in a future version of the provider.")]
         public Input<string>? ApplicationArn { get; set; }
 
         /// <summary>

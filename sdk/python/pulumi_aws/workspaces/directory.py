@@ -42,22 +42,22 @@ class DirectoryArgs:
 
         :param pulumi.Input['DirectoryActiveDirectoryConfigArgs'] active_directory_config: Configuration for Active Directory integration when `workspace_type` is set to `POOLS`. Defined below.
         :param pulumi.Input['DirectoryCertificateBasedAuthPropertiesArgs'] certificate_based_auth_properties: Configuration of certificate-based authentication (CBA) integration. Requires SAML authentication to be enabled. Defined below.
-        :param pulumi.Input[_builtins.str] directory_id: The directory identifier for registration in WorkSpaces service.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: The identifiers of the IP access control groups associated with the directory.
+        :param pulumi.Input[_builtins.str] directory_id: Directory identifier for registration in WorkSpaces service.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: Identifiers of the IP access control groups associated with the directory.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input['DirectorySamlPropertiesArgs'] saml_properties: Configuration of SAML authentication integration. Defined below.
-        :param pulumi.Input['DirectorySelfServicePermissionsArgs'] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`.. Defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The identifiers of the subnets where the directory resides.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input['DirectorySelfServicePermissionsArgs'] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`. Defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Identifiers of the subnets where the directory resides.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] tenancy: Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
-        :param pulumi.Input[_builtins.str] user_identity_type: Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input[_builtins.str] user_identity_type: User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input['DirectoryWorkspaceAccessPropertiesArgs'] workspace_access_properties: Devices and operating systems that users can use to access their WorkSpaces. Defined below.
+        :param pulumi.Input['DirectoryWorkspaceCreationPropertiesArgs'] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
+        :param pulumi.Input[_builtins.str] workspace_directory_description: Description of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_directory_name: Name of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_type: Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
                
                > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
-        :param pulumi.Input['DirectoryWorkspaceAccessPropertiesArgs'] workspace_access_properties: Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
-        :param pulumi.Input['DirectoryWorkspaceCreationPropertiesArgs'] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
-        :param pulumi.Input[_builtins.str] workspace_directory_description: The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_directory_name: The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_type: Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
         """
         if active_directory_config is not None:
             pulumi.set(__self__, "active_directory_config", active_directory_config)
@@ -120,7 +120,7 @@ class DirectoryArgs:
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The directory identifier for registration in WorkSpaces service.
+        Directory identifier for registration in WorkSpaces service.
         """
         return pulumi.get(self, "directory_id")
 
@@ -132,7 +132,7 @@ class DirectoryArgs:
     @pulumi.getter(name="ipGroupIds")
     def ip_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The identifiers of the IP access control groups associated with the directory.
+        Identifiers of the IP access control groups associated with the directory.
         """
         return pulumi.get(self, "ip_group_ids")
 
@@ -168,7 +168,7 @@ class DirectoryArgs:
     @pulumi.getter(name="selfServicePermissions")
     def self_service_permissions(self) -> pulumi.Input[Optional['DirectorySelfServicePermissionsArgs']]:
         """
-        Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`.. Defined below.
+        Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`. Defined below.
         """
         return pulumi.get(self, "self_service_permissions")
 
@@ -180,7 +180,7 @@ class DirectoryArgs:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The identifiers of the subnets where the directory resides.
+        Identifiers of the subnets where the directory resides.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -192,7 +192,7 @@ class DirectoryArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -216,9 +216,7 @@ class DirectoryArgs:
     @pulumi.getter(name="userIdentityType")
     def user_identity_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-
-        > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
+        User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
         """
         return pulumi.get(self, "user_identity_type")
 
@@ -230,7 +228,7 @@ class DirectoryArgs:
     @pulumi.getter(name="workspaceAccessProperties")
     def workspace_access_properties(self) -> pulumi.Input[Optional['DirectoryWorkspaceAccessPropertiesArgs']]:
         """
-        Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+        Devices and operating systems that users can use to access their WorkSpaces. Defined below.
         """
         return pulumi.get(self, "workspace_access_properties")
 
@@ -254,7 +252,7 @@ class DirectoryArgs:
     @pulumi.getter(name="workspaceDirectoryDescription")
     def workspace_directory_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Description of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_description")
 
@@ -266,7 +264,7 @@ class DirectoryArgs:
     @pulumi.getter(name="workspaceDirectoryName")
     def workspace_directory_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Name of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_name")
 
@@ -278,7 +276,9 @@ class DirectoryArgs:
     @pulumi.getter(name="workspaceType")
     def workspace_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+
+        > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
         """
         return pulumi.get(self, "workspace_type")
 
@@ -319,32 +319,32 @@ class _DirectoryState:
         Input properties used for looking up and filtering Directory resources.
 
         :param pulumi.Input['DirectoryActiveDirectoryConfigArgs'] active_directory_config: Configuration for Active Directory integration when `workspace_type` is set to `POOLS`. Defined below.
-        :param pulumi.Input[_builtins.str] alias: The directory alias.
+        :param pulumi.Input[_builtins.str] alias: Directory alias.
         :param pulumi.Input['DirectoryCertificateBasedAuthPropertiesArgs'] certificate_based_auth_properties: Configuration of certificate-based authentication (CBA) integration. Requires SAML authentication to be enabled. Defined below.
-        :param pulumi.Input[_builtins.str] customer_user_name: The user name for the service account.
-        :param pulumi.Input[_builtins.str] directory_id: The directory identifier for registration in WorkSpaces service.
-        :param pulumi.Input[_builtins.str] directory_name: The name of the directory.
-        :param pulumi.Input[_builtins.str] directory_type: The directory type.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_ip_addresses: The IP addresses of the DNS servers for the directory.
-        :param pulumi.Input[_builtins.str] iam_role_id: The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: The identifiers of the IP access control groups associated with the directory.
+        :param pulumi.Input[_builtins.str] customer_user_name: User name for the service account.
+        :param pulumi.Input[_builtins.str] directory_id: Directory identifier for registration in WorkSpaces service.
+        :param pulumi.Input[_builtins.str] directory_name: Name of the directory.
+        :param pulumi.Input[_builtins.str] directory_type: Directory type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_ip_addresses: IP addresses of the DNS servers for the directory.
+        :param pulumi.Input[_builtins.str] iam_role_id: Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: Identifiers of the IP access control groups associated with the directory.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] registration_code: The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+        :param pulumi.Input[_builtins.str] registration_code: Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
         :param pulumi.Input['DirectorySamlPropertiesArgs'] saml_properties: Configuration of SAML authentication integration. Defined below.
-        :param pulumi.Input['DirectorySelfServicePermissionsArgs'] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`.. Defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The identifiers of the subnets where the directory resides.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input['DirectorySelfServicePermissionsArgs'] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`. Defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Identifiers of the subnets where the directory resides.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] tenancy: Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
-        :param pulumi.Input[_builtins.str] user_identity_type: Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input[_builtins.str] user_identity_type: User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input['DirectoryWorkspaceAccessPropertiesArgs'] workspace_access_properties: Devices and operating systems that users can use to access their WorkSpaces. Defined below.
+        :param pulumi.Input['DirectoryWorkspaceCreationPropertiesArgs'] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
+        :param pulumi.Input[_builtins.str] workspace_directory_description: Description of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_directory_name: Name of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_security_group_id: Identifier of the security group that is assigned to new WorkSpaces.
+        :param pulumi.Input[_builtins.str] workspace_type: Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
                
                > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
-        :param pulumi.Input['DirectoryWorkspaceAccessPropertiesArgs'] workspace_access_properties: Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
-        :param pulumi.Input['DirectoryWorkspaceCreationPropertiesArgs'] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
-        :param pulumi.Input[_builtins.str] workspace_directory_description: The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_directory_name: The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_security_group_id: The identifier of the security group that is assigned to new WorkSpaces.
-        :param pulumi.Input[_builtins.str] workspace_type: Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
         """
         if active_directory_config is not None:
             pulumi.set(__self__, "active_directory_config", active_directory_config)
@@ -413,7 +413,7 @@ class _DirectoryState:
     @pulumi.getter
     def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The directory alias.
+        Directory alias.
         """
         return pulumi.get(self, "alias")
 
@@ -437,7 +437,7 @@ class _DirectoryState:
     @pulumi.getter(name="customerUserName")
     def customer_user_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The user name for the service account.
+        User name for the service account.
         """
         return pulumi.get(self, "customer_user_name")
 
@@ -449,7 +449,7 @@ class _DirectoryState:
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The directory identifier for registration in WorkSpaces service.
+        Directory identifier for registration in WorkSpaces service.
         """
         return pulumi.get(self, "directory_id")
 
@@ -461,7 +461,7 @@ class _DirectoryState:
     @pulumi.getter(name="directoryName")
     def directory_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the directory.
+        Name of the directory.
         """
         return pulumi.get(self, "directory_name")
 
@@ -473,7 +473,7 @@ class _DirectoryState:
     @pulumi.getter(name="directoryType")
     def directory_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The directory type.
+        Directory type.
         """
         return pulumi.get(self, "directory_type")
 
@@ -485,7 +485,7 @@ class _DirectoryState:
     @pulumi.getter(name="dnsIpAddresses")
     def dns_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IP addresses of the DNS servers for the directory.
+        IP addresses of the DNS servers for the directory.
         """
         return pulumi.get(self, "dns_ip_addresses")
 
@@ -497,7 +497,7 @@ class _DirectoryState:
     @pulumi.getter(name="iamRoleId")
     def iam_role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+        Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
         """
         return pulumi.get(self, "iam_role_id")
 
@@ -509,7 +509,7 @@ class _DirectoryState:
     @pulumi.getter(name="ipGroupIds")
     def ip_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The identifiers of the IP access control groups associated with the directory.
+        Identifiers of the IP access control groups associated with the directory.
         """
         return pulumi.get(self, "ip_group_ids")
 
@@ -533,7 +533,7 @@ class _DirectoryState:
     @pulumi.getter(name="registrationCode")
     def registration_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+        Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
         """
         return pulumi.get(self, "registration_code")
 
@@ -557,7 +557,7 @@ class _DirectoryState:
     @pulumi.getter(name="selfServicePermissions")
     def self_service_permissions(self) -> pulumi.Input[Optional['DirectorySelfServicePermissionsArgs']]:
         """
-        Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`.. Defined below.
+        Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`. Defined below.
         """
         return pulumi.get(self, "self_service_permissions")
 
@@ -569,7 +569,7 @@ class _DirectoryState:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The identifiers of the subnets where the directory resides.
+        Identifiers of the subnets where the directory resides.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -581,7 +581,7 @@ class _DirectoryState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -593,7 +593,7 @@ class _DirectoryState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -617,9 +617,7 @@ class _DirectoryState:
     @pulumi.getter(name="userIdentityType")
     def user_identity_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-
-        > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
+        User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
         """
         return pulumi.get(self, "user_identity_type")
 
@@ -631,7 +629,7 @@ class _DirectoryState:
     @pulumi.getter(name="workspaceAccessProperties")
     def workspace_access_properties(self) -> pulumi.Input[Optional['DirectoryWorkspaceAccessPropertiesArgs']]:
         """
-        Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+        Devices and operating systems that users can use to access their WorkSpaces. Defined below.
         """
         return pulumi.get(self, "workspace_access_properties")
 
@@ -655,7 +653,7 @@ class _DirectoryState:
     @pulumi.getter(name="workspaceDirectoryDescription")
     def workspace_directory_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Description of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_description")
 
@@ -667,7 +665,7 @@ class _DirectoryState:
     @pulumi.getter(name="workspaceDirectoryName")
     def workspace_directory_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Name of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_name")
 
@@ -679,7 +677,7 @@ class _DirectoryState:
     @pulumi.getter(name="workspaceSecurityGroupId")
     def workspace_security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier of the security group that is assigned to new WorkSpaces.
+        Identifier of the security group that is assigned to new WorkSpaces.
         """
         return pulumi.get(self, "workspace_security_group_id")
 
@@ -691,7 +689,9 @@ class _DirectoryState:
     @pulumi.getter(name="workspaceType")
     def workspace_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+
+        > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
         """
         return pulumi.get(self, "workspace_type")
 
@@ -728,6 +728,8 @@ class Directory(pulumi.CustomResource):
 
         > **NOTE:** AWS WorkSpaces service requires [`workspaces_DefaultRole`](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role) IAM role to operate normally.
 
+        > **NOTE:** WorkSpaces is available only in [certain Availability Zones](https://docs.aws.amazon.com/workspaces/latest/adminguide/azs-workspaces.html) in each Region, identified by Availability Zone ID. Because Availability Zone names map to different Availability Zone IDs in each AWS account, use the `availability_zone_id` argument of the `ec2.Subnet` resource to place subnets in supported Availability Zones. The example below uses Availability Zone IDs supported in the `us-east-1` Region.
+
         ## Example Usage
 
         ```python
@@ -737,11 +739,11 @@ class Directory(pulumi.CustomResource):
         example_vpc = aws.ec2.Vpc("example", cidr_block="10.0.0.0/16")
         example_a = aws.ec2.Subnet("example_a",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1a",
+            availability_zone_id="use1-az2",
             cidr_block="10.0.0.0/24")
         example_b = aws.ec2.Subnet("example_b",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1b",
+            availability_zone_id="use1-az4",
             cidr_block="10.0.1.0/24")
         example_directory = aws.directoryservice.Directory("example",
             vpc_settings={
@@ -772,11 +774,11 @@ class Directory(pulumi.CustomResource):
             policy_arn="arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess")
         example_c = aws.ec2.Subnet("example_c",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1c",
+            availability_zone_id="use1-az4",
             cidr_block="10.0.2.0/24")
         example_d = aws.ec2.Subnet("example_d",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1d",
+            availability_zone_id="use1-az6",
             cidr_block="10.0.3.0/24")
         example = aws.workspaces.Directory("example",
             certificate_based_auth_properties={
@@ -949,22 +951,22 @@ class Directory(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['DirectoryActiveDirectoryConfigArgs', 'DirectoryActiveDirectoryConfigArgsDict', 'outputs.DirectoryActiveDirectoryConfig']] active_directory_config: Configuration for Active Directory integration when `workspace_type` is set to `POOLS`. Defined below.
         :param pulumi.Input[Union['DirectoryCertificateBasedAuthPropertiesArgs', 'DirectoryCertificateBasedAuthPropertiesArgsDict', 'outputs.DirectoryCertificateBasedAuthProperties']] certificate_based_auth_properties: Configuration of certificate-based authentication (CBA) integration. Requires SAML authentication to be enabled. Defined below.
-        :param pulumi.Input[_builtins.str] directory_id: The directory identifier for registration in WorkSpaces service.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: The identifiers of the IP access control groups associated with the directory.
+        :param pulumi.Input[_builtins.str] directory_id: Directory identifier for registration in WorkSpaces service.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: Identifiers of the IP access control groups associated with the directory.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Union['DirectorySamlPropertiesArgs', 'DirectorySamlPropertiesArgsDict', 'outputs.DirectorySamlProperties']] saml_properties: Configuration of SAML authentication integration. Defined below.
-        :param pulumi.Input[Union['DirectorySelfServicePermissionsArgs', 'DirectorySelfServicePermissionsArgsDict', 'outputs.DirectorySelfServicePermissions']] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`.. Defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The identifiers of the subnets where the directory resides.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Union['DirectorySelfServicePermissionsArgs', 'DirectorySelfServicePermissionsArgsDict', 'outputs.DirectorySelfServicePermissions']] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`. Defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Identifiers of the subnets where the directory resides.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] tenancy: Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
-        :param pulumi.Input[_builtins.str] user_identity_type: Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input[_builtins.str] user_identity_type: User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input[Union['DirectoryWorkspaceAccessPropertiesArgs', 'DirectoryWorkspaceAccessPropertiesArgsDict', 'outputs.DirectoryWorkspaceAccessProperties']] workspace_access_properties: Devices and operating systems that users can use to access their WorkSpaces. Defined below.
+        :param pulumi.Input[Union['DirectoryWorkspaceCreationPropertiesArgs', 'DirectoryWorkspaceCreationPropertiesArgsDict', 'outputs.DirectoryWorkspaceCreationProperties']] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
+        :param pulumi.Input[_builtins.str] workspace_directory_description: Description of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_directory_name: Name of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_type: Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
                
                > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
-        :param pulumi.Input[Union['DirectoryWorkspaceAccessPropertiesArgs', 'DirectoryWorkspaceAccessPropertiesArgsDict', 'outputs.DirectoryWorkspaceAccessProperties']] workspace_access_properties: Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
-        :param pulumi.Input[Union['DirectoryWorkspaceCreationPropertiesArgs', 'DirectoryWorkspaceCreationPropertiesArgsDict', 'outputs.DirectoryWorkspaceCreationProperties']] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
-        :param pulumi.Input[_builtins.str] workspace_directory_description: The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_directory_name: The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_type: Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
         """
         ...
     @overload
@@ -977,6 +979,8 @@ class Directory(pulumi.CustomResource):
 
         > **NOTE:** AWS WorkSpaces service requires [`workspaces_DefaultRole`](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role) IAM role to operate normally.
 
+        > **NOTE:** WorkSpaces is available only in [certain Availability Zones](https://docs.aws.amazon.com/workspaces/latest/adminguide/azs-workspaces.html) in each Region, identified by Availability Zone ID. Because Availability Zone names map to different Availability Zone IDs in each AWS account, use the `availability_zone_id` argument of the `ec2.Subnet` resource to place subnets in supported Availability Zones. The example below uses Availability Zone IDs supported in the `us-east-1` Region.
+
         ## Example Usage
 
         ```python
@@ -986,11 +990,11 @@ class Directory(pulumi.CustomResource):
         example_vpc = aws.ec2.Vpc("example", cidr_block="10.0.0.0/16")
         example_a = aws.ec2.Subnet("example_a",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1a",
+            availability_zone_id="use1-az2",
             cidr_block="10.0.0.0/24")
         example_b = aws.ec2.Subnet("example_b",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1b",
+            availability_zone_id="use1-az4",
             cidr_block="10.0.1.0/24")
         example_directory = aws.directoryservice.Directory("example",
             vpc_settings={
@@ -1021,11 +1025,11 @@ class Directory(pulumi.CustomResource):
             policy_arn="arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess")
         example_c = aws.ec2.Subnet("example_c",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1c",
+            availability_zone_id="use1-az4",
             cidr_block="10.0.2.0/24")
         example_d = aws.ec2.Subnet("example_d",
             vpc_id=example_vpc.id,
-            availability_zone="us-east-1d",
+            availability_zone_id="use1-az6",
             cidr_block="10.0.3.0/24")
         example = aws.workspaces.Directory("example",
             certificate_based_auth_properties={
@@ -1302,32 +1306,32 @@ class Directory(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['DirectoryActiveDirectoryConfigArgs', 'DirectoryActiveDirectoryConfigArgsDict', 'outputs.DirectoryActiveDirectoryConfig']] active_directory_config: Configuration for Active Directory integration when `workspace_type` is set to `POOLS`. Defined below.
-        :param pulumi.Input[_builtins.str] alias: The directory alias.
+        :param pulumi.Input[_builtins.str] alias: Directory alias.
         :param pulumi.Input[Union['DirectoryCertificateBasedAuthPropertiesArgs', 'DirectoryCertificateBasedAuthPropertiesArgsDict', 'outputs.DirectoryCertificateBasedAuthProperties']] certificate_based_auth_properties: Configuration of certificate-based authentication (CBA) integration. Requires SAML authentication to be enabled. Defined below.
-        :param pulumi.Input[_builtins.str] customer_user_name: The user name for the service account.
-        :param pulumi.Input[_builtins.str] directory_id: The directory identifier for registration in WorkSpaces service.
-        :param pulumi.Input[_builtins.str] directory_name: The name of the directory.
-        :param pulumi.Input[_builtins.str] directory_type: The directory type.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_ip_addresses: The IP addresses of the DNS servers for the directory.
-        :param pulumi.Input[_builtins.str] iam_role_id: The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: The identifiers of the IP access control groups associated with the directory.
+        :param pulumi.Input[_builtins.str] customer_user_name: User name for the service account.
+        :param pulumi.Input[_builtins.str] directory_id: Directory identifier for registration in WorkSpaces service.
+        :param pulumi.Input[_builtins.str] directory_name: Name of the directory.
+        :param pulumi.Input[_builtins.str] directory_type: Directory type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_ip_addresses: IP addresses of the DNS servers for the directory.
+        :param pulumi.Input[_builtins.str] iam_role_id: Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_group_ids: Identifiers of the IP access control groups associated with the directory.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] registration_code: The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+        :param pulumi.Input[_builtins.str] registration_code: Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
         :param pulumi.Input[Union['DirectorySamlPropertiesArgs', 'DirectorySamlPropertiesArgsDict', 'outputs.DirectorySamlProperties']] saml_properties: Configuration of SAML authentication integration. Defined below.
-        :param pulumi.Input[Union['DirectorySelfServicePermissionsArgs', 'DirectorySelfServicePermissionsArgsDict', 'outputs.DirectorySelfServicePermissions']] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`.. Defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The identifiers of the subnets where the directory resides.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Union['DirectorySelfServicePermissionsArgs', 'DirectorySelfServicePermissionsArgsDict', 'outputs.DirectorySelfServicePermissions']] self_service_permissions: Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`. Defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: Identifiers of the subnets where the directory resides.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] tenancy: Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
-        :param pulumi.Input[_builtins.str] user_identity_type: Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input[_builtins.str] user_identity_type: User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+        :param pulumi.Input[Union['DirectoryWorkspaceAccessPropertiesArgs', 'DirectoryWorkspaceAccessPropertiesArgsDict', 'outputs.DirectoryWorkspaceAccessProperties']] workspace_access_properties: Devices and operating systems that users can use to access their WorkSpaces. Defined below.
+        :param pulumi.Input[Union['DirectoryWorkspaceCreationPropertiesArgs', 'DirectoryWorkspaceCreationPropertiesArgsDict', 'outputs.DirectoryWorkspaceCreationProperties']] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
+        :param pulumi.Input[_builtins.str] workspace_directory_description: Description of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_directory_name: Name of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
+        :param pulumi.Input[_builtins.str] workspace_security_group_id: Identifier of the security group that is assigned to new WorkSpaces.
+        :param pulumi.Input[_builtins.str] workspace_type: Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
                
                > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
-        :param pulumi.Input[Union['DirectoryWorkspaceAccessPropertiesArgs', 'DirectoryWorkspaceAccessPropertiesArgsDict', 'outputs.DirectoryWorkspaceAccessProperties']] workspace_access_properties: Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
-        :param pulumi.Input[Union['DirectoryWorkspaceCreationPropertiesArgs', 'DirectoryWorkspaceCreationPropertiesArgsDict', 'outputs.DirectoryWorkspaceCreationProperties']] workspace_creation_properties: Default properties that are used for creating WorkSpaces. Defined below.
-        :param pulumi.Input[_builtins.str] workspace_directory_description: The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_directory_name: The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
-        :param pulumi.Input[_builtins.str] workspace_security_group_id: The identifier of the security group that is assigned to new WorkSpaces.
-        :param pulumi.Input[_builtins.str] workspace_type: Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1428,7 +1432,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter
     def alias(self) -> pulumi.Output[_builtins.str]:
         """
-        The directory alias.
+        Directory alias.
         """
         return pulumi.get(self, "alias")
 
@@ -1444,7 +1448,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="customerUserName")
     def customer_user_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The user name for the service account.
+        User name for the service account.
         """
         return pulumi.get(self, "customer_user_name")
 
@@ -1452,7 +1456,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="directoryId")
     def directory_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The directory identifier for registration in WorkSpaces service.
+        Directory identifier for registration in WorkSpaces service.
         """
         return pulumi.get(self, "directory_id")
 
@@ -1460,7 +1464,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="directoryName")
     def directory_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the directory.
+        Name of the directory.
         """
         return pulumi.get(self, "directory_name")
 
@@ -1468,7 +1472,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="directoryType")
     def directory_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The directory type.
+        Directory type.
         """
         return pulumi.get(self, "directory_type")
 
@@ -1476,7 +1480,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="dnsIpAddresses")
     def dns_ip_addresses(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The IP addresses of the DNS servers for the directory.
+        IP addresses of the DNS servers for the directory.
         """
         return pulumi.get(self, "dns_ip_addresses")
 
@@ -1484,7 +1488,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="iamRoleId")
     def iam_role_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+        Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
         """
         return pulumi.get(self, "iam_role_id")
 
@@ -1492,7 +1496,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="ipGroupIds")
     def ip_group_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The identifiers of the IP access control groups associated with the directory.
+        Identifiers of the IP access control groups associated with the directory.
         """
         return pulumi.get(self, "ip_group_ids")
 
@@ -1508,7 +1512,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="registrationCode")
     def registration_code(self) -> pulumi.Output[_builtins.str]:
         """
-        The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+        Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
         """
         return pulumi.get(self, "registration_code")
 
@@ -1524,7 +1528,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="selfServicePermissions")
     def self_service_permissions(self) -> pulumi.Output['outputs.DirectorySelfServicePermissions']:
         """
-        Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`.. Defined below.
+        Permissions to enable or disable self-service capabilities when `workspace_type` is set to `PERSONAL`. Defined below.
         """
         return pulumi.get(self, "self_service_permissions")
 
@@ -1532,7 +1536,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The identifiers of the subnets where the directory resides.
+        Identifiers of the subnets where the directory resides.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -1540,7 +1544,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags assigned to the WorkSpaces directory. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -1548,7 +1552,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -1564,9 +1568,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="userIdentityType")
     def user_identity_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-
-        > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
+        User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
         """
         return pulumi.get(self, "user_identity_type")
 
@@ -1574,7 +1576,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="workspaceAccessProperties")
     def workspace_access_properties(self) -> pulumi.Output['outputs.DirectoryWorkspaceAccessProperties']:
         """
-        Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+        Devices and operating systems that users can use to access their WorkSpaces. Defined below.
         """
         return pulumi.get(self, "workspace_access_properties")
 
@@ -1590,7 +1592,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="workspaceDirectoryDescription")
     def workspace_directory_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Description of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_description")
 
@@ -1598,7 +1600,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="workspaceDirectoryName")
     def workspace_directory_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Name of the WorkSpaces directory. Required when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_name")
 
@@ -1606,7 +1608,7 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="workspaceSecurityGroupId")
     def workspace_security_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the security group that is assigned to new WorkSpaces.
+        Identifier of the security group that is assigned to new WorkSpaces.
         """
         return pulumi.get(self, "workspace_security_group_id")
 
@@ -1614,7 +1616,9 @@ class Directory(pulumi.CustomResource):
     @pulumi.getter(name="workspaceType")
     def workspace_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+        Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+
+        > **Note:** When `workspace_type` is set to `POOLS`, the `directory_id` is automatically generated and cannot be manually set.
         """
         return pulumi.get(self, "workspace_type")
 

@@ -90,14 +90,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:opensearch/inboundConnectionAccepter:InboundConnectionAccepter")
 public class InboundConnectionAccepter extends com.pulumi.resources.CustomResource {
     /**
-     * Specifies the ID of the connection to accept.
+     * ID of the connection to accept.
      * 
      */
     @Export(name="connectionId", refs={String.class}, tree="[0]")
     private Output<String> connectionId;
 
     /**
-     * @return Specifies the ID of the connection to accept.
+     * @return ID of the connection to accept.
      * 
      */
     public Output<String> connectionId() {

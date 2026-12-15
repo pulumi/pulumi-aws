@@ -47,16 +47,19 @@ namespace Pulumi.Aws.Ec2
     public partial class NatGatewayEipAssociation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        /// ID of the Elastic IP Allocation to associate with the NAT Gateway.
         /// </summary>
         [Output("allocationId")]
         public Output<string> AllocationId { get; private set; } = null!;
 
+        /// <summary>
+        /// ID of the association between the Elastic IP address and the NAT Gateway.
+        /// </summary>
         [Output("associationId")]
         public Output<string> AssociationId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        /// ID of the NAT Gateway to associate the Elastic IP Allocation to.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -119,13 +122,13 @@ namespace Pulumi.Aws.Ec2
     public sealed class NatGatewayEipAssociationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        /// ID of the Elastic IP Allocation to associate with the NAT Gateway.
         /// </summary>
         [Input("allocationId", required: true)]
         public Input<string> AllocationId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        /// ID of the NAT Gateway to associate the Elastic IP Allocation to.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -150,16 +153,19 @@ namespace Pulumi.Aws.Ec2
     public sealed class NatGatewayEipAssociationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+        /// ID of the Elastic IP Allocation to associate with the NAT Gateway.
         /// </summary>
         [Input("allocationId")]
         public Input<string>? AllocationId { get; set; }
 
+        /// <summary>
+        /// ID of the association between the Elastic IP address and the NAT Gateway.
+        /// </summary>
         [Input("associationId")]
         public Input<string>? AssociationId { get; set; }
 
         /// <summary>
-        /// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+        /// ID of the NAT Gateway to associate the Elastic IP Allocation to.
         /// 
         /// The following arguments are optional:
         /// </summary>

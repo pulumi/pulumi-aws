@@ -66,17 +66,11 @@ class GetProfilesProfileResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        ID of the Profile.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        Name of the Profile.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property

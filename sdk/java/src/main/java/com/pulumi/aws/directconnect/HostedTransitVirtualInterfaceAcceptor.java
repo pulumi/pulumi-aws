@@ -125,28 +125,28 @@ public class HostedTransitVirtualInterfaceAcceptor extends com.pulumi.resources.
         return this.dxGatewayId;
     }
     /**
-     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     @Export(name="prefixPoolAllocatedCountIpv4", refs={Integer.class}, tree="[0]")
     private Output<Integer> prefixPoolAllocatedCountIpv4;
 
     /**
-     * @return The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * @return The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     public Output<Integer> prefixPoolAllocatedCountIpv4() {
         return this.prefixPoolAllocatedCountIpv4;
     }
     /**
-     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     @Export(name="prefixPoolAllocatedCountIpv6", refs={Integer.class}, tree="[0]")
     private Output<Integer> prefixPoolAllocatedCountIpv6;
 
     /**
-     * @return The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * @return The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     public Output<Integer> prefixPoolAllocatedCountIpv6() {

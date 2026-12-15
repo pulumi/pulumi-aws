@@ -28,11 +28,11 @@ __all__ = [
 class ClusterParameterGroupParameterArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
-    The name of the neptune parameter.
+    Name of the neptune parameter.
     """
     value: pulumi.Input[_builtins.str]
     """
-    The value of the neptune parameter.
+    Value of the neptune parameter.
     """
     apply_method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -46,8 +46,8 @@ class ClusterParameterGroupParameterArgs:
                  value: pulumi.Input[_builtins.str],
                  apply_method: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the neptune parameter.
-        :param pulumi.Input[_builtins.str] value: The value of the neptune parameter.
+        :param pulumi.Input[_builtins.str] name: Name of the neptune parameter.
+        :param pulumi.Input[_builtins.str] value: Value of the neptune parameter.
         :param pulumi.Input[_builtins.str] apply_method: Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
         """
         pulumi.set(__self__, "name", name)
@@ -59,7 +59,7 @@ class ClusterParameterGroupParameterArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the neptune parameter.
+        Name of the neptune parameter.
         """
         return pulumi.get(self, "name")
 
@@ -71,7 +71,7 @@ class ClusterParameterGroupParameterArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
         """
-        The value of the neptune parameter.
+        Value of the neptune parameter.
         """
         return pulumi.get(self, "value")
 
@@ -95,11 +95,11 @@ class ClusterParameterGroupParameterArgs:
 class ClusterServerlessV2ScalingConfigurationArgsDict(TypedDict):
     max_capacity: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+    Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
     """
     min_capacity: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+    Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
     """
 
 @pulumi.input_type
@@ -108,8 +108,8 @@ class ClusterServerlessV2ScalingConfigurationArgs:
                  max_capacity: pulumi.Input[Optional[_builtins.float]] = None,
                  min_capacity: pulumi.Input[Optional[_builtins.float]] = None):
         """
-        :param pulumi.Input[_builtins.float] max_capacity: Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
-        :param pulumi.Input[_builtins.float] min_capacity: Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+        :param pulumi.Input[_builtins.float] max_capacity: Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+        :param pulumi.Input[_builtins.float] min_capacity: Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
         """
         if max_capacity is not None:
             pulumi.set(__self__, "max_capacity", max_capacity)
@@ -120,7 +120,7 @@ class ClusterServerlessV2ScalingConfigurationArgs:
     @pulumi.getter(name="maxCapacity")
     def max_capacity(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+        Maximum Neptune Capacity Units (NCUs) for this cluster. Must be lower or equal than **128**. Default: **128**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
         """
         return pulumi.get(self, "max_capacity")
 
@@ -132,7 +132,7 @@ class ClusterServerlessV2ScalingConfigurationArgs:
     @pulumi.getter(name="minCapacity")
     def min_capacity(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
+        Minimum Neptune Capacity Units (NCUs) for this cluster. Must be greater or equal than **1**. Default: **2.5**. See [AWS Documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html) for more details.
         """
         return pulumi.get(self, "min_capacity")
 
@@ -193,15 +193,15 @@ class GlobalClusterGlobalClusterMemberArgs:
 class ParameterGroupParameterArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
-    The name of the Neptune parameter.
+    Name of the Neptune parameter.
     """
     value: pulumi.Input[_builtins.str]
     """
-    The value of the Neptune parameter.
+    Value of the Neptune parameter.
     """
     apply_method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+    Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
     """
 
 @pulumi.input_type
@@ -211,9 +211,9 @@ class ParameterGroupParameterArgs:
                  value: pulumi.Input[_builtins.str],
                  apply_method: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the Neptune parameter.
-        :param pulumi.Input[_builtins.str] value: The value of the Neptune parameter.
-        :param pulumi.Input[_builtins.str] apply_method: The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+        :param pulumi.Input[_builtins.str] name: Name of the Neptune parameter.
+        :param pulumi.Input[_builtins.str] value: Value of the Neptune parameter.
+        :param pulumi.Input[_builtins.str] apply_method: Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -224,7 +224,7 @@ class ParameterGroupParameterArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Neptune parameter.
+        Name of the Neptune parameter.
         """
         return pulumi.get(self, "name")
 
@@ -236,7 +236,7 @@ class ParameterGroupParameterArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
         """
-        The value of the Neptune parameter.
+        Value of the Neptune parameter.
         """
         return pulumi.get(self, "value")
 
@@ -248,7 +248,7 @@ class ParameterGroupParameterArgs:
     @pulumi.getter(name="applyMethod")
     def apply_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+        Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
         """
         return pulumi.get(self, "apply_method")
 

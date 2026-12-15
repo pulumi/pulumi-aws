@@ -280,8 +280,7 @@ namespace Pulumi.Aws.Ec2
         private Dictionary<string, string>? _tags;
 
         /// <summary>
-        /// Map of tags, each pair of which must exactly match
-        /// a pair on the desired network ACLs.
+        /// Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
         /// </summary>
         public Dictionary<string, string> Tags
         {
@@ -325,8 +324,7 @@ namespace Pulumi.Aws.Ec2
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// Map of tags, each pair of which must exactly match
-        /// a pair on the desired network ACLs.
+        /// Map of tags, each pair of which must exactly match a pair on the desired network ACLs.
         /// </summary>
         public InputMap<string> Tags
         {

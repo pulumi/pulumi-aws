@@ -26,10 +26,8 @@ class ByteMatchSetArgs:
         """
         The set of arguments for constructing a ByteMatchSet resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Specifies the bytes (typically a string that corresponds
-               with ASCII characters) that you want to search for in web requests,
-               the location in requests that you want to search, and other settings.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Byte Match Set.
+        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Byte Match Set.
         """
         if byte_match_tuples is not None:
             pulumi.set(__self__, "byte_match_tuples", byte_match_tuples)
@@ -40,9 +38,7 @@ class ByteMatchSetArgs:
     @pulumi.getter(name="byteMatchTuples")
     def byte_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]]]:
         """
-        Specifies the bytes (typically a string that corresponds
-        with ASCII characters) that you want to search for in web requests,
-        the location in requests that you want to search, and other settings.
+        Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byte_match_tuples` Block below for details.
         """
         return pulumi.get(self, "byte_match_tuples")
 
@@ -54,7 +50,7 @@ class ByteMatchSetArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the Byte Match Set.
+        Name or description of the Byte Match Set.
         """
         return pulumi.get(self, "name")
 
@@ -72,11 +68,9 @@ class _ByteMatchSetState:
         """
         Input properties used for looking up and filtering ByteMatchSet resources.
 
-        :param pulumi.Input[_builtins.str] arn: ARN of the byte match set.
-        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Specifies the bytes (typically a string that corresponds
-               with ASCII characters) that you want to search for in web requests,
-               the location in requests that you want to search, and other settings.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Byte Match Set.
+        :param pulumi.Input[_builtins.str] arn: ARN of the Byte Match Set.
+        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Byte Match Set.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -89,7 +83,7 @@ class _ByteMatchSetState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ARN of the byte match set.
+        ARN of the Byte Match Set.
         """
         return pulumi.get(self, "arn")
 
@@ -101,9 +95,7 @@ class _ByteMatchSetState:
     @pulumi.getter(name="byteMatchTuples")
     def byte_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]]]:
         """
-        Specifies the bytes (typically a string that corresponds
-        with ASCII characters) that you want to search for in web requests,
-        the location in requests that you want to search, and other settings.
+        Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byte_match_tuples` Block below for details.
         """
         return pulumi.get(self, "byte_match_tuples")
 
@@ -115,7 +107,7 @@ class _ByteMatchSetState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the Byte Match Set.
+        Name or description of the Byte Match Set.
         """
         return pulumi.get(self, "name")
 
@@ -166,10 +158,8 @@ class ByteMatchSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Specifies the bytes (typically a string that corresponds
-               with ASCII characters) that you want to search for in web requests,
-               the location in requests that you want to search, and other settings.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Byte Match Set.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Byte Match Set.
         """
         ...
     @overload
@@ -257,11 +247,9 @@ class ByteMatchSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: ARN of the byte match set.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Specifies the bytes (typically a string that corresponds
-               with ASCII characters) that you want to search for in web requests,
-               the location in requests that you want to search, and other settings.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Byte Match Set.
+        :param pulumi.Input[_builtins.str] arn: ARN of the Byte Match Set.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Byte Match Set.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -288,7 +276,7 @@ class ByteMatchSet(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        ARN of the byte match set.
+        ARN of the Byte Match Set.
         """
         return pulumi.get(self, "arn")
 
@@ -296,9 +284,7 @@ class ByteMatchSet(pulumi.CustomResource):
     @pulumi.getter(name="byteMatchTuples")
     def byte_match_tuples(self) -> pulumi.Output[Optional[Sequence['outputs.ByteMatchSetByteMatchTuple']]]:
         """
-        Specifies the bytes (typically a string that corresponds
-        with ASCII characters) that you want to search for in web requests,
-        the location in requests that you want to search, and other settings.
+        Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byte_match_tuples` Block below for details.
         """
         return pulumi.get(self, "byte_match_tuples")
 
@@ -306,7 +292,7 @@ class ByteMatchSet(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the Byte Match Set.
+        Name or description of the Byte Match Set.
         """
         return pulumi.get(self, "name")
 

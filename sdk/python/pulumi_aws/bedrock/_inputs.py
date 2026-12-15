@@ -29233,7 +29233,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2Provid
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -29246,7 +29246,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2Provid
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -29256,7 +29256,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2Provid
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 
@@ -29705,7 +29705,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderC
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadata: NotRequired[pulumi.Input[Optional['AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -29718,7 +29718,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderC
                  authorization_server_metadata: pulumi.Input[Optional['AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']] = None,
                  discovery_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs'] authorization_server_metadata: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs'] authorization_server_metadata: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         if authorization_server_metadata is not None:
@@ -29730,7 +29730,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderC
     @pulumi.getter(name="authorizationServerMetadata")
     def authorization_server_metadata(self) -> pulumi.Input[Optional['AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadata")
 
@@ -30779,7 +30779,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderC
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -30792,7 +30792,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderC
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -30802,7 +30802,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderC
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 
@@ -31152,7 +31152,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderC
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -31165,7 +31165,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderC
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -31175,7 +31175,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderC
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 
@@ -31585,7 +31585,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2Provide
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -31598,7 +31598,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2Provide
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -31608,7 +31608,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2Provide
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigIncludedOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 
@@ -31958,7 +31958,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2Provide
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -31971,7 +31971,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2Provide
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -31981,7 +31981,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2Provide
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigLinkedinOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 
@@ -32394,7 +32394,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2Provid
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -32407,7 +32407,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2Provid
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -32417,7 +32417,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2Provid
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 
@@ -32767,7 +32767,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2Provi
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -32780,7 +32780,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2Provi
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -32790,7 +32790,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2Provi
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSalesforceOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 
@@ -33140,7 +33140,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderCo
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryArgsDict(TypedDict):
     authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgsDict']]]
     """
-    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+    OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
     """
     discovery_url: pulumi.Input[_builtins.str]
     """
@@ -33153,7 +33153,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderCo
                  authorization_server_metadatas: pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]],
                  discovery_url: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]] authorization_server_metadatas: OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL resolved by the service.
         """
         pulumi.set(__self__, "authorization_server_metadatas", authorization_server_metadatas)
@@ -33163,7 +33163,7 @@ class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderCo
     @pulumi.getter(name="authorizationServerMetadatas")
     def authorization_server_metadatas(self) -> pulumi.Input[Sequence[pulumi.Input['AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs']]]:
         """
-        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block below.
+        OAuth2 authorization server metadata resolved by the service. See `authorization_server_metadata` Block above.
         """
         return pulumi.get(self, "authorization_server_metadatas")
 

@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeoutResult
     {
+        /// <summary>
+        /// Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
+        /// </summary>
         public readonly int TcpIdleTimeoutSeconds;
 
         [OutputConstructor]

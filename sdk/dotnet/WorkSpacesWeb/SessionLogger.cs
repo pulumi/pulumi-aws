@@ -290,13 +290,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<string?> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// Event filter that determines which events are logged. See Event Filter below.
+        /// Event filter that determines which events are logged. See `EventFilter` Block below.
         /// </summary>
         [Output("eventFilter")]
         public Output<Outputs.SessionLoggerEventFilter> EventFilter { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block for specifying where logs are delivered. See Log Configuration below.
+        /// Configuration block for specifying where logs are delivered. See `LogConfiguration` Block below.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -398,13 +398,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// Event filter that determines which events are logged. See Event Filter below.
+        /// Event filter that determines which events are logged. See `EventFilter` Block below.
         /// </summary>
         [Input("eventFilter", required: true)]
         public Input<Inputs.SessionLoggerEventFilterArgs> EventFilter { get; set; } = null!;
 
         /// <summary>
-        /// Configuration block for specifying where logs are delivered. See Log Configuration below.
+        /// Configuration block for specifying where logs are delivered. See `LogConfiguration` Block below.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -474,13 +474,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// Event filter that determines which events are logged. See Event Filter below.
+        /// Event filter that determines which events are logged. See `EventFilter` Block below.
         /// </summary>
         [Input("eventFilter")]
         public Input<Inputs.SessionLoggerEventFilterGetArgs>? EventFilter { get; set; }
 
         /// <summary>
-        /// Configuration block for specifying where logs are delivered. See Log Configuration below.
+        /// Configuration block for specifying where logs are delivered. See `LogConfiguration` Block below.
         /// 
         /// The following arguments are optional:
         /// </summary>

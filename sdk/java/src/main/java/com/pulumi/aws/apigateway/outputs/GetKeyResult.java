@@ -37,10 +37,6 @@ public final class GetKeyResult {
      * 
      */
     private Boolean enabled;
-    /**
-     * @return Set to the ID of the API Key.
-     * 
-     */
     private String id;
     /**
      * @return Date and time when the API Key was last updated.
@@ -100,10 +96,6 @@ public final class GetKeyResult {
     public Boolean enabled() {
         return this.enabled;
     }
-    /**
-     * @return Set to the ID of the API Key.
-     * 
-     */
     public String id() {
         return this.id;
     }

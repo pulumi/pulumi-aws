@@ -27,7 +27,7 @@ class GetInstanceResult:
     """
     A collection of values returned by getInstance.
     """
-    def __init__(__self__, address=None, allocated_storage=None, auto_minor_version_upgrade=None, availability_zone=None, backup_retention_period=None, ca_cert_identifier=None, database_insights_mode=None, db_cluster_identifier=None, db_instance_arn=None, db_instance_class=None, db_instance_identifier=None, db_instance_port=None, db_name=None, db_parameter_groups=None, db_subnet_group=None, enabled_cloudwatch_logs_exports=None, endpoint=None, engine=None, engine_version=None, hosted_zone_id=None, id=None, iops=None, kms_key_id=None, license_model=None, master_user_secrets=None, master_username=None, max_allocated_storage=None, monitoring_interval=None, monitoring_role_arn=None, multi_az=None, multi_tenant=None, network_type=None, option_group_memberships=None, port=None, preferred_backup_window=None, preferred_maintenance_window=None, publicly_accessible=None, region=None, replicate_source_db=None, resource_id=None, storage_encrypted=None, storage_throughput=None, storage_type=None, tags=None, timezone=None, upgrade_rollout_order=None, vpc_security_groups=None):
+    def __init__(__self__, address=None, allocated_storage=None, auto_minor_version_upgrade=None, availability_zone=None, backup_retention_period=None, ca_cert_identifier=None, database_insights_mode=None, db_cluster_identifier=None, db_instance_arn=None, db_instance_class=None, db_instance_identifier=None, db_instance_port=None, db_name=None, db_parameter_groups=None, db_subnet_group=None, enabled_cloudwatch_logs_exports=None, endpoint=None, engine=None, engine_version=None, hosted_zone_id=None, id=None, iops=None, kms_key_id=None, license_model=None, master_user_secrets=None, master_username=None, max_allocated_storage=None, monitoring_interval=None, monitoring_role_arn=None, multi_az=None, multi_tenant=None, network_type=None, option_group_memberships=None, port=None, preferred_backup_window=None, preferred_maintenance_window=None, publicly_accessible=None, region=None, replicate_source_db=None, replicate_source_db_cluster=None, resource_id=None, storage_encrypted=None, storage_throughput=None, storage_type=None, tags=None, timezone=None, upgrade_rollout_order=None, vpc_security_groups=None):
         if address and not isinstance(address, str):
             raise TypeError("Expected argument 'address' to be a str")
         pulumi.set(__self__, "address", address)
@@ -145,6 +145,9 @@ class GetInstanceResult:
         if replicate_source_db and not isinstance(replicate_source_db, str):
             raise TypeError("Expected argument 'replicate_source_db' to be a str")
         pulumi.set(__self__, "replicate_source_db", replicate_source_db)
+        if replicate_source_db_cluster and not isinstance(replicate_source_db_cluster, str):
+            raise TypeError("Expected argument 'replicate_source_db_cluster' to be a str")
+        pulumi.set(__self__, "replicate_source_db_cluster", replicate_source_db_cluster)
         if resource_id and not isinstance(resource_id, str):
             raise TypeError("Expected argument 'resource_id' to be a str")
         pulumi.set(__self__, "resource_id", resource_id)
@@ -477,6 +480,14 @@ class GetInstanceResult:
         return pulumi.get(self, "replicate_source_db")
 
     @_builtins.property
+    @pulumi.getter(name="replicateSourceDbCluster")
+    def replicate_source_db_cluster(self) -> _builtins.str:
+        """
+        Identifier of the source Multi-AZ DB cluster that this is a replica of.
+        """
+        return pulumi.get(self, "replicate_source_db_cluster")
+
+    @_builtins.property
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
@@ -583,6 +594,7 @@ class AwaitableGetInstanceResult(GetInstanceResult):
             publicly_accessible=self.publicly_accessible,
             region=self.region,
             replicate_source_db=self.replicate_source_db,
+            replicate_source_db_cluster=self.replicate_source_db_cluster,
             resource_id=self.resource_id,
             storage_encrypted=self.storage_encrypted,
             storage_throughput=self.storage_throughput,
@@ -661,6 +673,7 @@ def get_instance(db_instance_identifier: Optional[_builtins.str] = None,
         publicly_accessible=pulumi.get(__ret__, 'publicly_accessible'),
         region=pulumi.get(__ret__, 'region'),
         replicate_source_db=pulumi.get(__ret__, 'replicate_source_db'),
+        replicate_source_db_cluster=pulumi.get(__ret__, 'replicate_source_db_cluster'),
         resource_id=pulumi.get(__ret__, 'resource_id'),
         storage_encrypted=pulumi.get(__ret__, 'storage_encrypted'),
         storage_throughput=pulumi.get(__ret__, 'storage_throughput'),
@@ -736,6 +749,7 @@ def get_instance_output(db_instance_identifier: pulumi.Input[Optional[Optional[_
         publicly_accessible=pulumi.get(__response__, 'publicly_accessible'),
         region=pulumi.get(__response__, 'region'),
         replicate_source_db=pulumi.get(__response__, 'replicate_source_db'),
+        replicate_source_db_cluster=pulumi.get(__response__, 'replicate_source_db_cluster'),
         resource_id=pulumi.get(__response__, 'resource_id'),
         storage_encrypted=pulumi.get(__response__, 'storage_encrypted'),
         storage_throughput=pulumi.get(__response__, 'storage_throughput'),

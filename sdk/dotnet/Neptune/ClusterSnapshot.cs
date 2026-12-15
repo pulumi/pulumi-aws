@@ -43,7 +43,7 @@ namespace Pulumi.Aws.Neptune
     public partial class ClusterSnapshot : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specifies the allocated storage size in gigabytes (GB).
+        /// Allocated storage size in gigabytes (GB).
         /// </summary>
         [Output("allocatedStorage")]
         public Output<int> AllocatedStorage { get; private set; } = null!;
@@ -55,7 +55,7 @@ namespace Pulumi.Aws.Neptune
         public Output<ImmutableArray<string>> AvailabilityZones { get; private set; } = null!;
 
         /// <summary>
-        /// The DB Cluster Identifier from which to take the snapshot.
+        /// DB Cluster Identifier from which to take the snapshot.
         /// </summary>
         [Output("dbClusterIdentifier")]
         public Output<string> DbClusterIdentifier { get; private set; } = null!;
@@ -67,13 +67,13 @@ namespace Pulumi.Aws.Neptune
         public Output<string> DbClusterSnapshotArn { get; private set; } = null!;
 
         /// <summary>
-        /// The Identifier for the snapshot.
+        /// Identifier for the snapshot.
         /// </summary>
         [Output("dbClusterSnapshotIdentifier")]
         public Output<string> DbClusterSnapshotIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the name of the database engine.
+        /// Name of the database engine.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
@@ -108,26 +108,32 @@ namespace Pulumi.Aws.Neptune
         [Output("region")]
         public Output<string> Region { get; private set; } = null!;
 
+        /// <summary>
+        /// Type of the DB cluster snapshot.
+        /// </summary>
         [Output("snapshotType")]
         public Output<string> SnapshotType { get; private set; } = null!;
 
+        /// <summary>
+        /// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+        /// </summary>
         [Output("sourceDbClusterSnapshotArn")]
         public Output<string> SourceDbClusterSnapshotArn { get; private set; } = null!;
 
         /// <summary>
-        /// The status of this DB Cluster Snapshot.
+        /// Status of this DB Cluster Snapshot.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the DB cluster snapshot is encrypted.
+        /// Whether the DB cluster snapshot is encrypted.
         /// </summary>
         [Output("storageEncrypted")]
         public Output<bool> StorageEncrypted { get; private set; } = null!;
 
         /// <summary>
-        /// The VPC ID associated with the DB cluster snapshot.
+        /// VPC ID associated with the DB cluster snapshot.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -179,13 +185,13 @@ namespace Pulumi.Aws.Neptune
     public sealed class ClusterSnapshotArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The DB Cluster Identifier from which to take the snapshot.
+        /// DB Cluster Identifier from which to take the snapshot.
         /// </summary>
         [Input("dbClusterIdentifier", required: true)]
         public Input<string> DbClusterIdentifier { get; set; } = null!;
 
         /// <summary>
-        /// The Identifier for the snapshot.
+        /// Identifier for the snapshot.
         /// </summary>
         [Input("dbClusterSnapshotIdentifier", required: true)]
         public Input<string> DbClusterSnapshotIdentifier { get; set; } = null!;
@@ -205,7 +211,7 @@ namespace Pulumi.Aws.Neptune
     public sealed class ClusterSnapshotState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies the allocated storage size in gigabytes (GB).
+        /// Allocated storage size in gigabytes (GB).
         /// </summary>
         [Input("allocatedStorage")]
         public Input<int>? AllocatedStorage { get; set; }
@@ -223,7 +229,7 @@ namespace Pulumi.Aws.Neptune
         }
 
         /// <summary>
-        /// The DB Cluster Identifier from which to take the snapshot.
+        /// DB Cluster Identifier from which to take the snapshot.
         /// </summary>
         [Input("dbClusterIdentifier")]
         public Input<string>? DbClusterIdentifier { get; set; }
@@ -235,13 +241,13 @@ namespace Pulumi.Aws.Neptune
         public Input<string>? DbClusterSnapshotArn { get; set; }
 
         /// <summary>
-        /// The Identifier for the snapshot.
+        /// Identifier for the snapshot.
         /// </summary>
         [Input("dbClusterSnapshotIdentifier")]
         public Input<string>? DbClusterSnapshotIdentifier { get; set; }
 
         /// <summary>
-        /// Specifies the name of the database engine.
+        /// Name of the database engine.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -276,26 +282,32 @@ namespace Pulumi.Aws.Neptune
         [Input("region")]
         public Input<string>? Region { get; set; }
 
+        /// <summary>
+        /// Type of the DB cluster snapshot.
+        /// </summary>
         [Input("snapshotType")]
         public Input<string>? SnapshotType { get; set; }
 
+        /// <summary>
+        /// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+        /// </summary>
         [Input("sourceDbClusterSnapshotArn")]
         public Input<string>? SourceDbClusterSnapshotArn { get; set; }
 
         /// <summary>
-        /// The status of this DB Cluster Snapshot.
+        /// Status of this DB Cluster Snapshot.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Specifies whether the DB cluster snapshot is encrypted.
+        /// Whether the DB cluster snapshot is encrypted.
         /// </summary>
         [Input("storageEncrypted")]
         public Input<bool>? StorageEncrypted { get; set; }
 
         /// <summary>
-        /// The VPC ID associated with the DB cluster snapshot.
+        /// VPC ID associated with the DB cluster snapshot.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

@@ -81,6 +81,7 @@ namespace Pulumi.Aws.S3
         /// Account ID of the expected bucket owner.
         /// </summary>
         [Output("expectedBucketOwner")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Output<string?> ExpectedBucketOwner { get; private set; } = null!;
 
         /// <summary>
@@ -153,6 +154,7 @@ namespace Pulumi.Aws.S3
         /// Account ID of the expected bucket owner.
         /// </summary>
         [Input("expectedBucketOwner")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Input<string>? ExpectedBucketOwner { get; set; }
 
         /// <summary>
@@ -187,6 +189,7 @@ namespace Pulumi.Aws.S3
         /// Account ID of the expected bucket owner.
         /// </summary>
         [Input("expectedBucketOwner")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Input<string>? ExpectedBucketOwner { get; set; }
 
         /// <summary>

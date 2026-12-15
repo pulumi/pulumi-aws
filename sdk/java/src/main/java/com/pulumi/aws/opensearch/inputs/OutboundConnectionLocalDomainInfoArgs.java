@@ -15,14 +15,14 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
     public static final OutboundConnectionLocalDomainInfoArgs Empty = new OutboundConnectionLocalDomainInfoArgs();
 
     /**
-     * The name of the local domain.
+     * Name of the local domain.
      * 
      */
     @Import(name="domainName", required=true)
     private Output<String> domainName;
 
     /**
-     * @return The name of the local domain.
+     * @return Name of the local domain.
      * 
      */
     public Output<String> domainName() {
@@ -30,14 +30,14 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
     }
 
     /**
-     * The Account ID of the owner of the local domain.
+     * Account ID of the owner of the local domain.
      * 
      */
     @Import(name="ownerId", required=true)
     private Output<String> ownerId;
 
     /**
-     * @return The Account ID of the owner of the local domain.
+     * @return Account ID of the owner of the local domain.
      * 
      */
     public Output<String> ownerId() {
@@ -45,14 +45,14 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
     }
 
     /**
-     * The region of the local domain.
+     * Region of the local domain.
      * 
      */
     @Import(name="region", required=true)
     private Output<String> region;
 
     /**
-     * @return The region of the local domain.
+     * @return Region of the local domain.
      * 
      */
     public Output<String> region() {
@@ -86,7 +86,7 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
         }
 
         /**
-         * @param domainName The name of the local domain.
+         * @param domainName Name of the local domain.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
         }
 
         /**
-         * @param domainName The name of the local domain.
+         * @param domainName Name of the local domain.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
         }
 
         /**
-         * @param ownerId The Account ID of the owner of the local domain.
+         * @param ownerId Account ID of the owner of the local domain.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
         }
 
         /**
-         * @param ownerId The Account ID of the owner of the local domain.
+         * @param ownerId Account ID of the owner of the local domain.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
         }
 
         /**
-         * @param region The region of the local domain.
+         * @param region Region of the local domain.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class OutboundConnectionLocalDomainInfoArgs extends com.pulumi.reso
         }
 
         /**
-         * @param region The region of the local domain.
+         * @param region Region of the local domain.
          * 
          * @return builder
          * 

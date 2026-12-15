@@ -13,6 +13,7 @@ namespace Pulumi.Aws.S3.Outputs
     [OutputType]
     public sealed class BucketLoggingV2TargetGrantGrantee
     {
+        [Obsolete(@"display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.")]
         public readonly string? DisplayName;
         /// <summary>
         /// Email address of the grantee. See [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region) for supported AWS regions where this argument can be specified.
@@ -43,7 +44,9 @@ namespace Pulumi.Aws.S3.Outputs
 
             string? uri)
         {
+#pragma warning disable CS0618
             DisplayName = displayName;
+#pragma warning restore CS0618
             EmailAddress = emailAddress;
             Id = id;
             Type = type;

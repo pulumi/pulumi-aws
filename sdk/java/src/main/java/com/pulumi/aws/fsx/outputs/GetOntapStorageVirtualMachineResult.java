@@ -43,10 +43,6 @@ public final class GetOntapStorageVirtualMachineResult {
      */
     private String fileSystemId;
     private @Nullable List<GetOntapStorageVirtualMachineFilter> filters;
-    /**
-     * @return SVM&#39;s system generated unique ID.
-     * 
-     */
     private String id;
     /**
      * @return SVM&#39;s lifecycle status.
@@ -119,10 +115,6 @@ public final class GetOntapStorageVirtualMachineResult {
     public List<GetOntapStorageVirtualMachineFilter> filters() {
         return this.filters == null ? List.of() : this.filters;
     }
-    /**
-     * @return SVM&#39;s system generated unique ID.
-     * 
-     */
     public String id() {
         return this.id;
     }

@@ -19,14 +19,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
     public static final CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs Empty = new CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationArgs();
 
     /**
-     * Configuration block for backup settings. See `backupConfiguration` below.
+     * Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
      * 
      */
     @Import(name="backupConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs> backupConfiguration;
 
     /**
-     * @return Configuration block for backup settings. See `backupConfiguration` below.
+     * @return Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfigurationArgs>> backupConfiguration() {
@@ -34,14 +34,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
     }
 
     /**
-     * Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+     * Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
      * 
      */
     @Import(name="logGroupNameConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgs> logGroupNameConfiguration;
 
     /**
-     * @return Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+     * @return Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfigurationArgs>> logGroupNameConfiguration() {
@@ -49,14 +49,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
     }
 
     /**
-     * Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+     * Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
      * 
      */
     @Import(name="logsEncryptionConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs> logsEncryptionConfiguration;
 
     /**
-     * @return Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+     * @return Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfigurationArgs>> logsEncryptionConfiguration() {
@@ -64,14 +64,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
     }
 
     /**
-     * Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+     * Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
      * 
      */
     @Import(name="tagPropagationConfiguration")
     private @Nullable Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs> tagPropagationConfiguration;
 
     /**
-     * @return Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+     * @return Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
      * 
      */
     public Optional<Output<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfigurationArgs>> tagPropagationConfiguration() {
@@ -106,7 +106,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param backupConfiguration Configuration block for backup settings. See `backupConfiguration` below.
+         * @param backupConfiguration Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
          * 
          * @return builder
          * 
@@ -117,7 +117,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param backupConfiguration Configuration block for backup settings. See `backupConfiguration` below.
+         * @param backupConfiguration Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
          * 
          * @return builder
          * 
@@ -127,7 +127,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param logGroupNameConfiguration Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+         * @param logGroupNameConfiguration Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param logGroupNameConfiguration Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+         * @param logGroupNameConfiguration Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param logsEncryptionConfiguration Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+         * @param logsEncryptionConfiguration Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param logsEncryptionConfiguration Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+         * @param logsEncryptionConfiguration Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param tagPropagationConfiguration Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+         * @param tagPropagationConfiguration Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationLo
         }
 
         /**
-         * @param tagPropagationConfiguration Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+         * @param tagPropagationConfiguration Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
          * 
          * @return builder
          * 

@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class ScopeTarget {
     /**
-     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+     * @return AWS Region for the scope.
      * 
      */
     private String region;
     /**
-     * @return A target identifier is a pair of identifying information for a scope.
+     * @return Pair of identifying information for a scope.
      * 
      */
     private ScopeTargetTargetIdentifier targetIdentifier;
 
     private ScopeTarget() {}
     /**
-     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+     * @return AWS Region for the scope.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return A target identifier is a pair of identifying information for a scope.
+     * @return Pair of identifying information for a scope.
      * 
      */
     public ScopeTargetTargetIdentifier targetIdentifier() {

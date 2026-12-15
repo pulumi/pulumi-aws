@@ -247,6 +247,7 @@ namespace Pulumi.Aws
         /// (**Deprecated**) Identifier of the current partition (e.g., `Aws` in AWS Commercial, `aws-cn` in AWS China).
         /// </summary>
         [Input("id")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public string? Id { get; set; }
 
         public GetRegionsArgs()
@@ -279,6 +280,7 @@ namespace Pulumi.Aws
         /// (**Deprecated**) Identifier of the current partition (e.g., `Aws` in AWS Commercial, `aws-cn` in AWS China).
         /// </summary>
         [Input("id")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Input<string>? Id { get; set; }
 
         public GetRegionsInvokeArgs()
@@ -296,6 +298,7 @@ namespace Pulumi.Aws
         /// <summary>
         /// (**Deprecated**) Identifier of the current partition (e.g., `Aws` in AWS Commercial, `aws-cn` in AWS China).
         /// </summary>
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public readonly string Id;
         /// <summary>
         /// Names of regions that meets the criteria.
@@ -314,7 +317,9 @@ namespace Pulumi.Aws
         {
             AllRegions = allRegions;
             Filters = filters;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             Names = names;
         }
     }

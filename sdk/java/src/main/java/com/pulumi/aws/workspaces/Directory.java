@@ -27,6 +27,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** AWS WorkSpaces service requires [`workspaces_DefaultRole`](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role) IAM role to operate normally.
  * 
+ * &gt; **NOTE:** WorkSpaces is available only in [certain Availability Zones](https://docs.aws.amazon.com/workspaces/latest/adminguide/azs-workspaces.html) in each Region, identified by Availability Zone ID. Because Availability Zone names map to different Availability Zone IDs in each AWS account, use the `availabilityZoneId` argument of the `aws.ec2.Subnet` resource to place subnets in supported Availability Zones. The example below uses Availability Zone IDs supported in the `us-east-1` Region.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -74,13 +76,13 @@ import javax.annotation.Nullable;
  * 
  *         var exampleA = new Subnet("exampleA", SubnetArgs.builder()
  *             .vpcId(exampleVpc.id())
- *             .availabilityZone("us-east-1a")
+ *             .availabilityZoneId("use1-az2")
  *             .cidrBlock("10.0.0.0/24")
  *             .build());
  * 
  *         var exampleB = new Subnet("exampleB", SubnetArgs.builder()
  *             .vpcId(exampleVpc.id())
- *             .availabilityZone("us-east-1b")
+ *             .availabilityZoneId("use1-az4")
  *             .cidrBlock("10.0.1.0/24")
  *             .build());
  * 
@@ -123,13 +125,13 @@ import javax.annotation.Nullable;
  * 
  *         var exampleC = new Subnet("exampleC", SubnetArgs.builder()
  *             .vpcId(exampleVpc.id())
- *             .availabilityZone("us-east-1c")
+ *             .availabilityZoneId("use1-az4")
  *             .cidrBlock("10.0.2.0/24")
  *             .build());
  * 
  *         var exampleD = new Subnet("exampleD", SubnetArgs.builder()
  *             .vpcId(exampleVpc.id())
- *             .availabilityZone("us-east-1d")
+ *             .availabilityZoneId("use1-az6")
  *             .cidrBlock("10.0.3.0/24")
  *             .build());
  * 
@@ -420,14 +422,14 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.activeDirectoryConfig);
     }
     /**
-     * The directory alias.
+     * Directory alias.
      * 
      */
     @Export(name="alias", refs={String.class}, tree="[0]")
     private Output<String> alias;
 
     /**
-     * @return The directory alias.
+     * @return Directory alias.
      * 
      */
     public Output<String> alias() {
@@ -448,98 +450,98 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return this.certificateBasedAuthProperties;
     }
     /**
-     * The user name for the service account.
+     * User name for the service account.
      * 
      */
     @Export(name="customerUserName", refs={String.class}, tree="[0]")
     private Output<String> customerUserName;
 
     /**
-     * @return The user name for the service account.
+     * @return User name for the service account.
      * 
      */
     public Output<String> customerUserName() {
         return this.customerUserName;
     }
     /**
-     * The directory identifier for registration in WorkSpaces service.
+     * Directory identifier for registration in WorkSpaces service.
      * 
      */
     @Export(name="directoryId", refs={String.class}, tree="[0]")
     private Output<String> directoryId;
 
     /**
-     * @return The directory identifier for registration in WorkSpaces service.
+     * @return Directory identifier for registration in WorkSpaces service.
      * 
      */
     public Output<String> directoryId() {
         return this.directoryId;
     }
     /**
-     * The name of the directory.
+     * Name of the directory.
      * 
      */
     @Export(name="directoryName", refs={String.class}, tree="[0]")
     private Output<String> directoryName;
 
     /**
-     * @return The name of the directory.
+     * @return Name of the directory.
      * 
      */
     public Output<String> directoryName() {
         return this.directoryName;
     }
     /**
-     * The directory type.
+     * Directory type.
      * 
      */
     @Export(name="directoryType", refs={String.class}, tree="[0]")
     private Output<String> directoryType;
 
     /**
-     * @return The directory type.
+     * @return Directory type.
      * 
      */
     public Output<String> directoryType() {
         return this.directoryType;
     }
     /**
-     * The IP addresses of the DNS servers for the directory.
+     * IP addresses of the DNS servers for the directory.
      * 
      */
     @Export(name="dnsIpAddresses", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> dnsIpAddresses;
 
     /**
-     * @return The IP addresses of the DNS servers for the directory.
+     * @return IP addresses of the DNS servers for the directory.
      * 
      */
     public Output<List<String>> dnsIpAddresses() {
         return this.dnsIpAddresses;
     }
     /**
-     * The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+     * Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
      * 
      */
     @Export(name="iamRoleId", refs={String.class}, tree="[0]")
     private Output<String> iamRoleId;
 
     /**
-     * @return The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+     * @return Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
      * 
      */
     public Output<String> iamRoleId() {
         return this.iamRoleId;
     }
     /**
-     * The identifiers of the IP access control groups associated with the directory.
+     * Identifiers of the IP access control groups associated with the directory.
      * 
      */
     @Export(name="ipGroupIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> ipGroupIds;
 
     /**
-     * @return The identifiers of the IP access control groups associated with the directory.
+     * @return Identifiers of the IP access control groups associated with the directory.
      * 
      */
     public Output<List<String>> ipGroupIds() {
@@ -560,14 +562,14 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+     * Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
      * 
      */
     @Export(name="registrationCode", refs={String.class}, tree="[0]")
     private Output<String> registrationCode;
 
     /**
-     * @return The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+     * @return Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
      * 
      */
     public Output<String> registrationCode() {
@@ -588,56 +590,56 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return this.samlProperties;
     }
     /**
-     * Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+     * Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
      * 
      */
     @Export(name="selfServicePermissions", refs={DirectorySelfServicePermissions.class}, tree="[0]")
     private Output<DirectorySelfServicePermissions> selfServicePermissions;
 
     /**
-     * @return Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+     * @return Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
      * 
      */
     public Output<DirectorySelfServicePermissions> selfServicePermissions() {
         return this.selfServicePermissions;
     }
     /**
-     * The identifiers of the subnets where the directory resides.
+     * Identifiers of the subnets where the directory resides.
      * 
      */
     @Export(name="subnetIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> subnetIds;
 
     /**
-     * @return The identifiers of the subnets where the directory resides.
+     * @return Identifiers of the subnets where the directory resides.
      * 
      */
     public Output<List<String>> subnetIds() {
         return this.subnetIds;
     }
     /**
-     * A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
@@ -658,32 +660,28 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return this.tenancy;
     }
     /**
-     * Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-     * 
-     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+     * User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
      * 
      */
     @Export(name="userIdentityType", refs={String.class}, tree="[0]")
     private Output<String> userIdentityType;
 
     /**
-     * @return Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-     * 
-     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+     * @return User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
      * 
      */
     public Output<String> userIdentityType() {
         return this.userIdentityType;
     }
     /**
-     * Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+     * Devices and operating systems that users can use to access their WorkSpaces. Defined below.
      * 
      */
     @Export(name="workspaceAccessProperties", refs={DirectoryWorkspaceAccessProperties.class}, tree="[0]")
     private Output<DirectoryWorkspaceAccessProperties> workspaceAccessProperties;
 
     /**
-     * @return Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+     * @return Devices and operating systems that users can use to access their WorkSpaces. Defined below.
      * 
      */
     public Output<DirectoryWorkspaceAccessProperties> workspaceAccessProperties() {
@@ -704,56 +702,60 @@ public class Directory extends com.pulumi.resources.CustomResource {
         return this.workspaceCreationProperties;
     }
     /**
-     * The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     @Export(name="workspaceDirectoryDescription", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> workspaceDirectoryDescription;
 
     /**
-     * @return The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     public Output<Optional<String>> workspaceDirectoryDescription() {
         return Codegen.optional(this.workspaceDirectoryDescription);
     }
     /**
-     * The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     @Export(name="workspaceDirectoryName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> workspaceDirectoryName;
 
     /**
-     * @return The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     public Output<Optional<String>> workspaceDirectoryName() {
         return Codegen.optional(this.workspaceDirectoryName);
     }
     /**
-     * The identifier of the security group that is assigned to new WorkSpaces.
+     * Identifier of the security group that is assigned to new WorkSpaces.
      * 
      */
     @Export(name="workspaceSecurityGroupId", refs={String.class}, tree="[0]")
     private Output<String> workspaceSecurityGroupId;
 
     /**
-     * @return The identifier of the security group that is assigned to new WorkSpaces.
+     * @return Identifier of the security group that is assigned to new WorkSpaces.
      * 
      */
     public Output<String> workspaceSecurityGroupId() {
         return this.workspaceSecurityGroupId;
     }
     /**
-     * Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * 
+     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
      * 
      */
     @Export(name="workspaceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> workspaceType;
 
     /**
-     * @return Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * @return Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * 
+     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
      * 
      */
     public Output<Optional<String>> workspaceType() {

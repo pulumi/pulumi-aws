@@ -13,7 +13,13 @@ namespace Pulumi.Aws.NetworkSecurityManager.Inputs
     public sealed class PolicyConfigurationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to automatically remediate noncompliant resources.
+        /// Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `IgwFirewallConfig` below.
+        /// </summary>
+        [Input("igwFirewallConfig")]
+        public Input<Inputs.PolicyConfigurationIgwFirewallConfigGetArgs>? IgwFirewallConfig { get; set; }
+
+        /// <summary>
+        /// Whether to automatically remediate noncompliant resources. Must be `True` for `IGW_FIREWALL` policies.
         /// </summary>
         [Input("remediationEnabled", required: true)]
         public Input<bool> RemediationEnabled { get; set; } = null!;

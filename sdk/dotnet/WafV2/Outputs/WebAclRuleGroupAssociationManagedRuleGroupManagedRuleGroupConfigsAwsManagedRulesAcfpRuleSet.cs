@@ -26,7 +26,7 @@ namespace Pulumi.Aws.WafV2.Outputs
         /// </summary>
         public readonly string RegistrationPagePath;
         /// <summary>
-        /// Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+        /// Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
         /// </summary>
         public readonly Outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection? RequestInspection;
         /// <summary>

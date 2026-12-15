@@ -399,6 +399,66 @@ class Model(pulumi.CustomResource):
             execution_role_arn=example_role.arn)
         ```
 
+        ### Model Artifacts in Amazon S3
+
+        This example uses a custom inference image from Amazon ECR and model artifacts uploaded to Amazon S3. The inference image must be pushed to the repository before the model is created, and the execution role must be able to pull the image and read the model artifacts.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example_bucket = aws.s3.Bucket("example", bucket="example")
+        example_bucket_objectv2 = aws.s3.BucketObjectv2("example",
+            bucket=example_bucket.bucket,
+            key="model.tar.gz",
+            source=pulumi.FileAsset("model.tar.gz"))
+        example_repository = aws.ecr.Repository("example", name="example")
+        assume_role = aws.iam.get_policy_document(statements=[{
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["sagemaker.amazonaws.com"],
+            }],
+            "actions": ["sts:AssumeRole"],
+        }])
+        example_role = aws.iam.Role("example",
+            name="example-sagemaker-model",
+            assume_role_policy=assume_role.json)
+        example = aws.iam.get_policy_document_output(statements=[
+            {
+                "actions": ["s3:GetObject"],
+                "resources": [example_bucket.arn.apply(lambda arn: f"{arn}/*")],
+            },
+            {
+                "actions": ["ecr:GetAuthorizationToken"],
+                "resources": ["*"],
+            },
+            {
+                "actions": [
+                    "ecr:BatchCheckLayerAvailability",
+                    "ecr:BatchGetImage",
+                    "ecr:GetDownloadUrlForLayer",
+                ],
+                "resources": [example_repository.arn],
+            },
+        ])
+        example_role_policy = aws.iam.RolePolicy("example",
+            name="example-sagemaker-model",
+            role=example_role.id,
+            policy=example.json)
+        example_model = aws.sagemaker.Model("example",
+            primary_container={
+                "image": example_repository.repository_url.apply(lambda repository_url: f"{repository_url}:latest"),
+                "model_data_url": pulumi.Output.all(
+                    bucket=example_bucket_objectv2.bucket,
+                    key=example_bucket_objectv2.key
+        ).apply(lambda resolved_outputs: f"s3://{resolved_outputs['bucket']}/{resolved_outputs['key']}")
+        ,
+            },
+            name="example",
+            execution_role_arn=example_role.arn,
+            opts = pulumi.ResourceOptions(depends_on=[example_role_policy]))
+        ```
+
         ## Import
 
         Using `pulumi import`, import models using the `name`. For example:
@@ -452,6 +512,66 @@ class Model(pulumi.CustomResource):
             },
             name="my-model",
             execution_role_arn=example_role.arn)
+        ```
+
+        ### Model Artifacts in Amazon S3
+
+        This example uses a custom inference image from Amazon ECR and model artifacts uploaded to Amazon S3. The inference image must be pushed to the repository before the model is created, and the execution role must be able to pull the image and read the model artifacts.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example_bucket = aws.s3.Bucket("example", bucket="example")
+        example_bucket_objectv2 = aws.s3.BucketObjectv2("example",
+            bucket=example_bucket.bucket,
+            key="model.tar.gz",
+            source=pulumi.FileAsset("model.tar.gz"))
+        example_repository = aws.ecr.Repository("example", name="example")
+        assume_role = aws.iam.get_policy_document(statements=[{
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["sagemaker.amazonaws.com"],
+            }],
+            "actions": ["sts:AssumeRole"],
+        }])
+        example_role = aws.iam.Role("example",
+            name="example-sagemaker-model",
+            assume_role_policy=assume_role.json)
+        example = aws.iam.get_policy_document_output(statements=[
+            {
+                "actions": ["s3:GetObject"],
+                "resources": [example_bucket.arn.apply(lambda arn: f"{arn}/*")],
+            },
+            {
+                "actions": ["ecr:GetAuthorizationToken"],
+                "resources": ["*"],
+            },
+            {
+                "actions": [
+                    "ecr:BatchCheckLayerAvailability",
+                    "ecr:BatchGetImage",
+                    "ecr:GetDownloadUrlForLayer",
+                ],
+                "resources": [example_repository.arn],
+            },
+        ])
+        example_role_policy = aws.iam.RolePolicy("example",
+            name="example-sagemaker-model",
+            role=example_role.id,
+            policy=example.json)
+        example_model = aws.sagemaker.Model("example",
+            primary_container={
+                "image": example_repository.repository_url.apply(lambda repository_url: f"{repository_url}:latest"),
+                "model_data_url": pulumi.Output.all(
+                    bucket=example_bucket_objectv2.bucket,
+                    key=example_bucket_objectv2.key
+        ).apply(lambda resolved_outputs: f"s3://{resolved_outputs['bucket']}/{resolved_outputs['key']}")
+        ,
+            },
+            name="example",
+            execution_role_arn=example_role.arn,
+            opts = pulumi.ResourceOptions(depends_on=[example_role_policy]))
         ```
 
         ## Import

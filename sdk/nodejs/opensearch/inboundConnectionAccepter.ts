@@ -81,7 +81,7 @@ export class InboundConnectionAccepter extends pulumi.CustomResource {
     }
 
     /**
-     * Specifies the ID of the connection to accept.
+     * ID of the connection to accept.
      */
     declare public readonly connectionId: pulumi.Output<string>;
     /**
@@ -128,7 +128,7 @@ export class InboundConnectionAccepter extends pulumi.CustomResource {
  */
 export interface InboundConnectionAccepterState {
     /**
-     * Specifies the ID of the connection to accept.
+     * ID of the connection to accept.
      */
     connectionId?: pulumi.Input<string | undefined>;
     /**
@@ -146,7 +146,7 @@ export interface InboundConnectionAccepterState {
  */
 export interface InboundConnectionAccepterArgs {
     /**
-     * Specifies the ID of the connection to accept.
+     * ID of the connection to accept.
      */
     connectionId: pulumi.Input<string>;
     /**

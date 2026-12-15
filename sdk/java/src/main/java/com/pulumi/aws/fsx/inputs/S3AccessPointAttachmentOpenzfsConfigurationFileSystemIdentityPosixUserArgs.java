@@ -33,14 +33,14 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity
     }
 
     /**
-     * List of secondary GIDs for the file system user..
+     * List of secondary GIDs for the file system user.
      * 
      */
     @Import(name="secondaryGids")
     private @Nullable Output<List<Integer>> secondaryGids;
 
     /**
-     * @return List of secondary GIDs for the file system user..
+     * @return List of secondary GIDs for the file system user.
      * 
      */
     public Optional<Output<List<Integer>>> secondaryGids() {
@@ -110,7 +110,7 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity
         }
 
         /**
-         * @param secondaryGids List of secondary GIDs for the file system user..
+         * @param secondaryGids List of secondary GIDs for the file system user.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity
         }
 
         /**
-         * @param secondaryGids List of secondary GIDs for the file system user..
+         * @param secondaryGids List of secondary GIDs for the file system user.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity
         }
 
         /**
-         * @param secondaryGids List of secondary GIDs for the file system user..
+         * @param secondaryGids List of secondary GIDs for the file system user.
          * 
          * @return builder
          * 

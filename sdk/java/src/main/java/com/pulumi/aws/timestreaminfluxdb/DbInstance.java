@@ -6,8 +6,10 @@ package com.pulumi.aws.timestreaminfluxdb;
 import com.pulumi.aws.Utilities;
 import com.pulumi.aws.timestreaminfluxdb.DbInstanceArgs;
 import com.pulumi.aws.timestreaminfluxdb.inputs.DbInstanceState;
+import com.pulumi.aws.timestreaminfluxdb.outputs.DbInstanceDbBackupConfiguration;
 import com.pulumi.aws.timestreaminfluxdb.outputs.DbInstanceLogDeliveryConfiguration;
 import com.pulumi.aws.timestreaminfluxdb.outputs.DbInstanceMaintenanceSchedule;
+import com.pulumi.aws.timestreaminfluxdb.outputs.DbInstanceRestore;
 import com.pulumi.aws.timestreaminfluxdb.outputs.DbInstanceTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -271,6 +273,104 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Usage with Automated Backups
+ * 
+ * You can define up to four automated backup schedules for a DB instance. Each schedule has its own type and retention period.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.timestreaminfluxdb.DbInstance;
+ * import com.pulumi.aws.timestreaminfluxdb.DbInstanceArgs;
+ * import com.pulumi.aws.timestreaminfluxdb.inputs.DbInstanceDbBackupConfigurationArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new DbInstance("example", DbInstanceArgs.builder()
+ *             .dbBackupConfigurations(DbInstanceDbBackupConfigurationArgs.builder()
+ *                 .enabled(true)
+ *                 .type("DAILY")
+ *                 .retentionDays(7)
+ *                 .build())
+ *             .allocatedStorage(20)
+ *             .bucket("example-bucket-name")
+ *             .dbInstanceType("db.influx.medium")
+ *             .username("admin")
+ *             .password("example-password")
+ *             .organization("organization")
+ *             .vpcSubnetIds(exampleAwsSubnet.get("id"))
+ *             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
+ *             .name("example-db-instance")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Usage with Restore
+ * 
+ * You can create a DB instance by restoring an existing backup. When the `restore` block is configured, the source configuration (such as `allocatedStorage`, `dbInstanceType`, and the initial InfluxDB credentials) is inherited from the backup and must be omitted when the DB instance is created.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.timestreaminfluxdb.DbBackup;
+ * import com.pulumi.aws.timestreaminfluxdb.DbBackupArgs;
+ * import com.pulumi.aws.timestreaminfluxdb.DbInstance;
+ * import com.pulumi.aws.timestreaminfluxdb.DbInstanceArgs;
+ * import com.pulumi.aws.timestreaminfluxdb.inputs.DbInstanceRestoreArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new DbBackup("example", DbBackupArgs.builder()
+ *             .dbResourceId(source.get("id"))
+ *             .name("example-backup")
+ *             .build());
+ * 
+ *         var exampleDbInstance = new DbInstance("exampleDbInstance", DbInstanceArgs.builder()
+ *             .restore(DbInstanceRestoreArgs.builder()
+ *                 .sourceDbBackupId(example.id())
+ *                 .restoreMode("NEW_RESOURCE")
+ *                 .build())
+ *             .name("example-db-instance-restored")
+ *             .vpcSubnetIds(exampleAwsSubnet.get("id"))
+ *             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * ### Identity Schema
@@ -340,14 +440,28 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="bucket", refs={String.class}, tree="[0]")
-    private Output<String> bucket;
+    private Output</* @Nullable */ String> bucket;
 
     /**
      * @return Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
      * 
      */
-    public Output<String> bucket() {
-        return this.bucket;
+    public Output<Optional<String>> bucket() {
+        return Codegen.optional(this.bucket);
+    }
+    /**
+     * Automated backup schedules for the DB instance. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+     * 
+     */
+    @Export(name="dbBackupConfigurations", refs={List.class,DbInstanceDbBackupConfiguration.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<DbInstanceDbBackupConfiguration>> dbBackupConfigurations;
+
+    /**
+     * @return Automated backup schedules for the DB instance. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+     * 
+     */
+    public Output<Optional<List<DbInstanceDbBackupConfiguration>>> dbBackupConfigurations() {
+        return Codegen.optional(this.dbBackupConfigurations);
     }
     /**
      * Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `&#34;db.influx.medium&#34;`, `&#34;db.influx.large&#34;`, `&#34;db.influx.xlarge&#34;`, `&#34;db.influx.2xlarge&#34;`, `&#34;db.influx.4xlarge&#34;`, `&#34;db.influx.8xlarge&#34;`, `&#34;db.influx.12xlarge&#34;`, and `&#34;db.influx.16xlarge&#34;`. This argument is updatable.
@@ -464,12 +578,20 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
     /**
      * Name that uniquely identifies the DB instance when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. DB instance names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
      * 
+     * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `bucket`, `dbInstanceType`, `dbStorageType`, `organization`, `password`, and `username` are inherited from the backup and must be omitted when the DB instance is created. After creation, `allocatedStorage`, `dbInstanceType`, and `dbStorageType` can be set to update the DB instance in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+     * 
+     * The following arguments are optional:
+     * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
      * @return Name that uniquely identifies the DB instance when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. DB instance names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+     * 
+     * &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `bucket`, `dbInstanceType`, `dbStorageType`, `organization`, `password`, and `username` are inherited from the backup and must be omitted when the DB instance is created. After creation, `allocatedStorage`, `dbInstanceType`, and `dbStorageType` can be set to update the DB instance in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> name() {
@@ -494,28 +616,28 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="organization", refs={String.class}, tree="[0]")
-    private Output<String> organization;
+    private Output</* @Nullable */ String> organization;
 
     /**
      * @return Name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users. Along with `bucket`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
      * 
      */
-    public Output<String> organization() {
-        return this.organization;
+    public Output<Optional<String>> organization() {
+        return Codegen.optional(this.organization);
     }
     /**
      * Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
      * 
      */
     @Export(name="password", refs={String.class}, tree="[0]")
-    private Output<String> password;
+    private Output</* @Nullable */ String> password;
 
     /**
      * @return Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
      * 
      */
-    public Output<String> password() {
-        return this.password;
+    public Output<Optional<String>> password() {
+        return Codegen.optional(this.password);
     }
     /**
      * Port on which the instance accepts connections. Valid values: `1024`-`65535`. Cannot be `2375`-`2376`, `7788`-`7799`, `8090`, or `51678`-`51680`. This argument is updatable.
@@ -558,6 +680,34 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
      */
     public Output<String> region() {
         return this.region;
+    }
+    /**
+     * Restore the DB instance from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB instance. Removing the block after creation leaves the DB instance in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+     * 
+     */
+    @Export(name="restore", refs={DbInstanceRestore.class}, tree="[0]")
+    private Output</* @Nullable */ DbInstanceRestore> restore;
+
+    /**
+     * @return Restore the DB instance from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB instance. Removing the block after creation leaves the DB instance in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+     * 
+     */
+    public Output<Optional<DbInstanceRestore>> restore() {
+        return Codegen.optional(this.restore);
+    }
+    /**
+     * ID of the backup that the DB instance was restored from. Retained after the `restore` block is removed.
+     * 
+     */
+    @Export(name="restoredFromDbBackupId", refs={String.class}, tree="[0]")
+    private Output<String> restoredFromDbBackupId;
+
+    /**
+     * @return ID of the backup that the DB instance was restored from. Retained after the `restore` block is removed.
+     * 
+     */
+    public Output<String> restoredFromDbBackupId() {
+        return this.restoredFromDbBackupId;
     }
     /**
      * Availability Zone in which the standby instance is located when deploying with a MultiAZ standby instance.
@@ -612,14 +762,14 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="username", refs={String.class}, tree="[0]")
-    private Output<String> username;
+    private Output</* @Nullable */ String> username;
 
     /**
      * @return Username of the initial admin user created in InfluxDB. Must start with a letter and can&#39;t end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
      * 
      */
-    public Output<String> username() {
-        return this.username;
+    public Output<Optional<String>> username() {
+        return Codegen.optional(this.username);
     }
     /**
      * List of VPC security group IDs to associate with the DB instance.
@@ -638,16 +788,12 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
     /**
      * List of VPC subnet IDs to associate with the DB instance. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
      * 
-     * The following arguments are optional:
-     * 
      */
     @Export(name="vpcSubnetIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> vpcSubnetIds;
 
     /**
      * @return List of VPC subnet IDs to associate with the DB instance. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-     * 
-     * The following arguments are optional:
      * 
      */
     public Output<List<String>> vpcSubnetIds() {
@@ -666,7 +812,7 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public DbInstance(java.lang.String name, DbInstanceArgs args) {
+    public DbInstance(java.lang.String name, @Nullable DbInstanceArgs args) {
         this(name, args, null);
     }
     /**
@@ -675,7 +821,7 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public DbInstance(java.lang.String name, DbInstanceArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public DbInstance(java.lang.String name, @Nullable DbInstanceArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("aws:timestreaminfluxdb/dbInstance:DbInstance", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -683,7 +829,7 @@ public class DbInstance extends com.pulumi.resources.CustomResource {
         super("aws:timestreaminfluxdb/dbInstance:DbInstance", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static DbInstanceArgs makeArgs(DbInstanceArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static DbInstanceArgs makeArgs(@Nullable DbInstanceArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

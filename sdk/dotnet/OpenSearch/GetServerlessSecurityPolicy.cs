@@ -145,7 +145,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class GetServerlessSecurityPolicyResult
     {
         /// <summary>
-        /// The date the security policy was created.
+        /// Date the security policy was created.
         /// </summary>
         public readonly string CreatedDate;
         /// <summary>
@@ -157,12 +157,12 @@ namespace Pulumi.Aws.OpenSearch
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The date the security policy was last modified.
+        /// Date the security policy was last modified.
         /// </summary>
         public readonly string LastModifiedDate;
         public readonly string Name;
         /// <summary>
-        /// The JSON policy document without any whitespaces.
+        /// JSON policy document without any whitespaces.
         /// </summary>
         public readonly string Policy;
         /// <summary>

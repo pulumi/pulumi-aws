@@ -95,7 +95,7 @@ export class Template extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Firewall type of the template. Valid values: `WAF`.
+     * Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
      */
     declare public readonly firewallType: pulumi.Output<string>;
     /**
@@ -183,7 +183,7 @@ export interface TemplateState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Firewall type of the template. Valid values: `WAF`.
+     * Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
      */
     firewallType?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface TemplateArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Firewall type of the template. Valid values: `WAF`.
+     * Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
      */
     firewallType: pulumi.Input<string>;
     /**

@@ -65,14 +65,14 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
     }
 
     /**
-     * Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+     * Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
      * 
      */
     @Import(name="requestInspection")
     private @Nullable Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs> requestInspection;
 
     /**
-     * @return Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+     * @return Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
      * 
      */
     public Optional<Output<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionArgs>> requestInspection() {
@@ -186,7 +186,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param requestInspection Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+         * @param requestInspection Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         }
 
         /**
-         * @param requestInspection Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+         * @param requestInspection Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
          * 
          * @return builder
          * 

@@ -62,8 +62,7 @@ type LookupBotAliasArgs struct {
 // A collection of values returned by getBotAlias.
 type LookupBotAliasResult struct {
 	// ARN of the bot alias.
-	Arn string `pulumi:"arn"`
-	// Name of the bot.
+	Arn     string `pulumi:"arn"`
 	BotName string `pulumi:"botName"`
 	// Version of the bot that the alias points to.
 	BotVersion string `pulumi:"botVersion"`
@@ -77,9 +76,8 @@ type LookupBotAliasResult struct {
 	Id string `pulumi:"id"`
 	// Date that the bot alias was updated. When you create a resource, the creation date and the last updated date are the same.
 	LastUpdatedDate string `pulumi:"lastUpdatedDate"`
-	// Name of the alias. The name is not case sensitive.
-	Name   string `pulumi:"name"`
-	Region string `pulumi:"region"`
+	Name            string `pulumi:"name"`
+	Region          string `pulumi:"region"`
 }
 
 func LookupBotAliasOutput(ctx *pulumi.Context, args LookupBotAliasOutputArgs, opts ...pulumi.InvokeOption) LookupBotAliasResultOutput {
@@ -121,7 +119,6 @@ func (o LookupBotAliasResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBotAliasResult) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Name of the bot.
 func (o LookupBotAliasResultOutput) BotName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBotAliasResult) string { return v.BotName }).(pulumi.StringOutput)
 }
@@ -156,7 +153,6 @@ func (o LookupBotAliasResultOutput) LastUpdatedDate() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBotAliasResult) string { return v.LastUpdatedDate }).(pulumi.StringOutput)
 }
 
-// Name of the alias. The name is not case sensitive.
 func (o LookupBotAliasResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBotAliasResult) string { return v.Name }).(pulumi.StringOutput)
 }

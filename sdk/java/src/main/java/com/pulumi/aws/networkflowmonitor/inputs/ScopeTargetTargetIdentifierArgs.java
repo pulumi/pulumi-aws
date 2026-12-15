@@ -16,14 +16,14 @@ public final class ScopeTargetTargetIdentifierArgs extends com.pulumi.resources.
     public static final ScopeTargetTargetIdentifierArgs Empty = new ScopeTargetTargetIdentifierArgs();
 
     /**
-     * The identifier for a target, which is currently always an account ID.
+     * Identifier for a target, which is currently always an account ID.
      * 
      */
     @Import(name="targetId", required=true)
     private Output<ScopeTargetTargetIdentifierTargetIdArgs> targetId;
 
     /**
-     * @return The identifier for a target, which is currently always an account ID.
+     * @return Identifier for a target, which is currently always an account ID.
      * 
      */
     public Output<ScopeTargetTargetIdentifierTargetIdArgs> targetId() {
@@ -31,14 +31,14 @@ public final class ScopeTargetTargetIdentifierArgs extends com.pulumi.resources.
     }
 
     /**
-     * The type of a target. A target type is currently always `ACCOUNT`.
+     * Type of a target. A target type is currently always `ACCOUNT`.
      * 
      */
     @Import(name="targetType", required=true)
     private Output<String> targetType;
 
     /**
-     * @return The type of a target. A target type is currently always `ACCOUNT`.
+     * @return Type of a target. A target type is currently always `ACCOUNT`.
      * 
      */
     public Output<String> targetType() {
@@ -71,7 +71,7 @@ public final class ScopeTargetTargetIdentifierArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param targetId The identifier for a target, which is currently always an account ID.
+         * @param targetId Identifier for a target, which is currently always an account ID.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ScopeTargetTargetIdentifierArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param targetId The identifier for a target, which is currently always an account ID.
+         * @param targetId Identifier for a target, which is currently always an account ID.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class ScopeTargetTargetIdentifierArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param targetType The type of a target. A target type is currently always `ACCOUNT`.
+         * @param targetType Type of a target. A target type is currently always `ACCOUNT`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ScopeTargetTargetIdentifierArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param targetType The type of a target. A target type is currently always `ACCOUNT`.
+         * @param targetType Type of a target. A target type is currently always `ACCOUNT`.
          * 
          * @return builder
          * 

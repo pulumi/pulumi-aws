@@ -40,6 +40,71 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### Model Artifacts in Amazon S3
+ *
+ * This example uses a custom inference image from Amazon ECR and model artifacts uploaded to Amazon S3. The inference image must be pushed to the repository before the model is created, and the execution role must be able to pull the image and read the model artifacts.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const exampleBucket = new aws.s3.Bucket("example", {bucket: "example"});
+ * const exampleBucketObjectv2 = new aws.s3.BucketObjectv2("example", {
+ *     bucket: exampleBucket.bucket,
+ *     key: "model.tar.gz",
+ *     source: new pulumi.asset.FileAsset("model.tar.gz"),
+ * });
+ * const exampleRepository = new aws.ecr.Repository("example", {name: "example"});
+ * const assumeRole = aws.iam.getPolicyDocument({
+ *     statements: [{
+ *         principals: [{
+ *             type: "Service",
+ *             identifiers: ["sagemaker.amazonaws.com"],
+ *         }],
+ *         actions: ["sts:AssumeRole"],
+ *     }],
+ * });
+ * const exampleRole = new aws.iam.Role("example", {
+ *     name: "example-sagemaker-model",
+ *     assumeRolePolicy: assumeRole.then(assumeRole => assumeRole.json),
+ * });
+ * const example = aws.iam.getPolicyDocumentOutput({
+ *     statements: [
+ *         {
+ *             actions: ["s3:GetObject"],
+ *             resources: [pulumi.interpolate`${exampleBucket.arn}/*`],
+ *         },
+ *         {
+ *             actions: ["ecr:GetAuthorizationToken"],
+ *             resources: ["*"],
+ *         },
+ *         {
+ *             actions: [
+ *                 "ecr:BatchCheckLayerAvailability",
+ *                 "ecr:BatchGetImage",
+ *                 "ecr:GetDownloadUrlForLayer",
+ *             ],
+ *             resources: [exampleRepository.arn],
+ *         },
+ *     ],
+ * });
+ * const exampleRolePolicy = new aws.iam.RolePolicy("example", {
+ *     name: "example-sagemaker-model",
+ *     role: exampleRole.id,
+ *     policy: example.json,
+ * });
+ * const exampleModel = new aws.sagemaker.Model("example", {
+ *     primaryContainer: {
+ *         image: pulumi.interpolate`${exampleRepository.repositoryUrl}:latest`,
+ *         modelDataUrl: pulumi.interpolate`s3://${exampleBucketObjectv2.bucket}/${exampleBucketObjectv2.key}`,
+ *     },
+ *     name: "example",
+ *     executionRoleArn: exampleRole.arn,
+ * }, {
+ *     dependsOn: [exampleRolePolicy],
+ * });
+ * ```
+ *
  * ## Import
  *
  * Using `pulumi import`, import models using the `name`. For example:

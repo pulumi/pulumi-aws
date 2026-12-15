@@ -11,25 +11,65 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation {
+    /**
+     * @return Action that changes the rule group from `DROP` to `ALERT`.
+     * 
+     */
     private String action;
+    /**
+     * @return Set of destination IPv4 or IPv6 CIDR blocks that are exempt from the policy-level check.
+     * 
+     */
     private List<String> bypassDestinationValidationIpRanges;
+    /**
+     * @return Action taken when the recorded DNS resolution has expired from the resolved IP cache but traffic continues.
+     * 
+     */
     private String dnsExpiryExceptionPolicy;
+    /**
+     * @return ID of the Route 53 Resolver DNS Firewall rule group used for validation.
+     * 
+     */
     private String dnsFirewallRuleGroupId;
+    /**
+     * @return Set of client source IPv4 or IPv6 CIDR blocks whose connections are subject to the policy-level validation check.
+     * 
+     */
     private List<String> sourceIpRanges;
 
     private GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation() {}
+    /**
+     * @return Action that changes the rule group from `DROP` to `ALERT`.
+     * 
+     */
     public String action() {
         return this.action;
     }
+    /**
+     * @return Set of destination IPv4 or IPv6 CIDR blocks that are exempt from the policy-level check.
+     * 
+     */
     public List<String> bypassDestinationValidationIpRanges() {
         return this.bypassDestinationValidationIpRanges;
     }
+    /**
+     * @return Action taken when the recorded DNS resolution has expired from the resolved IP cache but traffic continues.
+     * 
+     */
     public String dnsExpiryExceptionPolicy() {
         return this.dnsExpiryExceptionPolicy;
     }
+    /**
+     * @return ID of the Route 53 Resolver DNS Firewall rule group used for validation.
+     * 
+     */
     public String dnsFirewallRuleGroupId() {
         return this.dnsFirewallRuleGroupId;
     }
+    /**
+     * @return Set of client source IPv4 or IPv6 CIDR blocks whose connections are subject to the policy-level validation check.
+     * 
+     */
     public List<String> sourceIpRanges() {
         return this.sourceIpRanges;
     }

@@ -16,7 +16,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgs>? _destinationPorts;
 
         /// <summary>
-        /// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See Destination Port below for details.
+        /// Set of configuration blocks describing the destination ports to inspect for. If not specified, this matches with any destination port. See `DestinationPort` below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationPortArgs> DestinationPorts
         {
@@ -28,7 +28,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgs>? _destinations;
 
         /// <summary>
-        /// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See Destination below for details.
+        /// Set of configuration blocks describing the destination IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any destination address. See `Destination` below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesDestinationArgs> Destinations
         {
@@ -52,7 +52,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs>? _sourcePorts;
 
         /// <summary>
-        /// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See Source Port below for details.
+        /// Set of configuration blocks describing the source ports to inspect for. If not specified, this matches with any source port. See `SourcePort` below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourcePortArgs> SourcePorts
         {
@@ -64,7 +64,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs>? _sources;
 
         /// <summary>
-        /// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See Source below for details.
+        /// Set of configuration blocks describing the source IP address and address ranges to inspect for, in CIDR notation. If not specified, this matches with any source address. See `Source` below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinitionMatchAttributesSourceArgs> Sources
         {

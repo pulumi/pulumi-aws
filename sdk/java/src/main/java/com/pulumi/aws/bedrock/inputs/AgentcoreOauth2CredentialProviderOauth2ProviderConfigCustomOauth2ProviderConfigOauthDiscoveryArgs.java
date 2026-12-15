@@ -17,14 +17,14 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOa
     public static final AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryArgs Empty = new AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryArgs();
 
     /**
-     * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     @Import(name="authorizationServerMetadata")
     private @Nullable Output<AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs> authorizationServerMetadata;
 
     /**
-     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     public Optional<Output<AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs>> authorizationServerMetadata() {
@@ -72,7 +72,7 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOa
         }
 
         /**
-         * @param authorizationServerMetadata OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * @param authorizationServerMetadata OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOa
         }
 
         /**
-         * @param authorizationServerMetadata OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * @param authorizationServerMetadata OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          * 
          * @return builder
          * 

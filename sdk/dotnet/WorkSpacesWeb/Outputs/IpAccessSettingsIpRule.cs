@@ -14,11 +14,11 @@ namespace Pulumi.Aws.WorkSpacesWeb.Outputs
     public sealed class IpAccessSettingsIpRule
     {
         /// <summary>
-        /// The description of the IP access settings.
+        /// Description of the IP rule.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The IP range of the IP rule.
+        /// IP range of the IP rule.
         /// </summary>
         public readonly string IpRange;
 

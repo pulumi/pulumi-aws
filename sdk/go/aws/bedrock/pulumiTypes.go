@@ -74977,7 +74977,7 @@ func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2Prov
 }
 
 type AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscovery struct {
-	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
 	AuthorizationServerMetadatas []AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata `pulumi:"authorizationServerMetadatas"`
 	// OpenID Connect discovery URL resolved by the service.
 	DiscoveryUrl string `pulumi:"discoveryUrl"`
@@ -74995,7 +74995,7 @@ type AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2Provide
 }
 
 type AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryArgs struct {
-	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
 	AuthorizationServerMetadatas AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArrayInput `pulumi:"authorizationServerMetadatas"`
 	// OpenID Connect discovery URL resolved by the service.
 	DiscoveryUrl pulumi.StringInput `pulumi:"discoveryUrl"`
@@ -75052,7 +75052,7 @@ func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2Prov
 	return o
 }
 
-// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
 func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryOutput) AuthorizationServerMetadatas() AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArrayOutput {
 	return o.ApplyT(func(v AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscovery) []AgentcoreOauth2CredentialProviderOauth2ProviderConfigAtlassianOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata {
 		return v.AuthorizationServerMetadatas
@@ -75789,7 +75789,7 @@ func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2Provide
 }
 
 type AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery struct {
-	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
 	AuthorizationServerMetadata *AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata `pulumi:"authorizationServerMetadata"`
 	// OpenID Connect discovery URL resolved by the service.
 	DiscoveryUrl *string `pulumi:"discoveryUrl"`
@@ -75807,7 +75807,7 @@ type AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderCo
 }
 
 type AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryArgs struct {
-	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+	// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
 	AuthorizationServerMetadata AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataPtrInput `pulumi:"authorizationServerMetadata"`
 	// OpenID Connect discovery URL resolved by the service.
 	DiscoveryUrl pulumi.StringPtrInput `pulumi:"discoveryUrl"`
@@ -75890,7 +75890,7 @@ func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2Provide
 	}).(AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryPtrOutput)
 }
 
-// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
 func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryOutput) AuthorizationServerMetadata() AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataPtrOutput {
 	return o.ApplyT(func(v AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery) *AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata {
 		return v.AuthorizationServerMetadata
@@ -75928,7 +75928,7 @@ func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2Provide
 	}).(AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryOutput)
 }
 
-// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
 func (o AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryPtrOutput) AuthorizationServerMetadata() AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataPtrOutput {
 	return o.ApplyT(func(v *AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscovery) *AgentcoreOauth2CredentialProviderOauth2ProviderConfigCustomOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata {
 		if v == nil {

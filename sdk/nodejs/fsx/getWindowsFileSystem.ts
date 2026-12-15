@@ -98,9 +98,6 @@ export interface GetWindowsFileSystemResult {
      * DNS name for the file system (e.g. `fs-12345678.corp.example.com`).
      */
     readonly dnsName: string;
-    /**
-     * Identifier of the file system (e.g. `fs-12345678`).
-     */
     readonly id: string;
     /**
      * ARN for the KMS Key to encrypt the file system at rest.

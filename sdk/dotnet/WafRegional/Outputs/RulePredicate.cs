@@ -14,7 +14,7 @@ namespace Pulumi.Aws.WafRegional.Outputs
     public sealed class RulePredicate
     {
         /// <summary>
-        /// The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+        /// Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
         /// </summary>
         public readonly string DataId;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.Aws.WafRegional.Outputs
         /// </summary>
         public readonly bool Negated;
         /// <summary>
-        /// The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+        /// Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
         /// </summary>
         public readonly string Type;
 

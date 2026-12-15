@@ -61,25 +61,25 @@ namespace Pulumi.Aws.Waf
     public partial class RuleGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A list of activated rules, see below
+        /// Set of activated rules. See `ActivatedRule` Block below for details.
         /// </summary>
         [Output("activatedRules")]
         public Output<ImmutableArray<Outputs.RuleGroupActivatedRule>> ActivatedRules { get; private set; } = null!;
 
         /// <summary>
-        /// The ARN of the WAF rule group.
+        /// ARN of the WAF rule group.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// A friendly name for the metrics from the rule group
+        /// Friendly name for the metrics from the rule group.
         /// </summary>
         [Output("metricName")]
         public Output<string> MetricName { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Name of the rule group.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -91,7 +91,7 @@ namespace Pulumi.Aws.Waf
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -146,7 +146,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.RuleGroupActivatedRuleArgs>? _activatedRules;
 
         /// <summary>
-        /// A list of activated rules, see below
+        /// Set of activated rules. See `ActivatedRule` Block below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupActivatedRuleArgs> ActivatedRules
         {
@@ -155,13 +155,13 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// A friendly name for the metrics from the rule group
+        /// Friendly name for the metrics from the rule group.
         /// </summary>
         [Input("metricName", required: true)]
         public Input<string> MetricName { get; set; } = null!;
 
         /// <summary>
-        /// Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Name of the rule group.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -190,7 +190,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.RuleGroupActivatedRuleGetArgs>? _activatedRules;
 
         /// <summary>
-        /// A list of activated rules, see below
+        /// Set of activated rules. See `ActivatedRule` Block below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupActivatedRuleGetArgs> ActivatedRules
         {
@@ -199,19 +199,19 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// The ARN of the WAF rule group.
+        /// ARN of the WAF rule group.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// A friendly name for the metrics from the rule group
+        /// Friendly name for the metrics from the rule group.
         /// </summary>
         [Input("metricName")]
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `NamePrefix`.
+        /// Name of the rule group.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -232,7 +232,7 @@ namespace Pulumi.Aws.Waf
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

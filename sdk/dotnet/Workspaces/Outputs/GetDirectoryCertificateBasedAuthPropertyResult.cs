@@ -13,7 +13,13 @@ namespace Pulumi.Aws.Workspaces.Outputs
     [OutputType]
     public sealed class GetDirectoryCertificateBasedAuthPropertyResult
     {
+        /// <summary>
+        /// ARN of the certificate manager private certificate authority (ACM-PCA) that is used for certificate-based authentication.
+        /// </summary>
         public readonly string CertificateAuthorityArn;
+        /// <summary>
+        /// Status of SAML 2.0 authentication.
+        /// </summary>
         public readonly string Status;
 
         [OutputConstructor]

@@ -64,14 +64,14 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The description of the IP access settings.
+     * Description of the IP access settings.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the IP access settings.
+     * @return Description of the IP access settings.
      * 
      */
     public Optional<Output<String>> description() {
@@ -79,14 +79,14 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The display name of the IP access settings.
+     * Display name of the IP access settings.
      * 
      */
     @Import(name="displayName")
     private @Nullable Output<String> displayName;
 
     /**
-     * @return The display name of the IP access settings.
+     * @return Display name of the IP access settings.
      * 
      */
     public Optional<Output<String>> displayName() {
@@ -109,7 +109,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The IP rules of the IP access settings. See IP Rule below.
+     * IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -118,7 +118,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<List<IpAccessSettingsIpRuleArgs>> ipRules;
 
     /**
-     * @return The IP rules of the IP access settings. See IP Rule below.
+     * @return IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -279,7 +279,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param description The description of the IP access settings.
+         * @param description Description of the IP access settings.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param description The description of the IP access settings.
+         * @param description Description of the IP access settings.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param displayName The display name of the IP access settings.
+         * @param displayName Display name of the IP access settings.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param displayName The display name of the IP access settings.
+         * @param displayName Display name of the IP access settings.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+         * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
          * 
          * The following arguments are optional:
          * 
@@ -355,7 +355,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+         * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
          * 
          * The following arguments are optional:
          * 
@@ -367,7 +367,7 @@ public final class IpAccessSettingsState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ipRules The IP rules of the IP access settings. See IP Rule below.
+         * @param ipRules IP rules of the IP access settings. See `ipRule` Block below.
          * 
          * The following arguments are optional:
          * 

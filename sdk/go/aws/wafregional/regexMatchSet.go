@@ -69,9 +69,9 @@ import (
 type RegexMatchSet struct {
 	pulumi.CustomResourceState
 
-	// The name or description of the Regex Match Set.
+	// Name or description of the Regex Match Set.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+	// Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
 	RegexMatchTuples RegexMatchSetRegexMatchTupleArrayOutput `pulumi:"regexMatchTuples"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -107,18 +107,18 @@ func GetRegexMatchSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RegexMatchSet resources.
 type regexMatchSetState struct {
-	// The name or description of the Regex Match Set.
+	// Name or description of the Regex Match Set.
 	Name *string `pulumi:"name"`
-	// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+	// Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
 	RegexMatchTuples []RegexMatchSetRegexMatchTuple `pulumi:"regexMatchTuples"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 }
 
 type RegexMatchSetState struct {
-	// The name or description of the Regex Match Set.
+	// Name or description of the Regex Match Set.
 	Name pulumi.StringPtrInput
-	// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+	// Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
 	RegexMatchTuples RegexMatchSetRegexMatchTupleArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -135,9 +135,9 @@ func RegexMatchSetExists(ctx *pulumi.Context,
 }
 
 type regexMatchSetArgs struct {
-	// The name or description of the Regex Match Set.
+	// Name or description of the Regex Match Set.
 	Name *string `pulumi:"name"`
-	// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+	// Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
 	RegexMatchTuples []RegexMatchSetRegexMatchTuple `pulumi:"regexMatchTuples"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -145,9 +145,9 @@ type regexMatchSetArgs struct {
 
 // The set of arguments for constructing a RegexMatchSet resource.
 type RegexMatchSetArgs struct {
-	// The name or description of the Regex Match Set.
+	// Name or description of the Regex Match Set.
 	Name pulumi.StringPtrInput
-	// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+	// Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
 	RegexMatchTuples RegexMatchSetRegexMatchTupleArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -240,12 +240,12 @@ func (o RegexMatchSetOutput) ToRegexMatchSetOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The name or description of the Regex Match Set.
+// Name or description of the Regex Match Set.
 func (o RegexMatchSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegexMatchSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+// Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
 func (o RegexMatchSetOutput) RegexMatchTuples() RegexMatchSetRegexMatchTupleArrayOutput {
 	return o.ApplyT(func(v *RegexMatchSet) RegexMatchSetRegexMatchTupleArrayOutput { return v.RegexMatchTuples }).(RegexMatchSetRegexMatchTupleArrayOutput)
 }

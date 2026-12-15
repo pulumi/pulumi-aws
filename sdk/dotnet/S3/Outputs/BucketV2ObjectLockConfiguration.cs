@@ -16,10 +16,12 @@ namespace Pulumi.Aws.S3.Outputs
         /// <summary>
         /// Whether this bucket has an Object Lock configuration enabled. Valid value is `Enabled`. Use the top-level argument `ObjectLockEnabled` instead.
         /// </summary>
+        [Obsolete(@"object_lock_enabled is deprecated. Use the top-level parameter ObjectLockEnabled instead.")]
         public readonly string? ObjectLockEnabled;
         /// <summary>
         /// Object Lock rule in place for this bucket. See `object_lock_configuration.rule` Block below for details.
         /// </summary>
+        [Obsolete(@"rule is deprecated. Use the aws.s3.BucketObjectLockConfiguration resource instead.")]
         public readonly ImmutableArray<Outputs.BucketV2ObjectLockConfigurationRule> Rules;
 
         [OutputConstructor]
@@ -28,8 +30,12 @@ namespace Pulumi.Aws.S3.Outputs
 
             ImmutableArray<Outputs.BucketV2ObjectLockConfigurationRule> rules)
         {
+#pragma warning disable CS0618
             ObjectLockEnabled = objectLockEnabled;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Rules = rules;
+#pragma warning restore CS0618
         }
     }
 }

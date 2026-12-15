@@ -351,9 +351,6 @@ namespace Pulumi.Aws.Ec2
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// Name of the selected prefix list.
-        /// </summary>
         public readonly string Name;
         public readonly string? PrefixListId;
         public readonly string Region;

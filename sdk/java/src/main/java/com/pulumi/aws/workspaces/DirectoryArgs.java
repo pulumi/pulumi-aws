@@ -54,14 +54,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The directory identifier for registration in WorkSpaces service.
+     * Directory identifier for registration in WorkSpaces service.
      * 
      */
     @Import(name="directoryId")
     private @Nullable Output<String> directoryId;
 
     /**
-     * @return The directory identifier for registration in WorkSpaces service.
+     * @return Directory identifier for registration in WorkSpaces service.
      * 
      */
     public Optional<Output<String>> directoryId() {
@@ -69,14 +69,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The identifiers of the IP access control groups associated with the directory.
+     * Identifiers of the IP access control groups associated with the directory.
      * 
      */
     @Import(name="ipGroupIds")
     private @Nullable Output<List<String>> ipGroupIds;
 
     /**
-     * @return The identifiers of the IP access control groups associated with the directory.
+     * @return Identifiers of the IP access control groups associated with the directory.
      * 
      */
     public Optional<Output<List<String>>> ipGroupIds() {
@@ -114,14 +114,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+     * Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
      * 
      */
     @Import(name="selfServicePermissions")
     private @Nullable Output<DirectorySelfServicePermissionsArgs> selfServicePermissions;
 
     /**
-     * @return Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+     * @return Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
      * 
      */
     public Optional<Output<DirectorySelfServicePermissionsArgs>> selfServicePermissions() {
@@ -129,14 +129,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The identifiers of the subnets where the directory resides.
+     * Identifiers of the subnets where the directory resides.
      * 
      */
     @Import(name="subnetIds")
     private @Nullable Output<List<String>> subnetIds;
 
     /**
-     * @return The identifiers of the subnets where the directory resides.
+     * @return Identifiers of the subnets where the directory resides.
      * 
      */
     public Optional<Output<List<String>>> subnetIds() {
@@ -144,14 +144,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -174,18 +174,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-     * 
-     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+     * User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
      * 
      */
     @Import(name="userIdentityType")
     private @Nullable Output<String> userIdentityType;
 
     /**
-     * @return Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-     * 
-     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+     * @return User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
      * 
      */
     public Optional<Output<String>> userIdentityType() {
@@ -193,14 +189,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+     * Devices and operating systems that users can use to access their WorkSpaces. Defined below.
      * 
      */
     @Import(name="workspaceAccessProperties")
     private @Nullable Output<DirectoryWorkspaceAccessPropertiesArgs> workspaceAccessProperties;
 
     /**
-     * @return Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+     * @return Devices and operating systems that users can use to access their WorkSpaces. Defined below.
      * 
      */
     public Optional<Output<DirectoryWorkspaceAccessPropertiesArgs>> workspaceAccessProperties() {
@@ -223,14 +219,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     @Import(name="workspaceDirectoryDescription")
     private @Nullable Output<String> workspaceDirectoryDescription;
 
     /**
-     * @return The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     public Optional<Output<String>> workspaceDirectoryDescription() {
@@ -238,14 +234,14 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     @Import(name="workspaceDirectoryName")
     private @Nullable Output<String> workspaceDirectoryName;
 
     /**
-     * @return The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * @return Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
      * 
      */
     public Optional<Output<String>> workspaceDirectoryName() {
@@ -253,14 +249,18 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * 
+     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
      * 
      */
     @Import(name="workspaceType")
     private @Nullable Output<String> workspaceType;
 
     /**
-     * @return Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * @return Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+     * 
+     * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
      * 
      */
     public Optional<Output<String>> workspaceType() {
@@ -349,7 +349,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryId The directory identifier for registration in WorkSpaces service.
+         * @param directoryId Directory identifier for registration in WorkSpaces service.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param directoryId The directory identifier for registration in WorkSpaces service.
+         * @param directoryId Directory identifier for registration in WorkSpaces service.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipGroupIds The identifiers of the IP access control groups associated with the directory.
+         * @param ipGroupIds Identifiers of the IP access control groups associated with the directory.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipGroupIds The identifiers of the IP access control groups associated with the directory.
+         * @param ipGroupIds Identifiers of the IP access control groups associated with the directory.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipGroupIds The identifiers of the IP access control groups associated with the directory.
+         * @param ipGroupIds Identifiers of the IP access control groups associated with the directory.
          * 
          * @return builder
          * 
@@ -443,7 +443,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+         * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+         * @param selfServicePermissions Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
          * 
          * @return builder
          * 
@@ -464,7 +464,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetIds The identifiers of the subnets where the directory resides.
+         * @param subnetIds Identifiers of the subnets where the directory resides.
          * 
          * @return builder
          * 
@@ -475,7 +475,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetIds The identifiers of the subnets where the directory resides.
+         * @param subnetIds Identifiers of the subnets where the directory resides.
          * 
          * @return builder
          * 
@@ -485,7 +485,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subnetIds The identifiers of the subnets where the directory resides.
+         * @param subnetIds Identifiers of the subnets where the directory resides.
          * 
          * @return builder
          * 
@@ -495,7 +495,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -506,7 +506,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -537,9 +537,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userIdentityType Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-         * 
-         * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+         * @param userIdentityType User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
          * 
          * @return builder
          * 
@@ -550,9 +548,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userIdentityType Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-         * 
-         * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+         * @param userIdentityType User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
          * 
          * @return builder
          * 
@@ -562,7 +558,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceAccessProperties Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+         * @param workspaceAccessProperties Devices and operating systems that users can use to access their WorkSpaces. Defined below.
          * 
          * @return builder
          * 
@@ -573,7 +569,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceAccessProperties Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+         * @param workspaceAccessProperties Devices and operating systems that users can use to access their WorkSpaces. Defined below.
          * 
          * @return builder
          * 
@@ -604,7 +600,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceDirectoryDescription The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+         * @param workspaceDirectoryDescription Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
          * 
          * @return builder
          * 
@@ -615,7 +611,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceDirectoryDescription The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+         * @param workspaceDirectoryDescription Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
          * 
          * @return builder
          * 
@@ -625,7 +621,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceDirectoryName The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+         * @param workspaceDirectoryName Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
          * 
          * @return builder
          * 
@@ -636,7 +632,7 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceDirectoryName The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+         * @param workspaceDirectoryName Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
          * 
          * @return builder
          * 
@@ -646,7 +642,9 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceType Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+         * @param workspaceType Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+         * 
+         * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
          * 
          * @return builder
          * 
@@ -657,7 +655,9 @@ public final class DirectoryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceType Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+         * @param workspaceType Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+         * 
+         * &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
          * 
          * @return builder
          * 

@@ -31,13 +31,13 @@ class ClusterParameterGroupArgs:
         """
         The set of arguments for constructing a ClusterParameterGroup resource.
 
-        :param pulumi.Input[_builtins.str] family: The family of the neptune cluster parameter group.
-        :param pulumi.Input[_builtins.str] description: The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
-        :param pulumi.Input[_builtins.str] name: The name of the neptune parameter.
+        :param pulumi.Input[_builtins.str] family: Family of the neptune cluster parameter group.
+        :param pulumi.Input[_builtins.str] description: Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+        :param pulumi.Input[_builtins.str] name: Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-        :param pulumi.Input[Sequence[pulumi.Input['ClusterParameterGroupParameterArgs']]] parameters: A list of neptune parameters to apply.
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterParameterGroupParameterArgs']]] parameters: List of neptune parameters to apply. See `parameter` Block below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "family", family)
         if description is not None:
@@ -57,7 +57,7 @@ class ClusterParameterGroupArgs:
     @pulumi.getter
     def family(self) -> pulumi.Input[_builtins.str]:
         """
-        The family of the neptune cluster parameter group.
+        Family of the neptune cluster parameter group.
         """
         return pulumi.get(self, "family")
 
@@ -69,7 +69,7 @@ class ClusterParameterGroupArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+        Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
         """
         return pulumi.get(self, "description")
 
@@ -81,7 +81,7 @@ class ClusterParameterGroupArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the neptune parameter.
+        Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
         """
         return pulumi.get(self, "name")
 
@@ -105,7 +105,7 @@ class ClusterParameterGroupArgs:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterParameterGroupParameterArgs']]]]:
         """
-        A list of neptune parameters to apply.
+        List of neptune parameters to apply. See `parameter` Block below.
         """
         return pulumi.get(self, "parameters")
 
@@ -129,7 +129,7 @@ class ClusterParameterGroupArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -153,15 +153,15 @@ class _ClusterParameterGroupState:
         """
         Input properties used for looking up and filtering ClusterParameterGroup resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the neptune cluster parameter group.
-        :param pulumi.Input[_builtins.str] description: The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
-        :param pulumi.Input[_builtins.str] family: The family of the neptune cluster parameter group.
-        :param pulumi.Input[_builtins.str] name: The name of the neptune parameter.
+        :param pulumi.Input[_builtins.str] arn: ARN of the neptune cluster parameter group.
+        :param pulumi.Input[_builtins.str] description: Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+        :param pulumi.Input[_builtins.str] family: Family of the neptune cluster parameter group.
+        :param pulumi.Input[_builtins.str] name: Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-        :param pulumi.Input[Sequence[pulumi.Input['ClusterParameterGroupParameterArgs']]] parameters: A list of neptune parameters to apply.
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterParameterGroupParameterArgs']]] parameters: List of neptune parameters to apply. See `parameter` Block below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -186,7 +186,7 @@ class _ClusterParameterGroupState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the neptune cluster parameter group.
+        ARN of the neptune cluster parameter group.
         """
         return pulumi.get(self, "arn")
 
@@ -198,7 +198,7 @@ class _ClusterParameterGroupState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+        Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
         """
         return pulumi.get(self, "description")
 
@@ -210,7 +210,7 @@ class _ClusterParameterGroupState:
     @pulumi.getter
     def family(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The family of the neptune cluster parameter group.
+        Family of the neptune cluster parameter group.
         """
         return pulumi.get(self, "family")
 
@@ -222,7 +222,7 @@ class _ClusterParameterGroupState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the neptune parameter.
+        Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
         """
         return pulumi.get(self, "name")
 
@@ -246,7 +246,7 @@ class _ClusterParameterGroupState:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterParameterGroupParameterArgs']]]]:
         """
-        A list of neptune parameters to apply.
+        List of neptune parameters to apply. See `parameter` Block below.
         """
         return pulumi.get(self, "parameters")
 
@@ -270,7 +270,7 @@ class _ClusterParameterGroupState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -282,7 +282,7 @@ class _ClusterParameterGroupState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -335,13 +335,13 @@ class ClusterParameterGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
-        :param pulumi.Input[_builtins.str] family: The family of the neptune cluster parameter group.
-        :param pulumi.Input[_builtins.str] name: The name of the neptune parameter.
+        :param pulumi.Input[_builtins.str] description: Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+        :param pulumi.Input[_builtins.str] family: Family of the neptune cluster parameter group.
+        :param pulumi.Input[_builtins.str] name: Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterParameterGroupParameterArgs', 'ClusterParameterGroupParameterArgsDict', 'outputs.ClusterParameterGroupParameter']]]] parameters: A list of neptune parameters to apply.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterParameterGroupParameterArgs', 'ClusterParameterGroupParameterArgsDict', 'outputs.ClusterParameterGroupParameter']]]] parameters: List of neptune parameters to apply. See `parameter` Block below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
     @overload
@@ -445,15 +445,15 @@ class ClusterParameterGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the neptune cluster parameter group.
-        :param pulumi.Input[_builtins.str] description: The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
-        :param pulumi.Input[_builtins.str] family: The family of the neptune cluster parameter group.
-        :param pulumi.Input[_builtins.str] name: The name of the neptune parameter.
+        :param pulumi.Input[_builtins.str] arn: ARN of the neptune cluster parameter group.
+        :param pulumi.Input[_builtins.str] description: Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+        :param pulumi.Input[_builtins.str] family: Family of the neptune cluster parameter group.
+        :param pulumi.Input[_builtins.str] name: Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
         :param pulumi.Input[_builtins.str] name_prefix: Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterParameterGroupParameterArgs', 'ClusterParameterGroupParameterArgsDict', 'outputs.ClusterParameterGroupParameter']]]] parameters: A list of neptune parameters to apply.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterParameterGroupParameterArgs', 'ClusterParameterGroupParameterArgsDict', 'outputs.ClusterParameterGroupParameter']]]] parameters: List of neptune parameters to apply. See `parameter` Block below.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -498,7 +498,7 @@ class ClusterParameterGroup(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the neptune cluster parameter group.
+        ARN of the neptune cluster parameter group.
         """
         return pulumi.get(self, "arn")
 
@@ -506,7 +506,7 @@ class ClusterParameterGroup(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+        Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
         """
         return pulumi.get(self, "description")
 
@@ -514,7 +514,7 @@ class ClusterParameterGroup(pulumi.CustomResource):
     @pulumi.getter
     def family(self) -> pulumi.Output[_builtins.str]:
         """
-        The family of the neptune cluster parameter group.
+        Family of the neptune cluster parameter group.
         """
         return pulumi.get(self, "family")
 
@@ -522,7 +522,7 @@ class ClusterParameterGroup(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the neptune parameter.
+        Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
         """
         return pulumi.get(self, "name")
 
@@ -538,7 +538,7 @@ class ClusterParameterGroup(pulumi.CustomResource):
     @pulumi.getter
     def parameters(self) -> pulumi.Output[Optional[Sequence['outputs.ClusterParameterGroupParameter']]]:
         """
-        A list of neptune parameters to apply.
+        List of neptune parameters to apply. See `parameter` Block below.
         """
         return pulumi.get(self, "parameters")
 
@@ -554,7 +554,7 @@ class ClusterParameterGroup(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -562,7 +562,7 @@ class ClusterParameterGroup(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

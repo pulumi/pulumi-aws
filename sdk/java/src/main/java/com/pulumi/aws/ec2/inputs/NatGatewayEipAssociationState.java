@@ -17,29 +17,37 @@ public final class NatGatewayEipAssociationState extends com.pulumi.resources.Re
     public static final NatGatewayEipAssociationState Empty = new NatGatewayEipAssociationState();
 
     /**
-     * The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * ID of the Elastic IP Allocation to associate with the NAT Gateway.
      * 
      */
     @Import(name="allocationId")
     private @Nullable Output<String> allocationId;
 
     /**
-     * @return The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+     * @return ID of the Elastic IP Allocation to associate with the NAT Gateway.
      * 
      */
     public Optional<Output<String>> allocationId() {
         return Optional.ofNullable(this.allocationId);
     }
 
+    /**
+     * ID of the association between the Elastic IP address and the NAT Gateway.
+     * 
+     */
     @Import(name="associationId")
     private @Nullable Output<String> associationId;
 
+    /**
+     * @return ID of the association between the Elastic IP address and the NAT Gateway.
+     * 
+     */
     public Optional<Output<String>> associationId() {
         return Optional.ofNullable(this.associationId);
     }
 
     /**
-     * The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * ID of the NAT Gateway to associate the Elastic IP Allocation to.
      * 
      * The following arguments are optional:
      * 
@@ -48,7 +56,7 @@ public final class NatGatewayEipAssociationState extends com.pulumi.resources.Re
     private @Nullable Output<String> natGatewayId;
 
     /**
-     * @return The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+     * @return ID of the NAT Gateway to associate the Elastic IP Allocation to.
      * 
      * The following arguments are optional:
      * 
@@ -108,7 +116,7 @@ public final class NatGatewayEipAssociationState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param allocationId The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+         * @param allocationId ID of the Elastic IP Allocation to associate with the NAT Gateway.
          * 
          * @return builder
          * 
@@ -119,7 +127,7 @@ public final class NatGatewayEipAssociationState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param allocationId The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+         * @param allocationId ID of the Elastic IP Allocation to associate with the NAT Gateway.
          * 
          * @return builder
          * 
@@ -128,17 +136,29 @@ public final class NatGatewayEipAssociationState extends com.pulumi.resources.Re
             return allocationId(Output.of(allocationId));
         }
 
+        /**
+         * @param associationId ID of the association between the Elastic IP address and the NAT Gateway.
+         * 
+         * @return builder
+         * 
+         */
         public Builder associationId(@Nullable Output<String> associationId) {
             $.associationId = associationId;
             return this;
         }
 
+        /**
+         * @param associationId ID of the association between the Elastic IP address and the NAT Gateway.
+         * 
+         * @return builder
+         * 
+         */
         public Builder associationId(String associationId) {
             return associationId(Output.of(associationId));
         }
 
         /**
-         * @param natGatewayId The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+         * @param natGatewayId ID of the NAT Gateway to associate the Elastic IP Allocation to.
          * 
          * The following arguments are optional:
          * 
@@ -151,7 +171,7 @@ public final class NatGatewayEipAssociationState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param natGatewayId The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+         * @param natGatewayId ID of the NAT Gateway to associate the Elastic IP Allocation to.
          * 
          * The following arguments are optional:
          * 

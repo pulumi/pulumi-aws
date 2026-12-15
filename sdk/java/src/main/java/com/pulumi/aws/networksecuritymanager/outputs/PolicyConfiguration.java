@@ -3,6 +3,7 @@
 
 package com.pulumi.aws.networksecuritymanager.outputs;
 
+import com.pulumi.aws.networksecuritymanager.outputs.PolicyConfigurationIgwFirewallConfig;
 import com.pulumi.aws.networksecuritymanager.outputs.PolicyConfigurationWafConfig;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -14,7 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PolicyConfiguration {
     /**
-     * @return Whether to automatically remediate noncompliant resources.
+     * @return Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+     * 
+     */
+    private @Nullable PolicyConfigurationIgwFirewallConfig igwFirewallConfig;
+    /**
+     * @return Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
      * 
      */
     private Boolean remediationEnabled;
@@ -31,7 +37,14 @@ public final class PolicyConfiguration {
 
     private PolicyConfiguration() {}
     /**
-     * @return Whether to automatically remediate noncompliant resources.
+     * @return Internet Gateway Firewall-specific settings. Required for `IGW_FIREWALL` policies. See `igwFirewallConfig` below.
+     * 
+     */
+    public Optional<PolicyConfigurationIgwFirewallConfig> igwFirewallConfig() {
+        return Optional.ofNullable(this.igwFirewallConfig);
+    }
+    /**
+     * @return Whether to automatically remediate noncompliant resources. Must be `true` for `IGW_FIREWALL` policies.
      * 
      */
     public Boolean remediationEnabled() {
@@ -61,17 +74,25 @@ public final class PolicyConfiguration {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable PolicyConfigurationIgwFirewallConfig igwFirewallConfig;
         private Boolean remediationEnabled;
         private Boolean resourcesCleanUp;
         private @Nullable PolicyConfigurationWafConfig wafConfig;
         public Builder() {}
         public Builder(PolicyConfiguration defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.igwFirewallConfig = defaults.igwFirewallConfig;
     	      this.remediationEnabled = defaults.remediationEnabled;
     	      this.resourcesCleanUp = defaults.resourcesCleanUp;
     	      this.wafConfig = defaults.wafConfig;
         }
 
+        @CustomType.Setter
+        public Builder igwFirewallConfig(@Nullable PolicyConfigurationIgwFirewallConfig igwFirewallConfig) {
+
+            this.igwFirewallConfig = igwFirewallConfig;
+            return this;
+        }
         @CustomType.Setter
         public Builder remediationEnabled(Boolean remediationEnabled) {
             if (remediationEnabled == null) {
@@ -96,6 +117,7 @@ public final class PolicyConfiguration {
         }
         public PolicyConfiguration build() {
             final var _resultValue = new PolicyConfiguration();
+            _resultValue.igwFirewallConfig = igwFirewallConfig;
             _resultValue.remediationEnabled = remediationEnabled;
             _resultValue.resourcesCleanUp = resourcesCleanUp;
             _resultValue.wafConfig = wafConfig;

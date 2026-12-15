@@ -58,6 +58,7 @@ namespace Pulumi.Aws.S3.Inputs
         /// Prefix identifying one or more objects to which the rule applies. Use `Filter` instead, as this has been deprecated by Amazon S3.
         /// </summary>
         [Input("prefix")]
+        [Obsolete(@"Specify a prefix using 'filter' instead")]
         public Input<string>? Prefix { get; set; }
 
         /// <summary>

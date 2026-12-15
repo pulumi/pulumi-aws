@@ -205,6 +205,9 @@ namespace Pulumi.Aws.Ec2
     ///     var example = new Aws.Ec2.SecurityGroup("example", new()
     ///     {
     ///         Name = "izizavle",
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(delete: "2m"),
     ///     });
     /// 
     /// });

@@ -103,7 +103,7 @@ export class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly resourceArn: pulumi.Output<string>;
     /**
-     * The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      */
     declare public readonly routingPolicyLabel: pulumi.Output<string | undefined>;
     /**
@@ -227,7 +227,7 @@ export interface TransitGatewayRouteTableAttachmentState {
      */
     resourceArn?: pulumi.Input<string | undefined>;
     /**
-     * The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      */
     routingPolicyLabel?: pulumi.Input<string | undefined>;
     /**
@@ -263,7 +263,7 @@ export interface TransitGatewayRouteTableAttachmentArgs {
      */
     peeringId: pulumi.Input<string>;
     /**
-     * The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      */
     routingPolicyLabel?: pulumi.Input<string | undefined>;
     /**

@@ -125,6 +125,55 @@ namespace Pulumi.Aws.DirectConnect
     /// });
     /// ```
     /// 
+    /// ### Cross-Account VPN Gateway Association
+    /// 
+    /// This example creates a VPN Gateway in one AWS account (the proposer), creates a Direct Connect Gateway in a second AWS account (the accepter), proposes the association from the first account with an `aws.directconnect.GatewayAssociationProposal` resource, and accepts the proposal in the second account.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var proposer = Aws.GetCallerIdentity.Invoke();
+    /// 
+    ///     // Proposer's side: create the VPN Gateway and propose the association.
+    ///     var example = new Aws.Ec2.Vpc("example", new()
+    ///     {
+    ///         CidrBlock = "10.255.255.0/28",
+    ///     });
+    /// 
+    ///     var exampleVpnGateway = new Aws.Ec2.VpnGateway("example", new()
+    ///     {
+    ///         VpcId = example.Id,
+    ///     });
+    /// 
+    ///     // Accepter's side: create the Direct Connect Gateway and accept the proposal.
+    ///     var exampleGateway = new Aws.DirectConnect.Gateway("example", new()
+    ///     {
+    ///         Name = "example",
+    ///         AmazonSideAsn = "64512",
+    ///     });
+    /// 
+    ///     var exampleGatewayAssociationProposal = new Aws.DirectConnect.GatewayAssociationProposal("example", new()
+    ///     {
+    ///         DxGatewayId = exampleGateway.Id,
+    ///         DxGatewayOwnerAccountId = exampleGateway.OwnerAccountId,
+    ///         AssociatedGatewayId = exampleVpnGateway.Id,
+    ///     });
+    /// 
+    ///     var exampleGatewayAssociation = new Aws.DirectConnect.GatewayAssociation("example", new()
+    ///     {
+    ///         ProposalId = exampleGatewayAssociationProposal.Id,
+    ///         DxGatewayId = exampleGateway.Id,
+    ///         AssociatedGatewayOwnerAccountId = proposer.Apply(getCallerIdentityResult =&gt; getCallerIdentityResult.AccountId),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Using `pulumi import`, import Direct Connect gateway associations using `DxGatewayId` together with `AssociatedGatewayId`. For example:

@@ -27,17 +27,17 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy {
      */
     private @Nullable String conditionLogic;
     /**
-     * @return A block argument. Detailed Below.
+     * @return Block argument. Detailed Below.
      * 
      */
     private List<GetCoreNetworkPolicyDocumentAttachmentPolicyCondition> conditions;
     /**
-     * @return A user-defined description that further helps identify the rule.
+     * @return User-defined description that further helps identify the rule.
      * 
      */
     private @Nullable String description;
     /**
-     * @return An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
+     * @return Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
      * 
      */
     private Integer ruleNumber;
@@ -58,21 +58,21 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy {
         return Optional.ofNullable(this.conditionLogic);
     }
     /**
-     * @return A block argument. Detailed Below.
+     * @return Block argument. Detailed Below.
      * 
      */
     public List<GetCoreNetworkPolicyDocumentAttachmentPolicyCondition> conditions() {
         return this.conditions;
     }
     /**
-     * @return A user-defined description that further helps identify the rule.
+     * @return User-defined description that further helps identify the rule.
      * 
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
+     * @return Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
      * 
      */
     public Integer ruleNumber() {

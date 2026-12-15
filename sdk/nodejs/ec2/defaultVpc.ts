@@ -2,6 +2,9 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
+import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
@@ -116,6 +119,10 @@ export class DefaultVpc extends pulumi.CustomResource {
     declare public readonly ipv6IpamPoolId: pulumi.Output<string | undefined>;
     declare public readonly ipv6NetmaskLength: pulumi.Output<number | undefined>;
     declare public /*out*/ readonly mainRouteTableId: pulumi.Output<string>;
+    /**
+     * Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
+     */
+    declare public /*out*/ readonly networkFirewallAssociations: pulumi.Output<outputs.ec2.DefaultVpcNetworkFirewallAssociation[]>;
     declare public /*out*/ readonly ownerId: pulumi.Output<string>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
@@ -156,6 +163,7 @@ export class DefaultVpc extends pulumi.CustomResource {
             resourceInputs["ipv6IpamPoolId"] = state?.ipv6IpamPoolId;
             resourceInputs["ipv6NetmaskLength"] = state?.ipv6NetmaskLength;
             resourceInputs["mainRouteTableId"] = state?.mainRouteTableId;
+            resourceInputs["networkFirewallAssociations"] = state?.networkFirewallAssociations;
             resourceInputs["ownerId"] = state?.ownerId;
             resourceInputs["region"] = state?.region;
             resourceInputs["tags"] = state?.tags;
@@ -183,6 +191,7 @@ export class DefaultVpc extends pulumi.CustomResource {
             resourceInputs["instanceTenancy"] = undefined /*out*/;
             resourceInputs["ipv6AssociationId"] = undefined /*out*/;
             resourceInputs["mainRouteTableId"] = undefined /*out*/;
+            resourceInputs["networkFirewallAssociations"] = undefined /*out*/;
             resourceInputs["ownerId"] = undefined /*out*/;
             resourceInputs["tagsAll"] = undefined /*out*/;
         }
@@ -223,6 +232,10 @@ export interface DefaultVpcState {
     ipv6IpamPoolId?: pulumi.Input<string | undefined>;
     ipv6NetmaskLength?: pulumi.Input<number | undefined>;
     mainRouteTableId?: pulumi.Input<string | undefined>;
+    /**
+     * Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
+     */
+    networkFirewallAssociations?: pulumi.Input<pulumi.Input<inputs.ec2.DefaultVpcNetworkFirewallAssociation>[] | undefined>;
     ownerId?: pulumi.Input<string | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).

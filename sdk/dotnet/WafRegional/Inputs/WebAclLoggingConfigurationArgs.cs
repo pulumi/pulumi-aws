@@ -13,13 +13,13 @@ namespace Pulumi.Aws.WafRegional.Inputs
     public sealed class WebAclLoggingConfigurationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN of Kinesis Firehose Delivery Stream
+        /// ARN of Kinesis Firehose Delivery Stream.
         /// </summary>
         [Input("logDestination", required: true)]
         public Input<string> LogDestination { get; set; } = null!;
 
         /// <summary>
-        /// Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+        /// Configuration block containing parts of the request that you want redacted from the logs. See `RedactedFields` Block below for details.
         /// </summary>
         [Input("redactedFields")]
         public Input<Inputs.WebAclLoggingConfigurationRedactedFieldsArgs>? RedactedFields { get; set; }

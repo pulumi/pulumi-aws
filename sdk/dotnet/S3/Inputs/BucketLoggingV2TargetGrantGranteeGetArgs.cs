@@ -13,6 +13,7 @@ namespace Pulumi.Aws.S3.Inputs
     public sealed class BucketLoggingV2TargetGrantGranteeGetArgs : global::Pulumi.ResourceArgs
     {
         [Input("displayName")]
+        [Obsolete(@"display_name is deprecated. This attribute is no longer returned by AWS and will be removed in a future major version.")]
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>

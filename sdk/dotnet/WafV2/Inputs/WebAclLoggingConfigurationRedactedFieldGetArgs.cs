@@ -25,7 +25,7 @@ namespace Pulumi.Aws.WafV2.Inputs
         public Input<Inputs.WebAclLoggingConfigurationRedactedFieldQueryStringGetArgs>? QueryString { get; set; }
 
         /// <summary>
-        /// "SingleHeader" refers to the redaction of a single header. For more information, please see the details below under Single Header.
+        /// "SingleHeader" refers to the redaction of a single header. For more information, please see the details below under `SingleHeader` Block.
         /// </summary>
         [Input("singleHeader")]
         public Input<Inputs.WebAclLoggingConfigurationRedactedFieldSingleHeaderGetArgs>? SingleHeader { get; set; }

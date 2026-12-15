@@ -18,16 +18,12 @@ public final class UserAccessLoggingSettingsAssociationState extends com.pulumi.
     /**
      * ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
      * 
-     * The following arguments are optional:
-     * 
      */
     @Import(name="portalArn")
     private @Nullable Output<String> portalArn;
 
     /**
      * @return ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-     * 
-     * The following arguments are optional:
      * 
      */
     public Optional<Output<String>> portalArn() {
@@ -52,12 +48,16 @@ public final class UserAccessLoggingSettingsAssociationState extends com.pulumi.
     /**
      * ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Import(name="userAccessLoggingSettingsArn")
     private @Nullable Output<String> userAccessLoggingSettingsArn;
 
     /**
      * @return ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Optional<Output<String>> userAccessLoggingSettingsArn() {
@@ -93,8 +93,6 @@ public final class UserAccessLoggingSettingsAssociationState extends com.pulumi.
         /**
          * @param portalArn ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
          * 
-         * The following arguments are optional:
-         * 
          * @return builder
          * 
          */
@@ -105,8 +103,6 @@ public final class UserAccessLoggingSettingsAssociationState extends com.pulumi.
 
         /**
          * @param portalArn ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-         * 
-         * The following arguments are optional:
          * 
          * @return builder
          * 
@@ -139,6 +135,8 @@ public final class UserAccessLoggingSettingsAssociationState extends com.pulumi.
         /**
          * @param userAccessLoggingSettingsArn ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
          * 
+         * The following arguments are optional:
+         * 
          * @return builder
          * 
          */
@@ -149,6 +147,8 @@ public final class UserAccessLoggingSettingsAssociationState extends com.pulumi.
 
         /**
          * @param userAccessLoggingSettingsArn ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+         * 
+         * The following arguments are optional:
          * 
          * @return builder
          * 

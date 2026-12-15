@@ -36,6 +36,7 @@ namespace Pulumi.Aws.S3.Outputs
         /// <summary>
         /// Object key name prefix identifying one or more objects to which the rule applies. Must be less than or equal to 1024 characters in length. Defaults to an empty string (`""`) if `Filter` is not specified.
         /// </summary>
+        [Obsolete(@"prefix is deprecated. Use filter instead.")]
         public readonly string? Prefix;
         /// <summary>
         /// Priority associated with the rule. Priority should only be set if `Filter` is configured. If not provided, defaults to `0`. Priority must be unique between multiple rules.
@@ -75,7 +76,9 @@ namespace Pulumi.Aws.S3.Outputs
             ExistingObjectReplication = existingObjectReplication;
             Filter = filter;
             Id = id;
+#pragma warning disable CS0618
             Prefix = prefix;
+#pragma warning restore CS0618
             Priority = priority;
             SourceSelectionCriteria = sourceSelectionCriteria;
             Status = status;

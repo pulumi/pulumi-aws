@@ -23,7 +23,7 @@ public final class GetDomainClusterConfigNodeOptionNodeConfig {
      */
     private Boolean enabled;
     /**
-     * @return The instance type of a particular node type in the cluster.
+     * @return Instance type of a particular node type in the cluster.
      * 
      */
     private String type;
@@ -44,7 +44,7 @@ public final class GetDomainClusterConfigNodeOptionNodeConfig {
         return this.enabled;
     }
     /**
-     * @return The instance type of a particular node type in the cluster.
+     * @return Instance type of a particular node type in the cluster.
      * 
      */
     public String type() {

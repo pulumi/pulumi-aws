@@ -41,8 +41,7 @@ namespace Pulumi.Aws.LB
     ///         {
     ///             lbSg.Id,
     ///         },
-    ///         Subnets = .Select(subnet =&gt; 
-    ///         {
+    ///         Subnets = .Select(subnet =&gt; {
     ///             return subnet.Id;
     ///         }).ToList(),
     ///         EnableDeletionProtection = true,
@@ -70,8 +69,7 @@ namespace Pulumi.Aws.LB
     ///         Name = "test-lb-tf",
     ///         Internal = false,
     ///         LoadBalancerType = "network",
-    ///         Subnets = .Select(subnet =&gt; 
-    ///         {
+    ///         Subnets = .Select(subnet =&gt; {
     ///             return subnet.Id;
     ///         }).ToList(),
     ///         EnableDeletionProtection = true,

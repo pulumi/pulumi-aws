@@ -166,6 +166,10 @@ export interface GetFunctionArgs {
  */
 export interface GetFunctionResult {
     /**
+     * Accelerator (GPU) resource requirements for the Lambda function. See `acceleratorConfig` below.
+     */
+    readonly acceleratorConfigs: outputs.lambda.GetFunctionAcceleratorConfig[];
+    /**
      * Instruction set architecture for the Lambda function.
      */
     readonly architectures: string[];

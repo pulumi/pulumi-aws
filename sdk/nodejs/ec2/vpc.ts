@@ -2,6 +2,9 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
+import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
@@ -197,6 +200,10 @@ export class Vpc extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly mainRouteTableId: pulumi.Output<string>;
     /**
+     * Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+     */
+    declare public /*out*/ readonly networkFirewallAssociations: pulumi.Output<outputs.ec2.VpcNetworkFirewallAssociation[]>;
+    /**
      * ID of the AWS account that owns the VPC.
      */
     declare public /*out*/ readonly ownerId: pulumi.Output<string>;
@@ -245,6 +252,7 @@ export class Vpc extends pulumi.CustomResource {
             resourceInputs["ipv6IpamPoolId"] = state?.ipv6IpamPoolId;
             resourceInputs["ipv6NetmaskLength"] = state?.ipv6NetmaskLength;
             resourceInputs["mainRouteTableId"] = state?.mainRouteTableId;
+            resourceInputs["networkFirewallAssociations"] = state?.networkFirewallAssociations;
             resourceInputs["ownerId"] = state?.ownerId;
             resourceInputs["region"] = state?.region;
             resourceInputs["tags"] = state?.tags;
@@ -272,6 +280,7 @@ export class Vpc extends pulumi.CustomResource {
             resourceInputs["dhcpOptionsId"] = undefined /*out*/;
             resourceInputs["ipv6AssociationId"] = undefined /*out*/;
             resourceInputs["mainRouteTableId"] = undefined /*out*/;
+            resourceInputs["networkFirewallAssociations"] = undefined /*out*/;
             resourceInputs["ownerId"] = undefined /*out*/;
             resourceInputs["tagsAll"] = undefined /*out*/;
         }
@@ -360,6 +369,10 @@ export interface VpcState {
      * ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `aws.ec2.MainRouteTableAssociation`.
      */
     mainRouteTableId?: pulumi.Input<string | undefined>;
+    /**
+     * Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+     */
+    networkFirewallAssociations?: pulumi.Input<pulumi.Input<inputs.ec2.VpcNetworkFirewallAssociation>[] | undefined>;
     /**
      * ID of the AWS account that owns the VPC.
      */

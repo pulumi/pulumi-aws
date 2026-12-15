@@ -180,6 +180,12 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Output<Outputs.ScopeScopeConfiguration> ScopeConfiguration { get; private set; } = null!;
 
         /// <summary>
+        /// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `SubnetConnectivityOverride`.
+        /// </summary>
+        [Output("specializedScopeType")]
+        public Output<string?> SpecializedScopeType { get; private set; } = null!;
+
+        /// <summary>
         /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
@@ -269,6 +275,12 @@ namespace Pulumi.Aws.NetworkSecurityManager
         [Input("scopeConfiguration", required: true)]
         public Input<Inputs.ScopeScopeConfigurationArgs> ScopeConfiguration { get; set; } = null!;
 
+        /// <summary>
+        /// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `SubnetConnectivityOverride`.
+        /// </summary>
+        [Input("specializedScopeType")]
+        public Input<string>? SpecializedScopeType { get; set; }
+
         [Input("tags")]
         private InputMap<string>? _tags;
 
@@ -326,6 +338,12 @@ namespace Pulumi.Aws.NetworkSecurityManager
         /// </summary>
         [Input("scopeConfiguration")]
         public Input<Inputs.ScopeScopeConfigurationGetArgs>? ScopeConfiguration { get; set; }
+
+        /// <summary>
+        /// Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can't be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy's `SubnetConnectivityOverride`.
+        /// </summary>
+        [Input("specializedScopeType")]
+        public Input<string>? SpecializedScopeType { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;

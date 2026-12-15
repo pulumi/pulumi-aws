@@ -20,6 +20,8 @@ namespace Pulumi.Aws.Ec2TransitGateway
     /// 
     /// ## Example Usage
     /// 
+    /// ### Basic Usage
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -34,6 +36,102 @@ namespace Pulumi.Aws.Ec2TransitGateway
     ///         Tags = 
     ///         {
     ///             { "Name", "Example cross-account attachment" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Cross-Account Usage
+    /// 
+    /// This example creates a Transit Gateway in one AWS account (the accepter), shares it with a second AWS account (the VPC owner) using Resource Access Manager (RAM), attaches a VPC in the second account to the Transit Gateway, and accepts the attachment in the first account.
+    /// 
+    /// &gt; **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). For accounts outside the Organization, set `AllowExternalPrincipals = true` on the `aws.ram.ResourceShare`, accept the RAM invitation in the VPC owner's account with the `aws.ram.ResourceShareAccepter` resource, and add the accepter to the attachment's `DependsOn`.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var vpcOwner = Aws.GetCallerIdentity.Invoke();
+    /// 
+    ///     var available = Aws.GetAvailabilityZones.Invoke(new()
+    ///     {
+    ///         State = "available",
+    ///     });
+    /// 
+    ///     // Accepter's side: create and share the Transit Gateway.
+    ///     var example = new Aws.Ec2TransitGateway.TransitGateway("example", new()
+    ///     {
+    ///         Tags = 
+    ///         {
+    ///             { "Name", "example" },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleResourceShare = new Aws.Ram.ResourceShare("example", new()
+    ///     {
+    ///         Name = "example",
+    ///     });
+    /// 
+    ///     var exampleResourceAssociation = new Aws.Ram.ResourceAssociation("example", new()
+    ///     {
+    ///         ResourceArn = example.Arn,
+    ///         ResourceShareArn = exampleResourceShare.Arn,
+    ///     });
+    /// 
+    ///     var examplePrincipalAssociation = new Aws.Ram.PrincipalAssociation("example", new()
+    ///     {
+    ///         Principal = vpcOwner.Apply(getCallerIdentityResult =&gt; getCallerIdentityResult.AccountId),
+    ///         ResourceShareArn = exampleResourceShare.Arn,
+    ///     });
+    /// 
+    ///     // VPC owner's side: create the VPC and the attachment.
+    ///     var exampleVpc = new Aws.Ec2.Vpc("example", new()
+    ///     {
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var exampleSubnet = new Aws.Ec2.Subnet("example", new()
+    ///     {
+    ///         AvailabilityZone = available.Apply(getAvailabilityZonesResult =&gt; getAvailabilityZonesResult.Names[0]),
+    ///         CidrBlock = "10.0.0.0/24",
+    ///         VpcId = exampleVpc.Id,
+    ///     });
+    /// 
+    ///     var exampleVpcAttachment = new Aws.Ec2TransitGateway.VpcAttachment("example", new()
+    ///     {
+    ///         SubnetIds = new[]
+    ///         {
+    ///             exampleSubnet.Id,
+    ///         },
+    ///         TransitGatewayId = example.Id,
+    ///         VpcId = exampleVpc.Id,
+    ///         Tags = 
+    ///         {
+    ///             { "Name", "example" },
+    ///             { "Side", "Creator" },
+    ///         },
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             examplePrincipalAssociation,
+    ///             exampleResourceAssociation,
+    ///         },
+    ///     });
+    /// 
+    ///     // Accepter's side: accept the attachment.
+    ///     var exampleVpcAttachmentAccepter = new Aws.Ec2TransitGateway.VpcAttachmentAccepter("example", new()
+    ///     {
+    ///         TransitGatewayAttachmentId = exampleVpcAttachment.Id,
+    ///         Tags = 
+    ///         {
+    ///             { "Name", "example" },
+    ///             { "Side", "Accepter" },
     ///         },
     ///     });
     /// 

@@ -27,8 +27,8 @@ class IpSetArgs:
         """
         The set of arguments for constructing a IpSet resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['IpSetIpSetDescriptorArgs']]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
-        :param pulumi.Input[_builtins.str] name: The name or description of the IPSet.
+        :param pulumi.Input[Sequence[pulumi.Input['IpSetIpSetDescriptorArgs']]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ip_set_descriptor` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the IPSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if ip_set_descriptors is not None:
@@ -42,7 +42,7 @@ class IpSetArgs:
     @pulumi.getter(name="ipSetDescriptors")
     def ip_set_descriptors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IpSetIpSetDescriptorArgs']]]]:
         """
-        One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+        One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ip_set_descriptor` Block below for details.
         """
         return pulumi.get(self, "ip_set_descriptors")
 
@@ -54,7 +54,7 @@ class IpSetArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the IPSet.
+        Name or description of the IPSet.
         """
         return pulumi.get(self, "name")
 
@@ -85,9 +85,9 @@ class _IpSetState:
         """
         Input properties used for looking up and filtering IpSet resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF IPSet.
-        :param pulumi.Input[Sequence[pulumi.Input['IpSetIpSetDescriptorArgs']]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
-        :param pulumi.Input[_builtins.str] name: The name or description of the IPSet.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF IPSet.
+        :param pulumi.Input[Sequence[pulumi.Input['IpSetIpSetDescriptorArgs']]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ip_set_descriptor` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the IPSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if arn is not None:
@@ -103,7 +103,7 @@ class _IpSetState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the WAF IPSet.
+        ARN of the WAF IPSet.
         """
         return pulumi.get(self, "arn")
 
@@ -115,7 +115,7 @@ class _IpSetState:
     @pulumi.getter(name="ipSetDescriptors")
     def ip_set_descriptors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IpSetIpSetDescriptorArgs']]]]:
         """
-        One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+        One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ip_set_descriptor` Block below for details.
         """
         return pulumi.get(self, "ip_set_descriptors")
 
@@ -127,7 +127,7 @@ class _IpSetState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the IPSet.
+        Name or description of the IPSet.
         """
         return pulumi.get(self, "name")
 
@@ -192,8 +192,8 @@ class IpSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IpSetIpSetDescriptorArgs', 'IpSetIpSetDescriptorArgsDict', 'outputs.IpSetIpSetDescriptor']]]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
-        :param pulumi.Input[_builtins.str] name: The name or description of the IPSet.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IpSetIpSetDescriptorArgs', 'IpSetIpSetDescriptorArgsDict', 'outputs.IpSetIpSetDescriptor']]]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ip_set_descriptor` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the IPSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -286,9 +286,9 @@ class IpSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF IPSet.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['IpSetIpSetDescriptorArgs', 'IpSetIpSetDescriptorArgsDict', 'outputs.IpSetIpSetDescriptor']]]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
-        :param pulumi.Input[_builtins.str] name: The name or description of the IPSet.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF IPSet.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['IpSetIpSetDescriptorArgs', 'IpSetIpSetDescriptorArgsDict', 'outputs.IpSetIpSetDescriptor']]]] ip_set_descriptors: One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ip_set_descriptor` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the IPSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -319,7 +319,7 @@ class IpSet(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the WAF IPSet.
+        ARN of the WAF IPSet.
         """
         return pulumi.get(self, "arn")
 
@@ -327,7 +327,7 @@ class IpSet(pulumi.CustomResource):
     @pulumi.getter(name="ipSetDescriptors")
     def ip_set_descriptors(self) -> pulumi.Output[Optional[Sequence['outputs.IpSetIpSetDescriptor']]]:
         """
-        One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+        One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ip_set_descriptor` Block below for details.
         """
         return pulumi.get(self, "ip_set_descriptors")
 
@@ -335,7 +335,7 @@ class IpSet(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the IPSet.
+        Name or description of the IPSet.
         """
         return pulumi.get(self, "name")
 

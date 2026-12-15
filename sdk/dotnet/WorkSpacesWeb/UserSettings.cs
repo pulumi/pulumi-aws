@@ -155,7 +155,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<ImmutableDictionary<string, string>?> AdditionalEncryptionContext { get; private set; } = null!;
 
         /// <summary>
-        /// List of web portal ARNs to associate with the user settings.
+        /// List of web portal ARNs associated with the user settings.
         /// </summary>
         [Output("associatedPortalArns")]
         public Output<ImmutableArray<string>> AssociatedPortalArns { get; private set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<Outputs.UserSettingsCookieSynchronizationConfiguration?> CookieSynchronizationConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Output("copyAllowed")]
         public Output<string> CopyAllowed { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<string?> CustomerManagedKey { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Output("deepLinkAllowed")]
         public Output<string> DeepLinkAllowed { get; private set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<int?> DisconnectTimeoutInMinutes { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Output("downloadAllowed")]
         public Output<string> DownloadAllowed { get; private set; } = null!;
@@ -203,13 +203,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<int?> IdleDisconnectTimeoutInMinutes { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Output("pasteAllowed")]
         public Output<string> PasteAllowed { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Output("printAllowed")]
         public Output<string> PrintAllowed { get; private set; } = null!;
@@ -239,7 +239,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<Outputs.UserSettingsToolbarConfiguration?> ToolbarConfiguration { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -321,7 +321,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<Inputs.UserSettingsCookieSynchronizationConfigurationArgs>? CookieSynchronizationConfiguration { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("copyAllowed", required: true)]
         public Input<string> CopyAllowed { get; set; } = null!;
@@ -333,7 +333,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? CustomerManagedKey { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("deepLinkAllowed")]
         public Input<string>? DeepLinkAllowed { get; set; }
@@ -345,7 +345,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<int>? DisconnectTimeoutInMinutes { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("downloadAllowed", required: true)]
         public Input<string> DownloadAllowed { get; set; } = null!;
@@ -357,13 +357,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<int>? IdleDisconnectTimeoutInMinutes { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("pasteAllowed", required: true)]
         public Input<string> PasteAllowed { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("printAllowed", required: true)]
         public Input<string> PrintAllowed { get; set; } = null!;
@@ -393,7 +393,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<Inputs.UserSettingsToolbarConfigurationArgs>? ToolbarConfiguration { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         /// 
         /// The following arguments are optional:
         /// </summary>
@@ -424,7 +424,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         private InputList<string>? _associatedPortalArns;
 
         /// <summary>
-        /// List of web portal ARNs to associate with the user settings.
+        /// List of web portal ARNs associated with the user settings.
         /// </summary>
         public InputList<string> AssociatedPortalArns
         {
@@ -439,7 +439,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<Inputs.UserSettingsCookieSynchronizationConfigurationGetArgs>? CookieSynchronizationConfiguration { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("copyAllowed")]
         public Input<string>? CopyAllowed { get; set; }
@@ -451,7 +451,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<string>? CustomerManagedKey { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("deepLinkAllowed")]
         public Input<string>? DeepLinkAllowed { get; set; }
@@ -463,7 +463,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<int>? DisconnectTimeoutInMinutes { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("downloadAllowed")]
         public Input<string>? DownloadAllowed { get; set; }
@@ -475,13 +475,13 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<int>? IdleDisconnectTimeoutInMinutes { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("pasteAllowed")]
         public Input<string>? PasteAllowed { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
         /// </summary>
         [Input("printAllowed")]
         public Input<string>? PrintAllowed { get; set; }
@@ -523,7 +523,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Input<Inputs.UserSettingsToolbarConfigurationGetArgs>? ToolbarConfiguration { get; set; }
 
         /// <summary>
-        /// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+        /// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
         /// 
         /// The following arguments are optional:
         /// </summary>

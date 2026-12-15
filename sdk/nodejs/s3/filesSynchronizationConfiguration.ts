@@ -102,7 +102,7 @@ export class FilesSynchronizationConfiguration extends pulumi.CustomResource {
      */
     declare public readonly importDataRules: pulumi.Output<outputs.s3.FilesSynchronizationConfigurationImportDataRule[] | undefined>;
     /**
-     * Latest synchronization configuration version number.
+     * Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
      */
     declare public readonly latestVersionNumber: pulumi.Output<number>;
     /**
@@ -163,7 +163,7 @@ export interface FilesSynchronizationConfigurationState {
      */
     importDataRules?: pulumi.Input<pulumi.Input<inputs.s3.FilesSynchronizationConfigurationImportDataRule>[] | undefined>;
     /**
-     * Latest synchronization configuration version number.
+     * Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
      */
     latestVersionNumber?: pulumi.Input<number | undefined>;
     /**
@@ -191,7 +191,7 @@ export interface FilesSynchronizationConfigurationArgs {
      */
     importDataRules?: pulumi.Input<pulumi.Input<inputs.s3.FilesSynchronizationConfigurationImportDataRule>[] | undefined>;
     /**
-     * Latest synchronization configuration version number.
+     * Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
      */
     latestVersionNumber?: pulumi.Input<number | undefined>;
     /**

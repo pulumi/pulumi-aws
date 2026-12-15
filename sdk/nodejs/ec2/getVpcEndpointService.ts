@@ -166,9 +166,6 @@ export interface GetVpcEndpointServiceResult {
      * Supported IP address types.
      */
     readonly supportedIpAddressTypes: string[];
-    /**
-     * Map of tags assigned to the resource.
-     */
     readonly tags: {[key: string]: string};
     /**
      * Whether or not the service supports endpoint policies - `true` or `false`.

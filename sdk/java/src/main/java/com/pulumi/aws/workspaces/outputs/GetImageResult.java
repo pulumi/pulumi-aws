@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetImageResult {
     /**
-     * @return The description of the image.
+     * @return Description of the image.
      * 
      */
     private String description;
@@ -22,26 +22,30 @@ public final class GetImageResult {
     private String id;
     private String imageId;
     /**
-     * @return The name of the image.
+     * @return Name of the image.
      * 
      */
     private String name;
+    /**
+     * @return Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
+     * 
+     */
     private String operatingSystemType;
     private String region;
     /**
-     * @return Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+     * @return Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
      * 
      */
     private String requiredTenancy;
     /**
-     * @return The status of the image.
+     * @return Status of the image.
      * 
      */
     private String state;
 
     private GetImageResult() {}
     /**
-     * @return The description of the image.
+     * @return Description of the image.
      * 
      */
     public String description() {
@@ -58,12 +62,16 @@ public final class GetImageResult {
         return this.imageId;
     }
     /**
-     * @return The name of the image.
+     * @return Name of the image.
      * 
      */
     public String name() {
         return this.name;
     }
+    /**
+     * @return Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
+     * 
+     */
     public String operatingSystemType() {
         return this.operatingSystemType;
     }
@@ -71,14 +79,14 @@ public final class GetImageResult {
         return this.region;
     }
     /**
-     * @return Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+     * @return Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
      * 
      */
     public String requiredTenancy() {
         return this.requiredTenancy;
     }
     /**
-     * @return The status of the image.
+     * @return Status of the image.
      * 
      */
     public String state() {

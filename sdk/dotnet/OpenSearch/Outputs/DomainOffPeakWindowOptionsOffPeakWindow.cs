@@ -14,7 +14,7 @@ namespace Pulumi.Aws.OpenSearch.Outputs
     public sealed class DomainOffPeakWindowOptionsOffPeakWindow
     {
         /// <summary>
-        /// 10h window for updates
+        /// Configuration block for the 10-hour window for updates. Detailed below.
         /// </summary>
         public readonly Outputs.DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime? WindowStartTime;
 

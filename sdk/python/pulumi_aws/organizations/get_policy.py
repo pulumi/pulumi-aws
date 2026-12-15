@@ -64,7 +64,7 @@ class GetPolicyResult:
     @pulumi.getter(name="awsManaged")
     def aws_managed(self) -> _builtins.bool:
         """
-        Indicates if a policy is an AWS managed policy.
+        Whether the policy is an AWS managed policy.
         """
         return pulumi.get(self, "aws_managed")
 
@@ -72,7 +72,7 @@ class GetPolicyResult:
     @pulumi.getter
     def content(self) -> _builtins.str:
         """
-        The text content of the policy.
+        Text content of the policy.
         """
         return pulumi.get(self, "content")
 
@@ -80,7 +80,7 @@ class GetPolicyResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the policy.
+        Description of the policy.
         """
         return pulumi.get(self, "description")
 
@@ -96,7 +96,7 @@ class GetPolicyResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The friendly name of the policy.
+        Friendly name of the policy.
         """
         return pulumi.get(self, "name")
 
@@ -109,7 +109,7 @@ class GetPolicyResult:
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+        Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
         """
         return pulumi.get(self, "type")
 
@@ -138,7 +138,7 @@ def get_policy(policy_id: Optional[_builtins.str] = None,
     ## Example Usage
 
 
-    :param _builtins.str policy_id: The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+    :param _builtins.str policy_id: Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
     """
     __args__ = dict()
     __args__['policyId'] = policy_id
@@ -162,7 +162,7 @@ def get_policy_output(policy_id: pulumi.Input[Optional[_builtins.str]] = None,
     ## Example Usage
 
 
-    :param _builtins.str policy_id: The unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
+    :param _builtins.str policy_id: Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
     """
     __args__ = dict()
     __args__['policyId'] = policy_id

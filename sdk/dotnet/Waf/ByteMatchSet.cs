@@ -56,21 +56,19 @@ namespace Pulumi.Aws.Waf
     public partial class ByteMatchSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ARN of the byte match set.
+        /// ARN of the Byte Match Set.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the bytes (typically a string that corresponds
-        /// with ASCII characters) that you want to search for in web requests,
-        /// the location in requests that you want to search, and other settings.
+        /// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `ByteMatchTuples` Block below for details.
         /// </summary>
         [Output("byteMatchTuples")]
         public Output<ImmutableArray<Outputs.ByteMatchSetByteMatchTuple>> ByteMatchTuples { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description of the Byte Match Set.
+        /// Name or description of the Byte Match Set.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -125,9 +123,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.ByteMatchSetByteMatchTupleArgs>? _byteMatchTuples;
 
         /// <summary>
-        /// Specifies the bytes (typically a string that corresponds
-        /// with ASCII characters) that you want to search for in web requests,
-        /// the location in requests that you want to search, and other settings.
+        /// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `ByteMatchTuples` Block below for details.
         /// </summary>
         public InputList<Inputs.ByteMatchSetByteMatchTupleArgs> ByteMatchTuples
         {
@@ -136,7 +132,7 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// The name or description of the Byte Match Set.
+        /// Name or description of the Byte Match Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -150,7 +146,7 @@ namespace Pulumi.Aws.Waf
     public sealed class ByteMatchSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN of the byte match set.
+        /// ARN of the Byte Match Set.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
@@ -159,9 +155,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.ByteMatchSetByteMatchTupleGetArgs>? _byteMatchTuples;
 
         /// <summary>
-        /// Specifies the bytes (typically a string that corresponds
-        /// with ASCII characters) that you want to search for in web requests,
-        /// the location in requests that you want to search, and other settings.
+        /// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `ByteMatchTuples` Block below for details.
         /// </summary>
         public InputList<Inputs.ByteMatchSetByteMatchTupleGetArgs> ByteMatchTuples
         {
@@ -170,7 +164,7 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// The name or description of the Byte Match Set.
+        /// Name or description of the Byte Match Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

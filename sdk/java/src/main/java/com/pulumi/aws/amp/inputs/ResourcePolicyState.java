@@ -47,14 +47,14 @@ public final class ResourcePolicyState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Revision ID of the current resource-based policy.
+     * Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy&#39;s current revision. If omitted, it is computed and exported after apply.
      * 
      */
     @Import(name="revisionId")
     private @Nullable Output<String> revisionId;
 
     /**
-     * @return Revision ID of the current resource-based policy.
+     * @return Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy&#39;s current revision. If omitted, it is computed and exported after apply.
      * 
      */
     public Optional<Output<String>> revisionId() {
@@ -158,7 +158,7 @@ public final class ResourcePolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param revisionId Revision ID of the current resource-based policy.
+         * @param revisionId Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy&#39;s current revision. If omitted, it is computed and exported after apply.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class ResourcePolicyState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param revisionId Revision ID of the current resource-based policy.
+         * @param revisionId Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy&#39;s current revision. If omitted, it is computed and exported after apply.
          * 
          * @return builder
          * 

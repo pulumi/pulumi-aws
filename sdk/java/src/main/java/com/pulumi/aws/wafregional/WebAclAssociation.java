@@ -172,14 +172,14 @@ public class WebAclAssociation extends com.pulumi.resources.CustomResource {
         return this.resourceArn;
     }
     /**
-     * The ID of the WAF Regional WebACL to create an association.
+     * ID of the WAF Regional WebACL to create an association.
      * 
      */
     @Export(name="webAclId", refs={String.class}, tree="[0]")
     private Output<String> webAclId;
 
     /**
-     * @return The ID of the WAF Regional WebACL to create an association.
+     * @return ID of the WAF Regional WebACL to create an association.
      * 
      */
     public Output<String> webAclId() {

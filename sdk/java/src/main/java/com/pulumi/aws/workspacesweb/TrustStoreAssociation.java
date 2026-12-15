@@ -85,16 +85,12 @@ public class TrustStoreAssociation extends com.pulumi.resources.CustomResource {
     /**
      * ARN of the portal to associate with the trust store. Forces replacement if changed.
      * 
-     * The following arguments are optional:
-     * 
      */
     @Export(name="portalArn", refs={String.class}, tree="[0]")
     private Output<String> portalArn;
 
     /**
      * @return ARN of the portal to associate with the trust store. Forces replacement if changed.
-     * 
-     * The following arguments are optional:
      * 
      */
     public Output<String> portalArn() {
@@ -117,12 +113,16 @@ public class TrustStoreAssociation extends com.pulumi.resources.CustomResource {
     /**
      * ARN of the trust store to associate with the portal. Forces replacement if changed.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Export(name="trustStoreArn", refs={String.class}, tree="[0]")
     private Output<String> trustStoreArn;
 
     /**
      * @return ARN of the trust store to associate with the portal. Forces replacement if changed.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> trustStoreArn() {

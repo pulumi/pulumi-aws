@@ -101,12 +101,14 @@ namespace Pulumi.Aws.S3
         /// Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. This provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAccelerateConfiguration` instead.
         /// </summary>
         [Output("accelerationStatus")]
+        [Obsolete(@"acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.")]
         public Output<string> AccelerationStatus { get; private set; } = null!;
 
         /// <summary>
         /// [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `Private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `Private`. Conflicts with `Grant`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
         /// </summary>
         [Output("acl")]
+        [Obsolete(@"acl is deprecated. Use the aws.s3.BucketAcl resource instead.")]
         public Output<string> Acl { get; private set; } = null!;
 
         /// <summary>
@@ -155,6 +157,7 @@ namespace Pulumi.Aws.S3
         /// Rule of [Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html). See `CorsRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketCorsConfiguration` instead.
         /// </summary>
         [Output("corsRules")]
+        [Obsolete(@"cors_rule is deprecated. Use the aws.s3.BucketCorsConfiguration resource instead.")]
         public Output<ImmutableArray<Outputs.BucketCorsRule>> CorsRules { get; private set; } = null!;
 
         /// <summary>
@@ -167,6 +170,7 @@ namespace Pulumi.Aws.S3
         /// [ACL policy grant](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#sample-acl). See `Grant` Block below for details. Conflicts with `Acl`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
         /// </summary>
         [Output("grants")]
+        [Obsolete(@"grant is deprecated. Use the aws.s3.BucketAcl resource instead.")]
         public Output<ImmutableArray<Outputs.BucketGrant>> Grants { get; private set; } = null!;
 
         /// <summary>
@@ -179,18 +183,21 @@ namespace Pulumi.Aws.S3
         /// Configuration of [object lifecycle management](http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html). See `LifecycleRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLifecycleConfiguration` instead.
         /// </summary>
         [Output("lifecycleRules")]
+        [Obsolete(@"lifecycle_rule is deprecated. Use the aws.s3.BucketLifecycleConfiguration resource instead.")]
         public Output<ImmutableArray<Outputs.BucketLifecycleRule>> LifecycleRules { get; private set; } = null!;
 
         /// <summary>
         /// Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See `Logging` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLogging` instead.
         /// </summary>
         [Output("logging")]
+        [Obsolete(@"logging is deprecated. Use the aws.s3.BucketLogging resource instead.")]
         public Output<Outputs.BucketLogging> Logging { get; private set; } = null!;
 
         /// <summary>
         /// Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See `ObjectLockConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the `ObjectLockEnabled` parameter and the resource `aws.s3.BucketObjectLockConfiguration` instead.
         /// </summary>
         [Output("objectLockConfiguration")]
+        [Obsolete(@"object_lock_configuration is deprecated. Use the top-level parameter ObjectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.")]
         public Output<Outputs.BucketObjectLockConfiguration> ObjectLockConfiguration { get; private set; } = null!;
 
         /// <summary>
@@ -203,6 +210,7 @@ namespace Pulumi.Aws.S3
         /// Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), this provider may view the policy as constantly changing. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with this provider, see the AWS IAM Policy Document Guide. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketPolicy` instead.
         /// </summary>
         [Output("policy")]
+        [Obsolete(@"policy is deprecated. Use the aws.s3.BucketPolicy resource instead.")]
         public Output<string> Policy { get; private set; } = null!;
 
         /// <summary>
@@ -215,18 +223,21 @@ namespace Pulumi.Aws.S3
         /// Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See `ReplicationConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketReplicationConfig` instead.
         /// </summary>
         [Output("replicationConfiguration")]
+        [Obsolete(@"replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.")]
         public Output<Outputs.BucketReplicationConfiguration> ReplicationConfiguration { get; private set; } = null!;
 
         /// <summary>
         /// Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketRequestPaymentConfiguration` instead.
         /// </summary>
         [Output("requestPayer")]
+        [Obsolete(@"request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.")]
         public Output<string> RequestPayer { get; private set; } = null!;
 
         /// <summary>
         /// Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See `ServerSideEncryptionConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketServerSideEncryptionConfiguration` instead.
         /// </summary>
         [Output("serverSideEncryptionConfiguration")]
+        [Obsolete(@"server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.")]
         public Output<Outputs.BucketServerSideEncryptionConfiguration> ServerSideEncryptionConfiguration { get; private set; } = null!;
 
         /// <summary>
@@ -245,24 +256,28 @@ namespace Pulumi.Aws.S3
         /// Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See `Versioning` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketVersioning` instead.
         /// </summary>
         [Output("versioning")]
+        [Obsolete(@"versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.")]
         public Output<Outputs.BucketVersioning> Versioning { get; private set; } = null!;
 
         /// <summary>
         /// Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See `Website` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
         /// </summary>
         [Output("website")]
+        [Obsolete(@"website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.")]
         public Output<Outputs.BucketWebsite> Website { get; private set; } = null!;
 
         /// <summary>
         /// (**Deprecated**) Domain of the website endpoint, if the bucket is configured with a website. If not, this will be an empty string. This is used to create Route 53 alias records. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
         /// </summary>
         [Output("websiteDomain")]
+        [Obsolete(@"website_domain is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.")]
         public Output<string> WebsiteDomain { get; private set; } = null!;
 
         /// <summary>
         /// (**Deprecated**) Website endpoint, if the bucket is configured with a website. If not, this will be an empty string. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
         /// </summary>
         [Output("websiteEndpoint")]
+        [Obsolete(@"website_endpoint is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.")]
         public Output<string> WebsiteEndpoint { get; private set; } = null!;
 
 
@@ -320,12 +335,14 @@ namespace Pulumi.Aws.S3
         /// Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. This provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAccelerateConfiguration` instead.
         /// </summary>
         [Input("accelerationStatus")]
+        [Obsolete(@"acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.")]
         public Input<string>? AccelerationStatus { get; set; }
 
         /// <summary>
         /// [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `Private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `Private`. Conflicts with `Grant`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
         /// </summary>
         [Input("acl")]
+        [Obsolete(@"acl is deprecated. Use the aws.s3.BucketAcl resource instead.")]
         public InputUnion<string, Pulumi.Aws.S3.CannedAcl>? Acl { get; set; }
 
         /// <summary>
@@ -395,12 +412,14 @@ namespace Pulumi.Aws.S3
         /// Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See `Logging` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLogging` instead.
         /// </summary>
         [Input("logging")]
+        [Obsolete(@"logging is deprecated. Use the aws.s3.BucketLogging resource instead.")]
         public Input<Inputs.BucketLoggingArgs>? Logging { get; set; }
 
         /// <summary>
         /// Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See `ObjectLockConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the `ObjectLockEnabled` parameter and the resource `aws.s3.BucketObjectLockConfiguration` instead.
         /// </summary>
         [Input("objectLockConfiguration")]
+        [Obsolete(@"object_lock_configuration is deprecated. Use the top-level parameter ObjectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.")]
         public Input<Inputs.BucketObjectLockConfigurationArgs>? ObjectLockConfiguration { get; set; }
 
         /// <summary>
@@ -413,6 +432,7 @@ namespace Pulumi.Aws.S3
         /// Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), this provider may view the policy as constantly changing. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with this provider, see the AWS IAM Policy Document Guide. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketPolicy` instead.
         /// </summary>
         [Input("policy")]
+        [Obsolete(@"policy is deprecated. Use the aws.s3.BucketPolicy resource instead.")]
         public InputUnion<string, Inputs.PolicyDocumentArgs>? Policy { get; set; }
 
         /// <summary>
@@ -425,18 +445,21 @@ namespace Pulumi.Aws.S3
         /// Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See `ReplicationConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketReplicationConfig` instead.
         /// </summary>
         [Input("replicationConfiguration")]
+        [Obsolete(@"replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.")]
         public Input<Inputs.BucketReplicationConfigurationArgs>? ReplicationConfiguration { get; set; }
 
         /// <summary>
         /// Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketRequestPaymentConfiguration` instead.
         /// </summary>
         [Input("requestPayer")]
+        [Obsolete(@"request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.")]
         public Input<string>? RequestPayer { get; set; }
 
         /// <summary>
         /// Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See `ServerSideEncryptionConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketServerSideEncryptionConfiguration` instead.
         /// </summary>
         [Input("serverSideEncryptionConfiguration")]
+        [Obsolete(@"server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.")]
         public Input<Inputs.BucketServerSideEncryptionConfigurationArgs>? ServerSideEncryptionConfiguration { get; set; }
 
         [Input("tags")]
@@ -455,12 +478,14 @@ namespace Pulumi.Aws.S3
         /// Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See `Versioning` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketVersioning` instead.
         /// </summary>
         [Input("versioning")]
+        [Obsolete(@"versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.")]
         public Input<Inputs.BucketVersioningArgs>? Versioning { get; set; }
 
         /// <summary>
         /// Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See `Website` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
         /// </summary>
         [Input("website")]
+        [Obsolete(@"website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.")]
         public Input<Inputs.BucketWebsiteArgs>? Website { get; set; }
 
         public BucketArgs()
@@ -475,12 +500,14 @@ namespace Pulumi.Aws.S3
         /// Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. This provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAccelerateConfiguration` instead.
         /// </summary>
         [Input("accelerationStatus")]
+        [Obsolete(@"acceleration_status is deprecated. Use the aws.s3.BucketAccelerateConfiguration resource instead.")]
         public Input<string>? AccelerationStatus { get; set; }
 
         /// <summary>
         /// [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `Private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `Private`. Conflicts with `Grant`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
         /// </summary>
         [Input("acl")]
+        [Obsolete(@"acl is deprecated. Use the aws.s3.BucketAcl resource instead.")]
         public InputUnion<string, Pulumi.Aws.S3.CannedAcl>? Acl { get; set; }
 
         /// <summary>
@@ -580,12 +607,14 @@ namespace Pulumi.Aws.S3
         /// Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See `Logging` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLogging` instead.
         /// </summary>
         [Input("logging")]
+        [Obsolete(@"logging is deprecated. Use the aws.s3.BucketLogging resource instead.")]
         public Input<Inputs.BucketLoggingGetArgs>? Logging { get; set; }
 
         /// <summary>
         /// Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See `ObjectLockConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the `ObjectLockEnabled` parameter and the resource `aws.s3.BucketObjectLockConfiguration` instead.
         /// </summary>
         [Input("objectLockConfiguration")]
+        [Obsolete(@"object_lock_configuration is deprecated. Use the top-level parameter ObjectLockEnabled and the aws.s3.BucketObjectLockConfiguration resource instead.")]
         public Input<Inputs.BucketObjectLockConfigurationGetArgs>? ObjectLockConfiguration { get; set; }
 
         /// <summary>
@@ -598,6 +627,7 @@ namespace Pulumi.Aws.S3
         /// Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), this provider may view the policy as constantly changing. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with this provider, see the AWS IAM Policy Document Guide. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketPolicy` instead.
         /// </summary>
         [Input("policy")]
+        [Obsolete(@"policy is deprecated. Use the aws.s3.BucketPolicy resource instead.")]
         public InputUnion<string, Inputs.PolicyDocumentGetArgs>? Policy { get; set; }
 
         /// <summary>
@@ -610,18 +640,21 @@ namespace Pulumi.Aws.S3
         /// Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See `ReplicationConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketReplicationConfig` instead.
         /// </summary>
         [Input("replicationConfiguration")]
+        [Obsolete(@"replication_configuration is deprecated. Use the aws.s3.BucketReplicationConfig resource instead.")]
         public Input<Inputs.BucketReplicationConfigurationGetArgs>? ReplicationConfiguration { get; set; }
 
         /// <summary>
         /// Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketRequestPaymentConfiguration` instead.
         /// </summary>
         [Input("requestPayer")]
+        [Obsolete(@"request_payer is deprecated. Use the aws.s3.BucketRequestPaymentConfiguration resource instead.")]
         public Input<string>? RequestPayer { get; set; }
 
         /// <summary>
         /// Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See `ServerSideEncryptionConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketServerSideEncryptionConfiguration` instead.
         /// </summary>
         [Input("serverSideEncryptionConfiguration")]
+        [Obsolete(@"server_side_encryption_configuration is deprecated. Use the aws.s3.BucketServerSideEncryptionConfiguration resource instead.")]
         public Input<Inputs.BucketServerSideEncryptionConfigurationGetArgs>? ServerSideEncryptionConfiguration { get; set; }
 
         [Input("tags")]
@@ -652,24 +685,28 @@ namespace Pulumi.Aws.S3
         /// Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See `Versioning` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketVersioning` instead.
         /// </summary>
         [Input("versioning")]
+        [Obsolete(@"versioning is deprecated. Use the aws.s3.BucketVersioning resource instead.")]
         public Input<Inputs.BucketVersioningGetArgs>? Versioning { get; set; }
 
         /// <summary>
         /// Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See `Website` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
         /// </summary>
         [Input("website")]
+        [Obsolete(@"website is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.")]
         public Input<Inputs.BucketWebsiteGetArgs>? Website { get; set; }
 
         /// <summary>
         /// (**Deprecated**) Domain of the website endpoint, if the bucket is configured with a website. If not, this will be an empty string. This is used to create Route 53 alias records. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
         /// </summary>
         [Input("websiteDomain")]
+        [Obsolete(@"website_domain is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.")]
         public Input<string>? WebsiteDomain { get; set; }
 
         /// <summary>
         /// (**Deprecated**) Website endpoint, if the bucket is configured with a website. If not, this will be an empty string. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
         /// </summary>
         [Input("websiteEndpoint")]
+        [Obsolete(@"website_endpoint is deprecated. Use the aws.s3.BucketWebsiteConfiguration resource instead.")]
         public Input<string>? WebsiteEndpoint { get; set; }
 
         public BucketState()

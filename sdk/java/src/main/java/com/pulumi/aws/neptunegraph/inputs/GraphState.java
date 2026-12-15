@@ -21,14 +21,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     public static final GraphState Empty = new GraphState();
 
     /**
-     * (String) Graph resource ARN
+     * Graph resource ARN.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return (String) Graph resource ARN
+     * @return Graph resource ARN.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -36,14 +36,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled.
+     * Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled. Default: `true`.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled.
+     * @return Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled. Default: `true`.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -51,14 +51,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+     * Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+     * @return Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -66,14 +66,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+     * User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
      * 
      */
     @Import(name="graphName")
     private @Nullable Output<String> graphName;
 
     /**
-     * @return Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+     * @return User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
      * 
      */
     public Optional<Output<String>> graphName() {
@@ -81,14 +81,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Allows user to specify name prefix and have remainder of name automatically generated.
+     * Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
      * 
      */
     @Import(name="graphNamePrefix")
     private @Nullable Output<String> graphNamePrefix;
 
     /**
-     * @return Allows user to specify name prefix and have remainder of name automatically generated.
+     * @return Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
      * 
      */
     public Optional<Output<String>> graphNamePrefix() {
@@ -96,14 +96,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+     * ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
      * 
      */
     @Import(name="kmsKeyIdentifier")
     private @Nullable Output<String> kmsKeyIdentifier;
 
     /**
-     * @return The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+     * @return ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
      * 
      */
     public Optional<Output<String>> kmsKeyIdentifier() {
@@ -111,7 +111,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+     * Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
      * 
      * The following arguments are optional:
      * 
@@ -120,7 +120,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> provisionedMemory;
 
     /**
-     * @return The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+     * @return Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
      * 
      * The following arguments are optional:
      * 
@@ -130,14 +130,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+     * Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
      * 
      */
     @Import(name="publicConnectivity")
     private @Nullable Output<Boolean> publicConnectivity;
 
     /**
-     * @return Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+     * @return Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
      * 
      */
     public Optional<Output<Boolean>> publicConnectivity() {
@@ -160,14 +160,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+     * Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
      * 
      */
     @Import(name="replicaCount")
     private @Nullable Output<Integer> replicaCount;
 
     /**
-     * @return Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+     * @return Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
      * 
      */
     public Optional<Output<Integer>> replicaCount() {
@@ -190,14 +190,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -212,14 +212,14 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Vector Search Configuration (see below for nested schema of vector_search_configuration)
+     * Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
      * 
      */
     @Import(name="vectorSearchConfiguration")
     private @Nullable Output<GraphVectorSearchConfigurationArgs> vectorSearchConfiguration;
 
     /**
-     * @return Vector Search Configuration (see below for nested schema of vector_search_configuration)
+     * @return Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
      * 
      */
     public Optional<Output<GraphVectorSearchConfigurationArgs>> vectorSearchConfiguration() {
@@ -264,7 +264,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn (String) Graph resource ARN
+         * @param arn Graph resource ARN.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn (String) Graph resource ARN
+         * @param arn Graph resource ARN.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled.
+         * @param deletionProtection Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled. Default: `true`.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled.
+         * @param deletionProtection Value that indicates whether the Graph has deletion protection enabled. The graph can&#39;t be deleted when deletion protection is enabled. Default: `true`.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+         * @param endpoint Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoint (String) The connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
+         * @param endpoint Connection endpoint for the graph. For example: `g-12a3bcdef4.us-east-1.neptune-graph.amazonaws.com`
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param graphName Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+         * @param graphName User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param graphName Contains a user-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier.
+         * @param graphName User-supplied name for the Graph. If omitted, Terraform will assign a random, unique identifier. Conflicts with `graphNamePrefix`.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param graphNamePrefix Allows user to specify name prefix and have remainder of name automatically generated.
+         * @param graphNamePrefix Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param graphNamePrefix Allows user to specify name prefix and have remainder of name automatically generated.
+         * @param graphNamePrefix Creates a unique name beginning with the specified prefix. Conflicts with `graphName`.
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsKeyIdentifier The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+         * @param kmsKeyIdentifier ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsKeyIdentifier The ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
+         * @param kmsKeyIdentifier ARN for the KMS encryption key. By Default, Neptune Analytics will use an AWS provided key (&#34;AWS_OWNED_KEY&#34;). This parameter is used if you want to encrypt the graph using a KMS Customer Managed Key (CMK).
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param provisionedMemory The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+         * @param provisionedMemory Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
          * 
          * The following arguments are optional:
          * 
@@ -403,7 +403,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param provisionedMemory The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
+         * @param provisionedMemory Provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
          * 
          * The following arguments are optional:
          * 
@@ -415,7 +415,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicConnectivity Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+         * @param publicConnectivity Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
          * 
          * @return builder
          * 
@@ -426,7 +426,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicConnectivity Specifies whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication.  When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet.  When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC.
+         * @param publicConnectivity Whether the Graph can be reached over the internet. Access to all graphs requires IAM authentication. When the Graph is publicly reachable, its DNS endpoint resolves to the public IP address from the internet. When the Graph isn&#39;t publicly reachable, you need to create a PrivateGraphEndpoint in a given VPC to ensure the DNS name resolves to a private IP address that is reachable from the VPC. Default: `false`.
          * 
          * @return builder
          * 
@@ -457,7 +457,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+         * @param replicaCount Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
          * 
          * @return builder
          * 
@@ -468,7 +468,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicaCount Specifies the number of replicas you want when finished. All replicas will be provisioned in different availability zones.  Replica Count should always be less than or equal to 2.
+         * @param replicaCount Number of replicas you want when finished. All replicas will be provisioned in different availability zones. Replica Count should always be less than or equal to 2. Default: `1`.
          * 
          * @return builder
          * 
@@ -499,7 +499,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -510,7 +510,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -529,7 +529,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vectorSearchConfiguration Vector Search Configuration (see below for nested schema of vector_search_configuration)
+         * @param vectorSearchConfiguration Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class GraphState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vectorSearchConfiguration Vector Search Configuration (see below for nested schema of vector_search_configuration)
+         * @param vectorSearchConfiguration Vector search configuration for the graph. See `vectorSearchConfiguration` Block for details.
          * 
          * @return builder
          * 

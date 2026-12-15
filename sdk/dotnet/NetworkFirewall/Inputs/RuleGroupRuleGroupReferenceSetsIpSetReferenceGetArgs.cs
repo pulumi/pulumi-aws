@@ -16,7 +16,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<Inputs.RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceGetArgs>? _ipSetReferences;
 
         /// <summary>
-        /// Set of configuration blocks that define the IP Reference information. See IP Set Reference below for details.
+        /// Configuration block that defines the IP Reference information. See `IpSetReference` below for details.
         /// </summary>
         public InputList<Inputs.RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReferenceGetArgs> IpSetReferences
         {
@@ -24,6 +24,9 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
             set => _ipSetReferences = value;
         }
 
+        /// <summary>
+        /// Unique alphanumeric string to identify the `IpSet`.
+        /// </summary>
         [Input("key", required: true)]
         public Input<string> Key { get; set; } = null!;
 

@@ -32,14 +32,14 @@ public final class WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs exte
     }
 
     /**
-     * The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+     * Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+     * @return Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
      * 
      */
     public Output<String> type() {
@@ -93,7 +93,7 @@ public final class WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs exte
         }
 
         /**
-         * @param type The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * @param type Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs exte
         }
 
         /**
-         * @param type The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+         * @param type Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
          * 
          * @return builder
          * 

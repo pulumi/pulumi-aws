@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aws.NetworkSecurityManager
 {
     /// <summary>
-    /// Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced.
+    /// Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF, AWS Shield Advanced or the Internet Gateway Firewall.
     /// 
     /// Changes to a policy are published unless `IsPublished` is `False`.
     /// 
@@ -78,6 +78,94 @@ namespace Pulumi.Aws.NetworkSecurityManager
     /// });
     /// ```
     /// 
+    /// ### Internet Gateway Firewall Policy
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var publicSubnets = new Aws.NetworkSecurityManager.Scope("public_subnets", new()
+    ///     {
+    ///         ScopeConfiguration = new Aws.NetworkSecurityManager.Inputs.ScopeScopeConfigurationArgs
+    ///         {
+    ///             ResourceScopes = new[]
+    ///             {
+    ///                 new Aws.NetworkSecurityManager.Inputs.ScopeScopeConfigurationResourceScopeArgs
+    ///                 {
+    ///                     Include = new Aws.NetworkSecurityManager.Inputs.ScopeScopeConfigurationResourceScopeIncludeArgs
+    ///                     {
+    ///                         Expression = new Aws.NetworkSecurityManager.Inputs.ScopeScopeConfigurationResourceScopeIncludeExpressionArgs
+    ///                         {
+    ///                             Criteria = new Aws.NetworkSecurityManager.Inputs.ScopeScopeConfigurationResourceScopeIncludeExpressionCriteriaArgs
+    ///                             {
+    ///                                 Tags = 
+    ///                                 {
+    ///                                     { "Tier", "public" },
+    ///                                 },
+    ///                             },
+    ///                         },
+    ///                     },
+    ///                     ResourceType = "AWS::EC2::Subnet",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "public-subnets",
+    ///         SpecializedScopeType = "IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE",
+    ///     });
+    /// 
+    ///     var defaultAction = new Aws.NetworkSecurityManager.Rule("default_action", new()
+    ///     {
+    ///         Name = "igw-default-action",
+    ///         FirewallType = "IGW_FIREWALL",
+    ///         Type = "INSPECTION",
+    ///         Configuration = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["FirewallDefaultAction"] = "DROP",
+    ///         }),
+    ///     });
+    /// 
+    ///     var example = new Aws.NetworkSecurityManager.Policy("example", new()
+    ///     {
+    ///         Configuration = new Aws.NetworkSecurityManager.Inputs.PolicyConfigurationArgs
+    ///         {
+    ///             IgwFirewallConfig = new Aws.NetworkSecurityManager.Inputs.PolicyConfigurationIgwFirewallConfigArgs
+    ///             {
+    ///                 SubnetConnectivityOverrides = new[]
+    ///                 {
+    ///                     new Aws.NetworkSecurityManager.Inputs.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs
+    ///                     {
+    ///                         ConnectivityType = "bidirectional",
+    ///                         ScopeArns = new[]
+    ///                         {
+    ///                             publicSubnets.Arn,
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 DefaultSubnetConnectivity = "outbound-only",
+    ///             },
+    ///             RemediationEnabled = true,
+    ///             ResourcesCleanUp = true,
+    ///         },
+    ///         TemplateOrRules = new[]
+    ///         {
+    ///             new Aws.NetworkSecurityManager.Inputs.PolicyTemplateOrRuleArgs
+    ///             {
+    ///                 RuleIdentifier = defaultAction.Arn,
+    ///             },
+    ///         },
+    ///         Name = "baseline-igw-firewall",
+    ///         FirewallType = "IGW_FIREWALL",
+    ///         Priority = 3,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// ### Identity Schema
@@ -114,7 +202,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        /// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         /// </summary>
         [Output("firewallType")]
         public Output<string> FirewallType { get; private set; } = null!;
@@ -158,7 +246,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
 
         /// <summary>
-        /// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `TemplateOrRule` below.
+        /// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `TemplateOrRule` below.
         /// 
         /// &gt; **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `CreateBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         /// </summary>
@@ -224,7 +312,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        /// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         /// </summary>
         [Input("firewallType", required: true)]
         public Input<string> FirewallType { get; set; } = null!;
@@ -271,7 +359,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         private InputList<Inputs.PolicyTemplateOrRuleArgs>? _templateOrRules;
 
         /// <summary>
-        /// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `TemplateOrRule` below.
+        /// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `TemplateOrRule` below.
         /// 
         /// &gt; **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `CreateBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         /// </summary>
@@ -308,7 +396,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        /// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         /// </summary>
         [Input("firewallType")]
         public Input<string>? FirewallType { get; set; }
@@ -367,7 +455,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         private InputList<Inputs.PolicyTemplateOrRuleGetArgs>? _templateOrRules;
 
         /// <summary>
-        /// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `TemplateOrRule` below.
+        /// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `TemplateOrRule` below.
         /// 
         /// &gt; **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `CreateBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         /// </summary>

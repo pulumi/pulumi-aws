@@ -350,6 +350,27 @@ class Channel(pulumi.CustomResource):
         example = aws.ivs.Channel("example", name="channel-1")
         ```
 
+        ### With Recording Configuration
+
+        This example records broadcasts from the channel to an S3 bucket. To start streaming, configure streaming software with the channel's `ingest_endpoint` and the stream key from the `ivs_get_stream_key` data source.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.s3.Bucket("example", bucket_prefix="example-ivs-recordings-")
+        example_recording_configuration = aws.ivs.RecordingConfiguration("example",
+            destination_configuration={
+                "s3": {
+                    "bucket_name": example.id,
+                },
+            },
+            name="example")
+        example_channel = aws.ivs.Channel("example",
+            name="example",
+            recording_configuration_arn=example_recording_configuration.arn)
+        ```
+
         ## Import
 
         ### Identity Schema
@@ -393,6 +414,27 @@ class Channel(pulumi.CustomResource):
         import pulumi_aws as aws
 
         example = aws.ivs.Channel("example", name="channel-1")
+        ```
+
+        ### With Recording Configuration
+
+        This example records broadcasts from the channel to an S3 bucket. To start streaming, configure streaming software with the channel's `ingest_endpoint` and the stream key from the `ivs_get_stream_key` data source.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.s3.Bucket("example", bucket_prefix="example-ivs-recordings-")
+        example_recording_configuration = aws.ivs.RecordingConfiguration("example",
+            destination_configuration={
+                "s3": {
+                    "bucket_name": example.id,
+                },
+            },
+            name="example")
+        example_channel = aws.ivs.Channel("example",
+            name="example",
+            recording_configuration_arn=example_recording_configuration.arn)
         ```
 
         ## Import

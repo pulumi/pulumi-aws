@@ -80,9 +80,6 @@ class GetVpcDhcpOptionsResult:
     @_builtins.property
     @pulumi.getter(name="dhcpOptionsId")
     def dhcp_options_id(self) -> _builtins.str:
-        """
-        EC2 DHCP Options ID
-        """
         return pulumi.get(self, "dhcp_options_id")
 
     @_builtins.property

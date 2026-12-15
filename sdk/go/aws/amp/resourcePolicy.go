@@ -214,7 +214,7 @@ type ResourcePolicy struct {
 	PolicyDocument pulumi.StringOutput `pulumi:"policyDocument"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// Revision ID of the current resource-based policy.
+	// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
 	RevisionId pulumi.StringOutput             `pulumi:"revisionId"`
 	Timeouts   ResourcePolicyTimeoutsPtrOutput `pulumi:"timeouts"`
 	// ID of the workspace to attach the resource-based policy to.
@@ -263,7 +263,7 @@ type resourcePolicyState struct {
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Revision ID of the current resource-based policy.
+	// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
 	RevisionId *string                 `pulumi:"revisionId"`
 	Timeouts   *ResourcePolicyTimeouts `pulumi:"timeouts"`
 	// ID of the workspace to attach the resource-based policy to.
@@ -277,7 +277,7 @@ type ResourcePolicyState struct {
 	PolicyDocument pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Revision ID of the current resource-based policy.
+	// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
 	RevisionId pulumi.StringPtrInput
 	Timeouts   ResourcePolicyTimeoutsPtrInput
 	// ID of the workspace to attach the resource-based policy to.
@@ -301,7 +301,7 @@ type resourcePolicyArgs struct {
 	PolicyDocument string `pulumi:"policyDocument"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Revision ID of the current resource-based policy.
+	// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
 	RevisionId *string                 `pulumi:"revisionId"`
 	Timeouts   *ResourcePolicyTimeouts `pulumi:"timeouts"`
 	// ID of the workspace to attach the resource-based policy to.
@@ -316,7 +316,7 @@ type ResourcePolicyArgs struct {
 	PolicyDocument pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Revision ID of the current resource-based policy.
+	// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
 	RevisionId pulumi.StringPtrInput
 	Timeouts   ResourcePolicyTimeoutsPtrInput
 	// ID of the workspace to attach the resource-based policy to.
@@ -422,7 +422,7 @@ func (o ResourcePolicyOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourcePolicy) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// Revision ID of the current resource-based policy.
+// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
 func (o ResourcePolicyOutput) RevisionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourcePolicy) pulumi.StringOutput { return v.RevisionId }).(pulumi.StringOutput)
 }

@@ -48,12 +48,19 @@ func hasNonComputedTagsAndTagsAll(_ string, res shim.Resource) bool {
 		return false
 	}
 	// Skip resources that don't have tags_all.
-	_, ok = res.Schema().GetOk("tags_all")
+	tagsAllF, ok := res.Schema().GetOk("tags_all")
 	if !ok {
 		return false
 	}
 	// tags must be non-computed.
 	if tagsF.Computed() && !tagsF.Optional() {
+		return false
+	}
+	// tags_all must be configurable (not computed-only). Resources with
+	// Computed-only tags_all (e.g. tftags.TagsSchemaComputedOnly()) reject
+	// configured values during validation and do not need applyTags or
+	// MarkAsComputedOnly overrides.
+	if tagsAllF.Computed() && !tagsAllF.Optional() {
 		return false
 	}
 	return true

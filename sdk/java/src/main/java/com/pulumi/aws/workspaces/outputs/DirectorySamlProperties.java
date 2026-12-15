@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DirectorySamlProperties {
     /**
-     * @return The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+     * @return Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
      * 
      */
     private @Nullable String relayStateParameterName;
@@ -22,14 +22,14 @@ public final class DirectorySamlProperties {
      */
     private @Nullable String status;
     /**
-     * @return The SAML 2.0 identity provider (IdP) user access URL.
+     * @return SAML 2.0 identity provider (IdP) user access URL.
      * 
      */
     private @Nullable String userAccessUrl;
 
     private DirectorySamlProperties() {}
     /**
-     * @return The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+     * @return Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
      * 
      */
     public Optional<String> relayStateParameterName() {
@@ -43,7 +43,7 @@ public final class DirectorySamlProperties {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The SAML 2.0 identity provider (IdP) user access URL.
+     * @return SAML 2.0 identity provider (IdP) user access URL.
      * 
      */
     public Optional<String> userAccessUrl() {

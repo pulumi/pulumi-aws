@@ -250,21 +250,21 @@ public class DataProtectionSettings extends com.pulumi.resources.CustomResource 
         return this.dataProtectionSettingsArn;
     }
     /**
-     * The description of the data protection settings.
+     * Description of the data protection settings.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the data protection settings.
+     * @return Description of the data protection settings.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The display name of the data protection settings.
+     * Display name of the data protection settings.
      * 
      * The following arguments are optional:
      * 
@@ -273,7 +273,7 @@ public class DataProtectionSettings extends com.pulumi.resources.CustomResource 
     private Output<String> displayName;
 
     /**
-     * @return The display name of the data protection settings.
+     * @return Display name of the data protection settings.
      * 
      * The following arguments are optional:
      * 
@@ -282,14 +282,14 @@ public class DataProtectionSettings extends com.pulumi.resources.CustomResource 
         return this.displayName;
     }
     /**
-     * The inline redaction configuration of the data protection settings. Detailed below.
+     * Inline redaction configuration of the data protection settings. Detailed below.
      * 
      */
     @Export(name="inlineRedactionConfiguration", refs={DataProtectionSettingsInlineRedactionConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ DataProtectionSettingsInlineRedactionConfiguration> inlineRedactionConfiguration;
 
     /**
-     * @return The inline redaction configuration of the data protection settings. Detailed below.
+     * @return Inline redaction configuration of the data protection settings. Detailed below.
      * 
      */
     public Output<Optional<DataProtectionSettingsInlineRedactionConfiguration>> inlineRedactionConfiguration() {

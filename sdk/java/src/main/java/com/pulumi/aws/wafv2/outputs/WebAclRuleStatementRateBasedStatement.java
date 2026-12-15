@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class WebAclRuleStatementRateBasedStatement {
     /**
-     * @return Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+     * @return Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
      * 
      */
     private String aggregateKeyType;
@@ -50,7 +50,7 @@ public final class WebAclRuleStatementRateBasedStatement {
 
     private WebAclRuleStatementRateBasedStatement() {}
     /**
-     * @return Setting that indicates how to aggregate the request counts. Defaults to `IP`. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
+     * @return Setting that indicates how to aggregate the request counts. Valid values: `IP`, `FORWARDED_IP`, `CUSTOM_KEYS`, `CONSTANT`.
      * 
      */
     public String aggregateKeyType() {

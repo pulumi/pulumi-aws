@@ -53,12 +53,12 @@ namespace Pulumi.Aws.Billing
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["viewArns"] = .Select(view =&gt; 
-        ///         {
+        ///         ["viewArns"] = .Select(view =&gt; {
         ///             return view.Arn;
         ///         }).ToList(),
-        ///         ["primaryViewArnByName"] = .Where(view =&gt; view.Name == "Primary View").Select(view =&gt; 
-        ///         {
+        ///         ["primaryViewArnByName"] = .Where(view =&gt; {
+        ///             return view.Name == "Primary View";
+        ///         }).Select(view =&gt; {
         ///             return view.Arn;
         ///         }).ToList()[0],
         ///     };
@@ -110,12 +110,12 @@ namespace Pulumi.Aws.Billing
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["viewArns"] = .Select(view =&gt; 
-        ///         {
+        ///         ["viewArns"] = .Select(view =&gt; {
         ///             return view.Arn;
         ///         }).ToList(),
-        ///         ["primaryViewArnByName"] = .Where(view =&gt; view.Name == "Primary View").Select(view =&gt; 
-        ///         {
+        ///         ["primaryViewArnByName"] = .Where(view =&gt; {
+        ///             return view.Name == "Primary View";
+        ///         }).Select(view =&gt; {
         ///             return view.Arn;
         ///         }).ToList()[0],
         ///     };
@@ -167,12 +167,12 @@ namespace Pulumi.Aws.Billing
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["viewArns"] = .Select(view =&gt; 
-        ///         {
+        ///         ["viewArns"] = .Select(view =&gt; {
         ///             return view.Arn;
         ///         }).ToList(),
-        ///         ["primaryViewArnByName"] = .Where(view =&gt; view.Name == "Primary View").Select(view =&gt; 
-        ///         {
+        ///         ["primaryViewArnByName"] = .Where(view =&gt; {
+        ///             return view.Name == "Primary View";
+        ///         }).Select(view =&gt; {
         ///             return view.Arn;
         ///         }).ToList()[0],
         ///     };

@@ -79,15 +79,17 @@ type DefaultSubnet struct {
 	EnableResourceNameDnsAaaaRecordOnLaunch pulumi.BoolPtrOutput   `pulumi:"enableResourceNameDnsAaaaRecordOnLaunch"`
 	ExistingDefaultSubnet                   pulumi.BoolOutput      `pulumi:"existingDefaultSubnet"`
 	// Whether destroying the resource deletes the default subnet. Default: `false`
-	ForceDestroy                   pulumi.BoolPtrOutput `pulumi:"forceDestroy"`
-	Ipv6CidrBlock                  pulumi.StringOutput  `pulumi:"ipv6CidrBlock"`
-	Ipv6CidrBlockAssociationId     pulumi.StringOutput  `pulumi:"ipv6CidrBlockAssociationId"`
-	Ipv6Native                     pulumi.BoolPtrOutput `pulumi:"ipv6Native"`
-	MapCustomerOwnedIpOnLaunch     pulumi.BoolPtrOutput `pulumi:"mapCustomerOwnedIpOnLaunch"`
-	MapPublicIpOnLaunch            pulumi.BoolPtrOutput `pulumi:"mapPublicIpOnLaunch"`
-	OutpostArn                     pulumi.StringOutput  `pulumi:"outpostArn"`
-	OwnerId                        pulumi.StringOutput  `pulumi:"ownerId"`
-	PrivateDnsHostnameTypeOnLaunch pulumi.StringOutput  `pulumi:"privateDnsHostnameTypeOnLaunch"`
+	ForceDestroy               pulumi.BoolPtrOutput `pulumi:"forceDestroy"`
+	Ipv6CidrBlock              pulumi.StringOutput  `pulumi:"ipv6CidrBlock"`
+	Ipv6CidrBlockAssociationId pulumi.StringOutput  `pulumi:"ipv6CidrBlockAssociationId"`
+	Ipv6Native                 pulumi.BoolPtrOutput `pulumi:"ipv6Native"`
+	MapCustomerOwnedIpOnLaunch pulumi.BoolPtrOutput `pulumi:"mapCustomerOwnedIpOnLaunch"`
+	MapPublicIpOnLaunch        pulumi.BoolPtrOutput `pulumi:"mapPublicIpOnLaunch"`
+	// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+	NetworkFirewallConnectivityType pulumi.StringOutput `pulumi:"networkFirewallConnectivityType"`
+	OutpostArn                      pulumi.StringOutput `pulumi:"outpostArn"`
+	OwnerId                         pulumi.StringOutput `pulumi:"ownerId"`
+	PrivateDnsHostnameTypeOnLaunch  pulumi.StringOutput `pulumi:"privateDnsHostnameTypeOnLaunch"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 	Region  pulumi.StringOutput    `pulumi:"region"`
 	Tags    pulumi.StringMapOutput `pulumi:"tags"`
@@ -148,15 +150,17 @@ type defaultSubnetState struct {
 	EnableResourceNameDnsAaaaRecordOnLaunch *bool   `pulumi:"enableResourceNameDnsAaaaRecordOnLaunch"`
 	ExistingDefaultSubnet                   *bool   `pulumi:"existingDefaultSubnet"`
 	// Whether destroying the resource deletes the default subnet. Default: `false`
-	ForceDestroy                   *bool   `pulumi:"forceDestroy"`
-	Ipv6CidrBlock                  *string `pulumi:"ipv6CidrBlock"`
-	Ipv6CidrBlockAssociationId     *string `pulumi:"ipv6CidrBlockAssociationId"`
-	Ipv6Native                     *bool   `pulumi:"ipv6Native"`
-	MapCustomerOwnedIpOnLaunch     *bool   `pulumi:"mapCustomerOwnedIpOnLaunch"`
-	MapPublicIpOnLaunch            *bool   `pulumi:"mapPublicIpOnLaunch"`
-	OutpostArn                     *string `pulumi:"outpostArn"`
-	OwnerId                        *string `pulumi:"ownerId"`
-	PrivateDnsHostnameTypeOnLaunch *string `pulumi:"privateDnsHostnameTypeOnLaunch"`
+	ForceDestroy               *bool   `pulumi:"forceDestroy"`
+	Ipv6CidrBlock              *string `pulumi:"ipv6CidrBlock"`
+	Ipv6CidrBlockAssociationId *string `pulumi:"ipv6CidrBlockAssociationId"`
+	Ipv6Native                 *bool   `pulumi:"ipv6Native"`
+	MapCustomerOwnedIpOnLaunch *bool   `pulumi:"mapCustomerOwnedIpOnLaunch"`
+	MapPublicIpOnLaunch        *bool   `pulumi:"mapPublicIpOnLaunch"`
+	// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+	NetworkFirewallConnectivityType *string `pulumi:"networkFirewallConnectivityType"`
+	OutpostArn                      *string `pulumi:"outpostArn"`
+	OwnerId                         *string `pulumi:"ownerId"`
+	PrivateDnsHostnameTypeOnLaunch  *string `pulumi:"privateDnsHostnameTypeOnLaunch"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 	Region  *string           `pulumi:"region"`
 	Tags    map[string]string `pulumi:"tags"`
@@ -185,15 +189,17 @@ type DefaultSubnetState struct {
 	EnableResourceNameDnsAaaaRecordOnLaunch pulumi.BoolPtrInput
 	ExistingDefaultSubnet                   pulumi.BoolPtrInput
 	// Whether destroying the resource deletes the default subnet. Default: `false`
-	ForceDestroy                   pulumi.BoolPtrInput
-	Ipv6CidrBlock                  pulumi.StringPtrInput
-	Ipv6CidrBlockAssociationId     pulumi.StringPtrInput
-	Ipv6Native                     pulumi.BoolPtrInput
-	MapCustomerOwnedIpOnLaunch     pulumi.BoolPtrInput
-	MapPublicIpOnLaunch            pulumi.BoolPtrInput
-	OutpostArn                     pulumi.StringPtrInput
-	OwnerId                        pulumi.StringPtrInput
-	PrivateDnsHostnameTypeOnLaunch pulumi.StringPtrInput
+	ForceDestroy               pulumi.BoolPtrInput
+	Ipv6CidrBlock              pulumi.StringPtrInput
+	Ipv6CidrBlockAssociationId pulumi.StringPtrInput
+	Ipv6Native                 pulumi.BoolPtrInput
+	MapCustomerOwnedIpOnLaunch pulumi.BoolPtrInput
+	MapPublicIpOnLaunch        pulumi.BoolPtrInput
+	// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+	NetworkFirewallConnectivityType pulumi.StringPtrInput
+	OutpostArn                      pulumi.StringPtrInput
+	OwnerId                         pulumi.StringPtrInput
+	PrivateDnsHostnameTypeOnLaunch  pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
 	Region  pulumi.StringPtrInput
 	Tags    pulumi.StringMapInput
@@ -422,6 +428,11 @@ func (o DefaultSubnetOutput) MapCustomerOwnedIpOnLaunch() pulumi.BoolPtrOutput {
 
 func (o DefaultSubnetOutput) MapPublicIpOnLaunch() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DefaultSubnet) pulumi.BoolPtrOutput { return v.MapPublicIpOnLaunch }).(pulumi.BoolPtrOutput)
+}
+
+// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+func (o DefaultSubnetOutput) NetworkFirewallConnectivityType() pulumi.StringOutput {
+	return o.ApplyT(func(v *DefaultSubnet) pulumi.StringOutput { return v.NetworkFirewallConnectivityType }).(pulumi.StringOutput)
 }
 
 func (o DefaultSubnetOutput) OutpostArn() pulumi.StringOutput {

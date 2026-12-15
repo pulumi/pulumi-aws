@@ -21,23 +21,31 @@ class Smsvoicev2ProtectConfigurationArgs:
     def __init__(__self__, *,
                  deletion_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  mms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 mms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  rcs_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 rcs_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  sms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 sms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 voice_default_status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Smsvoicev2ProtectConfiguration resource.
 
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Whether deletion protection is enabled. When `true`, the protect configuration can't be deleted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mms_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] mms_default_status: Protect status for every country not listed in `mms_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcs_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] rcs_default_status: Protect status for every country not listed in `rcs_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `sms_default_status` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[_builtins.str] sms_default_status: Protect status for every country not listed in `sms_country_rules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voice_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] voice_default_status: Protect status for every country not listed in `voice_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
                
-               > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+               > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
                
                > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
         """
@@ -45,16 +53,24 @@ class Smsvoicev2ProtectConfigurationArgs:
             pulumi.set(__self__, "deletion_protection_enabled", deletion_protection_enabled)
         if mms_country_rules is not None:
             pulumi.set(__self__, "mms_country_rules", mms_country_rules)
+        if mms_default_status is not None:
+            pulumi.set(__self__, "mms_default_status", mms_default_status)
         if rcs_country_rules is not None:
             pulumi.set(__self__, "rcs_country_rules", rcs_country_rules)
+        if rcs_default_status is not None:
+            pulumi.set(__self__, "rcs_default_status", rcs_default_status)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if sms_country_rules is not None:
             pulumi.set(__self__, "sms_country_rules", sms_country_rules)
+        if sms_default_status is not None:
+            pulumi.set(__self__, "sms_default_status", sms_default_status)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if voice_country_rules is not None:
             pulumi.set(__self__, "voice_country_rules", voice_country_rules)
+        if voice_default_status is not None:
+            pulumi.set(__self__, "voice_default_status", voice_default_status)
 
     @_builtins.property
     @pulumi.getter(name="deletionProtectionEnabled")
@@ -72,7 +88,7 @@ class Smsvoicev2ProtectConfigurationArgs:
     @pulumi.getter(name="mmsCountryRules")
     def mms_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mms_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "mms_country_rules")
 
@@ -81,16 +97,40 @@ class Smsvoicev2ProtectConfigurationArgs:
         pulumi.set(self, "mms_country_rules", value)
 
     @_builtins.property
+    @pulumi.getter(name="mmsDefaultStatus")
+    def mms_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `mms_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "mms_default_status")
+
+    @mms_default_status.setter
+    def mms_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mms_default_status", value)
+
+    @_builtins.property
     @pulumi.getter(name="rcsCountryRules")
     def rcs_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcs_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "rcs_country_rules")
 
     @rcs_country_rules.setter
     def rcs_country_rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "rcs_country_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rcsDefaultStatus")
+    def rcs_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `rcs_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "rcs_default_status")
+
+    @rcs_default_status.setter
+    def rcs_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rcs_default_status", value)
 
     @_builtins.property
     @pulumi.getter
@@ -108,13 +148,25 @@ class Smsvoicev2ProtectConfigurationArgs:
     @pulumi.getter(name="smsCountryRules")
     def sms_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `sms_default_status` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
         """
         return pulumi.get(self, "sms_country_rules")
 
     @sms_country_rules.setter
     def sms_country_rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "sms_country_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="smsDefaultStatus")
+    def sms_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `sms_country_rules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "sms_default_status")
+
+    @sms_default_status.setter
+    def sms_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sms_default_status", value)
 
     @_builtins.property
     @pulumi.getter
@@ -132,17 +184,29 @@ class Smsvoicev2ProtectConfigurationArgs:
     @pulumi.getter(name="voiceCountryRules")
     def voice_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
-
-        > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
-
-        > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voice_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "voice_country_rules")
 
     @voice_country_rules.setter
     def voice_country_rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "voice_country_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="voiceDefaultStatus")
+    def voice_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `voice_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+
+        > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
+
+        > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+        """
+        return pulumi.get(self, "voice_default_status")
+
+    @voice_default_status.setter
+    def voice_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "voice_default_status", value)
 
 
 @pulumi.input_type
@@ -153,12 +217,16 @@ class _Smsvoicev2ProtectConfigurationState:
                  created_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
                  deletion_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  mms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 mms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  rcs_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 rcs_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  sms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 sms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 voice_default_status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Smsvoicev2ProtectConfiguration resources.
 
@@ -166,15 +234,19 @@ class _Smsvoicev2ProtectConfigurationState:
         :param pulumi.Input[_builtins.str] arn: ARN of the protect configuration.
         :param pulumi.Input[_builtins.str] created_timestamp: Time when the protect configuration was created, in [RFC3339 format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8).
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Whether deletion protection is enabled. When `true`, the protect configuration can't be deleted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mms_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] mms_default_status: Protect status for every country not listed in `mms_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcs_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] rcs_default_status: Protect status for every country not listed in `rcs_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `sms_default_status` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[_builtins.str] sms_default_status: Protect status for every country not listed in `sms_country_rules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voice_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] voice_default_status: Protect status for every country not listed in `voice_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
                
-               > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+               > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
                
                > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
         """
@@ -188,18 +260,26 @@ class _Smsvoicev2ProtectConfigurationState:
             pulumi.set(__self__, "deletion_protection_enabled", deletion_protection_enabled)
         if mms_country_rules is not None:
             pulumi.set(__self__, "mms_country_rules", mms_country_rules)
+        if mms_default_status is not None:
+            pulumi.set(__self__, "mms_default_status", mms_default_status)
         if rcs_country_rules is not None:
             pulumi.set(__self__, "rcs_country_rules", rcs_country_rules)
+        if rcs_default_status is not None:
+            pulumi.set(__self__, "rcs_default_status", rcs_default_status)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if sms_country_rules is not None:
             pulumi.set(__self__, "sms_country_rules", sms_country_rules)
+        if sms_default_status is not None:
+            pulumi.set(__self__, "sms_default_status", sms_default_status)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if tags_all is not None:
             pulumi.set(__self__, "tags_all", tags_all)
         if voice_country_rules is not None:
             pulumi.set(__self__, "voice_country_rules", voice_country_rules)
+        if voice_default_status is not None:
+            pulumi.set(__self__, "voice_default_status", voice_default_status)
 
     @_builtins.property
     @pulumi.getter(name="accountDefault")
@@ -253,7 +333,7 @@ class _Smsvoicev2ProtectConfigurationState:
     @pulumi.getter(name="mmsCountryRules")
     def mms_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mms_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "mms_country_rules")
 
@@ -262,16 +342,40 @@ class _Smsvoicev2ProtectConfigurationState:
         pulumi.set(self, "mms_country_rules", value)
 
     @_builtins.property
+    @pulumi.getter(name="mmsDefaultStatus")
+    def mms_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `mms_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "mms_default_status")
+
+    @mms_default_status.setter
+    def mms_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mms_default_status", value)
+
+    @_builtins.property
     @pulumi.getter(name="rcsCountryRules")
     def rcs_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcs_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "rcs_country_rules")
 
     @rcs_country_rules.setter
     def rcs_country_rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "rcs_country_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rcsDefaultStatus")
+    def rcs_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `rcs_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "rcs_default_status")
+
+    @rcs_default_status.setter
+    def rcs_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rcs_default_status", value)
 
     @_builtins.property
     @pulumi.getter
@@ -289,13 +393,25 @@ class _Smsvoicev2ProtectConfigurationState:
     @pulumi.getter(name="smsCountryRules")
     def sms_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `sms_default_status` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
         """
         return pulumi.get(self, "sms_country_rules")
 
     @sms_country_rules.setter
     def sms_country_rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "sms_country_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="smsDefaultStatus")
+    def sms_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `sms_country_rules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "sms_default_status")
+
+    @sms_default_status.setter
+    def sms_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sms_default_status", value)
 
     @_builtins.property
     @pulumi.getter
@@ -325,17 +441,29 @@ class _Smsvoicev2ProtectConfigurationState:
     @pulumi.getter(name="voiceCountryRules")
     def voice_country_rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
-
-        > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
-
-        > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voice_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "voice_country_rules")
 
     @voice_country_rules.setter
     def voice_country_rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "voice_country_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="voiceDefaultStatus")
+    def voice_default_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `voice_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+
+        > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
+
+        > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
+        """
+        return pulumi.get(self, "voice_default_status")
+
+    @voice_default_status.setter
+    def voice_default_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "voice_default_status", value)
 
 
 @pulumi.type_token("aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration")
@@ -346,11 +474,15 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  deletion_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  mms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 mms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  rcs_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 rcs_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  sms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 sms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 voice_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages an AWS End User Messaging SMS Protect Configuration. A protect configuration sets country rules that allow, block, monitor, or filter messages sent to each destination country.
@@ -387,9 +519,27 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
             })
         ```
 
+        ### Default Status
+
+        Block SMS messages to every country except the United States and Canada:
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.pinpoint.Smsvoicev2ProtectConfiguration("example",
+            sms_default_status="BLOCK",
+            sms_country_rules={
+                "CA": "ALLOW",
+                "US": "ALLOW",
+            })
+        ```
+
         ## Import
 
         > **Note:** AWS doesn't allow deleting a protect configuration while it is associated with a configuration set, is the account default, or has deletion protection enabled.
+
+        > **Note:** AWS doesn't store a default status. After import, the `*_default_status` arguments are unset, and every country whose status isn't `ALLOW` appears in the `*_country_rules` maps. If the configuration sets a default status, the first plan after import shows a difference. Applying it changes no country only if the configured default status and country rules describe the imported rules. Otherwise, Terraform updates the countries to match the configuration.
 
         ### Identity Schema
 
@@ -412,14 +562,18 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Whether deletion protection is enabled. When `true`, the protect configuration can't be deleted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mms_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] mms_default_status: Protect status for every country not listed in `mms_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcs_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] rcs_default_status: Protect status for every country not listed in `rcs_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `sms_default_status` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[_builtins.str] sms_default_status: Protect status for every country not listed in `sms_country_rules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voice_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] voice_default_status: Protect status for every country not listed in `voice_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
                
-               > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+               > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
                
                > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
         """
@@ -464,9 +618,27 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
             })
         ```
 
+        ### Default Status
+
+        Block SMS messages to every country except the United States and Canada:
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        example = aws.pinpoint.Smsvoicev2ProtectConfiguration("example",
+            sms_default_status="BLOCK",
+            sms_country_rules={
+                "CA": "ALLOW",
+                "US": "ALLOW",
+            })
+        ```
+
         ## Import
 
         > **Note:** AWS doesn't allow deleting a protect configuration while it is associated with a configuration set, is the account default, or has deletion protection enabled.
+
+        > **Note:** AWS doesn't store a default status. After import, the `*_default_status` arguments are unset, and every country whose status isn't `ALLOW` appears in the `*_country_rules` maps. If the configuration sets a default status, the first plan after import shows a difference. Applying it changes no country only if the configured default status and country rules describe the imported rules. Otherwise, Terraform updates the countries to match the configuration.
 
         ### Identity Schema
 
@@ -503,11 +675,15 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  deletion_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  mms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 mms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  rcs_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 rcs_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  sms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 sms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 voice_default_status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -519,11 +695,15 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
 
             __props__.__dict__["deletion_protection_enabled"] = deletion_protection_enabled
             __props__.__dict__["mms_country_rules"] = mms_country_rules
+            __props__.__dict__["mms_default_status"] = mms_default_status
             __props__.__dict__["rcs_country_rules"] = rcs_country_rules
+            __props__.__dict__["rcs_default_status"] = rcs_default_status
             __props__.__dict__["region"] = region
             __props__.__dict__["sms_country_rules"] = sms_country_rules
+            __props__.__dict__["sms_default_status"] = sms_default_status
             __props__.__dict__["tags"] = tags
             __props__.__dict__["voice_country_rules"] = voice_country_rules
+            __props__.__dict__["voice_default_status"] = voice_default_status
             __props__.__dict__["account_default"] = None
             __props__.__dict__["arn"] = None
             __props__.__dict__["created_timestamp"] = None
@@ -543,12 +723,16 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
             created_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
             deletion_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             mms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            mms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
             rcs_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            rcs_default_status: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             sms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            sms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'Smsvoicev2ProtectConfiguration':
+            voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            voice_default_status: pulumi.Input[Optional[_builtins.str]] = None) -> 'Smsvoicev2ProtectConfiguration':
         """
         Get an existing Smsvoicev2ProtectConfiguration resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -560,15 +744,19 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] arn: ARN of the protect configuration.
         :param pulumi.Input[_builtins.str] created_timestamp: Time when the protect configuration was created, in [RFC3339 format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8).
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Whether deletion protection is enabled. When `true`, the protect configuration can't be deleted.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] mms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mms_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] mms_default_status: Protect status for every country not listed in `mms_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] rcs_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcs_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] rcs_default_status: Protect status for every country not listed in `rcs_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] sms_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `sms_default_status` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
+        :param pulumi.Input[_builtins.str] sms_default_status: Protect status for every country not listed in `sms_country_rules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] voice_country_rules: Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voice_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        :param pulumi.Input[_builtins.str] voice_default_status: Protect status for every country not listed in `voice_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
                
-               > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+               > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
                
                > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
         """
@@ -581,12 +769,16 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
         __props__.__dict__["created_timestamp"] = created_timestamp
         __props__.__dict__["deletion_protection_enabled"] = deletion_protection_enabled
         __props__.__dict__["mms_country_rules"] = mms_country_rules
+        __props__.__dict__["mms_default_status"] = mms_default_status
         __props__.__dict__["rcs_country_rules"] = rcs_country_rules
+        __props__.__dict__["rcs_default_status"] = rcs_default_status
         __props__.__dict__["region"] = region
         __props__.__dict__["sms_country_rules"] = sms_country_rules
+        __props__.__dict__["sms_default_status"] = sms_default_status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["tags_all"] = tags_all
         __props__.__dict__["voice_country_rules"] = voice_country_rules
+        __props__.__dict__["voice_default_status"] = voice_default_status
         return Smsvoicev2ProtectConfiguration(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -597,24 +789,32 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
             created_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
             deletion_protection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             mms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            mms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
             rcs_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            rcs_default_status: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             sms_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            sms_default_status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+            voice_country_rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            voice_default_status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountDefault"] = account_default
         __props__["arn"] = arn
         __props__["createdTimestamp"] = created_timestamp
         __props__["deletionProtectionEnabled"] = deletion_protection_enabled
         __props__["mmsCountryRules"] = mms_country_rules
+        __props__["mmsDefaultStatus"] = mms_default_status
         __props__["rcsCountryRules"] = rcs_country_rules
+        __props__["rcsDefaultStatus"] = rcs_default_status
         __props__["region"] = region
         __props__["smsCountryRules"] = sms_country_rules
+        __props__["smsDefaultStatus"] = sms_default_status
         __props__["tags"] = tags
         __props__["tagsAll"] = tags_all
         __props__["voiceCountryRules"] = voice_country_rules
+        __props__["voiceDefaultStatus"] = voice_default_status
         return pulumi.runtime.exists_resource(None, 'aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -653,17 +853,33 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="mmsCountryRules")
     def mms_country_rules(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mms_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "mms_country_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="mmsDefaultStatus")
+    def mms_default_status(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `mms_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "mms_default_status")
 
     @_builtins.property
     @pulumi.getter(name="rcsCountryRules")
     def rcs_country_rules(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcs_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
         """
         return pulumi.get(self, "rcs_country_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="rcsDefaultStatus")
+    def rcs_default_status(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `rcs_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "rcs_default_status")
 
     @_builtins.property
     @pulumi.getter
@@ -677,9 +893,17 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="smsCountryRules")
     def sms_country_rules(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `sms_default_status` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
         """
         return pulumi.get(self, "sms_country_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="smsDefaultStatus")
+    def sms_default_status(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `sms_country_rules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+        """
+        return pulumi.get(self, "sms_default_status")
 
     @_builtins.property
     @pulumi.getter
@@ -701,11 +925,19 @@ class Smsvoicev2ProtectConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="voiceCountryRules")
     def voice_country_rules(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+        Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voice_default_status` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+        """
+        return pulumi.get(self, "voice_country_rules")
 
-        > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+    @_builtins.property
+    @pulumi.getter(name="voiceDefaultStatus")
+    def voice_default_status(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Protect status for every country not listed in `voice_country_rules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+
+        > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
 
         > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
         """
-        return pulumi.get(self, "voice_country_rules")
+        return pulumi.get(self, "voice_default_status")
 

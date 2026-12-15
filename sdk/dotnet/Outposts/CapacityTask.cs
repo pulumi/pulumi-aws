@@ -87,6 +87,9 @@ namespace Pulumi.Aws.Outposts
     ///         OutpostIdentifier = "op-1234567890abcdef",
     ///         TaskActionOnBlockingInstances = "WAIT_FOR_EVACUATION",
     ///         AssetId = example.Apply(getAssetsResult =&gt; getAssetsResult.AssetIds[0]),
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "90m", delete: "15m"),
     ///     });
     /// 
     /// });

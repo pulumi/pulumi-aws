@@ -18,14 +18,14 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
     public static final IpSetArgs Empty = new IpSetArgs();
 
     /**
-     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
      * 
      */
     @Import(name="ipSetDescriptors")
     private @Nullable Output<List<IpSetIpSetDescriptorArgs>> ipSetDescriptors;
 
     /**
-     * @return One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+     * @return One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
      * 
      */
     public Optional<Output<List<IpSetIpSetDescriptorArgs>>> ipSetDescriptors() {
@@ -33,14 +33,14 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description of the IPSet.
+     * Name or description of the IPSet.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the IPSet.
+     * @return Name or description of the IPSet.
      * 
      */
     public Optional<Output<String>> name() {
@@ -73,7 +73,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+         * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+         * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+         * @param ipSetDescriptors One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the IPSet.
+         * @param name Name or description of the IPSet.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class IpSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the IPSet.
+         * @param name Name or description of the IPSet.
          * 
          * @return builder
          * 

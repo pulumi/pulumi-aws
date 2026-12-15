@@ -82,7 +82,7 @@ namespace Pulumi.Aws.SecretsManager
     ///         ["example"] = Std.Jsondecode.Invoke(new()
     ///         {
     ///             Input = exampleAwsSecretsmanagerSecretVersion.SecretString,
-    ///         }).Apply(invoke =&gt; invoke.Result?.Key1),
+    ///         }).Apply(invoke =&gt; invoke.Result["key1"]),
     ///     };
     /// });
     /// ```
@@ -114,6 +114,7 @@ namespace Pulumi.Aws.SecretsManager
         /// (**Deprecated**) ARN of the secret. Use `SecretArn` instead.
         /// </summary>
         [Output("arn")]
+        [Obsolete(@"arn is deprecated. Use SecretArn instead.")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
@@ -324,6 +325,7 @@ namespace Pulumi.Aws.SecretsManager
         /// (**Deprecated**) ARN of the secret. Use `SecretArn` instead.
         /// </summary>
         [Input("arn")]
+        [Obsolete(@"arn is deprecated. Use SecretArn instead.")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>

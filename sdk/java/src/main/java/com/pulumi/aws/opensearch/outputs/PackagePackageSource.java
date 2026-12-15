@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class PackagePackageSource {
     /**
-     * @return The name of the Amazon S3 bucket containing the package.
+     * @return Name of the Amazon S3 bucket containing the package.
      * 
      */
     private String s3BucketName;
@@ -23,7 +23,7 @@ public final class PackagePackageSource {
 
     private PackagePackageSource() {}
     /**
-     * @return The name of the Amazon S3 bucket containing the package.
+     * @return Name of the Amazon S3 bucket containing the package.
      * 
      */
     public String s3BucketName() {

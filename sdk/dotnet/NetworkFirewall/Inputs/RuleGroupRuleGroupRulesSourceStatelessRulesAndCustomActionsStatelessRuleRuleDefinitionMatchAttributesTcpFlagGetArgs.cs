@@ -16,8 +16,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<string>? _flags;
 
         /// <summary>
-        /// Set of flags to look for in a packet. This setting can only specify values that are also specified in `Masks`.
-        /// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+        /// Set of flags to look for in a packet. This setting can only specify values that are also specified in `Masks`. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
         /// </summary>
         public InputList<string> Flags
         {
@@ -29,8 +28,7 @@ namespace Pulumi.Aws.NetworkFirewall.Inputs
         private InputList<string>? _masks;
 
         /// <summary>
-        /// Set of flags to consider in the inspection. To inspect all flags, leave this empty.
-        /// Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
+        /// Set of flags to consider in the inspection. To inspect all flags, leave this empty. Valid values: `FIN`, `SYN`, `RST`, `PSH`, `ACK`, `URG`, `ECE`, `CWR`.
         /// </summary>
         public InputList<string> Masks
         {

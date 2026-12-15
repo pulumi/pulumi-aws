@@ -13,16 +13,49 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyResult
     {
+        /// <summary>
+        /// Whether TCP and TLS packets are prevented from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules.
+        /// </summary>
         public readonly bool EnableTlsSessionHolding;
+        /// <summary>
+        /// Variables used to override default Suricata settings. See `PolicyVariables` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyPolicyVariableResult> PolicyVariables;
+        /// <summary>
+        /// Resolved IP validation settings, which check that a connection's destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `Route53ResolvedIpValidation` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidationResult> Route53ResolvedIpValidations;
+        /// <summary>
+        /// Set of actions taken on a packet if it does not match any stateful rules in the policy.
+        /// </summary>
         public readonly ImmutableArray<string> StatefulDefaultActions;
+        /// <summary>
+        /// Options on how the policy handles stateful rules. See `StatefulEngineOptions` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatefulEngineOptionResult> StatefulEngineOptions;
+        /// <summary>
+        /// References to the stateful rule groups used in the policy. See `StatefulRuleGroupReference` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceResult> StatefulRuleGroupReferences;
+        /// <summary>
+        /// Custom action definitions available for use in the firewall policy's `StatelessDefaultActions`. See `StatelessCustomAction` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatelessCustomActionResult> StatelessCustomActions;
+        /// <summary>
+        /// Set of actions taken on a packet if it does not match any of the stateless rules in the policy.
+        /// </summary>
         public readonly ImmutableArray<string> StatelessDefaultActions;
+        /// <summary>
+        /// Set of actions taken on a fragmented packet if it does not match any of the stateless rules in the policy.
+        /// </summary>
         public readonly ImmutableArray<string> StatelessFragmentDefaultActions;
+        /// <summary>
+        /// References to the stateless rule groups used in the policy. See `StatelessRuleGroupReference` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyStatelessRuleGroupReferenceResult> StatelessRuleGroupReferences;
+        /// <summary>
+        /// ARN of the TLS Inspection configuration attached to the firewall policy.
+        /// </summary>
         public readonly string TlsInspectionConfigurationArn;
 
         [OutputConstructor]

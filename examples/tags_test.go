@@ -28,7 +28,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optpreview"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optup"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/apitype"
-	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+	"github.com/pulumi/pulumi/sdk/v3/go/property"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -969,11 +969,11 @@ func previewWithDisplayedDiffs(
 	t *testing.T,
 	pt *pulumitest.PulumiTest,
 	opts ...optpreview.Option,
-) (auto.PreviewResult, map[string]*resource.ObjectDiff) {
+) (auto.PreviewResult, map[string]*property.ObjectDiff) {
 	t.Helper()
 
 	eventCh := make(chan events.EngineEvent, 256)
-	diffs := make(map[string]*resource.ObjectDiff)
+	diffs := make(map[string]*property.ObjectDiff)
 	var convErrs []error
 
 	var wg sync.WaitGroup
@@ -994,7 +994,7 @@ func previewWithDisplayedDiffs(
 				continue
 			}
 			md := payload.Metadata
-			var objDiff *resource.ObjectDiff
+			var objDiff *property.ObjectDiff
 			if md.DetailedDiff != nil {
 				objDiff, _ = engine.TranslateDetailedDiff(&md, false /* refresh */)
 			} else if md.Old != nil && md.New != nil {
@@ -1014,7 +1014,7 @@ func previewWithDisplayedDiffs(
 func assertDisplayedTagDiffValid(
 	t *testing.T,
 	resourceName string,
-	diff *resource.ObjectDiff,
+	diff *property.ObjectDiff,
 	oldTags, newTags, oldTagsAll, newTagsAll map[string]string,
 	context string,
 ) {
@@ -1024,60 +1024,56 @@ func assertDisplayedTagDiffValid(
 		return
 	}
 
-	if deletedTagsAll, hasDel := diff.Deletes[resource.PropertyKey("tagsAll")]; hasDel {
+	if deletedTagsAll, hasDel := diff.Deletes["tagsAll"]; hasDel {
 		assert.Emptyf(t, newTagsAll,
 			"%s (%s): displayed diff shows full `- tagsAll` deletion (%v), but expected tagsAll is non-empty (%v)",
 			resourceName, context, deletedTagsAll, newTagsAll)
-		if deletedTagsAll.IsObject() {
-			for k, v := range deletedTagsAll.ObjectValue() {
-				key := string(k)
+		if deletedTagsAll.IsMap() {
+			for key, v := range deletedTagsAll.AsMap().All() {
 				oldVal, existed := oldTagsAll[key]
 				assert.Truef(t, existed, "%s (%s): displayed `- tagsAll` deletes key %q that was not in oldTagsAll", resourceName, context, key)
 				if existed && v.IsString() {
-					assert.Equalf(t, oldVal, v.StringValue(), "%s (%s): displayed `- tagsAll.%s` had unexpected value", resourceName, context, key)
+					assert.Equalf(t, oldVal, v.AsString(), "%s (%s): displayed `- tagsAll.%s` had unexpected value", resourceName, context, key)
 				}
 			}
 		}
 	}
 
-	if addedTagsAll, hasAdd := diff.Adds[resource.PropertyKey("tagsAll")]; hasAdd {
+	if addedTagsAll, hasAdd := diff.Adds["tagsAll"]; hasAdd {
 		assert.Emptyf(t, oldTagsAll,
 			"%s (%s): displayed diff shows full `+ tagsAll` addition (%v), but oldTagsAll was non-empty (%v)",
 			resourceName, context, addedTagsAll, oldTagsAll)
 	}
 
-	if updatedTagsAll, hasUpd := diff.Updates[resource.PropertyKey("tagsAll")]; hasUpd {
+	if updatedTagsAll, hasUpd := diff.Updates["tagsAll"]; hasUpd {
 		if updatedTagsAll.Object != nil {
-			for k, v := range updatedTagsAll.Object.Adds {
-				key := string(k)
+			for key, v := range updatedTagsAll.Object.Adds {
 				wantVal, ok := newTagsAll[key]
 				assert.Truef(t, ok, "%s (%s): displayed `~ tagsAll` adds unexpected key %q", resourceName, context, key)
 				_, wasOld := oldTagsAll[key]
 				assert.Falsef(t, wasOld, "%s (%s): displayed `~ tagsAll` marks existing key %q as added", resourceName, context, key)
 				if ok && v.IsString() {
-					assert.Equalf(t, wantVal, v.StringValue(), "%s (%s): displayed `+ tagsAll.%s` mismatch", resourceName, context, key)
+					assert.Equalf(t, wantVal, v.AsString(), "%s (%s): displayed `+ tagsAll.%s` mismatch", resourceName, context, key)
 				}
 			}
-			for k, v := range updatedTagsAll.Object.Deletes {
-				key := string(k)
+			for key, v := range updatedTagsAll.Object.Deletes {
 				oldVal, wasOld := oldTagsAll[key]
 				assert.Truef(t, wasOld, "%s (%s): displayed `~ tagsAll` deletes key %q not in oldTagsAll", resourceName, context, key)
 				_, stillNew := newTagsAll[key]
 				assert.Falsef(t, stillNew, "%s (%s): displayed `~ tagsAll` deletes key %q that is still present in newTagsAll", resourceName, context, key)
 				if wasOld && v.IsString() {
-					assert.Equalf(t, oldVal, v.StringValue(), "%s (%s): displayed `- tagsAll.%s` mismatch", resourceName, context, key)
+					assert.Equalf(t, oldVal, v.AsString(), "%s (%s): displayed `- tagsAll.%s` mismatch", resourceName, context, key)
 				}
 			}
-			for k, vd := range updatedTagsAll.Object.Updates {
-				key := string(k)
+			for key, vd := range updatedTagsAll.Object.Updates {
 				oldVal, wasOld := oldTagsAll[key]
 				newVal, stillNew := newTagsAll[key]
 				assert.Truef(t, wasOld && stillNew, "%s (%s): displayed `~ tagsAll.%s` update must exist in both old and new", resourceName, context, key)
 				if wasOld && vd.Old.IsString() {
-					assert.Equalf(t, oldVal, vd.Old.StringValue(), "%s (%s): displayed `~ tagsAll.%s` old value mismatch", resourceName, context, key)
+					assert.Equalf(t, oldVal, vd.Old.AsString(), "%s (%s): displayed `~ tagsAll.%s` old value mismatch", resourceName, context, key)
 				}
 				if stillNew && vd.New.IsString() {
-					assert.Equalf(t, newVal, vd.New.StringValue(), "%s (%s): displayed `~ tagsAll.%s` new value mismatch", resourceName, context, key)
+					assert.Equalf(t, newVal, vd.New.AsString(), "%s (%s): displayed `~ tagsAll.%s` new value mismatch", resourceName, context, key)
 				}
 			}
 		} else if len(newTagsAll) > 0 {
@@ -1086,7 +1082,7 @@ func assertDisplayedTagDiffValid(
 		}
 	}
 
-	if deletedTags, hasDel := diff.Deletes[resource.PropertyKey("tags")]; hasDel {
+	if deletedTags, hasDel := diff.Deletes["tags"]; hasDel {
 		assert.Emptyf(t, newTags,
 			"%s (%s): displayed diff shows full `- tags` deletion (%v), but expected resource tags is non-empty (%v)",
 			resourceName, context, deletedTags, newTags)

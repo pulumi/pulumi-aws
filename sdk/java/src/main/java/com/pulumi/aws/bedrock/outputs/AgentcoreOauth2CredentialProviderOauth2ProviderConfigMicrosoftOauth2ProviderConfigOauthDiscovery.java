@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscovery {
     /**
-     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     private List<AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata> authorizationServerMetadatas;
@@ -25,7 +25,7 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosof
 
     private AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscovery() {}
     /**
-     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     public List<AgentcoreOauth2CredentialProviderOauth2ProviderConfigMicrosoftOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata> authorizationServerMetadatas() {

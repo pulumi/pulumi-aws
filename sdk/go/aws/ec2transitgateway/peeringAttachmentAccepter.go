@@ -16,6 +16,8 @@ import (
 //
 // ## Example Usage
 //
+// ### Basic Usage
+//
 // ```go
 // package main
 //
@@ -32,6 +34,75 @@ import (
 //				TransitGatewayAttachmentId: pulumi.Any(exampleAwsEc2TransitGatewayPeeringAttachment.Id),
 //				Tags: pulumi.StringMap{
 //					"Name": pulumi.String("Example cross-account attachment"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Cross-Account Usage
+//
+// This example creates a Transit Gateway in each of two AWS accounts and Regions, requests a peering attachment from the second account, and accepts it in the first account. The accepter must be created in the account and Region of the peer Transit Gateway. Peering attachments must be accepted even when both Transit Gateways are in the same account.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2transitgateway"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			accepter, err := aws.GetRegion(ctx, &aws.GetRegionArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: create the peer Transit Gateway.
+//			accepterTransitGateway, err := ec2transitgateway.NewTransitGateway(ctx, "accepter", &ec2transitgateway.TransitGatewayArgs{
+//				Tags: pulumi.StringMap{
+//					"Name": pulumi.String("Accepter TGW"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Requester's side: create the local Transit Gateway and request the peering attachment.
+//			requester, err := ec2transitgateway.NewTransitGateway(ctx, "requester", &ec2transitgateway.TransitGatewayArgs{
+//				Tags: pulumi.StringMap{
+//					"Name": pulumi.String("Requester TGW"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := ec2transitgateway.NewPeeringAttachment(ctx, "example", &ec2transitgateway.PeeringAttachmentArgs{
+//				PeerAccountId:        accepterTransitGateway.OwnerId,
+//				PeerRegion:           pulumi.String(accepter.Region),
+//				PeerTransitGatewayId: accepterTransitGateway.ID(),
+//				TransitGatewayId:     requester.ID(),
+//				Tags: pulumi.StringMap{
+//					"Name": pulumi.String("Example cross-account attachment"),
+//					"Side": pulumi.String("Requester"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Accepter's side: accept the peering attachment.
+//			_, err = ec2transitgateway.NewPeeringAttachmentAccepter(ctx, "example", &ec2transitgateway.PeeringAttachmentAccepterArgs{
+//				TransitGatewayAttachmentId: example.ID(),
+//				Tags: pulumi.StringMap{
+//					"Name": pulumi.String("Example cross-account attachment"),
+//					"Side": pulumi.String("Accepter"),
 //				},
 //			})
 //			if err != nil {

@@ -329,10 +329,12 @@ namespace Pulumi.Aws.Ec2
         /// <summary>
         /// (**Deprecated** use `Ipv6CidrBlockAssociations` instead) Association ID for the IPv6 CIDR block.
         /// </summary>
+        [Obsolete(@"ipv6_association_id is deprecated. Use Ipv6CidrBlockAssociations instead.")]
         public readonly string Ipv6AssociationId;
         /// <summary>
         /// IPv6 CIDR block for the association.
         /// </summary>
+        [Obsolete(@"ipv6_cidr_block is deprecated. Use Ipv6CidrBlockAssociations instead.")]
         public readonly string Ipv6CidrBlock;
         /// <summary>
         /// Information about the IPv6 CIDR blocks associated with the VPC. See `Ipv6CidrBlockAssociations` Block below.
@@ -342,6 +344,10 @@ namespace Pulumi.Aws.Ec2
         /// ID of the main route table associated with this VPC.
         /// </summary>
         public readonly string MainRouteTableId;
+        /// <summary>
+        /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetVpcNetworkFirewallAssociationResult> NetworkFirewallAssociations;
         /// <summary>
         /// ID of the AWS account that owns the VPC.
         /// </summary>
@@ -385,6 +391,8 @@ namespace Pulumi.Aws.Ec2
 
             string mainRouteTableId,
 
+            ImmutableArray<Outputs.GetVpcNetworkFirewallAssociationResult> networkFirewallAssociations,
+
             string ownerId,
 
             string region,
@@ -404,10 +412,15 @@ namespace Pulumi.Aws.Ec2
             Filters = filters;
             Id = id;
             InstanceTenancy = instanceTenancy;
+#pragma warning disable CS0618
             Ipv6AssociationId = ipv6AssociationId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Ipv6CidrBlock = ipv6CidrBlock;
+#pragma warning restore CS0618
             Ipv6CidrBlockAssociations = ipv6CidrBlockAssociations;
             MainRouteTableId = mainRouteTableId;
+            NetworkFirewallAssociations = networkFirewallAssociations;
             OwnerId = ownerId;
             Region = region;
             State = state;

@@ -143,7 +143,7 @@ type WebAclAssociation struct {
 	Region pulumi.StringOutput `pulumi:"region"`
 	// ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
 	ResourceArn pulumi.StringOutput `pulumi:"resourceArn"`
-	// The ID of the WAF Regional WebACL to create an association.
+	// ID of the WAF Regional WebACL to create an association.
 	WebAclId pulumi.StringOutput `pulumi:"webAclId"`
 }
 
@@ -187,7 +187,7 @@ type webAclAssociationState struct {
 	Region *string `pulumi:"region"`
 	// ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
 	ResourceArn *string `pulumi:"resourceArn"`
-	// The ID of the WAF Regional WebACL to create an association.
+	// ID of the WAF Regional WebACL to create an association.
 	WebAclId *string `pulumi:"webAclId"`
 }
 
@@ -196,7 +196,7 @@ type WebAclAssociationState struct {
 	Region pulumi.StringPtrInput
 	// ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
 	ResourceArn pulumi.StringPtrInput
-	// The ID of the WAF Regional WebACL to create an association.
+	// ID of the WAF Regional WebACL to create an association.
 	WebAclId pulumi.StringPtrInput
 }
 
@@ -215,7 +215,7 @@ type webAclAssociationArgs struct {
 	Region *string `pulumi:"region"`
 	// ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
 	ResourceArn string `pulumi:"resourceArn"`
-	// The ID of the WAF Regional WebACL to create an association.
+	// ID of the WAF Regional WebACL to create an association.
 	WebAclId string `pulumi:"webAclId"`
 }
 
@@ -225,7 +225,7 @@ type WebAclAssociationArgs struct {
 	Region pulumi.StringPtrInput
 	// ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
 	ResourceArn pulumi.StringInput
-	// The ID of the WAF Regional WebACL to create an association.
+	// ID of the WAF Regional WebACL to create an association.
 	WebAclId pulumi.StringInput
 }
 
@@ -326,7 +326,7 @@ func (o WebAclAssociationOutput) ResourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebAclAssociation) pulumi.StringOutput { return v.ResourceArn }).(pulumi.StringOutput)
 }
 
-// The ID of the WAF Regional WebACL to create an association.
+// ID of the WAF Regional WebACL to create an association.
 func (o WebAclAssociationOutput) WebAclId() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebAclAssociation) pulumi.StringOutput { return v.WebAclId }).(pulumi.StringOutput)
 }

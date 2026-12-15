@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AgentSpace{}
 	case "aws:devopsagent/asset:Asset":
 		r = &Asset{}
+	case "aws:devopsagent/assetFile:AssetFile":
+		r = &AssetFile{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +48,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"aws",
 		"devopsagent/asset",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"aws",
+		"devopsagent/assetFile",
 		&module{version},
 	)
 }

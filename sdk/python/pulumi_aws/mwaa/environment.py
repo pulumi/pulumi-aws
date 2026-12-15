@@ -56,7 +56,7 @@ class EnvironmentArgs:
         :param pulumi.Input['EnvironmentNetworkConfigurationArgs'] network_configuration: Network configuration for your Apache Airflow Environment. This includes two private subnets as well as security groups for the Airflow environment. Each subnet requires internet connection, otherwise the deployment will fail. See `network_configuration` Block for details.
         :param pulumi.Input[_builtins.str] source_bucket_arn: ARN of your Amazon S3 storage bucket. For example, arn:aws:s3:::airflow-mybucketname.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] airflow_configuration_options: Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
-        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
         :param pulumi.Input[_builtins.str] endpoint_management: Whether the VPC endpoints configured for the environment are created and managed by the customer or by AWS. If set to `SERVICE`, Amazon MWAA will create and manage the required VPC endpoints in your VPC. If set to `CUSTOMER`, you must create, and manage, the VPC endpoints for your VPC. Defaults to `SERVICE` if not set.
         :param pulumi.Input[_builtins.str] environment_class: Environment class for the cluster. Possible options are `mw1.micro`, `mw1.small`, `mw1.medium`, `mw1.large`. Will be set by default to `mw1.small`. Please check the [AWS Pricing](https://aws.amazon.com/de/managed-workflows-for-apache-airflow/pricing/) for more information about the environment classes.
         :param pulumi.Input[_builtins.str] kms_key: ARN of your KMS key that you want to use for encryption. Will be set to the ARN of the managed KMS key `aws/airflow` by default. Please check the [Official Documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/custom-keys-certs.html) for more information.
@@ -194,7 +194,7 @@ class EnvironmentArgs:
     @pulumi.getter(name="airflowVersion")
     def airflow_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+        Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
         """
         return pulumi.get(self, "airflow_version")
 
@@ -498,7 +498,7 @@ class _EnvironmentState:
         Input properties used for looking up and filtering Environment resources.
 
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] airflow_configuration_options: Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
-        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
         :param pulumi.Input[_builtins.str] arn: ARN of the MWAA Environment.
         :param pulumi.Input[_builtins.str] created_at: Date and time the environment was last updated.
         :param pulumi.Input[_builtins.str] dag_s3_path: Relative path to the DAG folder on your Amazon S3 storage bucket. For example, dags. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
@@ -623,7 +623,7 @@ class _EnvironmentState:
     @pulumi.getter(name="airflowVersion")
     def airflow_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+        Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
         """
         return pulumi.get(self, "airflow_version")
 
@@ -1193,7 +1193,7 @@ class Environment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] airflow_configuration_options: Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
-        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
         :param pulumi.Input[_builtins.str] dag_s3_path: Relative path to the DAG folder on your Amazon S3 storage bucket. For example, dags. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
         :param pulumi.Input[_builtins.str] endpoint_management: Whether the VPC endpoints configured for the environment are created and managed by the customer or by AWS. If set to `SERVICE`, Amazon MWAA will create and manage the required VPC endpoints in your VPC. If set to `CUSTOMER`, you must create, and manage, the VPC endpoints for your VPC. Defaults to `SERVICE` if not set.
         :param pulumi.Input[_builtins.str] environment_class: Environment class for the cluster. Possible options are `mw1.micro`, `mw1.small`, `mw1.medium`, `mw1.large`. Will be set by default to `mw1.small`. Please check the [AWS Pricing](https://aws.amazon.com/de/managed-workflows-for-apache-airflow/pricing/) for more information about the environment classes.
@@ -1493,7 +1493,7 @@ class Environment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] airflow_configuration_options: Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
-        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+        :param pulumi.Input[_builtins.str] airflow_version: Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
         :param pulumi.Input[_builtins.str] arn: ARN of the MWAA Environment.
         :param pulumi.Input[_builtins.str] created_at: Date and time the environment was last updated.
         :param pulumi.Input[_builtins.str] dag_s3_path: Relative path to the DAG folder on your Amazon S3 storage bucket. For example, dags. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
@@ -1661,7 +1661,7 @@ class Environment(pulumi.CustomResource):
     @pulumi.getter(name="airflowVersion")
     def airflow_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+        Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
         """
         return pulumi.get(self, "airflow_version")
 

@@ -79,7 +79,7 @@ type Group struct {
 	GroupType pulumi.StringOutput `pulumi:"groupType"`
 	// Region where the group is managed. Defaults to the provider region.
 	//
-	// Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+	// > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \ , [ ] @`.
 	//
@@ -135,7 +135,7 @@ type groupState struct {
 	GroupType *string `pulumi:"groupType"`
 	// Region where the group is managed. Defaults to the provider region.
 	//
-	// Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+	// > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
 	Region *string `pulumi:"region"`
 	// SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \ , [ ] @`.
 	//
@@ -156,7 +156,7 @@ type GroupState struct {
 	GroupType pulumi.StringPtrInput
 	// Region where the group is managed. Defaults to the provider region.
 	//
-	// Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+	// > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
 	Region pulumi.StringPtrInput
 	// SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \ , [ ] @`.
 	//
@@ -185,7 +185,7 @@ type groupArgs struct {
 	GroupType *string `pulumi:"groupType"`
 	// Region where the group is managed. Defaults to the provider region.
 	//
-	// Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+	// > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
 	Region *string `pulumi:"region"`
 	// SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \ , [ ] @`.
 	//
@@ -203,7 +203,7 @@ type GroupArgs struct {
 	GroupType pulumi.StringPtrInput
 	// Region where the group is managed. Defaults to the provider region.
 	//
-	// Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+	// > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
 	Region pulumi.StringPtrInput
 	// SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? < > / \ , [ ] @`.
 	//
@@ -320,7 +320,7 @@ func (o GroupOutput) GroupType() pulumi.StringOutput {
 
 // Region where the group is managed. Defaults to the provider region.
 //
-// Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+// > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
 func (o GroupOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }

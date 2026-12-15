@@ -58,8 +58,7 @@ namespace Pulumi.Aws.Ec2
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["subnetCidrBlocks"] = (exampleGetSubnet).Values.Select(s =&gt; 
-        ///         {
+        ///         ["subnetCidrBlocks"] = (exampleGetSubnet).Values.Select(s =&gt; {
         ///             return s.CidrBlock;
         ///         }).ToList(),
         ///     };
@@ -161,8 +160,7 @@ namespace Pulumi.Aws.Ec2
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["subnetCidrBlocks"] = (exampleGetSubnet).Values.Select(s =&gt; 
-        ///         {
+        ///         ["subnetCidrBlocks"] = (exampleGetSubnet).Values.Select(s =&gt; {
         ///             return s.CidrBlock;
         ///         }).ToList(),
         ///     };
@@ -264,8 +262,7 @@ namespace Pulumi.Aws.Ec2
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["subnetCidrBlocks"] = (exampleGetSubnet).Values.Select(s =&gt; 
-        ///         {
+        ///         ["subnetCidrBlocks"] = (exampleGetSubnet).Values.Select(s =&gt; {
         ///             return s.CidrBlock;
         ///         }).ToList(),
         ///     };

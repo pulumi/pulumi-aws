@@ -285,9 +285,14 @@ func TestTagsAllComputedOnlyAppliesOnlyToSDKV2Resources(t *testing.T) {
 	const pfKey = "aws_appconfig_environment"
 	_, pfIsSDKV2 := upstreamProvider.SDKV2Provider.ResourcesMap[pfKey]
 	require.False(t, pfIsSDKV2, "%q should be a Plugin Framework resource", pfKey)
-	require.True(t, awsResourceMetadatas[pfKey].HasTagsAndTagsAll, "%q should have tags and tags_all", pfKey)
+	pfSchemaRes := p.P.ResourcesMap().Get(pfKey)
+	require.NotNil(t, pfSchemaRes, "%q", pfKey)
+	_, hasTags := pfSchemaRes.Schema().GetOk("tags")
+	_, hasTagsAll := pfSchemaRes.Schema().GetOk("tags_all")
+	assert.True(t, hasTags && hasTagsAll, "%q should have tags and tags_all", pfKey)
+	assert.False(t, awsResourceMetadatas[pfKey].HasTagsAndTagsAll, "%q", pfKey)
 	pfRes := p.Resources[pfKey]
-	require.NotNil(t, pfRes)
+	require.NotNil(t, pfRes, "%q", pfKey)
 	assert.Nil(t, pfRes.GetFields()["tags_all"], "%q should not have a tags_all SchemaInfo override", pfKey)
 
 	require.NotNil(t, pfRes.PreCheckCallback, "%q should have a PreCheckCallback", pfKey)

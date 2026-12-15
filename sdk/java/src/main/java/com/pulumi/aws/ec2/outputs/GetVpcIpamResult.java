@@ -40,10 +40,6 @@ public final class GetVpcIpamResult {
      * 
      */
     private Boolean enablePrivateGua;
-    /**
-     * @return ID of the IPAM resource.
-     * 
-     */
     private String id;
     /**
      * @return Region that the IPAM exists in.
@@ -143,10 +139,6 @@ public final class GetVpcIpamResult {
     public Boolean enablePrivateGua() {
         return this.enablePrivateGua;
     }
-    /**
-     * @return ID of the IPAM resource.
-     * 
-     */
     public String id() {
         return this.id;
     }

@@ -94,8 +94,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<string> IdentityProviderArn { get; private set; } = null!;
 
         /// <summary>
-        /// Identity provider details. The following list describes the provider detail keys for each identity provider type:
-        /// * For Google and Login with Amazon:
+        /// Identity provider details. The keys depend on `IdentityProviderType`: `Google` and `LoginWithAmazon` use `ClientId`, `ClientSecret`, and `AuthorizeScopes`. `Facebook` uses `ClientId`, `ClientSecret`, `AuthorizeScopes`, and `ApiVersion`. `SignInWithApple` uses `ClientId`, `TeamId`, `KeyId`, `PrivateKey`, and `AuthorizeScopes`. `OIDC` uses `ClientId`, `ClientSecret`, `AttributesRequestMethod`, `OidcIssuer`, and `AuthorizeScopes`, plus `AuthorizeUrl`, `TokenUrl`, `AttributesUrl`, and `JwksUri` if they aren't available from the discovery URL in `OidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         /// </summary>
         [Output("identityProviderDetails")]
         public Output<ImmutableDictionary<string, string>> IdentityProviderDetails { get; private set; } = null!;
@@ -188,8 +187,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         private InputMap<string>? _identityProviderDetails;
 
         /// <summary>
-        /// Identity provider details. The following list describes the provider detail keys for each identity provider type:
-        /// * For Google and Login with Amazon:
+        /// Identity provider details. The keys depend on `IdentityProviderType`: `Google` and `LoginWithAmazon` use `ClientId`, `ClientSecret`, and `AuthorizeScopes`. `Facebook` uses `ClientId`, `ClientSecret`, `AuthorizeScopes`, and `ApiVersion`. `SignInWithApple` uses `ClientId`, `TeamId`, `KeyId`, `PrivateKey`, and `AuthorizeScopes`. `OIDC` uses `ClientId`, `ClientSecret`, `AttributesRequestMethod`, `OidcIssuer`, and `AuthorizeScopes`, plus `AuthorizeUrl`, `TokenUrl`, `AttributesUrl`, and `JwksUri` if they aren't available from the discovery URL in `OidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         /// </summary>
         public InputMap<string> IdentityProviderDetails
         {
@@ -253,8 +251,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         private InputMap<string>? _identityProviderDetails;
 
         /// <summary>
-        /// Identity provider details. The following list describes the provider detail keys for each identity provider type:
-        /// * For Google and Login with Amazon:
+        /// Identity provider details. The keys depend on `IdentityProviderType`: `Google` and `LoginWithAmazon` use `ClientId`, `ClientSecret`, and `AuthorizeScopes`. `Facebook` uses `ClientId`, `ClientSecret`, `AuthorizeScopes`, and `ApiVersion`. `SignInWithApple` uses `ClientId`, `TeamId`, `KeyId`, `PrivateKey`, and `AuthorizeScopes`. `OIDC` uses `ClientId`, `ClientSecret`, `AttributesRequestMethod`, `OidcIssuer`, and `AuthorizeScopes`, plus `AuthorizeUrl`, `TokenUrl`, `AttributesUrl`, and `JwksUri` if they aren't available from the discovery URL in `OidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         /// </summary>
         public InputMap<string> IdentityProviderDetails
         {

@@ -41,6 +41,11 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfig {
      * 
      */
     private @Nullable PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful ungraceful;
+    /**
+     * @return Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    private @Nullable String waitElbTargetGroupHealthy;
 
     private PlanWorkflowStepEcsCapacityIncreaseConfig() {}
     /**
@@ -78,6 +83,13 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfig {
     public Optional<PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful> ungraceful() {
         return Optional.ofNullable(this.ungraceful);
     }
+    /**
+     * @return Whether the step waits for tasks to be healthy in the service&#39;s ELB target groups before completing. Valid values: `enabled`, `disabled`.
+     * 
+     */
+    public Optional<String> waitElbTargetGroupHealthy() {
+        return Optional.ofNullable(this.waitElbTargetGroupHealthy);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -93,6 +105,7 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfig {
         private @Nullable Integer targetPercent;
         private @Nullable Integer timeoutMinutes;
         private @Nullable PlanWorkflowStepEcsCapacityIncreaseConfigUngraceful ungraceful;
+        private @Nullable String waitElbTargetGroupHealthy;
         public Builder() {}
         public Builder(PlanWorkflowStepEcsCapacityIncreaseConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -101,6 +114,7 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfig {
     	      this.targetPercent = defaults.targetPercent;
     	      this.timeoutMinutes = defaults.timeoutMinutes;
     	      this.ungraceful = defaults.ungraceful;
+    	      this.waitElbTargetGroupHealthy = defaults.waitElbTargetGroupHealthy;
         }
 
         @CustomType.Setter
@@ -138,6 +152,12 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfig {
             this.ungraceful = ungraceful;
             return this;
         }
+        @CustomType.Setter
+        public Builder waitElbTargetGroupHealthy(@Nullable String waitElbTargetGroupHealthy) {
+
+            this.waitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
+            return this;
+        }
         public PlanWorkflowStepEcsCapacityIncreaseConfig build() {
             final var _resultValue = new PlanWorkflowStepEcsCapacityIncreaseConfig();
             _resultValue.capacityMonitoringApproach = capacityMonitoringApproach;
@@ -145,6 +165,7 @@ public final class PlanWorkflowStepEcsCapacityIncreaseConfig {
             _resultValue.targetPercent = targetPercent;
             _resultValue.timeoutMinutes = timeoutMinutes;
             _resultValue.ungraceful = ungraceful;
+            _resultValue.waitElbTargetGroupHealthy = waitElbTargetGroupHealthy;
             return _resultValue;
         }
     }

@@ -19,10 +19,14 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocat
      */
     private @Nullable String asn;
     /**
-     * @return The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
+     * @return Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
      * 
      */
     private @Nullable List<String> insideCidrBlocks;
+    /**
+     * @return AWS Region code, such as `us-east-1`.
+     * 
+     */
     private String location;
 
     private GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocation() {}
@@ -34,12 +38,16 @@ public final class GetCoreNetworkPolicyDocumentCoreNetworkConfigurationEdgeLocat
         return Optional.ofNullable(this.asn);
     }
     /**
-     * @return The local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
+     * @return Local CIDR blocks for this Core Network Edge for AWS Transit Gateway Connect attachments. By default, this CIDR block will be one or more optional IPv4 and IPv6 CIDR prefixes auto-assigned from `insideCidrBlocks`.
      * 
      */
     public List<String> insideCidrBlocks() {
         return this.insideCidrBlocks == null ? List.of() : this.insideCidrBlocks;
     }
+    /**
+     * @return AWS Region code, such as `us-east-1`.
+     * 
+     */
     public String location() {
         return this.location;
     }

@@ -208,11 +208,11 @@ export class SessionLogger extends pulumi.CustomResource {
      */
     declare public readonly displayName: pulumi.Output<string | undefined>;
     /**
-     * Event filter that determines which events are logged. See Event Filter below.
+     * Event filter that determines which events are logged. See `eventFilter` Block below.
      */
     declare public readonly eventFilter: pulumi.Output<outputs.workspacesweb.SessionLoggerEventFilter>;
     /**
-     * Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      *
      * The following arguments are optional:
      */
@@ -302,11 +302,11 @@ export interface SessionLoggerState {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * Event filter that determines which events are logged. See Event Filter below.
+     * Event filter that determines which events are logged. See `eventFilter` Block below.
      */
     eventFilter?: pulumi.Input<inputs.workspacesweb.SessionLoggerEventFilter | undefined>;
     /**
-     * Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      *
      * The following arguments are optional:
      */
@@ -346,11 +346,11 @@ export interface SessionLoggerArgs {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * Event filter that determines which events are logged. See Event Filter below.
+     * Event filter that determines which events are logged. See `eventFilter` Block below.
      */
     eventFilter: pulumi.Input<inputs.workspacesweb.SessionLoggerEventFilter>;
     /**
-     * Configuration block for specifying where logs are delivered. See Log Configuration below.
+     * Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
      *
      * The following arguments are optional:
      */

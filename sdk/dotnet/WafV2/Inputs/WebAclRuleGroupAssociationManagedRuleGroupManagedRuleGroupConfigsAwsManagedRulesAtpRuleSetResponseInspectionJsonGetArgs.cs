@@ -16,7 +16,7 @@ namespace Pulumi.Aws.WafV2.Inputs
         private InputList<string>? _failureValues;
 
         /// <summary>
-        /// Strings that indicate a failed login or account creation attempt
+        /// Values in the response's JSON that indicate a failed login attempt.
         /// </summary>
         public InputList<string> FailureValues
         {
@@ -34,7 +34,7 @@ namespace Pulumi.Aws.WafV2.Inputs
         private InputList<string>? _successValues;
 
         /// <summary>
-        /// Strings that indicate a successful login or account creation attempt
+        /// Values in the response's JSON that indicate a successful login attempt.
         /// </summary>
         public InputList<string> SuccessValues
         {

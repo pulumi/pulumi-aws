@@ -21,7 +21,7 @@ index 000000000000..c166a5e1f640
 +resource/aws_key_pair: Fix import drift by persisting and normalizing `public_key`
 +```
 diff --git a/internal/service/ec2/ec2_key_pair.go b/internal/service/ec2/ec2_key_pair.go
-index 65eb85d86d9c..f67af432c1b7 100644
+index 7e30d8a266c2..43362de4bf93 100644
 --- a/internal/service/ec2/ec2_key_pair.go
 +++ b/internal/service/ec2/ec2_key_pair.go
 @@ -86,7 +86,7 @@ func resourceKeyPair() *schema.Resource {
@@ -176,10 +176,10 @@ index 9f8eec49fc07..747b8b322d61 100644
  
  	output, err := findKeyPair(ctx, conn, &input)
 diff --git a/website/docs/r/key_pair.html.markdown b/website/docs/r/key_pair.html.markdown
-index 77d903d582d5..772bed01699d 100644
+index 626a597847ef..96faee1531fe 100644
 --- a/website/docs/r/key_pair.html.markdown
 +++ b/website/docs/r/key_pair.html.markdown
-@@ -91,5 +91,3 @@ Using `terraform import`, import Key Pairs using the `key_name`. For example:
+@@ -90,5 +90,3 @@ Using `terraform import`, import Key Pairs using the `key_name`. For example:
  ```console
  % terraform import aws_key_pair.deployer deployer-key
  ```

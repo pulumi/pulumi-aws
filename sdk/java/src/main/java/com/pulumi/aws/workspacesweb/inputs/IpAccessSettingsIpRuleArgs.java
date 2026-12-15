@@ -17,14 +17,14 @@ public final class IpAccessSettingsIpRuleArgs extends com.pulumi.resources.Resou
     public static final IpAccessSettingsIpRuleArgs Empty = new IpAccessSettingsIpRuleArgs();
 
     /**
-     * The description of the IP access settings.
+     * Description of the IP rule.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the IP access settings.
+     * @return Description of the IP rule.
      * 
      */
     public Optional<Output<String>> description() {
@@ -32,14 +32,14 @@ public final class IpAccessSettingsIpRuleArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The IP range of the IP rule.
+     * IP range of the IP rule.
      * 
      */
     @Import(name="ipRange", required=true)
     private Output<String> ipRange;
 
     /**
-     * @return The IP range of the IP rule.
+     * @return IP range of the IP rule.
      * 
      */
     public Output<String> ipRange() {
@@ -72,7 +72,7 @@ public final class IpAccessSettingsIpRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param description The description of the IP access settings.
+         * @param description Description of the IP rule.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class IpAccessSettingsIpRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param description The description of the IP access settings.
+         * @param description Description of the IP rule.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class IpAccessSettingsIpRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ipRange The IP range of the IP rule.
+         * @param ipRange IP range of the IP rule.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class IpAccessSettingsIpRuleArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ipRange The IP range of the IP rule.
+         * @param ipRange IP range of the IP rule.
          * 
          * @return builder
          * 

@@ -59,11 +59,11 @@ import (
 type GeoMatchSet struct {
 	pulumi.CustomResourceState
 
-	// ARN
+	// ARN.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+	// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
 	GeoMatchConstraints GeoMatchSetGeoMatchConstraintArrayOutput `pulumi:"geoMatchConstraints"`
-	// The name or description of the GeoMatchSet.
+	// Name or description of the GeoMatchSet.
 	Name pulumi.StringOutput `pulumi:"name"`
 }
 
@@ -97,20 +97,20 @@ func GetGeoMatchSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GeoMatchSet resources.
 type geoMatchSetState struct {
-	// ARN
+	// ARN.
 	Arn *string `pulumi:"arn"`
-	// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+	// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
 	GeoMatchConstraints []GeoMatchSetGeoMatchConstraint `pulumi:"geoMatchConstraints"`
-	// The name or description of the GeoMatchSet.
+	// Name or description of the GeoMatchSet.
 	Name *string `pulumi:"name"`
 }
 
 type GeoMatchSetState struct {
-	// ARN
+	// ARN.
 	Arn pulumi.StringPtrInput
-	// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+	// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
 	GeoMatchConstraints GeoMatchSetGeoMatchConstraintArrayInput
-	// The name or description of the GeoMatchSet.
+	// Name or description of the GeoMatchSet.
 	Name pulumi.StringPtrInput
 }
 
@@ -125,17 +125,17 @@ func GeoMatchSetExists(ctx *pulumi.Context,
 }
 
 type geoMatchSetArgs struct {
-	// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+	// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
 	GeoMatchConstraints []GeoMatchSetGeoMatchConstraint `pulumi:"geoMatchConstraints"`
-	// The name or description of the GeoMatchSet.
+	// Name or description of the GeoMatchSet.
 	Name *string `pulumi:"name"`
 }
 
 // The set of arguments for constructing a GeoMatchSet resource.
 type GeoMatchSetArgs struct {
-	// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+	// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
 	GeoMatchConstraints GeoMatchSetGeoMatchConstraintArrayInput
-	// The name or description of the GeoMatchSet.
+	// Name or description of the GeoMatchSet.
 	Name pulumi.StringPtrInput
 }
 
@@ -226,17 +226,17 @@ func (o GeoMatchSetOutput) ToGeoMatchSetOutputWithContext(ctx context.Context) G
 	return o
 }
 
-// ARN
+// ARN.
 func (o GeoMatchSetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *GeoMatchSet) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
 func (o GeoMatchSetOutput) GeoMatchConstraints() GeoMatchSetGeoMatchConstraintArrayOutput {
 	return o.ApplyT(func(v *GeoMatchSet) GeoMatchSetGeoMatchConstraintArrayOutput { return v.GeoMatchConstraints }).(GeoMatchSetGeoMatchConstraintArrayOutput)
 }
 
-// The name or description of the GeoMatchSet.
+// Name or description of the GeoMatchSet.
 func (o GeoMatchSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *GeoMatchSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

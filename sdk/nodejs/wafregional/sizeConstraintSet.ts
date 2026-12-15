@@ -76,9 +76,12 @@ export class SizeConstraintSet extends pulumi.CustomResource {
         return obj['__pulumiType'] === SizeConstraintSet.__pulumiType;
     }
 
+    /**
+     * ARN of the WAF Size Constraint Set.
+     */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name or description of the Size Constraint Set.
+     * Name or description of the Size Constraint Set.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -86,7 +89,7 @@ export class SizeConstraintSet extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Specifies the parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      */
     declare public readonly sizeConstraints: pulumi.Output<outputs.wafregional.SizeConstraintSetSizeConstraint[] | undefined>;
 
@@ -123,9 +126,12 @@ export class SizeConstraintSet extends pulumi.CustomResource {
  * Input properties used for looking up and filtering SizeConstraintSet resources.
  */
 export interface SizeConstraintSetState {
+    /**
+     * ARN of the WAF Size Constraint Set.
+     */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name or description of the Size Constraint Set.
+     * Name or description of the Size Constraint Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -133,7 +139,7 @@ export interface SizeConstraintSetState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      */
     sizeConstraints?: pulumi.Input<pulumi.Input<inputs.wafregional.SizeConstraintSetSizeConstraint>[] | undefined>;
 }
@@ -143,7 +149,7 @@ export interface SizeConstraintSetState {
  */
 export interface SizeConstraintSetArgs {
     /**
-     * The name or description of the Size Constraint Set.
+     * Name or description of the Size Constraint Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -151,7 +157,7 @@ export interface SizeConstraintSetArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      */
     sizeConstraints?: pulumi.Input<pulumi.Input<inputs.wafregional.SizeConstraintSetSizeConstraint>[] | undefined>;
 }

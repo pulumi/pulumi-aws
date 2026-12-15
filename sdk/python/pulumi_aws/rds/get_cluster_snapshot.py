@@ -113,9 +113,6 @@ class GetClusterSnapshotResult:
     @_builtins.property
     @pulumi.getter(name="dbClusterIdentifier")
     def db_cluster_identifier(self) -> Optional[_builtins.str]:
-        """
-        DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
-        """
         return pulumi.get(self, "db_cluster_identifier")
 
     @_builtins.property
@@ -239,9 +236,6 @@ class GetClusterSnapshotResult:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Map of tags for the resource.
-        """
         return pulumi.get(self, "tags")
 
     @_builtins.property

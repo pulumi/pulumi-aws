@@ -19,14 +19,14 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     public static final RegexPatternSetState Empty = new RegexPatternSetState();
 
     /**
-     * ARN that identifies the cluster.
+     * ARN that identifies the set.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return ARN that identifies the cluster.
+     * @return ARN that identifies the set.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -34,36 +34,44 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A friendly description of the regular expression pattern set.
+     * Friendly description of the regular expression pattern set.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A friendly description of the regular expression pattern set.
+     * @return Friendly description of the regular expression pattern set.
      * 
      */
     public Optional<Output<String>> description() {
         return Optional.ofNullable(this.description);
     }
 
+    /**
+     * Token used for optimistic locking of the regex pattern set.
+     * 
+     */
     @Import(name="lockToken")
     private @Nullable Output<String> lockToken;
 
+    /**
+     * @return Token used for optimistic locking of the regex pattern set.
+     * 
+     */
     public Optional<Output<String>> lockToken() {
         return Optional.ofNullable(this.lockToken);
     }
 
     /**
-     * A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+     * @return Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -101,14 +109,14 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See Regular Expression below for details.
+     * One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See `regularExpression` Block below for details.
      * 
      */
     @Import(name="regularExpressions")
     private @Nullable Output<List<RegexPatternSetRegularExpressionArgs>> regularExpressions;
 
     /**
-     * @return One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See Regular Expression below for details.
+     * @return One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See `regularExpression` Block below for details.
      * 
      */
     public Optional<Output<List<RegexPatternSetRegularExpressionArgs>>> regularExpressions() {
@@ -116,14 +124,14 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
      * 
      */
     @Import(name="scope")
     private @Nullable Output<String> scope;
 
     /**
-     * @return Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+     * @return Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
      * 
      */
     public Optional<Output<String>> scope() {
@@ -131,14 +139,14 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -146,14 +154,14 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -194,7 +202,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param arn ARN that identifies the cluster.
+         * @param arn ARN that identifies the set.
          * 
          * @return builder
          * 
@@ -205,7 +213,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param arn ARN that identifies the cluster.
+         * @param arn ARN that identifies the set.
          * 
          * @return builder
          * 
@@ -215,7 +223,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description A friendly description of the regular expression pattern set.
+         * @param description Friendly description of the regular expression pattern set.
          * 
          * @return builder
          * 
@@ -226,7 +234,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description A friendly description of the regular expression pattern set.
+         * @param description Friendly description of the regular expression pattern set.
          * 
          * @return builder
          * 
@@ -235,17 +243,29 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
             return description(Output.of(description));
         }
 
+        /**
+         * @param lockToken Token used for optimistic locking of the regex pattern set.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lockToken(@Nullable Output<String> lockToken) {
             $.lockToken = lockToken;
             return this;
         }
 
+        /**
+         * @param lockToken Token used for optimistic locking of the regex pattern set.
+         * 
+         * @return builder
+         * 
+         */
         public Builder lockToken(String lockToken) {
             return lockToken(Output.of(lockToken));
         }
 
         /**
-         * @param name A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+         * @param name Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
          * 
          * @return builder
          * 
@@ -256,7 +276,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+         * @param name Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
          * 
          * @return builder
          * 
@@ -308,7 +328,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See Regular Expression below for details.
+         * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See `regularExpression` Block below for details.
          * 
          * @return builder
          * 
@@ -319,7 +339,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See Regular Expression below for details.
+         * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See `regularExpression` Block below for details.
          * 
          * @return builder
          * 
@@ -329,7 +349,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See Regular Expression below for details.
+         * @param regularExpressions One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a{@literal @}]dB[o0]t`. See `regularExpression` Block below for details.
          * 
          * @return builder
          * 
@@ -339,7 +359,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param scope Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+         * @param scope Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
          * 
          * @return builder
          * 
@@ -350,7 +370,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param scope Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+         * @param scope Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
          * 
          * @return builder
          * 
@@ -360,7 +380,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tags An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -371,7 +391,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tags An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -381,7 +401,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -392,7 +412,7 @@ public final class RegexPatternSetState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

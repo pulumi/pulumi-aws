@@ -51,17 +51,17 @@ import (
 type ClusterSnapshot struct {
 	pulumi.CustomResourceState
 
-	// Specifies the allocated storage size in gigabytes (GB).
+	// Allocated storage size in gigabytes (GB).
 	AllocatedStorage pulumi.IntOutput `pulumi:"allocatedStorage"`
 	// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
 	AvailabilityZones pulumi.StringArrayOutput `pulumi:"availabilityZones"`
-	// The DB Cluster Identifier from which to take the snapshot.
+	// DB Cluster Identifier from which to take the snapshot.
 	DbClusterIdentifier pulumi.StringOutput `pulumi:"dbClusterIdentifier"`
 	// ARN for the DB Cluster Snapshot.
 	DbClusterSnapshotArn pulumi.StringOutput `pulumi:"dbClusterSnapshotArn"`
-	// The Identifier for the snapshot.
+	// Identifier for the snapshot.
 	DbClusterSnapshotIdentifier pulumi.StringOutput `pulumi:"dbClusterSnapshotIdentifier"`
-	// Specifies the name of the database engine.
+	// Name of the database engine.
 	Engine pulumi.StringOutput `pulumi:"engine"`
 	// Version of the database engine for this DB cluster snapshot.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
@@ -72,14 +72,16 @@ type ClusterSnapshot struct {
 	// Port that the DB cluster was listening on at the time of the snapshot.
 	Port pulumi.IntOutput `pulumi:"port"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region                     pulumi.StringOutput `pulumi:"region"`
-	SnapshotType               pulumi.StringOutput `pulumi:"snapshotType"`
+	Region pulumi.StringOutput `pulumi:"region"`
+	// Type of the DB cluster snapshot.
+	SnapshotType pulumi.StringOutput `pulumi:"snapshotType"`
+	// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
 	SourceDbClusterSnapshotArn pulumi.StringOutput `pulumi:"sourceDbClusterSnapshotArn"`
-	// The status of this DB Cluster Snapshot.
+	// Status of this DB Cluster Snapshot.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// Specifies whether the DB cluster snapshot is encrypted.
+	// Whether the DB cluster snapshot is encrypted.
 	StorageEncrypted pulumi.BoolOutput `pulumi:"storageEncrypted"`
-	// The VPC ID associated with the DB cluster snapshot.
+	// VPC ID associated with the DB cluster snapshot.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 }
 
@@ -119,17 +121,17 @@ func GetClusterSnapshot(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ClusterSnapshot resources.
 type clusterSnapshotState struct {
-	// Specifies the allocated storage size in gigabytes (GB).
+	// Allocated storage size in gigabytes (GB).
 	AllocatedStorage *int `pulumi:"allocatedStorage"`
 	// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
 	AvailabilityZones []string `pulumi:"availabilityZones"`
-	// The DB Cluster Identifier from which to take the snapshot.
+	// DB Cluster Identifier from which to take the snapshot.
 	DbClusterIdentifier *string `pulumi:"dbClusterIdentifier"`
 	// ARN for the DB Cluster Snapshot.
 	DbClusterSnapshotArn *string `pulumi:"dbClusterSnapshotArn"`
-	// The Identifier for the snapshot.
+	// Identifier for the snapshot.
 	DbClusterSnapshotIdentifier *string `pulumi:"dbClusterSnapshotIdentifier"`
-	// Specifies the name of the database engine.
+	// Name of the database engine.
 	Engine *string `pulumi:"engine"`
 	// Version of the database engine for this DB cluster snapshot.
 	EngineVersion *string `pulumi:"engineVersion"`
@@ -140,29 +142,31 @@ type clusterSnapshotState struct {
 	// Port that the DB cluster was listening on at the time of the snapshot.
 	Port *int `pulumi:"port"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region                     *string `pulumi:"region"`
-	SnapshotType               *string `pulumi:"snapshotType"`
+	Region *string `pulumi:"region"`
+	// Type of the DB cluster snapshot.
+	SnapshotType *string `pulumi:"snapshotType"`
+	// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
 	SourceDbClusterSnapshotArn *string `pulumi:"sourceDbClusterSnapshotArn"`
-	// The status of this DB Cluster Snapshot.
+	// Status of this DB Cluster Snapshot.
 	Status *string `pulumi:"status"`
-	// Specifies whether the DB cluster snapshot is encrypted.
+	// Whether the DB cluster snapshot is encrypted.
 	StorageEncrypted *bool `pulumi:"storageEncrypted"`
-	// The VPC ID associated with the DB cluster snapshot.
+	// VPC ID associated with the DB cluster snapshot.
 	VpcId *string `pulumi:"vpcId"`
 }
 
 type ClusterSnapshotState struct {
-	// Specifies the allocated storage size in gigabytes (GB).
+	// Allocated storage size in gigabytes (GB).
 	AllocatedStorage pulumi.IntPtrInput
 	// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
 	AvailabilityZones pulumi.StringArrayInput
-	// The DB Cluster Identifier from which to take the snapshot.
+	// DB Cluster Identifier from which to take the snapshot.
 	DbClusterIdentifier pulumi.StringPtrInput
 	// ARN for the DB Cluster Snapshot.
 	DbClusterSnapshotArn pulumi.StringPtrInput
-	// The Identifier for the snapshot.
+	// Identifier for the snapshot.
 	DbClusterSnapshotIdentifier pulumi.StringPtrInput
-	// Specifies the name of the database engine.
+	// Name of the database engine.
 	Engine pulumi.StringPtrInput
 	// Version of the database engine for this DB cluster snapshot.
 	EngineVersion pulumi.StringPtrInput
@@ -173,14 +177,16 @@ type ClusterSnapshotState struct {
 	// Port that the DB cluster was listening on at the time of the snapshot.
 	Port pulumi.IntPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-	Region                     pulumi.StringPtrInput
-	SnapshotType               pulumi.StringPtrInput
+	Region pulumi.StringPtrInput
+	// Type of the DB cluster snapshot.
+	SnapshotType pulumi.StringPtrInput
+	// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
 	SourceDbClusterSnapshotArn pulumi.StringPtrInput
-	// The status of this DB Cluster Snapshot.
+	// Status of this DB Cluster Snapshot.
 	Status pulumi.StringPtrInput
-	// Specifies whether the DB cluster snapshot is encrypted.
+	// Whether the DB cluster snapshot is encrypted.
 	StorageEncrypted pulumi.BoolPtrInput
-	// The VPC ID associated with the DB cluster snapshot.
+	// VPC ID associated with the DB cluster snapshot.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -195,9 +201,9 @@ func ClusterSnapshotExists(ctx *pulumi.Context,
 }
 
 type clusterSnapshotArgs struct {
-	// The DB Cluster Identifier from which to take the snapshot.
+	// DB Cluster Identifier from which to take the snapshot.
 	DbClusterIdentifier string `pulumi:"dbClusterIdentifier"`
-	// The Identifier for the snapshot.
+	// Identifier for the snapshot.
 	DbClusterSnapshotIdentifier string `pulumi:"dbClusterSnapshotIdentifier"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -205,9 +211,9 @@ type clusterSnapshotArgs struct {
 
 // The set of arguments for constructing a ClusterSnapshot resource.
 type ClusterSnapshotArgs struct {
-	// The DB Cluster Identifier from which to take the snapshot.
+	// DB Cluster Identifier from which to take the snapshot.
 	DbClusterIdentifier pulumi.StringInput
-	// The Identifier for the snapshot.
+	// Identifier for the snapshot.
 	DbClusterSnapshotIdentifier pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -300,7 +306,7 @@ func (o ClusterSnapshotOutput) ToClusterSnapshotOutputWithContext(ctx context.Co
 	return o
 }
 
-// Specifies the allocated storage size in gigabytes (GB).
+// Allocated storage size in gigabytes (GB).
 func (o ClusterSnapshotOutput) AllocatedStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.IntOutput { return v.AllocatedStorage }).(pulumi.IntOutput)
 }
@@ -310,7 +316,7 @@ func (o ClusterSnapshotOutput) AvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringArrayOutput { return v.AvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
-// The DB Cluster Identifier from which to take the snapshot.
+// DB Cluster Identifier from which to take the snapshot.
 func (o ClusterSnapshotOutput) DbClusterIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.DbClusterIdentifier }).(pulumi.StringOutput)
 }
@@ -320,12 +326,12 @@ func (o ClusterSnapshotOutput) DbClusterSnapshotArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.DbClusterSnapshotArn }).(pulumi.StringOutput)
 }
 
-// The Identifier for the snapshot.
+// Identifier for the snapshot.
 func (o ClusterSnapshotOutput) DbClusterSnapshotIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.DbClusterSnapshotIdentifier }).(pulumi.StringOutput)
 }
 
-// Specifies the name of the database engine.
+// Name of the database engine.
 func (o ClusterSnapshotOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.Engine }).(pulumi.StringOutput)
 }
@@ -355,25 +361,27 @@ func (o ClusterSnapshotOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
+// Type of the DB cluster snapshot.
 func (o ClusterSnapshotOutput) SnapshotType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.SnapshotType }).(pulumi.StringOutput)
 }
 
+// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
 func (o ClusterSnapshotOutput) SourceDbClusterSnapshotArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.SourceDbClusterSnapshotArn }).(pulumi.StringOutput)
 }
 
-// The status of this DB Cluster Snapshot.
+// Status of this DB Cluster Snapshot.
 func (o ClusterSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// Specifies whether the DB cluster snapshot is encrypted.
+// Whether the DB cluster snapshot is encrypted.
 func (o ClusterSnapshotOutput) StorageEncrypted() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.BoolOutput { return v.StorageEncrypted }).(pulumi.BoolOutput)
 }
 
-// The VPC ID associated with the DB cluster snapshot.
+// VPC ID associated with the DB cluster snapshot.
 func (o ClusterSnapshotOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterSnapshot) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

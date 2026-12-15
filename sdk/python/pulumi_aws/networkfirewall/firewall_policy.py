@@ -30,10 +30,10 @@ class FirewallPolicyArgs:
         """
         The set of arguments for constructing a FirewallPolicy resource.
 
-        :param pulumi.Input['FirewallPolicyFirewallPolicyArgs'] firewall_policy: A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the firewall policy.
-        :param pulumi.Input['FirewallPolicyEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the firewall policy.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyArgs'] firewall_policy: Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewall_policy` Block below for details.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the firewall policy.
+        :param pulumi.Input['FirewallPolicyEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the firewall policy.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -53,7 +53,7 @@ class FirewallPolicyArgs:
     @pulumi.getter(name="firewallPolicy")
     def firewall_policy(self) -> pulumi.Input['FirewallPolicyFirewallPolicyArgs']:
         """
-        A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+        Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewall_policy` Block below for details.
         """
         return pulumi.get(self, "firewall_policy")
 
@@ -65,7 +65,7 @@ class FirewallPolicyArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly description of the firewall policy.
+        Friendly description of the firewall policy.
         """
         return pulumi.get(self, "description")
 
@@ -77,7 +77,7 @@ class FirewallPolicyArgs:
     @pulumi.getter(name="encryptionConfiguration")
     def encryption_configuration(self) -> pulumi.Input[Optional['FirewallPolicyEncryptionConfigurationArgs']]:
         """
-        KMS encryption configuration settings. See Encryption Configuration below for details.
+        KMS encryption configuration settings. See `encryption_configuration` Block below for details.
         """
         return pulumi.get(self, "encryption_configuration")
 
@@ -89,7 +89,7 @@ class FirewallPolicyArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly name of the firewall policy.
+        Friendly name of the firewall policy.
         """
         return pulumi.get(self, "name")
 
@@ -138,14 +138,14 @@ class _FirewallPolicyState:
         Input properties used for looking up and filtering FirewallPolicy resources.
 
         :param pulumi.Input[_builtins.str] arn: ARN that identifies the firewall policy.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the firewall policy.
-        :param pulumi.Input['FirewallPolicyEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input['FirewallPolicyFirewallPolicyArgs'] firewall_policy: A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the firewall policy.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the firewall policy.
+        :param pulumi.Input['FirewallPolicyEncryptionConfigurationArgs'] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` Block below for details.
+        :param pulumi.Input['FirewallPolicyFirewallPolicyArgs'] firewall_policy: Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewall_policy` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the firewall policy.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] update_token: A string token used when updating a firewall policy.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] update_token: String token used when updating a firewall policy.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -182,7 +182,7 @@ class _FirewallPolicyState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly description of the firewall policy.
+        Friendly description of the firewall policy.
         """
         return pulumi.get(self, "description")
 
@@ -194,7 +194,7 @@ class _FirewallPolicyState:
     @pulumi.getter(name="encryptionConfiguration")
     def encryption_configuration(self) -> pulumi.Input[Optional['FirewallPolicyEncryptionConfigurationArgs']]:
         """
-        KMS encryption configuration settings. See Encryption Configuration below for details.
+        KMS encryption configuration settings. See `encryption_configuration` Block below for details.
         """
         return pulumi.get(self, "encryption_configuration")
 
@@ -206,7 +206,7 @@ class _FirewallPolicyState:
     @pulumi.getter(name="firewallPolicy")
     def firewall_policy(self) -> pulumi.Input[Optional['FirewallPolicyFirewallPolicyArgs']]:
         """
-        A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+        Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewall_policy` Block below for details.
         """
         return pulumi.get(self, "firewall_policy")
 
@@ -218,7 +218,7 @@ class _FirewallPolicyState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A friendly name of the firewall policy.
+        Friendly name of the firewall policy.
         """
         return pulumi.get(self, "name")
 
@@ -254,7 +254,7 @@ class _FirewallPolicyState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -266,7 +266,7 @@ class _FirewallPolicyState:
     @pulumi.getter(name="updateToken")
     def update_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A string token used when updating a firewall policy.
+        String token used when updating a firewall policy.
         """
         return pulumi.get(self, "update_token")
 
@@ -453,10 +453,10 @@ class FirewallPolicy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the firewall policy.
-        :param pulumi.Input[Union['FirewallPolicyEncryptionConfigurationArgs', 'FirewallPolicyEncryptionConfigurationArgsDict', 'outputs.FirewallPolicyEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input[Union['FirewallPolicyFirewallPolicyArgs', 'FirewallPolicyFirewallPolicyArgsDict', 'outputs.FirewallPolicyFirewallPolicy']] firewall_policy: A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the firewall policy.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the firewall policy.
+        :param pulumi.Input[Union['FirewallPolicyEncryptionConfigurationArgs', 'FirewallPolicyEncryptionConfigurationArgsDict', 'outputs.FirewallPolicyEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` Block below for details.
+        :param pulumi.Input[Union['FirewallPolicyFirewallPolicyArgs', 'FirewallPolicyFirewallPolicyArgsDict', 'outputs.FirewallPolicyFirewallPolicy']] firewall_policy: Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewall_policy` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the firewall policy.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -697,14 +697,14 @@ class FirewallPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN that identifies the firewall policy.
-        :param pulumi.Input[_builtins.str] description: A friendly description of the firewall policy.
-        :param pulumi.Input[Union['FirewallPolicyEncryptionConfigurationArgs', 'FirewallPolicyEncryptionConfigurationArgsDict', 'outputs.FirewallPolicyEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See Encryption Configuration below for details.
-        :param pulumi.Input[Union['FirewallPolicyFirewallPolicyArgs', 'FirewallPolicyFirewallPolicyArgsDict', 'outputs.FirewallPolicyFirewallPolicy']] firewall_policy: A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
-        :param pulumi.Input[_builtins.str] name: A friendly name of the firewall policy.
+        :param pulumi.Input[_builtins.str] description: Friendly description of the firewall policy.
+        :param pulumi.Input[Union['FirewallPolicyEncryptionConfigurationArgs', 'FirewallPolicyEncryptionConfigurationArgsDict', 'outputs.FirewallPolicyEncryptionConfiguration']] encryption_configuration: KMS encryption configuration settings. See `encryption_configuration` Block below for details.
+        :param pulumi.Input[Union['FirewallPolicyFirewallPolicyArgs', 'FirewallPolicyFirewallPolicyArgsDict', 'outputs.FirewallPolicyFirewallPolicy']] firewall_policy: Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewall_policy` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Friendly name of the firewall policy.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of resource tags to associate with the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] update_token: A string token used when updating a firewall policy.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] update_token: String token used when updating a firewall policy.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -757,7 +757,7 @@ class FirewallPolicy(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A friendly description of the firewall policy.
+        Friendly description of the firewall policy.
         """
         return pulumi.get(self, "description")
 
@@ -765,7 +765,7 @@ class FirewallPolicy(pulumi.CustomResource):
     @pulumi.getter(name="encryptionConfiguration")
     def encryption_configuration(self) -> pulumi.Output[Optional['outputs.FirewallPolicyEncryptionConfiguration']]:
         """
-        KMS encryption configuration settings. See Encryption Configuration below for details.
+        KMS encryption configuration settings. See `encryption_configuration` Block below for details.
         """
         return pulumi.get(self, "encryption_configuration")
 
@@ -773,7 +773,7 @@ class FirewallPolicy(pulumi.CustomResource):
     @pulumi.getter(name="firewallPolicy")
     def firewall_policy(self) -> pulumi.Output['outputs.FirewallPolicyFirewallPolicy']:
         """
-        A configuration block describing the rule groups and policy actions to use in the firewall policy. See Firewall Policy below for details.
+        Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewall_policy` Block below for details.
         """
         return pulumi.get(self, "firewall_policy")
 
@@ -781,7 +781,7 @@ class FirewallPolicy(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        A friendly name of the firewall policy.
+        Friendly name of the firewall policy.
         """
         return pulumi.get(self, "name")
 
@@ -805,7 +805,7 @@ class FirewallPolicy(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -813,7 +813,7 @@ class FirewallPolicy(pulumi.CustomResource):
     @pulumi.getter(name="updateToken")
     def update_token(self) -> pulumi.Output[_builtins.str]:
         """
-        A string token used when updating a firewall policy.
+        String token used when updating a firewall policy.
         """
         return pulumi.get(self, "update_token")
 

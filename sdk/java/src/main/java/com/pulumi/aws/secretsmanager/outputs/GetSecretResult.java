@@ -11,10 +11,6 @@ import java.util.Objects;
 
 @CustomType
 public final class GetSecretResult {
-    /**
-     * @return ARN of the secret.
-     * 
-     */
     private String arn;
     /**
      * @return Created date of the secret in UTC.
@@ -60,10 +56,6 @@ public final class GetSecretResult {
     private String type;
 
     private GetSecretResult() {}
-    /**
-     * @return ARN of the secret.
-     * 
-     */
     public String arn() {
         return this.arn;
     }

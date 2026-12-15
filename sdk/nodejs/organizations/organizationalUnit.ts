@@ -88,7 +88,7 @@ export class OrganizationalUnit extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name for the organizational unit
+     * Name for the organizational unit
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -100,7 +100,7 @@ export class OrganizationalUnit extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -153,7 +153,7 @@ export interface OrganizationalUnitState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name for the organizational unit
+     * Name for the organizational unit
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -165,7 +165,7 @@ export interface OrganizationalUnitState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -175,7 +175,7 @@ export interface OrganizationalUnitState {
  */
 export interface OrganizationalUnitArgs {
     /**
-     * The name for the organizational unit
+     * Name for the organizational unit
      */
     name?: pulumi.Input<string | undefined>;
     /**

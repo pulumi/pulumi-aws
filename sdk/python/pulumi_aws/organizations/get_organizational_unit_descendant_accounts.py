@@ -87,7 +87,7 @@ def get_organizational_unit_descendant_accounts(parent_id: Optional[_builtins.st
     ```
 
 
-    :param _builtins.str parent_id: The parent ID of the accounts.
+    :param _builtins.str parent_id: Parent ID of the accounts.
     """
     __args__ = dict()
     __args__['parentId'] = parent_id
@@ -114,7 +114,7 @@ def get_organizational_unit_descendant_accounts_output(parent_id: pulumi.Input[O
     ```
 
 
-    :param _builtins.str parent_id: The parent ID of the accounts.
+    :param _builtins.str parent_id: Parent ID of the accounts.
     """
     __args__ = dict()
     __args__['parentId'] = parent_id

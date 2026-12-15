@@ -14,6 +14,8 @@ namespace Pulumi.Aws.CloudHsmV2
     /// 
     /// ## Example Usage
     /// 
+    /// ### Basic Usage
+    /// 
     /// The following example below creates an HSM module in CloudHSM cluster.
     /// 
     /// ```csharp
@@ -35,6 +37,47 @@ namespace Pulumi.Aws.CloudHsmV2
     ///         ClusterId = cluster.Apply(getClusterResult =&gt; getClusterResult.ClusterId),
     ///     });
     /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Cluster Certificate Signing Request
+    /// 
+    /// A cluster's certificate signing request (CSR) is only available after the first HSM is added to the cluster. This example creates a cluster and its first HSM, then reads the CSR with the `aws.cloudhsmv2.Cluster` data source. Sign the CSR and initialize the cluster outside of Terraform.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var exampleCluster = new Aws.CloudHsmV2.Cluster("example", new()
+    ///     {
+    ///         HsmType = "hsm2m.medium",
+    ///         Mode = "FIPS",
+    ///         SubnetIds = new[]
+    ///         {
+    ///             example1.Id,
+    ///             example2.Id,
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleHsm = new Aws.CloudHsmV2.Hsm("example", new()
+    ///     {
+    ///         ClusterId = exampleCluster.ClusterId,
+    ///         SubnetId = example1.Id,
+    ///     });
+    /// 
+    ///     var example = Aws.CloudHsmV2.GetCluster.Invoke(new()
+    ///     {
+    ///         ClusterId = exampleCluster.ClusterId,
+    ///     });
+    /// 
+    ///     return new Dictionary&lt;string, object?&gt;
+    ///     {
+    ///         ["clusterCsr"] = example.Apply(getClusterResult =&gt; getClusterResult.ClusterCertificates[0]?.ClusterCsr),
+    ///     };
     /// });
     /// ```
     /// 

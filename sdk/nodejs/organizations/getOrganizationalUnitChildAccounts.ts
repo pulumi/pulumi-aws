@@ -34,7 +34,7 @@ export function getOrganizationalUnitChildAccounts(args: GetOrganizationalUnitCh
  */
 export interface GetOrganizationalUnitChildAccountsArgs {
     /**
-     * The parent ID of the accounts.
+     * Parent ID of the accounts.
      */
     parentId: string;
 }
@@ -80,7 +80,7 @@ export function getOrganizationalUnitChildAccountsOutput(args: GetOrganizational
  */
 export interface GetOrganizationalUnitChildAccountsOutputArgs {
     /**
-     * The parent ID of the accounts.
+     * Parent ID of the accounts.
      */
     parentId: pulumi.Input<string>;
 }

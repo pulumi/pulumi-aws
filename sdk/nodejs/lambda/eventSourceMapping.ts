@@ -422,7 +422,7 @@ export class EventSourceMapping extends pulumi.CustomResource {
      */
     declare public readonly tumblingWindowInSeconds: pulumi.Output<number | undefined>;
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      */
     declare public readonly useResourceTimeoutForPropagation: pulumi.Output<boolean | undefined>;
     /**
@@ -675,7 +675,7 @@ export interface EventSourceMappingState {
      */
     tumblingWindowInSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      */
     useResourceTimeoutForPropagation?: pulumi.Input<boolean | undefined>;
     /**
@@ -803,7 +803,7 @@ export interface EventSourceMappingArgs {
      */
     tumblingWindowInSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      */
     useResourceTimeoutForPropagation?: pulumi.Input<boolean | undefined>;
 }

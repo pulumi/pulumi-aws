@@ -406,6 +406,7 @@ namespace Pulumi.Aws.Rekognition
         /// (**Deprecated**) ARN of the Stream Processor. Use `Arn` instead.
         /// </summary>
         [Output("streamProcessorArn")]
+        [Obsolete(@"Use 'arn' instead. This attribute will be removed in a future version of the provider.")]
         public Output<string> StreamProcessorArn { get; private set; } = null!;
 
         /// <summary>
@@ -638,6 +639,7 @@ namespace Pulumi.Aws.Rekognition
         /// (**Deprecated**) ARN of the Stream Processor. Use `Arn` instead.
         /// </summary>
         [Input("streamProcessorArn")]
+        [Obsolete(@"Use 'arn' instead. This attribute will be removed in a future version of the provider.")]
         public Input<string>? StreamProcessorArn { get; set; }
 
         [Input("tags")]

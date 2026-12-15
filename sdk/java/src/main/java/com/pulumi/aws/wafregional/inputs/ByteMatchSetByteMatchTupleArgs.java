@@ -18,14 +18,14 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
     public static final ByteMatchSetByteMatchTupleArgs Empty = new ByteMatchSetByteMatchTupleArgs();
 
     /**
-     * Settings for the ByteMatchTuple. FieldToMatch documented below.
+     * Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatch", required=true)
     private Output<ByteMatchSetByteMatchTupleFieldToMatchArgs> fieldToMatch;
 
     /**
-     * @return Settings for the ByteMatchTuple. FieldToMatch documented below.
+     * @return Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<ByteMatchSetByteMatchTupleFieldToMatchArgs> fieldToMatch() {
@@ -48,14 +48,14 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+     * Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
      * 
      */
     @Import(name="targetString")
     private @Nullable Output<String> targetString;
 
     /**
-     * @return The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+     * @return Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
      * 
      */
     public Optional<Output<String>> targetString() {
@@ -63,18 +63,14 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The formatting way for web request.
-     * 
-     * FieldToMatch(field_to_match) support following:
+     * Formatting way for web request.
      * 
      */
     @Import(name="textTransformation", required=true)
     private Output<String> textTransformation;
 
     /**
-     * @return The formatting way for web request.
-     * 
-     * FieldToMatch(field_to_match) support following:
+     * @return Formatting way for web request.
      * 
      */
     public Output<String> textTransformation() {
@@ -109,7 +105,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param fieldToMatch Settings for the ByteMatchTuple. FieldToMatch documented below.
+         * @param fieldToMatch Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -120,7 +116,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param fieldToMatch Settings for the ByteMatchTuple. FieldToMatch documented below.
+         * @param fieldToMatch Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -151,7 +147,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param targetString The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+         * @param targetString Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
          * 
          * @return builder
          * 
@@ -162,7 +158,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param targetString The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+         * @param targetString Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
          * 
          * @return builder
          * 
@@ -172,9 +168,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param textTransformation The formatting way for web request.
-         * 
-         * FieldToMatch(field_to_match) support following:
+         * @param textTransformation Formatting way for web request.
          * 
          * @return builder
          * 
@@ -185,9 +179,7 @@ public final class ByteMatchSetByteMatchTupleArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param textTransformation The formatting way for web request.
-         * 
-         * FieldToMatch(field_to_match) support following:
+         * @param textTransformation Formatting way for web request.
          * 
          * @return builder
          * 

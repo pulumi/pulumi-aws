@@ -74,42 +74,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:waf/geoMatchSet:GeoMatchSet")
 public class GeoMatchSet extends com.pulumi.resources.CustomResource {
     /**
-     * ARN
+     * ARN.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return ARN
+     * @return ARN.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      * 
      */
     @Export(name="geoMatchConstraints", refs={List.class,GeoMatchSetGeoMatchConstraint.class}, tree="[0,1]")
     private Output</* @Nullable */ List<GeoMatchSetGeoMatchConstraint>> geoMatchConstraints;
 
     /**
-     * @return The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+     * @return GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
      * 
      */
     public Output<Optional<List<GeoMatchSetGeoMatchConstraint>>> geoMatchConstraints() {
         return Codegen.optional(this.geoMatchConstraints);
     }
     /**
-     * The name or description of the GeoMatchSet.
+     * Name or description of the GeoMatchSet.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the GeoMatchSet.
+     * @return Name or description of the GeoMatchSet.
      * 
      */
     public Output<String> name() {

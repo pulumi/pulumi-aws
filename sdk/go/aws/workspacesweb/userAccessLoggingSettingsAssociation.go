@@ -68,12 +68,12 @@ type UserAccessLoggingSettingsAssociation struct {
 	pulumi.CustomResourceState
 
 	// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringOutput `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserAccessLoggingSettingsArn pulumi.StringOutput `pulumi:"userAccessLoggingSettingsArn"`
 }
 
@@ -114,23 +114,23 @@ func GetUserAccessLoggingSettingsAssociation(ctx *pulumi.Context,
 // Input properties used for looking up and filtering UserAccessLoggingSettingsAssociation resources.
 type userAccessLoggingSettingsAssociationState struct {
 	// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn *string `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserAccessLoggingSettingsArn *string `pulumi:"userAccessLoggingSettingsArn"`
 }
 
 type UserAccessLoggingSettingsAssociationState struct {
 	// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserAccessLoggingSettingsArn pulumi.StringPtrInput
 }
 
@@ -146,24 +146,24 @@ func UserAccessLoggingSettingsAssociationExists(ctx *pulumi.Context,
 
 type userAccessLoggingSettingsAssociationArgs struct {
 	// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn string `pulumi:"portalArn"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserAccessLoggingSettingsArn string `pulumi:"userAccessLoggingSettingsArn"`
 }
 
 // The set of arguments for constructing a UserAccessLoggingSettingsAssociation resource.
 type UserAccessLoggingSettingsAssociationArgs struct {
 	// ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-	//
-	// The following arguments are optional:
 	PortalArn pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+	//
+	// The following arguments are optional:
 	UserAccessLoggingSettingsArn pulumi.StringInput
 }
 
@@ -255,8 +255,6 @@ func (o UserAccessLoggingSettingsAssociationOutput) ToUserAccessLoggingSettingsA
 }
 
 // ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-//
-// The following arguments are optional:
 func (o UserAccessLoggingSettingsAssociationOutput) PortalArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserAccessLoggingSettingsAssociation) pulumi.StringOutput { return v.PortalArn }).(pulumi.StringOutput)
 }
@@ -267,6 +265,8 @@ func (o UserAccessLoggingSettingsAssociationOutput) Region() pulumi.StringOutput
 }
 
 // ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+//
+// The following arguments are optional:
 func (o UserAccessLoggingSettingsAssociationOutput) UserAccessLoggingSettingsArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserAccessLoggingSettingsAssociation) pulumi.StringOutput {
 		return v.UserAccessLoggingSettingsArn

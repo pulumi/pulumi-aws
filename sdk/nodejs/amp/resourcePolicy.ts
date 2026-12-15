@@ -161,7 +161,7 @@ export class ResourcePolicy extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Revision ID of the current resource-based policy.
+     * Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
      */
     declare public readonly revisionId: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.amp.ResourcePolicyTimeouts | undefined>;
@@ -222,7 +222,7 @@ export interface ResourcePolicyState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Revision ID of the current resource-based policy.
+     * Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
      */
     revisionId?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.amp.ResourcePolicyTimeouts | undefined>;
@@ -247,7 +247,7 @@ export interface ResourcePolicyArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Revision ID of the current resource-based policy.
+     * Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
      */
     revisionId?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.amp.ResourcePolicyTimeouts | undefined>;

@@ -50,14 +50,17 @@ jobs:
           - ec2
           - cognitoidp
           - rds
+          - cloudformation
           - provider-sdkv2
         include:
           - service: ec2
-            tests: 'TestAccEC2KeyPair_publicKey|TestAccVPCRoute_timeoutsOnlyChange'
+            tests: 'TestAccEC2KeyPair_publicKey|TestAccVPCRoute_timeoutsOnlyChange|TestAccVPCRoute_upgradeNoRefresh'
           - service: rds
             tests: TestAccRDSCluster_storageTypeUpdateNonAurora
           - service: cognitoidp
             tests: 'TestAccCognitoIDPIdentityProvider_(defaultProviderDetails|samlDefaultProviderDetails)'
+          - service: cloudformation
+            tests: TestAccCloudFormationStack_deleteFailsWithTerminationProtection
           - service: provider-sdkv2
             pkg_name: internal/provider/sdkv2
             tests: 'TestAccProvider_DefaultTags_removeAllNoRefresh|TestSetTagsAll'

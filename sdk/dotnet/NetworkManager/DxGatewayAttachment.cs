@@ -101,7 +101,7 @@ namespace Pulumi.Aws.NetworkManager
         public Output<string> OwnerAccountId { get; private set; } = null!;
 
         /// <summary>
-        /// The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+        /// Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
         /// </summary>
         [Output("routingPolicyLabel")]
         public Output<string?> RoutingPolicyLabel { get; private set; } = null!;
@@ -206,7 +206,7 @@ namespace Pulumi.Aws.NetworkManager
         }
 
         /// <summary>
-        /// The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+        /// Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
         /// </summary>
         [Input("routingPolicyLabel")]
         public Input<string>? RoutingPolicyLabel { get; set; }
@@ -291,7 +291,7 @@ namespace Pulumi.Aws.NetworkManager
         public Input<string>? OwnerAccountId { get; set; }
 
         /// <summary>
-        /// The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+        /// Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
         /// </summary>
         [Input("routingPolicyLabel")]
         public Input<string>? RoutingPolicyLabel { get; set; }

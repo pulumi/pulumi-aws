@@ -204,14 +204,14 @@ public class UserSettings extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.additionalEncryptionContext);
     }
     /**
-     * List of web portal ARNs to associate with the user settings.
+     * List of web portal ARNs associated with the user settings.
      * 
      */
     @Export(name="associatedPortalArns", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> associatedPortalArns;
 
     /**
-     * @return List of web portal ARNs to associate with the user settings.
+     * @return List of web portal ARNs associated with the user settings.
      * 
      */
     public Output<List<String>> associatedPortalArns() {
@@ -232,14 +232,14 @@ public class UserSettings extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cookieSynchronizationConfiguration);
     }
     /**
-     * Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Export(name="copyAllowed", refs={String.class}, tree="[0]")
     private Output<String> copyAllowed;
 
     /**
-     * @return Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> copyAllowed() {
@@ -260,14 +260,14 @@ public class UserSettings extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.customerManagedKey);
     }
     /**
-     * Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Export(name="deepLinkAllowed", refs={String.class}, tree="[0]")
     private Output<String> deepLinkAllowed;
 
     /**
-     * @return Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> deepLinkAllowed() {
@@ -288,14 +288,14 @@ public class UserSettings extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.disconnectTimeoutInMinutes);
     }
     /**
-     * Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Export(name="downloadAllowed", refs={String.class}, tree="[0]")
     private Output<String> downloadAllowed;
 
     /**
-     * @return Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> downloadAllowed() {
@@ -316,28 +316,28 @@ public class UserSettings extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.idleDisconnectTimeoutInMinutes);
     }
     /**
-     * Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Export(name="pasteAllowed", refs={String.class}, tree="[0]")
     private Output<String> pasteAllowed;
 
     /**
-     * @return Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> pasteAllowed() {
         return this.pasteAllowed;
     }
     /**
-     * Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Export(name="printAllowed", refs={String.class}, tree="[0]")
     private Output<String> printAllowed;
 
     /**
-     * @return Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> printAllowed() {
@@ -400,7 +400,7 @@ public class UserSettings extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.toolbarConfiguration);
     }
     /**
-     * Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      * The following arguments are optional:
      * 
@@ -409,7 +409,7 @@ public class UserSettings extends com.pulumi.resources.CustomResource {
     private Output<String> uploadAllowed;
 
     /**
-     * @return Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      * The following arguments are optional:
      * 

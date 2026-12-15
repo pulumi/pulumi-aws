@@ -42,7 +42,7 @@ class GetDelegatedAdministratorsResult:
     @pulumi.getter(name="delegatedAdministrators")
     def delegated_administrators(self) -> Sequence['outputs.GetDelegatedAdministratorsDelegatedAdministratorResult']:
         """
-        The list of delegated administrators in your organization, which have the following attributes:
+        List of delegated administrators in your organization, which have the following attributes:
         """
         return pulumi.get(self, "delegated_administrators")
 
@@ -86,7 +86,7 @@ def get_delegated_administrators(service_principal: Optional[_builtins.str] = No
     ```
 
 
-    :param _builtins.str service_principal: Specifies a service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
+    :param _builtins.str service_principal: Service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
     """
     __args__ = dict()
     __args__['servicePrincipal'] = service_principal
@@ -112,7 +112,7 @@ def get_delegated_administrators_output(service_principal: pulumi.Input[Optional
     ```
 
 
-    :param _builtins.str service_principal: Specifies a service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
+    :param _builtins.str service_principal: Service principal name. If specified, then the operation lists the delegated administrators only for the specified service. If you don't specify a service principal, the operation lists all delegated administrators for all services in your organization.
     """
     __args__ = dict()
     __args__['servicePrincipal'] = service_principal

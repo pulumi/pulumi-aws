@@ -14,18 +14,15 @@ namespace Pulumi.Aws.Waf.Outputs
     public sealed class RegexMatchSetRegexMatchTuple
     {
         /// <summary>
-        /// The part of a web request that you want to search, such as a specified header or a query string.
+        /// Part of a web request to search, such as a specified header or a query string. See `FieldToMatch` Block below for details.
         /// </summary>
         public readonly Outputs.RegexMatchSetRegexMatchTupleFieldToMatch FieldToMatch;
         /// <summary>
-        /// The ID of a Regex Pattern Set.
+        /// ID of a Regex Pattern Set.
         /// </summary>
         public readonly string RegexPatternSetId;
         /// <summary>
-        /// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-        /// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-        /// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-        /// for all supported values.
+        /// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
         /// </summary>
         public readonly string TextTransformation;
 

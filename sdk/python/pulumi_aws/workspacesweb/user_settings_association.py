@@ -26,9 +26,9 @@ class UserSettingsAssociationArgs:
         The set of arguments for constructing a UserSettingsAssociation resource.
 
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the portal to associate with the user settings. Forces replacement if changed.
+        :param pulumi.Input[_builtins.str] user_settings_arn: ARN of the user settings to associate with the portal. Forces replacement if changed.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.str] user_settings_arn: ARN of the user settings to associate with the portal. Forces replacement if changed.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "portal_arn", portal_arn)
@@ -41,8 +41,6 @@ class UserSettingsAssociationArgs:
     def portal_arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of the portal to associate with the user settings. Forces replacement if changed.
-
-        The following arguments are optional:
         """
         return pulumi.get(self, "portal_arn")
 
@@ -55,6 +53,8 @@ class UserSettingsAssociationArgs:
     def user_settings_arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of the user settings to associate with the portal. Forces replacement if changed.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "user_settings_arn")
 
@@ -85,10 +85,10 @@ class _UserSettingsAssociationState:
         Input properties used for looking up and filtering UserSettingsAssociation resources.
 
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the portal to associate with the user settings. Forces replacement if changed.
-               
-               The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] user_settings_arn: ARN of the user settings to associate with the portal. Forces replacement if changed.
+               
+               The following arguments are optional:
         """
         if portal_arn is not None:
             pulumi.set(__self__, "portal_arn", portal_arn)
@@ -102,8 +102,6 @@ class _UserSettingsAssociationState:
     def portal_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ARN of the portal to associate with the user settings. Forces replacement if changed.
-
-        The following arguments are optional:
         """
         return pulumi.get(self, "portal_arn")
 
@@ -128,6 +126,8 @@ class _UserSettingsAssociationState:
     def user_settings_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ARN of the user settings to associate with the portal. Forces replacement if changed.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "user_settings_arn")
 
@@ -173,10 +173,10 @@ class UserSettingsAssociation(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the portal to associate with the user settings. Forces replacement if changed.
-               
-               The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] user_settings_arn: ARN of the user settings to associate with the portal. Forces replacement if changed.
+               
+               The following arguments are optional:
         """
         ...
     @overload
@@ -263,10 +263,10 @@ class UserSettingsAssociation(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the portal to associate with the user settings. Forces replacement if changed.
-               
-               The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[_builtins.str] user_settings_arn: ARN of the user settings to associate with the portal. Forces replacement if changed.
+               
+               The following arguments are optional:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -294,8 +294,6 @@ class UserSettingsAssociation(pulumi.CustomResource):
     def portal_arn(self) -> pulumi.Output[_builtins.str]:
         """
         ARN of the portal to associate with the user settings. Forces replacement if changed.
-
-        The following arguments are optional:
         """
         return pulumi.get(self, "portal_arn")
 
@@ -312,6 +310,8 @@ class UserSettingsAssociation(pulumi.CustomResource):
     def user_settings_arn(self) -> pulumi.Output[_builtins.str]:
         """
         ARN of the user settings to associate with the portal. Forces replacement if changed.
+
+        The following arguments are optional:
         """
         return pulumi.get(self, "user_settings_arn")
 

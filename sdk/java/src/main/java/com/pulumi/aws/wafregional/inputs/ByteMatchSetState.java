@@ -18,14 +18,14 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
     public static final ByteMatchSetState Empty = new ByteMatchSetState();
 
     /**
-     * Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+     * Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
      * 
      */
     @Import(name="byteMatchTuples")
     private @Nullable Output<List<ByteMatchSetByteMatchTupleArgs>> byteMatchTuples;
 
     /**
-     * @return Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+     * @return Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
      * 
      */
     public Optional<Output<List<ByteMatchSetByteMatchTupleArgs>>> byteMatchTuples() {
@@ -33,14 +33,14 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description of the ByteMatchSet.
+     * Name or description of the ByteMatchSet.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the ByteMatchSet.
+     * @return Name or description of the ByteMatchSet.
      * 
      */
     public Optional<Output<String>> name() {
@@ -89,7 +89,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param byteMatchTuples Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+         * @param byteMatchTuples Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param byteMatchTuples Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+         * @param byteMatchTuples Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param byteMatchTuples Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+         * @param byteMatchTuples Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the ByteMatchSet.
+         * @param name Name or description of the ByteMatchSet.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ByteMatchSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the ByteMatchSet.
+         * @param name Name or description of the ByteMatchSet.
          * 
          * @return builder
          * 

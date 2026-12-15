@@ -112,12 +112,14 @@ namespace Pulumi.Aws
         /// (**Deprecated**) Region's name (e.g. `us-east-1`).
         /// </summary>
         [Input("id")]
+        [Obsolete(@"Use 'region' instead. This attribute will be removed in a future version of the provider.")]
         public string? Id { get; set; }
 
         /// <summary>
         /// Full name of the region to select. Use `Region` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"name is deprecated. Use region instead.")]
         public string? Name { get; set; }
 
         /// <summary>
@@ -144,12 +146,14 @@ namespace Pulumi.Aws
         /// (**Deprecated**) Region's name (e.g. `us-east-1`).
         /// </summary>
         [Input("id")]
+        [Obsolete(@"Use 'region' instead. This attribute will be removed in a future version of the provider.")]
         public Input<string>? Id { get; set; }
 
         /// <summary>
         /// Full name of the region to select. Use `Region` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"name is deprecated. Use region instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -176,7 +180,9 @@ namespace Pulumi.Aws
         /// <summary>
         /// (**Deprecated**) Region's name (e.g. `us-east-1`).
         /// </summary>
+        [Obsolete(@"Use 'region' instead. This attribute will be removed in a future version of the provider.")]
         public readonly string Id;
+        [Obsolete(@"name is deprecated. Use region instead.")]
         public readonly string Name;
         public readonly string Region;
 
@@ -194,8 +200,12 @@ namespace Pulumi.Aws
         {
             Description = description;
             Endpoint = endpoint;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Name = name;
+#pragma warning restore CS0618
             Region = region;
         }
     }

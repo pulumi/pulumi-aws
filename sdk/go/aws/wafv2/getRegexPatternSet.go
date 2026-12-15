@@ -55,7 +55,7 @@ type LookupRegexPatternSetArgs struct {
 	Name string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+	// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
 	Scope string `pulumi:"scope"`
 }
 
@@ -69,7 +69,7 @@ type LookupRegexPatternSetResult struct {
 	Id     string `pulumi:"id"`
 	Name   string `pulumi:"name"`
 	Region string `pulumi:"region"`
-	// One or more blocks of regular expression patterns that AWS WAF is searching for. See Regular Expression below for details.
+	// One or more blocks of regular expression patterns that AWS WAF is searching for. See `regularExpression` Block below for details.
 	RegularExpressions []GetRegexPatternSetRegularExpression `pulumi:"regularExpressions"`
 	Scope              string                                `pulumi:"scope"`
 }
@@ -85,7 +85,7 @@ type LookupRegexPatternSetOutputArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+	// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
 	Scope pulumi.StringInput `pulumi:"scope"`
 }
 
@@ -131,7 +131,7 @@ func (o LookupRegexPatternSetResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRegexPatternSetResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// One or more blocks of regular expression patterns that AWS WAF is searching for. See Regular Expression below for details.
+// One or more blocks of regular expression patterns that AWS WAF is searching for. See `regularExpression` Block below for details.
 func (o LookupRegexPatternSetResultOutput) RegularExpressions() GetRegexPatternSetRegularExpressionArrayOutput {
 	return o.ApplyT(func(v LookupRegexPatternSetResult) []GetRegexPatternSetRegularExpression { return v.RegularExpressions }).(GetRegexPatternSetRegularExpressionArrayOutput)
 }

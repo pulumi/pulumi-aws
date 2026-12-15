@@ -147,6 +147,8 @@ type Route struct {
 	EgressOnlyGatewayId pulumi.StringPtrOutput `pulumi:"egressOnlyGatewayId"`
 	// Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
 	GatewayId pulumi.StringPtrOutput `pulumi:"gatewayId"`
+	// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+	IgwFirewalls RouteIgwFirewallArrayOutput `pulumi:"igwFirewalls"`
 	// Identifier of an EC2 instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The AWS account ID of the owner of the EC2 instance.
@@ -228,6 +230,8 @@ type routeState struct {
 	EgressOnlyGatewayId *string `pulumi:"egressOnlyGatewayId"`
 	// Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
 	GatewayId *string `pulumi:"gatewayId"`
+	// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+	IgwFirewalls []RouteIgwFirewall `pulumi:"igwFirewalls"`
 	// Identifier of an EC2 instance.
 	InstanceId *string `pulumi:"instanceId"`
 	// The AWS account ID of the owner of the EC2 instance.
@@ -277,6 +281,8 @@ type RouteState struct {
 	EgressOnlyGatewayId pulumi.StringPtrInput
 	// Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
 	GatewayId pulumi.StringPtrInput
+	// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+	IgwFirewalls RouteIgwFirewallArrayInput
 	// Identifier of an EC2 instance.
 	InstanceId pulumi.StringPtrInput
 	// The AWS account ID of the owner of the EC2 instance.
@@ -524,6 +530,11 @@ func (o RouteOutput) EgressOnlyGatewayId() pulumi.StringPtrOutput {
 // Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
 func (o RouteOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringPtrOutput { return v.GatewayId }).(pulumi.StringPtrOutput)
+}
+
+// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+func (o RouteOutput) IgwFirewalls() RouteIgwFirewallArrayOutput {
+	return o.ApplyT(func(v *Route) RouteIgwFirewallArrayOutput { return v.IgwFirewalls }).(RouteIgwFirewallArrayOutput)
 }
 
 // Identifier of an EC2 instance.

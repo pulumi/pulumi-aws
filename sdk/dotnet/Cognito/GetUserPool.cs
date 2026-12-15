@@ -210,6 +210,7 @@ namespace Pulumi.Aws.Cognito
         /// <summary>
         /// (Deprecated) Map of tags assigned to the resource.
         /// </summary>
+        [Obsolete(@"Use the attribute ""tags"" instead")]
         public readonly ImmutableDictionary<string, string> UserPoolTags;
         /// <summary>
         /// Specifies whether a user can use an email address or phone number as a username when they sign up.
@@ -294,7 +295,9 @@ namespace Pulumi.Aws.Cognito
             Tags = tags;
             UserPoolAddOns = userPoolAddOns;
             UserPoolId = userPoolId;
+#pragma warning disable CS0618
             UserPoolTags = userPoolTags;
+#pragma warning restore CS0618
             UsernameAttributes = usernameAttributes;
         }
     }

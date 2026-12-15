@@ -50,19 +50,19 @@ __all__ = [
 class DataProtectionSettingsInlineRedactionConfigurationArgsDict(TypedDict):
     inline_redaction_patterns: pulumi.Input[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgsDict']]]
     """
-    The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+    Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
     """
     global_confidence_level: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+    Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
     """
     global_enforced_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The global enforced URL configuration for the inline redaction configuration.
+    Global enforced URL configuration for the inline redaction configuration.
     """
     global_exempt_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The global exempt URL configuration for the inline redaction configuration.
+    Global exempt URL configuration for the inline redaction configuration.
     """
 
 @pulumi.input_type
@@ -73,10 +73,10 @@ class DataProtectionSettingsInlineRedactionConfigurationArgs:
                  global_enforced_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  global_exempt_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs']]] inline_redaction_patterns: The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
-        :param pulumi.Input[_builtins.int] global_confidence_level: The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_enforced_urls: The global enforced URL configuration for the inline redaction configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_exempt_urls: The global exempt URL configuration for the inline redaction configuration.
+        :param pulumi.Input[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs']]] inline_redaction_patterns: Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+        :param pulumi.Input[_builtins.int] global_confidence_level: Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_enforced_urls: Global enforced URL configuration for the inline redaction configuration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] global_exempt_urls: Global exempt URL configuration for the inline redaction configuration.
         """
         pulumi.set(__self__, "inline_redaction_patterns", inline_redaction_patterns)
         if global_confidence_level is not None:
@@ -90,7 +90,7 @@ class DataProtectionSettingsInlineRedactionConfigurationArgs:
     @pulumi.getter(name="inlineRedactionPatterns")
     def inline_redaction_patterns(self) -> pulumi.Input[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgs']]]:
         """
-        The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+        Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
         """
         return pulumi.get(self, "inline_redaction_patterns")
 
@@ -102,7 +102,7 @@ class DataProtectionSettingsInlineRedactionConfigurationArgs:
     @pulumi.getter(name="globalConfidenceLevel")
     def global_confidence_level(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+        Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
         """
         return pulumi.get(self, "global_confidence_level")
 
@@ -114,7 +114,7 @@ class DataProtectionSettingsInlineRedactionConfigurationArgs:
     @pulumi.getter(name="globalEnforcedUrls")
     def global_enforced_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The global enforced URL configuration for the inline redaction configuration.
+        Global enforced URL configuration for the inline redaction configuration.
         """
         return pulumi.get(self, "global_enforced_urls")
 
@@ -126,7 +126,7 @@ class DataProtectionSettingsInlineRedactionConfigurationArgs:
     @pulumi.getter(name="globalExemptUrls")
     def global_exempt_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The global exempt URL configuration for the inline redaction configuration.
+        Global exempt URL configuration for the inline redaction configuration.
         """
         return pulumi.get(self, "global_exempt_urls")
 
@@ -138,27 +138,27 @@ class DataProtectionSettingsInlineRedactionConfigurationArgs:
 class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternArgsDict(TypedDict):
     built_in_pattern_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The built-in pattern from the list of preconfigured patterns. Either a `custom_pattern` or `built_in_pattern_id` is required.
+    Built-in pattern from the list of preconfigured patterns. Either a `custom_pattern` or `built_in_pattern_id` is required.
     """
     confidence_level: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+    Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
     """
     custom_pattern: NotRequired[pulumi.Input[Optional['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgsDict']]]
     """
-    The configuration for a custom pattern. Either a `custom_pattern` or `built_in_pattern_id` is required. Detailed below.
+    Configuration for a custom pattern. Either a `custom_pattern` or `built_in_pattern_id` is required. Detailed below.
     """
     enforced_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The enforced URL configuration for the inline redaction pattern.
+    Enforced URL configuration for the inline redaction pattern.
     """
     exempt_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The exempt URL configuration for the inline redaction pattern.
+    Exempt URL configuration for the inline redaction pattern.
     """
     redaction_place_holders: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgsDict']]]]]
     """
-    The redaction placeholder that will replace the redacted text in session. Detailed below.
+    Redaction placeholder that will replace the redacted text in session. Detailed below.
     """
 
 @pulumi.input_type
@@ -171,12 +171,12 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
                  exempt_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  redaction_place_holders: pulumi.Input[Optional[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.str] built_in_pattern_id: The built-in pattern from the list of preconfigured patterns. Either a `custom_pattern` or `built_in_pattern_id` is required.
-        :param pulumi.Input[_builtins.int] confidence_level: The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
-        :param pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs'] custom_pattern: The configuration for a custom pattern. Either a `custom_pattern` or `built_in_pattern_id` is required. Detailed below.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enforced_urls: The enforced URL configuration for the inline redaction pattern.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exempt_urls: The exempt URL configuration for the inline redaction pattern.
-        :param pulumi.Input[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs']]] redaction_place_holders: The redaction placeholder that will replace the redacted text in session. Detailed below.
+        :param pulumi.Input[_builtins.str] built_in_pattern_id: Built-in pattern from the list of preconfigured patterns. Either a `custom_pattern` or `built_in_pattern_id` is required.
+        :param pulumi.Input[_builtins.int] confidence_level: Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+        :param pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs'] custom_pattern: Configuration for a custom pattern. Either a `custom_pattern` or `built_in_pattern_id` is required. Detailed below.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] enforced_urls: Enforced URL configuration for the inline redaction pattern.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exempt_urls: Exempt URL configuration for the inline redaction pattern.
+        :param pulumi.Input[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs']]] redaction_place_holders: Redaction placeholder that will replace the redacted text in session. Detailed below.
         """
         if built_in_pattern_id is not None:
             pulumi.set(__self__, "built_in_pattern_id", built_in_pattern_id)
@@ -195,7 +195,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
     @pulumi.getter(name="builtInPatternId")
     def built_in_pattern_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The built-in pattern from the list of preconfigured patterns. Either a `custom_pattern` or `built_in_pattern_id` is required.
+        Built-in pattern from the list of preconfigured patterns. Either a `custom_pattern` or `built_in_pattern_id` is required.
         """
         return pulumi.get(self, "built_in_pattern_id")
 
@@ -207,7 +207,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
     @pulumi.getter(name="confidenceLevel")
     def confidence_level(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+        Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
         """
         return pulumi.get(self, "confidence_level")
 
@@ -219,7 +219,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
     @pulumi.getter(name="customPattern")
     def custom_pattern(self) -> pulumi.Input[Optional['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgs']]:
         """
-        The configuration for a custom pattern. Either a `custom_pattern` or `built_in_pattern_id` is required. Detailed below.
+        Configuration for a custom pattern. Either a `custom_pattern` or `built_in_pattern_id` is required. Detailed below.
         """
         return pulumi.get(self, "custom_pattern")
 
@@ -231,7 +231,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
     @pulumi.getter(name="enforcedUrls")
     def enforced_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The enforced URL configuration for the inline redaction pattern.
+        Enforced URL configuration for the inline redaction pattern.
         """
         return pulumi.get(self, "enforced_urls")
 
@@ -243,7 +243,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
     @pulumi.getter(name="exemptUrls")
     def exempt_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The exempt URL configuration for the inline redaction pattern.
+        Exempt URL configuration for the inline redaction pattern.
         """
         return pulumi.get(self, "exempt_urls")
 
@@ -255,7 +255,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
     @pulumi.getter(name="redactionPlaceHolders")
     def redaction_place_holders(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgs']]]]:
         """
-        The redaction placeholder that will replace the redacted text in session. Detailed below.
+        Redaction placeholder that will replace the redacted text in session. Detailed below.
         """
         return pulumi.get(self, "redaction_place_holders")
 
@@ -267,19 +267,19 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternAr
 class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPatternArgsDict(TypedDict):
     pattern_name: pulumi.Input[_builtins.str]
     """
-    The pattern name for the custom pattern.
+    Pattern name for the custom pattern.
     """
     pattern_regex: pulumi.Input[_builtins.str]
     """
-    The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+    Pattern regex for the custom pattern. The format must follow JavaScript regex format.
     """
     keyword_regex: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The keyword regex for the customer pattern.
+    Keyword regex for the custom pattern.
     """
     pattern_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The pattern description for the customer pattern.
+    Pattern description for the custom pattern.
     """
 
 @pulumi.input_type
@@ -290,10 +290,10 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCu
                  keyword_regex: pulumi.Input[Optional[_builtins.str]] = None,
                  pattern_description: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] pattern_name: The pattern name for the custom pattern.
-        :param pulumi.Input[_builtins.str] pattern_regex: The pattern regex for the customer pattern. The format must follow JavaScript regex format.
-        :param pulumi.Input[_builtins.str] keyword_regex: The keyword regex for the customer pattern.
-        :param pulumi.Input[_builtins.str] pattern_description: The pattern description for the customer pattern.
+        :param pulumi.Input[_builtins.str] pattern_name: Pattern name for the custom pattern.
+        :param pulumi.Input[_builtins.str] pattern_regex: Pattern regex for the custom pattern. The format must follow JavaScript regex format.
+        :param pulumi.Input[_builtins.str] keyword_regex: Keyword regex for the custom pattern.
+        :param pulumi.Input[_builtins.str] pattern_description: Pattern description for the custom pattern.
         """
         pulumi.set(__self__, "pattern_name", pattern_name)
         pulumi.set(__self__, "pattern_regex", pattern_regex)
@@ -306,7 +306,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCu
     @pulumi.getter(name="patternName")
     def pattern_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The pattern name for the custom pattern.
+        Pattern name for the custom pattern.
         """
         return pulumi.get(self, "pattern_name")
 
@@ -318,7 +318,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCu
     @pulumi.getter(name="patternRegex")
     def pattern_regex(self) -> pulumi.Input[_builtins.str]:
         """
-        The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+        Pattern regex for the custom pattern. The format must follow JavaScript regex format.
         """
         return pulumi.get(self, "pattern_regex")
 
@@ -330,7 +330,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCu
     @pulumi.getter(name="keywordRegex")
     def keyword_regex(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The keyword regex for the customer pattern.
+        Keyword regex for the custom pattern.
         """
         return pulumi.get(self, "keyword_regex")
 
@@ -342,7 +342,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCu
     @pulumi.getter(name="patternDescription")
     def pattern_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The pattern description for the customer pattern.
+        Pattern description for the custom pattern.
         """
         return pulumi.get(self, "pattern_description")
 
@@ -354,11 +354,11 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCu
 class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolderArgsDict(TypedDict):
     redaction_place_holder_type: pulumi.Input[_builtins.str]
     """
-    The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+    Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
     """
     redaction_place_holder_text: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+    Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
     """
 
 @pulumi.input_type
@@ -367,8 +367,8 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRe
                  redaction_place_holder_type: pulumi.Input[_builtins.str],
                  redaction_place_holder_text: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] redaction_place_holder_type: The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
-        :param pulumi.Input[_builtins.str] redaction_place_holder_text: The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+        :param pulumi.Input[_builtins.str] redaction_place_holder_type: Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+        :param pulumi.Input[_builtins.str] redaction_place_holder_text: Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
         """
         pulumi.set(__self__, "redaction_place_holder_type", redaction_place_holder_type)
         if redaction_place_holder_text is not None:
@@ -378,7 +378,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRe
     @pulumi.getter(name="redactionPlaceHolderType")
     def redaction_place_holder_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+        Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
         """
         return pulumi.get(self, "redaction_place_holder_type")
 
@@ -390,7 +390,7 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRe
     @pulumi.getter(name="redactionPlaceHolderText")
     def redaction_place_holder_text(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+        Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
         """
         return pulumi.get(self, "redaction_place_holder_text")
 
@@ -402,11 +402,11 @@ class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRe
 class IpAccessSettingsIpRuleArgsDict(TypedDict):
     ip_range: pulumi.Input[_builtins.str]
     """
-    The IP range of the IP rule.
+    IP range of the IP rule.
     """
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The description of the IP access settings.
+    Description of the IP rule.
     """
 
 @pulumi.input_type
@@ -415,8 +415,8 @@ class IpAccessSettingsIpRuleArgs:
                  ip_range: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] ip_range: The IP range of the IP rule.
-        :param pulumi.Input[_builtins.str] description: The description of the IP access settings.
+        :param pulumi.Input[_builtins.str] ip_range: IP range of the IP rule.
+        :param pulumi.Input[_builtins.str] description: Description of the IP rule.
         """
         pulumi.set(__self__, "ip_range", ip_range)
         if description is not None:
@@ -426,7 +426,7 @@ class IpAccessSettingsIpRuleArgs:
     @pulumi.getter(name="ipRange")
     def ip_range(self) -> pulumi.Input[_builtins.str]:
         """
-        The IP range of the IP rule.
+        IP range of the IP rule.
         """
         return pulumi.get(self, "ip_range")
 
@@ -438,7 +438,7 @@ class IpAccessSettingsIpRuleArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the IP access settings.
+        Description of the IP rule.
         """
         return pulumi.get(self, "description")
 
@@ -577,7 +577,7 @@ class SessionLoggerEventFilterAllArgs:
 class SessionLoggerLogConfigurationArgsDict(TypedDict):
     s3: NotRequired[pulumi.Input[Optional['SessionLoggerLogConfigurationS3ArgsDict']]]
     """
-    Configuration block for S3 log delivery. See S3 Configuration below.
+    Configuration block for S3 log delivery. See `s3` Block below.
     """
 
 @pulumi.input_type
@@ -585,7 +585,7 @@ class SessionLoggerLogConfigurationArgs:
     def __init__(__self__, *,
                  s3: pulumi.Input[Optional['SessionLoggerLogConfigurationS3Args']] = None):
         """
-        :param pulumi.Input['SessionLoggerLogConfigurationS3Args'] s3: Configuration block for S3 log delivery. See S3 Configuration below.
+        :param pulumi.Input['SessionLoggerLogConfigurationS3Args'] s3: Configuration block for S3 log delivery. See `s3` Block below.
         """
         if s3 is not None:
             pulumi.set(__self__, "s3", s3)
@@ -594,7 +594,7 @@ class SessionLoggerLogConfigurationArgs:
     @pulumi.getter
     def s3(self) -> pulumi.Input[Optional['SessionLoggerLogConfigurationS3Args']]:
         """
-        Configuration block for S3 log delivery. See S3 Configuration below.
+        Configuration block for S3 log delivery. See `s3` Block below.
         """
         return pulumi.get(self, "s3")
 
@@ -840,11 +840,11 @@ class TrustStoreCertificateArgs:
 class UserSettingsCookieSynchronizationConfigurationArgsDict(TypedDict):
     allowlists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationAllowlistArgsDict']]]]]
     """
-    List of cookie specifications that are allowed to be synchronized to the remote browser.
+    List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
     """
     blocklists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationBlocklistArgsDict']]]]]
     """
-    List of cookie specifications that are blocked from being synchronized to the remote browser.
+    List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
     """
 
 @pulumi.input_type
@@ -853,8 +853,8 @@ class UserSettingsCookieSynchronizationConfigurationArgs:
                  allowlists: pulumi.Input[Optional[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationAllowlistArgs']]]] = None,
                  blocklists: pulumi.Input[Optional[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationBlocklistArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationAllowlistArgs']]] allowlists: List of cookie specifications that are allowed to be synchronized to the remote browser.
-        :param pulumi.Input[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationBlocklistArgs']]] blocklists: List of cookie specifications that are blocked from being synchronized to the remote browser.
+        :param pulumi.Input[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationAllowlistArgs']]] allowlists: List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
+        :param pulumi.Input[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationBlocklistArgs']]] blocklists: List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
         """
         if allowlists is not None:
             pulumi.set(__self__, "allowlists", allowlists)
@@ -865,7 +865,7 @@ class UserSettingsCookieSynchronizationConfigurationArgs:
     @pulumi.getter
     def allowlists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationAllowlistArgs']]]]:
         """
-        List of cookie specifications that are allowed to be synchronized to the remote browser.
+        List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
         """
         return pulumi.get(self, "allowlists")
 
@@ -877,7 +877,7 @@ class UserSettingsCookieSynchronizationConfigurationArgs:
     @pulumi.getter
     def blocklists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['UserSettingsCookieSynchronizationConfigurationBlocklistArgs']]]]:
         """
-        List of cookie specifications that are blocked from being synchronized to the remote browser.
+        List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
         """
         return pulumi.get(self, "blocklists")
 

@@ -13,7 +13,7 @@ namespace Pulumi.Aws.WafRegional.Inputs
     public sealed class XssMatchSetXssMatchTupleGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies where in a web request to look for cross-site scripting attacks.
+        /// Where in a web request to look for cross-site scripting attacks. See `FieldToMatch` Block below for details.
         /// </summary>
         [Input("fieldToMatch", required: true)]
         public Input<Inputs.XssMatchSetXssMatchTupleFieldToMatchGetArgs> FieldToMatch { get; set; } = null!;

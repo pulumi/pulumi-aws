@@ -74,23 +74,23 @@ import (
 type RateBasedRule struct {
 	pulumi.CustomResourceState
 
-	// The ARN of the WAF Regional Rate Based Rule.
+	// ARN of the WAF Regional Rate Based Rule.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName pulumi.StringOutput `pulumi:"metricName"`
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates RateBasedRulePredicateArrayOutput `pulumi:"predicates"`
 	// Valid value is IP.
 	RateKey pulumi.StringOutput `pulumi:"rateKey"`
-	// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+	// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
 	RateLimit pulumi.IntOutput `pulumi:"rateLimit"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -133,44 +133,44 @@ func GetRateBasedRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RateBasedRule resources.
 type rateBasedRuleState struct {
-	// The ARN of the WAF Regional Rate Based Rule.
+	// ARN of the WAF Regional Rate Based Rule.
 	Arn *string `pulumi:"arn"`
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName *string `pulumi:"metricName"`
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name *string `pulumi:"name"`
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates []RateBasedRulePredicate `pulumi:"predicates"`
 	// Valid value is IP.
 	RateKey *string `pulumi:"rateKey"`
-	// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+	// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
 	RateLimit *int `pulumi:"rateLimit"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type RateBasedRuleState struct {
-	// The ARN of the WAF Regional Rate Based Rule.
+	// ARN of the WAF Regional Rate Based Rule.
 	Arn pulumi.StringPtrInput
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName pulumi.StringPtrInput
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name pulumi.StringPtrInput
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates RateBasedRulePredicateArrayInput
 	// Valid value is IP.
 	RateKey pulumi.StringPtrInput
-	// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+	// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
 	RateLimit pulumi.IntPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -185,15 +185,15 @@ func RateBasedRuleExists(ctx *pulumi.Context,
 }
 
 type rateBasedRuleArgs struct {
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName string `pulumi:"metricName"`
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name *string `pulumi:"name"`
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates []RateBasedRulePredicate `pulumi:"predicates"`
 	// Valid value is IP.
 	RateKey string `pulumi:"rateKey"`
-	// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+	// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
 	RateLimit int `pulumi:"rateLimit"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -203,15 +203,15 @@ type rateBasedRuleArgs struct {
 
 // The set of arguments for constructing a RateBasedRule resource.
 type RateBasedRuleArgs struct {
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName pulumi.StringInput
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name pulumi.StringPtrInput
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates RateBasedRulePredicateArrayInput
 	// Valid value is IP.
 	RateKey pulumi.StringInput
-	// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+	// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
 	RateLimit pulumi.IntInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -306,22 +306,22 @@ func (o RateBasedRuleOutput) ToRateBasedRuleOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The ARN of the WAF Regional Rate Based Rule.
+// ARN of the WAF Regional Rate Based Rule.
 func (o RateBasedRuleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *RateBasedRule) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name or description for the Amazon CloudWatch metric of this rule.
+// Name or description for the Amazon CloudWatch metric of this rule.
 func (o RateBasedRuleOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RateBasedRule) pulumi.StringOutput { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The name or description of the rule.
+// Name or description of the rule.
 func (o RateBasedRuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RateBasedRule) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The objects to include in a rule (documented below).
+// Objects to include in a rule. See `predicate` Block below for details.
 func (o RateBasedRuleOutput) Predicates() RateBasedRulePredicateArrayOutput {
 	return o.ApplyT(func(v *RateBasedRule) RateBasedRulePredicateArrayOutput { return v.Predicates }).(RateBasedRulePredicateArrayOutput)
 }
@@ -331,7 +331,7 @@ func (o RateBasedRuleOutput) RateKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *RateBasedRule) pulumi.StringOutput { return v.RateKey }).(pulumi.StringOutput)
 }
 
-// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
 func (o RateBasedRuleOutput) RateLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v *RateBasedRule) pulumi.IntOutput { return v.RateLimit }).(pulumi.IntOutput)
 }
@@ -346,7 +346,7 @@ func (o RateBasedRuleOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RateBasedRule) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o RateBasedRuleOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RateBasedRule) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

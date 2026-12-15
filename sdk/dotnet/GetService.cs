@@ -217,6 +217,7 @@ namespace Pulumi.Aws
         public string? DnsName { get; set; }
 
         [Input("id")]
+        [Obsolete(@"Use 'reverse_dns_name' instead. This attribute will be removed in a future version of the provider.")]
         public string? Id { get; set; }
 
         /// <summary>
@@ -258,6 +259,7 @@ namespace Pulumi.Aws
         public Input<string>? DnsName { get; set; }
 
         [Input("id")]
+        [Obsolete(@"Use 'reverse_dns_name' instead. This attribute will be removed in a future version of the provider.")]
         public Input<string>? Id { get; set; }
 
         /// <summary>
@@ -295,6 +297,7 @@ namespace Pulumi.Aws
     public sealed class GetServiceResult
     {
         public readonly string DnsName;
+        [Obsolete(@"Use 'reverse_dns_name' instead. This attribute will be removed in a future version of the provider.")]
         public readonly string Id;
         public readonly string Partition;
         public readonly string Region;
@@ -325,7 +328,9 @@ namespace Pulumi.Aws
             bool supported)
         {
             DnsName = dnsName;
+#pragma warning disable CS0618
             Id = id;
+#pragma warning restore CS0618
             Partition = partition;
             Region = region;
             ReverseDnsName = reverseDnsName;

@@ -66,7 +66,57 @@ import * as utilities from "../utilities";
  *
  * ### Transit Gateway Attached Firewall (Cross Account)
  *
- * A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+ * This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+ *
+ * > **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const firewallOwner = aws.getCallerIdentity({});
+ * const available = aws.getAvailabilityZones({
+ *     filters: [{
+ *         name: "opt-in-status",
+ *         values: ["opt-in-not-required"],
+ *     }],
+ *     state: "available",
+ * });
+ * // Accepter's side: create and share the Transit Gateway.
+ * const example = new aws.ec2transitgateway.TransitGateway("example", {});
+ * const exampleResourceShare = new aws.ram.ResourceShare("example", {name: "example"});
+ * const exampleResourceAssociation = new aws.ram.ResourceAssociation("example", {
+ *     resourceArn: example.arn,
+ *     resourceShareArn: exampleResourceShare.arn,
+ * });
+ * const examplePrincipalAssociation = new aws.ram.PrincipalAssociation("example", {
+ *     principal: firewallOwner.then(firewallOwner => firewallOwner.accountId),
+ *     resourceShareArn: exampleResourceShare.arn,
+ * });
+ * // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+ * const exampleFirewallPolicy = new aws.networkfirewall.FirewallPolicy("example", {
+ *     firewallPolicy: {
+ *         statelessFragmentDefaultActions: ["aws:drop"],
+ *         statelessDefaultActions: ["aws:pass"],
+ *     },
+ *     name: "example",
+ * });
+ * const exampleFirewall = new aws.networkfirewall.Firewall("example", {
+ *     availabilityZoneMappings: [{
+ *         availabilityZoneId: available.then(available => available.zoneIds?.[0]),
+ *     }],
+ *     name: "example",
+ *     firewallPolicyArn: exampleFirewallPolicy.arn,
+ *     transitGatewayId: example.id,
+ * }, {
+ *     dependsOn: [
+ *         examplePrincipalAssociation,
+ *         exampleResourceAssociation,
+ *     ],
+ * });
+ * // Accepter's side: accept the attachment.
+ * const exampleFirewallTransitGatewayAttachmentAccepter = new aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", {transitGatewayAttachmentId: exampleFirewall.firewallStatuses.apply(firewallStatuses => firewallStatuses[0].transitGatewayAttachmentSyncStates?.[0]?.attachmentId)});
+ * ```
  *
  * ## Import
  *
@@ -120,19 +170,19 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+     * Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
      */
     declare public readonly availabilityZoneChangeProtection: pulumi.Output<boolean | undefined>;
     /**
-     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
      */
     declare public readonly availabilityZoneMappings: pulumi.Output<outputs.networkfirewall.FirewallAvailabilityZoneMapping[]>;
     /**
-     * A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
      */
     declare public readonly deleteProtection: pulumi.Output<boolean | undefined>;
     /**
-     * A friendly description of the firewall.
+     * Friendly description of the firewall.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -140,7 +190,7 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly enabledAnalysisTypes: pulumi.Output<string[] | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      */
     declare public readonly encryptionConfiguration: pulumi.Output<outputs.networkfirewall.FirewallEncryptionConfiguration | undefined>;
     /**
@@ -148,7 +198,7 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly firewallPolicyArn: pulumi.Output<string>;
     /**
-     * A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
      */
     declare public readonly firewallPolicyChangeProtection: pulumi.Output<boolean | undefined>;
     /**
@@ -156,7 +206,7 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly firewallStatuses: pulumi.Output<outputs.networkfirewall.FirewallFirewallStatus[]>;
     /**
-     * A friendly name of the firewall.
+     * Friendly name of the firewall.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -164,11 +214,11 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
      */
     declare public readonly subnetChangeProtection: pulumi.Output<boolean | undefined>;
     /**
-     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
      */
     declare public readonly subnetMappings: pulumi.Output<outputs.networkfirewall.FirewallSubnetMapping[] | undefined>;
     /**
@@ -176,7 +226,7 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
@@ -184,11 +234,11 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly transitGatewayId: pulumi.Output<string | undefined>;
     /**
-     * The AWS account ID that owns the transit gateway.
+     * AWS account ID that owns the transit gateway.
      */
     declare public /*out*/ readonly transitGatewayOwnerAccountId: pulumi.Output<string>;
     /**
-     * A string token used when updating a firewall.
+     * String token used when updating a firewall.
      */
     declare public /*out*/ readonly updateToken: pulumi.Output<string>;
     /**
@@ -269,19 +319,19 @@ export interface FirewallState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+     * Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
      */
     availabilityZoneChangeProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
      */
     availabilityZoneMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallAvailabilityZoneMapping>[] | undefined>;
     /**
-     * A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
      */
     deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * A friendly description of the firewall.
+     * Friendly description of the firewall.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -289,7 +339,7 @@ export interface FirewallState {
      */
     enabledAnalysisTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      */
     encryptionConfiguration?: pulumi.Input<inputs.networkfirewall.FirewallEncryptionConfiguration | undefined>;
     /**
@@ -297,7 +347,7 @@ export interface FirewallState {
      */
     firewallPolicyArn?: pulumi.Input<string | undefined>;
     /**
-     * A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
      */
     firewallPolicyChangeProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -305,7 +355,7 @@ export interface FirewallState {
      */
     firewallStatuses?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallFirewallStatus>[] | undefined>;
     /**
-     * A friendly name of the firewall.
+     * Friendly name of the firewall.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -313,11 +363,11 @@ export interface FirewallState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
      */
     subnetChangeProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
      */
     subnetMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallSubnetMapping>[] | undefined>;
     /**
@@ -325,7 +375,7 @@ export interface FirewallState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -333,11 +383,11 @@ export interface FirewallState {
      */
     transitGatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The AWS account ID that owns the transit gateway.
+     * AWS account ID that owns the transit gateway.
      */
     transitGatewayOwnerAccountId?: pulumi.Input<string | undefined>;
     /**
-     * A string token used when updating a firewall.
+     * String token used when updating a firewall.
      */
     updateToken?: pulumi.Input<string | undefined>;
     /**
@@ -351,19 +401,19 @@ export interface FirewallState {
  */
 export interface FirewallArgs {
     /**
-     * A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+     * Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
      */
     availabilityZoneChangeProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+     * Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
      */
     availabilityZoneMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallAvailabilityZoneMapping>[] | undefined>;
     /**
-     * A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
      */
     deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * A friendly description of the firewall.
+     * Friendly description of the firewall.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -371,7 +421,7 @@ export interface FirewallArgs {
      */
     enabledAnalysisTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * KMS encryption configuration settings. See Encryption Configuration below for details.
+     * KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
      */
     encryptionConfiguration?: pulumi.Input<inputs.networkfirewall.FirewallEncryptionConfiguration | undefined>;
     /**
@@ -379,11 +429,11 @@ export interface FirewallArgs {
      */
     firewallPolicyArn: pulumi.Input<string>;
     /**
-     * A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
      */
     firewallPolicyChangeProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * A friendly name of the firewall.
+     * Friendly name of the firewall.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -391,11 +441,11 @@ export interface FirewallArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+     * Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
      */
     subnetChangeProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+     * Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
      */
     subnetMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallSubnetMapping>[] | undefined>;
     /**

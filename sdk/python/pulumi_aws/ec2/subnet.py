@@ -404,6 +404,7 @@ class _SubnetState:
                  ipv6_netmask_length: pulumi.Input[Optional[_builtins.int]] = None,
                  map_customer_owned_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
                  map_public_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
+                 network_firewall_connectivity_type: pulumi.Input[Optional[_builtins.str]] = None,
                  outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  owner_id: pulumi.Input[Optional[_builtins.str]] = None,
                  private_dns_hostname_type_on_launch: pulumi.Input[Optional[_builtins.str]] = None,
@@ -436,6 +437,7 @@ class _SubnetState:
         :param pulumi.Input[_builtins.int] ipv6_netmask_length: Netmask. Requires specifying a `ipv6_ipam_pool_id`. Valid values are from 44 to 64 in increments of 4.
         :param pulumi.Input[_builtins.bool] map_customer_owned_ip_on_launch: Specify `true` to indicate that network interfaces created in the subnet should be assigned a customer owned IP address. The `customer_owned_ipv4_pool` and `outpost_arn` arguments must be specified when set to `true`. Default is `false`.
         :param pulumi.Input[_builtins.bool] map_public_ip_on_launch: Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
+        :param pulumi.Input[_builtins.str] network_firewall_connectivity_type: Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igw_firewall_config`.
         :param pulumi.Input[_builtins.str] outpost_arn: ARN of the Outpost.
         :param pulumi.Input[_builtins.str] owner_id: The ID of the AWS account that owns the subnet.
         :param pulumi.Input[_builtins.str] private_dns_hostname_type_on_launch: The type of hostnames to assign to instances in the subnet at launch. For IPv6-only subnets, an instance DNS name must be based on the instance ID. For dual-stack and IPv4-only subnets, you can specify whether DNS names use the instance IPv4 address or the instance ID. Valid values: `ip-name`, `resource-name`.
@@ -482,6 +484,8 @@ class _SubnetState:
             pulumi.set(__self__, "map_customer_owned_ip_on_launch", map_customer_owned_ip_on_launch)
         if map_public_ip_on_launch is not None:
             pulumi.set(__self__, "map_public_ip_on_launch", map_public_ip_on_launch)
+        if network_firewall_connectivity_type is not None:
+            pulumi.set(__self__, "network_firewall_connectivity_type", network_firewall_connectivity_type)
         if outpost_arn is not None:
             pulumi.set(__self__, "outpost_arn", outpost_arn)
         if owner_id is not None:
@@ -727,6 +731,18 @@ class _SubnetState:
     @map_public_ip_on_launch.setter
     def map_public_ip_on_launch(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "map_public_ip_on_launch", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkFirewallConnectivityType")
+    def network_firewall_connectivity_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igw_firewall_config`.
+        """
+        return pulumi.get(self, "network_firewall_connectivity_type")
+
+    @network_firewall_connectivity_type.setter
+    def network_firewall_connectivity_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_firewall_connectivity_type", value)
 
     @_builtins.property
     @pulumi.getter(name="outpostArn")
@@ -1154,6 +1170,7 @@ class Subnet(pulumi.CustomResource):
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["arn"] = None
             __props__.__dict__["ipv6_cidr_block_association_id"] = None
+            __props__.__dict__["network_firewall_connectivity_type"] = None
             __props__.__dict__["owner_id"] = None
             __props__.__dict__["tags_all"] = None
         super(Subnet, __self__).__init__(
@@ -1185,6 +1202,7 @@ class Subnet(pulumi.CustomResource):
             ipv6_netmask_length: pulumi.Input[Optional[_builtins.int]] = None,
             map_customer_owned_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
             map_public_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
+            network_firewall_connectivity_type: pulumi.Input[Optional[_builtins.str]] = None,
             outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             private_dns_hostname_type_on_launch: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1221,6 +1239,7 @@ class Subnet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] ipv6_netmask_length: Netmask. Requires specifying a `ipv6_ipam_pool_id`. Valid values are from 44 to 64 in increments of 4.
         :param pulumi.Input[_builtins.bool] map_customer_owned_ip_on_launch: Specify `true` to indicate that network interfaces created in the subnet should be assigned a customer owned IP address. The `customer_owned_ipv4_pool` and `outpost_arn` arguments must be specified when set to `true`. Default is `false`.
         :param pulumi.Input[_builtins.bool] map_public_ip_on_launch: Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
+        :param pulumi.Input[_builtins.str] network_firewall_connectivity_type: Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igw_firewall_config`.
         :param pulumi.Input[_builtins.str] outpost_arn: ARN of the Outpost.
         :param pulumi.Input[_builtins.str] owner_id: The ID of the AWS account that owns the subnet.
         :param pulumi.Input[_builtins.str] private_dns_hostname_type_on_launch: The type of hostnames to assign to instances in the subnet at launch. For IPv6-only subnets, an instance DNS name must be based on the instance ID. For dual-stack and IPv4-only subnets, you can specify whether DNS names use the instance IPv4 address or the instance ID. Valid values: `ip-name`, `resource-name`.
@@ -1252,6 +1271,7 @@ class Subnet(pulumi.CustomResource):
         __props__.__dict__["ipv6_netmask_length"] = ipv6_netmask_length
         __props__.__dict__["map_customer_owned_ip_on_launch"] = map_customer_owned_ip_on_launch
         __props__.__dict__["map_public_ip_on_launch"] = map_public_ip_on_launch
+        __props__.__dict__["network_firewall_connectivity_type"] = network_firewall_connectivity_type
         __props__.__dict__["outpost_arn"] = outpost_arn
         __props__.__dict__["owner_id"] = owner_id
         __props__.__dict__["private_dns_hostname_type_on_launch"] = private_dns_hostname_type_on_launch
@@ -1283,6 +1303,7 @@ class Subnet(pulumi.CustomResource):
             ipv6_netmask_length: pulumi.Input[Optional[_builtins.int]] = None,
             map_customer_owned_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
             map_public_ip_on_launch: pulumi.Input[Optional[_builtins.bool]] = None,
+            network_firewall_connectivity_type: pulumi.Input[Optional[_builtins.str]] = None,
             outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
             owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             private_dns_hostname_type_on_launch: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1310,6 +1331,7 @@ class Subnet(pulumi.CustomResource):
         __props__["ipv6NetmaskLength"] = ipv6_netmask_length
         __props__["mapCustomerOwnedIpOnLaunch"] = map_customer_owned_ip_on_launch
         __props__["mapPublicIpOnLaunch"] = map_public_ip_on_launch
+        __props__["networkFirewallConnectivityType"] = network_firewall_connectivity_type
         __props__["outpostArn"] = outpost_arn
         __props__["ownerId"] = owner_id
         __props__["privateDnsHostnameTypeOnLaunch"] = private_dns_hostname_type_on_launch
@@ -1473,6 +1495,14 @@ class Subnet(pulumi.CustomResource):
         Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
         """
         return pulumi.get(self, "map_public_ip_on_launch")
+
+    @_builtins.property
+    @pulumi.getter(name="networkFirewallConnectivityType")
+    def network_firewall_connectivity_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igw_firewall_config`.
+        """
+        return pulumi.get(self, "network_firewall_connectivity_type")
 
     @_builtins.property
     @pulumi.getter(name="outpostArn")

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ApplicationIamIdentityCenterOptions {
     /**
-     * @return Specifies whether IAM Identity Center is enabled or disabled.
+     * @return Whether IAM Identity Center is enabled or disabled.
      * 
      */
     private @Nullable Boolean enabled;
@@ -24,14 +24,14 @@ public final class ApplicationIamIdentityCenterOptions {
      */
     private @Nullable String iamIdentityCenterInstanceArn;
     /**
-     * @return The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+     * @return ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
      * 
      */
     private @Nullable String iamRoleForIdentityCenterApplicationArn;
 
     private ApplicationIamIdentityCenterOptions() {}
     /**
-     * @return Specifies whether IAM Identity Center is enabled or disabled.
+     * @return Whether IAM Identity Center is enabled or disabled.
      * 
      */
     public Optional<Boolean> enabled() {
@@ -48,7 +48,7 @@ public final class ApplicationIamIdentityCenterOptions {
         return Optional.ofNullable(this.iamIdentityCenterInstanceArn);
     }
     /**
-     * @return The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+     * @return ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
      * 
      */
     public Optional<String> iamRoleForIdentityCenterApplicationArn() {

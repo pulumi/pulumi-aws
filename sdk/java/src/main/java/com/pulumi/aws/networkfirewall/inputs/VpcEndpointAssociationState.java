@@ -21,14 +21,14 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
     public static final VpcEndpointAssociationState Empty = new VpcEndpointAssociationState();
 
     /**
-     * A description of the VPC endpoint association.
+     * Description of the VPC endpoint association.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return A description of the VPC endpoint association.
+     * @return Description of the VPC endpoint association.
      * 
      */
     public Optional<Output<String>> description() {
@@ -36,14 +36,14 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ARN that identifies the firewall.
+     * ARN that identifies the firewall.
      * 
      */
     @Import(name="firewallArn")
     private @Nullable Output<String> firewallArn;
 
     /**
-     * @return The ARN that identifies the firewall.
+     * @return ARN that identifies the firewall.
      * 
      */
     public Optional<Output<String>> firewallArn() {
@@ -66,14 +66,14 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * 
      */
     @Import(name="subnetMapping")
     private @Nullable Output<VpcEndpointAssociationSubnetMappingArgs> subnetMapping;
 
     /**
-     * @return The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+     * @return ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
      * 
      */
     public Optional<Output<VpcEndpointAssociationSubnetMappingArgs>> subnetMapping() {
@@ -96,14 +96,14 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -133,14 +133,14 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The unique identifier of the VPC endpoint association.
+     * Unique identifier of the VPC endpoint association.
      * 
      */
     @Import(name="vpcEndpointAssociationId")
     private @Nullable Output<String> vpcEndpointAssociationId;
 
     /**
-     * @return The unique identifier of the VPC endpoint association.
+     * @return Unique identifier of the VPC endpoint association.
      * 
      */
     public Optional<Output<String>> vpcEndpointAssociationId() {
@@ -163,14 +163,14 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The unique identifier of the VPC for the endpoint association.
+     * Unique identifier of the VPC for the endpoint association.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The unique identifier of the VPC for the endpoint association.
+     * @return Unique identifier of the VPC for the endpoint association.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -212,7 +212,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param description A description of the VPC endpoint association.
+         * @param description Description of the VPC endpoint association.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param description A description of the VPC endpoint association.
+         * @param description Description of the VPC endpoint association.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param firewallArn The ARN that identifies the firewall.
+         * @param firewallArn ARN that identifies the firewall.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param firewallArn The ARN that identifies the firewall.
+         * @param firewallArn ARN that identifies the firewall.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param subnetMapping The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+         * @param subnetMapping ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
          * 
          * @return builder
          * 
@@ -286,7 +286,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param subnetMapping The ID for a subnet that&#39;s used in an association with a firewall. See Subnet Mapping below for details.
+         * @param subnetMapping ID for a subnet that&#39;s used in an association with a firewall. See `subnetMapping` Block below for details.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -368,7 +368,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcEndpointAssociationId The unique identifier of the VPC endpoint association.
+         * @param vpcEndpointAssociationId Unique identifier of the VPC endpoint association.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcEndpointAssociationId The unique identifier of the VPC endpoint association.
+         * @param vpcEndpointAssociationId Unique identifier of the VPC endpoint association.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcId The unique identifier of the VPC for the endpoint association.
+         * @param vpcId Unique identifier of the VPC for the endpoint association.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class VpcEndpointAssociationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcId The unique identifier of the VPC for the endpoint association.
+         * @param vpcId Unique identifier of the VPC for the endpoint association.
          * 
          * @return builder
          * 

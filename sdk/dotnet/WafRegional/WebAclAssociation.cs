@@ -140,7 +140,7 @@ namespace Pulumi.Aws.WafRegional
         public Output<string> ResourceArn { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the WAF Regional WebACL to create an association.
+        /// ID of the WAF Regional WebACL to create an association.
         /// </summary>
         [Output("webAclId")]
         public Output<string> WebAclId { get; private set; } = null!;
@@ -204,7 +204,7 @@ namespace Pulumi.Aws.WafRegional
         public Input<string> ResourceArn { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the WAF Regional WebACL to create an association.
+        /// ID of the WAF Regional WebACL to create an association.
         /// </summary>
         [Input("webAclId", required: true)]
         public Input<string> WebAclId { get; set; } = null!;
@@ -230,7 +230,7 @@ namespace Pulumi.Aws.WafRegional
         public Input<string>? ResourceArn { get; set; }
 
         /// <summary>
-        /// The ID of the WAF Regional WebACL to create an association.
+        /// ID of the WAF Regional WebACL to create an association.
         /// </summary>
         [Input("webAclId")]
         public Input<string>? WebAclId { get; set; }

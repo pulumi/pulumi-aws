@@ -18,14 +18,14 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
     public static final ConnectionAliasState Empty = new ConnectionAliasState();
 
     /**
-     * The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * @return Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -33,14 +33,14 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The identifier of the Amazon Web Services account that owns the connection alias.
+     * Identifier of the Amazon Web Services account that owns the connection alias.
      * 
      */
     @Import(name="ownerAccountId")
     private @Nullable Output<String> ownerAccountId;
 
     /**
-     * @return The identifier of the Amazon Web Services account that owns the connection alias.
+     * @return Identifier of the Amazon Web Services account that owns the connection alias.
      * 
      */
     public Optional<Output<String>> ownerAccountId() {
@@ -63,14 +63,14 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The current state of the connection alias.
+     * Current state of the connection alias.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return The current state of the connection alias.
+     * @return Current state of the connection alias.
      * 
      */
     public Optional<Output<String>> state() {
@@ -78,14 +78,14 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -93,14 +93,14 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -145,7 +145,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionString The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+         * @param connectionString Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionString The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+         * @param connectionString Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ownerAccountId The identifier of the Amazon Web Services account that owns the connection alias.
+         * @param ownerAccountId Identifier of the Amazon Web Services account that owns the connection alias.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ownerAccountId The identifier of the Amazon Web Services account that owns the connection alias.
+         * @param ownerAccountId Identifier of the Amazon Web Services account that owns the connection alias.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param state The current state of the connection alias.
+         * @param state Current state of the connection alias.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param state The current state of the connection alias.
+         * @param state Current state of the connection alias.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class ConnectionAliasState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

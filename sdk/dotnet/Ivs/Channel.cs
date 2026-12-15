@@ -32,6 +32,44 @@ namespace Pulumi.Aws.Ivs
     /// });
     /// ```
     /// 
+    /// ### With Recording Configuration
+    /// 
+    /// This example records broadcasts from the channel to an S3 bucket. To start streaming, configure streaming software with the channel's `IngestEndpoint` and the stream key from the `aws.ivs.getStreamKey` data source.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Aws.S3.Bucket("example", new()
+    ///     {
+    ///         BucketPrefix = "example-ivs-recordings-",
+    ///     });
+    /// 
+    ///     var exampleRecordingConfiguration = new Aws.Ivs.RecordingConfiguration("example", new()
+    ///     {
+    ///         DestinationConfiguration = new Aws.Ivs.Inputs.RecordingConfigurationDestinationConfigurationArgs
+    ///         {
+    ///             S3 = new Aws.Ivs.Inputs.RecordingConfigurationDestinationConfigurationS3Args
+    ///             {
+    ///                 BucketName = example.Id,
+    ///             },
+    ///         },
+    ///         Name = "example",
+    ///     });
+    /// 
+    ///     var exampleChannel = new Aws.Ivs.Channel("example", new()
+    ///     {
+    ///         Name = "example",
+    ///         RecordingConfigurationArn = exampleRecordingConfiguration.Arn,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// ### Identity Schema

@@ -117,16 +117,18 @@ type LookupRouteResult struct {
 	EgressOnlyGatewayId      string `pulumi:"egressOnlyGatewayId"`
 	GatewayId                string `pulumi:"gatewayId"`
 	// The provider-assigned unique ID for this managed resource.
-	Id                     string `pulumi:"id"`
-	InstanceId             string `pulumi:"instanceId"`
-	LocalGatewayId         string `pulumi:"localGatewayId"`
-	NatGatewayId           string `pulumi:"natGatewayId"`
-	NetworkInterfaceId     string `pulumi:"networkInterfaceId"`
-	OdbNetworkArn          string `pulumi:"odbNetworkArn"`
-	Region                 string `pulumi:"region"`
-	RouteTableId           string `pulumi:"routeTableId"`
-	TransitGatewayId       string `pulumi:"transitGatewayId"`
-	VpcPeeringConnectionId string `pulumi:"vpcPeeringConnectionId"`
+	Id string `pulumi:"id"`
+	// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
+	IgwFirewalls           []GetRouteIgwFirewall `pulumi:"igwFirewalls"`
+	InstanceId             string                `pulumi:"instanceId"`
+	LocalGatewayId         string                `pulumi:"localGatewayId"`
+	NatGatewayId           string                `pulumi:"natGatewayId"`
+	NetworkInterfaceId     string                `pulumi:"networkInterfaceId"`
+	OdbNetworkArn          string                `pulumi:"odbNetworkArn"`
+	Region                 string                `pulumi:"region"`
+	RouteTableId           string                `pulumi:"routeTableId"`
+	TransitGatewayId       string                `pulumi:"transitGatewayId"`
+	VpcPeeringConnectionId string                `pulumi:"vpcPeeringConnectionId"`
 }
 
 func LookupRouteOutput(ctx *pulumi.Context, args LookupRouteOutputArgs, opts ...pulumi.InvokeOption) LookupRouteResultOutput {
@@ -222,6 +224,11 @@ func (o LookupRouteResultOutput) GatewayId() pulumi.StringOutput {
 // The provider-assigned unique ID for this managed resource.
 func (o LookupRouteResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRouteResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
+func (o LookupRouteResultOutput) IgwFirewalls() GetRouteIgwFirewallArrayOutput {
+	return o.ApplyT(func(v LookupRouteResult) []GetRouteIgwFirewall { return v.IgwFirewalls }).(GetRouteIgwFirewallArrayOutput)
 }
 
 func (o LookupRouteResultOutput) InstanceId() pulumi.StringOutput {

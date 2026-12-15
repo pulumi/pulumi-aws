@@ -225,9 +225,6 @@ namespace Pulumi.Aws.SecretsManager
     [OutputType]
     public sealed class GetSecretResult
     {
-        /// <summary>
-        /// ARN of the secret.
-        /// </summary>
         public readonly string Arn;
         /// <summary>
         /// Created date of the secret in UTC.

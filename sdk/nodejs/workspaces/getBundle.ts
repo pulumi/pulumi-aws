@@ -72,16 +72,13 @@ export interface GetBundleArgs {
  * A collection of values returned by getBundle.
  */
 export interface GetBundleResult {
-    /**
-     * The ID of the bundle.
-     */
     readonly bundleId?: string;
     /**
-     * The compute type. See supported fields below.
+     * Compute type. See supported fields below.
      */
     readonly computeTypes: outputs.workspaces.GetBundleComputeType[];
     /**
-     * The description of the bundle.
+     * Description of the bundle.
      */
     readonly description: string;
     /**
@@ -92,17 +89,14 @@ export interface GetBundleResult {
      * Name of the compute type.
      */
     readonly name?: string;
-    /**
-     * The owner of the bundle.
-     */
     readonly owner?: string;
     readonly region: string;
     /**
-     * The root volume. See supported fields below.
+     * Root volume. See supported fields below.
      */
     readonly rootStorages: outputs.workspaces.GetBundleRootStorage[];
     /**
-     * The user storage. See supported fields below.
+     * User storage. See supported fields below.
      */
     readonly userStorages: outputs.workspaces.GetBundleUserStorage[];
 }

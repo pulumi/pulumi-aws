@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification {
     /**
-     * @return Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+     * @return Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
      * 
      */
     private @Nullable Boolean enaSrdUdpEnabled;
 
     private NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification() {}
     /**
-     * @return Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+     * @return Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
      * 
      */
     public Optional<Boolean> enaSrdUdpEnabled() {

@@ -123,7 +123,7 @@ export class KeyPair extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly privateKey: pulumi.Output<string>;
     /**
-     * Public key material. This public key will be imported into Lightsail.
+     * Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
      */
     declare public readonly publicKey: pulumi.Output<string>;
     /**
@@ -225,7 +225,7 @@ export interface KeyPairState {
      */
     privateKey?: pulumi.Input<string | undefined>;
     /**
-     * Public key material. This public key will be imported into Lightsail.
+     * Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
      */
     publicKey?: pulumi.Input<string | undefined>;
     /**
@@ -261,7 +261,7 @@ export interface KeyPairArgs {
      */
     pgpKey?: pulumi.Input<string | undefined>;
     /**
-     * Public key material. This public key will be imported into Lightsail.
+     * Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
      */
     publicKey?: pulumi.Input<string | undefined>;
     /**

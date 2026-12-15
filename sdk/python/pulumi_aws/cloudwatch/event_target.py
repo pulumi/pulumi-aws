@@ -761,12 +761,14 @@ class EventTarget(pulumi.CustomResource):
 
         ### Kinesis Usage
 
+        EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+
         ```python
         import pulumi
         import json
         import pulumi_aws as aws
 
-        console = aws.cloudwatch.EventRule("console",
+        example_event_rule = aws.cloudwatch.EventRule("example",
             name="capture-ec2-scaling-events",
             description="Capture all EC2 scaling events",
             event_pattern=json.dumps({
@@ -778,25 +780,39 @@ class EventTarget(pulumi.CustomResource):
                     "EC2 Instance Terminate Unsuccessful",
                 ],
             }))
-        test_stream = aws.kinesis.Stream("test_stream",
+        example_stream = aws.kinesis.Stream("example",
             stream_mode_details={
                 "stream_mode": "ON_DEMAND",
             },
-            name="pulumi-kinesis-test")
-        yada = aws.cloudwatch.EventTarget("yada",
-            run_command_targets=[
-                {
-                    "key": "tag:Name",
-                    "values": ["FooBar"],
-                },
-                {
-                    "key": "InstanceIds",
-                    "values": ["i-162058cd308bffec2"],
-                },
+            name="pulumi-kinesis-example")
+        event_bus_invoke_kinesis_trust = aws.iam.get_policy_document(statements=[{
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["events.amazonaws.com"],
+            }],
+            "effect": "Allow",
+            "actions": ["sts:AssumeRole"],
+        }])
+        event_bus_invoke_kinesis_role = aws.iam.Role("event_bus_invoke_kinesis",
+            name="event-bus-invoke-kinesis",
+            assume_role_policy=event_bus_invoke_kinesis_trust.json)
+        example = aws.cloudwatch.EventTarget("example",
+            target_id="example-target",
+            rule=example_event_rule.name,
+            arn=example_stream.arn,
+            role_arn=event_bus_invoke_kinesis_role.arn)
+        event_bus_invoke_kinesis = aws.iam.get_policy_document_output(statements=[{
+            "effect": "Allow",
+            "actions": [
+                "kinesis:PutRecord",
+                "kinesis:PutRecords",
             ],
-            target_id="Yada",
-            rule=console.name,
-            arn=test_stream.arn)
+            "resources": [example_stream.arn],
+        }])
+        event_bus_invoke_kinesis_role_policy = aws.iam.RolePolicy("event_bus_invoke_kinesis",
+            name="event-bus-invoke-kinesis",
+            role=event_bus_invoke_kinesis_role.id,
+            policy=event_bus_invoke_kinesis.json)
         ```
 
         ### SSM Document Usage
@@ -1258,12 +1274,14 @@ class EventTarget(pulumi.CustomResource):
 
         ### Kinesis Usage
 
+        EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+
         ```python
         import pulumi
         import json
         import pulumi_aws as aws
 
-        console = aws.cloudwatch.EventRule("console",
+        example_event_rule = aws.cloudwatch.EventRule("example",
             name="capture-ec2-scaling-events",
             description="Capture all EC2 scaling events",
             event_pattern=json.dumps({
@@ -1275,25 +1293,39 @@ class EventTarget(pulumi.CustomResource):
                     "EC2 Instance Terminate Unsuccessful",
                 ],
             }))
-        test_stream = aws.kinesis.Stream("test_stream",
+        example_stream = aws.kinesis.Stream("example",
             stream_mode_details={
                 "stream_mode": "ON_DEMAND",
             },
-            name="pulumi-kinesis-test")
-        yada = aws.cloudwatch.EventTarget("yada",
-            run_command_targets=[
-                {
-                    "key": "tag:Name",
-                    "values": ["FooBar"],
-                },
-                {
-                    "key": "InstanceIds",
-                    "values": ["i-162058cd308bffec2"],
-                },
+            name="pulumi-kinesis-example")
+        event_bus_invoke_kinesis_trust = aws.iam.get_policy_document(statements=[{
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["events.amazonaws.com"],
+            }],
+            "effect": "Allow",
+            "actions": ["sts:AssumeRole"],
+        }])
+        event_bus_invoke_kinesis_role = aws.iam.Role("event_bus_invoke_kinesis",
+            name="event-bus-invoke-kinesis",
+            assume_role_policy=event_bus_invoke_kinesis_trust.json)
+        example = aws.cloudwatch.EventTarget("example",
+            target_id="example-target",
+            rule=example_event_rule.name,
+            arn=example_stream.arn,
+            role_arn=event_bus_invoke_kinesis_role.arn)
+        event_bus_invoke_kinesis = aws.iam.get_policy_document_output(statements=[{
+            "effect": "Allow",
+            "actions": [
+                "kinesis:PutRecord",
+                "kinesis:PutRecords",
             ],
-            target_id="Yada",
-            rule=console.name,
-            arn=test_stream.arn)
+            "resources": [example_stream.arn],
+        }])
+        event_bus_invoke_kinesis_role_policy = aws.iam.RolePolicy("event_bus_invoke_kinesis",
+            name="event-bus-invoke-kinesis",
+            role=event_bus_invoke_kinesis_role.id,
+            policy=event_bus_invoke_kinesis.json)
         ```
 
         ### SSM Document Usage

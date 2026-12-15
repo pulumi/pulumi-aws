@@ -31,12 +31,12 @@ namespace Pulumi.Aws.Eks
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["eksClusterVersions"] = example.Apply(getClusterVersionsResult =&gt; getClusterVersionsResult.ClusterVersions),
-        ///         ["eksClusterVersionFiltered"] = .Where(version =&gt; version.ClusterVersion == "1.33").Select(version =&gt; 
-        ///         {
+        ///         ["eksClusterVersionFiltered"] = .Where(version =&gt; {
+        ///             return version.ClusterVersion == "1.33";
+        ///         }).Select(version =&gt; {
         ///             return version;
         ///         }).ToList(),
-        ///         ["eksClusterVersionList"] = .Select(version =&gt; 
-        ///         {
+        ///         ["eksClusterVersionList"] = .Select(version =&gt; {
         ///             return version.ClusterVersion;
         ///         }).ToList(),
         ///     };
@@ -102,12 +102,12 @@ namespace Pulumi.Aws.Eks
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["eksClusterVersions"] = example.Apply(getClusterVersionsResult =&gt; getClusterVersionsResult.ClusterVersions),
-        ///         ["eksClusterVersionFiltered"] = .Where(version =&gt; version.ClusterVersion == "1.33").Select(version =&gt; 
-        ///         {
+        ///         ["eksClusterVersionFiltered"] = .Where(version =&gt; {
+        ///             return version.ClusterVersion == "1.33";
+        ///         }).Select(version =&gt; {
         ///             return version;
         ///         }).ToList(),
-        ///         ["eksClusterVersionList"] = .Select(version =&gt; 
-        ///         {
+        ///         ["eksClusterVersionList"] = .Select(version =&gt; {
         ///             return version.ClusterVersion;
         ///         }).ToList(),
         ///     };
@@ -173,12 +173,12 @@ namespace Pulumi.Aws.Eks
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["eksClusterVersions"] = example.Apply(getClusterVersionsResult =&gt; getClusterVersionsResult.ClusterVersions),
-        ///         ["eksClusterVersionFiltered"] = .Where(version =&gt; version.ClusterVersion == "1.33").Select(version =&gt; 
-        ///         {
+        ///         ["eksClusterVersionFiltered"] = .Where(version =&gt; {
+        ///             return version.ClusterVersion == "1.33";
+        ///         }).Select(version =&gt; {
         ///             return version;
         ///         }).ToList(),
-        ///         ["eksClusterVersionList"] = .Select(version =&gt; 
-        ///         {
+        ///         ["eksClusterVersionList"] = .Select(version =&gt; {
         ///             return version.ClusterVersion;
         ///         }).ToList(),
         ///     };

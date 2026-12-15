@@ -85,7 +85,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Firewall type of the template. Valid values: `WAF`.
+        /// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         /// </summary>
         [Output("firewallType")]
         public Output<string> FirewallType { get; private set; } = null!;
@@ -181,7 +181,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Firewall type of the template. Valid values: `WAF`.
+        /// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         /// </summary>
         [Input("firewallType", required: true)]
         public Input<string> FirewallType { get; set; } = null!;
@@ -251,7 +251,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Firewall type of the template. Valid values: `WAF`.
+        /// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
         /// </summary>
         [Input("firewallType")]
         public Input<string>? FirewallType { get; set; }

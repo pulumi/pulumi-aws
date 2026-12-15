@@ -14,23 +14,23 @@ namespace Pulumi.Aws.Workspaces.Outputs
     public sealed class DirectoryWorkspaceCreationProperties
     {
         /// <summary>
-        /// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+        /// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
         /// </summary>
         public readonly string? CustomSecurityGroupId;
         /// <summary>
-        /// The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;"` pattern.
+        /// Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=&lt;value&gt;,DC=&lt;value&gt;,...,DC=&lt;value&gt;"` pattern.
         /// </summary>
         public readonly string? DefaultOu;
         /// <summary>
-        /// Indicates whether internet access is enabled for your WorkSpaces.
+        /// Whether internet access is enabled for your WorkSpaces.
         /// </summary>
         public readonly bool? EnableInternetAccess;
         /// <summary>
-        /// Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `WorkspaceType` is set to `PERSONAL`.
+        /// Whether maintenance mode is enabled for your WorkSpaces. Valid only if `WorkspaceType` is set to `PERSONAL`.
         /// </summary>
         public readonly bool? EnableMaintenanceMode;
         /// <summary>
-        /// Indicates whether users are local administrators of their WorkSpaces. Valid only if `WorkspaceType` is set to `PERSONAL`.
+        /// Whether users are local administrators of their WorkSpaces. Valid only if `WorkspaceType` is set to `PERSONAL`.
         /// </summary>
         public readonly bool? UserEnabledAsLocalAdministrator;
 

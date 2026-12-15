@@ -94,7 +94,7 @@ namespace Pulumi.Aws.Odb
         public Output<string> PeerNetworkArn { get; private set; } = null!;
 
         /// <summary>
-        /// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        /// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         /// </summary>
         [Output("peerNetworkCidrs")]
         public Output<ImmutableArray<string>> PeerNetworkCidrs { get; private set; } = null!;
@@ -214,7 +214,7 @@ namespace Pulumi.Aws.Odb
         private InputList<string>? _peerNetworkCidrs;
 
         /// <summary>
-        /// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        /// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         /// </summary>
         public InputList<string> PeerNetworkCidrs
         {
@@ -305,7 +305,7 @@ namespace Pulumi.Aws.Odb
         private InputList<string>? _peerNetworkCidrs;
 
         /// <summary>
-        /// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+        /// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
         /// </summary>
         public InputList<string> PeerNetworkCidrs
         {

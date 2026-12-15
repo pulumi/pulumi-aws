@@ -123,6 +123,9 @@ class GetDirectoryResult:
     @_builtins.property
     @pulumi.getter(name="certificateBasedAuthProperties")
     def certificate_based_auth_properties(self) -> Sequence['outputs.GetDirectoryCertificateBasedAuthPropertyResult']:
+        """
+        Configuration of certificate-based authentication (CBA) integration.
+        """
         return pulumi.get(self, "certificate_based_auth_properties")
 
     @_builtins.property
@@ -202,13 +205,16 @@ class GetDirectoryResult:
     @_builtins.property
     @pulumi.getter(name="samlProperties")
     def saml_properties(self) -> Sequence['outputs.GetDirectorySamlPropertyResult']:
+        """
+        Configuration of SAML authentication integration.
+        """
         return pulumi.get(self, "saml_properties")
 
     @_builtins.property
     @pulumi.getter(name="selfServicePermissions")
     def self_service_permissions(self) -> Sequence['outputs.GetDirectorySelfServicePermissionResult']:
         """
-        The permissions to enable or disable self-service capabilities.
+        Permissions to enable or disable self-service capabilities.
         """
         return pulumi.get(self, "self_service_permissions")
 
@@ -224,7 +230,7 @@ class GetDirectoryResult:
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A map of tags assigned to the WorkSpaces directory.
+        Map of tags assigned to the WorkSpaces directory.
         """
         return pulumi.get(self, "tags")
 
@@ -240,7 +246,7 @@ class GetDirectoryResult:
     @pulumi.getter(name="userIdentityType")
     def user_identity_type(self) -> _builtins.str:
         """
-        The user identity type for the WorkSpaces directory.
+        User identity type for the WorkSpaces directory.
         """
         return pulumi.get(self, "user_identity_type")
 
@@ -248,7 +254,7 @@ class GetDirectoryResult:
     @pulumi.getter(name="workspaceAccessProperties")
     def workspace_access_properties(self) -> Sequence['outputs.GetDirectoryWorkspaceAccessPropertyResult']:
         """
-        Specifies which devices and operating systems users can use to access their WorkSpaces.
+        Devices and operating systems that users can use to access their WorkSpaces.
         """
         return pulumi.get(self, "workspace_access_properties")
 
@@ -256,7 +262,7 @@ class GetDirectoryResult:
     @pulumi.getter(name="workspaceCreationProperties")
     def workspace_creation_properties(self) -> Sequence['outputs.GetDirectoryWorkspaceCreationPropertyResult']:
         """
-        The default properties that are used for creating WorkSpaces.
+        Default properties that are used for creating WorkSpaces.
         """
         return pulumi.get(self, "workspace_creation_properties")
 
@@ -264,7 +270,7 @@ class GetDirectoryResult:
     @pulumi.getter(name="workspaceDirectoryDescription")
     def workspace_directory_description(self) -> _builtins.str:
         """
-        The description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Description of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_description")
 
@@ -272,7 +278,7 @@ class GetDirectoryResult:
     @pulumi.getter(name="workspaceDirectoryName")
     def workspace_directory_name(self) -> _builtins.str:
         """
-        The name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
+        Name of the WorkSpaces directory when `workspace_type` is set to `POOLS`.
         """
         return pulumi.get(self, "workspace_directory_name")
 
@@ -280,7 +286,7 @@ class GetDirectoryResult:
     @pulumi.getter(name="workspaceSecurityGroupId")
     def workspace_security_group_id(self) -> _builtins.str:
         """
-        The identifier of the security group that is assigned to new WorkSpaces.
+        Identifier of the security group that is assigned to new WorkSpaces.
         """
         return pulumi.get(self, "workspace_security_group_id")
 
@@ -288,7 +294,7 @@ class GetDirectoryResult:
     @pulumi.getter(name="workspaceType")
     def workspace_type(self) -> _builtins.str:
         """
-        The type of WorkSpaces directory.
+        Type of WorkSpaces directory.
         """
         return pulumi.get(self, "workspace_type")
 
@@ -345,7 +351,7 @@ def get_directory(directory_id: Optional[_builtins.str] = None,
 
     :param _builtins.str directory_id: Directory identifier for registration in WorkSpaces service.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-    :param Mapping[str, _builtins.str] tags: A map of tags assigned to the WorkSpaces directory.
+    :param Mapping[str, _builtins.str] tags: Map of tags assigned to the WorkSpaces directory.
     """
     __args__ = dict()
     __args__['directoryId'] = directory_id
@@ -399,7 +405,7 @@ def get_directory_output(directory_id: pulumi.Input[Optional[_builtins.str]] = N
 
     :param _builtins.str directory_id: Directory identifier for registration in WorkSpaces service.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-    :param Mapping[str, _builtins.str] tags: A map of tags assigned to the WorkSpaces directory.
+    :param Mapping[str, _builtins.str] tags: Map of tags assigned to the WorkSpaces directory.
     """
     __args__ = dict()
     __args__['directoryId'] = directory_id

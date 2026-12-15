@@ -31,13 +31,13 @@ namespace Pulumi.Aws.NetworkFirewall
     /// {
     ///     var example = new Aws.NetworkFirewall.FirewallTransitGatewayAttachmentAccepter("example", new()
     ///     {
-    ///         TransitGatewayAttachmentId = exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncState[0].AttachmentId,
+    ///         TransitGatewayAttachmentId = exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncStates[0].AttachmentId,
     ///     });
     /// 
     /// });
     /// ```
     /// 
-    /// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+    /// For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `aws.networkfirewall.Firewall` resource.
     /// 
     /// ## Import
     /// 
@@ -60,7 +60,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<Outputs.FirewallTransitGatewayAttachmentAccepterTimeouts?> Timeouts { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        /// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         /// </summary>
         [Output("transitGatewayAttachmentId")]
         public Output<string> TransitGatewayAttachmentId { get; private set; } = null!;
@@ -121,7 +121,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<Inputs.FirewallTransitGatewayAttachmentAccepterTimeoutsArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        /// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         /// </summary>
         [Input("transitGatewayAttachmentId", required: true)]
         public Input<string> TransitGatewayAttachmentId { get; set; } = null!;
@@ -144,7 +144,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<Inputs.FirewallTransitGatewayAttachmentAccepterTimeoutsGetArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+        /// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
         /// </summary>
         [Input("transitGatewayAttachmentId")]
         public Input<string>? TransitGatewayAttachmentId { get; set; }

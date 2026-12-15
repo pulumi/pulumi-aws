@@ -17,16 +17,14 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
     public static final ByteMatchSetByteMatchTupleFieldToMatchArgs Empty = new ByteMatchSetByteMatchTupleFieldToMatchArgs();
 
     /**
-     * When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-     * If `type` is any other value, omit this field.
+     * When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
      * 
      */
     @Import(name="data")
     private @Nullable Output<String> data;
 
     /**
-     * @return When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-     * If `type` is any other value, omit this field.
+     * @return When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
      * 
      */
     public Optional<Output<String>> data() {
@@ -34,20 +32,14 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
     }
 
     /**
-     * The part of the web request that you want AWS WAF to search for a specified string.
-     * e.g., `HEADER`, `METHOD` or `BODY`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-     * for all supported values.
+     * Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified string.
-     * e.g., `HEADER`, `METHOD` or `BODY`.
-     * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-     * for all supported values.
+     * @return Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
      * 
      */
     public Output<String> type() {
@@ -80,8 +72,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
         }
 
         /**
-         * @param data When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * @param data When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          * 
          * @return builder
          * 
@@ -92,8 +83,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
         }
 
         /**
-         * @param data When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-         * If `type` is any other value, omit this field.
+         * @param data When `type` is `HEADER`, the name of the header to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
          * 
          * @return builder
          * 
@@ -103,10 +93,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
         }
 
         /**
-         * @param type The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * @param type Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          * 
          * @return builder
          * 
@@ -117,10 +104,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
         }
 
         /**
-         * @param type The part of the web request that you want AWS WAF to search for a specified string.
-         * e.g., `HEADER`, `METHOD` or `BODY`.
-         * See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html)
-         * for all supported values.
+         * @param type Part of the web request that you want AWS WAF to search for a specified string. e.g., `HEADER`, `METHOD` or `BODY`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) for all supported values.
          * 
          * @return builder
          * 

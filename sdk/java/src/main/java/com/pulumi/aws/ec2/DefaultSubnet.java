@@ -214,6 +214,20 @@ public class DefaultSubnet extends com.pulumi.resources.CustomResource {
     public Output<Optional<Boolean>> mapPublicIpOnLaunch() {
         return Codegen.optional(this.mapPublicIpOnLaunch);
     }
+    /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall.
+     * 
+     */
+    @Export(name="networkFirewallConnectivityType", refs={String.class}, tree="[0]")
+    private Output<String> networkFirewallConnectivityType;
+
+    /**
+     * @return Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall.
+     * 
+     */
+    public Output<String> networkFirewallConnectivityType() {
+        return this.networkFirewallConnectivityType;
+    }
     @Export(name="outpostArn", refs={String.class}, tree="[0]")
     private Output<String> outpostArn;
 

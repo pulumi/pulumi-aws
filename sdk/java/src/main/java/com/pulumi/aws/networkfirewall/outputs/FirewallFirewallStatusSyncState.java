@@ -19,7 +19,7 @@ public final class FirewallFirewallStatusSyncState {
      */
     private @Nullable List<FirewallFirewallStatusSyncStateAttachment> attachments;
     /**
-     * @return The Availability Zone where the subnet is configured.
+     * @return Availability Zone where the subnet is configured.
      * 
      */
     private @Nullable String availabilityZone;
@@ -33,7 +33,7 @@ public final class FirewallFirewallStatusSyncState {
         return this.attachments == null ? List.of() : this.attachments;
     }
     /**
-     * @return The Availability Zone where the subnet is configured.
+     * @return Availability Zone where the subnet is configured.
      * 
      */
     public Optional<String> availabilityZone() {

@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServerlessSecurityPolicyResult {
     /**
-     * @return The date the security policy was created.
+     * @return Date the security policy was created.
      * 
      */
     private String createdDate;
@@ -26,13 +26,13 @@ public final class GetServerlessSecurityPolicyResult {
      */
     private String id;
     /**
-     * @return The date the security policy was last modified.
+     * @return Date the security policy was last modified.
      * 
      */
     private String lastModifiedDate;
     private String name;
     /**
-     * @return The JSON policy document without any whitespaces.
+     * @return JSON policy document without any whitespaces.
      * 
      */
     private String policy;
@@ -46,7 +46,7 @@ public final class GetServerlessSecurityPolicyResult {
 
     private GetServerlessSecurityPolicyResult() {}
     /**
-     * @return The date the security policy was created.
+     * @return Date the security policy was created.
      * 
      */
     public String createdDate() {
@@ -67,7 +67,7 @@ public final class GetServerlessSecurityPolicyResult {
         return this.id;
     }
     /**
-     * @return The date the security policy was last modified.
+     * @return Date the security policy was last modified.
      * 
      */
     public String lastModifiedDate() {
@@ -77,7 +77,7 @@ public final class GetServerlessSecurityPolicyResult {
         return this.name;
     }
     /**
-     * @return The JSON policy document without any whitespaces.
+     * @return JSON policy document without any whitespaces.
      * 
      */
     public String policy() {

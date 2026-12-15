@@ -69,9 +69,6 @@ class GetBotAliasResult:
     @_builtins.property
     @pulumi.getter(name="botName")
     def bot_name(self) -> _builtins.str:
-        """
-        Name of the bot.
-        """
         return pulumi.get(self, "bot_name")
 
     @_builtins.property
@@ -125,9 +122,6 @@ class GetBotAliasResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        Name of the alias. The name is not case sensitive.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property

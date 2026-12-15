@@ -62,23 +62,23 @@ import (
 type DelegatedAdministrator struct {
 	pulumi.CustomResourceState
 
-	// The account ID number of the member account in the organization to register as a delegated administrator.
+	// Account ID number of the member account in the organization to register as a delegated administrator.
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
 	// ARN of the delegated administrator's account.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The date when the account was made a delegated administrator.
+	// Date when the account was made a delegated administrator.
 	DelegationEnabledDate pulumi.StringOutput `pulumi:"delegationEnabledDate"`
-	// The email address that is associated with the delegated administrator's AWS account.
+	// Email address that is associated with the delegated administrator's AWS account.
 	Email pulumi.StringOutput `pulumi:"email"`
-	// The method by which the delegated administrator's account joined the organization.
+	// Method by which the delegated administrator's account joined the organization.
 	JoinedMethod pulumi.StringOutput `pulumi:"joinedMethod"`
-	// The date when the delegated administrator's account became a part of the organization.
+	// Date when the delegated administrator's account became a part of the organization.
 	JoinedTimestamp pulumi.StringOutput `pulumi:"joinedTimestamp"`
-	// The friendly name of the delegated administrator's account.
+	// Friendly name of the delegated administrator's account.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+	// Service principal of the AWS service for which you want to make the member account a delegated administrator.
 	ServicePrincipal pulumi.StringOutput `pulumi:"servicePrincipal"`
-	// The status of the delegated administrator's account in the organization.
+	// Status of the delegated administrator's account in the organization.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -118,44 +118,44 @@ func GetDelegatedAdministrator(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DelegatedAdministrator resources.
 type delegatedAdministratorState struct {
-	// The account ID number of the member account in the organization to register as a delegated administrator.
+	// Account ID number of the member account in the organization to register as a delegated administrator.
 	AccountId *string `pulumi:"accountId"`
 	// ARN of the delegated administrator's account.
 	Arn *string `pulumi:"arn"`
-	// The date when the account was made a delegated administrator.
+	// Date when the account was made a delegated administrator.
 	DelegationEnabledDate *string `pulumi:"delegationEnabledDate"`
-	// The email address that is associated with the delegated administrator's AWS account.
+	// Email address that is associated with the delegated administrator's AWS account.
 	Email *string `pulumi:"email"`
-	// The method by which the delegated administrator's account joined the organization.
+	// Method by which the delegated administrator's account joined the organization.
 	JoinedMethod *string `pulumi:"joinedMethod"`
-	// The date when the delegated administrator's account became a part of the organization.
+	// Date when the delegated administrator's account became a part of the organization.
 	JoinedTimestamp *string `pulumi:"joinedTimestamp"`
-	// The friendly name of the delegated administrator's account.
+	// Friendly name of the delegated administrator's account.
 	Name *string `pulumi:"name"`
-	// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+	// Service principal of the AWS service for which you want to make the member account a delegated administrator.
 	ServicePrincipal *string `pulumi:"servicePrincipal"`
-	// The status of the delegated administrator's account in the organization.
+	// Status of the delegated administrator's account in the organization.
 	Status *string `pulumi:"status"`
 }
 
 type DelegatedAdministratorState struct {
-	// The account ID number of the member account in the organization to register as a delegated administrator.
+	// Account ID number of the member account in the organization to register as a delegated administrator.
 	AccountId pulumi.StringPtrInput
 	// ARN of the delegated administrator's account.
 	Arn pulumi.StringPtrInput
-	// The date when the account was made a delegated administrator.
+	// Date when the account was made a delegated administrator.
 	DelegationEnabledDate pulumi.StringPtrInput
-	// The email address that is associated with the delegated administrator's AWS account.
+	// Email address that is associated with the delegated administrator's AWS account.
 	Email pulumi.StringPtrInput
-	// The method by which the delegated administrator's account joined the organization.
+	// Method by which the delegated administrator's account joined the organization.
 	JoinedMethod pulumi.StringPtrInput
-	// The date when the delegated administrator's account became a part of the organization.
+	// Date when the delegated administrator's account became a part of the organization.
 	JoinedTimestamp pulumi.StringPtrInput
-	// The friendly name of the delegated administrator's account.
+	// Friendly name of the delegated administrator's account.
 	Name pulumi.StringPtrInput
-	// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+	// Service principal of the AWS service for which you want to make the member account a delegated administrator.
 	ServicePrincipal pulumi.StringPtrInput
-	// The status of the delegated administrator's account in the organization.
+	// Status of the delegated administrator's account in the organization.
 	Status pulumi.StringPtrInput
 }
 
@@ -170,17 +170,17 @@ func DelegatedAdministratorExists(ctx *pulumi.Context,
 }
 
 type delegatedAdministratorArgs struct {
-	// The account ID number of the member account in the organization to register as a delegated administrator.
+	// Account ID number of the member account in the organization to register as a delegated administrator.
 	AccountId string `pulumi:"accountId"`
-	// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+	// Service principal of the AWS service for which you want to make the member account a delegated administrator.
 	ServicePrincipal string `pulumi:"servicePrincipal"`
 }
 
 // The set of arguments for constructing a DelegatedAdministrator resource.
 type DelegatedAdministratorArgs struct {
-	// The account ID number of the member account in the organization to register as a delegated administrator.
+	// Account ID number of the member account in the organization to register as a delegated administrator.
 	AccountId pulumi.StringInput
-	// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+	// Service principal of the AWS service for which you want to make the member account a delegated administrator.
 	ServicePrincipal pulumi.StringInput
 }
 
@@ -271,7 +271,7 @@ func (o DelegatedAdministratorOutput) ToDelegatedAdministratorOutputWithContext(
 	return o
 }
 
-// The account ID number of the member account in the organization to register as a delegated administrator.
+// Account ID number of the member account in the organization to register as a delegated administrator.
 func (o DelegatedAdministratorOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
@@ -281,37 +281,37 @@ func (o DelegatedAdministratorOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The date when the account was made a delegated administrator.
+// Date when the account was made a delegated administrator.
 func (o DelegatedAdministratorOutput) DelegationEnabledDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.DelegationEnabledDate }).(pulumi.StringOutput)
 }
 
-// The email address that is associated with the delegated administrator's AWS account.
+// Email address that is associated with the delegated administrator's AWS account.
 func (o DelegatedAdministratorOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.Email }).(pulumi.StringOutput)
 }
 
-// The method by which the delegated administrator's account joined the organization.
+// Method by which the delegated administrator's account joined the organization.
 func (o DelegatedAdministratorOutput) JoinedMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.JoinedMethod }).(pulumi.StringOutput)
 }
 
-// The date when the delegated administrator's account became a part of the organization.
+// Date when the delegated administrator's account became a part of the organization.
 func (o DelegatedAdministratorOutput) JoinedTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.JoinedTimestamp }).(pulumi.StringOutput)
 }
 
-// The friendly name of the delegated administrator's account.
+// Friendly name of the delegated administrator's account.
 func (o DelegatedAdministratorOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+// Service principal of the AWS service for which you want to make the member account a delegated administrator.
 func (o DelegatedAdministratorOutput) ServicePrincipal() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.ServicePrincipal }).(pulumi.StringOutput)
 }
 
-// The status of the delegated administrator's account in the organization.
+// Status of the delegated administrator's account in the organization.
 func (o DelegatedAdministratorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DelegatedAdministrator) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

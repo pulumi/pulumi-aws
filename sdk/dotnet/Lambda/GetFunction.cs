@@ -98,8 +98,7 @@ namespace Pulumi.Aws.Lambda
         ///         {
         ///             Variables = reference.Apply(getFunctionResult =&gt; getFunctionResult.Environment?.Variables),
         ///         },
-        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; 
-        ///         {
+        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "executionTimeout", entry.ExecutionTimeout },
@@ -287,8 +286,7 @@ namespace Pulumi.Aws.Lambda
         ///         {
         ///             Variables = reference.Apply(getFunctionResult =&gt; getFunctionResult.Environment?.Variables),
         ///         },
-        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; 
-        ///         {
+        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "executionTimeout", entry.ExecutionTimeout },
@@ -476,8 +474,7 @@ namespace Pulumi.Aws.Lambda
         ///         {
         ///             Variables = reference.Apply(getFunctionResult =&gt; getFunctionResult.Environment?.Variables),
         ///         },
-        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; 
-        ///         {
+        ///         DurableConfig = Enumerable.SingleOrDefault(.Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "executionTimeout", entry.ExecutionTimeout },
@@ -665,6 +662,10 @@ namespace Pulumi.Aws.Lambda
     public sealed class GetFunctionResult
     {
         /// <summary>
+        /// Accelerator (GPU) resource requirements for the Lambda function. See `AcceleratorConfig` below.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetFunctionAcceleratorConfigResult> AcceleratorConfigs;
+        /// <summary>
         /// Instruction set architecture for the Lambda function.
         /// </summary>
         public readonly ImmutableArray<string> Architectures;
@@ -782,6 +783,7 @@ namespace Pulumi.Aws.Lambda
         /// <summary>
         /// (**Deprecated** use `CodeSha256` instead) Base64-encoded representation of raw SHA-256 sum of the zip file.
         /// </summary>
+        [Obsolete(@"source_code_hash is deprecated. Use CodeSha256 instead.")]
         public readonly string SourceCodeHash;
         /// <summary>
         /// Size in bytes of the function .zip file.
@@ -818,6 +820,8 @@ namespace Pulumi.Aws.Lambda
 
         [OutputConstructor]
         private GetFunctionResult(
+            ImmutableArray<Outputs.GetFunctionAcceleratorConfigResult> acceleratorConfigs,
+
             ImmutableArray<string> architectures,
 
             string arn,
@@ -898,6 +902,7 @@ namespace Pulumi.Aws.Lambda
 
             Outputs.GetFunctionVpcConfigResult vpcConfig)
         {
+            AcceleratorConfigs = acceleratorConfigs;
             Architectures = architectures;
             Arn = arn;
             CapacityProviderConfigs = capacityProviderConfigs;
@@ -929,7 +934,9 @@ namespace Pulumi.Aws.Lambda
             Runtime = runtime;
             SigningJobArn = signingJobArn;
             SigningProfileVersionArn = signingProfileVersionArn;
+#pragma warning disable CS0618
             SourceCodeHash = sourceCodeHash;
+#pragma warning restore CS0618
             SourceCodeSize = sourceCodeSize;
             SourceKmsKeyArn = sourceKmsKeyArn;
             Tags = tags;

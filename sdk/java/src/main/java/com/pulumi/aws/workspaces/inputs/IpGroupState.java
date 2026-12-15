@@ -19,14 +19,14 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
     public static final IpGroupState Empty = new IpGroupState();
 
     /**
-     * The description of the IP group.
+     * Description of the IP group.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the IP group.
+     * @return Description of the IP group.
      * 
      */
     public Optional<Output<String>> description() {
@@ -34,14 +34,14 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the IP group.
+     * Name of the IP group.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the IP group.
+     * @return Name of the IP group.
      * 
      */
     public Optional<Output<String>> name() {
@@ -79,14 +79,14 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -94,14 +94,14 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -138,7 +138,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the IP group.
+         * @param description Description of the IP group.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the IP group.
+         * @param description Description of the IP group.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the IP group.
+         * @param name Name of the IP group.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the IP group.
+         * @param name Name of the IP group.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+         * @param tags Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class IpGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

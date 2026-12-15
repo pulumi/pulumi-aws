@@ -101,9 +101,6 @@ export interface GetClusterSnapshotResult {
      * List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
      */
     readonly availabilityZones: string[];
-    /**
-     * DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
-     */
     readonly dbClusterIdentifier?: string;
     /**
      * ARN for the DB Cluster Snapshot.
@@ -155,9 +152,6 @@ export interface GetClusterSnapshotResult {
      * Whether the DB cluster snapshot is encrypted.
      */
     readonly storageEncrypted: boolean;
-    /**
-     * Map of tags for the resource.
-     */
     readonly tags: {[key: string]: string};
     /**
      * VPC ID associated with the DB cluster snapshot.

@@ -32,14 +32,14 @@ public final class WebAclLoggingConfigurationLoggingFilterArgs extends com.pulum
     }
 
     /**
-     * Filter(s) that you want to apply to the logs. See Filter below for more details.
+     * Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
      * 
      */
     @Import(name="filters", required=true)
     private Output<List<WebAclLoggingConfigurationLoggingFilterFilterArgs>> filters;
 
     /**
-     * @return Filter(s) that you want to apply to the logs. See Filter below for more details.
+     * @return Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
      * 
      */
     public Output<List<WebAclLoggingConfigurationLoggingFilterFilterArgs>> filters() {
@@ -93,7 +93,7 @@ public final class WebAclLoggingConfigurationLoggingFilterArgs extends com.pulum
         }
 
         /**
-         * @param filters Filter(s) that you want to apply to the logs. See Filter below for more details.
+         * @param filters Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class WebAclLoggingConfigurationLoggingFilterArgs extends com.pulum
         }
 
         /**
-         * @param filters Filter(s) that you want to apply to the logs. See Filter below for more details.
+         * @param filters Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class WebAclLoggingConfigurationLoggingFilterArgs extends com.pulum
         }
 
         /**
-         * @param filters Filter(s) that you want to apply to the logs. See Filter below for more details.
+         * @param filters Filter(s) that you want to apply to the logs. See `filter` Block below for more details.
          * 
          * @return builder
          * 

@@ -43,7 +43,7 @@ export interface GetDirectoryArgs {
      */
     region?: string;
     /**
-     * A map of tags assigned to the WorkSpaces directory.
+     * Map of tags assigned to the WorkSpaces directory.
      */
     tags?: {[key: string]: string};
 }
@@ -60,6 +60,9 @@ export interface GetDirectoryResult {
      * Directory alias.
      */
     readonly alias: string;
+    /**
+     * Configuration of certificate-based authentication (CBA) integration.
+     */
     readonly certificateBasedAuthProperties: outputs.workspaces.GetDirectoryCertificateBasedAuthProperty[];
     /**
      * User name for the service account.
@@ -95,9 +98,12 @@ export interface GetDirectoryResult {
      * Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
      */
     readonly registrationCode: string;
+    /**
+     * Configuration of SAML authentication integration.
+     */
     readonly samlProperties: outputs.workspaces.GetDirectorySamlProperty[];
     /**
-     * The permissions to enable or disable self-service capabilities.
+     * Permissions to enable or disable self-service capabilities.
      */
     readonly selfServicePermissions: outputs.workspaces.GetDirectorySelfServicePermission[];
     /**
@@ -105,7 +111,7 @@ export interface GetDirectoryResult {
      */
     readonly subnetIds: string[];
     /**
-     * A map of tags assigned to the WorkSpaces directory.
+     * Map of tags assigned to the WorkSpaces directory.
      */
     readonly tags: {[key: string]: string};
     /**
@@ -113,31 +119,31 @@ export interface GetDirectoryResult {
      */
     readonly tenancy: string;
     /**
-     * The user identity type for the WorkSpaces directory.
+     * User identity type for the WorkSpaces directory.
      */
     readonly userIdentityType: string;
     /**
-     * Specifies which devices and operating systems users can use to access their WorkSpaces.
+     * Devices and operating systems that users can use to access their WorkSpaces.
      */
     readonly workspaceAccessProperties: outputs.workspaces.GetDirectoryWorkspaceAccessProperty[];
     /**
-     * The default properties that are used for creating WorkSpaces.
+     * Default properties that are used for creating WorkSpaces.
      */
     readonly workspaceCreationProperties: outputs.workspaces.GetDirectoryWorkspaceCreationProperty[];
     /**
-     * The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * Description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
      */
     readonly workspaceDirectoryDescription: string;
     /**
-     * The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+     * Name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
      */
     readonly workspaceDirectoryName: string;
     /**
-     * The identifier of the security group that is assigned to new WorkSpaces.
+     * Identifier of the security group that is assigned to new WorkSpaces.
      */
     readonly workspaceSecurityGroupId: string;
     /**
-     * The type of WorkSpaces directory.
+     * Type of WorkSpaces directory.
      */
     readonly workspaceType: string;
 }
@@ -177,7 +183,7 @@ export interface GetDirectoryOutputArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags assigned to the WorkSpaces directory.
+     * Map of tags assigned to the WorkSpaces directory.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

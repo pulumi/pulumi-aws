@@ -66,14 +66,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:ec2/networkAclAssociation:NetworkAclAssociation")
 public class NetworkAclAssociation extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the network ACL.
+     * ID of the network ACL.
      * 
      */
     @Export(name="networkAclId", refs={String.class}, tree="[0]")
     private Output<String> networkAclId;
 
     /**
-     * @return The ID of the network ACL.
+     * @return ID of the network ACL.
      * 
      */
     public Output<String> networkAclId() {
@@ -94,14 +94,14 @@ public class NetworkAclAssociation extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * The ID of the associated Subnet.
+     * ID of the associated Subnet.
      * 
      */
     @Export(name="subnetId", refs={String.class}, tree="[0]")
     private Output<String> subnetId;
 
     /**
-     * @return The ID of the associated Subnet.
+     * @return ID of the associated Subnet.
      * 
      */
     public Output<String> subnetId() {

@@ -14,6 +14,8 @@ namespace Pulumi.Aws.IdentityStore
     /// 
     /// ## Example Usage
     /// 
+    /// ### Basic Usage
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -55,6 +57,18 @@ namespace Pulumi.Aws.IdentityStore
     /// 
     /// ## Import
     /// 
+    /// ### Identity Schema
+    /// 
+    /// #### Required
+    /// 
+    /// * `IdentityStoreId` (String) ID of the Identity Store.
+    /// * `MembershipId` (String) ID of the group membership.
+    /// 
+    /// #### Optional
+    /// 
+    /// * `AccountId` (String) AWS Account where this resource is managed.
+    /// * `Region` (String) Region where this resource is managed.
+    /// 
     /// Using `pulumi import`, import `aws.identitystore.GroupMembership` using the `identity_store_id/membership_id`. For example:
     /// 
     /// ```sh
@@ -65,7 +79,7 @@ namespace Pulumi.Aws.IdentityStore
     public partial class GroupMembership : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The identifier for a group in the Identity Store.
+        /// Identifier for a group in the Identity Store.
         /// </summary>
         [Output("groupId")]
         public Output<string> GroupId { get; private set; } = null!;
@@ -77,13 +91,13 @@ namespace Pulumi.Aws.IdentityStore
         public Output<string> IdentityStoreId { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier for a user in the Identity Store.
+        /// Identifier for a user in the Identity Store.
         /// </summary>
         [Output("memberId")]
         public Output<string> MemberId { get; private set; } = null!;
 
         /// <summary>
-        /// The identifier of the newly created group membership in the Identity Store.
+        /// Identifier of the newly created group membership in the Identity Store.
         /// </summary>
         [Output("membershipId")]
         public Output<string> MembershipId { get; private set; } = null!;
@@ -141,7 +155,7 @@ namespace Pulumi.Aws.IdentityStore
     public sealed class GroupMembershipArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The identifier for a group in the Identity Store.
+        /// Identifier for a group in the Identity Store.
         /// </summary>
         [Input("groupId", required: true)]
         public Input<string> GroupId { get; set; } = null!;
@@ -153,7 +167,7 @@ namespace Pulumi.Aws.IdentityStore
         public Input<string> IdentityStoreId { get; set; } = null!;
 
         /// <summary>
-        /// The identifier for a user in the Identity Store.
+        /// Identifier for a user in the Identity Store.
         /// </summary>
         [Input("memberId", required: true)]
         public Input<string> MemberId { get; set; } = null!;
@@ -173,7 +187,7 @@ namespace Pulumi.Aws.IdentityStore
     public sealed class GroupMembershipState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The identifier for a group in the Identity Store.
+        /// Identifier for a group in the Identity Store.
         /// </summary>
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }
@@ -185,13 +199,13 @@ namespace Pulumi.Aws.IdentityStore
         public Input<string>? IdentityStoreId { get; set; }
 
         /// <summary>
-        /// The identifier for a user in the Identity Store.
+        /// Identifier for a user in the Identity Store.
         /// </summary>
         [Input("memberId")]
         public Input<string>? MemberId { get; set; }
 
         /// <summary>
-        /// The identifier of the newly created group membership in the Identity Store.
+        /// Identifier of the newly created group membership in the Identity Store.
         /// </summary>
         [Input("membershipId")]
         public Input<string>? MembershipId { get; set; }

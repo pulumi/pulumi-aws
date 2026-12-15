@@ -35,18 +35,14 @@ public final class CentralizationRuleForOrganizationArgs extends com.pulumi.reso
     }
 
     /**
-     * Configuration block for the centralization rule. See `rule` below.
-     * 
-     * The following arguments are optional:
+     * Configuration block for the centralization rule. See `rule` Block below.
      * 
      */
     @Import(name="rule", required=true)
     private Output<CentralizationRuleForOrganizationRuleArgs> rule;
 
     /**
-     * @return Configuration block for the centralization rule. See `rule` below.
-     * 
-     * The following arguments are optional:
+     * @return Configuration block for the centralization rule. See `rule` Block below.
      * 
      */
     public Output<CentralizationRuleForOrganizationRuleArgs> rule() {
@@ -140,9 +136,7 @@ public final class CentralizationRuleForOrganizationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param rule Configuration block for the centralization rule. See `rule` below.
-         * 
-         * The following arguments are optional:
+         * @param rule Configuration block for the centralization rule. See `rule` Block below.
          * 
          * @return builder
          * 
@@ -153,9 +147,7 @@ public final class CentralizationRuleForOrganizationArgs extends com.pulumi.reso
         }
 
         /**
-         * @param rule Configuration block for the centralization rule. See `rule` below.
-         * 
-         * The following arguments are optional:
+         * @param rule Configuration block for the centralization rule. See `rule` Block below.
          * 
          * @return builder
          * 

@@ -53,11 +53,11 @@ import (
 type RegexPatternSet struct {
 	pulumi.CustomResourceState
 
-	// ARN
+	// ARN.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name or description of the Regex Pattern Set.
+	// Name or description of the Regex Pattern Set.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+	// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
 	RegexPatternStrings pulumi.StringArrayOutput `pulumi:"regexPatternStrings"`
 }
 
@@ -91,20 +91,20 @@ func GetRegexPatternSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RegexPatternSet resources.
 type regexPatternSetState struct {
-	// ARN
+	// ARN.
 	Arn *string `pulumi:"arn"`
-	// The name or description of the Regex Pattern Set.
+	// Name or description of the Regex Pattern Set.
 	Name *string `pulumi:"name"`
-	// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+	// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
 	RegexPatternStrings []string `pulumi:"regexPatternStrings"`
 }
 
 type RegexPatternSetState struct {
-	// ARN
+	// ARN.
 	Arn pulumi.StringPtrInput
-	// The name or description of the Regex Pattern Set.
+	// Name or description of the Regex Pattern Set.
 	Name pulumi.StringPtrInput
-	// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+	// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
 	RegexPatternStrings pulumi.StringArrayInput
 }
 
@@ -119,17 +119,17 @@ func RegexPatternSetExists(ctx *pulumi.Context,
 }
 
 type regexPatternSetArgs struct {
-	// The name or description of the Regex Pattern Set.
+	// Name or description of the Regex Pattern Set.
 	Name *string `pulumi:"name"`
-	// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+	// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
 	RegexPatternStrings []string `pulumi:"regexPatternStrings"`
 }
 
 // The set of arguments for constructing a RegexPatternSet resource.
 type RegexPatternSetArgs struct {
-	// The name or description of the Regex Pattern Set.
+	// Name or description of the Regex Pattern Set.
 	Name pulumi.StringPtrInput
-	// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+	// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
 	RegexPatternStrings pulumi.StringArrayInput
 }
 
@@ -220,17 +220,17 @@ func (o RegexPatternSetOutput) ToRegexPatternSetOutputWithContext(ctx context.Co
 	return o
 }
 
-// ARN
+// ARN.
 func (o RegexPatternSetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegexPatternSet) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name or description of the Regex Pattern Set.
+// Name or description of the Regex Pattern Set.
 func (o RegexPatternSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegexPatternSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
 func (o RegexPatternSetOutput) RegexPatternStrings() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RegexPatternSet) pulumi.StringArrayOutput { return v.RegexPatternStrings }).(pulumi.StringArrayOutput)
 }

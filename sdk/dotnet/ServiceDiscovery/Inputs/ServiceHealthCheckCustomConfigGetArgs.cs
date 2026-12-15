@@ -16,6 +16,7 @@ namespace Pulumi.Aws.ServiceDiscovery.Inputs
         /// The number of 30-second intervals that you want service discovery to wait before it changes the health status of a service instance.  Value is always set to 1.
         /// </summary>
         [Input("failureThreshold")]
+        [Obsolete(@"failure_threshold is deprecated. The argument is no longer supported by AWS and the value is always set to 1. The attribute will be removed in a future major version.")]
         public Input<int>? FailureThreshold { get; set; }
 
         public ServiceHealthCheckCustomConfigGetArgs()

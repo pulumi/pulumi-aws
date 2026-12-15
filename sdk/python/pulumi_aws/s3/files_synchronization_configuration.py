@@ -34,7 +34,7 @@ class FilesSynchronizationConfigurationArgs:
         :param pulumi.Input[Sequence[pulumi.Input['FilesSynchronizationConfigurationImportDataRuleArgs']]] import_data_rules: One or more import data rules. See `import_data_rule` below.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.int] latest_version_number: Latest synchronization configuration version number.
+        :param pulumi.Input[_builtins.int] latest_version_number: Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "file_system_id", file_system_id)
@@ -89,7 +89,7 @@ class FilesSynchronizationConfigurationArgs:
     @pulumi.getter(name="latestVersionNumber")
     def latest_version_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Latest synchronization configuration version number.
+        Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         """
         return pulumi.get(self, "latest_version_number")
 
@@ -126,7 +126,7 @@ class _FilesSynchronizationConfigurationState:
         :param pulumi.Input[Sequence[pulumi.Input['FilesSynchronizationConfigurationImportDataRuleArgs']]] import_data_rules: One or more import data rules. See `import_data_rule` below.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.int] latest_version_number: Latest synchronization configuration version number.
+        :param pulumi.Input[_builtins.int] latest_version_number: Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if expiration_data_rules is not None:
@@ -182,7 +182,7 @@ class _FilesSynchronizationConfigurationState:
     @pulumi.getter(name="latestVersionNumber")
     def latest_version_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Latest synchronization configuration version number.
+        Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         """
         return pulumi.get(self, "latest_version_number")
 
@@ -263,7 +263,7 @@ class FilesSynchronizationConfiguration(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['FilesSynchronizationConfigurationImportDataRuleArgs', 'FilesSynchronizationConfigurationImportDataRuleArgsDict', 'outputs.FilesSynchronizationConfigurationImportDataRule']]]] import_data_rules: One or more import data rules. See `import_data_rule` below.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.int] latest_version_number: Latest synchronization configuration version number.
+        :param pulumi.Input[_builtins.int] latest_version_number: Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -376,7 +376,7 @@ class FilesSynchronizationConfiguration(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['FilesSynchronizationConfigurationImportDataRuleArgs', 'FilesSynchronizationConfigurationImportDataRuleArgsDict', 'outputs.FilesSynchronizationConfigurationImportDataRule']]]] import_data_rules: One or more import data rules. See `import_data_rule` below.
                
                The following arguments are optional:
-        :param pulumi.Input[_builtins.int] latest_version_number: Latest synchronization configuration version number.
+        :param pulumi.Input[_builtins.int] latest_version_number: Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -436,7 +436,7 @@ class FilesSynchronizationConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="latestVersionNumber")
     def latest_version_number(self) -> pulumi.Output[_builtins.int]:
         """
-        Latest synchronization configuration version number.
+        Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
         """
         return pulumi.get(self, "latest_version_number")
 

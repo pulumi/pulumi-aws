@@ -270,9 +270,6 @@ namespace Pulumi.Aws.AutoScaling
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// List of the Auto Scaling groups in the current region.
-        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string Region;
 

@@ -161,9 +161,6 @@ class GetDbNodeResult:
     @_builtins.property
     @pulumi.getter(name="cloudVmClusterId")
     def cloud_vm_cluster_id(self) -> _builtins.str:
-        """
-        ID of the cloud VM cluster.
-        """
         return pulumi.get(self, "cloud_vm_cluster_id")
 
     @_builtins.property

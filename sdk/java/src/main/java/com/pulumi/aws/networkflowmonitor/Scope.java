@@ -113,49 +113,49 @@ public class Scope extends com.pulumi.resources.CustomResource {
         return this.scopeArn;
     }
     /**
-     * The identifier for the scope that includes the resources you want to get data results for.
+     * Identifier for the scope that includes the resources you want to get data results for.
      * 
      */
     @Export(name="scopeId", refs={String.class}, tree="[0]")
     private Output<String> scopeId;
 
     /**
-     * @return The identifier for the scope that includes the resources you want to get data results for.
+     * @return Identifier for the scope that includes the resources you want to get data results for.
      * 
      */
     public Output<String> scopeId() {
         return this.scopeId;
     }
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {
         return this.tagsAll;
     }
     /**
-     * The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+     * Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
      * 
      * The following arguments are optional:
      * 
@@ -164,7 +164,7 @@ public class Scope extends com.pulumi.resources.CustomResource {
     private Output<List<ScopeTarget>> targets;
 
     /**
-     * @return The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+     * @return Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
      * 
      * The following arguments are optional:
      * 

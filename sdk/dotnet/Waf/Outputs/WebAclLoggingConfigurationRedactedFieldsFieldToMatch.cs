@@ -18,7 +18,7 @@ namespace Pulumi.Aws.Waf.Outputs
         /// </summary>
         public readonly string? Data;
         /// <summary>
-        /// The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+        /// Part of the web request that you want AWS WAF to search for a specified string. E.g., `HEADER` or `METHOD`.
         /// </summary>
         public readonly string Type;
 

@@ -90,7 +90,6 @@ type LookupSecretArgs struct {
 
 // A collection of values returned by getSecret.
 type LookupSecretResult struct {
-	// ARN of the secret.
 	Arn string `pulumi:"arn"`
 	// Created date of the secret in UTC.
 	CreatedDate string `pulumi:"createdDate"`
@@ -148,7 +147,6 @@ func (o LookupSecretResultOutput) ToLookupSecretResultOutputWithContext(ctx cont
 	return o
 }
 
-// ARN of the secret.
 func (o LookupSecretResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSecretResult) string { return v.Arn }).(pulumi.StringOutput)
 }

@@ -13,21 +13,53 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference {
+    /**
+     * @return Whether deep threat inspection is enabled for active threat defense managed rule groups.
+     * 
+     */
     private String deepThreatInspection;
+    /**
+     * @return Override values applied to the rule group. See `override` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride> overrides;
+    /**
+     * @return Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+     * 
+     */
     private Integer priority;
+    /**
+     * @return ARN of the stateless rule group.
+     * 
+     */
     private String resourceArn;
 
     private GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference() {}
+    /**
+     * @return Whether deep threat inspection is enabled for active threat defense managed rule groups.
+     * 
+     */
     public String deepThreatInspection() {
         return this.deepThreatInspection;
     }
+    /**
+     * @return Override values applied to the rule group. See `override` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride> overrides() {
         return this.overrides;
     }
+    /**
+     * @return Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+     * 
+     */
     public Integer priority() {
         return this.priority;
     }
+    /**
+     * @return ARN of the stateless rule group.
+     * 
+     */
     public String resourceArn() {
         return this.resourceArn;
     }

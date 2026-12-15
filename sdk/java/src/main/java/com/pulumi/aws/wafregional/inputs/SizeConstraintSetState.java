@@ -17,22 +17,30 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
 
     public static final SizeConstraintSetState Empty = new SizeConstraintSetState();
 
+    /**
+     * ARN of the WAF Size Constraint Set.
+     * 
+     */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
+    /**
+     * @return ARN of the WAF Size Constraint Set.
+     * 
+     */
     public Optional<Output<String>> arn() {
         return Optional.ofNullable(this.arn);
     }
 
     /**
-     * The name or description of the Size Constraint Set.
+     * Name or description of the Size Constraint Set.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the Size Constraint Set.
+     * @return Name or description of the Size Constraint Set.
      * 
      */
     public Optional<Output<String>> name() {
@@ -55,14 +63,14 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Specifies the parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     @Import(name="sizeConstraints")
     private @Nullable Output<List<SizeConstraintSetSizeConstraintArgs>> sizeConstraints;
 
     /**
-     * @return Specifies the parts of web requests that you want to inspect the size of.
+     * @return Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     public Optional<Output<List<SizeConstraintSetSizeConstraintArgs>>> sizeConstraints() {
@@ -96,17 +104,29 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
             $ = new SizeConstraintSetState(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param arn ARN of the WAF Size Constraint Set.
+         * 
+         * @return builder
+         * 
+         */
         public Builder arn(@Nullable Output<String> arn) {
             $.arn = arn;
             return this;
         }
 
+        /**
+         * @param arn ARN of the WAF Size Constraint Set.
+         * 
+         * @return builder
+         * 
+         */
         public Builder arn(String arn) {
             return arn(Output.of(arn));
         }
 
         /**
-         * @param name The name or description of the Size Constraint Set.
+         * @param name Name or description of the Size Constraint Set.
          * 
          * @return builder
          * 
@@ -117,7 +137,7 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name The name or description of the Size Constraint Set.
+         * @param name Name or description of the Size Constraint Set.
          * 
          * @return builder
          * 
@@ -148,7 +168,7 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sizeConstraints Specifies the parts of web requests that you want to inspect the size of.
+         * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
          * 
          * @return builder
          * 
@@ -159,7 +179,7 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sizeConstraints Specifies the parts of web requests that you want to inspect the size of.
+         * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
          * 
          * @return builder
          * 
@@ -169,7 +189,7 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sizeConstraints Specifies the parts of web requests that you want to inspect the size of.
+         * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
          * 
          * @return builder
          * 

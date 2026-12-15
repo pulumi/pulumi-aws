@@ -70,19 +70,19 @@ import (
 type Rule struct {
 	pulumi.CustomResourceState
 
-	// The ARN of the WAF Regional Rule.
+	// ARN of the WAF Regional Rule.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName pulumi.StringOutput `pulumi:"metricName"`
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates RulePredicateArrayOutput `pulumi:"predicates"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -119,36 +119,36 @@ func GetRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Rule resources.
 type ruleState struct {
-	// The ARN of the WAF Regional Rule.
+	// ARN of the WAF Regional Rule.
 	Arn *string `pulumi:"arn"`
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName *string `pulumi:"metricName"`
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name *string `pulumi:"name"`
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates []RulePredicate `pulumi:"predicates"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type RuleState struct {
-	// The ARN of the WAF Regional Rule.
+	// ARN of the WAF Regional Rule.
 	Arn pulumi.StringPtrInput
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName pulumi.StringPtrInput
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name pulumi.StringPtrInput
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates RulePredicateArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -163,11 +163,11 @@ func RuleExists(ctx *pulumi.Context,
 }
 
 type ruleArgs struct {
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName string `pulumi:"metricName"`
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name *string `pulumi:"name"`
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates []RulePredicate `pulumi:"predicates"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -177,11 +177,11 @@ type ruleArgs struct {
 
 // The set of arguments for constructing a Rule resource.
 type RuleArgs struct {
-	// The name or description for the Amazon CloudWatch metric of this rule.
+	// Name or description for the Amazon CloudWatch metric of this rule.
 	MetricName pulumi.StringInput
-	// The name or description of the rule.
+	// Name or description of the rule.
 	Name pulumi.StringPtrInput
-	// The objects to include in a rule (documented below).
+	// Objects to include in a rule. See `predicate` Block below for details.
 	Predicates RulePredicateArrayInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -276,22 +276,22 @@ func (o RuleOutput) ToRuleOutputWithContext(ctx context.Context) RuleOutput {
 	return o
 }
 
-// The ARN of the WAF Regional Rule.
+// ARN of the WAF Regional Rule.
 func (o RuleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name or description for the Amazon CloudWatch metric of this rule.
+// Name or description for the Amazon CloudWatch metric of this rule.
 func (o RuleOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The name or description of the rule.
+// Name or description of the rule.
 func (o RuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The objects to include in a rule (documented below).
+// Objects to include in a rule. See `predicate` Block below for details.
 func (o RuleOutput) Predicates() RulePredicateArrayOutput {
 	return o.ApplyT(func(v *Rule) RulePredicateArrayOutput { return v.Predicates }).(RulePredicateArrayOutput)
 }
@@ -306,7 +306,7 @@ func (o RuleOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o RuleOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

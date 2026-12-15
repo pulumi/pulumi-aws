@@ -45,7 +45,7 @@ export interface GetImageArgs {
  */
 export interface GetImageResult {
     /**
-     * The description of the image.
+     * Description of the image.
      */
     readonly description: string;
     /**
@@ -54,17 +54,20 @@ export interface GetImageResult {
     readonly id: string;
     readonly imageId: string;
     /**
-     * The name of the image.
+     * Name of the image.
      */
     readonly name: string;
+    /**
+     * Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
+     */
     readonly operatingSystemType: string;
     readonly region: string;
     /**
-     * Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+     * Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
      */
     readonly requiredTenancy: string;
     /**
-     * The status of the image.
+     * Status of the image.
      */
     readonly state: string;
 }

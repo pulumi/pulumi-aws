@@ -15,6 +15,10 @@ public final class GetOrganizationRootPolicyType {
      * 
      */
     private String status;
+    /**
+     * @return Type of the policy.
+     * 
+     */
     private String type;
 
     private GetOrganizationRootPolicyType() {}
@@ -25,6 +29,10 @@ public final class GetOrganizationRootPolicyType {
     public String status() {
         return this.status;
     }
+    /**
+     * @return Type of the policy.
+     * 
+     */
     public String type() {
         return this.type;
     }

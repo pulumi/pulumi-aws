@@ -419,7 +419,7 @@ namespace Pulumi.Aws.WafV2
         public Output<Outputs.WebAclRuleGroupAssociationTimeouts?> Timeouts { get; private set; } = null!;
 
         /// <summary>
-        /// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        /// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         /// </summary>
         [Output("visibilityConfig")]
         public Output<Outputs.WebAclRuleGroupAssociationVisibilityConfig?> VisibilityConfig { get; private set; } = null!;
@@ -518,7 +518,7 @@ namespace Pulumi.Aws.WafV2
         public Input<Inputs.WebAclRuleGroupAssociationTimeoutsArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        /// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         /// </summary>
         [Input("visibilityConfig")]
         public Input<Inputs.WebAclRuleGroupAssociationVisibilityConfigArgs>? VisibilityConfig { get; set; }
@@ -579,7 +579,7 @@ namespace Pulumi.Aws.WafV2
         public Input<Inputs.WebAclRuleGroupAssociationTimeoutsGetArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+        /// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
         /// </summary>
         [Input("visibilityConfig")]
         public Input<Inputs.WebAclRuleGroupAssociationVisibilityConfigGetArgs>? VisibilityConfig { get; set; }

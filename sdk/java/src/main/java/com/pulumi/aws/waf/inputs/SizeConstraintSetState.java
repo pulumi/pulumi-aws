@@ -48,14 +48,14 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     @Import(name="sizeConstraints")
     private @Nullable Output<List<SizeConstraintSetSizeConstraintArgs>> sizeConstraints;
 
     /**
-     * @return Parts of web requests that you want to inspect the size of.
+     * @return Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     public Optional<Output<List<SizeConstraintSetSizeConstraintArgs>>> sizeConstraints() {
@@ -131,7 +131,7 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sizeConstraints Parts of web requests that you want to inspect the size of.
+         * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sizeConstraints Parts of web requests that you want to inspect the size of.
+         * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class SizeConstraintSetState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param sizeConstraints Parts of web requests that you want to inspect the size of.
+         * @param sizeConstraints Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
          * 
          * @return builder
          * 

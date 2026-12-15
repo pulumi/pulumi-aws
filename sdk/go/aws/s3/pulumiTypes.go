@@ -10882,11 +10882,15 @@ func (o BucketObjectLockConfigurationRulePtrOutput) DefaultRetention() BucketObj
 }
 
 type BucketObjectLockConfigurationRuleDefaultRetention struct {
-	// Number of days that you want to specify for the default retention period.
+	// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 	Days *int `pulumi:"days"`
+	// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+	DefaultEventHold *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold `pulumi:"defaultEventHold"`
 	// Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
 	Mode *string `pulumi:"mode"`
-	// Number of years that you want to specify for the default retention period.
+	// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+	//
+	// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 	Years *int `pulumi:"years"`
 }
 
@@ -10902,11 +10906,15 @@ type BucketObjectLockConfigurationRuleDefaultRetentionInput interface {
 }
 
 type BucketObjectLockConfigurationRuleDefaultRetentionArgs struct {
-	// Number of days that you want to specify for the default retention period.
+	// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 	Days pulumi.IntPtrInput `pulumi:"days"`
+	// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+	DefaultEventHold BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrInput `pulumi:"defaultEventHold"`
 	// Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
-	// Number of years that you want to specify for the default retention period.
+	// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+	//
+	// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 	Years pulumi.IntPtrInput `pulumi:"years"`
 }
 
@@ -10987,9 +10995,16 @@ func (o BucketObjectLockConfigurationRuleDefaultRetentionOutput) ToBucketObjectL
 	}).(BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput)
 }
 
-// Number of days that you want to specify for the default retention period.
+// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 func (o BucketObjectLockConfigurationRuleDefaultRetentionOutput) Days() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v BucketObjectLockConfigurationRuleDefaultRetention) *int { return v.Days }).(pulumi.IntPtrOutput)
+}
+
+// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+func (o BucketObjectLockConfigurationRuleDefaultRetentionOutput) DefaultEventHold() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ApplyT(func(v BucketObjectLockConfigurationRuleDefaultRetention) *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold {
+		return v.DefaultEventHold
+	}).(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput)
 }
 
 // Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
@@ -10997,7 +11012,9 @@ func (o BucketObjectLockConfigurationRuleDefaultRetentionOutput) Mode() pulumi.S
 	return o.ApplyT(func(v BucketObjectLockConfigurationRuleDefaultRetention) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
 
-// Number of years that you want to specify for the default retention period.
+// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+//
+// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 func (o BucketObjectLockConfigurationRuleDefaultRetentionOutput) Years() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v BucketObjectLockConfigurationRuleDefaultRetention) *int { return v.Years }).(pulumi.IntPtrOutput)
 }
@@ -11026,7 +11043,7 @@ func (o BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput) Elem() Bucke
 	}).(BucketObjectLockConfigurationRuleDefaultRetentionOutput)
 }
 
-// Number of days that you want to specify for the default retention period.
+// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 func (o BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput) Days() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BucketObjectLockConfigurationRuleDefaultRetention) *int {
 		if v == nil {
@@ -11034,6 +11051,16 @@ func (o BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput) Days() pulum
 		}
 		return v.Days
 	}).(pulumi.IntPtrOutput)
+}
+
+// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+func (o BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput) DefaultEventHold() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationRuleDefaultRetention) *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultEventHold
+	}).(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput)
 }
 
 // Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
@@ -11046,9 +11073,175 @@ func (o BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput) Mode() pulum
 	}).(pulumi.StringPtrOutput)
 }
 
-// Number of years that you want to specify for the default retention period.
+// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+//
+// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 func (o BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput) Years() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BucketObjectLockConfigurationRuleDefaultRetention) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Years
+	}).(pulumi.IntPtrOutput)
+}
+
+type BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold struct {
+	// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+	Days *int `pulumi:"days"`
+	// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+	//
+	// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+	Years *int `pulumi:"years"`
+}
+
+// BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldInput is an input type that accepts BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs and BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput values.
+// You can construct a concrete instance of `BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldInput` via:
+//
+//	BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs{...}
+type BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldInput interface {
+	pulumi.Input
+
+	ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput
+	ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutputWithContext(context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput
+}
+
+type BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs struct {
+	// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+	Days pulumi.IntPtrInput `pulumi:"days"`
+	// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+	//
+	// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+	Years pulumi.IntPtrInput `pulumi:"years"`
+}
+
+func (BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (i BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput {
+	return i.ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutputWithContext(context.Background())
+}
+
+func (i BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutputWithContext(ctx context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput)
+}
+
+func (i BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return i.ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Background())
+}
+
+func (i BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput).ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx)
+}
+
+// BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrInput is an input type that accepts BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs, BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtr and BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput values.
+// You can construct a concrete instance of `BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrInput` via:
+//
+//	        BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrInput interface {
+	pulumi.Input
+
+	ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput
+	ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput
+}
+
+type bucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrType BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs
+
+func BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtr(v *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrInput {
+	return (*bucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrType)(v)
+}
+
+func (*bucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (i *bucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrType) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return i.ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrType) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput)
+}
+
+type BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput struct{ *pulumi.OutputState }
+
+func (BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutputWithContext(ctx context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Background())
+}
+
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold) *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold {
+		return &v
+	}).(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput)
+}
+
+// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput) Days() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold) *int { return v.Days }).(pulumi.IntPtrOutput)
+}
+
+// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+//
+// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput) Years() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold) *int { return v.Years }).(pulumi.IntPtrOutput)
+}
+
+type BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput) ToBucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput) Elem() BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold) BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold {
+		if v != nil {
+			return *v
+		}
+		var ret BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold
+		return ret
+	}).(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput)
+}
+
+// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput) Days() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Days
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+//
+// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+func (o BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput) Years() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHold) *int {
 		if v == nil {
 			return nil
 		}
@@ -11196,11 +11389,15 @@ func (o BucketObjectLockConfigurationV2RulePtrOutput) DefaultRetention() BucketO
 }
 
 type BucketObjectLockConfigurationV2RuleDefaultRetention struct {
-	// Number of days that you want to specify for the default retention period.
+	// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 	Days *int `pulumi:"days"`
+	// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+	DefaultEventHold *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold `pulumi:"defaultEventHold"`
 	// Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
 	Mode *string `pulumi:"mode"`
-	// Number of years that you want to specify for the default retention period.
+	// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+	//
+	// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 	Years *int `pulumi:"years"`
 }
 
@@ -11216,11 +11413,15 @@ type BucketObjectLockConfigurationV2RuleDefaultRetentionInput interface {
 }
 
 type BucketObjectLockConfigurationV2RuleDefaultRetentionArgs struct {
-	// Number of days that you want to specify for the default retention period.
+	// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 	Days pulumi.IntPtrInput `pulumi:"days"`
+	// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+	DefaultEventHold BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrInput `pulumi:"defaultEventHold"`
 	// Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
-	// Number of years that you want to specify for the default retention period.
+	// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+	//
+	// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 	Years pulumi.IntPtrInput `pulumi:"years"`
 }
 
@@ -11301,9 +11502,16 @@ func (o BucketObjectLockConfigurationV2RuleDefaultRetentionOutput) ToBucketObjec
 	}).(BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput)
 }
 
-// Number of days that you want to specify for the default retention period.
+// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 func (o BucketObjectLockConfigurationV2RuleDefaultRetentionOutput) Days() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v BucketObjectLockConfigurationV2RuleDefaultRetention) *int { return v.Days }).(pulumi.IntPtrOutput)
+}
+
+// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionOutput) DefaultEventHold() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ApplyT(func(v BucketObjectLockConfigurationV2RuleDefaultRetention) *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold {
+		return v.DefaultEventHold
+	}).(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput)
 }
 
 // Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
@@ -11311,7 +11519,9 @@ func (o BucketObjectLockConfigurationV2RuleDefaultRetentionOutput) Mode() pulumi
 	return o.ApplyT(func(v BucketObjectLockConfigurationV2RuleDefaultRetention) *string { return v.Mode }).(pulumi.StringPtrOutput)
 }
 
-// Number of years that you want to specify for the default retention period.
+// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+//
+// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 func (o BucketObjectLockConfigurationV2RuleDefaultRetentionOutput) Years() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v BucketObjectLockConfigurationV2RuleDefaultRetention) *int { return v.Years }).(pulumi.IntPtrOutput)
 }
@@ -11340,7 +11550,7 @@ func (o BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput) Elem() Buc
 	}).(BucketObjectLockConfigurationV2RuleDefaultRetentionOutput)
 }
 
-// Number of days that you want to specify for the default retention period.
+// Number of days that you want to specify for the default retention period. Conflicts with `years`.
 func (o BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput) Days() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BucketObjectLockConfigurationV2RuleDefaultRetention) *int {
 		if v == nil {
@@ -11348,6 +11558,16 @@ func (o BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput) Days() pul
 		}
 		return v.Days
 	}).(pulumi.IntPtrOutput)
+}
+
+// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput) DefaultEventHold() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationV2RuleDefaultRetention) *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultEventHold
+	}).(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput)
 }
 
 // Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
@@ -11360,9 +11580,175 @@ func (o BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput) Mode() pul
 	}).(pulumi.StringPtrOutput)
 }
 
-// Number of years that you want to specify for the default retention period.
+// Number of years that you want to specify for the default retention period. Conflicts with `days`.
+//
+// > **NOTE:** Either `days` or `years` is required unless `defaultEventHold` is set. When a retention period and `defaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
 func (o BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput) Years() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *BucketObjectLockConfigurationV2RuleDefaultRetention) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Years
+	}).(pulumi.IntPtrOutput)
+}
+
+type BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold struct {
+	// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+	Days *int `pulumi:"days"`
+	// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+	//
+	// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+	Years *int `pulumi:"years"`
+}
+
+// BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldInput is an input type that accepts BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs and BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput values.
+// You can construct a concrete instance of `BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldInput` via:
+//
+//	BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs{...}
+type BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldInput interface {
+	pulumi.Input
+
+	ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput
+	ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutputWithContext(context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput
+}
+
+type BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs struct {
+	// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+	Days pulumi.IntPtrInput `pulumi:"days"`
+	// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+	//
+	// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+	Years pulumi.IntPtrInput `pulumi:"years"`
+}
+
+func (BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (i BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput {
+	return i.ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutputWithContext(context.Background())
+}
+
+func (i BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutputWithContext(ctx context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput)
+}
+
+func (i BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return i.ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Background())
+}
+
+func (i BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput).ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx)
+}
+
+// BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrInput is an input type that accepts BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs, BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtr and BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput values.
+// You can construct a concrete instance of `BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrInput` via:
+//
+//	        BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs{...}
+//
+//	or:
+//
+//	        nil
+type BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrInput interface {
+	pulumi.Input
+
+	ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput
+	ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput
+}
+
+type bucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrType BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs
+
+func BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtr(v *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrInput {
+	return (*bucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrType)(v)
+}
+
+func (*bucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (i *bucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrType) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return i.ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Background())
+}
+
+func (i *bucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrType) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput)
+}
+
+type BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput struct{ *pulumi.OutputState }
+
+func (BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutputWithContext(ctx context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(context.Background())
+}
+
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold) *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold {
+		return &v
+	}).(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput)
+}
+
+// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput) Days() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold) *int { return v.Days }).(pulumi.IntPtrOutput)
+}
+
+// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+//
+// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput) Years() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold) *int { return v.Years }).(pulumi.IntPtrOutput)
+}
+
+type BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold)(nil)).Elem()
+}
+
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput) ToBucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutputWithContext(ctx context.Context) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput {
+	return o
+}
+
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput) Elem() BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold) BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold {
+		if v != nil {
+			return *v
+		}
+		var ret BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold
+		return ret
+	}).(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput)
+}
+
+// Number of days an object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `years`.
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput) Days() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Days
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of years an object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `days`.
+//
+// > **NOTE:** Objects created in the bucket inherit an active event hold even when their own configuration does not mention Object Lock.
+func (o BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput) Years() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold) *int {
 		if v == nil {
 			return nil
 		}
@@ -28094,10 +28480,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRulePtrInput)(nil)).Elem(), BucketObjectLockConfigurationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionInput)(nil)).Elem(), BucketObjectLockConfigurationRuleDefaultRetentionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionPtrInput)(nil)).Elem(), BucketObjectLockConfigurationRuleDefaultRetentionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldInput)(nil)).Elem(), BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrInput)(nil)).Elem(), BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationV2RuleInput)(nil)).Elem(), BucketObjectLockConfigurationV2RuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationV2RulePtrInput)(nil)).Elem(), BucketObjectLockConfigurationV2RuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationV2RuleDefaultRetentionInput)(nil)).Elem(), BucketObjectLockConfigurationV2RuleDefaultRetentionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationV2RuleDefaultRetentionPtrInput)(nil)).Elem(), BucketObjectLockConfigurationV2RuleDefaultRetentionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldInput)(nil)).Elem(), BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrInput)(nil)).Elem(), BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectv2OverrideProviderInput)(nil)).Elem(), BucketObjectv2OverrideProviderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectv2OverrideProviderPtrInput)(nil)).Elem(), BucketObjectv2OverrideProviderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketObjectv2OverrideProviderDefaultTagsInput)(nil)).Elem(), BucketObjectv2OverrideProviderDefaultTagsArgs{})
@@ -28491,10 +28881,14 @@ func init() {
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationRulePtrOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationRuleDefaultRetentionOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationRuleDefaultRetentionPtrOutput{})
+	pulumi.RegisterOutputType(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldOutput{})
+	pulumi.RegisterOutputType(BucketObjectLockConfigurationRuleDefaultRetentionDefaultEventHoldPtrOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationV2RuleOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationV2RulePtrOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationV2RuleDefaultRetentionOutput{})
 	pulumi.RegisterOutputType(BucketObjectLockConfigurationV2RuleDefaultRetentionPtrOutput{})
+	pulumi.RegisterOutputType(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldOutput{})
+	pulumi.RegisterOutputType(BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHoldPtrOutput{})
 	pulumi.RegisterOutputType(BucketObjectv2OverrideProviderOutput{})
 	pulumi.RegisterOutputType(BucketObjectv2OverrideProviderPtrOutput{})
 	pulumi.RegisterOutputType(BucketObjectv2OverrideProviderDefaultTagsOutput{})

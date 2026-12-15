@@ -36,11 +36,11 @@ type TelemetryPipeline struct {
 
 	// ARN of the telemetry pipeline.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Configuration block for the telemetry pipeline. See `configuration` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the telemetry pipeline. See `configuration` Block below.
 	Configuration TelemetryPipelineConfigurationOutput `pulumi:"configuration"`
 	// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+	//
+	// The following arguments are optional:
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -86,11 +86,11 @@ func GetTelemetryPipeline(ctx *pulumi.Context,
 type telemetryPipelineState struct {
 	// ARN of the telemetry pipeline.
 	Arn *string `pulumi:"arn"`
-	// Configuration block for the telemetry pipeline. See `configuration` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the telemetry pipeline. See `configuration` Block below.
 	Configuration *TelemetryPipelineConfiguration `pulumi:"configuration"`
 	// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+	//
+	// The following arguments are optional:
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -104,11 +104,11 @@ type telemetryPipelineState struct {
 type TelemetryPipelineState struct {
 	// ARN of the telemetry pipeline.
 	Arn pulumi.StringPtrInput
-	// Configuration block for the telemetry pipeline. See `configuration` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the telemetry pipeline. See `configuration` Block below.
 	Configuration TelemetryPipelineConfigurationPtrInput
 	// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+	//
+	// The following arguments are optional:
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -130,11 +130,11 @@ func TelemetryPipelineExists(ctx *pulumi.Context,
 }
 
 type telemetryPipelineArgs struct {
-	// Configuration block for the telemetry pipeline. See `configuration` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the telemetry pipeline. See `configuration` Block below.
 	Configuration TelemetryPipelineConfiguration `pulumi:"configuration"`
 	// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+	//
+	// The following arguments are optional:
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -145,11 +145,11 @@ type telemetryPipelineArgs struct {
 
 // The set of arguments for constructing a TelemetryPipeline resource.
 type TelemetryPipelineArgs struct {
-	// Configuration block for the telemetry pipeline. See `configuration` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the telemetry pipeline. See `configuration` Block below.
 	Configuration TelemetryPipelineConfigurationInput
 	// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+	//
+	// The following arguments are optional:
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -250,14 +250,14 @@ func (o TelemetryPipelineOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *TelemetryPipeline) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Configuration block for the telemetry pipeline. See `configuration` below.
-//
-// The following arguments are optional:
+// Configuration block for the telemetry pipeline. See `configuration` Block below.
 func (o TelemetryPipelineOutput) Configuration() TelemetryPipelineConfigurationOutput {
 	return o.ApplyT(func(v *TelemetryPipeline) TelemetryPipelineConfigurationOutput { return v.Configuration }).(TelemetryPipelineConfigurationOutput)
 }
 
 // Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+//
+// The following arguments are optional:
 func (o TelemetryPipelineOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *TelemetryPipeline) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }

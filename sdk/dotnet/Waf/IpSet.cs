@@ -55,19 +55,19 @@ namespace Pulumi.Aws.Waf
     public partial class IpSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ARN of the WAF IPSet.
+        /// ARN of the WAF IPSet.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+        /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `IpSetDescriptors` Block below for details.
         /// </summary>
         [Output("ipSetDescriptors")]
         public Output<ImmutableArray<Outputs.IpSetIpSetDescriptor>> IpSetDescriptors { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description of the IPSet.
+        /// Name or description of the IPSet.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -122,7 +122,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.IpSetIpSetDescriptorArgs>? _ipSetDescriptors;
 
         /// <summary>
-        /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+        /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `IpSetDescriptors` Block below for details.
         /// </summary>
         public InputList<Inputs.IpSetIpSetDescriptorArgs> IpSetDescriptors
         {
@@ -131,7 +131,7 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// The name or description of the IPSet.
+        /// Name or description of the IPSet.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -145,7 +145,7 @@ namespace Pulumi.Aws.Waf
     public sealed class IpSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ARN of the WAF IPSet.
+        /// ARN of the WAF IPSet.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
@@ -154,7 +154,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.IpSetIpSetDescriptorGetArgs>? _ipSetDescriptors;
 
         /// <summary>
-        /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+        /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `IpSetDescriptors` Block below for details.
         /// </summary>
         public InputList<Inputs.IpSetIpSetDescriptorGetArgs> IpSetDescriptors
         {
@@ -163,7 +163,7 @@ namespace Pulumi.Aws.Waf
         }
 
         /// <summary>
-        /// The name or description of the IPSet.
+        /// Name or description of the IPSet.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

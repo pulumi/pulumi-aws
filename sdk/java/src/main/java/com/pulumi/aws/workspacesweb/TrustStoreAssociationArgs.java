@@ -19,16 +19,12 @@ public final class TrustStoreAssociationArgs extends com.pulumi.resources.Resour
     /**
      * ARN of the portal to associate with the trust store. Forces replacement if changed.
      * 
-     * The following arguments are optional:
-     * 
      */
     @Import(name="portalArn", required=true)
     private Output<String> portalArn;
 
     /**
      * @return ARN of the portal to associate with the trust store. Forces replacement if changed.
-     * 
-     * The following arguments are optional:
      * 
      */
     public Output<String> portalArn() {
@@ -53,12 +49,16 @@ public final class TrustStoreAssociationArgs extends com.pulumi.resources.Resour
     /**
      * ARN of the trust store to associate with the portal. Forces replacement if changed.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Import(name="trustStoreArn", required=true)
     private Output<String> trustStoreArn;
 
     /**
      * @return ARN of the trust store to associate with the portal. Forces replacement if changed.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> trustStoreArn() {
@@ -94,8 +94,6 @@ public final class TrustStoreAssociationArgs extends com.pulumi.resources.Resour
         /**
          * @param portalArn ARN of the portal to associate with the trust store. Forces replacement if changed.
          * 
-         * The following arguments are optional:
-         * 
          * @return builder
          * 
          */
@@ -106,8 +104,6 @@ public final class TrustStoreAssociationArgs extends com.pulumi.resources.Resour
 
         /**
          * @param portalArn ARN of the portal to associate with the trust store. Forces replacement if changed.
-         * 
-         * The following arguments are optional:
          * 
          * @return builder
          * 
@@ -140,6 +136,8 @@ public final class TrustStoreAssociationArgs extends com.pulumi.resources.Resour
         /**
          * @param trustStoreArn ARN of the trust store to associate with the portal. Forces replacement if changed.
          * 
+         * The following arguments are optional:
+         * 
          * @return builder
          * 
          */
@@ -150,6 +148,8 @@ public final class TrustStoreAssociationArgs extends com.pulumi.resources.Resour
 
         /**
          * @param trustStoreArn ARN of the trust store to associate with the portal. Forces replacement if changed.
+         * 
+         * The following arguments are optional:
          * 
          * @return builder
          * 

@@ -6,6 +6,7 @@ package com.pulumi.aws.fsx;
 import com.pulumi.aws.Utilities;
 import com.pulumi.aws.fsx.S3AccessPointAttachmentArgs;
 import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentState;
+import com.pulumi.aws.fsx.outputs.S3AccessPointAttachmentOntapConfiguration;
 import com.pulumi.aws.fsx.outputs.S3AccessPointAttachmentOpenzfsConfiguration;
 import com.pulumi.aws.fsx.outputs.S3AccessPointAttachmentS3AccessPoint;
 import com.pulumi.aws.fsx.outputs.S3AccessPointAttachmentTimeouts;
@@ -21,6 +22,8 @@ import javax.annotation.Nullable;
  * Manages an Amazon FSx S3 Access Point attachment.
  * 
  * ## Example Usage
+ * 
+ * ### FSx for OpenZFS
  * 
  * <pre>
  * {@code
@@ -67,6 +70,52 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### FSx for NetApp ONTAP
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.fsx.S3AccessPointAttachment;
+ * import com.pulumi.aws.fsx.S3AccessPointAttachmentArgs;
+ * import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationArgs;
+ * import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs;
+ * import com.pulumi.aws.fsx.inputs.S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var example = new S3AccessPointAttachment("example", S3AccessPointAttachmentArgs.builder()
+ *             .ontapConfiguration(S3AccessPointAttachmentOntapConfigurationArgs.builder()
+ *                 .fileSystemIdentity(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs.builder()
+ *                     .unixUser(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs.builder()
+ *                         .name("root")
+ *                         .build())
+ *                     .type("UNIX")
+ *                     .build())
+ *                 .volumeId(exampleAwsFsxOntapVolume.get("id"))
+ *                 .build())
+ *             .name("example-attachment")
+ *             .type("ONTAP")
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Using `pulumi import`, import FSx S3 Access Point attachments using the `name`. For example:
@@ -93,18 +142,32 @@ public class S3AccessPointAttachment extends com.pulumi.resources.CustomResource
         return this.name;
     }
     /**
-     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
+     * 
+     */
+    @Export(name="ontapConfiguration", refs={S3AccessPointAttachmentOntapConfiguration.class}, tree="[0]")
+    private Output</* @Nullable */ S3AccessPointAttachmentOntapConfiguration> ontapConfiguration;
+
+    /**
+     * @return Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
+     * 
+     */
+    public Output<Optional<S3AccessPointAttachmentOntapConfiguration>> ontapConfiguration() {
+        return Codegen.optional(this.ontapConfiguration);
+    }
+    /**
+     * Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
      * 
      */
     @Export(name="openzfsConfiguration", refs={S3AccessPointAttachmentOpenzfsConfiguration.class}, tree="[0]")
-    private Output<S3AccessPointAttachmentOpenzfsConfiguration> openzfsConfiguration;
+    private Output</* @Nullable */ S3AccessPointAttachmentOpenzfsConfiguration> openzfsConfiguration;
 
     /**
-     * @return Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. See `openzfsConfiguration` Block for details.
+     * @return Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
      * 
      */
-    public Output<S3AccessPointAttachmentOpenzfsConfiguration> openzfsConfiguration() {
-        return this.openzfsConfiguration;
+    public Output<Optional<S3AccessPointAttachmentOpenzfsConfiguration>> openzfsConfiguration() {
+        return Codegen.optional(this.openzfsConfiguration);
     }
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -169,7 +232,7 @@ public class S3AccessPointAttachment extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.timeouts);
     }
     /**
-     * Type of S3 access point. Valid values: `OpenZFS`.
+     * Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
      * 
      * The following arguments are optional:
      * 
@@ -178,7 +241,7 @@ public class S3AccessPointAttachment extends com.pulumi.resources.CustomResource
     private Output<String> type;
 
     /**
-     * @return Type of S3 access point. Valid values: `OpenZFS`.
+     * @return Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
      * 
      * The following arguments are optional:
      * 

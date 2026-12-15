@@ -28,6 +28,8 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
+ * ### Basic Usage
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -53,6 +55,117 @@ import javax.annotation.Nullable;
  *         var example = new VpcAttachmentAccepter("example", VpcAttachmentAccepterArgs.builder()
  *             .transitGatewayAttachmentId(exampleAwsEc2TransitGatewayVpcAttachment.get("id"))
  *             .tags(Map.of("Name", "Example cross-account attachment"))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Cross-Account Usage
+ * 
+ * This example creates a Transit Gateway in one AWS account (the accepter), shares it with a second AWS account (the VPC owner) using Resource Access Manager (RAM), attaches a VPC in the second account to the Transit Gateway, and accepts the attachment in the first account.
+ * 
+ * &gt; **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). For accounts outside the Organization, set `allowExternalPrincipals = true` on the `aws.ram.ResourceShare`, accept the RAM invitation in the VPC owner&#39;s account with the `aws.ram.ResourceShareAccepter` resource, and add the accepter to the attachment&#39;s `dependsOn`.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.AwsFunctions;
+ * import com.pulumi.aws.inputs.GetCallerIdentityArgs;
+ * import com.pulumi.aws.inputs.GetAvailabilityZonesArgs;
+ * import com.pulumi.aws.ec2transitgateway.TransitGateway;
+ * import com.pulumi.aws.ec2transitgateway.TransitGatewayArgs;
+ * import com.pulumi.aws.ram.ResourceShare;
+ * import com.pulumi.aws.ram.ResourceShareArgs;
+ * import com.pulumi.aws.ram.ResourceAssociation;
+ * import com.pulumi.aws.ram.ResourceAssociationArgs;
+ * import com.pulumi.aws.ram.PrincipalAssociation;
+ * import com.pulumi.aws.ram.PrincipalAssociationArgs;
+ * import com.pulumi.aws.ec2.Vpc;
+ * import com.pulumi.aws.ec2.VpcArgs;
+ * import com.pulumi.aws.ec2.Subnet;
+ * import com.pulumi.aws.ec2.SubnetArgs;
+ * import com.pulumi.aws.ec2transitgateway.VpcAttachment;
+ * import com.pulumi.aws.ec2transitgateway.VpcAttachmentArgs;
+ * import com.pulumi.aws.ec2transitgateway.VpcAttachmentAccepter;
+ * import com.pulumi.aws.ec2transitgateway.VpcAttachmentAccepterArgs;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var vpcOwner = AwsFunctions.getCallerIdentity(GetCallerIdentityArgs.builder()
+ *             .build());
+ * 
+ *         final var available = AwsFunctions.getAvailabilityZones(GetAvailabilityZonesArgs.builder()
+ *             .state("available")
+ *             .build());
+ * 
+ *         // Accepter's side: create and share the Transit Gateway.
+ *         var example = new TransitGateway("example", TransitGatewayArgs.builder()
+ *             .tags(Map.of("Name", "example"))
+ *             .build());
+ * 
+ *         var exampleResourceShare = new ResourceShare("exampleResourceShare", ResourceShareArgs.builder()
+ *             .name("example")
+ *             .build());
+ * 
+ *         var exampleResourceAssociation = new ResourceAssociation("exampleResourceAssociation", ResourceAssociationArgs.builder()
+ *             .resourceArn(example.arn())
+ *             .resourceShareArn(exampleResourceShare.arn())
+ *             .build());
+ * 
+ *         var examplePrincipalAssociation = new PrincipalAssociation("examplePrincipalAssociation", PrincipalAssociationArgs.builder()
+ *             .principal(vpcOwner.accountId())
+ *             .resourceShareArn(exampleResourceShare.arn())
+ *             .build());
+ * 
+ *         // VPC owner's side: create the VPC and the attachment.
+ *         var exampleVpc = new Vpc("exampleVpc", VpcArgs.builder()
+ *             .cidrBlock("10.0.0.0/16")
+ *             .build());
+ * 
+ *         var exampleSubnet = new Subnet("exampleSubnet", SubnetArgs.builder()
+ *             .availabilityZone(available.names()[0])
+ *             .cidrBlock("10.0.0.0/24")
+ *             .vpcId(exampleVpc.id())
+ *             .build());
+ * 
+ *         var exampleVpcAttachment = new VpcAttachment("exampleVpcAttachment", VpcAttachmentArgs.builder()
+ *             .subnetIds(exampleSubnet.id())
+ *             .transitGatewayId(example.id())
+ *             .vpcId(exampleVpc.id())
+ *             .tags(Map.ofEntries(
+ *                 Map.entry("Name", "example"),
+ *                 Map.entry("Side", "Creator")
+ *             ))
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(                
+ *                     examplePrincipalAssociation,
+ *                     exampleResourceAssociation)
+ *                 .build());
+ * 
+ *         // Accepter's side: accept the attachment.
+ *         var exampleVpcAttachmentAccepter = new VpcAttachmentAccepter("exampleVpcAttachmentAccepter", VpcAttachmentAccepterArgs.builder()
+ *             .transitGatewayAttachmentId(exampleVpcAttachment.id())
+ *             .tags(Map.ofEntries(
+ *                 Map.entry("Name", "example"),
+ *                 Map.entry("Side", "Accepter")
+ *             ))
  *             .build());
  * 
  *     }

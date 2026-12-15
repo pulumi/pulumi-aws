@@ -138,7 +138,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Output<string> FirewallArn { get; private set; } = null!;
 
         /// <summary>
-        /// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        /// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `LoggingConfiguration` Block below for details.
         /// </summary>
         [Output("loggingConfiguration")]
         public Output<Outputs.LoggingConfigurationLoggingConfiguration> LoggingConfig { get; private set; } = null!;
@@ -208,7 +208,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string> FirewallArn { get; set; } = null!;
 
         /// <summary>
-        /// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        /// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `LoggingConfiguration` Block below for details.
         /// </summary>
         [Input("loggingConfiguration", required: true)]
         public Input<Inputs.LoggingConfigurationLoggingConfigurationArgs> LoggingConfig { get; set; } = null!;
@@ -240,7 +240,7 @@ namespace Pulumi.Aws.NetworkFirewall
         public Input<string>? FirewallArn { get; set; }
 
         /// <summary>
-        /// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+        /// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `LoggingConfiguration` Block below for details.
         /// </summary>
         [Input("loggingConfiguration")]
         public Input<Inputs.LoggingConfigurationLoggingConfigurationGetArgs>? LoggingConfig { get; set; }

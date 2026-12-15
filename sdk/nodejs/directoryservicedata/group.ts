@@ -103,7 +103,7 @@ export class Group extends pulumi.CustomResource {
     /**
      * Region where the group is managed. Defaults to the provider region.
      *
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      */
     declare public readonly region: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export interface GroupState {
     /**
      * Region where the group is managed. Defaults to the provider region.
      *
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      */
     region?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +215,7 @@ export interface GroupArgs {
     /**
      * Region where the group is managed. Defaults to the provider region.
      *
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * > **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      */
     region?: pulumi.Input<string | undefined>;
     /**

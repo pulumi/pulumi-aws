@@ -191,6 +191,8 @@ type Vpc struct {
 	Ipv6NetmaskLength pulumi.IntPtrOutput `pulumi:"ipv6NetmaskLength"`
 	// ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `ec2.MainRouteTableAssociation`.
 	MainRouteTableId pulumi.StringOutput `pulumi:"mainRouteTableId"`
+	// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+	NetworkFirewallAssociations VpcNetworkFirewallAssociationArrayOutput `pulumi:"networkFirewallAssociations"`
 	// ID of the AWS account that owns the VPC.
 	OwnerId pulumi.StringOutput `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -269,6 +271,8 @@ type vpcState struct {
 	Ipv6NetmaskLength *int `pulumi:"ipv6NetmaskLength"`
 	// ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `ec2.MainRouteTableAssociation`.
 	MainRouteTableId *string `pulumi:"mainRouteTableId"`
+	// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+	NetworkFirewallAssociations []VpcNetworkFirewallAssociation `pulumi:"networkFirewallAssociations"`
 	// ID of the AWS account that owns the VPC.
 	OwnerId *string `pulumi:"ownerId"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -318,6 +322,8 @@ type VpcState struct {
 	Ipv6NetmaskLength pulumi.IntPtrInput
 	// ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `ec2.MainRouteTableAssociation`.
 	MainRouteTableId pulumi.StringPtrInput
+	// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+	NetworkFirewallAssociations VpcNetworkFirewallAssociationArrayInput
 	// ID of the AWS account that owns the VPC.
 	OwnerId pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -581,6 +587,11 @@ func (o VpcOutput) Ipv6NetmaskLength() pulumi.IntPtrOutput {
 // ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `ec2.MainRouteTableAssociation`.
 func (o VpcOutput) MainRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vpc) pulumi.StringOutput { return v.MainRouteTableId }).(pulumi.StringOutput)
+}
+
+// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+func (o VpcOutput) NetworkFirewallAssociations() VpcNetworkFirewallAssociationArrayOutput {
+	return o.ApplyT(func(v *Vpc) VpcNetworkFirewallAssociationArrayOutput { return v.NetworkFirewallAssociations }).(VpcNetworkFirewallAssociationArrayOutput)
 }
 
 // ID of the AWS account that owns the VPC.

@@ -82,56 +82,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafregional/ruleGroup:RuleGroup")
 public class RuleGroup extends com.pulumi.resources.CustomResource {
     /**
-     * A list of activated rules, see below
+     * List of activated rules. See `activatedRule` Block below for details.
      * 
      */
     @Export(name="activatedRules", refs={List.class,RuleGroupActivatedRule.class}, tree="[0,1]")
     private Output</* @Nullable */ List<RuleGroupActivatedRule>> activatedRules;
 
     /**
-     * @return A list of activated rules, see below
+     * @return List of activated rules. See `activatedRule` Block below for details.
      * 
      */
     public Output<Optional<List<RuleGroupActivatedRule>>> activatedRules() {
         return Codegen.optional(this.activatedRules);
     }
     /**
-     * The ARN of the WAF Regional Rule Group.
+     * ARN of the WAF Regional Rule Group.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the WAF Regional Rule Group.
+     * @return ARN of the WAF Regional Rule Group.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * A friendly name for the metrics from the rule group
+     * Friendly name for the metrics from the rule group.
      * 
      */
     @Export(name="metricName", refs={String.class}, tree="[0]")
     private Output<String> metricName;
 
     /**
-     * @return A friendly name for the metrics from the rule group
+     * @return Friendly name for the metrics from the rule group.
      * 
      */
     public Output<String> metricName() {
         return this.metricName;
     }
     /**
-     * A friendly name of the rule group
+     * Friendly name of the rule group.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return A friendly name of the rule group
+     * @return Friendly name of the rule group.
      * 
      */
     public Output<String> name() {
@@ -166,14 +166,14 @@ public class RuleGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

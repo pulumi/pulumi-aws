@@ -13,7 +13,7 @@ namespace Pulumi.Aws.WafRegional.Inputs
     public sealed class ByteMatchSetByteMatchTupleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Settings for the ByteMatchTuple. FieldToMatch documented below.
+        /// Settings for the ByteMatchTuple. See `FieldToMatch` Block below for details.
         /// </summary>
         [Input("fieldToMatch", required: true)]
         public Input<Inputs.ByteMatchSetByteMatchTupleFieldToMatchArgs> FieldToMatch { get; set; } = null!;
@@ -25,15 +25,13 @@ namespace Pulumi.Aws.WafRegional.Inputs
         public Input<string> PositionalConstraint { get; set; } = null!;
 
         /// <summary>
-        /// The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+        /// Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
         /// </summary>
         [Input("targetString")]
         public Input<string>? TargetString { get; set; }
 
         /// <summary>
-        /// The formatting way for web request.
-        /// 
-        /// FieldToMatch(field_to_match) support following:
+        /// Formatting way for web request.
         /// </summary>
         [Input("textTransformation", required: true)]
         public Input<string> TextTransformation { get; set; } = null!;

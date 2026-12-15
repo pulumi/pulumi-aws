@@ -84,11 +84,11 @@ export class IpGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The description of the IP group.
+     * Description of the IP group.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The name of the IP group.
+     * Name of the IP group.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -100,11 +100,11 @@ export class IpGroup extends pulumi.CustomResource {
      */
     declare public readonly rules: pulumi.Output<outputs.workspaces.IpGroupRule[] | undefined>;
     /**
-     * A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -146,11 +146,11 @@ export class IpGroup extends pulumi.CustomResource {
  */
 export interface IpGroupState {
     /**
-     * The description of the IP group.
+     * Description of the IP group.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The name of the IP group.
+     * Name of the IP group.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -162,11 +162,11 @@ export interface IpGroupState {
      */
     rules?: pulumi.Input<pulumi.Input<inputs.workspaces.IpGroupRule>[] | undefined>;
     /**
-     * A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -176,11 +176,11 @@ export interface IpGroupState {
  */
 export interface IpGroupArgs {
     /**
-     * The description of the IP group.
+     * Description of the IP group.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The name of the IP group.
+     * Name of the IP group.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -192,7 +192,7 @@ export interface IpGroupArgs {
      */
     rules?: pulumi.Input<pulumi.Input<inputs.workspaces.IpGroupRule>[] | undefined>;
     /**
-     * A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

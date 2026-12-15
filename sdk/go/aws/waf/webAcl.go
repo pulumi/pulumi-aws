@@ -138,21 +138,21 @@ import (
 type WebAcl struct {
 	pulumi.CustomResourceState
 
-	// The ARN of the WAF WebACL.
+	// ARN of the WAF WebACL.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
 	DefaultAction WebAclDefaultActionOutput `pulumi:"defaultAction"`
-	// Configuration block to enable WAF logging. Detailed below.
+	// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration WebAclLoggingConfigurationPtrOutput `pulumi:"loggingConfiguration"`
-	// The name or description for the Amazon CloudWatch metric of this web ACL.
+	// Name or description for the Amazon CloudWatch metric of this web ACL.
 	MetricName pulumi.StringOutput `pulumi:"metricName"`
-	// The name or description of the web ACL.
+	// Name or description of the web ACL.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
 	Rules WebAclRuleArrayOutput `pulumi:"rules"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
 }
 
@@ -192,40 +192,40 @@ func GetWebAcl(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WebAcl resources.
 type webAclState struct {
-	// The ARN of the WAF WebACL.
+	// ARN of the WAF WebACL.
 	Arn *string `pulumi:"arn"`
-	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
 	DefaultAction *WebAclDefaultAction `pulumi:"defaultAction"`
-	// Configuration block to enable WAF logging. Detailed below.
+	// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration *WebAclLoggingConfiguration `pulumi:"loggingConfiguration"`
-	// The name or description for the Amazon CloudWatch metric of this web ACL.
+	// Name or description for the Amazon CloudWatch metric of this web ACL.
 	MetricName *string `pulumi:"metricName"`
-	// The name or description of the web ACL.
+	// Name or description of the web ACL.
 	Name *string `pulumi:"name"`
-	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
 	Rules []WebAclRule `pulumi:"rules"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
 }
 
 type WebAclState struct {
-	// The ARN of the WAF WebACL.
+	// ARN of the WAF WebACL.
 	Arn pulumi.StringPtrInput
-	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
 	DefaultAction WebAclDefaultActionPtrInput
-	// Configuration block to enable WAF logging. Detailed below.
+	// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration WebAclLoggingConfigurationPtrInput
-	// The name or description for the Amazon CloudWatch metric of this web ACL.
+	// Name or description for the Amazon CloudWatch metric of this web ACL.
 	MetricName pulumi.StringPtrInput
-	// The name or description of the web ACL.
+	// Name or description of the web ACL.
 	Name pulumi.StringPtrInput
-	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
 	Rules WebAclRuleArrayInput
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
 }
 
@@ -240,15 +240,15 @@ func WebAclExists(ctx *pulumi.Context,
 }
 
 type webAclArgs struct {
-	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
 	DefaultAction WebAclDefaultAction `pulumi:"defaultAction"`
-	// Configuration block to enable WAF logging. Detailed below.
+	// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration *WebAclLoggingConfiguration `pulumi:"loggingConfiguration"`
-	// The name or description for the Amazon CloudWatch metric of this web ACL.
+	// Name or description for the Amazon CloudWatch metric of this web ACL.
 	MetricName string `pulumi:"metricName"`
-	// The name or description of the web ACL.
+	// Name or description of the web ACL.
 	Name *string `pulumi:"name"`
-	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
 	Rules []WebAclRule `pulumi:"rules"`
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
@@ -256,15 +256,15 @@ type webAclArgs struct {
 
 // The set of arguments for constructing a WebAcl resource.
 type WebAclArgs struct {
-	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+	// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
 	DefaultAction WebAclDefaultActionInput
-	// Configuration block to enable WAF logging. Detailed below.
+	// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
 	LoggingConfiguration WebAclLoggingConfigurationPtrInput
-	// The name or description for the Amazon CloudWatch metric of this web ACL.
+	// Name or description for the Amazon CloudWatch metric of this web ACL.
 	MetricName pulumi.StringInput
-	// The name or description of the web ACL.
+	// Name or description of the web ACL.
 	Name pulumi.StringPtrInput
-	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+	// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
 	Rules WebAclRuleArrayInput
 	// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
@@ -357,32 +357,32 @@ func (o WebAclOutput) ToWebAclOutputWithContext(ctx context.Context) WebAclOutpu
 	return o
 }
 
-// The ARN of the WAF WebACL.
+// ARN of the WAF WebACL.
 func (o WebAclOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebAcl) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+// Configuration block with action that you want AWS WAF to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
 func (o WebAclOutput) DefaultAction() WebAclDefaultActionOutput {
 	return o.ApplyT(func(v *WebAcl) WebAclDefaultActionOutput { return v.DefaultAction }).(WebAclDefaultActionOutput)
 }
 
-// Configuration block to enable WAF logging. Detailed below.
+// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
 func (o WebAclOutput) LoggingConfiguration() WebAclLoggingConfigurationPtrOutput {
 	return o.ApplyT(func(v *WebAcl) WebAclLoggingConfigurationPtrOutput { return v.LoggingConfiguration }).(WebAclLoggingConfigurationPtrOutput)
 }
 
-// The name or description for the Amazon CloudWatch metric of this web ACL.
+// Name or description for the Amazon CloudWatch metric of this web ACL.
 func (o WebAclOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebAcl) pulumi.StringOutput { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The name or description of the web ACL.
+// Name or description of the web ACL.
 func (o WebAclOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *WebAcl) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+// Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
 func (o WebAclOutput) Rules() WebAclRuleArrayOutput {
 	return o.ApplyT(func(v *WebAcl) WebAclRuleArrayOutput { return v.Rules }).(WebAclRuleArrayOutput)
 }
@@ -392,7 +392,7 @@ func (o WebAclOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *WebAcl) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o WebAclOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *WebAcl) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

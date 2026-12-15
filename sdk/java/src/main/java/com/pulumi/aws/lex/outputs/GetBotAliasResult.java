@@ -15,10 +15,6 @@ public final class GetBotAliasResult {
      * 
      */
     private String arn;
-    /**
-     * @return Name of the bot.
-     * 
-     */
     private String botName;
     /**
      * @return Version of the bot that the alias points to.
@@ -50,10 +46,6 @@ public final class GetBotAliasResult {
      * 
      */
     private String lastUpdatedDate;
-    /**
-     * @return Name of the alias. The name is not case sensitive.
-     * 
-     */
     private String name;
     private String region;
 
@@ -65,10 +57,6 @@ public final class GetBotAliasResult {
     public String arn() {
         return this.arn;
     }
-    /**
-     * @return Name of the bot.
-     * 
-     */
     public String botName() {
         return this.botName;
     }
@@ -114,10 +102,6 @@ public final class GetBotAliasResult {
     public String lastUpdatedDate() {
         return this.lastUpdatedDate;
     }
-    /**
-     * @return Name of the alias. The name is not case sensitive.
-     * 
-     */
     public String name() {
         return this.name;
     }

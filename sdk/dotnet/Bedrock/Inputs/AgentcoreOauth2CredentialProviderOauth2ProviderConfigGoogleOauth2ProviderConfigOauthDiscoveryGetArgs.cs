@@ -16,7 +16,7 @@ namespace Pulumi.Aws.Bedrock.Inputs
         private InputList<Inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataGetArgs>? _authorizationServerMetadatas;
 
         /// <summary>
-        /// OAuth2 authorization server metadata resolved by the service. See `AuthorizationServerMetadata` Block below.
+        /// OAuth2 authorization server metadata resolved by the service. See `AuthorizationServerMetadata` Block above.
         /// </summary>
         public InputList<Inputs.AgentcoreOauth2CredentialProviderOauth2ProviderConfigGoogleOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataGetArgs> AuthorizationServerMetadatas
         {

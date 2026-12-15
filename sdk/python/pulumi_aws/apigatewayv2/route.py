@@ -511,15 +511,6 @@ class Route(pulumi.CustomResource):
             target=example_integration.id.apply(lambda id: f"integrations/{id}"))
         ```
 
-        ## Import
-
-        ### Identity Schema
-
-        #### Required
-
-        * `api_id` (String) API identifier.
-        * `id` (String) Route identifier.
-
         #### Optional
 
         * `account_id` (String) AWS Account where this resource is managed.
@@ -596,15 +587,6 @@ class Route(pulumi.CustomResource):
             route_key="ANY /example/{proxy+}",
             target=example_integration.id.apply(lambda id: f"integrations/{id}"))
         ```
-
-        ## Import
-
-        ### Identity Schema
-
-        #### Required
-
-        * `api_id` (String) API identifier.
-        * `id` (String) Route identifier.
 
         #### Optional
 

@@ -211,28 +211,28 @@ public class IpAccessSettings extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.customerManagedKey);
     }
     /**
-     * The description of the IP access settings.
+     * Description of the IP access settings.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return The description of the IP access settings.
+     * @return Description of the IP access settings.
      * 
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
     }
     /**
-     * The display name of the IP access settings.
+     * Display name of the IP access settings.
      * 
      */
     @Export(name="displayName", refs={String.class}, tree="[0]")
     private Output<String> displayName;
 
     /**
-     * @return The display name of the IP access settings.
+     * @return Display name of the IP access settings.
      * 
      */
     public Output<String> displayName() {
@@ -253,7 +253,7 @@ public class IpAccessSettings extends com.pulumi.resources.CustomResource {
         return this.ipAccessSettingsArn;
     }
     /**
-     * The IP rules of the IP access settings. See IP Rule below.
+     * IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * 
@@ -262,7 +262,7 @@ public class IpAccessSettings extends com.pulumi.resources.CustomResource {
     private Output<List<IpAccessSettingsIpRule>> ipRules;
 
     /**
-     * @return The IP rules of the IP access settings. See IP Rule below.
+     * @return IP rules of the IP access settings. See `ipRule` Block below.
      * 
      * The following arguments are optional:
      * 

@@ -14,7 +14,7 @@ namespace Pulumi.Aws.Waf.Outputs
     public sealed class WebAclRuleOverrideAction
     {
         /// <summary>
-        /// valid values are: `NONE` or `COUNT`
+        /// valid values are: `NONE` or `COUNT`.
         /// </summary>
         public readonly string Type;
 

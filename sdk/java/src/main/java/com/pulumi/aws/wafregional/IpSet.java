@@ -74,42 +74,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafregional/ipSet:IpSet")
 public class IpSet extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the WAF IPSet.
+     * ARN of the WAF IPSet.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the WAF IPSet.
+     * @return ARN of the WAF IPSet.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ipSetDescriptor` Block below for details.
      * 
      */
     @Export(name="ipSetDescriptors", refs={List.class,IpSetIpSetDescriptor.class}, tree="[0,1]")
     private Output</* @Nullable */ List<IpSetIpSetDescriptor>> ipSetDescriptors;
 
     /**
-     * @return One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+     * @return One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ipSetDescriptor` Block below for details.
      * 
      */
     public Output<Optional<List<IpSetIpSetDescriptor>>> ipSetDescriptors() {
         return Codegen.optional(this.ipSetDescriptors);
     }
     /**
-     * The name or description of the IPSet.
+     * Name or description of the IPSet.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the IPSet.
+     * @return Name or description of the IPSet.
      * 
      */
     public Output<String> name() {

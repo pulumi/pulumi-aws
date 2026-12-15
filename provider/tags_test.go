@@ -23,12 +23,15 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	pfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
+	shim "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim"
 	shimv2 "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim/sdk-v2"
 	"github.com/pulumi/pulumi/pkg/v3/engine"
 	"github.com/pulumi/pulumi/pkg/v3/resource/deploy"
 	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+	"github.com/pulumi/pulumi/sdk/v3/go/property"
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 )
 
@@ -46,7 +49,7 @@ func TestTagsAllSchemaComputedOnly(t *testing.T) {
 	for _, key := range sdkv2Resources {
 		res, ok := p.Resources[key]
 		require.True(t, ok, "missing SDKv2 resource %q", key)
-		tagsAll := res.GetFields()["tags_all"]
+		tagsAll := res.GetFields()[tagsAllAttr]
 		require.NotNil(t, tagsAll, "expected tags_all SchemaInfo on %q", key)
 		assertBoolPtr(t, tagsAll.MarkAsComputedOnly, true, "tags_all MarkAsComputedOnly on %q", key)
 		assertBoolPtr(t, tagsAll.MarkAsOptional, false, "tags_all MarkAsOptional on %q", key)
@@ -56,7 +59,160 @@ func TestTagsAllSchemaComputedOnly(t *testing.T) {
 	// so markTagsAllComputedOnly should not add a tags_all SchemaInfo override.
 	pfRes, ok := p.Resources["aws_appconfig_environment"]
 	require.True(t, ok, "missing PF resource aws_appconfig_environment")
-	assert.Nil(t, pfRes.GetFields()["tags_all"], "PF resource should not need tags_all SchemaInfo override")
+	assert.Nil(t, pfRes.GetFields()[tagsAllAttr], "PF resource should not need tags_all SchemaInfo override")
+}
+
+func TestComputedOnlyTagsAllSkipsMarkTagsAll(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+	p := Provider()
+	up := newUpstreamProvider(ctx).SDKV2Provider
+
+	// Invariant: every SDKv2 resource with Computed-only tags_all must be excluded from
+	// HasTagsAndTagsAll and must not get tags_all MarkAs* overrides.
+	foundGlobalReplicationGroup := false
+	p.P.ResourcesMap().Range(func(key string, res shim.Resource) bool {
+		if _, isSDKV2 := up.ResourcesMap[key]; !isSDKV2 {
+			return true
+		}
+		tagsAll, ok := res.Schema().GetOk(tagsAllAttr)
+		if !ok || !tagsAll.Computed() || tagsAll.Optional() {
+			return true
+		}
+		if key == "aws_elasticache_global_replication_group" {
+			foundGlobalReplicationGroup = true
+		}
+		assert.False(t, awsResourceMetadatas[key].HasTagsAndTagsAll,
+			"resource %q has Computed-only tags_all and must have HasTagsAndTagsAll=false", key)
+		if resInfo := p.Resources[key]; resInfo != nil {
+			if field := resInfo.GetFields()[tagsAllAttr]; field != nil {
+				assert.Nil(t, field.MarkAsComputedOnly,
+					"resource %q should not set MarkAsComputedOnly on already Computed-only tags_all", key)
+				assert.Nil(t, field.MarkAsOptional,
+					"resource %q should not set MarkAsOptional on already Computed-only tags_all", key)
+			}
+		}
+		return true
+	})
+	require.True(t, foundGlobalReplicationGroup,
+		"expected aws_elasticache_global_replication_group to have Computed-only tags_all")
+
+	makeConfiguredServer := func(t *testing.T, defaultTags map[string]any) pulumirpc.ResourceProviderServer {
+		t.Helper()
+		info := *Provider()
+		srv, err := pfbridge.MakeMuxedServer(ctx, info.Name, info, []byte("{}"))(nil)
+		require.NoError(t, err)
+		cfg := map[string]any{
+			"accessKey":                 "test",
+			"secretKey":                 "test",
+			"region":                    "us-east-1",
+			"skipCredentialsValidation": "true",
+			"skipMetadataApiCheck":      "true",
+			"skipRequestingAccountId":   "true",
+		}
+		if defaultTags != nil {
+			cfg["defaultTags"] = map[string]any{"tags": defaultTags}
+		}
+		chkCfg, err := srv.CheckConfig(ctx, &pulumirpc.CheckRequest{
+			Urn:  "urn:pulumi:test::proj::pulumi:providers:aws::p",
+			Olds: mustStruct(t, map[string]any{}),
+			News: mustStruct(t, cfg),
+		})
+		require.NoError(t, err)
+		require.Empty(t, chkCfg.Failures)
+		_, err = srv.Configure(ctx, &pulumirpc.ConfigureRequest{Args: chkCfg.Inputs})
+		require.NoError(t, err)
+		return srv
+	}
+
+	const grgURN = "urn:pulumi:test::proj::aws:elasticache/globalReplicationGroup:GlobalReplicationGroup::global"
+	baseNews := func(tags map[string]any) map[string]any {
+		m := map[string]any{
+			"globalReplicationGroupIdSuffix": "example",
+			"primaryReplicationGroupId":      "primary-rg",
+		}
+		if tags != nil {
+			m["tags"] = tags
+		}
+		return m
+	}
+
+	// Regression for pulumi/pulumi-aws#6746: Check must succeed without injecting tagsAll
+	// regardless of whether defaultTags or resource tags are configured.
+	checkCases := []struct {
+		name        string
+		defaultTags map[string]any
+		resTags     map[string]any
+	}{
+		{name: "defaultTags only", defaultTags: map[string]any{"env": "dev"}},
+		{name: "no tags or defaultTags"},
+		{name: "resource tags only", resTags: map[string]any{"k": "v"}},
+		{
+			name:        "defaultTags and resource tags",
+			defaultTags: map[string]any{"env": "dev"},
+			resTags:     map[string]any{"k": "v"},
+		},
+	}
+	for _, tc := range checkCases {
+		t.Run("check/"+tc.name, func(t *testing.T) {
+			t.Parallel()
+			srv := makeConfiguredServer(t, tc.defaultTags)
+			resp, err := srv.Check(ctx, &pulumirpc.CheckRequest{
+				Urn:  grgURN,
+				Olds: mustStruct(t, map[string]any{}),
+				News: mustStruct(t, baseNews(tc.resTags)),
+			})
+			require.NoError(t, err)
+			assert.Empty(t, resp.Failures, "Check should not fail for %s", tc.name)
+			assert.NotContains(t, resp.Inputs.AsMap(), "tagsAll",
+				"Check inputs must not inject tagsAll for Computed-only tags_all resource")
+		})
+	}
+
+	// Verify Diff still detects provider defaultTags updates without replacement.
+	t.Run("diff/update defaultTags", func(t *testing.T) {
+		t.Parallel()
+		srvInitial := makeConfiguredServer(t, map[string]any{"env": "dev"})
+		initialCheck, err := srvInitial.Check(ctx, &pulumirpc.CheckRequest{
+			Urn:  grgURN,
+			Olds: mustStruct(t, map[string]any{}),
+			News: mustStruct(t, baseNews(nil)),
+		})
+		require.NoError(t, err)
+		require.Empty(t, initialCheck.Failures)
+
+		srvUpdated := makeConfiguredServer(t, map[string]any{"env": "prod"})
+		updatedCheck, err := srvUpdated.Check(ctx, &pulumirpc.CheckRequest{
+			Urn:  grgURN,
+			Olds: initialCheck.Inputs,
+			News: mustStruct(t, baseNews(nil)),
+		})
+		require.NoError(t, err)
+		require.Empty(t, updatedCheck.Failures)
+
+		diffResp, err := srvUpdated.Diff(ctx, &pulumirpc.DiffRequest{
+			Id:        "grg-example",
+			Urn:       grgURN,
+			OldInputs: initialCheck.Inputs,
+			Olds: mustStruct(t, map[string]any{
+				"id":                             "grg-example",
+				"globalNodeGroups":               []any{},
+				"globalReplicationGroupIdSuffix": "example",
+				"numNodeGroups":                  1,
+				"primaryReplicationGroupId":      "primary-rg",
+				"region":                         "us-east-1",
+				"tagsAll":                        map[string]any{"env": "dev"},
+			}),
+			News: updatedCheck.Inputs,
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_SOME, diffResp.Changes)
+		assert.Empty(t, diffResp.Replaces)
+		assert.Equal(t, []string{"tagsAll"}, diffResp.Diffs)
+		assert.True(t, diffResp.HasDetailedDiff)
+		assert.Empty(t, diffResp.DetailedDiff, "output-only tagsAll should be filtered from DetailedDiff")
+	})
 }
 
 func TestTagsValidateResourceNoWarnings(t *testing.T) {
@@ -181,7 +337,7 @@ func TestTagsValidateResourceNoWarnings(t *testing.T) {
 					resInfo.GetFields(),
 				)
 				require.NoError(t, err)
-				assert.NotContains(t, tfInputs, "tags_all", "MakeTerraformInputs should not populate tags_all for %s (%s)", rc.tfName, tc.name)
+				assert.NotContains(t, tfInputs, tagsAllAttr, "MakeTerraformInputs should not populate tags_all for %s (%s)", rc.tfName, tc.name)
 
 				tfConfig := tfbridge.MakeTerraformConfigFromInputs(ctx, v2p, tfInputs)
 				warns, errs := v2p.ValidateResource(ctx, rc.tfName, tfConfig)
@@ -547,7 +703,7 @@ func computeDisplayedUpdateDiff(
 	oldOutputs map[string]any,
 	newInputs *structpb.Struct,
 	diffResp *pulumirpc.DiffResponse,
-) *resource.ObjectDiff {
+) *property.ObjectDiff {
 	t.Helper()
 
 	newInputProps, err := plugin.UnmarshalProperties(newInputs, plugin.MarshalOptions{
@@ -571,11 +727,11 @@ func computeDisplayedUpdateDiff(
 		Op:  deploy.OpUpdate,
 		URN: resource.URN(urn),
 		Old: &engine.StepEventStateMetadata{
-			Inputs:  resource.NewPropertyMapFromMap(oldInputs),
-			Outputs: resource.NewPropertyMapFromMap(oldOutputs),
+			Inputs:  resource.FromResourcePropertyMap(resource.NewPropertyMapFromMap(oldInputs)),
+			Outputs: resource.FromResourcePropertyMap(resource.NewPropertyMapFromMap(oldOutputs)),
 		},
 		New: &engine.StepEventStateMetadata{
-			Inputs: newInputProps,
+			Inputs: resource.FromResourcePropertyMap(newInputProps),
 		},
 		DetailedDiff: detailedDiff,
 	}
@@ -612,7 +768,7 @@ func rpcDiffKindToPlugin(k pulumirpc.PropertyDiff_Kind) plugin.DiffKind {
 // changed or was added).
 func assertDisplayedTagDiffValid(
 	t *testing.T,
-	diff *resource.ObjectDiff,
+	diff *property.ObjectDiff,
 	oldTags, newTags, oldTagsAll, newTagsAll map[string]string,
 ) {
 	t.Helper()
@@ -621,60 +777,56 @@ func assertDisplayedTagDiffValid(
 		return
 	}
 
-	if deletedTagsAll, hasDel := diff.Deletes[resource.PropertyKey("tagsAll")]; hasDel {
+	if deletedTagsAll, hasDel := diff.Deletes["tagsAll"]; hasDel {
 		assert.Emptyf(t, newTagsAll,
 			"displayed diff shows full `- tagsAll` deletion (%v), but expected tagsAll is non-empty (%v)",
 			deletedTagsAll, newTagsAll)
-		if deletedTagsAll.IsObject() {
-			for k, v := range deletedTagsAll.ObjectValue() {
-				key := string(k)
+		if deletedTagsAll.IsMap() {
+			for key, v := range deletedTagsAll.AsMap().All() {
 				oldVal, existed := oldTagsAll[key]
 				assert.Truef(t, existed, "displayed `- tagsAll` deletes key %q that was not in oldTagsAll", key)
 				if existed && v.IsString() {
-					assert.Equalf(t, oldVal, v.StringValue(), "displayed `- tagsAll.%s` had unexpected value", key)
+					assert.Equalf(t, oldVal, v.AsString(), "displayed `- tagsAll.%s` had unexpected value", key)
 				}
 			}
 		}
 	}
 
-	if addedTagsAll, hasAdd := diff.Adds[resource.PropertyKey("tagsAll")]; hasAdd {
+	if addedTagsAll, hasAdd := diff.Adds["tagsAll"]; hasAdd {
 		assert.Emptyf(t, oldTagsAll,
 			"displayed diff shows full `+ tagsAll` addition (%v), but oldTagsAll was non-empty (%v)",
 			addedTagsAll, oldTagsAll)
 	}
 
-	if updatedTagsAll, hasUpd := diff.Updates[resource.PropertyKey("tagsAll")]; hasUpd {
+	if updatedTagsAll, hasUpd := diff.Updates["tagsAll"]; hasUpd {
 		if updatedTagsAll.Object != nil {
-			for k, v := range updatedTagsAll.Object.Adds {
-				key := string(k)
+			for key, v := range updatedTagsAll.Object.Adds {
 				wantVal, ok := newTagsAll[key]
 				assert.Truef(t, ok, "displayed `~ tagsAll` adds unexpected key %q", key)
 				_, wasOld := oldTagsAll[key]
 				assert.Falsef(t, wasOld, "displayed `~ tagsAll` marks existing key %q as added", key)
 				if ok && v.IsString() {
-					assert.Equalf(t, wantVal, v.StringValue(), "displayed `+ tagsAll.%s` mismatch", key)
+					assert.Equalf(t, wantVal, v.AsString(), "displayed `+ tagsAll.%s` mismatch", key)
 				}
 			}
-			for k, v := range updatedTagsAll.Object.Deletes {
-				key := string(k)
+			for key, v := range updatedTagsAll.Object.Deletes {
 				oldVal, wasOld := oldTagsAll[key]
 				assert.Truef(t, wasOld, "displayed `~ tagsAll` deletes key %q not in oldTagsAll", key)
 				_, stillNew := newTagsAll[key]
 				assert.Falsef(t, stillNew, "displayed `~ tagsAll` deletes key %q that is still present in newTagsAll", key)
 				if wasOld && v.IsString() {
-					assert.Equalf(t, oldVal, v.StringValue(), "displayed `- tagsAll.%s` mismatch", key)
+					assert.Equalf(t, oldVal, v.AsString(), "displayed `- tagsAll.%s` mismatch", key)
 				}
 			}
-			for k, vd := range updatedTagsAll.Object.Updates {
-				key := string(k)
+			for key, vd := range updatedTagsAll.Object.Updates {
 				oldVal, wasOld := oldTagsAll[key]
 				newVal, stillNew := newTagsAll[key]
 				assert.Truef(t, wasOld && stillNew, "displayed `~ tagsAll.%s` update must exist in both old and new", key)
 				if wasOld && vd.Old.IsString() {
-					assert.Equalf(t, oldVal, vd.Old.StringValue(), "displayed `~ tagsAll.%s` old value mismatch", key)
+					assert.Equalf(t, oldVal, vd.Old.AsString(), "displayed `~ tagsAll.%s` old value mismatch", key)
 				}
 				if stillNew && vd.New.IsString() {
-					assert.Equalf(t, newVal, vd.New.StringValue(), "displayed `~ tagsAll.%s` new value mismatch", key)
+					assert.Equalf(t, newVal, vd.New.AsString(), "displayed `~ tagsAll.%s` new value mismatch", key)
 				}
 			}
 		} else if len(newTagsAll) > 0 {
@@ -683,7 +835,7 @@ func assertDisplayedTagDiffValid(
 		}
 	}
 
-	if deletedTags, hasDel := diff.Deletes[resource.PropertyKey("tags")]; hasDel {
+	if deletedTags, hasDel := diff.Deletes["tags"]; hasDel {
 		assert.Emptyf(t, newTags,
 			"displayed diff shows full `- tags` deletion (%v), but expected resource tags is non-empty (%v)",
 			deletedTags, newTags)

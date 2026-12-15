@@ -17,7 +17,7 @@ public final class ApplicationDataSource {
      */
     private @Nullable String dataSourceArn;
     /**
-     * @return A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
+     * @return Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
      * 
      */
     private @Nullable String dataSourceDescription;
@@ -31,7 +31,7 @@ public final class ApplicationDataSource {
         return Optional.ofNullable(this.dataSourceArn);
     }
     /**
-     * @return A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
+     * @return Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `{@literal @}#%*+=:?./!-`.
      * 
      */
     public Optional<String> dataSourceDescription() {

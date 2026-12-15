@@ -81,19 +81,19 @@ export class RuleGroup extends pulumi.CustomResource {
     }
 
     /**
-     * A list of activated rules, see below
+     * List of activated rules. See `activatedRule` Block below for details.
      */
     declare public readonly activatedRules: pulumi.Output<outputs.wafregional.RuleGroupActivatedRule[] | undefined>;
     /**
-     * The ARN of the WAF Regional Rule Group.
+     * ARN of the WAF Regional Rule Group.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * A friendly name for the metrics from the rule group
+     * Friendly name for the metrics from the rule group.
      */
     declare public readonly metricName: pulumi.Output<string>;
     /**
-     * A friendly name of the rule group
+     * Friendly name of the rule group.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class RuleGroup extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -152,19 +152,19 @@ export class RuleGroup extends pulumi.CustomResource {
  */
 export interface RuleGroupState {
     /**
-     * A list of activated rules, see below
+     * List of activated rules. See `activatedRule` Block below for details.
      */
     activatedRules?: pulumi.Input<pulumi.Input<inputs.wafregional.RuleGroupActivatedRule>[] | undefined>;
     /**
-     * The ARN of the WAF Regional Rule Group.
+     * ARN of the WAF Regional Rule Group.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * A friendly name for the metrics from the rule group
+     * Friendly name for the metrics from the rule group.
      */
     metricName?: pulumi.Input<string | undefined>;
     /**
-     * A friendly name of the rule group
+     * Friendly name of the rule group.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -176,7 +176,7 @@ export interface RuleGroupState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -186,15 +186,15 @@ export interface RuleGroupState {
  */
 export interface RuleGroupArgs {
     /**
-     * A list of activated rules, see below
+     * List of activated rules. See `activatedRule` Block below for details.
      */
     activatedRules?: pulumi.Input<pulumi.Input<inputs.wafregional.RuleGroupActivatedRule>[] | undefined>;
     /**
-     * A friendly name for the metrics from the rule group
+     * Friendly name for the metrics from the rule group.
      */
     metricName: pulumi.Input<string>;
     /**
-     * A friendly name of the rule group
+     * Friendly name of the rule group.
      */
     name?: pulumi.Input<string | undefined>;
     /**

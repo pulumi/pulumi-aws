@@ -16,14 +16,14 @@ public final class SessionLoggerLogConfigurationArgs extends com.pulumi.resource
     public static final SessionLoggerLogConfigurationArgs Empty = new SessionLoggerLogConfigurationArgs();
 
     /**
-     * Configuration block for S3 log delivery. See S3 Configuration below.
+     * Configuration block for S3 log delivery. See `s3` Block below.
      * 
      */
     @Import(name="s3")
     private @Nullable Output<SessionLoggerLogConfigurationS3Args> s3;
 
     /**
-     * @return Configuration block for S3 log delivery. See S3 Configuration below.
+     * @return Configuration block for S3 log delivery. See `s3` Block below.
      * 
      */
     public Optional<Output<SessionLoggerLogConfigurationS3Args>> s3() {
@@ -55,7 +55,7 @@ public final class SessionLoggerLogConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param s3 Configuration block for S3 log delivery. See S3 Configuration below.
+         * @param s3 Configuration block for S3 log delivery. See `s3` Block below.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class SessionLoggerLogConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param s3 Configuration block for S3 log delivery. See S3 Configuration below.
+         * @param s3 Configuration block for S3 log delivery. See `s3` Block below.
          * 
          * @return builder
          * 

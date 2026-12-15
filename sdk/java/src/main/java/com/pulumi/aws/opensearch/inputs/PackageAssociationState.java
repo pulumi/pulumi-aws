@@ -45,9 +45,17 @@ public final class PackageAssociationState extends com.pulumi.resources.Resource
         return Optional.ofNullable(this.packageId);
     }
 
+    /**
+     * Reference path for the package.
+     * 
+     */
     @Import(name="referencePath")
     private @Nullable Output<String> referencePath;
 
+    /**
+     * @return Reference path for the package.
+     * 
+     */
     public Optional<Output<String>> referencePath() {
         return Optional.ofNullable(this.referencePath);
     }
@@ -136,11 +144,23 @@ public final class PackageAssociationState extends com.pulumi.resources.Resource
             return packageId(Output.of(packageId));
         }
 
+        /**
+         * @param referencePath Reference path for the package.
+         * 
+         * @return builder
+         * 
+         */
         public Builder referencePath(@Nullable Output<String> referencePath) {
             $.referencePath = referencePath;
             return this;
         }
 
+        /**
+         * @param referencePath Reference path for the package.
+         * 
+         * @return builder
+         * 
+         */
         public Builder referencePath(String referencePath) {
             return referencePath(Output.of(referencePath));
         }

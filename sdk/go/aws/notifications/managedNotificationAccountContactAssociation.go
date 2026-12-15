@@ -53,7 +53,7 @@ import (
 type ManagedNotificationAccountContactAssociation struct {
 	pulumi.CustomResourceState
 
-	// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+	// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
 	ContactIdentifier pulumi.StringOutput `pulumi:"contactIdentifier"`
 	// ARN of the managed notification configuration to associate the account contact with.
 	ManagedNotificationConfigurationArn pulumi.StringOutput `pulumi:"managedNotificationConfigurationArn"`
@@ -95,14 +95,14 @@ func GetManagedNotificationAccountContactAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ManagedNotificationAccountContactAssociation resources.
 type managedNotificationAccountContactAssociationState struct {
-	// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+	// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
 	ContactIdentifier *string `pulumi:"contactIdentifier"`
 	// ARN of the managed notification configuration to associate the account contact with.
 	ManagedNotificationConfigurationArn *string `pulumi:"managedNotificationConfigurationArn"`
 }
 
 type ManagedNotificationAccountContactAssociationState struct {
-	// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+	// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
 	ContactIdentifier pulumi.StringPtrInput
 	// ARN of the managed notification configuration to associate the account contact with.
 	ManagedNotificationConfigurationArn pulumi.StringPtrInput
@@ -119,7 +119,7 @@ func ManagedNotificationAccountContactAssociationExists(ctx *pulumi.Context,
 }
 
 type managedNotificationAccountContactAssociationArgs struct {
-	// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+	// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
 	ContactIdentifier string `pulumi:"contactIdentifier"`
 	// ARN of the managed notification configuration to associate the account contact with.
 	ManagedNotificationConfigurationArn string `pulumi:"managedNotificationConfigurationArn"`
@@ -127,7 +127,7 @@ type managedNotificationAccountContactAssociationArgs struct {
 
 // The set of arguments for constructing a ManagedNotificationAccountContactAssociation resource.
 type ManagedNotificationAccountContactAssociationArgs struct {
-	// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+	// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
 	ContactIdentifier pulumi.StringInput
 	// ARN of the managed notification configuration to associate the account contact with.
 	ManagedNotificationConfigurationArn pulumi.StringInput
@@ -220,7 +220,7 @@ func (o ManagedNotificationAccountContactAssociationOutput) ToManagedNotificatio
 	return o
 }
 
-// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
 func (o ManagedNotificationAccountContactAssociationOutput) ContactIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedNotificationAccountContactAssociation) pulumi.StringOutput { return v.ContactIdentifier }).(pulumi.StringOutput)
 }

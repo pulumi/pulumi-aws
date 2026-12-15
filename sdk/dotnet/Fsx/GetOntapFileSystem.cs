@@ -195,9 +195,6 @@ namespace Pulumi.Aws.Fsx
         /// Number of HA pairs for the file system.
         /// </summary>
         public readonly int HaPairs;
-        /// <summary>
-        /// Identifier of the file system (e.g. `fs-12345678`).
-        /// </summary>
         public readonly string Id;
         /// <summary>
         /// ARN for the KMS Key to encrypt the file system at rest.

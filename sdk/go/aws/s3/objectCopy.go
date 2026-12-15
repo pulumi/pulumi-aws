@@ -159,6 +159,12 @@ type ObjectCopy struct {
 	Metadata pulumi.StringMapOutput `pulumi:"metadata"`
 	// Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
 	MetadataDirective pulumi.StringPtrOutput `pulumi:"metadataDirective"`
+	// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+	ObjectLockEventHold pulumi.StringOutput `pulumi:"objectLockEventHold"`
+	// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+	ObjectLockEventHoldDurationDays pulumi.IntOutput `pulumi:"objectLockEventHoldDurationDays"`
+	// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+	ObjectLockEventHoldDurationYears pulumi.IntOutput `pulumi:"objectLockEventHoldDurationYears"`
 	// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
 	ObjectLockLegalHoldStatus pulumi.StringOutput `pulumi:"objectLockLegalHoldStatus"`
 	// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
@@ -197,6 +203,8 @@ type ObjectCopy struct {
 	// Version ID of the newly created copy.
 	VersionId pulumi.StringOutput `pulumi:"versionId"`
 	// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+	//
+	// > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
 	WebsiteRedirect pulumi.StringOutput `pulumi:"websiteRedirect"`
 }
 
@@ -328,6 +336,12 @@ type objectCopyState struct {
 	Metadata map[string]string `pulumi:"metadata"`
 	// Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
 	MetadataDirective *string `pulumi:"metadataDirective"`
+	// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+	ObjectLockEventHold *string `pulumi:"objectLockEventHold"`
+	// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+	ObjectLockEventHoldDurationDays *int `pulumi:"objectLockEventHoldDurationDays"`
+	// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+	ObjectLockEventHoldDurationYears *int `pulumi:"objectLockEventHoldDurationYears"`
 	// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
 	ObjectLockLegalHoldStatus *string `pulumi:"objectLockLegalHoldStatus"`
 	// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
@@ -366,6 +380,8 @@ type objectCopyState struct {
 	// Version ID of the newly created copy.
 	VersionId *string `pulumi:"versionId"`
 	// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+	//
+	// > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
 	WebsiteRedirect *string `pulumi:"websiteRedirect"`
 }
 
@@ -440,6 +456,12 @@ type ObjectCopyState struct {
 	Metadata pulumi.StringMapInput
 	// Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
 	MetadataDirective pulumi.StringPtrInput
+	// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+	ObjectLockEventHold pulumi.StringPtrInput
+	// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+	ObjectLockEventHoldDurationDays pulumi.IntPtrInput
+	// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+	ObjectLockEventHoldDurationYears pulumi.IntPtrInput
 	// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
 	ObjectLockLegalHoldStatus pulumi.StringPtrInput
 	// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
@@ -478,6 +500,8 @@ type ObjectCopyState struct {
 	// Version ID of the newly created copy.
 	VersionId pulumi.StringPtrInput
 	// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+	//
+	// > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
 	WebsiteRedirect pulumi.StringPtrInput
 }
 
@@ -544,6 +568,12 @@ type objectCopyArgs struct {
 	Metadata map[string]string `pulumi:"metadata"`
 	// Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
 	MetadataDirective *string `pulumi:"metadataDirective"`
+	// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+	ObjectLockEventHold *string `pulumi:"objectLockEventHold"`
+	// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+	ObjectLockEventHoldDurationDays *int `pulumi:"objectLockEventHoldDurationDays"`
+	// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+	ObjectLockEventHoldDurationYears *int `pulumi:"objectLockEventHoldDurationYears"`
 	// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
 	ObjectLockLegalHoldStatus *string `pulumi:"objectLockLegalHoldStatus"`
 	// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
@@ -574,6 +604,8 @@ type objectCopyArgs struct {
 	// Map of tags to assign to the object. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
 	// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+	//
+	// > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
 	WebsiteRedirect *string `pulumi:"websiteRedirect"`
 }
 
@@ -631,6 +663,12 @@ type ObjectCopyArgs struct {
 	Metadata pulumi.StringMapInput
 	// Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
 	MetadataDirective pulumi.StringPtrInput
+	// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+	ObjectLockEventHold pulumi.StringPtrInput
+	// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+	ObjectLockEventHoldDurationDays pulumi.IntPtrInput
+	// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+	ObjectLockEventHoldDurationYears pulumi.IntPtrInput
 	// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
 	ObjectLockLegalHoldStatus pulumi.StringPtrInput
 	// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
@@ -661,6 +699,8 @@ type ObjectCopyArgs struct {
 	// Map of tags to assign to the object. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
 	// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+	//
+	// > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
 	WebsiteRedirect pulumi.StringPtrInput
 }
 
@@ -926,6 +966,21 @@ func (o ObjectCopyOutput) MetadataDirective() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ObjectCopy) pulumi.StringPtrOutput { return v.MetadataDirective }).(pulumi.StringPtrOutput)
 }
 
+// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+func (o ObjectCopyOutput) ObjectLockEventHold() pulumi.StringOutput {
+	return o.ApplyT(func(v *ObjectCopy) pulumi.StringOutput { return v.ObjectLockEventHold }).(pulumi.StringOutput)
+}
+
+// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+func (o ObjectCopyOutput) ObjectLockEventHoldDurationDays() pulumi.IntOutput {
+	return o.ApplyT(func(v *ObjectCopy) pulumi.IntOutput { return v.ObjectLockEventHoldDurationDays }).(pulumi.IntOutput)
+}
+
+// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+func (o ObjectCopyOutput) ObjectLockEventHoldDurationYears() pulumi.IntOutput {
+	return o.ApplyT(func(v *ObjectCopy) pulumi.IntOutput { return v.ObjectLockEventHoldDurationYears }).(pulumi.IntOutput)
+}
+
 // [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
 func (o ObjectCopyOutput) ObjectLockLegalHoldStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCopy) pulumi.StringOutput { return v.ObjectLockLegalHoldStatus }).(pulumi.StringOutput)
@@ -1018,6 +1073,8 @@ func (o ObjectCopyOutput) VersionId() pulumi.StringOutput {
 }
 
 // Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+//
+// > **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
 func (o ObjectCopyOutput) WebsiteRedirect() pulumi.StringOutput {
 	return o.ApplyT(func(v *ObjectCopy) pulumi.StringOutput { return v.WebsiteRedirect }).(pulumi.StringOutput)
 }

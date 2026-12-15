@@ -163,40 +163,97 @@ You can specify which profile to use with Pulumi through one of the following me
 As of pulumi-aws v3.28.1, the default behaviour for the provider [was changed](https://github.com/pulumi/pulumi-aws/blob/master/CHANGELOG_OLD.md#3281-2021-02-10) to disable MetadataApiCheck by default. This means,
 you need to do either of the following
 
-1. When using the default provider:
+When using the default provider, set the configuration value:
 
-    ```
-    pulumi config set aws:skipMetadataApiCheck false
-    ```
+```bash
+pulumi config set aws:skipMetadataApiCheck false
+```
 
-1. When using a named provider
+When using a named provider, set it on the provider:
 
-    ```typescript
-    const myProvider = new aws.Provider("named-provider", {
-      // other config
-      skipMetadataApiCheck: false,
-    });
-    ```
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
 
-    ```csharp
-    var provider = new Aws.Provider("named-provider", new Aws.ProviderArgs
-    {
-      // other config
-      SkipMetadataApiCheck = false,
-    });
-    ```
+{{% choosable language typescript %}}
 
-    ```go
-    provider, err := aws.NewProvider(ctx, "named-provider", &aws.ProviderArgs{
-        // other config
-        SkipMetadataApiCheck: pulumi.Bool(false),
-    })
-    ```
+```typescript
+const myProvider = new aws.Provider("named-provider", {
+    // other config
+    skipMetadataApiCheck: false,
+});
+```
 
-    ```python
-    provider = pulumi_aws.Provider('named-provider', skip_metadata_api_check=False)
-    ```
+{{% /choosable %}}
 
+{{% choosable language python %}}
+
+```python
+provider = aws.Provider("named-provider",
+    # other config
+    skip_metadata_api_check=False)
+```
+
+{{% /choosable %}}
+
+{{% choosable language go %}}
+
+```go
+provider, err := aws.NewProvider(ctx, "named-provider", &aws.ProviderArgs{
+    // other config
+    SkipMetadataApiCheck: pulumi.Bool(false),
+})
+```
+
+{{% /choosable %}}
+
+{{% choosable language csharp %}}
+
+```csharp
+var provider = new Aws.Provider("named-provider", new Aws.ProviderArgs
+{
+    // other config
+    SkipMetadataApiCheck = false,
+});
+```
+
+{{% /choosable %}}
+
+{{% choosable language java %}}
+
+```java
+var provider = new Provider("named-provider", ProviderArgs.builder()
+    // other config
+    .skipMetadataApiCheck(false)
+    .build());
+```
+
+{{% /choosable %}}
+
+{{% choosable language yaml %}}
+
+```yaml
+resources:
+  named-provider:
+    type: pulumi:providers:aws
+    properties:
+      # other config
+      skipMetadataApiCheck: false
+```
+
+{{% /choosable %}}
+
+{{% choosable language hcl %}}
+
+```hcl
+provider "aws" {
+  alias = "named"
+  # other config
+  skip_metadata_api_check = false
+}
+```
+
+{{% /choosable %}}
+
+{{< /chooser >}}
 
 ### Authenticate with WebIdentity and OpenID Connect (OIDC)
 

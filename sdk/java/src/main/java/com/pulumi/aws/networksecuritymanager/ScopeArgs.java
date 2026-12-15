@@ -99,6 +99,21 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can&#39;t be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy&#39;s `subnetConnectivityOverride`.
+     * 
+     */
+    @Import(name="specializedScopeType")
+    private @Nullable Output<String> specializedScopeType;
+
+    /**
+     * @return Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can&#39;t be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy&#39;s `subnetConnectivityOverride`.
+     * 
+     */
+    public Optional<Output<String>> specializedScopeType() {
+        return Optional.ofNullable(this.specializedScopeType);
+    }
+
+    /**
      * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
@@ -121,6 +136,7 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
         this.name = $.name;
         this.region = $.region;
         this.scopeConfiguration = $.scopeConfiguration;
+        this.specializedScopeType = $.specializedScopeType;
         this.tags = $.tags;
     }
 
@@ -249,6 +265,27 @@ public final class ScopeArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder scopeConfiguration(ScopeScopeConfigurationArgs scopeConfiguration) {
             return scopeConfiguration(Output.of(scopeConfiguration));
+        }
+
+        /**
+         * @param specializedScopeType Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can&#39;t be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy&#39;s `subnetConnectivityOverride`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder specializedScopeType(@Nullable Output<String> specializedScopeType) {
+            $.specializedScopeType = specializedScopeType;
+            return this;
+        }
+
+        /**
+         * @param specializedScopeType Specialized type of the scope. Omit to create a standard scope that can be associated with a deployment. A specialized scope can only be used for the purpose its type defines and can&#39;t be associated with a deployment. Valid values: `IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE`, for a scope that selects the subnets of an Internet Gateway Firewall policy&#39;s `subnetConnectivityOverride`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder specializedScopeType(String specializedScopeType) {
+            return specializedScopeType(Output.of(specializedScopeType));
         }
 
         /**

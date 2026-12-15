@@ -101,6 +101,19 @@ namespace Pulumi.Aws.SsoAdmin
     /// 
     /// ## Import
     /// 
+    /// ### Identity Schema
+    /// 
+    /// #### Required
+    /// 
+    /// * `InstanceArn` (String) ARN of the SSO Instance.
+    /// * `ManagedPolicyArn` (String) ARN of the IAM Managed Policy.
+    /// * `PermissionSetArn` (String) ARN of the Permission Set.
+    /// 
+    /// #### Optional
+    /// 
+    /// * `AccountId` (String) AWS Account where this resource is managed.
+    /// * `Region` (String) Region where this resource is managed.
+    /// 
     /// Using `pulumi import`, import SSO Managed Policy Attachments using the `ManagedPolicyArn`, `PermissionSetArn`, and `InstanceArn` separated by a comma (`,`). For example:
     /// 
     /// ```sh

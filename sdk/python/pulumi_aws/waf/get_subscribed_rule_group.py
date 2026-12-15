@@ -97,8 +97,6 @@ def get_subscribed_rule_group(metric_name: Optional[_builtins.str] = None,
 
 
     :param _builtins.str metric_name: Name of the WAF rule group.
-           
-           At least one of `name` or `metric_name` must be configured.
     :param _builtins.str name: Name of the WAF rule group.
     """
     __args__ = dict()
@@ -141,8 +139,6 @@ def get_subscribed_rule_group_output(metric_name: pulumi.Input[Optional[Optional
 
 
     :param _builtins.str metric_name: Name of the WAF rule group.
-           
-           At least one of `name` or `metric_name` must be configured.
     :param _builtins.str name: Name of the WAF rule group.
     """
     __args__ = dict()

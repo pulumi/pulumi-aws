@@ -116,7 +116,7 @@ class GetNatGatewayResult:
     @pulumi.getter(name="autoProvisionZones")
     def auto_provision_zones(self) -> _builtins.str:
         """
-        (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+        (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
         """
         return pulumi.get(self, "auto_provision_zones")
 
@@ -124,7 +124,7 @@ class GetNatGatewayResult:
     @pulumi.getter(name="autoScalingIps")
     def auto_scaling_ips(self) -> _builtins.str:
         """
-        (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+        (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
         """
         return pulumi.get(self, "auto_scaling_ips")
 
@@ -132,7 +132,7 @@ class GetNatGatewayResult:
     @pulumi.getter(name="availabilityMode")
     def availability_mode(self) -> _builtins.str:
         """
-        Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+        Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
         """
         return pulumi.get(self, "availability_mode")
 
@@ -219,7 +219,7 @@ class GetNatGatewayResult:
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> _builtins.int:
         """
-        (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+        (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -293,6 +293,10 @@ def get_nat_gateway(filters: Optional[Sequence[Union['GetNatGatewayFilterArgs', 
     """
     Provides details about a specific VPC NAT Gateway.
 
+    The arguments of this data source act as filters for querying the available
+    NAT Gateways in the current Region. The given filters must match exactly one
+    NAT Gateway whose data will be exported as attributes.
+
     ## Example Usage
 
     ```python
@@ -316,16 +320,11 @@ def get_nat_gateway(filters: Optional[Sequence[Union['GetNatGatewayFilterArgs', 
 
 
     :param Sequence[Union['GetNatGatewayFilterArgs', 'GetNatGatewayFilterArgsDict', 'outputs.GetNatGatewayFilterResult']] filters: Custom filter block as described below.
-           
-           The arguments of this data source act as filters for querying the available
-           NAT Gateways in the current Region. The given filters must match exactly one
-           NAT Gateway whose data will be exported as attributes.
     :param _builtins.str id: ID of the specific NAT Gateway to retrieve.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param _builtins.str state: State of the NAT Gateway (pending | failed | available | deleting | deleted ).
     :param _builtins.str subnet_id: ID of subnet that the NAT Gateway resides in.
-    :param Mapping[str, _builtins.str] tags: Map of tags, each pair of which must exactly match
-           a pair on the desired NAT Gateway.
+    :param Mapping[str, _builtins.str] tags: Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
     :param _builtins.str vpc_id: ID of the VPC that the NAT Gateway resides in.
     """
     __args__ = dict()
@@ -373,6 +372,10 @@ def get_nat_gateway_output(filters: pulumi.Input[Optional[Optional[Sequence[Unio
     """
     Provides details about a specific VPC NAT Gateway.
 
+    The arguments of this data source act as filters for querying the available
+    NAT Gateways in the current Region. The given filters must match exactly one
+    NAT Gateway whose data will be exported as attributes.
+
     ## Example Usage
 
     ```python
@@ -396,16 +399,11 @@ def get_nat_gateway_output(filters: pulumi.Input[Optional[Optional[Sequence[Unio
 
 
     :param Sequence[Union['GetNatGatewayFilterArgs', 'GetNatGatewayFilterArgsDict', 'outputs.GetNatGatewayFilterResult']] filters: Custom filter block as described below.
-           
-           The arguments of this data source act as filters for querying the available
-           NAT Gateways in the current Region. The given filters must match exactly one
-           NAT Gateway whose data will be exported as attributes.
     :param _builtins.str id: ID of the specific NAT Gateway to retrieve.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param _builtins.str state: State of the NAT Gateway (pending | failed | available | deleting | deleted ).
     :param _builtins.str subnet_id: ID of subnet that the NAT Gateway resides in.
-    :param Mapping[str, _builtins.str] tags: Map of tags, each pair of which must exactly match
-           a pair on the desired NAT Gateway.
+    :param Mapping[str, _builtins.str] tags: Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
     :param _builtins.str vpc_id: ID of the VPC that the NAT Gateway resides in.
     """
     __args__ = dict()

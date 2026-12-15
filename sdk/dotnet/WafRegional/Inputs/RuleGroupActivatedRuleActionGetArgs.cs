@@ -12,6 +12,9 @@ namespace Pulumi.Aws.WafRegional.Inputs
 
     public sealed class RuleGroupActivatedRuleActionGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+        /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
 

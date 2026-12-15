@@ -82,8 +82,7 @@ namespace Pulumi.Aws.Ec2
     /// 
     ///     var main = new Aws.Ec2.VpcIpam("main", new()
     ///     {
-    ///         OperatingRegions = .Select(entry =&gt; 
-    ///         {
+    ///         OperatingRegions = .Select(entry =&gt; {
     ///             return new Aws.Ec2.Inputs.VpcIpamOperatingRegionArgs
     ///             {
     ///                 RegionName = entry,

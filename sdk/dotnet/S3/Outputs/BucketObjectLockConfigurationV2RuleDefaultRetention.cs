@@ -14,15 +14,21 @@ namespace Pulumi.Aws.S3.Outputs
     public sealed class BucketObjectLockConfigurationV2RuleDefaultRetention
     {
         /// <summary>
-        /// Number of days that you want to specify for the default retention period.
+        /// Number of days that you want to specify for the default retention period. Conflicts with `Years`.
         /// </summary>
         public readonly int? Days;
+        /// <summary>
+        /// Configuration block for an event hold applied automatically to new objects placed in the bucket. See below.
+        /// </summary>
+        public readonly Outputs.BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold? DefaultEventHold;
         /// <summary>
         /// Default Object Lock retention mode you want to apply to new objects placed in the specified bucket. Valid values: `COMPLIANCE`, `GOVERNANCE`.
         /// </summary>
         public readonly string? Mode;
         /// <summary>
-        /// Number of years that you want to specify for the default retention period.
+        /// Number of years that you want to specify for the default retention period. Conflicts with `Days`.
+        /// 
+        /// &gt; **NOTE:** Either `Days` or `Years` is required unless `DefaultEventHold` is set. When a retention period and `DefaultEventHold` are both set, the retention period must be greater than or equal to the event hold duration.
         /// </summary>
         public readonly int? Years;
 
@@ -30,11 +36,14 @@ namespace Pulumi.Aws.S3.Outputs
         private BucketObjectLockConfigurationV2RuleDefaultRetention(
             int? days,
 
+            Outputs.BucketObjectLockConfigurationV2RuleDefaultRetentionDefaultEventHold? defaultEventHold,
+
             string? mode,
 
             int? years)
         {
             Days = days;
+            DefaultEventHold = defaultEventHold;
             Mode = mode;
             Years = years;
         }

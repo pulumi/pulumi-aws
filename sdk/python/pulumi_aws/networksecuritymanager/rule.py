@@ -30,8 +30,8 @@ class RuleArgs:
         """
         The set of arguments for constructing a Rule resource.
 
-        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[_builtins.str] type: Type of the rule. `CONFIGURATION` rules contain firewall settings and `INSPECTION` rules contain rule groups. Valid values: `CONFIGURATION`, `INSPECTION`.
                
                The following arguments are optional:
@@ -59,7 +59,7 @@ class RuleArgs:
     @pulumi.getter
     def configuration(self) -> pulumi.Input[_builtins.str]:
         """
-        Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         """
         return pulumi.get(self, "configuration")
 
@@ -71,7 +71,7 @@ class RuleArgs:
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Firewall type of the rule. Valid values: `WAF`.
+        Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         """
         return pulumi.get(self, "firewall_type")
 
@@ -171,9 +171,9 @@ class _RuleState:
         Input properties used for looking up and filtering Rule resources.
 
         :param pulumi.Input[_builtins.str] arn: ARN of the rule.
-        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         :param pulumi.Input[_builtins.str] description: Description of the rule.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the rule. When `true`, the rule is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published rule, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the rule.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -220,7 +220,7 @@ class _RuleState:
     @pulumi.getter
     def configuration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         """
         return pulumi.get(self, "configuration")
 
@@ -244,7 +244,7 @@ class _RuleState:
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Firewall type of the rule. Valid values: `WAF`.
+        Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         """
         return pulumi.get(self, "firewall_type")
 
@@ -385,9 +385,9 @@ class Rule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         :param pulumi.Input[_builtins.str] description: Description of the rule.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the rule. When `true`, the rule is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published rule, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the rule.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -519,9 +519,9 @@ class Rule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN of the rule.
-        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        :param pulumi.Input[_builtins.str] configuration: Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         :param pulumi.Input[_builtins.str] description: Description of the rule.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the rule. When `true`, the rule is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published rule, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the rule.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -585,7 +585,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter
     def configuration(self) -> pulumi.Output[_builtins.str]:
         """
-        Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        Firewall configuration of the rule, as a JSON document. The structure depends on `firewall_type` and `type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         """
         return pulumi.get(self, "configuration")
 
@@ -601,7 +601,7 @@ class Rule(pulumi.CustomResource):
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Firewall type of the rule. Valid values: `WAF`.
+        Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         """
         return pulumi.get(self, "firewall_type")
 

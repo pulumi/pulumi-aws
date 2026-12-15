@@ -16,7 +16,7 @@ namespace Pulumi.Aws.WorkSpacesWeb.Inputs
         private InputList<Inputs.UserSettingsCookieSynchronizationConfigurationAllowlistArgs>? _allowlists;
 
         /// <summary>
-        /// List of cookie specifications that are allowed to be synchronized to the remote browser.
+        /// List of cookie specifications that are allowed to be synchronized to the remote browser. See `Allowlist` Block below.
         /// </summary>
         public InputList<Inputs.UserSettingsCookieSynchronizationConfigurationAllowlistArgs> Allowlists
         {
@@ -28,7 +28,7 @@ namespace Pulumi.Aws.WorkSpacesWeb.Inputs
         private InputList<Inputs.UserSettingsCookieSynchronizationConfigurationBlocklistArgs>? _blocklists;
 
         /// <summary>
-        /// List of cookie specifications that are blocked from being synchronized to the remote browser.
+        /// List of cookie specifications that are blocked from being synchronized to the remote browser. See `Blocklist` Block below.
         /// </summary>
         public InputList<Inputs.UserSettingsCookieSynchronizationConfigurationBlocklistArgs> Blocklists
         {

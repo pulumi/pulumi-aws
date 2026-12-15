@@ -266,9 +266,9 @@ type SessionLogger struct {
 	CustomerManagedKey pulumi.StringPtrOutput `pulumi:"customerManagedKey"`
 	// Human-readable display name for the session logger resource. Forces replacement if changed.
 	DisplayName pulumi.StringPtrOutput `pulumi:"displayName"`
-	// Event filter that determines which events are logged. See Event Filter below.
+	// Event filter that determines which events are logged. See `eventFilter` Block below.
 	EventFilter SessionLoggerEventFilterOutput `pulumi:"eventFilter"`
-	// Configuration block for specifying where logs are delivered. See Log Configuration below.
+	// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
 	//
 	// The following arguments are optional:
 	LogConfiguration SessionLoggerLogConfigurationOutput `pulumi:"logConfiguration"`
@@ -326,9 +326,9 @@ type sessionLoggerState struct {
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
 	// Human-readable display name for the session logger resource. Forces replacement if changed.
 	DisplayName *string `pulumi:"displayName"`
-	// Event filter that determines which events are logged. See Event Filter below.
+	// Event filter that determines which events are logged. See `eventFilter` Block below.
 	EventFilter *SessionLoggerEventFilter `pulumi:"eventFilter"`
-	// Configuration block for specifying where logs are delivered. See Log Configuration below.
+	// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
 	//
 	// The following arguments are optional:
 	LogConfiguration *SessionLoggerLogConfiguration `pulumi:"logConfiguration"`
@@ -351,9 +351,9 @@ type SessionLoggerState struct {
 	CustomerManagedKey pulumi.StringPtrInput
 	// Human-readable display name for the session logger resource. Forces replacement if changed.
 	DisplayName pulumi.StringPtrInput
-	// Event filter that determines which events are logged. See Event Filter below.
+	// Event filter that determines which events are logged. See `eventFilter` Block below.
 	EventFilter SessionLoggerEventFilterPtrInput
-	// Configuration block for specifying where logs are delivered. See Log Configuration below.
+	// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
 	//
 	// The following arguments are optional:
 	LogConfiguration SessionLoggerLogConfigurationPtrInput
@@ -384,9 +384,9 @@ type sessionLoggerArgs struct {
 	CustomerManagedKey *string `pulumi:"customerManagedKey"`
 	// Human-readable display name for the session logger resource. Forces replacement if changed.
 	DisplayName *string `pulumi:"displayName"`
-	// Event filter that determines which events are logged. See Event Filter below.
+	// Event filter that determines which events are logged. See `eventFilter` Block below.
 	EventFilter SessionLoggerEventFilter `pulumi:"eventFilter"`
-	// Configuration block for specifying where logs are delivered. See Log Configuration below.
+	// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
 	//
 	// The following arguments are optional:
 	LogConfiguration SessionLoggerLogConfiguration `pulumi:"logConfiguration"`
@@ -404,9 +404,9 @@ type SessionLoggerArgs struct {
 	CustomerManagedKey pulumi.StringPtrInput
 	// Human-readable display name for the session logger resource. Forces replacement if changed.
 	DisplayName pulumi.StringPtrInput
-	// Event filter that determines which events are logged. See Event Filter below.
+	// Event filter that determines which events are logged. See `eventFilter` Block below.
 	EventFilter SessionLoggerEventFilterInput
-	// Configuration block for specifying where logs are delivered. See Log Configuration below.
+	// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
 	//
 	// The following arguments are optional:
 	LogConfiguration SessionLoggerLogConfigurationInput
@@ -523,12 +523,12 @@ func (o SessionLoggerOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SessionLogger) pulumi.StringPtrOutput { return v.DisplayName }).(pulumi.StringPtrOutput)
 }
 
-// Event filter that determines which events are logged. See Event Filter below.
+// Event filter that determines which events are logged. See `eventFilter` Block below.
 func (o SessionLoggerOutput) EventFilter() SessionLoggerEventFilterOutput {
 	return o.ApplyT(func(v *SessionLogger) SessionLoggerEventFilterOutput { return v.EventFilter }).(SessionLoggerEventFilterOutput)
 }
 
-// Configuration block for specifying where logs are delivered. See Log Configuration below.
+// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
 //
 // The following arguments are optional:
 func (o SessionLoggerOutput) LogConfiguration() SessionLoggerLogConfigurationOutput {

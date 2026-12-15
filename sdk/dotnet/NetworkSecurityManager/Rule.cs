@@ -71,7 +71,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// Firewall configuration of the rule, as a JSON document. The structure depends on `FirewallType` and `Type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        /// Firewall configuration of the rule, as a JSON document. The structure depends on `FirewallType` and `Type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         /// </summary>
         [Output("configuration")]
         public Output<string> Configuration { get; private set; } = null!;
@@ -83,7 +83,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Firewall type of the rule. Valid values: `WAF`.
+        /// Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         /// </summary>
         [Output("firewallType")]
         public Output<string> FirewallType { get; private set; } = null!;
@@ -173,7 +173,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
     public sealed class RuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Firewall configuration of the rule, as a JSON document. The structure depends on `FirewallType` and `Type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        /// Firewall configuration of the rule, as a JSON document. The structure depends on `FirewallType` and `Type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         /// </summary>
         [Input("configuration", required: true)]
         public Input<string> Configuration { get; set; } = null!;
@@ -185,7 +185,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Firewall type of the rule. Valid values: `WAF`.
+        /// Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         /// </summary>
         [Input("firewallType", required: true)]
         public Input<string> FirewallType { get; set; } = null!;
@@ -243,7 +243,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Firewall configuration of the rule, as a JSON document. The structure depends on `FirewallType` and `Type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
+        /// Firewall configuration of the rule, as a JSON document. The structure depends on `FirewallType` and `Type`. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an `IGW_FIREWALL` `INSPECTION` rule, provide exactly one of the top-level keys `FirewallDefaultAction`, `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode` or `StatefulEngineOptions`, for example `{"FirewallDefaultAction": "DROP"}`. For an `IGW_FIREWALL` `CONFIGURATION` rule, provide `LoggingConfiguration`. For details, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the AWS Network Security Manager Developer Guide. Changes made to the configuration outside of Terraform are not detected.
         /// </summary>
         [Input("configuration")]
         public Input<string>? Configuration { get; set; }
@@ -255,7 +255,7 @@ namespace Pulumi.Aws.NetworkSecurityManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Firewall type of the rule. Valid values: `WAF`.
+        /// Firewall type of the rule. Valid values: `WAF`, `IGW_FIREWALL`.
         /// </summary>
         [Input("firewallType")]
         public Input<string>? FirewallType { get; set; }

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GraphVectorSearchConfiguration {
     /**
-     * @return Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+     * @return Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
      * 
      */
     private @Nullable Integer vectorSearchDimension;
 
     private GraphVectorSearchConfiguration() {}
     /**
-     * @return Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+     * @return Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
      * 
      */
     public Optional<Integer> vectorSearchDimension() {

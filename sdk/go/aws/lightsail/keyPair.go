@@ -126,7 +126,7 @@ type KeyPair struct {
 	PgpKey pulumi.StringPtrOutput `pulumi:"pgpKey"`
 	// Private key, base64 encoded. This is only populated when creating a new key, and when no `pgpKey` is provided.
 	PrivateKey pulumi.StringOutput `pulumi:"privateKey"`
-	// Public key material. This public key will be imported into Lightsail.
+	// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
 	PublicKey pulumi.StringOutput `pulumi:"publicKey"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -188,7 +188,7 @@ type keyPairState struct {
 	PgpKey *string `pulumi:"pgpKey"`
 	// Private key, base64 encoded. This is only populated when creating a new key, and when no `pgpKey` is provided.
 	PrivateKey *string `pulumi:"privateKey"`
-	// Public key material. This public key will be imported into Lightsail.
+	// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
 	PublicKey *string `pulumi:"publicKey"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -217,7 +217,7 @@ type KeyPairState struct {
 	PgpKey pulumi.StringPtrInput
 	// Private key, base64 encoded. This is only populated when creating a new key, and when no `pgpKey` is provided.
 	PrivateKey pulumi.StringPtrInput
-	// Public key material. This public key will be imported into Lightsail.
+	// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
 	PublicKey pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -246,7 +246,7 @@ type keyPairArgs struct {
 	NamePrefix *string `pulumi:"namePrefix"`
 	// PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
 	PgpKey *string `pulumi:"pgpKey"`
-	// Public key material. This public key will be imported into Lightsail.
+	// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
 	PublicKey *string `pulumi:"publicKey"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -264,7 +264,7 @@ type KeyPairArgs struct {
 	NamePrefix pulumi.StringPtrInput
 	// PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
 	PgpKey pulumi.StringPtrInput
-	// Public key material. This public key will be imported into Lightsail.
+	// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
 	PublicKey pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -401,7 +401,7 @@ func (o KeyPairOutput) PrivateKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeyPair) pulumi.StringOutput { return v.PrivateKey }).(pulumi.StringOutput)
 }
 
-// Public key material. This public key will be imported into Lightsail.
+// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
 func (o KeyPairOutput) PublicKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *KeyPair) pulumi.StringOutput { return v.PublicKey }).(pulumi.StringOutput)
 }

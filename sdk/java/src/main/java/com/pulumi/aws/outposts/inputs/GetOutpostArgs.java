@@ -92,14 +92,14 @@ public final class GetOutpostArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The Outpost tags.
+     * Outpost tags.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return The Outpost tags.
+     * @return Outpost tags.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -241,7 +241,7 @@ public final class GetOutpostArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags The Outpost tags.
+         * @param tags Outpost tags.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class GetOutpostArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags The Outpost tags.
+         * @param tags Outpost tags.
          * 
          * @return builder
          * 

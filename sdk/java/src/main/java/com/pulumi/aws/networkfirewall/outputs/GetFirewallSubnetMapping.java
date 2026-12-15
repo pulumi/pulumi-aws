@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetFirewallSubnetMapping {
     /**
-     * @return The unique identifier for the subnet.
+     * @return Unique identifier for the subnet.
      * 
      */
     private String subnetId;
 
     private GetFirewallSubnetMapping() {}
     /**
-     * @return The unique identifier for the subnet.
+     * @return Unique identifier for the subnet.
      * 
      */
     public String subnetId() {

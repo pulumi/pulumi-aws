@@ -87,7 +87,7 @@ type Template struct {
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// Description of the template.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Firewall type of the template. Valid values: `WAF`.
+	// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
 	FirewallType pulumi.StringOutput `pulumi:"firewallType"`
 	// Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished pulumi.BoolOutput `pulumi:"isPublished"`
@@ -145,7 +145,7 @@ type templateState struct {
 	Arn *string `pulumi:"arn"`
 	// Description of the template.
 	Description *string `pulumi:"description"`
-	// Firewall type of the template. Valid values: `WAF`.
+	// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
 	FirewallType *string `pulumi:"firewallType"`
 	// Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished *bool `pulumi:"isPublished"`
@@ -168,7 +168,7 @@ type TemplateState struct {
 	Arn pulumi.StringPtrInput
 	// Description of the template.
 	Description pulumi.StringPtrInput
-	// Firewall type of the template. Valid values: `WAF`.
+	// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
 	FirewallType pulumi.StringPtrInput
 	// Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished pulumi.BoolPtrInput
@@ -199,7 +199,7 @@ func TemplateExists(ctx *pulumi.Context,
 type templateArgs struct {
 	// Description of the template.
 	Description *string `pulumi:"description"`
-	// Firewall type of the template. Valid values: `WAF`.
+	// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
 	FirewallType string `pulumi:"firewallType"`
 	// Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished *bool `pulumi:"isPublished"`
@@ -219,7 +219,7 @@ type templateArgs struct {
 type TemplateArgs struct {
 	// Description of the template.
 	Description pulumi.StringPtrInput
-	// Firewall type of the template. Valid values: `WAF`.
+	// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
 	FirewallType pulumi.StringInput
 	// Whether to publish the template. When `true`, the template is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published template, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished pulumi.BoolPtrInput
@@ -332,7 +332,7 @@ func (o TemplateOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Firewall type of the template. Valid values: `WAF`.
+// Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
 func (o TemplateOutput) FirewallType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.FirewallType }).(pulumi.StringOutput)
 }

@@ -72,19 +72,19 @@ export class ClusterEndpoint extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The identifier of the endpoint.
+     * Identifier of the endpoint.
      */
     declare public readonly clusterEndpointIdentifier: pulumi.Output<string>;
     /**
-     * The DB cluster identifier of the DB cluster associated with the endpoint.
+     * DB cluster identifier of the DB cluster associated with the endpoint.
      */
     declare public readonly clusterIdentifier: pulumi.Output<string>;
     /**
-     * The DNS address of the endpoint.
+     * DNS address of the endpoint.
      */
     declare public /*out*/ readonly endpoint: pulumi.Output<string>;
     /**
-     * The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      */
     declare public readonly endpointType: pulumi.Output<string>;
     /**
@@ -100,11 +100,11 @@ export class ClusterEndpoint extends pulumi.CustomResource {
      */
     declare public readonly staticMembers: pulumi.Output<string[] | undefined>;
     /**
-     * A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -167,19 +167,19 @@ export interface ClusterEndpointState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The identifier of the endpoint.
+     * Identifier of the endpoint.
      */
     clusterEndpointIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * The DB cluster identifier of the DB cluster associated with the endpoint.
+     * DB cluster identifier of the DB cluster associated with the endpoint.
      */
     clusterIdentifier?: pulumi.Input<string | undefined>;
     /**
-     * The DNS address of the endpoint.
+     * DNS address of the endpoint.
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      */
     endpointType?: pulumi.Input<string | undefined>;
     /**
@@ -195,11 +195,11 @@ export interface ClusterEndpointState {
      */
     staticMembers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -209,15 +209,15 @@ export interface ClusterEndpointState {
  */
 export interface ClusterEndpointArgs {
     /**
-     * The identifier of the endpoint.
+     * Identifier of the endpoint.
      */
     clusterEndpointIdentifier: pulumi.Input<string>;
     /**
-     * The DB cluster identifier of the DB cluster associated with the endpoint.
+     * DB cluster identifier of the DB cluster associated with the endpoint.
      */
     clusterIdentifier: pulumi.Input<string>;
     /**
-     * The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+     * Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
      */
     endpointType: pulumi.Input<string>;
     /**
@@ -233,7 +233,7 @@ export interface ClusterEndpointArgs {
      */
     staticMembers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

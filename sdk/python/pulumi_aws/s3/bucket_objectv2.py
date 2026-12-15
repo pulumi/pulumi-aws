@@ -37,6 +37,9 @@ class BucketObjectv2Args:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -62,13 +65,16 @@ class BucketObjectv2Args:
         :param pulumi.Input[_builtins.str] content_encoding: Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [w3c content encoding](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.11) for further information.
         :param pulumi.Input[_builtins.str] content_language: Language the content is in e.g., en-US or en-GB.
         :param pulumi.Input[_builtins.str] content_type: Standard MIME type describing the format of the object data, e.g., application/octet-stream. All Valid MIME Types are valid for this input.
-        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead).
+        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         :param pulumi.Input[_builtins.bool] force_destroy: Whether to allow the object to be deleted by removing any legal hold on any object version. Default is `false`. This value should be set to `true` only if the bucket has S3 object lock enabled.
         :param pulumi.Input[_builtins.str] key: Name of the object once it is in the bucket.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] kms_key_id: ARN of the KMS Key to use for object encryption. If the S3 Bucket has server-side encryption enabled, that value will automatically be used. If referencing the `kms.Key` resource, use the `arn` attribute. If referencing the `kms.Alias` data source or resource, use the `target_key_arn` attribute. The provider will only perform drift detection if a configuration value is provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status that you want to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -80,6 +86,8 @@ class BucketObjectv2Args:
         :param pulumi.Input[_builtins.str] storage_class: [Storage Class](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#AmazonS3-PutObject-request-header-StorageClass) for the object. Defaults to "`STANDARD`".
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the object. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 reports `object_lock_retain_until_date` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `object_lock_event_hold` to `OFF`. Objects created in a bucket with a `default_event_hold` inherit an active event hold even when these arguments are not configured.
                
                > **Note:** If no content is provided through `source`, `content` or `content_base64`, then the object will be empty.
                
@@ -118,6 +126,12 @@ class BucketObjectv2Args:
             pulumi.set(__self__, "kms_key_id", kms_key_id)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
+        if object_lock_event_hold is not None:
+            pulumi.set(__self__, "object_lock_event_hold", object_lock_event_hold)
+        if object_lock_event_hold_duration_days is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_days", object_lock_event_hold_duration_days)
+        if object_lock_event_hold_duration_years is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_years", object_lock_event_hold_duration_years)
         if object_lock_legal_hold_status is not None:
             pulumi.set(__self__, "object_lock_legal_hold_status", object_lock_legal_hold_status)
         if object_lock_mode is not None:
@@ -277,7 +291,7 @@ class BucketObjectv2Args:
     @pulumi.getter
     def etag(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead).
+        Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         """
         return pulumi.get(self, "etag")
 
@@ -334,6 +348,42 @@ class BucketObjectv2Args:
     @metadata.setter
     def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHold")
+    def object_lock_event_hold(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`.
+        """
+        return pulumi.get(self, "object_lock_event_hold")
+
+    @object_lock_event_hold.setter
+    def object_lock_event_hold(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_lock_event_hold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationDays")
+    def object_lock_event_hold_duration_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_days")
+
+    @object_lock_event_hold_duration_days.setter
+    def object_lock_event_hold_duration_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationYears")
+    def object_lock_event_hold_duration_years(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_years")
+
+    @object_lock_event_hold_duration_years.setter
+    def object_lock_event_hold_duration_years(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_years", value)
 
     @_builtins.property
     @pulumi.getter(name="objectLockLegalHoldStatus")
@@ -461,6 +511,8 @@ class BucketObjectv2Args:
         """
         Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
 
+        > **NOTE:** While an event hold is active, S3 reports `object_lock_retain_until_date` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `object_lock_event_hold` to `OFF`. Objects created in a bucket with a `default_event_hold` inherit an active event hold even when these arguments are not configured.
+
         > **Note:** If no content is provided through `source`, `content` or `content_base64`, then the object will be empty.
 
         > **Note:** If you specify `content_encoding` you are responsible for encoding the body appropriately. `source`, `content`, and `content_base64` all expect already encoded/compressed bytes.
@@ -499,6 +551,9 @@ class _BucketObjectv2State:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -532,13 +587,16 @@ class _BucketObjectv2State:
         :param pulumi.Input[_builtins.str] content_encoding: Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [w3c content encoding](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.11) for further information.
         :param pulumi.Input[_builtins.str] content_language: Language the content is in e.g., en-US or en-GB.
         :param pulumi.Input[_builtins.str] content_type: Standard MIME type describing the format of the object data, e.g., application/octet-stream. All Valid MIME Types are valid for this input.
-        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead).
+        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         :param pulumi.Input[_builtins.bool] force_destroy: Whether to allow the object to be deleted by removing any legal hold on any object version. Default is `false`. This value should be set to `true` only if the bucket has S3 object lock enabled.
         :param pulumi.Input[_builtins.str] key: Name of the object once it is in the bucket.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] kms_key_id: ARN of the KMS Key to use for object encryption. If the S3 Bucket has server-side encryption enabled, that value will automatically be used. If referencing the `kms.Key` resource, use the `arn` attribute. If referencing the `kms.Alias` data source or resource, use the `target_key_arn` attribute. The provider will only perform drift detection if a configuration value is provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status that you want to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -552,6 +610,8 @@ class _BucketObjectv2State:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] version_id: Unique version ID value for the object, if bucket versioning is enabled.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 reports `object_lock_retain_until_date` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `object_lock_event_hold` to `OFF`. Objects created in a bucket with a `default_event_hold` inherit an active event hold even when these arguments are not configured.
                
                > **Note:** If no content is provided through `source`, `content` or `content_base64`, then the object will be empty.
                
@@ -603,6 +663,12 @@ class _BucketObjectv2State:
             pulumi.set(__self__, "kms_key_id", kms_key_id)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
+        if object_lock_event_hold is not None:
+            pulumi.set(__self__, "object_lock_event_hold", object_lock_event_hold)
+        if object_lock_event_hold_duration_days is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_days", object_lock_event_hold_duration_days)
+        if object_lock_event_hold_duration_years is not None:
+            pulumi.set(__self__, "object_lock_event_hold_duration_years", object_lock_event_hold_duration_years)
         if object_lock_legal_hold_status is not None:
             pulumi.set(__self__, "object_lock_legal_hold_status", object_lock_legal_hold_status)
         if object_lock_mode is not None:
@@ -838,7 +904,7 @@ class _BucketObjectv2State:
     @pulumi.getter
     def etag(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead).
+        Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         """
         return pulumi.get(self, "etag")
 
@@ -895,6 +961,42 @@ class _BucketObjectv2State:
     @metadata.setter
     def metadata(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "metadata", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHold")
+    def object_lock_event_hold(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`.
+        """
+        return pulumi.get(self, "object_lock_event_hold")
+
+    @object_lock_event_hold.setter
+    def object_lock_event_hold(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_lock_event_hold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationDays")
+    def object_lock_event_hold_duration_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_days")
+
+    @object_lock_event_hold_duration_days.setter
+    def object_lock_event_hold_duration_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationYears")
+    def object_lock_event_hold_duration_years(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_years")
+
+    @object_lock_event_hold_duration_years.setter
+    def object_lock_event_hold_duration_years(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "object_lock_event_hold_duration_years", value)
 
     @_builtins.property
     @pulumi.getter(name="objectLockLegalHoldStatus")
@@ -1046,6 +1148,8 @@ class _BucketObjectv2State:
         """
         Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
 
+        > **NOTE:** While an event hold is active, S3 reports `object_lock_retain_until_date` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `object_lock_event_hold` to `OFF`. Objects created in a bucket with a `default_event_hold` inherit an active event hold even when these arguments are not configured.
+
         > **Note:** If no content is provided through `source`, `content` or `content_base64`, then the object will be empty.
 
         > **Note:** If you specify `content_encoding` you are responsible for encoding the body appropriately. `source`, `content`, and `content_base64` all expect already encoded/compressed bytes.
@@ -1081,6 +1185,9 @@ class BucketObjectv2(pulumi.CustomResource):
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1264,13 +1371,16 @@ class BucketObjectv2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] content_encoding: Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [w3c content encoding](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.11) for further information.
         :param pulumi.Input[_builtins.str] content_language: Language the content is in e.g., en-US or en-GB.
         :param pulumi.Input[_builtins.str] content_type: Standard MIME type describing the format of the object data, e.g., application/octet-stream. All Valid MIME Types are valid for this input.
-        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead).
+        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         :param pulumi.Input[_builtins.bool] force_destroy: Whether to allow the object to be deleted by removing any legal hold on any object version. Default is `false`. This value should be set to `true` only if the bucket has S3 object lock enabled.
         :param pulumi.Input[_builtins.str] key: Name of the object once it is in the bucket.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] kms_key_id: ARN of the KMS Key to use for object encryption. If the S3 Bucket has server-side encryption enabled, that value will automatically be used. If referencing the `kms.Key` resource, use the `arn` attribute. If referencing the `kms.Alias` data source or resource, use the `target_key_arn` attribute. The provider will only perform drift detection if a configuration value is provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status that you want to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -1282,6 +1392,8 @@ class BucketObjectv2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] storage_class: [Storage Class](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#AmazonS3-PutObject-request-header-StorageClass) for the object. Defaults to "`STANDARD`".
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the object. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 reports `object_lock_retain_until_date` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `object_lock_event_hold` to `OFF`. Objects created in a bucket with a `default_event_hold` inherit an active event hold even when these arguments are not configured.
                
                > **Note:** If no content is provided through `source`, `content` or `content_base64`, then the object will be empty.
                
@@ -1484,6 +1596,9 @@ class BucketObjectv2(pulumi.CustomResource):
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
                  object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1522,6 +1637,9 @@ class BucketObjectv2(pulumi.CustomResource):
             __props__.__dict__["key"] = key
             __props__.__dict__["kms_key_id"] = kms_key_id
             __props__.__dict__["metadata"] = metadata
+            __props__.__dict__["object_lock_event_hold"] = object_lock_event_hold
+            __props__.__dict__["object_lock_event_hold_duration_days"] = object_lock_event_hold_duration_days
+            __props__.__dict__["object_lock_event_hold_duration_years"] = object_lock_event_hold_duration_years
             __props__.__dict__["object_lock_legal_hold_status"] = object_lock_legal_hold_status
             __props__.__dict__["object_lock_mode"] = object_lock_mode
             __props__.__dict__["object_lock_retain_until_date"] = object_lock_retain_until_date
@@ -1575,6 +1693,9 @@ class BucketObjectv2(pulumi.CustomResource):
             key: pulumi.Input[Optional[_builtins.str]] = None,
             kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+            object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+            object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
             object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1612,13 +1733,16 @@ class BucketObjectv2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] content_encoding: Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [w3c content encoding](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.11) for further information.
         :param pulumi.Input[_builtins.str] content_language: Language the content is in e.g., en-US or en-GB.
         :param pulumi.Input[_builtins.str] content_type: Standard MIME type describing the format of the object data, e.g., application/octet-stream. All Valid MIME Types are valid for this input.
-        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead).
+        :param pulumi.Input[_builtins.str] etag: Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         :param pulumi.Input[_builtins.bool] force_destroy: Whether to allow the object to be deleted by removing any legal hold on any object version. Default is `false`. This value should be set to `true` only if the bucket has S3 object lock enabled.
         :param pulumi.Input[_builtins.str] key: Name of the object once it is in the bucket.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] kms_key_id: ARN of the KMS Key to use for object encryption. If the S3 Bucket has server-side encryption enabled, that value will automatically be used. If referencing the `kms.Key` resource, use the `arn` attribute. If referencing the `kms.Alias` data source or resource, use the `target_key_arn` attribute. The provider will only perform drift detection if a configuration value is provided.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
+        :param pulumi.Input[_builtins.str] object_lock_event_hold: Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_days: Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        :param pulumi.Input[_builtins.int] object_lock_event_hold_duration_years: Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
         :param pulumi.Input[_builtins.str] object_lock_legal_hold_status: [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status that you want to apply to the specified object. Valid values are `ON` and `OFF`.
         :param pulumi.Input[_builtins.str] object_lock_mode: Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
         :param pulumi.Input[_builtins.str] object_lock_retain_until_date: Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
@@ -1632,6 +1756,8 @@ class BucketObjectv2(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         :param pulumi.Input[_builtins.str] version_id: Unique version ID value for the object, if bucket versioning is enabled.
         :param pulumi.Input[_builtins.str] website_redirect: Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+               
+               > **NOTE:** While an event hold is active, S3 reports `object_lock_retain_until_date` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `object_lock_event_hold` to `OFF`. Objects created in a bucket with a `default_event_hold` inherit an active event hold even when these arguments are not configured.
                
                > **Note:** If no content is provided through `source`, `content` or `content_base64`, then the object will be empty.
                
@@ -1665,6 +1791,9 @@ class BucketObjectv2(pulumi.CustomResource):
         __props__.__dict__["key"] = key
         __props__.__dict__["kms_key_id"] = kms_key_id
         __props__.__dict__["metadata"] = metadata
+        __props__.__dict__["object_lock_event_hold"] = object_lock_event_hold
+        __props__.__dict__["object_lock_event_hold_duration_days"] = object_lock_event_hold_duration_days
+        __props__.__dict__["object_lock_event_hold_duration_years"] = object_lock_event_hold_duration_years
         __props__.__dict__["object_lock_legal_hold_status"] = object_lock_legal_hold_status
         __props__.__dict__["object_lock_mode"] = object_lock_mode
         __props__.__dict__["object_lock_retain_until_date"] = object_lock_retain_until_date
@@ -1705,6 +1834,9 @@ class BucketObjectv2(pulumi.CustomResource):
             key: pulumi.Input[Optional[_builtins.str]] = None,
             kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            object_lock_event_hold: pulumi.Input[Optional[_builtins.str]] = None,
+            object_lock_event_hold_duration_days: pulumi.Input[Optional[_builtins.int]] = None,
+            object_lock_event_hold_duration_years: pulumi.Input[Optional[_builtins.int]] = None,
             object_lock_legal_hold_status: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_mode: pulumi.Input[Optional[_builtins.str]] = None,
             object_lock_retain_until_date: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1741,6 +1873,9 @@ class BucketObjectv2(pulumi.CustomResource):
         __props__["key"] = key
         __props__["kmsKeyId"] = kms_key_id
         __props__["metadata"] = metadata
+        __props__["objectLockEventHold"] = object_lock_event_hold
+        __props__["objectLockEventHoldDurationDays"] = object_lock_event_hold_duration_days
+        __props__["objectLockEventHoldDurationYears"] = object_lock_event_hold_duration_years
         __props__["objectLockLegalHoldStatus"] = object_lock_legal_hold_status
         __props__["objectLockMode"] = object_lock_mode
         __props__["objectLockRetainUntilDate"] = object_lock_retain_until_date
@@ -1896,7 +2031,7 @@ class BucketObjectv2(pulumi.CustomResource):
     @pulumi.getter
     def etag(self) -> pulumi.Output[_builtins.str]:
         """
-        Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead).
+        Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kms_key_id` or `server_side_encryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `source_hash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         """
         return pulumi.get(self, "etag")
 
@@ -1935,6 +2070,30 @@ class BucketObjectv2(pulumi.CustomResource):
         return pulumi.get(self, "metadata")
 
     @_builtins.property
+    @pulumi.getter(name="objectLockEventHold")
+    def object_lock_event_hold(self) -> pulumi.Output[_builtins.str]:
+        """
+        Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `object_lock_mode`.
+        """
+        return pulumi.get(self, "object_lock_event_hold")
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationDays")
+    def object_lock_event_hold_duration_days(self) -> pulumi.Output[_builtins.int]:
+        """
+        Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `object_lock_event_hold_duration_years`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_days")
+
+    @_builtins.property
+    @pulumi.getter(name="objectLockEventHoldDurationYears")
+    def object_lock_event_hold_duration_years(self) -> pulumi.Output[_builtins.int]:
+        """
+        Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `object_lock_event_hold_duration_days`.
+        """
+        return pulumi.get(self, "object_lock_event_hold_duration_years")
+
+    @_builtins.property
     @pulumi.getter(name="objectLockLegalHoldStatus")
     def object_lock_legal_hold_status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -1952,7 +2111,7 @@ class BucketObjectv2(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="objectLockRetainUntilDate")
-    def object_lock_retain_until_date(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def object_lock_retain_until_date(self) -> pulumi.Output[_builtins.str]:
         """
         Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
         """
@@ -2035,6 +2194,8 @@ class BucketObjectv2(pulumi.CustomResource):
     def website_redirect(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+
+        > **NOTE:** While an event hold is active, S3 reports `object_lock_retain_until_date` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `default_event_hold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `object_lock_event_hold` to `OFF`. Objects created in a bucket with a `default_event_hold` inherit an active event hold even when these arguments are not configured.
 
         > **Note:** If no content is provided through `source`, `content` or `content_base64`, then the object will be empty.
 

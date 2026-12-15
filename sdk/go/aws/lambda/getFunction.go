@@ -195,6 +195,8 @@ type LookupFunctionArgs struct {
 
 // A collection of values returned by getFunction.
 type LookupFunctionResult struct {
+	// Accelerator (GPU) resource requirements for the Lambda function. See `acceleratorConfig` below.
+	AcceleratorConfigs []GetFunctionAcceleratorConfig `pulumi:"acceleratorConfigs"`
 	// Instruction set architecture for the Lambda function.
 	Architectures []string `pulumi:"architectures"`
 	// ARN of the Amazon EFS Access Point that provides access to the file system.
@@ -312,6 +314,11 @@ func (o LookupFunctionResultOutput) ToLookupFunctionResultOutput() LookupFunctio
 
 func (o LookupFunctionResultOutput) ToLookupFunctionResultOutputWithContext(ctx context.Context) LookupFunctionResultOutput {
 	return o
+}
+
+// Accelerator (GPU) resource requirements for the Lambda function. See `acceleratorConfig` below.
+func (o LookupFunctionResultOutput) AcceleratorConfigs() GetFunctionAcceleratorConfigArrayOutput {
+	return o.ApplyT(func(v LookupFunctionResult) []GetFunctionAcceleratorConfig { return v.AcceleratorConfigs }).(GetFunctionAcceleratorConfigArrayOutput)
 }
 
 // Instruction set architecture for the Lambda function.

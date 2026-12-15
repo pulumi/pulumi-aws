@@ -27,8 +27,8 @@ class ByteMatchSetArgs:
         """
         The set of arguments for constructing a ByteMatchSet resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
-        :param pulumi.Input[_builtins.str] name: The name or description of the ByteMatchSet.
+        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the ByteMatchSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if byte_match_tuples is not None:
@@ -42,7 +42,7 @@ class ByteMatchSetArgs:
     @pulumi.getter(name="byteMatchTuples")
     def byte_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]]]:
         """
-        Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+        Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byte_match_tuples` Block below for details.
         """
         return pulumi.get(self, "byte_match_tuples")
 
@@ -54,7 +54,7 @@ class ByteMatchSetArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the ByteMatchSet.
+        Name or description of the ByteMatchSet.
         """
         return pulumi.get(self, "name")
 
@@ -84,8 +84,8 @@ class _ByteMatchSetState:
         """
         Input properties used for looking up and filtering ByteMatchSet resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
-        :param pulumi.Input[_builtins.str] name: The name or description of the ByteMatchSet.
+        :param pulumi.Input[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the ByteMatchSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if byte_match_tuples is not None:
@@ -99,7 +99,7 @@ class _ByteMatchSetState:
     @pulumi.getter(name="byteMatchTuples")
     def byte_match_tuples(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ByteMatchSetByteMatchTupleArgs']]]]:
         """
-        Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+        Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byte_match_tuples` Block below for details.
         """
         return pulumi.get(self, "byte_match_tuples")
 
@@ -111,7 +111,7 @@ class _ByteMatchSetState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the ByteMatchSet.
+        Name or description of the ByteMatchSet.
         """
         return pulumi.get(self, "name")
 
@@ -175,8 +175,8 @@ class ByteMatchSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
-        :param pulumi.Input[_builtins.str] name: The name or description of the ByteMatchSet.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the ByteMatchSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -266,8 +266,8 @@ class ByteMatchSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
-        :param pulumi.Input[_builtins.str] name: The name or description of the ByteMatchSet.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ByteMatchSetByteMatchTupleArgs', 'ByteMatchSetByteMatchTupleArgsDict', 'outputs.ByteMatchSetByteMatchTuple']]]] byte_match_tuples: Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byte_match_tuples` Block below for details.
+        :param pulumi.Input[_builtins.str] name: Name or description of the ByteMatchSet.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -295,7 +295,7 @@ class ByteMatchSet(pulumi.CustomResource):
     @pulumi.getter(name="byteMatchTuples")
     def byte_match_tuples(self) -> pulumi.Output[Optional[Sequence['outputs.ByteMatchSetByteMatchTuple']]]:
         """
-        Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+        Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byte_match_tuples` Block below for details.
         """
         return pulumi.get(self, "byte_match_tuples")
 
@@ -303,7 +303,7 @@ class ByteMatchSet(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the ByteMatchSet.
+        Name or description of the ByteMatchSet.
         """
         return pulumi.get(self, "name")
 

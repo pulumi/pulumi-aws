@@ -62,14 +62,14 @@ public final class KeyPairArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Public key material. This public key will be imported into Lightsail.
+     * Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
      * 
      */
     @Import(name="publicKey")
     private @Nullable Output<String> publicKey;
 
     /**
-     * @return Public key material. This public key will be imported into Lightsail.
+     * @return Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
      * 
      */
     public Optional<Output<String>> publicKey() {
@@ -203,7 +203,7 @@ public final class KeyPairArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicKey Public key material. This public key will be imported into Lightsail.
+         * @param publicKey Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class KeyPairArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicKey Public key material. This public key will be imported into Lightsail.
+         * @param publicKey Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
          * 
          * @return builder
          * 

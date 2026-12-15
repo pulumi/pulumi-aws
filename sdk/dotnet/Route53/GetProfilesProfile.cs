@@ -205,13 +205,7 @@ namespace Pulumi.Aws.Route53
         /// ARN of the Profile.
         /// </summary>
         public readonly string Arn;
-        /// <summary>
-        /// ID of the Profile.
-        /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// Name of the Profile.
-        /// </summary>
         public readonly string Name;
         /// <summary>
         /// ID of the AWS account that owns the Profile.

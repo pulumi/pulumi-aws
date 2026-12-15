@@ -49,14 +49,14 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The description of the data protection settings.
+     * Description of the data protection settings.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the data protection settings.
+     * @return Description of the data protection settings.
      * 
      */
     public Optional<Output<String>> description() {
@@ -64,7 +64,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The display name of the data protection settings.
+     * Display name of the data protection settings.
      * 
      * The following arguments are optional:
      * 
@@ -73,7 +73,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
     private Output<String> displayName;
 
     /**
-     * @return The display name of the data protection settings.
+     * @return Display name of the data protection settings.
      * 
      * The following arguments are optional:
      * 
@@ -83,14 +83,14 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The inline redaction configuration of the data protection settings. Detailed below.
+     * Inline redaction configuration of the data protection settings. Detailed below.
      * 
      */
     @Import(name="inlineRedactionConfiguration")
     private @Nullable Output<DataProtectionSettingsInlineRedactionConfigurationArgs> inlineRedactionConfiguration;
 
     /**
-     * @return The inline redaction configuration of the data protection settings. Detailed below.
+     * @return Inline redaction configuration of the data protection settings. Detailed below.
      * 
      */
     public Optional<Output<DataProtectionSettingsInlineRedactionConfigurationArgs>> inlineRedactionConfiguration() {
@@ -200,7 +200,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param description The description of the data protection settings.
+         * @param description Description of the data protection settings.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param description The description of the data protection settings.
+         * @param description Description of the data protection settings.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param displayName The display name of the data protection settings.
+         * @param displayName Display name of the data protection settings.
          * 
          * The following arguments are optional:
          * 
@@ -234,7 +234,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param displayName The display name of the data protection settings.
+         * @param displayName Display name of the data protection settings.
          * 
          * The following arguments are optional:
          * 
@@ -246,7 +246,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param inlineRedactionConfiguration The inline redaction configuration of the data protection settings. Detailed below.
+         * @param inlineRedactionConfiguration Inline redaction configuration of the data protection settings. Detailed below.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class DataProtectionSettingsArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param inlineRedactionConfiguration The inline redaction configuration of the data protection settings. Detailed below.
+         * @param inlineRedactionConfiguration Inline redaction configuration of the data protection settings. Detailed below.
          * 
          * @return builder
          * 

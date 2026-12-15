@@ -18,7 +18,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatch {
      */
     private @Nullable String data;
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified string.
+     * @return Part of the web request that you want AWS WAF to search for a specified string.
      * 
      */
     private String type;
@@ -32,7 +32,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatch {
         return Optional.ofNullable(this.data);
     }
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified string.
+     * @return Part of the web request that you want AWS WAF to search for a specified string.
      * 
      */
     public String type() {

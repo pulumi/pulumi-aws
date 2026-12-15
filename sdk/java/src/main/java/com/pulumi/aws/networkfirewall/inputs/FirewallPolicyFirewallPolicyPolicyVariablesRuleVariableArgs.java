@@ -16,14 +16,14 @@ public final class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs e
     public static final FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs Empty = new FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs();
 
     /**
-     * A configuration block that defines a set of IP addresses. See IP Set below for details.
+     * Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
      * 
      */
     @Import(name="ipSet", required=true)
     private Output<FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgs> ipSet;
 
     /**
-     * @return A configuration block that defines a set of IP addresses. See IP Set below for details.
+     * @return Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
      * 
      */
     public Output<FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSetArgs> ipSet() {
@@ -31,14 +31,14 @@ public final class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs e
     }
 
     /**
-     * An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+     * Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+     * @return Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
      * 
      */
     public Output<String> key() {
@@ -71,7 +71,7 @@ public final class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs e
         }
 
         /**
-         * @param ipSet A configuration block that defines a set of IP addresses. See IP Set below for details.
+         * @param ipSet Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs e
         }
 
         /**
-         * @param ipSet A configuration block that defines a set of IP addresses. See IP Set below for details.
+         * @param ipSet Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs e
         }
 
         /**
-         * @param key An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+         * @param key Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableArgs e
         }
 
         /**
-         * @param key An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+         * @param key Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
          * 
          * @return builder
          * 

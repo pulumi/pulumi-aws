@@ -16,14 +16,14 @@ public final class RuleGroupRuleGroupRuleVariablesPortSetArgs extends com.pulumi
     public static final RuleGroupRuleGroupRuleVariablesPortSetArgs Empty = new RuleGroupRuleGroupRuleVariablesPortSetArgs();
 
     /**
-     * An unique alphanumeric string to identify the `portSet`.
+     * Unique alphanumeric string to identify the `portSet`.
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return An unique alphanumeric string to identify the `portSet`.
+     * @return Unique alphanumeric string to identify the `portSet`.
      * 
      */
     public Output<String> key() {
@@ -31,14 +31,14 @@ public final class RuleGroupRuleGroupRuleVariablesPortSetArgs extends com.pulumi
     }
 
     /**
-     * A configuration block that defines a set of port ranges. See Port Set below for details.
+     * Configuration block that defines a set of port ranges. See `portSet` below for details.
      * 
      */
     @Import(name="portSet", required=true)
     private Output<RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs> portSet;
 
     /**
-     * @return A configuration block that defines a set of port ranges. See Port Set below for details.
+     * @return Configuration block that defines a set of port ranges. See `portSet` below for details.
      * 
      */
     public Output<RuleGroupRuleGroupRuleVariablesPortSetPortSetArgs> portSet() {
@@ -71,7 +71,7 @@ public final class RuleGroupRuleGroupRuleVariablesPortSetArgs extends com.pulumi
         }
 
         /**
-         * @param key An unique alphanumeric string to identify the `portSet`.
+         * @param key Unique alphanumeric string to identify the `portSet`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class RuleGroupRuleGroupRuleVariablesPortSetArgs extends com.pulumi
         }
 
         /**
-         * @param key An unique alphanumeric string to identify the `portSet`.
+         * @param key Unique alphanumeric string to identify the `portSet`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class RuleGroupRuleGroupRuleVariablesPortSetArgs extends com.pulumi
         }
 
         /**
-         * @param portSet A configuration block that defines a set of port ranges. See Port Set below for details.
+         * @param portSet Configuration block that defines a set of port ranges. See `portSet` below for details.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class RuleGroupRuleGroupRuleVariablesPortSetArgs extends com.pulumi
         }
 
         /**
-         * @param portSet A configuration block that defines a set of port ranges. See Port Set below for details.
+         * @param portSet Configuration block that defines a set of port ranges. See `portSet` below for details.
          * 
          * @return builder
          * 

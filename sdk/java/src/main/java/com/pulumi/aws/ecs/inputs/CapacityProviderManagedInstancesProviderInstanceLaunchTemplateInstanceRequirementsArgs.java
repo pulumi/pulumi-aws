@@ -149,14 +149,14 @@ public final class CapacityProviderManagedInstancesProviderInstanceLaunchTemplat
     }
 
     /**
-     * Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
+     * Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
      * 
      */
     @Import(name="burstablePerformance")
     private @Nullable Output<String> burstablePerformance;
 
     /**
-     * @return Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
+     * @return Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
      * 
      */
     public Optional<Output<String>> burstablePerformance() {
@@ -644,7 +644,7 @@ public final class CapacityProviderManagedInstancesProviderInstanceLaunchTemplat
         }
 
         /**
-         * @param burstablePerformance Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
+         * @param burstablePerformance Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
          * 
          * @return builder
          * 
@@ -655,7 +655,7 @@ public final class CapacityProviderManagedInstancesProviderInstanceLaunchTemplat
         }
 
         /**
-         * @param burstablePerformance Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
+         * @param burstablePerformance Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
          * 
          * @return builder
          * 

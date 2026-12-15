@@ -14,7 +14,7 @@ namespace Pulumi.Aws.WafRegional.Outputs
     public sealed class XssMatchSetXssMatchTuple
     {
         /// <summary>
-        /// Specifies where in a web request to look for cross-site scripting attacks.
+        /// Where in a web request to look for cross-site scripting attacks. See `FieldToMatch` Block below for details.
         /// </summary>
         public readonly Outputs.XssMatchSetXssMatchTupleFieldToMatch FieldToMatch;
         /// <summary>

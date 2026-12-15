@@ -32,14 +32,14 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroup extends com.
     }
 
     /**
-     * This identifies the network function group container.
+     * Name of the network function group container.
      * 
      */
     @Import(name="name", required=true)
     private String name;
 
     /**
-     * @return This identifies the network function group container.
+     * @return Name of the network function group container.
      * 
      */
     public String name() {
@@ -47,14 +47,14 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroup extends com.
     }
 
     /**
-     * This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+     * Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
      * 
      */
     @Import(name="requireAttachmentAcceptance", required=true)
     private Boolean requireAttachmentAcceptance;
 
     /**
-     * @return This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+     * @return Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
      * 
      */
     public Boolean requireAttachmentAcceptance() {
@@ -99,7 +99,7 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroup extends com.
         }
 
         /**
-         * @param name This identifies the network function group container.
+         * @param name Name of the network function group container.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class GetCoreNetworkPolicyDocumentNetworkFunctionGroup extends com.
         }
 
         /**
-         * @param requireAttachmentAcceptance This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+         * @param requireAttachmentAcceptance Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
          * 
          * @return builder
          * 

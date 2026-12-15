@@ -65,19 +65,19 @@ namespace Pulumi.Aws.Waf
     public partial class RegexMatchSet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ARN
+        /// ARN.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The name or description of the Regex Match Set.
+        /// Name or description of the Regex Match Set.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+        /// Regular expression pattern to search for in web requests, the location in requests to search, and other settings. See `RegexMatchTuple` Block below for details.
         /// </summary>
         [Output("regexMatchTuples")]
         public Output<ImmutableArray<Outputs.RegexMatchSetRegexMatchTuple>> RegexMatchTuples { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.Aws.Waf
     public sealed class RegexMatchSetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name or description of the Regex Match Set.
+        /// Name or description of the Regex Match Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -138,7 +138,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.RegexMatchSetRegexMatchTupleArgs>? _regexMatchTuples;
 
         /// <summary>
-        /// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+        /// Regular expression pattern to search for in web requests, the location in requests to search, and other settings. See `RegexMatchTuple` Block below for details.
         /// </summary>
         public InputList<Inputs.RegexMatchSetRegexMatchTupleArgs> RegexMatchTuples
         {
@@ -155,13 +155,13 @@ namespace Pulumi.Aws.Waf
     public sealed class RegexMatchSetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ARN
+        /// ARN.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The name or description of the Regex Match Set.
+        /// Name or description of the Regex Match Set.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -170,7 +170,7 @@ namespace Pulumi.Aws.Waf
         private InputList<Inputs.RegexMatchSetRegexMatchTupleGetArgs>? _regexMatchTuples;
 
         /// <summary>
-        /// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+        /// Regular expression pattern to search for in web requests, the location in requests to search, and other settings. See `RegexMatchTuple` Block below for details.
         /// </summary>
         public InputList<Inputs.RegexMatchSetRegexMatchTupleGetArgs> RegexMatchTuples
         {

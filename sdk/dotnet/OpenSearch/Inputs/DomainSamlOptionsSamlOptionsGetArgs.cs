@@ -25,7 +25,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         public Input<Inputs.DomainSamlOptionsSamlOptionsIdpGetArgs>? Idp { get; set; }
 
         /// <summary>
-        /// This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+        /// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
         /// </summary>
         [Input("masterBackendRole")]
         public Input<string>? MasterBackendRole { get; set; }
@@ -34,7 +34,7 @@ namespace Pulumi.Aws.OpenSearch.Inputs
         private Input<string>? _masterUserName;
 
         /// <summary>
-        /// This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+        /// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
         /// </summary>
         public Input<string>? MasterUserName
         {

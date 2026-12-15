@@ -16,14 +16,14 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationArgs extends com.p
     public static final S3AccessPointAttachmentOpenzfsConfigurationArgs Empty = new S3AccessPointAttachmentOpenzfsConfigurationArgs();
 
     /**
-     * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+     * File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
      * 
      */
     @Import(name="fileSystemIdentity", required=true)
     private Output<S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs> fileSystemIdentity;
 
     /**
-     * @return File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+     * @return File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
      * 
      */
     public Output<S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs> fileSystemIdentity() {
@@ -71,7 +71,7 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationArgs extends com.p
         }
 
         /**
-         * @param fileSystemIdentity File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+         * @param fileSystemIdentity File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class S3AccessPointAttachmentOpenzfsConfigurationArgs extends com.p
         }
 
         /**
-         * @param fileSystemIdentity File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+         * @param fileSystemIdentity File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
          * 
          * @return builder
          * 

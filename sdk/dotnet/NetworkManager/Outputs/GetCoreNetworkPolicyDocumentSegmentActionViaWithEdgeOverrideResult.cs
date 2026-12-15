@@ -14,15 +14,16 @@ namespace Pulumi.Aws.NetworkManager.Outputs
     public sealed class GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverrideResult
     {
         /// <summary>
-        /// A list of a list of strings. The list of edges associated with the network function group.
+        /// List of lists of strings. The list of edges associated with the network function group.
         /// </summary>
         public readonly ImmutableArray<ImmutableArray<string>> EdgeSets;
         /// <summary>
-        /// The preferred edge to use.
+        /// Preferred edge to use.
         /// </summary>
+        [Obsolete(@"use_edge is deprecated. Use UseEdgeLocation instead.")]
         public readonly string? UseEdge;
         /// <summary>
-        /// The preferred edge to use.
+        /// Preferred edge to use.
         /// </summary>
         public readonly string? UseEdgeLocation;
 
@@ -35,7 +36,9 @@ namespace Pulumi.Aws.NetworkManager.Outputs
             string? useEdgeLocation)
         {
             EdgeSets = edgeSets;
+#pragma warning disable CS0618
             UseEdge = useEdge;
+#pragma warning restore CS0618
             UseEdgeLocation = useEdgeLocation;
         }
     }

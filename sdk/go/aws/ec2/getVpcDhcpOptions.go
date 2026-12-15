@@ -104,8 +104,7 @@ type LookupVpcDhcpOptionsArgs struct {
 // A collection of values returned by getVpcDhcpOptions.
 type LookupVpcDhcpOptionsResult struct {
 	// ARN of the DHCP Options Set.
-	Arn string `pulumi:"arn"`
-	// EC2 DHCP Options ID
+	Arn           string `pulumi:"arn"`
 	DhcpOptionsId string `pulumi:"dhcpOptionsId"`
 	// Suffix domain name to used when resolving non Fully Qualified Domain NamesE.g., the `search` value in the `/etc/resolv.conf` file.
 	DomainName string `pulumi:"domainName"`
@@ -170,7 +169,6 @@ func (o LookupVpcDhcpOptionsResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVpcDhcpOptionsResult) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// EC2 DHCP Options ID
 func (o LookupVpcDhcpOptionsResultOutput) DhcpOptionsId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVpcDhcpOptionsResult) string { return v.DhcpOptionsId }).(pulumi.StringOutput)
 }

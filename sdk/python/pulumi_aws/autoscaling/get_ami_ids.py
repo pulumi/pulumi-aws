@@ -69,9 +69,6 @@ class GetAmiIdsResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
-        """
-        List of the Auto Scaling groups in the current region.
-        """
         return pulumi.get(self, "names")
 
     @_builtins.property

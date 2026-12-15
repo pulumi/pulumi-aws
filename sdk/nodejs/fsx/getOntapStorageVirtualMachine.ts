@@ -97,9 +97,6 @@ export interface GetOntapStorageVirtualMachineResult {
      */
     readonly fileSystemId: string;
     readonly filters?: outputs.fsx.GetOntapStorageVirtualMachineFilter[];
-    /**
-     * SVM's system generated unique ID.
-     */
     readonly id: string;
     /**
      * SVM's lifecycle status.

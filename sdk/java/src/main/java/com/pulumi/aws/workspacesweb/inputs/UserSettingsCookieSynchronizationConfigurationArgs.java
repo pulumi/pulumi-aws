@@ -18,14 +18,14 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
     public static final UserSettingsCookieSynchronizationConfigurationArgs Empty = new UserSettingsCookieSynchronizationConfigurationArgs();
 
     /**
-     * List of cookie specifications that are allowed to be synchronized to the remote browser.
+     * List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
      * 
      */
     @Import(name="allowlists")
     private @Nullable Output<List<UserSettingsCookieSynchronizationConfigurationAllowlistArgs>> allowlists;
 
     /**
-     * @return List of cookie specifications that are allowed to be synchronized to the remote browser.
+     * @return List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
      * 
      */
     public Optional<Output<List<UserSettingsCookieSynchronizationConfigurationAllowlistArgs>>> allowlists() {
@@ -33,14 +33,14 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
     }
 
     /**
-     * List of cookie specifications that are blocked from being synchronized to the remote browser.
+     * List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
      * 
      */
     @Import(name="blocklists")
     private @Nullable Output<List<UserSettingsCookieSynchronizationConfigurationBlocklistArgs>> blocklists;
 
     /**
-     * @return List of cookie specifications that are blocked from being synchronized to the remote browser.
+     * @return List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
      * 
      */
     public Optional<Output<List<UserSettingsCookieSynchronizationConfigurationBlocklistArgs>>> blocklists() {
@@ -73,7 +73,7 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
         }
 
         /**
-         * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser.
+         * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
         }
 
         /**
-         * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser.
+         * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
         }
 
         /**
-         * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser.
+         * @param allowlists List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
         }
 
         /**
-         * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser.
+         * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
         }
 
         /**
-         * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser.
+         * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class UserSettingsCookieSynchronizationConfigurationArgs extends co
         }
 
         /**
-         * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser.
+         * @param blocklists List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
          * 
          * @return builder
          * 

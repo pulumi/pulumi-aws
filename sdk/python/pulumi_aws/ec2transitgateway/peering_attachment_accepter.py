@@ -220,6 +220,8 @@ class PeeringAttachmentAccepter(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         ```python
         import pulumi
         import pulumi_aws as aws
@@ -228,6 +230,41 @@ class PeeringAttachmentAccepter(pulumi.CustomResource):
             transit_gateway_attachment_id=example_aws_ec2_transit_gateway_peering_attachment["id"],
             tags={
                 "Name": "Example cross-account attachment",
+            })
+        ```
+
+        ### Cross-Account Usage
+
+        This example creates a Transit Gateway in each of two AWS accounts and Regions, requests a peering attachment from the second account, and accepts it in the first account. The accepter must be created in the account and Region of the peer Transit Gateway. Peering attachments must be accepted even when both Transit Gateways are in the same account.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        accepter = aws.get_region()
+        # Accepter's side: create the peer Transit Gateway.
+        accepter_transit_gateway = aws.ec2transitgateway.TransitGateway("accepter", tags={
+            "Name": "Accepter TGW",
+        })
+        # Requester's side: create the local Transit Gateway and request the peering attachment.
+        requester = aws.ec2transitgateway.TransitGateway("requester", tags={
+            "Name": "Requester TGW",
+        })
+        example = aws.ec2transitgateway.PeeringAttachment("example",
+            peer_account_id=accepter_transit_gateway.owner_id,
+            peer_region=accepter.region,
+            peer_transit_gateway_id=accepter_transit_gateway.id,
+            transit_gateway_id=requester.id,
+            tags={
+                "Name": "Example cross-account attachment",
+                "Side": "Requester",
+            })
+        # Accepter's side: accept the peering attachment.
+        example_peering_attachment_accepter = aws.ec2transitgateway.PeeringAttachmentAccepter("example",
+            transit_gateway_attachment_id=example.id,
+            tags={
+                "Name": "Example cross-account attachment",
+                "Side": "Accepter",
             })
         ```
 
@@ -257,6 +294,8 @@ class PeeringAttachmentAccepter(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         ```python
         import pulumi
         import pulumi_aws as aws
@@ -265,6 +304,41 @@ class PeeringAttachmentAccepter(pulumi.CustomResource):
             transit_gateway_attachment_id=example_aws_ec2_transit_gateway_peering_attachment["id"],
             tags={
                 "Name": "Example cross-account attachment",
+            })
+        ```
+
+        ### Cross-Account Usage
+
+        This example creates a Transit Gateway in each of two AWS accounts and Regions, requests a peering attachment from the second account, and accepts it in the first account. The accepter must be created in the account and Region of the peer Transit Gateway. Peering attachments must be accepted even when both Transit Gateways are in the same account.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        accepter = aws.get_region()
+        # Accepter's side: create the peer Transit Gateway.
+        accepter_transit_gateway = aws.ec2transitgateway.TransitGateway("accepter", tags={
+            "Name": "Accepter TGW",
+        })
+        # Requester's side: create the local Transit Gateway and request the peering attachment.
+        requester = aws.ec2transitgateway.TransitGateway("requester", tags={
+            "Name": "Requester TGW",
+        })
+        example = aws.ec2transitgateway.PeeringAttachment("example",
+            peer_account_id=accepter_transit_gateway.owner_id,
+            peer_region=accepter.region,
+            peer_transit_gateway_id=accepter_transit_gateway.id,
+            transit_gateway_id=requester.id,
+            tags={
+                "Name": "Example cross-account attachment",
+                "Side": "Requester",
+            })
+        # Accepter's side: accept the peering attachment.
+        example_peering_attachment_accepter = aws.ec2transitgateway.PeeringAttachmentAccepter("example",
+            transit_gateway_attachment_id=example.id,
+            tags={
+                "Name": "Example cross-account attachment",
+                "Side": "Accepter",
             })
         ```
 

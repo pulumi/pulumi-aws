@@ -18,7 +18,7 @@ public final class XssMatchSetXssMatchTupleFieldToMatch {
      */
     private @Nullable String data;
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+     * @return Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
      * 
      */
     private String type;
@@ -32,7 +32,7 @@ public final class XssMatchSetXssMatchTupleFieldToMatch {
         return Optional.ofNullable(this.data);
     }
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified stringE.g., `HEADER` or `METHOD`
+     * @return Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER` or `METHOD`.
      * 
      */
     public String type() {

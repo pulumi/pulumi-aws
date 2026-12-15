@@ -60,10 +60,6 @@ public final class GetOntapFileSystemResult {
      * 
      */
     private Integer haPairs;
-    /**
-     * @return Identifier of the file system (e.g. `fs-12345678`).
-     * 
-     */
     private String id;
     /**
      * @return ARN for the KMS Key to encrypt the file system at rest.
@@ -201,10 +197,6 @@ public final class GetOntapFileSystemResult {
     public Integer haPairs() {
         return this.haPairs;
     }
-    /**
-     * @return Identifier of the file system (e.g. `fs-12345678`).
-     * 
-     */
     public String id() {
         return this.id;
     }

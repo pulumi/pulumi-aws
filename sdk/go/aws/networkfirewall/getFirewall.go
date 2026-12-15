@@ -93,6 +93,35 @@ import (
 //	}
 //
 // ```
+//
+// ### Find an internet gateway firewall by VPC
+//
+// AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/networkfirewall"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := networkfirewall.LookupFirewall(ctx, &networkfirewall.LookupFirewallArgs{
+//				Name:         pulumi.StringRef(exampleAwsVpc.Id),
+//				FirewallType: pulumi.StringRef("IGW_FIREWALL"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupFirewall(ctx *pulumi.Context, args *LookupFirewallArgs, opts ...pulumi.InvokeOption) (*LookupFirewallResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupFirewallResult
@@ -105,11 +134,11 @@ func LookupFirewall(ctx *pulumi.Context, args *LookupFirewallArgs, opts ...pulum
 
 // A collection of arguments for invoking getFirewall.
 type LookupFirewallArgs struct {
-	// ARN of the firewall.
+	// ARN of the firewall. One or more of `arn` and `name` is required.
 	Arn *string `pulumi:"arn"`
-	// Descriptive name of the firewall.
-	//
-	// One or more of these arguments is required.
+	// Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+	FirewallType *string `pulumi:"firewallType"`
+	// Descriptive name of the firewall. One or more of `arn` and `name` is required.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -119,13 +148,12 @@ type LookupFirewallArgs struct {
 
 // A collection of values returned by getFirewall.
 type LookupFirewallResult struct {
-	// ARN of the firewall.
 	Arn string `pulumi:"arn"`
-	// Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+	// Whether the firewall is protected against changes to its Availability Zone configuration.
 	AvailabilityZoneChangeProtection bool `pulumi:"availabilityZoneChangeProtection"`
 	// Set of Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall.
 	AvailabilityZoneMappings []GetFirewallAvailabilityZoneMapping `pulumi:"availabilityZoneMappings"`
-	// A flag indicating whether the firewall is protected against deletion.
+	// Whether the firewall is protected against deletion.
 	DeleteProtection bool `pulumi:"deleteProtection"`
 	// Description of the firewall.
 	Description string `pulumi:"description"`
@@ -135,24 +163,26 @@ type LookupFirewallResult struct {
 	EncryptionConfigurations []GetFirewallEncryptionConfiguration `pulumi:"encryptionConfigurations"`
 	// ARN of the VPC Firewall policy.
 	FirewallPolicyArn string `pulumi:"firewallPolicyArn"`
-	// A flag indicating whether the firewall is protected against a change to the firewall policy association.
+	// Whether the firewall is protected against a change to the firewall policy association.
 	FirewallPolicyChangeProtection bool `pulumi:"firewallPolicyChangeProtection"`
 	// Nested list of information about the current status of the firewall.
 	FirewallStatuses []GetFirewallFirewallStatus `pulumi:"firewallStatuses"`
+	FirewallType     string                      `pulumi:"firewallType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// Descriptive name of the firewall.
-	Name   string `pulumi:"name"`
-	Region string `pulumi:"region"`
-	// A flag indicating whether the firewall is protected against changes to the subnet associations.
+	// Internet gateway firewall settings. Only set for internet gateway firewalls.
+	IgwFirewallConfigurations []GetFirewallIgwFirewallConfiguration `pulumi:"igwFirewallConfigurations"`
+	Name                      string                                `pulumi:"name"`
+	Region                    string                                `pulumi:"region"`
+	// Whether the firewall is protected against changes to the subnet associations.
 	SubnetChangeProtection bool `pulumi:"subnetChangeProtection"`
 	// Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet.
 	SubnetMappings []GetFirewallSubnetMapping `pulumi:"subnetMappings"`
 	// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// The unique identifier of the transit gateway associated with this firewall.
+	// Unique identifier of the transit gateway associated with this firewall.
 	TransitGatewayId string `pulumi:"transitGatewayId"`
-	// The AWS account ID that owns the transit gateway.
+	// AWS account ID that owns the transit gateway.
 	TransitGatewayOwnerAccountId string `pulumi:"transitGatewayOwnerAccountId"`
 	// String token used when updating a firewall.
 	UpdateToken string `pulumi:"updateToken"`
@@ -167,11 +197,11 @@ func LookupFirewallOutput(ctx *pulumi.Context, args LookupFirewallOutputArgs, op
 
 // A collection of arguments for invoking getFirewall.
 type LookupFirewallOutputArgs struct {
-	// ARN of the firewall.
+	// ARN of the firewall. One or more of `arn` and `name` is required.
 	Arn pulumi.StringPtrInput `pulumi:"arn"`
-	// Descriptive name of the firewall.
-	//
-	// One or more of these arguments is required.
+	// Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `name` or `arn`. When `arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+	FirewallType pulumi.StringPtrInput `pulumi:"firewallType"`
+	// Descriptive name of the firewall. One or more of `arn` and `name` is required.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput `pulumi:"region"`
@@ -198,12 +228,11 @@ func (o LookupFirewallResultOutput) ToLookupFirewallResultOutputWithContext(ctx 
 	return o
 }
 
-// ARN of the firewall.
 func (o LookupFirewallResultOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+// Whether the firewall is protected against changes to its Availability Zone configuration.
 func (o LookupFirewallResultOutput) AvailabilityZoneChangeProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupFirewallResult) bool { return v.AvailabilityZoneChangeProtection }).(pulumi.BoolOutput)
 }
@@ -213,7 +242,7 @@ func (o LookupFirewallResultOutput) AvailabilityZoneMappings() GetFirewallAvaila
 	return o.ApplyT(func(v LookupFirewallResult) []GetFirewallAvailabilityZoneMapping { return v.AvailabilityZoneMappings }).(GetFirewallAvailabilityZoneMappingArrayOutput)
 }
 
-// A flag indicating whether the firewall is protected against deletion.
+// Whether the firewall is protected against deletion.
 func (o LookupFirewallResultOutput) DeleteProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupFirewallResult) bool { return v.DeleteProtection }).(pulumi.BoolOutput)
 }
@@ -238,7 +267,7 @@ func (o LookupFirewallResultOutput) FirewallPolicyArn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.FirewallPolicyArn }).(pulumi.StringOutput)
 }
 
-// A flag indicating whether the firewall is protected against a change to the firewall policy association.
+// Whether the firewall is protected against a change to the firewall policy association.
 func (o LookupFirewallResultOutput) FirewallPolicyChangeProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupFirewallResult) bool { return v.FirewallPolicyChangeProtection }).(pulumi.BoolOutput)
 }
@@ -248,12 +277,20 @@ func (o LookupFirewallResultOutput) FirewallStatuses() GetFirewallFirewallStatus
 	return o.ApplyT(func(v LookupFirewallResult) []GetFirewallFirewallStatus { return v.FirewallStatuses }).(GetFirewallFirewallStatusArrayOutput)
 }
 
+func (o LookupFirewallResultOutput) FirewallType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupFirewallResult) string { return v.FirewallType }).(pulumi.StringOutput)
+}
+
 // The provider-assigned unique ID for this managed resource.
 func (o LookupFirewallResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Descriptive name of the firewall.
+// Internet gateway firewall settings. Only set for internet gateway firewalls.
+func (o LookupFirewallResultOutput) IgwFirewallConfigurations() GetFirewallIgwFirewallConfigurationArrayOutput {
+	return o.ApplyT(func(v LookupFirewallResult) []GetFirewallIgwFirewallConfiguration { return v.IgwFirewallConfigurations }).(GetFirewallIgwFirewallConfigurationArrayOutput)
+}
+
 func (o LookupFirewallResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -262,7 +299,7 @@ func (o LookupFirewallResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// A flag indicating whether the firewall is protected against changes to the subnet associations.
+// Whether the firewall is protected against changes to the subnet associations.
 func (o LookupFirewallResultOutput) SubnetChangeProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupFirewallResult) bool { return v.SubnetChangeProtection }).(pulumi.BoolOutput)
 }
@@ -277,12 +314,12 @@ func (o LookupFirewallResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupFirewallResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The unique identifier of the transit gateway associated with this firewall.
+// Unique identifier of the transit gateway associated with this firewall.
 func (o LookupFirewallResultOutput) TransitGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.TransitGatewayId }).(pulumi.StringOutput)
 }
 
-// The AWS account ID that owns the transit gateway.
+// AWS account ID that owns the transit gateway.
 func (o LookupFirewallResultOutput) TransitGatewayOwnerAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupFirewallResult) string { return v.TransitGatewayOwnerAccountId }).(pulumi.StringOutput)
 }

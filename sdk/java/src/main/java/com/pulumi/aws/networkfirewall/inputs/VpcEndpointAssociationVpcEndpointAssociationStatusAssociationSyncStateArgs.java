@@ -32,14 +32,14 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
     }
 
     /**
-     * The Availability Zone where the subnet is configured.
+     * Availability Zone where the subnet is configured.
      * 
      */
     @Import(name="availabilityZone", required=true)
     private Output<String> availabilityZone;
 
     /**
-     * @return The Availability Zone where the subnet is configured.
+     * @return Availability Zone where the subnet is configured.
      * 
      */
     public Output<String> availabilityZone() {
@@ -103,7 +103,7 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
         }
 
         /**
-         * @param availabilityZone The Availability Zone where the subnet is configured.
+         * @param availabilityZone Availability Zone where the subnet is configured.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class VpcEndpointAssociationVpcEndpointAssociationStatusAssociation
         }
 
         /**
-         * @param availabilityZone The Availability Zone where the subnet is configured.
+         * @param availabilityZone Availability Zone where the subnet is configured.
          * 
          * @return builder
          * 

@@ -18,7 +18,7 @@ public final class SizeConstraintSetSizeConstraint {
      */
     private String comparisonOperator;
     /**
-     * @return Parameter that specifies where in a web request to look for the size constraint.
+     * @return Parameter that specifies where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
      * 
      */
     private SizeConstraintSetSizeConstraintFieldToMatch fieldToMatch;
@@ -28,8 +28,7 @@ public final class SizeConstraintSetSizeConstraint {
      */
     private Integer size;
     /**
-     * @return Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation).
-     * **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
+     * @return Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation). **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
      * 
      */
     private String textTransformation;
@@ -43,7 +42,7 @@ public final class SizeConstraintSetSizeConstraint {
         return this.comparisonOperator;
     }
     /**
-     * @return Parameter that specifies where in a web request to look for the size constraint.
+     * @return Parameter that specifies where in a web request to look for the size constraint. See `fieldToMatch` Block below for details.
      * 
      */
     public SizeConstraintSetSizeConstraintFieldToMatch fieldToMatch() {
@@ -57,8 +56,7 @@ public final class SizeConstraintSetSizeConstraint {
         return this.size;
     }
     /**
-     * @return Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation).
-     * **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
+     * @return Parameter is used to eliminate unusual formatting that attackers may use in web requests to bypass AWS WAF. When a transformation is specified, AWS WAF performs the transformation on the `fieldToMatch` before inspecting the request for a match. Some examples of supported transformations are `CMD_LINE`, `HTML_ENTITY_DECODE`, and `NONE`. You can find a complete list of supported values in the [AWS WAF API Reference](http://docs.aws.amazon.com/waf/latest/APIReference/API_SizeConstraint.html#WAF-Type-SizeConstraint-TextTransformation). **Note:** If you choose `BODY` as the `type`, you must also choose `NONE` because CloudFront only forwards the first 8192 bytes for inspection.
      * 
      */
     public String textTransformation() {

@@ -245,6 +245,12 @@ namespace Pulumi.Aws.Ec2
         public Output<string> MainRouteTableId { get; private set; } = null!;
 
         /// <summary>
+        /// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `NetworkFirewallAssociation` below.
+        /// </summary>
+        [Output("networkFirewallAssociations")]
+        public Output<ImmutableArray<Outputs.VpcNetworkFirewallAssociation>> NetworkFirewallAssociations { get; private set; } = null!;
+
+        /// <summary>
         /// ID of the AWS account that owns the VPC.
         /// </summary>
         [Output("ownerId")]
@@ -525,6 +531,18 @@ namespace Pulumi.Aws.Ec2
         /// </summary>
         [Input("mainRouteTableId")]
         public Input<string>? MainRouteTableId { get; set; }
+
+        [Input("networkFirewallAssociations")]
+        private InputList<Inputs.VpcNetworkFirewallAssociationGetArgs>? _networkFirewallAssociations;
+
+        /// <summary>
+        /// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `NetworkFirewallAssociation` below.
+        /// </summary>
+        public InputList<Inputs.VpcNetworkFirewallAssociationGetArgs> NetworkFirewallAssociations
+        {
+            get => _networkFirewallAssociations ?? (_networkFirewallAssociations = new InputList<Inputs.VpcNetworkFirewallAssociationGetArgs>());
+            set => _networkFirewallAssociations = value;
+        }
 
         /// <summary>
         /// ID of the AWS account that owns the VPC.

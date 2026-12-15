@@ -16,14 +16,14 @@ public final class SqlInjectionMatchSetSqlInjectionMatchTupleArgs extends com.pu
     public static final SqlInjectionMatchSetSqlInjectionMatchTupleArgs Empty = new SqlInjectionMatchSetSqlInjectionMatchTupleArgs();
 
     /**
-     * Specifies where in a web request to look for snippets of malicious SQL code.
+     * Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatch", required=true)
     private Output<SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchArgs> fieldToMatch;
 
     /**
-     * @return Specifies where in a web request to look for snippets of malicious SQL code.
+     * @return Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatchArgs> fieldToMatch() {
@@ -31,22 +31,14 @@ public final class SqlInjectionMatchSetSqlInjectionMatchTupleArgs extends com.pu
     }
 
     /**
-     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-     * for all supported values.
+     * Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
      * 
      */
     @Import(name="textTransformation", required=true)
     private Output<String> textTransformation;
 
     /**
-     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-     * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-     * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-     * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-     * for all supported values.
+     * @return Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
      * 
      */
     public Output<String> textTransformation() {
@@ -79,7 +71,7 @@ public final class SqlInjectionMatchSetSqlInjectionMatchTupleArgs extends com.pu
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for snippets of malicious SQL code.
+         * @param fieldToMatch Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -90,7 +82,7 @@ public final class SqlInjectionMatchSetSqlInjectionMatchTupleArgs extends com.pu
         }
 
         /**
-         * @param fieldToMatch Specifies where in a web request to look for snippets of malicious SQL code.
+         * @param fieldToMatch Where in a web request to look for snippets of malicious SQL code. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -100,11 +92,7 @@ public final class SqlInjectionMatchSetSqlInjectionMatchTupleArgs extends com.pu
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 
@@ -115,11 +103,7 @@ public final class SqlInjectionMatchSetSqlInjectionMatchTupleArgs extends com.pu
         }
 
         /**
-         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-         * If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match.
-         * e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-         * See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation)
-         * for all supported values.
+         * @param textTransformation Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. If you specify a transformation, AWS WAF performs the transformation on `fieldToMatch` before inspecting a request for a match. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_SqlInjectionMatchTuple.html#WAF-Type-regional_SqlInjectionMatchTuple-TextTransformation) for all supported values.
          * 
          * @return builder
          * 

@@ -65,7 +65,7 @@ public final class CapacityProviderManagedInstancesProviderInstanceLaunchTemplat
      */
     private @Nullable CapacityProviderManagedInstancesProviderInstanceLaunchTemplateInstanceRequirementsBaselineEbsBandwidthMbps baselineEbsBandwidthMbps;
     /**
-     * @return Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
+     * @return Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
      * 
      */
     private @Nullable String burstablePerformance;
@@ -203,7 +203,7 @@ public final class CapacityProviderManagedInstancesProviderInstanceLaunchTemplat
         return Optional.ofNullable(this.baselineEbsBandwidthMbps);
     }
     /**
-     * @return Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
+     * @return Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `included` to allow burstable instances, `excluded` to exclude them, or `required` to use only burstable instances. Valid values are `included`, `excluded`, `required`.
      * 
      */
     public Optional<String> burstablePerformance() {

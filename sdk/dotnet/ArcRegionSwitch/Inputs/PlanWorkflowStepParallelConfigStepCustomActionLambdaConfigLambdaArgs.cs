@@ -30,6 +30,22 @@ namespace Pulumi.Aws.ArcRegionSwitch.Inputs
         [Input("externalId")]
         public Input<string>? ExternalId { get; set; }
 
+        [Input("payload")]
+        private Input<string>? _payload;
+
+        /// <summary>
+        /// Custom payload passed to the Lambda invocation.
+        /// </summary>
+        public Input<string>? Payload
+        {
+            get => _payload;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _payload = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         public PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs()
         {
         }

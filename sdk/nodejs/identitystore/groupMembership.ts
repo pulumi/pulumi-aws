@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Basic Usage
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aws from "@pulumi/aws";
@@ -36,6 +38,18 @@ import * as utilities from "../utilities";
  * ```
  *
  * ## Import
+ *
+ * ### Identity Schema
+ *
+ * #### Required
+ *
+ * * `identityStoreId` (String) ID of the Identity Store.
+ * * `membershipId` (String) ID of the group membership.
+ *
+ * #### Optional
+ *
+ * * `accountId` (String) AWS Account where this resource is managed.
+ * * `region` (String) Region where this resource is managed.
  *
  * Using `pulumi import`, import `aws.identitystore.GroupMembership` using the `identity_store_id/membership_id`. For example:
  *
@@ -83,7 +97,7 @@ export class GroupMembership extends pulumi.CustomResource {
     }
 
     /**
-     * The identifier for a group in the Identity Store.
+     * Identifier for a group in the Identity Store.
      */
     declare public readonly groupId: pulumi.Output<string>;
     /**
@@ -91,11 +105,11 @@ export class GroupMembership extends pulumi.CustomResource {
      */
     declare public readonly identityStoreId: pulumi.Output<string>;
     /**
-     * The identifier for a user in the Identity Store.
+     * Identifier for a user in the Identity Store.
      */
     declare public readonly memberId: pulumi.Output<string>;
     /**
-     * The identifier of the newly created group membership in the Identity Store.
+     * Identifier of the newly created group membership in the Identity Store.
      */
     declare public /*out*/ readonly membershipId: pulumi.Output<string>;
     /**
@@ -148,7 +162,7 @@ export class GroupMembership extends pulumi.CustomResource {
  */
 export interface GroupMembershipState {
     /**
-     * The identifier for a group in the Identity Store.
+     * Identifier for a group in the Identity Store.
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
@@ -156,11 +170,11 @@ export interface GroupMembershipState {
      */
     identityStoreId?: pulumi.Input<string | undefined>;
     /**
-     * The identifier for a user in the Identity Store.
+     * Identifier for a user in the Identity Store.
      */
     memberId?: pulumi.Input<string | undefined>;
     /**
-     * The identifier of the newly created group membership in the Identity Store.
+     * Identifier of the newly created group membership in the Identity Store.
      */
     membershipId?: pulumi.Input<string | undefined>;
     /**
@@ -174,7 +188,7 @@ export interface GroupMembershipState {
  */
 export interface GroupMembershipArgs {
     /**
-     * The identifier for a group in the Identity Store.
+     * Identifier for a group in the Identity Store.
      */
     groupId: pulumi.Input<string>;
     /**
@@ -182,7 +196,7 @@ export interface GroupMembershipArgs {
      */
     identityStoreId: pulumi.Input<string>;
     /**
-     * The identifier for a user in the Identity Store.
+     * Identifier for a user in the Identity Store.
      */
     memberId: pulumi.Input<string>;
     /**

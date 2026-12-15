@@ -14,6 +14,8 @@ namespace Pulumi.Aws.Ec2TransitGateway
     /// 
     /// ## Example Usage
     /// 
+    /// ### Basic Usage
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -28,6 +30,65 @@ namespace Pulumi.Aws.Ec2TransitGateway
     ///         Tags = 
     ///         {
     ///             { "Name", "Example cross-account attachment" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Cross-Account Usage
+    /// 
+    /// This example creates a Transit Gateway in each of two AWS accounts and Regions, requests a peering attachment from the second account, and accepts it in the first account. The accepter must be created in the account and Region of the peer Transit Gateway. Peering attachments must be accepted even when both Transit Gateways are in the same account.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var accepter = Aws.GetRegion.Invoke();
+    /// 
+    ///     // Accepter's side: create the peer Transit Gateway.
+    ///     var accepterTransitGateway = new Aws.Ec2TransitGateway.TransitGateway("accepter", new()
+    ///     {
+    ///         Tags = 
+    ///         {
+    ///             { "Name", "Accepter TGW" },
+    ///         },
+    ///     });
+    /// 
+    ///     // Requester's side: create the local Transit Gateway and request the peering attachment.
+    ///     var requester = new Aws.Ec2TransitGateway.TransitGateway("requester", new()
+    ///     {
+    ///         Tags = 
+    ///         {
+    ///             { "Name", "Requester TGW" },
+    ///         },
+    ///     });
+    /// 
+    ///     var example = new Aws.Ec2TransitGateway.PeeringAttachment("example", new()
+    ///     {
+    ///         PeerAccountId = accepterTransitGateway.OwnerId,
+    ///         PeerRegion = accepter.Apply(getRegionResult =&gt; getRegionResult.Region),
+    ///         PeerTransitGatewayId = accepterTransitGateway.Id,
+    ///         TransitGatewayId = requester.Id,
+    ///         Tags = 
+    ///         {
+    ///             { "Name", "Example cross-account attachment" },
+    ///             { "Side", "Requester" },
+    ///         },
+    ///     });
+    /// 
+    ///     // Accepter's side: accept the peering attachment.
+    ///     var examplePeeringAttachmentAccepter = new Aws.Ec2TransitGateway.PeeringAttachmentAccepter("example", new()
+    ///     {
+    ///         TransitGatewayAttachmentId = example.Id,
+    ///         Tags = 
+    ///         {
+    ///             { "Name", "Example cross-account attachment" },
+    ///             { "Side", "Accepter" },
     ///         },
     ///     });
     /// 

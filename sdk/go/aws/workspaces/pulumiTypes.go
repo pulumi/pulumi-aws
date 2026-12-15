@@ -482,11 +482,11 @@ func (o DirectoryCertificateBasedAuthPropertiesPtrOutput) Status() pulumi.String
 }
 
 type DirectorySamlProperties struct {
-	// The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+	// Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
 	RelayStateParameterName *string `pulumi:"relayStateParameterName"`
 	// Status of SAML 2.0 authentication. Default `DISABLED`.
 	Status *string `pulumi:"status"`
-	// The SAML 2.0 identity provider (IdP) user access URL.
+	// SAML 2.0 identity provider (IdP) user access URL.
 	UserAccessUrl *string `pulumi:"userAccessUrl"`
 }
 
@@ -502,11 +502,11 @@ type DirectorySamlPropertiesInput interface {
 }
 
 type DirectorySamlPropertiesArgs struct {
-	// The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+	// Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
 	RelayStateParameterName pulumi.StringPtrInput `pulumi:"relayStateParameterName"`
 	// Status of SAML 2.0 authentication. Default `DISABLED`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// The SAML 2.0 identity provider (IdP) user access URL.
+	// SAML 2.0 identity provider (IdP) user access URL.
 	UserAccessUrl pulumi.StringPtrInput `pulumi:"userAccessUrl"`
 }
 
@@ -587,7 +587,7 @@ func (o DirectorySamlPropertiesOutput) ToDirectorySamlPropertiesPtrOutputWithCon
 	}).(DirectorySamlPropertiesPtrOutput)
 }
 
-// The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+// Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
 func (o DirectorySamlPropertiesOutput) RelayStateParameterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlProperties) *string { return v.RelayStateParameterName }).(pulumi.StringPtrOutput)
 }
@@ -597,7 +597,7 @@ func (o DirectorySamlPropertiesOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlProperties) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The SAML 2.0 identity provider (IdP) user access URL.
+// SAML 2.0 identity provider (IdP) user access URL.
 func (o DirectorySamlPropertiesOutput) UserAccessUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectorySamlProperties) *string { return v.UserAccessUrl }).(pulumi.StringPtrOutput)
 }
@@ -626,7 +626,7 @@ func (o DirectorySamlPropertiesPtrOutput) Elem() DirectorySamlPropertiesOutput {
 	}).(DirectorySamlPropertiesOutput)
 }
 
-// The relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
+// Relay state parameter name supported by the SAML 2.0 identity provider (IdP). Default `RelayState`.
 func (o DirectorySamlPropertiesPtrOutput) RelayStateParameterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlProperties) *string {
 		if v == nil {
@@ -646,7 +646,7 @@ func (o DirectorySamlPropertiesPtrOutput) Status() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The SAML 2.0 identity provider (IdP) user access URL.
+// SAML 2.0 identity provider (IdP) user access URL.
 func (o DirectorySamlPropertiesPtrOutput) UserAccessUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectorySamlProperties) *string {
 		if v == nil {
@@ -872,21 +872,21 @@ func (o DirectorySelfServicePermissionsPtrOutput) SwitchRunningMode() pulumi.Boo
 type DirectoryWorkspaceAccessProperties struct {
 	// Configuration for accessing WorkSpaces through VPC endpoints instead of the public internet. Defined below.
 	AccessEndpointConfig *DirectoryWorkspaceAccessPropertiesAccessEndpointConfig `pulumi:"accessEndpointConfig"`
-	// Indicates whether users can use Android devices to access their WorkSpaces.
+	// Whether users can use Android devices to access their WorkSpaces.
 	DeviceTypeAndroid *string `pulumi:"deviceTypeAndroid"`
-	// Indicates whether users can use Chromebooks to access their WorkSpaces.
+	// Whether users can use Chromebooks to access their WorkSpaces.
 	DeviceTypeChromeos *string `pulumi:"deviceTypeChromeos"`
-	// Indicates whether users can use iOS devices to access their WorkSpaces.
+	// Whether users can use iOS devices to access their WorkSpaces.
 	DeviceTypeIos *string `pulumi:"deviceTypeIos"`
-	// Indicates whether users can use Linux clients to access their WorkSpaces.
+	// Whether users can use Linux clients to access their WorkSpaces.
 	DeviceTypeLinux *string `pulumi:"deviceTypeLinux"`
-	// Indicates whether users can use macOS clients to access their WorkSpaces.
+	// Whether users can use macOS clients to access their WorkSpaces.
 	DeviceTypeOsx *string `pulumi:"deviceTypeOsx"`
-	// Indicates whether users can access their WorkSpaces through a web browser.
+	// Whether users can access their WorkSpaces through a web browser.
 	DeviceTypeWeb *string `pulumi:"deviceTypeWeb"`
-	// Indicates whether users can use Windows clients to access their WorkSpaces.
+	// Whether users can use Windows clients to access their WorkSpaces.
 	DeviceTypeWindows *string `pulumi:"deviceTypeWindows"`
-	// Indicates whether users can use zero client devices to access their WorkSpaces.
+	// Whether users can use zero client devices to access their WorkSpaces.
 	DeviceTypeZeroclient *string `pulumi:"deviceTypeZeroclient"`
 }
 
@@ -904,21 +904,21 @@ type DirectoryWorkspaceAccessPropertiesInput interface {
 type DirectoryWorkspaceAccessPropertiesArgs struct {
 	// Configuration for accessing WorkSpaces through VPC endpoints instead of the public internet. Defined below.
 	AccessEndpointConfig DirectoryWorkspaceAccessPropertiesAccessEndpointConfigPtrInput `pulumi:"accessEndpointConfig"`
-	// Indicates whether users can use Android devices to access their WorkSpaces.
+	// Whether users can use Android devices to access their WorkSpaces.
 	DeviceTypeAndroid pulumi.StringPtrInput `pulumi:"deviceTypeAndroid"`
-	// Indicates whether users can use Chromebooks to access their WorkSpaces.
+	// Whether users can use Chromebooks to access their WorkSpaces.
 	DeviceTypeChromeos pulumi.StringPtrInput `pulumi:"deviceTypeChromeos"`
-	// Indicates whether users can use iOS devices to access their WorkSpaces.
+	// Whether users can use iOS devices to access their WorkSpaces.
 	DeviceTypeIos pulumi.StringPtrInput `pulumi:"deviceTypeIos"`
-	// Indicates whether users can use Linux clients to access their WorkSpaces.
+	// Whether users can use Linux clients to access their WorkSpaces.
 	DeviceTypeLinux pulumi.StringPtrInput `pulumi:"deviceTypeLinux"`
-	// Indicates whether users can use macOS clients to access their WorkSpaces.
+	// Whether users can use macOS clients to access their WorkSpaces.
 	DeviceTypeOsx pulumi.StringPtrInput `pulumi:"deviceTypeOsx"`
-	// Indicates whether users can access their WorkSpaces through a web browser.
+	// Whether users can access their WorkSpaces through a web browser.
 	DeviceTypeWeb pulumi.StringPtrInput `pulumi:"deviceTypeWeb"`
-	// Indicates whether users can use Windows clients to access their WorkSpaces.
+	// Whether users can use Windows clients to access their WorkSpaces.
 	DeviceTypeWindows pulumi.StringPtrInput `pulumi:"deviceTypeWindows"`
-	// Indicates whether users can use zero client devices to access their WorkSpaces.
+	// Whether users can use zero client devices to access their WorkSpaces.
 	DeviceTypeZeroclient pulumi.StringPtrInput `pulumi:"deviceTypeZeroclient"`
 }
 
@@ -1006,42 +1006,42 @@ func (o DirectoryWorkspaceAccessPropertiesOutput) AccessEndpointConfig() Directo
 	}).(DirectoryWorkspaceAccessPropertiesAccessEndpointConfigPtrOutput)
 }
 
-// Indicates whether users can use Android devices to access their WorkSpaces.
+// Whether users can use Android devices to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeAndroid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeAndroid }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use Chromebooks to access their WorkSpaces.
+// Whether users can use Chromebooks to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeChromeos() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeChromeos }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use iOS devices to access their WorkSpaces.
+// Whether users can use iOS devices to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeIos() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeIos }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use Linux clients to access their WorkSpaces.
+// Whether users can use Linux clients to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeLinux() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeLinux }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use macOS clients to access their WorkSpaces.
+// Whether users can use macOS clients to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeOsx() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeOsx }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can access their WorkSpaces through a web browser.
+// Whether users can access their WorkSpaces through a web browser.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeWeb() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeWeb }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use Windows clients to access their WorkSpaces.
+// Whether users can use Windows clients to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeWindows() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeWindows }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use zero client devices to access their WorkSpaces.
+// Whether users can use zero client devices to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesOutput) DeviceTypeZeroclient() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceAccessProperties) *string { return v.DeviceTypeZeroclient }).(pulumi.StringPtrOutput)
 }
@@ -1080,7 +1080,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) AccessEndpointConfig() Dire
 	}).(DirectoryWorkspaceAccessPropertiesAccessEndpointConfigPtrOutput)
 }
 
-// Indicates whether users can use Android devices to access their WorkSpaces.
+// Whether users can use Android devices to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeAndroid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1090,7 +1090,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeAndroid() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use Chromebooks to access their WorkSpaces.
+// Whether users can use Chromebooks to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeChromeos() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1100,7 +1100,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeChromeos() pulumi
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use iOS devices to access their WorkSpaces.
+// Whether users can use iOS devices to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeIos() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1110,7 +1110,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeIos() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use Linux clients to access their WorkSpaces.
+// Whether users can use Linux clients to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeLinux() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1120,7 +1120,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeLinux() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use macOS clients to access their WorkSpaces.
+// Whether users can use macOS clients to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeOsx() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1130,7 +1130,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeOsx() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can access their WorkSpaces through a web browser.
+// Whether users can access their WorkSpaces through a web browser.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeWeb() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1140,7 +1140,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeWeb() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use Windows clients to access their WorkSpaces.
+// Whether users can use Windows clients to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeWindows() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1150,7 +1150,7 @@ func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeWindows() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether users can use zero client devices to access their WorkSpaces.
+// Whether users can use zero client devices to access their WorkSpaces.
 func (o DirectoryWorkspaceAccessPropertiesPtrOutput) DeviceTypeZeroclient() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceAccessProperties) *string {
 		if v == nil {
@@ -1431,15 +1431,15 @@ func (o DirectoryWorkspaceAccessPropertiesAccessEndpointConfigAccessEndpointArra
 }
 
 type DirectoryWorkspaceCreationProperties struct {
-	// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+	// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
 	CustomSecurityGroupId *string `pulumi:"customSecurityGroupId"`
-	// The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+	// Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
 	DefaultOu *string `pulumi:"defaultOu"`
-	// Indicates whether internet access is enabled for your WorkSpaces.
+	// Whether internet access is enabled for your WorkSpaces.
 	EnableInternetAccess *bool `pulumi:"enableInternetAccess"`
-	// Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+	// Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 	EnableMaintenanceMode *bool `pulumi:"enableMaintenanceMode"`
-	// Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+	// Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 	UserEnabledAsLocalAdministrator *bool `pulumi:"userEnabledAsLocalAdministrator"`
 }
 
@@ -1455,15 +1455,15 @@ type DirectoryWorkspaceCreationPropertiesInput interface {
 }
 
 type DirectoryWorkspaceCreationPropertiesArgs struct {
-	// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+	// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
 	CustomSecurityGroupId pulumi.StringPtrInput `pulumi:"customSecurityGroupId"`
-	// The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+	// Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
 	DefaultOu pulumi.StringPtrInput `pulumi:"defaultOu"`
-	// Indicates whether internet access is enabled for your WorkSpaces.
+	// Whether internet access is enabled for your WorkSpaces.
 	EnableInternetAccess pulumi.BoolPtrInput `pulumi:"enableInternetAccess"`
-	// Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+	// Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 	EnableMaintenanceMode pulumi.BoolPtrInput `pulumi:"enableMaintenanceMode"`
-	// Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+	// Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 	UserEnabledAsLocalAdministrator pulumi.BoolPtrInput `pulumi:"userEnabledAsLocalAdministrator"`
 }
 
@@ -1544,27 +1544,27 @@ func (o DirectoryWorkspaceCreationPropertiesOutput) ToDirectoryWorkspaceCreation
 	}).(DirectoryWorkspaceCreationPropertiesPtrOutput)
 }
 
-// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
 func (o DirectoryWorkspaceCreationPropertiesOutput) CustomSecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceCreationProperties) *string { return v.CustomSecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+// Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
 func (o DirectoryWorkspaceCreationPropertiesOutput) DefaultOu() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceCreationProperties) *string { return v.DefaultOu }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether internet access is enabled for your WorkSpaces.
+// Whether internet access is enabled for your WorkSpaces.
 func (o DirectoryWorkspaceCreationPropertiesOutput) EnableInternetAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceCreationProperties) *bool { return v.EnableInternetAccess }).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+// Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 func (o DirectoryWorkspaceCreationPropertiesOutput) EnableMaintenanceMode() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceCreationProperties) *bool { return v.EnableMaintenanceMode }).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+// Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 func (o DirectoryWorkspaceCreationPropertiesOutput) UserEnabledAsLocalAdministrator() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DirectoryWorkspaceCreationProperties) *bool { return v.UserEnabledAsLocalAdministrator }).(pulumi.BoolPtrOutput)
 }
@@ -1593,7 +1593,7 @@ func (o DirectoryWorkspaceCreationPropertiesPtrOutput) Elem() DirectoryWorkspace
 	}).(DirectoryWorkspaceCreationPropertiesOutput)
 }
 
-// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
 func (o DirectoryWorkspaceCreationPropertiesPtrOutput) CustomSecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceCreationProperties) *string {
 		if v == nil {
@@ -1603,7 +1603,7 @@ func (o DirectoryWorkspaceCreationPropertiesPtrOutput) CustomSecurityGroupId() p
 	}).(pulumi.StringPtrOutput)
 }
 
-// The default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
+// Default organizational unit (OU) for your WorkSpace directories. Should conform `"OU=<value>,DC=<value>,...,DC=<value>"` pattern.
 func (o DirectoryWorkspaceCreationPropertiesPtrOutput) DefaultOu() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceCreationProperties) *string {
 		if v == nil {
@@ -1613,7 +1613,7 @@ func (o DirectoryWorkspaceCreationPropertiesPtrOutput) DefaultOu() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether internet access is enabled for your WorkSpaces.
+// Whether internet access is enabled for your WorkSpaces.
 func (o DirectoryWorkspaceCreationPropertiesPtrOutput) EnableInternetAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceCreationProperties) *bool {
 		if v == nil {
@@ -1623,7 +1623,7 @@ func (o DirectoryWorkspaceCreationPropertiesPtrOutput) EnableInternetAccess() pu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+// Whether maintenance mode is enabled for your WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 func (o DirectoryWorkspaceCreationPropertiesPtrOutput) EnableMaintenanceMode() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceCreationProperties) *bool {
 		if v == nil {
@@ -1633,7 +1633,7 @@ func (o DirectoryWorkspaceCreationPropertiesPtrOutput) EnableMaintenanceMode() p
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
+// Whether users are local administrators of their WorkSpaces. Valid only if `workspaceType` is set to `PERSONAL`.
 func (o DirectoryWorkspaceCreationPropertiesPtrOutput) UserEnabledAsLocalAdministrator() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DirectoryWorkspaceCreationProperties) *bool {
 		if v == nil {
@@ -1644,9 +1644,9 @@ func (o DirectoryWorkspaceCreationPropertiesPtrOutput) UserEnabledAsLocalAdminis
 }
 
 type IpGroupRule struct {
-	// The description of the IP group.
+	// Description of the IP rule.
 	Description *string `pulumi:"description"`
-	// The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+	// IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
 	Source string `pulumi:"source"`
 }
 
@@ -1662,9 +1662,9 @@ type IpGroupRuleInput interface {
 }
 
 type IpGroupRuleArgs struct {
-	// The description of the IP group.
+	// Description of the IP rule.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+	// IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
 	Source pulumi.StringInput `pulumi:"source"`
 }
 
@@ -1719,12 +1719,12 @@ func (o IpGroupRuleOutput) ToIpGroupRuleOutputWithContext(ctx context.Context) I
 	return o
 }
 
-// The description of the IP group.
+// Description of the IP rule.
 func (o IpGroupRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IpGroupRule) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+// IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
 func (o IpGroupRuleOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v IpGroupRule) string { return v.Source }).(pulumi.StringOutput)
 }
@@ -2407,15 +2407,15 @@ func (o PoolTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
 }
 
 type WorkspaceWorkspaceProperties struct {
-	// The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+	// Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
 	ComputeTypeName *string `pulumi:"computeTypeName"`
-	// The size of the root volume.
+	// Size of the root volume.
 	RootVolumeSizeGib *int `pulumi:"rootVolumeSizeGib"`
-	// The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+	// Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
 	RunningMode *string `pulumi:"runningMode"`
-	// The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+	// Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
 	RunningModeAutoStopTimeoutInMinutes *int `pulumi:"runningModeAutoStopTimeoutInMinutes"`
-	// The size of the user storage.
+	// Size of the user storage.
 	UserVolumeSizeGib *int `pulumi:"userVolumeSizeGib"`
 }
 
@@ -2431,15 +2431,15 @@ type WorkspaceWorkspacePropertiesInput interface {
 }
 
 type WorkspaceWorkspacePropertiesArgs struct {
-	// The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+	// Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
 	ComputeTypeName pulumi.StringPtrInput `pulumi:"computeTypeName"`
-	// The size of the root volume.
+	// Size of the root volume.
 	RootVolumeSizeGib pulumi.IntPtrInput `pulumi:"rootVolumeSizeGib"`
-	// The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+	// Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
 	RunningMode pulumi.StringPtrInput `pulumi:"runningMode"`
-	// The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+	// Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
 	RunningModeAutoStopTimeoutInMinutes pulumi.IntPtrInput `pulumi:"runningModeAutoStopTimeoutInMinutes"`
-	// The size of the user storage.
+	// Size of the user storage.
 	UserVolumeSizeGib pulumi.IntPtrInput `pulumi:"userVolumeSizeGib"`
 }
 
@@ -2520,27 +2520,27 @@ func (o WorkspaceWorkspacePropertiesOutput) ToWorkspaceWorkspacePropertiesPtrOut
 	}).(WorkspaceWorkspacePropertiesPtrOutput)
 }
 
-// The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+// Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
 func (o WorkspaceWorkspacePropertiesOutput) ComputeTypeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkspaceWorkspaceProperties) *string { return v.ComputeTypeName }).(pulumi.StringPtrOutput)
 }
 
-// The size of the root volume.
+// Size of the root volume.
 func (o WorkspaceWorkspacePropertiesOutput) RootVolumeSizeGib() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WorkspaceWorkspaceProperties) *int { return v.RootVolumeSizeGib }).(pulumi.IntPtrOutput)
 }
 
-// The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+// Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
 func (o WorkspaceWorkspacePropertiesOutput) RunningMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkspaceWorkspaceProperties) *string { return v.RunningMode }).(pulumi.StringPtrOutput)
 }
 
-// The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+// Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
 func (o WorkspaceWorkspacePropertiesOutput) RunningModeAutoStopTimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WorkspaceWorkspaceProperties) *int { return v.RunningModeAutoStopTimeoutInMinutes }).(pulumi.IntPtrOutput)
 }
 
-// The size of the user storage.
+// Size of the user storage.
 func (o WorkspaceWorkspacePropertiesOutput) UserVolumeSizeGib() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v WorkspaceWorkspaceProperties) *int { return v.UserVolumeSizeGib }).(pulumi.IntPtrOutput)
 }
@@ -2569,7 +2569,7 @@ func (o WorkspaceWorkspacePropertiesPtrOutput) Elem() WorkspaceWorkspaceProperti
 	}).(WorkspaceWorkspacePropertiesOutput)
 }
 
-// The compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
+// Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
 func (o WorkspaceWorkspacePropertiesPtrOutput) ComputeTypeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspaceProperties) *string {
 		if v == nil {
@@ -2579,7 +2579,7 @@ func (o WorkspaceWorkspacePropertiesPtrOutput) ComputeTypeName() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// The size of the root volume.
+// Size of the root volume.
 func (o WorkspaceWorkspacePropertiesPtrOutput) RootVolumeSizeGib() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspaceProperties) *int {
 		if v == nil {
@@ -2589,7 +2589,7 @@ func (o WorkspaceWorkspacePropertiesPtrOutput) RootVolumeSizeGib() pulumi.IntPtr
 	}).(pulumi.IntPtrOutput)
 }
 
-// The running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
+// Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
 func (o WorkspaceWorkspacePropertiesPtrOutput) RunningMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspaceProperties) *string {
 		if v == nil {
@@ -2599,7 +2599,7 @@ func (o WorkspaceWorkspacePropertiesPtrOutput) RunningMode() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// The time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
+// Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
 func (o WorkspaceWorkspacePropertiesPtrOutput) RunningModeAutoStopTimeoutInMinutes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspaceProperties) *int {
 		if v == nil {
@@ -2609,7 +2609,7 @@ func (o WorkspaceWorkspacePropertiesPtrOutput) RunningModeAutoStopTimeoutInMinut
 	}).(pulumi.IntPtrOutput)
 }
 
-// The size of the user storage.
+// Size of the user storage.
 func (o WorkspaceWorkspacePropertiesPtrOutput) UserVolumeSizeGib() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WorkspaceWorkspaceProperties) *int {
 		if v == nil {
@@ -3017,8 +3017,10 @@ func (o GetDirectoryActiveDirectoryConfigArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetDirectoryCertificateBasedAuthProperty struct {
+	// ARN of the certificate manager private certificate authority (ACM-PCA) that is used for certificate-based authentication.
 	CertificateAuthorityArn string `pulumi:"certificateAuthorityArn"`
-	Status                  string `pulumi:"status"`
+	// Status of SAML 2.0 authentication.
+	Status string `pulumi:"status"`
 }
 
 // GetDirectoryCertificateBasedAuthPropertyInput is an input type that accepts GetDirectoryCertificateBasedAuthPropertyArgs and GetDirectoryCertificateBasedAuthPropertyOutput values.
@@ -3033,8 +3035,10 @@ type GetDirectoryCertificateBasedAuthPropertyInput interface {
 }
 
 type GetDirectoryCertificateBasedAuthPropertyArgs struct {
+	// ARN of the certificate manager private certificate authority (ACM-PCA) that is used for certificate-based authentication.
 	CertificateAuthorityArn pulumi.StringInput `pulumi:"certificateAuthorityArn"`
-	Status                  pulumi.StringInput `pulumi:"status"`
+	// Status of SAML 2.0 authentication.
+	Status pulumi.StringInput `pulumi:"status"`
 }
 
 func (GetDirectoryCertificateBasedAuthPropertyArgs) ElementType() reflect.Type {
@@ -3088,10 +3092,12 @@ func (o GetDirectoryCertificateBasedAuthPropertyOutput) ToGetDirectoryCertificat
 	return o
 }
 
+// ARN of the certificate manager private certificate authority (ACM-PCA) that is used for certificate-based authentication.
 func (o GetDirectoryCertificateBasedAuthPropertyOutput) CertificateAuthorityArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryCertificateBasedAuthProperty) string { return v.CertificateAuthorityArn }).(pulumi.StringOutput)
 }
 
+// Status of SAML 2.0 authentication.
 func (o GetDirectoryCertificateBasedAuthPropertyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryCertificateBasedAuthProperty) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3117,9 +3123,12 @@ func (o GetDirectoryCertificateBasedAuthPropertyArrayOutput) Index(i pulumi.IntI
 }
 
 type GetDirectorySamlProperty struct {
+	// Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
 	RelayStateParameterName string `pulumi:"relayStateParameterName"`
-	Status                  string `pulumi:"status"`
-	UserAccessUrl           string `pulumi:"userAccessUrl"`
+	// Status of SAML 2.0 authentication.
+	Status string `pulumi:"status"`
+	// SAML 2.0 identity provider (IdP) user access URL.
+	UserAccessUrl string `pulumi:"userAccessUrl"`
 }
 
 // GetDirectorySamlPropertyInput is an input type that accepts GetDirectorySamlPropertyArgs and GetDirectorySamlPropertyOutput values.
@@ -3134,9 +3143,12 @@ type GetDirectorySamlPropertyInput interface {
 }
 
 type GetDirectorySamlPropertyArgs struct {
+	// Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
 	RelayStateParameterName pulumi.StringInput `pulumi:"relayStateParameterName"`
-	Status                  pulumi.StringInput `pulumi:"status"`
-	UserAccessUrl           pulumi.StringInput `pulumi:"userAccessUrl"`
+	// Status of SAML 2.0 authentication.
+	Status pulumi.StringInput `pulumi:"status"`
+	// SAML 2.0 identity provider (IdP) user access URL.
+	UserAccessUrl pulumi.StringInput `pulumi:"userAccessUrl"`
 }
 
 func (GetDirectorySamlPropertyArgs) ElementType() reflect.Type {
@@ -3190,14 +3202,17 @@ func (o GetDirectorySamlPropertyOutput) ToGetDirectorySamlPropertyOutputWithCont
 	return o
 }
 
+// Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
 func (o GetDirectorySamlPropertyOutput) RelayStateParameterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectorySamlProperty) string { return v.RelayStateParameterName }).(pulumi.StringOutput)
 }
 
+// Status of SAML 2.0 authentication.
 func (o GetDirectorySamlPropertyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectorySamlProperty) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// SAML 2.0 identity provider (IdP) user access URL.
 func (o GetDirectorySamlPropertyOutput) UserAccessUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectorySamlProperty) string { return v.UserAccessUrl }).(pulumi.StringOutput)
 }
@@ -3358,21 +3373,21 @@ func (o GetDirectorySelfServicePermissionArrayOutput) Index(i pulumi.IntInput) G
 type GetDirectoryWorkspaceAccessProperty struct {
 	// Configuration for accessing WorkSpaces through VPC endpoints instead of the public internet.
 	AccessEndpointConfigs []GetDirectoryWorkspaceAccessPropertyAccessEndpointConfig `pulumi:"accessEndpointConfigs"`
-	// (Optional) Indicates whether users can use Android devices to access their WorkSpaces.
+	// Whether users can use Android devices to access their WorkSpaces.
 	DeviceTypeAndroid string `pulumi:"deviceTypeAndroid"`
-	// (Optional) Indicates whether users can use Chromebooks to access their WorkSpaces.
+	// Whether users can use Chromebooks to access their WorkSpaces.
 	DeviceTypeChromeos string `pulumi:"deviceTypeChromeos"`
-	// (Optional) Indicates whether users can use iOS devices to access their WorkSpaces.
+	// Whether users can use iOS devices to access their WorkSpaces.
 	DeviceTypeIos string `pulumi:"deviceTypeIos"`
-	// (Optional) Indicates whether users can use Linux clients to access their WorkSpaces.
+	// Whether users can use Linux clients to access their WorkSpaces.
 	DeviceTypeLinux string `pulumi:"deviceTypeLinux"`
-	// (Optional) Indicates whether users can use macOS clients to access their WorkSpaces.
+	// Whether users can use macOS clients to access their WorkSpaces.
 	DeviceTypeOsx string `pulumi:"deviceTypeOsx"`
-	// (Optional) Indicates whether users can access their WorkSpaces through a web browser.
+	// Whether users can access their WorkSpaces through a web browser.
 	DeviceTypeWeb string `pulumi:"deviceTypeWeb"`
-	// (Optional) Indicates whether users can use Windows clients to access their WorkSpaces.
+	// Whether users can use Windows clients to access their WorkSpaces.
 	DeviceTypeWindows string `pulumi:"deviceTypeWindows"`
-	// (Optional) Indicates whether users can use zero client devices to access their WorkSpaces.
+	// Whether users can use zero client devices to access their WorkSpaces.
 	DeviceTypeZeroclient string `pulumi:"deviceTypeZeroclient"`
 }
 
@@ -3390,21 +3405,21 @@ type GetDirectoryWorkspaceAccessPropertyInput interface {
 type GetDirectoryWorkspaceAccessPropertyArgs struct {
 	// Configuration for accessing WorkSpaces through VPC endpoints instead of the public internet.
 	AccessEndpointConfigs GetDirectoryWorkspaceAccessPropertyAccessEndpointConfigArrayInput `pulumi:"accessEndpointConfigs"`
-	// (Optional) Indicates whether users can use Android devices to access their WorkSpaces.
+	// Whether users can use Android devices to access their WorkSpaces.
 	DeviceTypeAndroid pulumi.StringInput `pulumi:"deviceTypeAndroid"`
-	// (Optional) Indicates whether users can use Chromebooks to access their WorkSpaces.
+	// Whether users can use Chromebooks to access their WorkSpaces.
 	DeviceTypeChromeos pulumi.StringInput `pulumi:"deviceTypeChromeos"`
-	// (Optional) Indicates whether users can use iOS devices to access their WorkSpaces.
+	// Whether users can use iOS devices to access their WorkSpaces.
 	DeviceTypeIos pulumi.StringInput `pulumi:"deviceTypeIos"`
-	// (Optional) Indicates whether users can use Linux clients to access their WorkSpaces.
+	// Whether users can use Linux clients to access their WorkSpaces.
 	DeviceTypeLinux pulumi.StringInput `pulumi:"deviceTypeLinux"`
-	// (Optional) Indicates whether users can use macOS clients to access their WorkSpaces.
+	// Whether users can use macOS clients to access their WorkSpaces.
 	DeviceTypeOsx pulumi.StringInput `pulumi:"deviceTypeOsx"`
-	// (Optional) Indicates whether users can access their WorkSpaces through a web browser.
+	// Whether users can access their WorkSpaces through a web browser.
 	DeviceTypeWeb pulumi.StringInput `pulumi:"deviceTypeWeb"`
-	// (Optional) Indicates whether users can use Windows clients to access their WorkSpaces.
+	// Whether users can use Windows clients to access their WorkSpaces.
 	DeviceTypeWindows pulumi.StringInput `pulumi:"deviceTypeWindows"`
-	// (Optional) Indicates whether users can use zero client devices to access their WorkSpaces.
+	// Whether users can use zero client devices to access their WorkSpaces.
 	DeviceTypeZeroclient pulumi.StringInput `pulumi:"deviceTypeZeroclient"`
 }
 
@@ -3466,42 +3481,42 @@ func (o GetDirectoryWorkspaceAccessPropertyOutput) AccessEndpointConfigs() GetDi
 	}).(GetDirectoryWorkspaceAccessPropertyAccessEndpointConfigArrayOutput)
 }
 
-// (Optional) Indicates whether users can use Android devices to access their WorkSpaces.
+// Whether users can use Android devices to access their WorkSpaces.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeAndroid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeAndroid }).(pulumi.StringOutput)
 }
 
-// (Optional) Indicates whether users can use Chromebooks to access their WorkSpaces.
+// Whether users can use Chromebooks to access their WorkSpaces.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeChromeos() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeChromeos }).(pulumi.StringOutput)
 }
 
-// (Optional) Indicates whether users can use iOS devices to access their WorkSpaces.
+// Whether users can use iOS devices to access their WorkSpaces.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeIos() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeIos }).(pulumi.StringOutput)
 }
 
-// (Optional) Indicates whether users can use Linux clients to access their WorkSpaces.
+// Whether users can use Linux clients to access their WorkSpaces.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeLinux() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeLinux }).(pulumi.StringOutput)
 }
 
-// (Optional) Indicates whether users can use macOS clients to access their WorkSpaces.
+// Whether users can use macOS clients to access their WorkSpaces.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeOsx() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeOsx }).(pulumi.StringOutput)
 }
 
-// (Optional) Indicates whether users can access their WorkSpaces through a web browser.
+// Whether users can access their WorkSpaces through a web browser.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeWeb() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeWeb }).(pulumi.StringOutput)
 }
 
-// (Optional) Indicates whether users can use Windows clients to access their WorkSpaces.
+// Whether users can use Windows clients to access their WorkSpaces.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeWindows() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeWindows }).(pulumi.StringOutput)
 }
 
-// (Optional) Indicates whether users can use zero client devices to access their WorkSpaces.
+// Whether users can use zero client devices to access their WorkSpaces.
 func (o GetDirectoryWorkspaceAccessPropertyOutput) DeviceTypeZeroclient() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceAccessProperty) string { return v.DeviceTypeZeroclient }).(pulumi.StringOutput)
 }
@@ -3747,15 +3762,15 @@ func (o GetDirectoryWorkspaceAccessPropertyAccessEndpointConfigAccessEndpointArr
 }
 
 type GetDirectoryWorkspaceCreationProperty struct {
-	// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+	// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
 	CustomSecurityGroupId string `pulumi:"customSecurityGroupId"`
-	// The default organizational unit (OU) for your WorkSpace directories.
+	// Default organizational unit (OU) for your WorkSpace directories.
 	DefaultOu string `pulumi:"defaultOu"`
-	// Indicates whether internet access is enabled for your WorkSpaces.
+	// Whether internet access is enabled for your WorkSpaces.
 	EnableInternetAccess bool `pulumi:"enableInternetAccess"`
-	// Indicates whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
+	// Whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
 	EnableMaintenanceMode bool `pulumi:"enableMaintenanceMode"`
-	// Indicates whether users are local administrators of their WorkSpaces.
+	// Whether users are local administrators of their WorkSpaces.
 	UserEnabledAsLocalAdministrator bool `pulumi:"userEnabledAsLocalAdministrator"`
 }
 
@@ -3771,15 +3786,15 @@ type GetDirectoryWorkspaceCreationPropertyInput interface {
 }
 
 type GetDirectoryWorkspaceCreationPropertyArgs struct {
-	// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+	// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
 	CustomSecurityGroupId pulumi.StringInput `pulumi:"customSecurityGroupId"`
-	// The default organizational unit (OU) for your WorkSpace directories.
+	// Default organizational unit (OU) for your WorkSpace directories.
 	DefaultOu pulumi.StringInput `pulumi:"defaultOu"`
-	// Indicates whether internet access is enabled for your WorkSpaces.
+	// Whether internet access is enabled for your WorkSpaces.
 	EnableInternetAccess pulumi.BoolInput `pulumi:"enableInternetAccess"`
-	// Indicates whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
+	// Whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
 	EnableMaintenanceMode pulumi.BoolInput `pulumi:"enableMaintenanceMode"`
-	// Indicates whether users are local administrators of their WorkSpaces.
+	// Whether users are local administrators of their WorkSpaces.
 	UserEnabledAsLocalAdministrator pulumi.BoolInput `pulumi:"userEnabledAsLocalAdministrator"`
 }
 
@@ -3834,27 +3849,27 @@ func (o GetDirectoryWorkspaceCreationPropertyOutput) ToGetDirectoryWorkspaceCrea
 	return o
 }
 
-// The identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
+// Identifier of your custom security group. Should relate to the same VPC, where WorkSpaces reside in.
 func (o GetDirectoryWorkspaceCreationPropertyOutput) CustomSecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceCreationProperty) string { return v.CustomSecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The default organizational unit (OU) for your WorkSpace directories.
+// Default organizational unit (OU) for your WorkSpace directories.
 func (o GetDirectoryWorkspaceCreationPropertyOutput) DefaultOu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceCreationProperty) string { return v.DefaultOu }).(pulumi.StringOutput)
 }
 
-// Indicates whether internet access is enabled for your WorkSpaces.
+// Whether internet access is enabled for your WorkSpaces.
 func (o GetDirectoryWorkspaceCreationPropertyOutput) EnableInternetAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceCreationProperty) bool { return v.EnableInternetAccess }).(pulumi.BoolOutput)
 }
 
-// Indicates whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
+// Whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
 func (o GetDirectoryWorkspaceCreationPropertyOutput) EnableMaintenanceMode() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceCreationProperty) bool { return v.EnableMaintenanceMode }).(pulumi.BoolOutput)
 }
 
-// Indicates whether users are local administrators of their WorkSpaces.
+// Whether users are local administrators of their WorkSpaces.
 func (o GetDirectoryWorkspaceCreationPropertyOutput) UserEnabledAsLocalAdministrator() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDirectoryWorkspaceCreationProperty) bool { return v.UserEnabledAsLocalAdministrator }).(pulumi.BoolOutput)
 }

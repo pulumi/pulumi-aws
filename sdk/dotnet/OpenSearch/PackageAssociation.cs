@@ -77,6 +77,9 @@ namespace Pulumi.Aws.OpenSearch
         [Output("packageId")]
         public Output<string> PackageId { get; private set; } = null!;
 
+        /// <summary>
+        /// Reference path for the package.
+        /// </summary>
         [Output("referencePath")]
         public Output<string> ReferencePath { get; private set; } = null!;
 
@@ -170,6 +173,9 @@ namespace Pulumi.Aws.OpenSearch
         [Input("packageId")]
         public Input<string>? PackageId { get; set; }
 
+        /// <summary>
+        /// Reference path for the package.
+        /// </summary>
         [Input("referencePath")]
         public Input<string>? ReferencePath { get; set; }
 

@@ -95,7 +95,7 @@ class GraphTimeoutsArgs:
 class GraphVectorSearchConfigurationArgsDict(TypedDict):
     vector_search_dimension: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+    Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
     """
 
 @pulumi.input_type
@@ -103,7 +103,7 @@ class GraphVectorSearchConfigurationArgs:
     def __init__(__self__, *,
                  vector_search_dimension: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] vector_search_dimension: Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+        :param pulumi.Input[_builtins.int] vector_search_dimension: Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
         """
         if vector_search_dimension is not None:
             pulumi.set(__self__, "vector_search_dimension", vector_search_dimension)
@@ -112,7 +112,7 @@ class GraphVectorSearchConfigurationArgs:
     @pulumi.getter(name="vectorSearchDimension")
     def vector_search_dimension(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+        Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
         """
         return pulumi.get(self, "vector_search_dimension")
 

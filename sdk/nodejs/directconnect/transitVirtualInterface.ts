@@ -132,11 +132,11 @@ export class TransitVirtualInterface extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      */
     declare public readonly prefixPoolAllocatedCountIpv4: pulumi.Output<number>;
     /**
-     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      */
     declare public readonly prefixPoolAllocatedCountIpv6: pulumi.Output<number>;
     /**
@@ -300,11 +300,11 @@ export interface TransitVirtualInterfaceState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      */
     prefixPoolAllocatedCountIpv4?: pulumi.Input<number | undefined>;
     /**
-     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      */
     prefixPoolAllocatedCountIpv6?: pulumi.Input<number | undefined>;
     /**
@@ -379,11 +379,11 @@ export interface TransitVirtualInterfaceArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      */
     prefixPoolAllocatedCountIpv4?: pulumi.Input<number | undefined>;
     /**
-     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      */
     prefixPoolAllocatedCountIpv6?: pulumi.Input<number | undefined>;
     /**

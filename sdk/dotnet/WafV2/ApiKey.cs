@@ -46,7 +46,7 @@ namespace Pulumi.Aws.WafV2
     public partial class ApiKey : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The generated API key. This value is sensitive.
+        /// Generated API key. This value is sensitive.
         /// </summary>
         [Output("apiKey")]
         public Output<string> Key { get; private set; } = null!;
@@ -58,13 +58,13 @@ namespace Pulumi.Aws.WafV2
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
         /// </summary>
         [Output("scope")]
         public Output<string> Scope { get; private set; } = null!;
 
         /// <summary>
-        /// The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        /// Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         /// </summary>
         [Output("tokenDomains")]
         public Output<ImmutableArray<string>> TokenDomains { get; private set; } = null!;
@@ -126,7 +126,7 @@ namespace Pulumi.Aws.WafV2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
         /// </summary>
         [Input("scope", required: true)]
         public Input<string> Scope { get; set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<string>? _tokenDomains;
 
         /// <summary>
-        /// The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        /// Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         /// </summary>
         public InputList<string> TokenDomains
         {
@@ -155,7 +155,7 @@ namespace Pulumi.Aws.WafV2
         private Input<string>? _apiKey;
 
         /// <summary>
-        /// The generated API key. This value is sensitive.
+        /// Generated API key. This value is sensitive.
         /// </summary>
         public Input<string>? Key
         {
@@ -174,7 +174,7 @@ namespace Pulumi.Aws.WafV2
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+        /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
         /// </summary>
         [Input("scope")]
         public Input<string>? Scope { get; set; }
@@ -183,7 +183,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<string>? _tokenDomains;
 
         /// <summary>
-        /// The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+        /// Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
         /// </summary>
         public InputList<string> TokenDomains
         {

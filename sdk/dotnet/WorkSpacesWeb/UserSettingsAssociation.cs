@@ -52,8 +52,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the user settings. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Output("portalArn")]
         public Output<string> PortalArn { get; private set; } = null!;
@@ -66,6 +64,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the user settings to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Output("userSettingsArn")]
         public Output<string> UserSettingsArn { get; private set; } = null!;
@@ -118,8 +118,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the user settings. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Input("portalArn", required: true)]
         public Input<string> PortalArn { get; set; } = null!;
@@ -132,6 +130,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the user settings to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("userSettingsArn", required: true)]
         public Input<string> UserSettingsArn { get; set; } = null!;
@@ -146,8 +146,6 @@ namespace Pulumi.Aws.WorkSpacesWeb
     {
         /// <summary>
         /// ARN of the portal to associate with the user settings. Forces replacement if changed.
-        /// 
-        /// The following arguments are optional:
         /// </summary>
         [Input("portalArn")]
         public Input<string>? PortalArn { get; set; }
@@ -160,6 +158,8 @@ namespace Pulumi.Aws.WorkSpacesWeb
 
         /// <summary>
         /// ARN of the user settings to associate with the portal. Forces replacement if changed.
+        /// 
+        /// The following arguments are optional:
         /// </summary>
         [Input("userSettingsArn")]
         public Input<string>? UserSettingsArn { get; set; }

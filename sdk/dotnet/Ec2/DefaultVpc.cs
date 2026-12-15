@@ -133,6 +133,12 @@ namespace Pulumi.Aws.Ec2
         [Output("mainRouteTableId")]
         public Output<string> MainRouteTableId { get; private set; } = null!;
 
+        /// <summary>
+        /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
+        /// </summary>
+        [Output("networkFirewallAssociations")]
+        public Output<ImmutableArray<Outputs.DefaultVpcNetworkFirewallAssociation>> NetworkFirewallAssociations { get; private set; } = null!;
+
         [Output("ownerId")]
         public Output<string> OwnerId { get; private set; } = null!;
 
@@ -311,6 +317,18 @@ namespace Pulumi.Aws.Ec2
 
         [Input("mainRouteTableId")]
         public Input<string>? MainRouteTableId { get; set; }
+
+        [Input("networkFirewallAssociations")]
+        private InputList<Inputs.DefaultVpcNetworkFirewallAssociationGetArgs>? _networkFirewallAssociations;
+
+        /// <summary>
+        /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
+        /// </summary>
+        public InputList<Inputs.DefaultVpcNetworkFirewallAssociationGetArgs> NetworkFirewallAssociations
+        {
+            get => _networkFirewallAssociations ?? (_networkFirewallAssociations = new InputList<Inputs.DefaultVpcNetworkFirewallAssociationGetArgs>());
+            set => _networkFirewallAssociations = value;
+        }
 
         [Input("ownerId")]
         public Input<string>? OwnerId { get; set; }

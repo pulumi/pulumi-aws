@@ -108,8 +108,7 @@ namespace Pulumi.Aws.S3
         /// 
         ///     var example = new Aws.S3.BucketNotification("example", new()
         ///     {
-        ///         LambdaFunctions = .Select(entry =&gt; 
-        ///         {
+        ///         LambdaFunctions = .Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry.Id },
@@ -119,8 +118,7 @@ namespace Pulumi.Aws.S3
         ///                 { "filterSuffix", entry.FilterSuffix },
         ///             };
         ///         }).ToList(),
-        ///         Queues = .Select(entry2 =&gt; 
-        ///         {
+        ///         Queues = .Select(entry2 =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry2.Id },
@@ -130,8 +128,7 @@ namespace Pulumi.Aws.S3
         ///                 { "filterSuffix", entry2.FilterSuffix },
         ///             };
         ///         }).ToList(),
-        ///         Topics = .Select(entry3 =&gt; 
-        ///         {
+        ///         Topics = .Select(entry3 =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry3.Id },
@@ -280,8 +277,7 @@ namespace Pulumi.Aws.S3
         /// 
         ///     var example = new Aws.S3.BucketNotification("example", new()
         ///     {
-        ///         LambdaFunctions = .Select(entry =&gt; 
-        ///         {
+        ///         LambdaFunctions = .Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry.Id },
@@ -291,8 +287,7 @@ namespace Pulumi.Aws.S3
         ///                 { "filterSuffix", entry.FilterSuffix },
         ///             };
         ///         }).ToList(),
-        ///         Queues = .Select(entry2 =&gt; 
-        ///         {
+        ///         Queues = .Select(entry2 =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry2.Id },
@@ -302,8 +297,7 @@ namespace Pulumi.Aws.S3
         ///                 { "filterSuffix", entry2.FilterSuffix },
         ///             };
         ///         }).ToList(),
-        ///         Topics = .Select(entry3 =&gt; 
-        ///         {
+        ///         Topics = .Select(entry3 =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry3.Id },
@@ -452,8 +446,7 @@ namespace Pulumi.Aws.S3
         /// 
         ///     var example = new Aws.S3.BucketNotification("example", new()
         ///     {
-        ///         LambdaFunctions = .Select(entry =&gt; 
-        ///         {
+        ///         LambdaFunctions = .Select(entry =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry.Id },
@@ -463,8 +456,7 @@ namespace Pulumi.Aws.S3
         ///                 { "filterSuffix", entry.FilterSuffix },
         ///             };
         ///         }).ToList(),
-        ///         Queues = .Select(entry2 =&gt; 
-        ///         {
+        ///         Queues = .Select(entry2 =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry2.Id },
@@ -474,8 +466,7 @@ namespace Pulumi.Aws.S3
         ///                 { "filterSuffix", entry2.FilterSuffix },
         ///             };
         ///         }).ToList(),
-        ///         Topics = .Select(entry3 =&gt; 
-        ///         {
+        ///         Topics = .Select(entry3 =&gt; {
         ///             return 
         ///             {
         ///                 { "id", entry3.Id },

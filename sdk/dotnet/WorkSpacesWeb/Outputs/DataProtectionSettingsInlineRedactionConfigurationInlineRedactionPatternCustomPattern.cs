@@ -14,19 +14,19 @@ namespace Pulumi.Aws.WorkSpacesWeb.Outputs
     public sealed class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern
     {
         /// <summary>
-        /// The keyword regex for the customer pattern.
+        /// Keyword regex for the custom pattern.
         /// </summary>
         public readonly string? KeywordRegex;
         /// <summary>
-        /// The pattern description for the customer pattern.
+        /// Pattern description for the custom pattern.
         /// </summary>
         public readonly string? PatternDescription;
         /// <summary>
-        /// The pattern name for the custom pattern.
+        /// Pattern name for the custom pattern.
         /// </summary>
         public readonly string PatternName;
         /// <summary>
-        /// The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+        /// Pattern regex for the custom pattern. The format must follow JavaScript regex format.
         /// </summary>
         public readonly string PatternRegex;
 

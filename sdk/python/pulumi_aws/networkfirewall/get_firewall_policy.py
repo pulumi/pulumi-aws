@@ -70,7 +70,7 @@ class GetFirewallPolicyResult:
     @pulumi.getter(name="firewallPolicies")
     def firewall_policies(self) -> Sequence['outputs.GetFirewallPolicyFirewallPolicyResult']:
         """
-        The policy for the specified firewall policy.
+        Configuration block describing the rule groups and policy actions in the firewall policy. See `firewall_policy` Block below.
         """
         return pulumi.get(self, "firewall_policies")
 
@@ -168,10 +168,8 @@ def get_firewall_policy(arn: Optional[_builtins.str] = None,
     > **Note:** If there are multiple firewall policies in an account with the same `name`, and `arn` is not specified, the default behavior will return the firewall policy with `name` that was created in the account.
 
 
-    :param _builtins.str arn: ARN of the firewall policy.
-    :param _builtins.str name: Descriptive name of the firewall policy.
-           
-           One or more of these arguments is required.
+    :param _builtins.str arn: ARN of the firewall policy. One or more of `arn` or `name` must be specified.
+    :param _builtins.str name: Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param Mapping[str, _builtins.str] tags: Key-value tags for the firewall policy.
     """
@@ -235,10 +233,8 @@ def get_firewall_policy_output(arn: pulumi.Input[Optional[Optional[_builtins.str
     > **Note:** If there are multiple firewall policies in an account with the same `name`, and `arn` is not specified, the default behavior will return the firewall policy with `name` that was created in the account.
 
 
-    :param _builtins.str arn: ARN of the firewall policy.
-    :param _builtins.str name: Descriptive name of the firewall policy.
-           
-           One or more of these arguments is required.
+    :param _builtins.str arn: ARN of the firewall policy. One or more of `arn` or `name` must be specified.
+    :param _builtins.str name: Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
     :param Mapping[str, _builtins.str] tags: Key-value tags for the firewall policy.
     """

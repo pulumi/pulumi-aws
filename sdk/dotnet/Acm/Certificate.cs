@@ -159,11 +159,9 @@ namespace Pulumi.Aws.Acm
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var example = new List&lt;Aws.Route53.Record&gt;();
-    ///     foreach (var range in .ToDictionary(item =&gt; {
-    ///         var dvo = item.Value;
+    ///     foreach (var range in .ToDictionary(dvo =&gt; {
     ///         return dvo.DomainName.ToString(System.Globalization.CultureInfo.InvariantCulture);
-    ///     }, item =&gt; {
-    ///         var dvo = item.Value;
+    ///     }, dvo =&gt; {
     ///         return 
     ///         {
     ///             { "name", dvo.ResourceRecordName },

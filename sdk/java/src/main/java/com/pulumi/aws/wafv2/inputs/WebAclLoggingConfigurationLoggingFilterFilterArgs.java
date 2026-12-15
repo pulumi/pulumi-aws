@@ -32,14 +32,14 @@ public final class WebAclLoggingConfigurationLoggingFilterFilterArgs extends com
     }
 
     /**
-     * Match condition(s) for the filter. See Condition below for more details.
+     * Match condition(s) for the filter. See `condition` Block below for more details.
      * 
      */
     @Import(name="conditions", required=true)
     private Output<List<WebAclLoggingConfigurationLoggingFilterFilterConditionArgs>> conditions;
 
     /**
-     * @return Match condition(s) for the filter. See Condition below for more details.
+     * @return Match condition(s) for the filter. See `condition` Block below for more details.
      * 
      */
     public Output<List<WebAclLoggingConfigurationLoggingFilterFilterConditionArgs>> conditions() {
@@ -109,7 +109,7 @@ public final class WebAclLoggingConfigurationLoggingFilterFilterArgs extends com
         }
 
         /**
-         * @param conditions Match condition(s) for the filter. See Condition below for more details.
+         * @param conditions Match condition(s) for the filter. See `condition` Block below for more details.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class WebAclLoggingConfigurationLoggingFilterFilterArgs extends com
         }
 
         /**
-         * @param conditions Match condition(s) for the filter. See Condition below for more details.
+         * @param conditions Match condition(s) for the filter. See `condition` Block below for more details.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class WebAclLoggingConfigurationLoggingFilterFilterArgs extends com
         }
 
         /**
-         * @param conditions Match condition(s) for the filter. See Condition below for more details.
+         * @param conditions Match condition(s) for the filter. See `condition` Block below for more details.
          * 
          * @return builder
          * 

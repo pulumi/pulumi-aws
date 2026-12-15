@@ -13,20 +13,19 @@ namespace Pulumi.Aws.Waf.Inputs
     public sealed class WebAclRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `Type` is `GROUP`.
+        /// Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Not used if `Type` is `GROUP`. See `Action` Block below for details.
         /// </summary>
         [Input("action")]
         public Input<Inputs.WebAclRuleActionArgs>? Action { get; set; }
 
         /// <summary>
-        /// Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `Type` is `GROUP`.
+        /// Override the action that a group requests CloudFront or AWS WAF takes when a web request matches the conditions in the rule. Only used if `Type` is `GROUP`. See `OverrideAction` Block below for details.
         /// </summary>
         [Input("overrideAction")]
         public Input<Inputs.WebAclRuleOverrideActionArgs>? OverrideAction { get; set; }
 
         /// <summary>
-        /// Specifies the order in which the rules in a WebACL are evaluated.
-        /// Rules with a lower value are evaluated before rules with a higher value.
+        /// Order in which the rules in a WebACL are evaluated. Rules with a lower value are evaluated before rules with a higher value.
         /// </summary>
         [Input("priority", required: true)]
         public Input<int> Priority { get; set; } = null!;
@@ -38,7 +37,7 @@ namespace Pulumi.Aws.Waf.Inputs
         public Input<string> RuleId { get; set; } = null!;
 
         /// <summary>
-        /// The rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is REGULAR. If you add a RATE_BASED rule, you need to set `Type` as `RATE_BASED`. If you add a GROUP rule, you need to set `Type` as `GROUP`.
+        /// Rule type, either `REGULAR`, as defined by [Rule](http://docs.aws.amazon.com/waf/latest/APIReference/API_Rule.html), `RATE_BASED`, as defined by [RateBasedRule](http://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedRule.html), or `GROUP`, as defined by [RuleGroup](https://docs.aws.amazon.com/waf/latest/APIReference/API_RuleGroup.html). The default is `REGULAR`. If you add a RATE_BASED rule, you need to set `Type` as `RATE_BASED`. If you add a GROUP rule, you need to set `Type` as `GROUP`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

@@ -50,14 +50,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy extends com.pulu
     }
 
     /**
-     * A block argument. Detailed Below.
+     * Block argument. Detailed Below.
      * 
      */
     @Import(name="conditions", required=true)
     private List<GetCoreNetworkPolicyDocumentAttachmentPolicyCondition> conditions;
 
     /**
-     * @return A block argument. Detailed Below.
+     * @return Block argument. Detailed Below.
      * 
      */
     public List<GetCoreNetworkPolicyDocumentAttachmentPolicyCondition> conditions() {
@@ -65,14 +65,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy extends com.pulu
     }
 
     /**
-     * A user-defined description that further helps identify the rule.
+     * User-defined description that further helps identify the rule.
      * 
      */
     @Import(name="description")
     private @Nullable String description;
 
     /**
-     * @return A user-defined description that further helps identify the rule.
+     * @return User-defined description that further helps identify the rule.
      * 
      */
     public Optional<String> description() {
@@ -80,14 +80,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy extends com.pulu
     }
 
     /**
-     * An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
+     * Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
      * 
      */
     @Import(name="ruleNumber", required=true)
     private Integer ruleNumber;
 
     /**
-     * @return An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
+     * @return Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
      * 
      */
     public Integer ruleNumber() {
@@ -145,7 +145,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy extends com.pulu
         }
 
         /**
-         * @param conditions A block argument. Detailed Below.
+         * @param conditions Block argument. Detailed Below.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy extends com.pulu
         }
 
         /**
-         * @param conditions A block argument. Detailed Below.
+         * @param conditions Block argument. Detailed Below.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy extends com.pulu
         }
 
         /**
-         * @param description A user-defined description that further helps identify the rule.
+         * @param description User-defined description that further helps identify the rule.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentPolicy extends com.pulu
         }
 
         /**
-         * @param ruleNumber An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
+         * @param ruleNumber Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched. It&#39;s important to make sure that you number your rules in the exact order that you want them processed.
          * 
          * @return builder
          * 

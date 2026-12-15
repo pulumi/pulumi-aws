@@ -85,7 +85,7 @@ namespace Pulumi.Aws.Ecs.Inputs
         public Input<Inputs.CapacityProviderManagedInstancesProviderInstanceLaunchTemplateInstanceRequirementsBaselineEbsBandwidthMbpsArgs>? BaselineEbsBandwidthMbps { get; set; }
 
         /// <summary>
-        /// Whether to include burstable performance instance types (T2, T3, T3a, T4g). Set to `Included` to allow burstable instances, `Excluded` to exclude them, or `Required` to use only burstable instances. Valid values are `Included`, `Excluded`, `Required`.
+        /// Whether to include burstable performance instance types (T2, T3, T3a, T4g, T8i, T9g). Set to `Included` to allow burstable instances, `Excluded` to exclude them, or `Required` to use only burstable instances. Valid values are `Included`, `Excluded`, `Required`.
         /// </summary>
         [Input("burstablePerformance")]
         public Input<string>? BurstablePerformance { get; set; }

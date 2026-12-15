@@ -19,6 +19,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -147,10 +149,14 @@ func skipIfNotShort(t *testing.T) {
 	}
 }
 
+//nolint:lll // The replayed response holds long messages.
 func TestMissingCredentialsErrorMessage(t *testing.T) {
 	skipIfNotShort(t)
 	unsetAWSEnv()
 	os.Setenv("AWS_SKIP_CREDENTIALS_VALIDATION", "false")
+	// Without the AWS CLI, no sign-in is offered.
+	t.Setenv("PATH", t.TempDir())
+	resetAWSCLIVersionCache(t)
 
 	replaySequence(t, strings.ReplaceAll(`
 	[{
@@ -166,7 +172,7 @@ func TestMissingCredentialsErrorMessage(t *testing.T) {
 			"inputs": "*",
 			"failures": [
 				{
-					"reason": "No valid credential sources found.\nTo sign in through your browser, run '''aws login''' (requires AWS CLI 2.32.0 or later) and try again.\nPlease see https://www.pulumi.com/registry/packages/aws/installation-configuration/ for more information about providing credentials.\n\nYou can also use Pulumi ESC to get short-lived AWS credentials through OIDC. To set it up, run '''pulumi env setup aws'''.\nLearn more: https://www.pulumi.com/registry/packages/aws/installation-configuration/#dynamically-generate-credentials-via-pulumi-esc"
+					"reason": "No valid credential sources found.\nTo sign in through your browser, run '''aws login''' (requires AWS CLI 2.32.0 or later) and try again.\nPlease see https://www.pulumi.com/registry/packages/aws/installation-configuration/ for more information about providing credentials."
 				}
 			]
 		},
@@ -176,6 +182,60 @@ func TestMissingCredentialsErrorMessage(t *testing.T) {
 			"name": "aws"
 		}
 	}]`, "'''", "`"))
+}
+
+func TestMissingCredentialsRemediation(t *testing.T) {
+	skipIfNotShort(t)
+	if runtime.GOOS == "windows" {
+		t.Skip("the fake AWS CLI is a shell script")
+	}
+	unsetAWSEnv()
+	os.Setenv("AWS_SKIP_CREDENTIALS_VALIDATION", "false")
+	t.Setenv("SSH_CONNECTION", "")
+	t.Setenv("SSH_TTY", "")
+	bin := t.TempDir()
+	script := "#!/bin/sh\necho 'aws-cli/2.32.0 Python/3.13.9 Linux/6.8.0 exe/x86_64'\n"
+	//nolint:gosec // The fake AWS CLI must be executable.
+	require.NoError(t, os.WriteFile(filepath.Join(bin, "aws"), []byte(script), 0o700))
+	t.Setenv("PATH", bin)
+	resetAWSCLIVersionCache(t)
+
+	info := *Provider()
+	// The schema is left blank, as in replaySequence.
+	p, err := pfbridge.MakeMuxedServer(context.Background(), info.Name, info, []byte("{}"))(nil)
+	require.NoError(t, err)
+
+	resp, err := p.CheckConfig2(context.Background(), &pulumirpc.CheckConfigRequest{
+		Urn:       "urn:pulumi:dev::aws_no_creds::pulumi:providers:aws::default_6_18_2",
+		NewInputs: mustStruct(t, map[string]any{"version": "6.18.2", "region": "us-west-2"}),
+	})
+	require.NoError(t, err)
+	require.Len(t, resp.GetFailures(), 1)
+	require.Len(t, resp.GetFailures()[0].GetRemediations(), 1)
+	remediation := resp.GetFailures()[0].GetRemediations()[0]
+	require.Equal(t, "Sign in to AWS", remediation.GetDescription())
+	require.Equal(t, []string{"aws", "login", "--region", "us-west-2"}, remediation.GetCommand())
+	require.Equal(t, map[string]string{"AWS_CLI_AGENT_TOOLKIT_HINT_DISABLED": "true"}, remediation.GetEnv())
+}
+
+func TestMissingCredentialsHint(t *testing.T) {
+	skipIfNotShort(t)
+	unsetAWSEnv()
+	os.Setenv("AWS_SKIP_CREDENTIALS_VALIDATION", "false")
+
+	info := *Provider()
+	// The schema is left blank, as in replaySequence.
+	p, err := pfbridge.MakeMuxedServer(context.Background(), info.Name, info, []byte("{}"))(nil)
+	require.NoError(t, err)
+
+	resp, err := p.CheckConfig2(context.Background(), &pulumirpc.CheckConfigRequest{
+		Urn:       "urn:pulumi:dev::aws_no_creds::pulumi:providers:aws::default_6_18_2",
+		NewInputs: mustStruct(t, map[string]any{"version": "6.18.2", "region": "us-west-2"}),
+	})
+	require.NoError(t, err)
+	require.Len(t, resp.GetFailures(), 1)
+	require.Equal(t, pulumirpc.Hint_DYNAMIC_CREDENTIALS, resp.GetFailures()[0].GetHint().GetKind())
+	require.Contains(t, resp.GetFailures()[0].GetHint().GetMessage(), "pulumi env setup aws")
 }
 
 func TestMissingRegionErrorMessage(t *testing.T) {
@@ -237,10 +297,10 @@ func TestInvalidCredentialsErrorMessage(t *testing.T) {
 
 	provider, err := testProviderServer()
 	require.NoError(t, err)
-	resp, err := provider.CheckConfig(context.Background(), &pulumirpc.CheckRequest{
-		Urn:  "urn:pulumi:dev::aws_no_creds::pulumi:providers:aws::default_6_18_2",
-		Olds: mustStruct(t, map[string]any{}),
-		News: mustStruct(t, map[string]any{
+	resp, err := provider.CheckConfig2(context.Background(), &pulumirpc.CheckConfigRequest{
+		Urn:       "urn:pulumi:dev::aws_no_creds::pulumi:providers:aws::default_6_18_2",
+		OldInputs: mustStruct(t, map[string]any{}),
+		NewInputs: mustStruct(t, map[string]any{
 			"version": "6.18.2",
 		}),
 	})
@@ -253,7 +313,9 @@ func TestInvalidCredentialsErrorMessage(t *testing.T) {
 	assertMessage := "Please see https://www.pulumi.com/registry/packages/aws/installation-configuration/ " +
 		"for more information about providing credentials."
 	require.Equal(t, 1, strings.Count(reason, assertMessage))
-	require.Contains(t, reason, "run `pulumi env setup aws`")
+	require.NotContains(t, reason, "pulumi env setup")
+	require.Equal(t, pulumirpc.Hint_DYNAMIC_CREDENTIALS, resp.Failures[0].GetHint().GetKind())
+	require.Contains(t, resp.Failures[0].GetHint().GetMessage(), "pulumi env setup aws")
 }
 
 func TestCheckConfigRejectsLegacyAssumeRoleConfigKey(t *testing.T) {

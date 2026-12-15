@@ -51,14 +51,14 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Import(name="copyAllowed", required=true)
     private Output<String> copyAllowed;
 
     /**
-     * @return Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> copyAllowed() {
@@ -81,14 +81,14 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Import(name="deepLinkAllowed")
     private @Nullable Output<String> deepLinkAllowed;
 
     /**
-     * @return Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Optional<Output<String>> deepLinkAllowed() {
@@ -111,14 +111,14 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Import(name="downloadAllowed", required=true)
     private Output<String> downloadAllowed;
 
     /**
-     * @return Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> downloadAllowed() {
@@ -141,14 +141,14 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Import(name="pasteAllowed", required=true)
     private Output<String> pasteAllowed;
 
     /**
-     * @return Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> pasteAllowed() {
@@ -156,14 +156,14 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     @Import(name="printAllowed", required=true)
     private Output<String> printAllowed;
 
     /**
-     * @return Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
      * 
      */
     public Output<String> printAllowed() {
@@ -216,7 +216,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      * The following arguments are optional:
      * 
@@ -225,7 +225,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> uploadAllowed;
 
     /**
-     * @return Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+     * @return Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
      * 
      * The following arguments are optional:
      * 
@@ -314,7 +314,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param copyAllowed Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+         * @param copyAllowed Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param copyAllowed Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+         * @param copyAllowed Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deepLinkAllowed Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+         * @param deepLinkAllowed Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deepLinkAllowed Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+         * @param deepLinkAllowed Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -398,7 +398,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param downloadAllowed Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+         * @param downloadAllowed Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -409,7 +409,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param downloadAllowed Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+         * @param downloadAllowed Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -440,7 +440,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pasteAllowed Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+         * @param pasteAllowed Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -451,7 +451,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pasteAllowed Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+         * @param pasteAllowed Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -461,7 +461,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param printAllowed Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+         * @param printAllowed Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -472,7 +472,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param printAllowed Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+         * @param printAllowed Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
          * 
          * @return builder
          * 
@@ -545,7 +545,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param uploadAllowed Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+         * @param uploadAllowed Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
          * 
          * The following arguments are optional:
          * 
@@ -558,7 +558,7 @@ public final class UserSettingsArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param uploadAllowed Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+         * @param uploadAllowed Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
          * 
          * The following arguments are optional:
          * 

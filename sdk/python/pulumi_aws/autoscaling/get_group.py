@@ -265,7 +265,7 @@ class GetGroupResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the Auto Scaling group.
+        Name of the launch template.
         """
         return pulumi.get(self, "name")
 

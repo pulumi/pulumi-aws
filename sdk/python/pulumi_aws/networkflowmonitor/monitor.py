@@ -31,14 +31,14 @@ class MonitorArgs:
         """
         The set of arguments for constructing a Monitor resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['MonitorLocalResourceArgs']]] local_resources: The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor. Cannot be changed after creation.
+        :param pulumi.Input[Sequence[pulumi.Input['MonitorLocalResourceArgs']]] local_resources: Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor. Cannot be changed after creation.
         :param pulumi.Input[_builtins.str] scope_arn: ARN of the scope for the monitor. Cannot be changed after creation.
                
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['MonitorRemoteResourceArgs']]] remote_resources: The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Sequence[pulumi.Input['MonitorRemoteResourceArgs']]] remote_resources: Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "local_resources", local_resources)
         pulumi.set(__self__, "monitor_name", monitor_name)
@@ -56,7 +56,7 @@ class MonitorArgs:
     @pulumi.getter(name="localResources")
     def local_resources(self) -> pulumi.Input[Sequence[pulumi.Input['MonitorLocalResourceArgs']]]:
         """
-        The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         """
         return pulumi.get(self, "local_resources")
 
@@ -68,7 +68,7 @@ class MonitorArgs:
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the monitor. Cannot be changed after creation.
+        Name of the monitor. Cannot be changed after creation.
         """
         return pulumi.get(self, "monitor_name")
 
@@ -106,7 +106,7 @@ class MonitorArgs:
     @pulumi.getter(name="remoteResources")
     def remote_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MonitorRemoteResourceArgs']]]]:
         """
-        The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         """
         return pulumi.get(self, "remote_resources")
 
@@ -118,7 +118,7 @@ class MonitorArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -151,16 +151,16 @@ class _MonitorState:
         """
         Input properties used for looking up and filtering Monitor resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['MonitorLocalResourceArgs']]] local_resources: The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        :param pulumi.Input[Sequence[pulumi.Input['MonitorLocalResourceArgs']]] local_resources: Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         :param pulumi.Input[_builtins.str] monitor_arn: ARN of the monitor.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor. Cannot be changed after creation.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor. Cannot be changed after creation.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['MonitorRemoteResourceArgs']]] remote_resources: The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        :param pulumi.Input[Sequence[pulumi.Input['MonitorRemoteResourceArgs']]] remote_resources: Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         :param pulumi.Input[_builtins.str] scope_arn: ARN of the scope for the monitor. Cannot be changed after creation.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if local_resources is not None:
             pulumi.set(__self__, "local_resources", local_resources)
@@ -185,7 +185,7 @@ class _MonitorState:
     @pulumi.getter(name="localResources")
     def local_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MonitorLocalResourceArgs']]]]:
         """
-        The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         """
         return pulumi.get(self, "local_resources")
 
@@ -209,7 +209,7 @@ class _MonitorState:
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the monitor. Cannot be changed after creation.
+        Name of the monitor. Cannot be changed after creation.
         """
         return pulumi.get(self, "monitor_name")
 
@@ -233,7 +233,7 @@ class _MonitorState:
     @pulumi.getter(name="remoteResources")
     def remote_resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MonitorRemoteResourceArgs']]]]:
         """
-        The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         """
         return pulumi.get(self, "remote_resources")
 
@@ -259,7 +259,7 @@ class _MonitorState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -271,7 +271,7 @@ class _MonitorState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -346,14 +346,14 @@ class Monitor(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorLocalResourceArgs', 'MonitorLocalResourceArgsDict', 'outputs.MonitorLocalResource']]]] local_resources: The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor. Cannot be changed after creation.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorLocalResourceArgs', 'MonitorLocalResourceArgsDict', 'outputs.MonitorLocalResource']]]] local_resources: Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor. Cannot be changed after creation.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRemoteResourceArgs', 'MonitorRemoteResourceArgsDict', 'outputs.MonitorRemoteResource']]]] remote_resources: The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRemoteResourceArgs', 'MonitorRemoteResourceArgsDict', 'outputs.MonitorRemoteResource']]]] remote_resources: Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         :param pulumi.Input[_builtins.str] scope_arn: ARN of the scope for the monitor. Cannot be changed after creation.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         ...
     @overload
@@ -474,16 +474,16 @@ class Monitor(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorLocalResourceArgs', 'MonitorLocalResourceArgsDict', 'outputs.MonitorLocalResource']]]] local_resources: The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorLocalResourceArgs', 'MonitorLocalResourceArgsDict', 'outputs.MonitorLocalResource']]]] local_resources: Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         :param pulumi.Input[_builtins.str] monitor_arn: ARN of the monitor.
-        :param pulumi.Input[_builtins.str] monitor_name: The name of the monitor. Cannot be changed after creation.
+        :param pulumi.Input[_builtins.str] monitor_name: Name of the monitor. Cannot be changed after creation.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRemoteResourceArgs', 'MonitorRemoteResourceArgsDict', 'outputs.MonitorRemoteResource']]]] remote_resources: The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MonitorRemoteResourceArgs', 'MonitorRemoteResourceArgsDict', 'outputs.MonitorRemoteResource']]]] remote_resources: Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         :param pulumi.Input[_builtins.str] scope_arn: ARN of the scope for the monitor. Cannot be changed after creation.
                
                The following arguments are optional:
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -528,7 +528,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="localResources")
     def local_resources(self) -> pulumi.Output[Sequence['outputs.MonitorLocalResource']]:
         """
-        The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         """
         return pulumi.get(self, "local_resources")
 
@@ -544,7 +544,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="monitorName")
     def monitor_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the monitor. Cannot be changed after creation.
+        Name of the monitor. Cannot be changed after creation.
         """
         return pulumi.get(self, "monitor_name")
 
@@ -560,7 +560,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="remoteResources")
     def remote_resources(self) -> pulumi.Output[Optional[Sequence['outputs.MonitorRemoteResource']]]:
         """
-        The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         """
         return pulumi.get(self, "remote_resources")
 
@@ -578,7 +578,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -586,7 +586,7 @@ class Monitor(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

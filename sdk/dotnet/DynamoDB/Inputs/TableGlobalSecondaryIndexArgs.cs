@@ -16,6 +16,7 @@ namespace Pulumi.Aws.DynamoDB.Inputs
         /// Name of the hash key in the index; must be defined as an attribute in the resource. Mutually exclusive with `KeySchema`. Use `KeySchema` instead.
         /// </summary>
         [Input("hashKey")]
+        [Obsolete(@"hash_key is deprecated. Use KeySchema instead.")]
         public Input<string>? HashKey { get; set; }
 
         [Input("keySchemas")]
@@ -64,6 +65,7 @@ namespace Pulumi.Aws.DynamoDB.Inputs
         /// Name of the range key; must be defined as an attribute in the resource. Mutually exclusive with `KeySchema`. Use `KeySchema` instead.
         /// </summary>
         [Input("rangeKey")]
+        [Obsolete(@"range_key is deprecated. Use KeySchema instead.")]
         public Input<string>? RangeKey { get; set; }
 
         /// <summary>

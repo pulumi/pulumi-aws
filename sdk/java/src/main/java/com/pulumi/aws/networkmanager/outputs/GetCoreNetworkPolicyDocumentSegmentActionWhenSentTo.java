@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo {
     /**
-     * @return A list of strings. The list of segments that the `send-via` `action` uses.
+     * @return List of strings. The list of segments that the `send-via` `action` uses.
      * 
      */
     private @Nullable List<String> segments;
 
     private GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo() {}
     /**
-     * @return A list of strings. The list of segments that the `send-via` `action` uses.
+     * @return List of strings. The list of segments that the `send-via` `action` uses.
      * 
      */
     public List<String> segments() {

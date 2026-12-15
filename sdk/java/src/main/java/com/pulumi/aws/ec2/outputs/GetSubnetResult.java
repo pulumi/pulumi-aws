@@ -84,6 +84,11 @@ public final class GetSubnetResult {
      */
     private Boolean mapPublicIpOnLaunch;
     /**
+     * @return Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall.
+     * 
+     */
+    private String networkFirewallConnectivityType;
+    /**
      * @return ARN of the Outpost.
      * 
      */
@@ -210,6 +215,13 @@ public final class GetSubnetResult {
         return this.mapPublicIpOnLaunch;
     }
     /**
+     * @return Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall.
+     * 
+     */
+    public String networkFirewallConnectivityType() {
+        return this.networkFirewallConnectivityType;
+    }
+    /**
      * @return ARN of the Outpost.
      * 
      */
@@ -271,6 +283,7 @@ public final class GetSubnetResult {
         private Boolean ipv6Native;
         private Boolean mapCustomerOwnedIpOnLaunch;
         private Boolean mapPublicIpOnLaunch;
+        private String networkFirewallConnectivityType;
         private String outpostArn;
         private String ownerId;
         private String privateDnsHostnameTypeOnLaunch;
@@ -300,6 +313,7 @@ public final class GetSubnetResult {
     	      this.ipv6Native = defaults.ipv6Native;
     	      this.mapCustomerOwnedIpOnLaunch = defaults.mapCustomerOwnedIpOnLaunch;
     	      this.mapPublicIpOnLaunch = defaults.mapPublicIpOnLaunch;
+    	      this.networkFirewallConnectivityType = defaults.networkFirewallConnectivityType;
     	      this.outpostArn = defaults.outpostArn;
     	      this.ownerId = defaults.ownerId;
     	      this.privateDnsHostnameTypeOnLaunch = defaults.privateDnsHostnameTypeOnLaunch;
@@ -463,6 +477,14 @@ public final class GetSubnetResult {
             return this;
         }
         @CustomType.Setter
+        public Builder networkFirewallConnectivityType(String networkFirewallConnectivityType) {
+            if (networkFirewallConnectivityType == null) {
+              throw new MissingRequiredPropertyException("GetSubnetResult", "networkFirewallConnectivityType");
+            }
+            this.networkFirewallConnectivityType = networkFirewallConnectivityType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder outpostArn(String outpostArn) {
             if (outpostArn == null) {
               throw new MissingRequiredPropertyException("GetSubnetResult", "outpostArn");
@@ -539,6 +561,7 @@ public final class GetSubnetResult {
             _resultValue.ipv6Native = ipv6Native;
             _resultValue.mapCustomerOwnedIpOnLaunch = mapCustomerOwnedIpOnLaunch;
             _resultValue.mapPublicIpOnLaunch = mapPublicIpOnLaunch;
+            _resultValue.networkFirewallConnectivityType = networkFirewallConnectivityType;
             _resultValue.outpostArn = outpostArn;
             _resultValue.ownerId = ownerId;
             _resultValue.privateDnsHostnameTypeOnLaunch = privateDnsHostnameTypeOnLaunch;

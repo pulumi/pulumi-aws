@@ -86,56 +86,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:waf/rule:Rule")
 public class Rule extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the WAF rule.
+     * ARN of the WAF rule.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the WAF rule.
+     * @return ARN of the WAF rule.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
+     * Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
      * 
      */
     @Export(name="metricName", refs={String.class}, tree="[0]")
     private Output<String> metricName;
 
     /**
-     * @return The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
+     * @return Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can&#39;t contain whitespace.
      * 
      */
     public Output<String> metricName() {
         return this.metricName;
     }
     /**
-     * The name or description of the rule.
+     * Name or description of the rule.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the rule.
+     * @return Name or description of the rule.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The objects to include in a rule (documented below).
+     * Objects to include in a rule. See `predicates` Block below for details.
      * 
      */
     @Export(name="predicates", refs={List.class,RulePredicate.class}, tree="[0,1]")
     private Output</* @Nullable */ List<RulePredicate>> predicates;
 
     /**
-     * @return The objects to include in a rule (documented below).
+     * @return Objects to include in a rule. See `predicates` Block below for details.
      * 
      */
     public Output<Optional<List<RulePredicate>>> predicates() {
@@ -156,14 +156,14 @@ public class Rule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

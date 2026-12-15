@@ -236,6 +236,10 @@ export class Subnet extends pulumi.CustomResource {
      */
     declare public readonly mapPublicIpOnLaunch: pulumi.Output<boolean | undefined>;
     /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
+     */
+    declare public /*out*/ readonly networkFirewallConnectivityType: pulumi.Output<string>;
+    /**
      * ARN of the Outpost.
      */
     declare public readonly outpostArn: pulumi.Output<string | undefined>;
@@ -296,6 +300,7 @@ export class Subnet extends pulumi.CustomResource {
             resourceInputs["ipv6NetmaskLength"] = state?.ipv6NetmaskLength;
             resourceInputs["mapCustomerOwnedIpOnLaunch"] = state?.mapCustomerOwnedIpOnLaunch;
             resourceInputs["mapPublicIpOnLaunch"] = state?.mapPublicIpOnLaunch;
+            resourceInputs["networkFirewallConnectivityType"] = state?.networkFirewallConnectivityType;
             resourceInputs["outpostArn"] = state?.outpostArn;
             resourceInputs["ownerId"] = state?.ownerId;
             resourceInputs["privateDnsHostnameTypeOnLaunch"] = state?.privateDnsHostnameTypeOnLaunch;
@@ -332,6 +337,7 @@ export class Subnet extends pulumi.CustomResource {
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["ipv6CidrBlockAssociationId"] = undefined /*out*/;
+            resourceInputs["networkFirewallConnectivityType"] = undefined /*out*/;
             resourceInputs["ownerId"] = undefined /*out*/;
             resourceInputs["tagsAll"] = undefined /*out*/;
         }
@@ -423,6 +429,10 @@ export interface SubnetState {
      * Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
      */
     mapPublicIpOnLaunch?: pulumi.Input<boolean | undefined>;
+    /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
+     */
+    networkFirewallConnectivityType?: pulumi.Input<string | undefined>;
     /**
      * ARN of the Outpost.
      */

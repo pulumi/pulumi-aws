@@ -76,6 +76,8 @@ __all__ = [
     'EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfigArgsDict',
     'EventSourceMappingSourceAccessConfigurationArgs',
     'EventSourceMappingSourceAccessConfigurationArgsDict',
+    'FunctionAcceleratorConfigArgs',
+    'FunctionAcceleratorConfigArgsDict',
     'FunctionCapacityProviderConfigArgs',
     'FunctionCapacityProviderConfigArgsDict',
     'FunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfigArgs',
@@ -1496,6 +1498,34 @@ class EventSourceMappingSourceAccessConfigurationArgs:
     @uri.setter
     def uri(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "uri", value)
+
+
+class FunctionAcceleratorConfigArgsDict(TypedDict):
+    accelerator_memory_size: pulumi.Input[_builtins.int]
+    """
+    Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+    """
+
+@pulumi.input_type
+class FunctionAcceleratorConfigArgs:
+    def __init__(__self__, *,
+                 accelerator_memory_size: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] accelerator_memory_size: Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+        """
+        pulumi.set(__self__, "accelerator_memory_size", accelerator_memory_size)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorMemorySize")
+    def accelerator_memory_size(self) -> pulumi.Input[_builtins.int]:
+        """
+        Minimum accelerator (GPU) memory per execution environment, in GiB. The system provisions instances with at least this amount of accelerator memory. Valid values are `3`, `6`, `12`, `16`, `24`, and `48`.
+        """
+        return pulumi.get(self, "accelerator_memory_size")
+
+    @accelerator_memory_size.setter
+    def accelerator_memory_size(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "accelerator_memory_size", value)
 
 
 class FunctionCapacityProviderConfigArgsDict(TypedDict):

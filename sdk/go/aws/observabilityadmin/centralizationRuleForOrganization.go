@@ -271,9 +271,7 @@ type CentralizationRuleForOrganization struct {
 
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// Configuration block for the centralization rule. See `rule` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the centralization rule. See `rule` Block below.
 	Rule CentralizationRuleForOrganizationRuleOutput `pulumi:"rule"`
 	// ARN of the centralization rule.
 	RuleArn pulumi.StringOutput `pulumi:"ruleArn"`
@@ -328,9 +326,7 @@ func GetCentralizationRuleForOrganization(ctx *pulumi.Context,
 type centralizationRuleForOrganizationState struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Configuration block for the centralization rule. See `rule` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the centralization rule. See `rule` Block below.
 	Rule *CentralizationRuleForOrganizationRule `pulumi:"rule"`
 	// ARN of the centralization rule.
 	RuleArn *string `pulumi:"ruleArn"`
@@ -350,9 +346,7 @@ type centralizationRuleForOrganizationState struct {
 type CentralizationRuleForOrganizationState struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Configuration block for the centralization rule. See `rule` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the centralization rule. See `rule` Block below.
 	Rule CentralizationRuleForOrganizationRulePtrInput
 	// ARN of the centralization rule.
 	RuleArn pulumi.StringPtrInput
@@ -382,9 +376,7 @@ func CentralizationRuleForOrganizationExists(ctx *pulumi.Context,
 type centralizationRuleForOrganizationArgs struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// Configuration block for the centralization rule. See `rule` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the centralization rule. See `rule` Block below.
 	Rule CentralizationRuleForOrganizationRule `pulumi:"rule"`
 	// Name of the centralization rule. Must be unique within the organization.
 	RuleName string `pulumi:"ruleName"`
@@ -397,9 +389,7 @@ type centralizationRuleForOrganizationArgs struct {
 type CentralizationRuleForOrganizationArgs struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// Configuration block for the centralization rule. See `rule` below.
-	//
-	// The following arguments are optional:
+	// Configuration block for the centralization rule. See `rule` Block below.
 	Rule CentralizationRuleForOrganizationRuleInput
 	// Name of the centralization rule. Must be unique within the organization.
 	RuleName pulumi.StringInput
@@ -500,9 +490,7 @@ func (o CentralizationRuleForOrganizationOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganization) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// Configuration block for the centralization rule. See `rule` below.
-//
-// The following arguments are optional:
+// Configuration block for the centralization rule. See `rule` Block below.
 func (o CentralizationRuleForOrganizationOutput) Rule() CentralizationRuleForOrganizationRuleOutput {
 	return o.ApplyT(func(v *CentralizationRuleForOrganization) CentralizationRuleForOrganizationRuleOutput { return v.Rule }).(CentralizationRuleForOrganizationRuleOutput)
 }

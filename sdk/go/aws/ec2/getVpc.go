@@ -129,6 +129,8 @@ type LookupVpcResult struct {
 	Ipv6CidrBlockAssociations []GetVpcIpv6CidrBlockAssociationType `pulumi:"ipv6CidrBlockAssociations"`
 	// ID of the main route table associated with this VPC.
 	MainRouteTableId string `pulumi:"mainRouteTableId"`
+	// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
+	NetworkFirewallAssociations []GetVpcNetworkFirewallAssociation `pulumi:"networkFirewallAssociations"`
 	// ID of the AWS account that owns the VPC.
 	OwnerId string `pulumi:"ownerId"`
 	Region  string `pulumi:"region"`
@@ -254,6 +256,11 @@ func (o LookupVpcResultOutput) Ipv6CidrBlockAssociations() GetVpcIpv6CidrBlockAs
 // ID of the main route table associated with this VPC.
 func (o LookupVpcResultOutput) MainRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVpcResult) string { return v.MainRouteTableId }).(pulumi.StringOutput)
+}
+
+// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
+func (o LookupVpcResultOutput) NetworkFirewallAssociations() GetVpcNetworkFirewallAssociationArrayOutput {
+	return o.ApplyT(func(v LookupVpcResult) []GetVpcNetworkFirewallAssociation { return v.NetworkFirewallAssociations }).(GetVpcNetworkFirewallAssociationArrayOutput)
 }
 
 // ID of the AWS account that owns the VPC.

@@ -70,6 +70,27 @@ namespace Pulumi.Aws.NetworkFirewall
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Find an internet gateway firewall by VPC
+        /// 
+        /// AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Aws = Pulumi.Aws;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Aws.NetworkFirewall.GetFirewall.Invoke(new()
+        ///     {
+        ///         Name = exampleAwsVpc.Id,
+        ///         FirewallType = "IGW_FIREWALL",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         public static Task<GetFirewallResult> InvokeAsync(GetFirewallArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetFirewallResult>("aws:networkfirewall/getFirewall:getFirewall", args ?? new GetFirewallArgs(), options.WithDefaults());
@@ -129,6 +150,27 @@ namespace Pulumi.Aws.NetworkFirewall
         ///     {
         ///         Arn = arn,
         ///         Name = "Test",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### Find an internet gateway firewall by VPC
+        /// 
+        /// AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Aws = Pulumi.Aws;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Aws.NetworkFirewall.GetFirewall.Invoke(new()
+        ///     {
+        ///         Name = exampleAwsVpc.Id,
+        ///         FirewallType = "IGW_FIREWALL",
         ///     });
         /// 
         /// });
@@ -196,6 +238,27 @@ namespace Pulumi.Aws.NetworkFirewall
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Find an internet gateway firewall by VPC
+        /// 
+        /// AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Aws = Pulumi.Aws;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Aws.NetworkFirewall.GetFirewall.Invoke(new()
+        ///     {
+        ///         Name = exampleAwsVpc.Id,
+        ///         FirewallType = "IGW_FIREWALL",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         public static Output<GetFirewallResult> Invoke(GetFirewallInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetFirewallResult>("aws:networkfirewall/getFirewall:getFirewall", args ?? new GetFirewallInvokeArgs(), options.WithDefaults());
@@ -205,15 +268,19 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class GetFirewallArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// ARN of the firewall.
+        /// ARN of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("arn")]
         public string? Arn { get; set; }
 
         /// <summary>
-        /// Descriptive name of the firewall.
-        /// 
-        /// One or more of these arguments is required.
+        /// Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `Name` or `Arn`. When `Arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+        /// </summary>
+        [Input("firewallType")]
+        public string? FirewallType { get; set; }
+
+        /// <summary>
+        /// Descriptive name of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("name")]
         public string? Name { get; set; }
@@ -245,15 +312,19 @@ namespace Pulumi.Aws.NetworkFirewall
     public sealed class GetFirewallInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// ARN of the firewall.
+        /// ARN of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// Descriptive name of the firewall.
-        /// 
-        /// One or more of these arguments is required.
+        /// Type of the firewall. Valid values: `FIREWALL`, `IGW_FIREWALL`. Set to `IGW_FIREWALL` to look up an internet gateway firewall by `Name` or `Arn`. When `Arn` is supplied, the type must match its resource type. Defaults to `FIREWALL`.
+        /// </summary>
+        [Input("firewallType")]
+        public Input<string>? FirewallType { get; set; }
+
+        /// <summary>
+        /// Descriptive name of the firewall. One or more of `Arn` and `Name` is required.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -286,12 +357,9 @@ namespace Pulumi.Aws.NetworkFirewall
     [OutputType]
     public sealed class GetFirewallResult
     {
-        /// <summary>
-        /// ARN of the firewall.
-        /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// Indicates whether the firewall is protected against changes to its Availability Zone configuration.
+        /// Whether the firewall is protected against changes to its Availability Zone configuration.
         /// </summary>
         public readonly bool AvailabilityZoneChangeProtection;
         /// <summary>
@@ -299,7 +367,7 @@ namespace Pulumi.Aws.NetworkFirewall
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallAvailabilityZoneMappingResult> AvailabilityZoneMappings;
         /// <summary>
-        /// A flag indicating whether the firewall is protected against deletion.
+        /// Whether the firewall is protected against deletion.
         /// </summary>
         public readonly bool DeleteProtection;
         /// <summary>
@@ -319,24 +387,26 @@ namespace Pulumi.Aws.NetworkFirewall
         /// </summary>
         public readonly string FirewallPolicyArn;
         /// <summary>
-        /// A flag indicating whether the firewall is protected against a change to the firewall policy association.
+        /// Whether the firewall is protected against a change to the firewall policy association.
         /// </summary>
         public readonly bool FirewallPolicyChangeProtection;
         /// <summary>
         /// Nested list of information about the current status of the firewall.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallFirewallStatusResult> FirewallStatuses;
+        public readonly string FirewallType;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Descriptive name of the firewall.
+        /// Internet gateway firewall settings. Only set for internet gateway firewalls.
         /// </summary>
+        public readonly ImmutableArray<Outputs.GetFirewallIgwFirewallConfigurationResult> IgwFirewallConfigurations;
         public readonly string Name;
         public readonly string Region;
         /// <summary>
-        /// A flag indicating whether the firewall is protected against changes to the subnet associations.
+        /// Whether the firewall is protected against changes to the subnet associations.
         /// </summary>
         public readonly bool SubnetChangeProtection;
         /// <summary>
@@ -348,11 +418,11 @@ namespace Pulumi.Aws.NetworkFirewall
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The unique identifier of the transit gateway associated with this firewall.
+        /// Unique identifier of the transit gateway associated with this firewall.
         /// </summary>
         public readonly string TransitGatewayId;
         /// <summary>
-        /// The AWS account ID that owns the transit gateway.
+        /// AWS account ID that owns the transit gateway.
         /// </summary>
         public readonly string TransitGatewayOwnerAccountId;
         /// <summary>
@@ -386,7 +456,11 @@ namespace Pulumi.Aws.NetworkFirewall
 
             ImmutableArray<Outputs.GetFirewallFirewallStatusResult> firewallStatuses,
 
+            string firewallType,
+
             string id,
+
+            ImmutableArray<Outputs.GetFirewallIgwFirewallConfigurationResult> igwFirewallConfigurations,
 
             string name,
 
@@ -416,7 +490,9 @@ namespace Pulumi.Aws.NetworkFirewall
             FirewallPolicyArn = firewallPolicyArn;
             FirewallPolicyChangeProtection = firewallPolicyChangeProtection;
             FirewallStatuses = firewallStatuses;
+            FirewallType = firewallType;
             Id = id;
+            IgwFirewallConfigurations = igwFirewallConfigurations;
             Name = name;
             Region = region;
             SubnetChangeProtection = subnetChangeProtection;

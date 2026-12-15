@@ -46,14 +46,14 @@ public final class WebAclAssociationState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the WAF Regional WebACL to create an association.
+     * ID of the WAF Regional WebACL to create an association.
      * 
      */
     @Import(name="webAclId")
     private @Nullable Output<String> webAclId;
 
     /**
-     * @return The ID of the WAF Regional WebACL to create an association.
+     * @return ID of the WAF Regional WebACL to create an association.
      * 
      */
     public Optional<Output<String>> webAclId() {
@@ -129,7 +129,7 @@ public final class WebAclAssociationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param webAclId The ID of the WAF Regional WebACL to create an association.
+         * @param webAclId ID of the WAF Regional WebACL to create an association.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class WebAclAssociationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param webAclId The ID of the WAF Regional WebACL to create an association.
+         * @param webAclId ID of the WAF Regional WebACL to create an association.
          * 
          * @return builder
          * 

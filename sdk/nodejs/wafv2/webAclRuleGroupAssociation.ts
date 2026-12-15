@@ -328,7 +328,7 @@ export class WebAclRuleGroupAssociation extends pulumi.CustomResource {
     declare public readonly ruleName: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.wafv2.WebAclRuleGroupAssociationTimeouts | undefined>;
     /**
-     * Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      */
     declare public readonly visibilityConfig: pulumi.Output<outputs.wafv2.WebAclRuleGroupAssociationVisibilityConfig | undefined>;
     /**
@@ -416,7 +416,7 @@ export interface WebAclRuleGroupAssociationState {
     ruleName?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationTimeouts | undefined>;
     /**
-     * Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      */
     visibilityConfig?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationVisibilityConfig | undefined>;
     /**
@@ -457,7 +457,7 @@ export interface WebAclRuleGroupAssociationArgs {
     ruleName: pulumi.Input<string>;
     timeouts?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationTimeouts | undefined>;
     /**
-     * Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+     * Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
      */
     visibilityConfig?: pulumi.Input<inputs.wafv2.WebAclRuleGroupAssociationVisibilityConfig | undefined>;
     /**

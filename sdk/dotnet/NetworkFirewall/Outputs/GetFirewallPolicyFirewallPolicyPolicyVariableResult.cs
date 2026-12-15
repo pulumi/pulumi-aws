@@ -13,6 +13,9 @@ namespace Pulumi.Aws.NetworkFirewall.Outputs
     [OutputType]
     public sealed class GetFirewallPolicyFirewallPolicyPolicyVariableResult
     {
+        /// <summary>
+        /// Variables used to override default Suricata settings. See `RuleVariables` Block below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableResult> RuleVariables;
 
         [OutputConstructor]

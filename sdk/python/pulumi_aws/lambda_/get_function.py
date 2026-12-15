@@ -27,7 +27,10 @@ class GetFunctionResult:
     """
     A collection of values returned by getFunction.
     """
-    def __init__(__self__, architectures=None, arn=None, capacity_provider_configs=None, code_sha256=None, code_signing_config_arn=None, dead_letter_config=None, description=None, durable_configs=None, environment=None, ephemeral_storages=None, file_system_configs=None, function_name=None, handler=None, id=None, image_uri=None, invoke_arn=None, kms_key_arn=None, last_modified=None, layers=None, logging_configs=None, memory_size=None, qualified_arn=None, qualified_invoke_arn=None, qualifier=None, region=None, reserved_concurrent_executions=None, response_streaming_invoke_arn=None, role=None, runtime=None, signing_job_arn=None, signing_profile_version_arn=None, source_code_hash=None, source_code_size=None, source_kms_key_arn=None, tags=None, tenancy_configs=None, timeout=None, tracing_config=None, version=None, vpc_config=None):
+    def __init__(__self__, accelerator_configs=None, architectures=None, arn=None, capacity_provider_configs=None, code_sha256=None, code_signing_config_arn=None, dead_letter_config=None, description=None, durable_configs=None, environment=None, ephemeral_storages=None, file_system_configs=None, function_name=None, handler=None, id=None, image_uri=None, invoke_arn=None, kms_key_arn=None, last_modified=None, layers=None, logging_configs=None, memory_size=None, qualified_arn=None, qualified_invoke_arn=None, qualifier=None, region=None, reserved_concurrent_executions=None, response_streaming_invoke_arn=None, role=None, runtime=None, signing_job_arn=None, signing_profile_version_arn=None, source_code_hash=None, source_code_size=None, source_kms_key_arn=None, tags=None, tenancy_configs=None, timeout=None, tracing_config=None, version=None, vpc_config=None):
+        if accelerator_configs and not isinstance(accelerator_configs, list):
+            raise TypeError("Expected argument 'accelerator_configs' to be a list")
+        pulumi.set(__self__, "accelerator_configs", accelerator_configs)
         if architectures and not isinstance(architectures, list):
             raise TypeError("Expected argument 'architectures' to be a list")
         pulumi.set(__self__, "architectures", architectures)
@@ -148,6 +151,14 @@ class GetFunctionResult:
         if vpc_config and not isinstance(vpc_config, dict):
             raise TypeError("Expected argument 'vpc_config' to be a dict")
         pulumi.set(__self__, "vpc_config", vpc_config)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorConfigs")
+    def accelerator_configs(self) -> Sequence['outputs.GetFunctionAcceleratorConfigResult']:
+        """
+        Accelerator (GPU) resource requirements for the Lambda function. See `accelerator_config` below.
+        """
+        return pulumi.get(self, "accelerator_configs")
 
     @_builtins.property
     @pulumi.getter
@@ -468,6 +479,7 @@ class AwaitableGetFunctionResult(GetFunctionResult):
         if False:
             yield self
         return GetFunctionResult(
+            accelerator_configs=self.accelerator_configs,
             architectures=self.architectures,
             arn=self.arn,
             capacity_provider_configs=self.capacity_provider_configs,
@@ -637,6 +649,7 @@ def get_function(function_name: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('aws:lambda/getFunction:getFunction', __args__, opts=opts, typ=GetFunctionResult).value
 
     return AwaitableGetFunctionResult(
+        accelerator_configs=pulumi.get(__ret__, 'accelerator_configs'),
         architectures=pulumi.get(__ret__, 'architectures'),
         arn=pulumi.get(__ret__, 'arn'),
         capacity_provider_configs=pulumi.get(__ret__, 'capacity_provider_configs'),
@@ -803,6 +816,7 @@ def get_function_output(function_name: pulumi.Input[Optional[_builtins.str]] = N
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aws:lambda/getFunction:getFunction', __args__, opts=opts, typ=GetFunctionResult)
     return __ret__.apply(lambda __response__: GetFunctionResult(
+        accelerator_configs=pulumi.get(__response__, 'accelerator_configs'),
         architectures=pulumi.get(__response__, 'architectures'),
         arn=pulumi.get(__response__, 'arn'),
         capacity_provider_configs=pulumi.get(__response__, 'capacity_provider_configs'),

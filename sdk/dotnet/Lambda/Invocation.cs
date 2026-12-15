@@ -60,7 +60,7 @@ namespace Pulumi.Aws.Lambda
     ///         ["initializationResult"] = Std.Jsondecode.Invoke(new()
     ///         {
     ///             Input = exampleInvocation.Result,
-    ///         }).Apply(invoke =&gt; invoke.Result?.Status),
+    ///         }).Apply(invoke =&gt; invoke.Result["status"]),
     ///     };
     /// });
     /// ```

@@ -27,9 +27,9 @@ class SizeConstraintSetArgs:
         """
         The set of arguments for constructing a SizeConstraintSet resource.
 
-        :param pulumi.Input[_builtins.str] name: The name or description of the Size Constraint Set.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Specifies the parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -42,7 +42,7 @@ class SizeConstraintSetArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the Size Constraint Set.
+        Name or description of the Size Constraint Set.
         """
         return pulumi.get(self, "name")
 
@@ -66,7 +66,7 @@ class SizeConstraintSetArgs:
     @pulumi.getter(name="sizeConstraints")
     def size_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]]]:
         """
-        Specifies the parts of web requests that you want to inspect the size of.
+        Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         return pulumi.get(self, "size_constraints")
 
@@ -85,9 +85,10 @@ class _SizeConstraintSetState:
         """
         Input properties used for looking up and filtering SizeConstraintSet resources.
 
-        :param pulumi.Input[_builtins.str] name: The name or description of the Size Constraint Set.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF Size Constraint Set.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Specifies the parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -101,6 +102,9 @@ class _SizeConstraintSetState:
     @_builtins.property
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ARN of the WAF Size Constraint Set.
+        """
         return pulumi.get(self, "arn")
 
     @arn.setter
@@ -111,7 +115,7 @@ class _SizeConstraintSetState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the Size Constraint Set.
+        Name or description of the Size Constraint Set.
         """
         return pulumi.get(self, "name")
 
@@ -135,7 +139,7 @@ class _SizeConstraintSetState:
     @pulumi.getter(name="sizeConstraints")
     def size_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]]]:
         """
-        Specifies the parts of web requests that you want to inspect the size of.
+        Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         return pulumi.get(self, "size_constraints")
 
@@ -186,9 +190,9 @@ class SizeConstraintSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Size Constraint Set.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Specifies the parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         ...
     @overload
@@ -278,9 +282,10 @@ class SizeConstraintSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Size Constraint Set.
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF Size Constraint Set.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Specifies the parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -309,13 +314,16 @@ class SizeConstraintSet(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
+        """
+        ARN of the WAF Size Constraint Set.
+        """
         return pulumi.get(self, "arn")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the Size Constraint Set.
+        Name or description of the Size Constraint Set.
         """
         return pulumi.get(self, "name")
 
@@ -331,7 +339,7 @@ class SizeConstraintSet(pulumi.CustomResource):
     @pulumi.getter(name="sizeConstraints")
     def size_constraints(self) -> pulumi.Output[Optional[Sequence['outputs.SizeConstraintSetSizeConstraint']]]:
         """
-        Specifies the parts of web requests that you want to inspect the size of.
+        Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         return pulumi.get(self, "size_constraints")
 

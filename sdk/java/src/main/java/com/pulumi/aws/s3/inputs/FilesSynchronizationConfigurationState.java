@@ -69,14 +69,14 @@ public final class FilesSynchronizationConfigurationState extends com.pulumi.res
     }
 
     /**
-     * Latest synchronization configuration version number.
+     * Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
      * 
      */
     @Import(name="latestVersionNumber")
     private @Nullable Output<Integer> latestVersionNumber;
 
     /**
-     * @return Latest synchronization configuration version number.
+     * @return Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
      * 
      */
     public Optional<Output<Integer>> latestVersionNumber() {
@@ -216,7 +216,7 @@ public final class FilesSynchronizationConfigurationState extends com.pulumi.res
         }
 
         /**
-         * @param latestVersionNumber Latest synchronization configuration version number.
+         * @param latestVersionNumber Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class FilesSynchronizationConfigurationState extends com.pulumi.res
         }
 
         /**
-         * @param latestVersionNumber Latest synchronization configuration version number.
+         * @param latestVersionNumber Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
          * 
          * @return builder
          * 

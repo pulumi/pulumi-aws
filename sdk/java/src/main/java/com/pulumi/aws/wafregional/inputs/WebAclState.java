@@ -36,14 +36,14 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL.
+     * Action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      * 
      */
     @Import(name="defaultAction")
     private @Nullable Output<WebAclDefaultActionArgs> defaultAction;
 
     /**
-     * @return The action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL.
+     * @return Action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      * 
      */
     public Optional<Output<WebAclDefaultActionArgs>> defaultAction() {
@@ -51,14 +51,14 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration block to enable WAF logging. Detailed below.
+     * Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      * 
      */
     @Import(name="loggingConfiguration")
     private @Nullable Output<WebAclLoggingConfigurationArgs> loggingConfiguration;
 
     /**
-     * @return Configuration block to enable WAF logging. Detailed below.
+     * @return Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      * 
      */
     public Optional<Output<WebAclLoggingConfigurationArgs>> loggingConfiguration() {
@@ -66,14 +66,14 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description for the Amazon CloudWatch metric of this web ACL.
+     * Name or description for the Amazon CloudWatch metric of this web ACL.
      * 
      */
     @Import(name="metricName")
     private @Nullable Output<String> metricName;
 
     /**
-     * @return The name or description for the Amazon CloudWatch metric of this web ACL.
+     * @return Name or description for the Amazon CloudWatch metric of this web ACL.
      * 
      */
     public Optional<Output<String>> metricName() {
@@ -81,14 +81,14 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name or description of the web ACL.
+     * Name or description of the web ACL.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name or description of the web ACL.
+     * @return Name or description of the web ACL.
      * 
      */
     public Optional<Output<String>> name() {
@@ -111,14 +111,14 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Set of configuration blocks containing rules for the web ACL. Detailed below.
+     * Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
      * 
      */
     @Import(name="rules")
     private @Nullable Output<List<WebAclRuleArgs>> rules;
 
     /**
-     * @return Set of configuration blocks containing rules for the web ACL. Detailed below.
+     * @return Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
      * 
      */
     public Optional<Output<List<WebAclRuleArgs>>> rules() {
@@ -141,14 +141,14 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Import(name="tagsAll")
     private @Nullable Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Optional<Output<Map<String,String>>> tagsAll() {
@@ -209,7 +209,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultAction The action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL.
+         * @param defaultAction Action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultAction The action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL.
+         * @param defaultAction Action that you want AWS WAF Regional to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loggingConfiguration Configuration block to enable WAF logging. Detailed below.
+         * @param loggingConfiguration Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loggingConfiguration Configuration block to enable WAF logging. Detailed below.
+         * @param loggingConfiguration Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName The name or description for the Amazon CloudWatch metric of this web ACL.
+         * @param metricName Name or description for the Amazon CloudWatch metric of this web ACL.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metricName The name or description for the Amazon CloudWatch metric of this web ACL.
+         * @param metricName Name or description for the Amazon CloudWatch metric of this web ACL.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the web ACL.
+         * @param name Name or description of the web ACL.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name or description of the web ACL.
+         * @param name Name or description of the web ACL.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules Set of configuration blocks containing rules for the web ACL. Detailed below.
+         * @param rules Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules Set of configuration blocks containing rules for the web ACL. Detailed below.
+         * @param rules Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules Set of configuration blocks containing rules for the web ACL. Detailed below.
+         * @param rules Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 
@@ -377,7 +377,7 @@ public final class WebAclState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tagsAll A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+         * @param tagsAll Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
          * 
          * @return builder
          * 

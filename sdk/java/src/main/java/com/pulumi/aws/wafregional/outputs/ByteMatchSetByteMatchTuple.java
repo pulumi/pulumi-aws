@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ByteMatchSetByteMatchTuple {
     /**
-     * @return Settings for the ByteMatchTuple. FieldToMatch documented below.
+     * @return Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
      * 
      */
     private ByteMatchSetByteMatchTupleFieldToMatch fieldToMatch;
@@ -24,21 +24,19 @@ public final class ByteMatchSetByteMatchTuple {
      */
     private String positionalConstraint;
     /**
-     * @return The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+     * @return Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
      * 
      */
     private @Nullable String targetString;
     /**
-     * @return The formatting way for web request.
-     * 
-     * FieldToMatch(field_to_match) support following:
+     * @return Formatting way for web request.
      * 
      */
     private String textTransformation;
 
     private ByteMatchSetByteMatchTuple() {}
     /**
-     * @return Settings for the ByteMatchTuple. FieldToMatch documented below.
+     * @return Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
      * 
      */
     public ByteMatchSetByteMatchTupleFieldToMatch fieldToMatch() {
@@ -52,16 +50,14 @@ public final class ByteMatchSetByteMatchTuple {
         return this.positionalConstraint;
     }
     /**
-     * @return The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+     * @return Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
      * 
      */
     public Optional<String> targetString() {
         return Optional.ofNullable(this.targetString);
     }
     /**
-     * @return The formatting way for web request.
-     * 
-     * FieldToMatch(field_to_match) support following:
+     * @return Formatting way for web request.
      * 
      */
     public String textTransformation() {

@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['RouteArgs', 'Route']
 
@@ -302,6 +304,7 @@ class _RouteState:
                  destination_prefix_list_id: pulumi.Input[Optional[_builtins.str]] = None,
                  egress_only_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 igw_firewalls: pulumi.Input[Optional[Sequence[pulumi.Input['RouteIgwFirewallArgs']]]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_owner_id: pulumi.Input[Optional[_builtins.str]] = None,
                  local_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -327,6 +330,7 @@ class _RouteState:
                One of the following target arguments must be supplied:
         :param pulumi.Input[_builtins.str] egress_only_gateway_id: Identifier of a VPC Egress Only Internet Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
+        :param pulumi.Input[Sequence[pulumi.Input['RouteIgwFirewallArgs']]] igw_firewalls: Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
         :param pulumi.Input[_builtins.str] instance_id: Identifier of an EC2 instance.
         :param pulumi.Input[_builtins.str] instance_owner_id: The AWS account ID of the owner of the EC2 instance.
         :param pulumi.Input[_builtins.str] local_gateway_id: Identifier of a Outpost local gateway.
@@ -359,6 +363,8 @@ class _RouteState:
             pulumi.set(__self__, "egress_only_gateway_id", egress_only_gateway_id)
         if gateway_id is not None:
             pulumi.set(__self__, "gateway_id", gateway_id)
+        if igw_firewalls is not None:
+            pulumi.set(__self__, "igw_firewalls", igw_firewalls)
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
         if instance_owner_id is not None:
@@ -471,6 +477,18 @@ class _RouteState:
     @gateway_id.setter
     def gateway_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "gateway_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="igwFirewalls")
+    def igw_firewalls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RouteIgwFirewallArgs']]]]:
+        """
+        Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+        """
+        return pulumi.get(self, "igw_firewalls")
+
+    @igw_firewalls.setter
+    def igw_firewalls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RouteIgwFirewallArgs']]]]):
+        pulumi.set(self, "igw_firewalls", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -901,6 +919,7 @@ class Route(pulumi.CustomResource):
             __props__.__dict__["transit_gateway_id"] = transit_gateway_id
             __props__.__dict__["vpc_endpoint_id"] = vpc_endpoint_id
             __props__.__dict__["vpc_peering_connection_id"] = vpc_peering_connection_id
+            __props__.__dict__["igw_firewalls"] = None
             __props__.__dict__["instance_id"] = None
             __props__.__dict__["instance_owner_id"] = None
             __props__.__dict__["origin"] = None
@@ -922,6 +941,7 @@ class Route(pulumi.CustomResource):
             destination_prefix_list_id: pulumi.Input[Optional[_builtins.str]] = None,
             egress_only_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
             gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+            igw_firewalls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RouteIgwFirewallArgs', 'RouteIgwFirewallArgsDict', 'outputs.RouteIgwFirewall']]]]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             instance_owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             local_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -951,6 +971,7 @@ class Route(pulumi.CustomResource):
                One of the following target arguments must be supplied:
         :param pulumi.Input[_builtins.str] egress_only_gateway_id: Identifier of a VPC Egress Only Internet Gateway.
         :param pulumi.Input[_builtins.str] gateway_id: Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RouteIgwFirewallArgs', 'RouteIgwFirewallArgsDict', 'outputs.RouteIgwFirewall']]]] igw_firewalls: Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
         :param pulumi.Input[_builtins.str] instance_id: Identifier of an EC2 instance.
         :param pulumi.Input[_builtins.str] instance_owner_id: The AWS account ID of the owner of the EC2 instance.
         :param pulumi.Input[_builtins.str] local_gateway_id: Identifier of a Outpost local gateway.
@@ -980,6 +1001,7 @@ class Route(pulumi.CustomResource):
         __props__.__dict__["destination_prefix_list_id"] = destination_prefix_list_id
         __props__.__dict__["egress_only_gateway_id"] = egress_only_gateway_id
         __props__.__dict__["gateway_id"] = gateway_id
+        __props__.__dict__["igw_firewalls"] = igw_firewalls
         __props__.__dict__["instance_id"] = instance_id
         __props__.__dict__["instance_owner_id"] = instance_owner_id
         __props__.__dict__["local_gateway_id"] = local_gateway_id
@@ -1005,6 +1027,7 @@ class Route(pulumi.CustomResource):
             destination_prefix_list_id: pulumi.Input[Optional[_builtins.str]] = None,
             egress_only_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
             gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+            igw_firewalls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RouteIgwFirewallArgs', 'RouteIgwFirewallArgsDict', 'outputs.RouteIgwFirewall']]]]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             instance_owner_id: pulumi.Input[Optional[_builtins.str]] = None,
             local_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1026,6 +1049,7 @@ class Route(pulumi.CustomResource):
         __props__["destinationPrefixListId"] = destination_prefix_list_id
         __props__["egressOnlyGatewayId"] = egress_only_gateway_id
         __props__["gatewayId"] = gateway_id
+        __props__["igwFirewalls"] = igw_firewalls
         __props__["instanceId"] = instance_id
         __props__["instanceOwnerId"] = instance_owner_id
         __props__["localGatewayId"] = local_gateway_id
@@ -1098,6 +1122,14 @@ class Route(pulumi.CustomResource):
         Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
         """
         return pulumi.get(self, "gateway_id")
+
+    @_builtins.property
+    @pulumi.getter(name="igwFirewalls")
+    def igw_firewalls(self) -> pulumi.Output[Sequence['outputs.RouteIgwFirewall']]:
+        """
+        Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+        """
+        return pulumi.get(self, "igw_firewalls")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")

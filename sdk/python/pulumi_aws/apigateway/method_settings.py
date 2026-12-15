@@ -211,8 +211,6 @@ class MethodSettings(pulumi.CustomResource):
 
         ## Example Usage
 
-        ### End-to-end
-
         ### Off
 
         ```python
@@ -308,8 +306,6 @@ class MethodSettings(pulumi.CustomResource):
         > **NOTE:** We recommend using this resource in conjunction with the `apigateway.Stage` resource instead of a stage managed by the `apigateway.Deployment` resource optional `stage_name` argument. Stages managed by the `apigateway.Deployment` resource are recreated on redeployment and this resource will require a second apply to recreate the method settings.
 
         ## Example Usage
-
-        ### End-to-end
 
         ### Off
 

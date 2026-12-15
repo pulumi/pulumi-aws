@@ -67,35 +67,35 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:networkmonitor/monitor:Monitor")
 public class Monitor extends com.pulumi.resources.CustomResource {
     /**
-     * The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      * 
      */
     @Export(name="aggregationPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> aggregationPeriod;
 
     /**
-     * @return The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+     * @return Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
      * 
      */
     public Output<Integer> aggregationPeriod() {
         return this.aggregationPeriod;
     }
     /**
-     * The ARN of the monitor.
+     * ARN of the monitor.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the monitor.
+     * @return ARN of the monitor.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The name of the monitor.
+     * Name of the monitor.
      * 
      * The following arguments are optional:
      * 
@@ -104,7 +104,7 @@ public class Monitor extends com.pulumi.resources.CustomResource {
     private Output<String> monitorName;
 
     /**
-     * @return The name of the monitor.
+     * @return Name of the monitor.
      * 
      * The following arguments are optional:
      * 
@@ -141,14 +141,14 @@ public class Monitor extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

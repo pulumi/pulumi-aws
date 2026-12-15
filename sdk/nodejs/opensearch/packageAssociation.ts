@@ -91,6 +91,9 @@ export class PackageAssociation extends pulumi.CustomResource {
      * Internal ID of the package to associate with a domain.
      */
     declare public readonly packageId: pulumi.Output<string>;
+    /**
+     * Reference path for the package.
+     */
     declare public /*out*/ readonly referencePath: pulumi.Output<string>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -144,6 +147,9 @@ export interface PackageAssociationState {
      * Internal ID of the package to associate with a domain.
      */
     packageId?: pulumi.Input<string | undefined>;
+    /**
+     * Reference path for the package.
+     */
     referencePath?: pulumi.Input<string | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.

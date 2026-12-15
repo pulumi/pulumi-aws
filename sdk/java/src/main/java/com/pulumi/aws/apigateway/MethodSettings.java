@@ -21,8 +21,6 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
- * ### End-to-end
- * 
  * ### Off
  * 
  * <pre>

@@ -92,19 +92,19 @@ export class Workspace extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the bundle for the WorkSpace.
+     * ID of the bundle for the WorkSpace.
      */
     declare public readonly bundleId: pulumi.Output<string>;
     /**
-     * The name of the WorkSpace, as seen by the operating system.
+     * Name of the WorkSpace, as seen by the operating system.
      */
     declare public /*out*/ readonly computerName: pulumi.Output<string>;
     /**
-     * The ID of the directory for the WorkSpace.
+     * ID of the directory for the WorkSpace.
      */
     declare public readonly directoryId: pulumi.Output<string>;
     /**
-     * The IP address of the WorkSpace.
+     * IP address of the WorkSpace.
      */
     declare public /*out*/ readonly ipAddress: pulumi.Output<string>;
     /**
@@ -112,35 +112,35 @@ export class Workspace extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Indicates whether the data stored on the root volume is encrypted.
+     * Whether the data stored on the root volume is encrypted.
      */
     declare public readonly rootVolumeEncryptionEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The operational state of the WorkSpace.
+     * Operational state of the WorkSpace.
      */
     declare public /*out*/ readonly state: pulumi.Output<string>;
     /**
-     * The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
-     * The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+     * User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
      */
     declare public readonly userName: pulumi.Output<string>;
     /**
-     * Indicates whether the data stored on the user volume is encrypted.
+     * Whether the data stored on the user volume is encrypted.
      */
     declare public readonly userVolumeEncryptionEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+     * ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
      */
     declare public readonly volumeEncryptionKey: pulumi.Output<string | undefined>;
     /**
-     * The WorkSpace properties.
+     * WorkSpace properties. Defined below.
      */
     declare public readonly workspaceProperties: pulumi.Output<outputs.workspaces.WorkspaceWorkspaceProperties>;
 
@@ -205,19 +205,19 @@ export class Workspace extends pulumi.CustomResource {
  */
 export interface WorkspaceState {
     /**
-     * The ID of the bundle for the WorkSpace.
+     * ID of the bundle for the WorkSpace.
      */
     bundleId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the WorkSpace, as seen by the operating system.
+     * Name of the WorkSpace, as seen by the operating system.
      */
     computerName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the directory for the WorkSpace.
+     * ID of the directory for the WorkSpace.
      */
     directoryId?: pulumi.Input<string | undefined>;
     /**
-     * The IP address of the WorkSpace.
+     * IP address of the WorkSpace.
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
@@ -225,35 +225,35 @@ export interface WorkspaceState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether the data stored on the root volume is encrypted.
+     * Whether the data stored on the root volume is encrypted.
      */
     rootVolumeEncryptionEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The operational state of the WorkSpace.
+     * Operational state of the WorkSpace.
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+     * User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
      */
     userName?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether the data stored on the user volume is encrypted.
+     * Whether the data stored on the user volume is encrypted.
      */
     userVolumeEncryptionEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+     * ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
      */
     volumeEncryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The WorkSpace properties.
+     * WorkSpace properties. Defined below.
      */
     workspaceProperties?: pulumi.Input<inputs.workspaces.WorkspaceWorkspaceProperties | undefined>;
 }
@@ -263,11 +263,11 @@ export interface WorkspaceState {
  */
 export interface WorkspaceArgs {
     /**
-     * The ID of the bundle for the WorkSpace.
+     * ID of the bundle for the WorkSpace.
      */
     bundleId: pulumi.Input<string>;
     /**
-     * The ID of the directory for the WorkSpace.
+     * ID of the directory for the WorkSpace.
      */
     directoryId: pulumi.Input<string>;
     /**
@@ -275,27 +275,27 @@ export interface WorkspaceArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether the data stored on the root volume is encrypted.
+     * Whether the data stored on the root volume is encrypted.
      */
     rootVolumeEncryptionEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+     * User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
      */
     userName: pulumi.Input<string>;
     /**
-     * Indicates whether the data stored on the user volume is encrypted.
+     * Whether the data stored on the user volume is encrypted.
      */
     userVolumeEncryptionEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+     * ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
      */
     volumeEncryptionKey?: pulumi.Input<string | undefined>;
     /**
-     * The WorkSpace properties.
+     * WorkSpace properties. Defined below.
      */
     workspaceProperties?: pulumi.Input<inputs.workspaces.WorkspaceWorkspaceProperties | undefined>;
 }

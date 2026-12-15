@@ -133,14 +133,14 @@ public class FilesSynchronizationConfiguration extends com.pulumi.resources.Cust
         return Codegen.optional(this.importDataRules);
     }
     /**
-     * Latest synchronization configuration version number.
+     * Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
      * 
      */
     @Export(name="latestVersionNumber", refs={Integer.class}, tree="[0]")
     private Output<Integer> latestVersionNumber;
 
     /**
-     * @return Latest synchronization configuration version number.
+     * @return Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
      * 
      */
     public Output<Integer> latestVersionNumber() {

@@ -103,6 +103,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public string? Region { get; set; }
 
         public GetRoute53HealthChecksArgs()
@@ -123,6 +124,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Input<string>? Region { get; set; }
 
         public GetRoute53HealthChecksInvokeArgs()
@@ -143,6 +145,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// <summary>
         /// Region for the health check.
         /// </summary>
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public readonly string Region;
 
         [OutputConstructor]
@@ -155,7 +158,9 @@ namespace Pulumi.Aws.ArcRegionSwitch
         {
             HealthChecks = healthChecks;
             PlanArn = planArn;
+#pragma warning disable CS0618
             Region = region;
+#pragma warning restore CS0618
         }
     }
 }

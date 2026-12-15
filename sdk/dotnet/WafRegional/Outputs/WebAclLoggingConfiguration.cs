@@ -14,11 +14,11 @@ namespace Pulumi.Aws.WafRegional.Outputs
     public sealed class WebAclLoggingConfiguration
     {
         /// <summary>
-        /// ARN of Kinesis Firehose Delivery Stream
+        /// ARN of Kinesis Firehose Delivery Stream.
         /// </summary>
         public readonly string LogDestination;
         /// <summary>
-        /// Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+        /// Configuration block containing parts of the request that you want redacted from the logs. See `RedactedFields` Block below for details.
         /// </summary>
         public readonly Outputs.WebAclLoggingConfigurationRedactedFields? RedactedFields;
 

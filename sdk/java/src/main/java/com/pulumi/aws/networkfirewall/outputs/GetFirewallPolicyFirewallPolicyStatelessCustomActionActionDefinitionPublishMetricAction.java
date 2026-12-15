@@ -11,9 +11,17 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction {
+    /**
+     * @return Set of dimension settings used for Amazon CloudWatch custom metrics. See `dimension` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension> dimensions;
 
     private GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction() {}
+    /**
+     * @return Set of dimension settings used for Amazon CloudWatch custom metrics. See `dimension` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension> dimensions() {
         return this.dimensions;
     }

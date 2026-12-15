@@ -35,14 +35,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
     }
 
     /**
-     * A block argument. Detailed below.
+     * Block argument. Detailed below.
      * 
      */
     @Import(name="conditions", required=true)
     private List<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition> conditions;
 
     /**
-     * @return A block argument. Detailed below.
+     * @return Block argument. Detailed below.
      * 
      */
     public List<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition> conditions() {
@@ -50,14 +50,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
     }
 
     /**
-     * A user-defined description that further helps identify the rule.
+     * User-defined description that further helps identify the rule.
      * 
      */
     @Import(name="description")
     private @Nullable String description;
 
     /**
-     * @return A user-defined description that further helps identify the rule.
+     * @return User-defined description that further helps identify the rule.
      * 
      */
     public Optional<String> description() {
@@ -65,14 +65,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
     }
 
     /**
-     * A set of AWS Region codes where this rule applies.
+     * Set of AWS Region codes where this rule applies.
      * 
      */
     @Import(name="edgeLocations")
     private @Nullable List<String> edgeLocations;
 
     /**
-     * @return A set of AWS Region codes where this rule applies.
+     * @return Set of AWS Region codes where this rule applies.
      * 
      */
     public Optional<List<String>> edgeLocations() {
@@ -80,14 +80,14 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
     }
 
     /**
-     * An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+     * Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
      * 
      */
     @Import(name="ruleNumber", required=true)
     private Integer ruleNumber;
 
     /**
-     * @return An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+     * @return Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
      * 
      */
     public Integer ruleNumber() {
@@ -134,7 +134,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
         }
 
         /**
-         * @param conditions A block argument. Detailed below.
+         * @param conditions Block argument. Detailed below.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
         }
 
         /**
-         * @param conditions A block argument. Detailed below.
+         * @param conditions Block argument. Detailed below.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
         }
 
         /**
-         * @param description A user-defined description that further helps identify the rule.
+         * @param description User-defined description that further helps identify the rule.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
         }
 
         /**
-         * @param edgeLocations A set of AWS Region codes where this rule applies.
+         * @param edgeLocations Set of AWS Region codes where this rule applies.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
         }
 
         /**
-         * @param edgeLocations A set of AWS Region codes where this rule applies.
+         * @param edgeLocations Set of AWS Region codes where this rule applies.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule exten
         }
 
         /**
-         * @param ruleNumber An integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+         * @param ruleNumber Integer from `1` to `65535` indicating the rule&#39;s order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
          * 
          * @return builder
          * 

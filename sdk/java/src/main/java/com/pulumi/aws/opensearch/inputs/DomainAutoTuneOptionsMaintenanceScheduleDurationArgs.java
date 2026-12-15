@@ -31,14 +31,14 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleDurationArgs extends 
     }
 
     /**
-     * An integer specifying the value of the duration of an Auto-Tune maintenance window.
+     * Integer specifying the value of the duration of an Auto-Tune maintenance window.
      * 
      */
     @Import(name="value", required=true)
     private Output<Integer> value;
 
     /**
-     * @return An integer specifying the value of the duration of an Auto-Tune maintenance window.
+     * @return Integer specifying the value of the duration of an Auto-Tune maintenance window.
      * 
      */
     public Output<Integer> value() {
@@ -92,7 +92,7 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleDurationArgs extends 
         }
 
         /**
-         * @param value An integer specifying the value of the duration of an Auto-Tune maintenance window.
+         * @param value Integer specifying the value of the duration of an Auto-Tune maintenance window.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class DomainAutoTuneOptionsMaintenanceScheduleDurationArgs extends 
         }
 
         /**
-         * @param value An integer specifying the value of the duration of an Auto-Tune maintenance window.
+         * @param value Integer specifying the value of the duration of an Auto-Tune maintenance window.
          * 
          * @return builder
          * 

@@ -16,14 +16,14 @@ public final class WebAclLoggingConfigurationRedactedFieldsArgs extends com.pulu
     public static final WebAclLoggingConfigurationRedactedFieldsArgs Empty = new WebAclLoggingConfigurationRedactedFieldsArgs();
 
     /**
-     * Set of configuration blocks for fields to redact. Detailed below.
+     * Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
      * 
      */
     @Import(name="fieldToMatches", required=true)
     private Output<List<WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs>> fieldToMatches;
 
     /**
-     * @return Set of configuration blocks for fields to redact. Detailed below.
+     * @return Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
      * 
      */
     public Output<List<WebAclLoggingConfigurationRedactedFieldsFieldToMatchArgs>> fieldToMatches() {
@@ -55,7 +55,7 @@ public final class WebAclLoggingConfigurationRedactedFieldsArgs extends com.pulu
         }
 
         /**
-         * @param fieldToMatches Set of configuration blocks for fields to redact. Detailed below.
+         * @param fieldToMatches Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class WebAclLoggingConfigurationRedactedFieldsArgs extends com.pulu
         }
 
         /**
-         * @param fieldToMatches Set of configuration blocks for fields to redact. Detailed below.
+         * @param fieldToMatches Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 
@@ -76,7 +76,7 @@ public final class WebAclLoggingConfigurationRedactedFieldsArgs extends com.pulu
         }
 
         /**
-         * @param fieldToMatches Set of configuration blocks for fields to redact. Detailed below.
+         * @param fieldToMatches Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
          * 
          * @return builder
          * 

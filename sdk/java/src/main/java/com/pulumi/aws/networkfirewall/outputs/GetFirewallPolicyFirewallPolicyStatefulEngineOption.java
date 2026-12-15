@@ -12,17 +12,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicyStatefulEngineOption {
+    /**
+     * @return Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout> flowTimeouts;
+    /**
+     * @return How the order of stateful rule evaluation is managed for the policy.
+     * 
+     */
     private String ruleOrder;
+    /**
+     * @return How traffic that has broken midstream is treated.
+     * 
+     */
     private String streamExceptionPolicy;
 
     private GetFirewallPolicyFirewallPolicyStatefulEngineOption() {}
+    /**
+     * @return Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout> flowTimeouts() {
         return this.flowTimeouts;
     }
+    /**
+     * @return How the order of stateful rule evaluation is managed for the policy.
+     * 
+     */
     public String ruleOrder() {
         return this.ruleOrder;
     }
+    /**
+     * @return How traffic that has broken midstream is treated.
+     * 
+     */
     public String streamExceptionPolicy() {
         return this.streamExceptionPolicy;
     }

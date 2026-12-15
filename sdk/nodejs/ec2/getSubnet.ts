@@ -180,6 +180,10 @@ export interface GetSubnetResult {
      */
     readonly mapPublicIpOnLaunch: boolean;
     /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+     */
+    readonly networkFirewallConnectivityType: string;
+    /**
      * ARN of the Outpost.
      */
     readonly outpostArn: string;

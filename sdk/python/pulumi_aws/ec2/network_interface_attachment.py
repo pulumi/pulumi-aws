@@ -115,13 +115,13 @@ class _NetworkInterfaceAttachmentState:
         """
         Input properties used for looking up and filtering NetworkInterfaceAttachment resources.
 
-        :param pulumi.Input[_builtins.str] attachment_id: The ENI Attachment ID.
+        :param pulumi.Input[_builtins.str] attachment_id: ENI Attachment ID.
         :param pulumi.Input[_builtins.int] device_index: Network interface index (int).
         :param pulumi.Input[_builtins.str] instance_id: Instance ID to attach.
         :param pulumi.Input[_builtins.int] network_card_index: Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
         :param pulumi.Input[_builtins.str] network_interface_id: ENI ID to attach.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] status: The status of the Network Interface Attachment.
+        :param pulumi.Input[_builtins.str] status: Status of the Network Interface Attachment.
         """
         if attachment_id is not None:
             pulumi.set(__self__, "attachment_id", attachment_id)
@@ -142,7 +142,7 @@ class _NetworkInterfaceAttachmentState:
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ENI Attachment ID.
+        ENI Attachment ID.
         """
         return pulumi.get(self, "attachment_id")
 
@@ -214,7 +214,7 @@ class _NetworkInterfaceAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Network Interface Attachment.
+        Status of the Network Interface Attachment.
         """
         return pulumi.get(self, "status")
 
@@ -363,13 +363,13 @@ class NetworkInterfaceAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] attachment_id: The ENI Attachment ID.
+        :param pulumi.Input[_builtins.str] attachment_id: ENI Attachment ID.
         :param pulumi.Input[_builtins.int] device_index: Network interface index (int).
         :param pulumi.Input[_builtins.str] instance_id: Instance ID to attach.
         :param pulumi.Input[_builtins.int] network_card_index: Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
         :param pulumi.Input[_builtins.str] network_interface_id: ENI ID to attach.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] status: The status of the Network Interface Attachment.
+        :param pulumi.Input[_builtins.str] status: Status of the Network Interface Attachment.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -408,7 +408,7 @@ class NetworkInterfaceAttachment(pulumi.CustomResource):
     @pulumi.getter(name="attachmentId")
     def attachment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ENI Attachment ID.
+        ENI Attachment ID.
         """
         return pulumi.get(self, "attachment_id")
 
@@ -456,7 +456,7 @@ class NetworkInterfaceAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Network Interface Attachment.
+        Status of the Network Interface Attachment.
         """
         return pulumi.get(self, "status")
 

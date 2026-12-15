@@ -529,6 +529,7 @@ namespace Pulumi.Aws.S3
         /// Account ID of the expected bucket owner. If the bucket is owned by a different account, the request will fail with an HTTP 403 (Access Denied) error.
         /// </summary>
         [Output("expectedBucketOwner")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Output<string> ExpectedBucketOwner { get; private set; } = null!;
 
         /// <summary>
@@ -612,6 +613,7 @@ namespace Pulumi.Aws.S3
         /// Account ID of the expected bucket owner. If the bucket is owned by a different account, the request will fail with an HTTP 403 (Access Denied) error.
         /// </summary>
         [Input("expectedBucketOwner")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Input<string>? ExpectedBucketOwner { get; set; }
 
         /// <summary>
@@ -659,6 +661,7 @@ namespace Pulumi.Aws.S3
         /// Account ID of the expected bucket owner. If the bucket is owned by a different account, the request will fail with an HTTP 403 (Access Denied) error.
         /// </summary>
         [Input("expectedBucketOwner")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Input<string>? ExpectedBucketOwner { get; set; }
 
         /// <summary>

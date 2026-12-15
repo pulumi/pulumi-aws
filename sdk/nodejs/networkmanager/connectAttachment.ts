@@ -154,7 +154,7 @@ export class ConnectAttachment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly resourceArn: pulumi.Output<string>;
     /**
-     * The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      */
     declare public readonly routingPolicyLabel: pulumi.Output<string | undefined>;
     /**
@@ -290,7 +290,7 @@ export interface ConnectAttachmentState {
      */
     resourceArn?: pulumi.Input<string | undefined>;
     /**
-     * The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      */
     routingPolicyLabel?: pulumi.Input<string | undefined>;
     /**
@@ -334,7 +334,7 @@ export interface ConnectAttachmentArgs {
      */
     options: pulumi.Input<inputs.networkmanager.ConnectAttachmentOptions>;
     /**
-     * The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+     * Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
      */
     routingPolicyLabel?: pulumi.Input<string | undefined>;
     /**

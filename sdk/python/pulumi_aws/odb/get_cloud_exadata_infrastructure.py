@@ -280,9 +280,6 @@ class GetCloudExadataInfrastructureResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        Unique identifier of the Exadata infrastructure.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property

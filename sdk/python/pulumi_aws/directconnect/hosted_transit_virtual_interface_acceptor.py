@@ -30,8 +30,8 @@ class HostedTransitVirtualInterfaceAcceptorArgs:
 
         :param pulumi.Input[_builtins.str] dx_gateway_id: The ID of the Direct Connect gateway to which to connect the virtual interface.
         :param pulumi.Input[_builtins.str] virtual_interface_id: The ID of the Direct Connect virtual interface to accept.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -74,7 +74,7 @@ class HostedTransitVirtualInterfaceAcceptorArgs:
     @pulumi.getter(name="prefixPoolAllocatedCountIpv4")
     def prefix_pool_allocated_count_ipv4(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         """
         return pulumi.get(self, "prefix_pool_allocated_count_ipv4")
 
@@ -86,7 +86,7 @@ class HostedTransitVirtualInterfaceAcceptorArgs:
     @pulumi.getter(name="prefixPoolAllocatedCountIpv6")
     def prefix_pool_allocated_count_ipv6(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         """
         return pulumi.get(self, "prefix_pool_allocated_count_ipv6")
 
@@ -135,8 +135,8 @@ class _HostedTransitVirtualInterfaceAcceptorState:
 
         :param pulumi.Input[_builtins.str] arn: The ARN of the virtual interface.
         :param pulumi.Input[_builtins.str] dx_gateway_id: The ID of the Direct Connect gateway to which to connect the virtual interface.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
@@ -187,7 +187,7 @@ class _HostedTransitVirtualInterfaceAcceptorState:
     @pulumi.getter(name="prefixPoolAllocatedCountIpv4")
     def prefix_pool_allocated_count_ipv4(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         """
         return pulumi.get(self, "prefix_pool_allocated_count_ipv4")
 
@@ -199,7 +199,7 @@ class _HostedTransitVirtualInterfaceAcceptorState:
     @pulumi.getter(name="prefixPoolAllocatedCountIpv6")
     def prefix_pool_allocated_count_ipv6(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         """
         return pulumi.get(self, "prefix_pool_allocated_count_ipv6")
 
@@ -315,8 +315,8 @@ class HostedTransitVirtualInterfaceAcceptor(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dx_gateway_id: The ID of the Direct Connect gateway to which to connect the virtual interface.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[_builtins.str] virtual_interface_id: The ID of the Direct Connect virtual interface to accept.
@@ -439,8 +439,8 @@ class HostedTransitVirtualInterfaceAcceptor(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: The ARN of the virtual interface.
         :param pulumi.Input[_builtins.str] dx_gateway_id: The ID of the Direct Connect gateway to which to connect the virtual interface.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
-        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv4: The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
+        :param pulumi.Input[_builtins.int] prefix_pool_allocated_count_ipv6: The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
@@ -502,7 +502,7 @@ class HostedTransitVirtualInterfaceAcceptor(pulumi.CustomResource):
     @pulumi.getter(name="prefixPoolAllocatedCountIpv4")
     def prefix_pool_allocated_count_ipv4(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         """
         return pulumi.get(self, "prefix_pool_allocated_count_ipv4")
 
@@ -510,7 +510,7 @@ class HostedTransitVirtualInterfaceAcceptor(pulumi.CustomResource):
     @pulumi.getter(name="prefixPoolAllocatedCountIpv6")
     def prefix_pool_allocated_count_ipv6(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+        The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
         """
         return pulumi.get(self, "prefix_pool_allocated_count_ipv6")
 

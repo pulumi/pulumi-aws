@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
     'GetRouteResult',
@@ -26,7 +27,7 @@ class GetRouteResult:
     """
     A collection of values returned by getRoute.
     """
-    def __init__(__self__, carrier_gateway_id=None, core_network_arn=None, destination_cidr_block=None, destination_ipv6_cidr_block=None, destination_prefix_list_id=None, egress_only_gateway_id=None, gateway_id=None, id=None, instance_id=None, local_gateway_id=None, nat_gateway_id=None, network_interface_id=None, odb_network_arn=None, region=None, route_table_id=None, transit_gateway_id=None, vpc_peering_connection_id=None):
+    def __init__(__self__, carrier_gateway_id=None, core_network_arn=None, destination_cidr_block=None, destination_ipv6_cidr_block=None, destination_prefix_list_id=None, egress_only_gateway_id=None, gateway_id=None, id=None, igw_firewalls=None, instance_id=None, local_gateway_id=None, nat_gateway_id=None, network_interface_id=None, odb_network_arn=None, region=None, route_table_id=None, transit_gateway_id=None, vpc_peering_connection_id=None):
         if carrier_gateway_id and not isinstance(carrier_gateway_id, str):
             raise TypeError("Expected argument 'carrier_gateway_id' to be a str")
         pulumi.set(__self__, "carrier_gateway_id", carrier_gateway_id)
@@ -51,6 +52,9 @@ class GetRouteResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if igw_firewalls and not isinstance(igw_firewalls, list):
+            raise TypeError("Expected argument 'igw_firewalls' to be a list")
+        pulumi.set(__self__, "igw_firewalls", igw_firewalls)
         if instance_id and not isinstance(instance_id, str):
             raise TypeError("Expected argument 'instance_id' to be a str")
         pulumi.set(__self__, "instance_id", instance_id)
@@ -123,6 +127,14 @@ class GetRouteResult:
         return pulumi.get(self, "id")
 
     @_builtins.property
+    @pulumi.getter(name="igwFirewalls")
+    def igw_firewalls(self) -> Sequence['outputs.GetRouteIgwFirewallResult']:
+        """
+        Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
+        """
+        return pulumi.get(self, "igw_firewalls")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         return pulumi.get(self, "instance_id")
@@ -182,6 +194,7 @@ class AwaitableGetRouteResult(GetRouteResult):
             egress_only_gateway_id=self.egress_only_gateway_id,
             gateway_id=self.gateway_id,
             id=self.id,
+            igw_firewalls=self.igw_firewalls,
             instance_id=self.instance_id,
             local_gateway_id=self.local_gateway_id,
             nat_gateway_id=self.nat_gateway_id,
@@ -280,6 +293,7 @@ def get_route(carrier_gateway_id: Optional[_builtins.str] = None,
         egress_only_gateway_id=pulumi.get(__ret__, 'egress_only_gateway_id'),
         gateway_id=pulumi.get(__ret__, 'gateway_id'),
         id=pulumi.get(__ret__, 'id'),
+        igw_firewalls=pulumi.get(__ret__, 'igw_firewalls'),
         instance_id=pulumi.get(__ret__, 'instance_id'),
         local_gateway_id=pulumi.get(__ret__, 'local_gateway_id'),
         nat_gateway_id=pulumi.get(__ret__, 'nat_gateway_id'),
@@ -375,6 +389,7 @@ def get_route_output(carrier_gateway_id: pulumi.Input[Optional[Optional[_builtin
         egress_only_gateway_id=pulumi.get(__response__, 'egress_only_gateway_id'),
         gateway_id=pulumi.get(__response__, 'gateway_id'),
         id=pulumi.get(__response__, 'id'),
+        igw_firewalls=pulumi.get(__response__, 'igw_firewalls'),
         instance_id=pulumi.get(__response__, 'instance_id'),
         local_gateway_id=pulumi.get(__response__, 'local_gateway_id'),
         nat_gateway_id=pulumi.get(__response__, 'nat_gateway_id'),

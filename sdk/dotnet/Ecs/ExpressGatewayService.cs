@@ -182,6 +182,7 @@ namespace Pulumi.Aws.Ecs
         /// (**Deprecated**) ARN of the current deployment.
         /// </summary>
         [Output("currentDeployment")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Output<string> CurrentDeployment { get; private set; } = null!;
 
         /// <summary>
@@ -468,6 +469,7 @@ namespace Pulumi.Aws.Ecs
         /// (**Deprecated**) ARN of the current deployment.
         /// </summary>
         [Input("currentDeployment")]
+        [Obsolete(@"This attribute will be removed in a future verion of the provider.")]
         public Input<string>? CurrentDeployment { get; set; }
 
         /// <summary>

@@ -15,6 +15,11 @@ export type AccessProfile = import("./accessProfile").AccessProfile;
 export const AccessProfile: typeof import("./accessProfile").AccessProfile = null as any;
 utilities.lazyLoad(exports, ["AccessProfile"], () => require("./accessProfile"));
 
+export { AlertArgs, AlertState } from "./alert";
+export type Alert = import("./alert").Alert;
+export const Alert: typeof import("./alert").Alert = null as any;
+utilities.lazyLoad(exports, ["Alert"], () => require("./alert"));
+
 export { DashboardArgs, DashboardState } from "./dashboard";
 export type Dashboard = import("./dashboard").Dashboard;
 export const Dashboard: typeof import("./dashboard").Dashboard = null as any;
@@ -24,6 +29,11 @@ export { DomainArgs, DomainState } from "./domain";
 export type Domain = import("./domain").Domain;
 export const Domain: typeof import("./domain").Domain = null as any;
 utilities.lazyLoad(exports, ["Domain"], () => require("./domain"));
+
+export { OrganizationAccessGrantArgs, OrganizationAccessGrantState } from "./organizationAccessGrant";
+export type OrganizationAccessGrant = import("./organizationAccessGrant").OrganizationAccessGrant;
+export const OrganizationAccessGrant: typeof import("./organizationAccessGrant").OrganizationAccessGrant = null as any;
+utilities.lazyLoad(exports, ["OrganizationAccessGrant"], () => require("./organizationAccessGrant"));
 
 export { OrganizationDomainArgs, OrganizationDomainState } from "./organizationDomain";
 export type OrganizationDomain = import("./organizationDomain").OrganizationDomain;
@@ -49,10 +59,14 @@ const _module = {
                 return new AccessGrant(name, <any>undefined, { urn })
             case "aws:cloudwatchomni/accessProfile:AccessProfile":
                 return new AccessProfile(name, <any>undefined, { urn })
+            case "aws:cloudwatchomni/alert:Alert":
+                return new Alert(name, <any>undefined, { urn })
             case "aws:cloudwatchomni/dashboard:Dashboard":
                 return new Dashboard(name, <any>undefined, { urn })
             case "aws:cloudwatchomni/domain:Domain":
                 return new Domain(name, <any>undefined, { urn })
+            case "aws:cloudwatchomni/organizationAccessGrant:OrganizationAccessGrant":
+                return new OrganizationAccessGrant(name, <any>undefined, { urn })
             case "aws:cloudwatchomni/organizationDomain:OrganizationDomain":
                 return new OrganizationDomain(name, <any>undefined, { urn })
             case "aws:cloudwatchomni/space:Space":
@@ -66,8 +80,10 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/accessGrant", _module)
 pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/accessProfile", _module)
+pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/alert", _module)
 pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/dashboard", _module)
 pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/domain", _module)
+pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/organizationAccessGrant", _module)
 pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/organizationDomain", _module)
 pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/space", _module)
 pulumi.runtime.registerResourceModule("aws", "cloudwatchomni/view", _module)

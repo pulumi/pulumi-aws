@@ -30,12 +30,12 @@ class NetworkAclArgs:
         """
         The set of arguments for constructing a NetworkAcl resource.
 
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the associated VPC.
-        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclEgressArgs']]] egress: Specifies an egress rule. Parameters defined below.
-        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclIngressArgs']]] ingress: Specifies an ingress rule. Parameters defined below.
+        :param pulumi.Input[_builtins.str] vpc_id: ID of the associated VPC.
+        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclEgressArgs']]] egress: Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
+        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclIngressArgs']]] ingress: Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: A list of Subnet IDs to apply the ACL to
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: List of Subnet IDs to apply the ACL to.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if egress is not None:
@@ -53,7 +53,7 @@ class NetworkAclArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the associated VPC.
+        ID of the associated VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -65,7 +65,7 @@ class NetworkAclArgs:
     @pulumi.getter
     def egress(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NetworkAclEgressArgs']]]]:
         """
-        Specifies an egress rule. Parameters defined below.
+        Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         """
         return pulumi.get(self, "egress")
 
@@ -77,7 +77,7 @@ class NetworkAclArgs:
     @pulumi.getter
     def ingress(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NetworkAclIngressArgs']]]]:
         """
-        Specifies an ingress rule. Parameters defined below.
+        Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         """
         return pulumi.get(self, "ingress")
 
@@ -101,7 +101,7 @@ class NetworkAclArgs:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of Subnet IDs to apply the ACL to
+        List of Subnet IDs to apply the ACL to.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -113,7 +113,7 @@ class NetworkAclArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -137,15 +137,15 @@ class _NetworkAclState:
         """
         Input properties used for looking up and filtering NetworkAcl resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the network ACL
-        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclEgressArgs']]] egress: Specifies an egress rule. Parameters defined below.
-        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclIngressArgs']]] ingress: Specifies an ingress rule. Parameters defined below.
-        :param pulumi.Input[_builtins.str] owner_id: The ID of the AWS account that owns the network ACL.
+        :param pulumi.Input[_builtins.str] arn: ARN of the network ACL
+        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclEgressArgs']]] egress: Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
+        :param pulumi.Input[Sequence[pulumi.Input['NetworkAclIngressArgs']]] ingress: Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
+        :param pulumi.Input[_builtins.str] owner_id: ID of the AWS account that owns the network ACL.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: A list of Subnet IDs to apply the ACL to
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the associated VPC.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: List of Subnet IDs to apply the ACL to.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] vpc_id: ID of the associated VPC.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -170,7 +170,7 @@ class _NetworkAclState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the network ACL
+        ARN of the network ACL
         """
         return pulumi.get(self, "arn")
 
@@ -182,7 +182,7 @@ class _NetworkAclState:
     @pulumi.getter
     def egress(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NetworkAclEgressArgs']]]]:
         """
-        Specifies an egress rule. Parameters defined below.
+        Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         """
         return pulumi.get(self, "egress")
 
@@ -194,7 +194,7 @@ class _NetworkAclState:
     @pulumi.getter
     def ingress(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NetworkAclIngressArgs']]]]:
         """
-        Specifies an ingress rule. Parameters defined below.
+        Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         """
         return pulumi.get(self, "ingress")
 
@@ -206,7 +206,7 @@ class _NetworkAclState:
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the AWS account that owns the network ACL.
+        ID of the AWS account that owns the network ACL.
         """
         return pulumi.get(self, "owner_id")
 
@@ -230,7 +230,7 @@ class _NetworkAclState:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of Subnet IDs to apply the ACL to
+        List of Subnet IDs to apply the ACL to.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -242,7 +242,7 @@ class _NetworkAclState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -254,7 +254,7 @@ class _NetworkAclState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -266,7 +266,7 @@ class _NetworkAclState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the associated VPC.
+        ID of the associated VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -353,12 +353,12 @@ class NetworkAcl(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclEgressArgs', 'NetworkAclEgressArgsDict', 'outputs.NetworkAclEgress']]]] egress: Specifies an egress rule. Parameters defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclIngressArgs', 'NetworkAclIngressArgsDict', 'outputs.NetworkAclIngress']]]] ingress: Specifies an ingress rule. Parameters defined below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclEgressArgs', 'NetworkAclEgressArgsDict', 'outputs.NetworkAclEgress']]]] egress: Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclIngressArgs', 'NetworkAclIngressArgsDict', 'outputs.NetworkAclIngress']]]] ingress: Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: A list of Subnet IDs to apply the ACL to
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the associated VPC.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: List of Subnet IDs to apply the ACL to.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[_builtins.str] vpc_id: ID of the associated VPC.
         """
         ...
     @overload
@@ -496,15 +496,15 @@ class NetworkAcl(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the network ACL
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclEgressArgs', 'NetworkAclEgressArgsDict', 'outputs.NetworkAclEgress']]]] egress: Specifies an egress rule. Parameters defined below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclIngressArgs', 'NetworkAclIngressArgsDict', 'outputs.NetworkAclIngress']]]] ingress: Specifies an ingress rule. Parameters defined below.
-        :param pulumi.Input[_builtins.str] owner_id: The ID of the AWS account that owns the network ACL.
+        :param pulumi.Input[_builtins.str] arn: ARN of the network ACL
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclEgressArgs', 'NetworkAclEgressArgsDict', 'outputs.NetworkAclEgress']]]] egress: Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkAclIngressArgs', 'NetworkAclIngressArgsDict', 'outputs.NetworkAclIngress']]]] ingress: Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
+        :param pulumi.Input[_builtins.str] owner_id: ID of the AWS account that owns the network ACL.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: A list of Subnet IDs to apply the ACL to
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the associated VPC.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: List of Subnet IDs to apply the ACL to.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[_builtins.str] vpc_id: ID of the associated VPC.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -549,7 +549,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the network ACL
+        ARN of the network ACL
         """
         return pulumi.get(self, "arn")
 
@@ -557,7 +557,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter
     def egress(self) -> pulumi.Output[Sequence['outputs.NetworkAclEgress']]:
         """
-        Specifies an egress rule. Parameters defined below.
+        Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         """
         return pulumi.get(self, "egress")
 
@@ -565,7 +565,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter
     def ingress(self) -> pulumi.Output[Sequence['outputs.NetworkAclIngress']]:
         """
-        Specifies an ingress rule. Parameters defined below.
+        Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
         """
         return pulumi.get(self, "ingress")
 
@@ -573,7 +573,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the AWS account that owns the network ACL.
+        ID of the AWS account that owns the network ACL.
         """
         return pulumi.get(self, "owner_id")
 
@@ -589,7 +589,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of Subnet IDs to apply the ACL to
+        List of Subnet IDs to apply the ACL to.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -597,7 +597,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        Map of tags to assign to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
         return pulumi.get(self, "tags")
 
@@ -605,7 +605,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -613,7 +613,7 @@ class NetworkAcl(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the associated VPC.
+        ID of the associated VPC.
         """
         return pulumi.get(self, "vpc_id")
 

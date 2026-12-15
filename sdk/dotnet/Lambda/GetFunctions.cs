@@ -105,8 +105,9 @@ namespace Pulumi.Aws.Lambda
         ///     {
         ///         var all = values.Item1;
         ///         var details = values.Item2;
-        ///         return .Select(name =&gt; 
-        ///         {
+        ///         return .Select(item =&gt; {
+        ///             var i = item.Key;
+        ///             var name = item.Value;
         ///             return 
         ///             {
         ///                 { "name", name },
@@ -223,8 +224,9 @@ namespace Pulumi.Aws.Lambda
         ///     {
         ///         var all = values.Item1;
         ///         var details = values.Item2;
-        ///         return .Select(name =&gt; 
-        ///         {
+        ///         return .Select(item =&gt; {
+        ///             var i = item.Key;
+        ///             var name = item.Value;
         ///             return 
         ///             {
         ///                 { "name", name },
@@ -341,8 +343,9 @@ namespace Pulumi.Aws.Lambda
         ///     {
         ///         var all = values.Item1;
         ///         var details = values.Item2;
-        ///         return .Select(name =&gt; 
-        ///         {
+        ///         return .Select(item =&gt; {
+        ///             var i = item.Key;
+        ///             var name = item.Value;
         ///             return 
         ///             {
         ///                 { "name", name },

@@ -14,11 +14,11 @@ namespace Pulumi.Aws.Workspaces.Outputs
     public sealed class IpGroupRule
     {
         /// <summary>
-        /// The description of the IP group.
+        /// Description of the IP rule.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+        /// IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
         /// </summary>
         public readonly string Source;
 

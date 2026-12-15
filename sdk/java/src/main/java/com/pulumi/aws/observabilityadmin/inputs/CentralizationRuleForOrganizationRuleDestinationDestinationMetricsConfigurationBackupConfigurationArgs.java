@@ -15,14 +15,14 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationMe
     public static final CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs Empty = new CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfigurationArgs();
 
     /**
-     * AWS region for backup storage.
+     * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     @Import(name="region", required=true)
     private Output<String> region;
 
     /**
-     * @return AWS region for backup storage.
+     * @return Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      * 
      */
     public Output<String> region() {
@@ -54,7 +54,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationMe
         }
 
         /**
-         * @param region AWS region for backup storage.
+         * @param region Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class CentralizationRuleForOrganizationRuleDestinationDestinationMe
         }
 
         /**
-         * @param region AWS region for backup storage.
+         * @param region Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
          * 
          * @return builder
          * 

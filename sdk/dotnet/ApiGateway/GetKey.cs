@@ -176,9 +176,6 @@ namespace Pulumi.Aws.ApiGateway
         /// Whether the API Key is enabled.
         /// </summary>
         public readonly bool Enabled;
-        /// <summary>
-        /// Set to the ID of the API Key.
-        /// </summary>
         public readonly string Id;
         /// <summary>
         /// Date and time when the API Key was last updated.

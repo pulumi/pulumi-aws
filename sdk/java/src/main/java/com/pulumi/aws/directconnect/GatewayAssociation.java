@@ -180,6 +180,77 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Cross-Account VPN Gateway Association
+ * 
+ * This example creates a VPN Gateway in one AWS account (the proposer), creates a Direct Connect Gateway in a second AWS account (the accepter), proposes the association from the first account with an `aws.directconnect.GatewayAssociationProposal` resource, and accepts the proposal in the second account.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.aws.AwsFunctions;
+ * import com.pulumi.aws.inputs.GetCallerIdentityArgs;
+ * import com.pulumi.aws.ec2.Vpc;
+ * import com.pulumi.aws.ec2.VpcArgs;
+ * import com.pulumi.aws.ec2.VpnGateway;
+ * import com.pulumi.aws.ec2.VpnGatewayArgs;
+ * import com.pulumi.aws.directconnect.Gateway;
+ * import com.pulumi.aws.directconnect.GatewayArgs;
+ * import com.pulumi.aws.directconnect.GatewayAssociationProposal;
+ * import com.pulumi.aws.directconnect.GatewayAssociationProposalArgs;
+ * import com.pulumi.aws.directconnect.GatewayAssociation;
+ * import com.pulumi.aws.directconnect.GatewayAssociationArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var proposer = AwsFunctions.getCallerIdentity(GetCallerIdentityArgs.builder()
+ *             .build());
+ * 
+ *         // Proposer's side: create the VPN Gateway and propose the association.
+ *         var example = new Vpc("example", VpcArgs.builder()
+ *             .cidrBlock("10.255.255.0/28")
+ *             .build());
+ * 
+ *         var exampleVpnGateway = new VpnGateway("exampleVpnGateway", VpnGatewayArgs.builder()
+ *             .vpcId(example.id())
+ *             .build());
+ * 
+ *         // Accepter's side: create the Direct Connect Gateway and accept the proposal.
+ *         var exampleGateway = new Gateway("exampleGateway", GatewayArgs.builder()
+ *             .name("example")
+ *             .amazonSideAsn("64512")
+ *             .build());
+ * 
+ *         var exampleGatewayAssociationProposal = new GatewayAssociationProposal("exampleGatewayAssociationProposal", GatewayAssociationProposalArgs.builder()
+ *             .dxGatewayId(exampleGateway.id())
+ *             .dxGatewayOwnerAccountId(exampleGateway.ownerAccountId())
+ *             .associatedGatewayId(exampleVpnGateway.id())
+ *             .build());
+ * 
+ *         var exampleGatewayAssociation = new GatewayAssociation("exampleGatewayAssociation", GatewayAssociationArgs.builder()
+ *             .proposalId(exampleGatewayAssociationProposal.id())
+ *             .dxGatewayId(exampleGateway.id())
+ *             .associatedGatewayOwnerAccountId(proposer.accountId())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Using `pulumi import`, import Direct Connect gateway associations using `dxGatewayId` together with `associatedGatewayId`. For example:

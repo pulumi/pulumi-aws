@@ -5947,8 +5947,619 @@ func (o OpenZfsVolumeUserAndGroupQuotaArrayOutput) Index(i pulumi.IntInput) Open
 	}).(OpenZfsVolumeUserAndGroupQuotaOutput)
 }
 
+type S3AccessPointAttachmentOntapConfiguration struct {
+	// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+	FileSystemIdentity S3AccessPointAttachmentOntapConfigurationFileSystemIdentity `pulumi:"fileSystemIdentity"`
+	// ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+	VolumeId string `pulumi:"volumeId"`
+}
+
+// S3AccessPointAttachmentOntapConfigurationInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationArgs and S3AccessPointAttachmentOntapConfigurationOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationInput` via:
+//
+//	S3AccessPointAttachmentOntapConfigurationArgs{...}
+type S3AccessPointAttachmentOntapConfigurationInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationOutput() S3AccessPointAttachmentOntapConfigurationOutput
+	ToS3AccessPointAttachmentOntapConfigurationOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationOutput
+}
+
+type S3AccessPointAttachmentOntapConfigurationArgs struct {
+	// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+	FileSystemIdentity S3AccessPointAttachmentOntapConfigurationFileSystemIdentityInput `pulumi:"fileSystemIdentity"`
+	// ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+	VolumeId pulumi.StringInput `pulumi:"volumeId"`
+}
+
+func (S3AccessPointAttachmentOntapConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfiguration)(nil)).Elem()
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationArgs) ToS3AccessPointAttachmentOntapConfigurationOutput() S3AccessPointAttachmentOntapConfigurationOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationArgs) ToS3AccessPointAttachmentOntapConfigurationOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationOutput)
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationArgs) ToS3AccessPointAttachmentOntapConfigurationPtrOutput() S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationArgs) ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationOutput).ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(ctx)
+}
+
+// S3AccessPointAttachmentOntapConfigurationPtrInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationArgs, S3AccessPointAttachmentOntapConfigurationPtr and S3AccessPointAttachmentOntapConfigurationPtrOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationPtrInput` via:
+//
+//	        S3AccessPointAttachmentOntapConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type S3AccessPointAttachmentOntapConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationPtrOutput() S3AccessPointAttachmentOntapConfigurationPtrOutput
+	ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationPtrOutput
+}
+
+type s3accessPointAttachmentOntapConfigurationPtrType S3AccessPointAttachmentOntapConfigurationArgs
+
+func S3AccessPointAttachmentOntapConfigurationPtr(v *S3AccessPointAttachmentOntapConfigurationArgs) S3AccessPointAttachmentOntapConfigurationPtrInput {
+	return (*s3accessPointAttachmentOntapConfigurationPtrType)(v)
+}
+
+func (*s3accessPointAttachmentOntapConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfiguration)(nil)).Elem()
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationPtrType) ToS3AccessPointAttachmentOntapConfigurationPtrOutput() S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationPtrType) ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfiguration)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationOutput) ToS3AccessPointAttachmentOntapConfigurationOutput() S3AccessPointAttachmentOntapConfigurationOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationOutput) ToS3AccessPointAttachmentOntapConfigurationOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationOutput) ToS3AccessPointAttachmentOntapConfigurationPtrOutput() S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return o.ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationOutput) ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v S3AccessPointAttachmentOntapConfiguration) *S3AccessPointAttachmentOntapConfiguration {
+		return &v
+	}).(S3AccessPointAttachmentOntapConfigurationPtrOutput)
+}
+
+// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+func (o S3AccessPointAttachmentOntapConfigurationOutput) FileSystemIdentity() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput {
+	return o.ApplyT(func(v S3AccessPointAttachmentOntapConfiguration) S3AccessPointAttachmentOntapConfigurationFileSystemIdentity {
+		return v.FileSystemIdentity
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput)
+}
+
+// ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+func (o S3AccessPointAttachmentOntapConfigurationOutput) VolumeId() pulumi.StringOutput {
+	return o.ApplyT(func(v S3AccessPointAttachmentOntapConfiguration) string { return v.VolumeId }).(pulumi.StringOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfiguration)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationPtrOutput) ToS3AccessPointAttachmentOntapConfigurationPtrOutput() S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationPtrOutput) ToS3AccessPointAttachmentOntapConfigurationPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationPtrOutput) Elem() S3AccessPointAttachmentOntapConfigurationOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfiguration) S3AccessPointAttachmentOntapConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret S3AccessPointAttachmentOntapConfiguration
+		return ret
+	}).(S3AccessPointAttachmentOntapConfigurationOutput)
+}
+
+// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `ontap_configuration.file_system_identity` Block for details.
+func (o S3AccessPointAttachmentOntapConfigurationPtrOutput) FileSystemIdentity() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfiguration) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentity {
+		if v == nil {
+			return nil
+		}
+		return &v.FileSystemIdentity
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput)
+}
+
+// ID of the FSx for NetApp ONTAP volume to which the S3 access point is attached. The file system must run NetApp ONTAP version 9.17.1 or later.
+func (o S3AccessPointAttachmentOntapConfigurationPtrOutput) VolumeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.VolumeId
+	}).(pulumi.StringPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentity struct {
+	// FSx for OpenZFS user identity type. Valid values: `POSIX`.
+	Type string `pulumi:"type"`
+	// UNIX user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+	UnixUser *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser `pulumi:"unixUser"`
+	// Windows user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+	WindowsUser *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser `pulumi:"windowsUser"`
+}
+
+// S3AccessPointAttachmentOntapConfigurationFileSystemIdentityInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs and S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationFileSystemIdentityInput` via:
+//
+//	S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs{...}
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs struct {
+	// FSx for OpenZFS user identity type. Valid values: `POSIX`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// UNIX user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+	UnixUser S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrInput `pulumi:"unixUser"`
+	// Windows user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+	WindowsUser S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrInput `pulumi:"windowsUser"`
+}
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentity)(nil)).Elem()
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput)
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput).ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(ctx)
+}
+
+// S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs, S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtr and S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrInput` via:
+//
+//	        S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs{...}
+//
+//	or:
+//
+//	        nil
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput
+}
+
+type s3accessPointAttachmentOntapConfigurationFileSystemIdentityPtrType S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs
+
+func S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtr(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrInput {
+	return (*s3accessPointAttachmentOntapConfigurationFileSystemIdentityPtrType)(v)
+}
+
+func (*s3accessPointAttachmentOntapConfigurationFileSystemIdentityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfigurationFileSystemIdentity)(nil)).Elem()
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationFileSystemIdentityPtrType) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(context.Background())
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationFileSystemIdentityPtrType) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentity)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return o.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(context.Background())
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentity {
+		return &v
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput)
+}
+
+// FSx for OpenZFS user identity type. Valid values: `POSIX`.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// UNIX user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) UnixUser() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return o.ApplyT(func(v S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser {
+		return v.UnixUser
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput)
+}
+
+// Windows user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput) WindowsUser() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return o.ApplyT(func(v S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser {
+		return v.WindowsUser
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfigurationFileSystemIdentity)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput) Elem() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) S3AccessPointAttachmentOntapConfigurationFileSystemIdentity {
+		if v != nil {
+			return *v
+		}
+		var ret S3AccessPointAttachmentOntapConfigurationFileSystemIdentity
+		return ret
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput)
+}
+
+// FSx for OpenZFS user identity type. Valid values: `POSIX`.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// UNIX user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.unix_user` Block for details.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput) UnixUser() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser {
+		if v == nil {
+			return nil
+		}
+		return v.UnixUser
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput)
+}
+
+// Windows user identity for file system operations. Exactly one of `unixUser` or `windowsUser` must be specified. See `ontap_configuration.file_system_identity.windows_user` Block for details.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput) WindowsUser() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentity) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser {
+		if v == nil {
+			return nil
+		}
+		return v.WindowsUser
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser struct {
+	// Name of the UNIX user. Up to 256 characters.
+	Name string `pulumi:"name"`
+}
+
+// S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs and S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserInput` via:
+//
+//	S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs{...}
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs struct {
+	// Name of the UNIX user. Up to 256 characters.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser)(nil)).Elem()
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput)
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput).ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(ctx)
+}
+
+// S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs, S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtr and S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrInput` via:
+//
+//	        S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs{...}
+//
+//	or:
+//
+//	        nil
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput
+}
+
+type s3accessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrType S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs
+
+func S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtr(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrInput {
+	return (*s3accessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrType)(v)
+}
+
+func (*s3accessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser)(nil)).Elem()
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrType) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(context.Background())
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrType) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return o.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(context.Background())
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser {
+		return &v
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput)
+}
+
+// Name of the UNIX user. Up to 256 characters.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput) Elem() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser {
+		if v != nil {
+			return *v
+		}
+		var ret S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser
+		return ret
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput)
+}
+
+// Name of the UNIX user. Up to 256 characters.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUser) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser struct {
+	// Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+	Name string `pulumi:"name"`
+}
+
+// S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs and S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserInput` via:
+//
+//	S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs{...}
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs struct {
+	// Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser)(nil)).Elem()
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput)
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(context.Background())
+}
+
+func (i S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput).ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(ctx)
+}
+
+// S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrInput is an input type that accepts S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs, S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtr and S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput values.
+// You can construct a concrete instance of `S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrInput` via:
+//
+//	        S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs{...}
+//
+//	or:
+//
+//	        nil
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrInput interface {
+	pulumi.Input
+
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput
+	ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput
+}
+
+type s3accessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrType S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs
+
+func S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtr(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrInput {
+	return (*s3accessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrType)(v)
+}
+
+func (*s3accessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser)(nil)).Elem()
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrType) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return i.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(context.Background())
+}
+
+func (i *s3accessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrType) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return o.ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(context.Background())
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser) *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser {
+		return &v
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput)
+}
+
+// Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput struct{ *pulumi.OutputState }
+
+func (S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser)(nil)).Elem()
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput) ToS3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutputWithContext(ctx context.Context) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput {
+	return o
+}
+
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput) Elem() S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser) S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser {
+		if v != nil {
+			return *v
+		}
+		var ret S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser
+		return ret
+	}).(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput)
+}
+
+// Name of the Windows user. Up to 256 characters. Supports Active Directory users.
+func (o S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUser) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
 type S3AccessPointAttachmentOpenzfsConfiguration struct {
-	// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+	// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
 	FileSystemIdentity S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity `pulumi:"fileSystemIdentity"`
 	// ID of the FSx for OpenZFS volume to which the S3 access point is attached.
 	VolumeId string `pulumi:"volumeId"`
@@ -5966,7 +6577,7 @@ type S3AccessPointAttachmentOpenzfsConfigurationInput interface {
 }
 
 type S3AccessPointAttachmentOpenzfsConfigurationArgs struct {
-	// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+	// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
 	FileSystemIdentity S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityInput `pulumi:"fileSystemIdentity"`
 	// ID of the FSx for OpenZFS volume to which the S3 access point is attached.
 	VolumeId pulumi.StringInput `pulumi:"volumeId"`
@@ -6049,7 +6660,7 @@ func (o S3AccessPointAttachmentOpenzfsConfigurationOutput) ToS3AccessPointAttach
 	}).(S3AccessPointAttachmentOpenzfsConfigurationPtrOutput)
 }
 
-// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
 func (o S3AccessPointAttachmentOpenzfsConfigurationOutput) FileSystemIdentity() S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityOutput {
 	return o.ApplyT(func(v S3AccessPointAttachmentOpenzfsConfiguration) S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity {
 		return v.FileSystemIdentity
@@ -6085,7 +6696,7 @@ func (o S3AccessPointAttachmentOpenzfsConfigurationPtrOutput) Elem() S3AccessPoi
 	}).(S3AccessPointAttachmentOpenzfsConfigurationOutput)
 }
 
-// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+// File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
 func (o S3AccessPointAttachmentOpenzfsConfigurationPtrOutput) FileSystemIdentity() S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPtrOutput {
 	return o.ApplyT(func(v *S3AccessPointAttachmentOpenzfsConfiguration) *S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity {
 		if v == nil {
@@ -6266,7 +6877,7 @@ func (o S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPtrOutput) 
 type S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser struct {
 	// GID of the file system user.
 	Gid int `pulumi:"gid"`
-	// List of secondary GIDs for the file system user..
+	// List of secondary GIDs for the file system user.
 	SecondaryGids []int `pulumi:"secondaryGids"`
 	// UID of the file system user.
 	Uid int `pulumi:"uid"`
@@ -6286,7 +6897,7 @@ type S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserInput
 type S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserArgs struct {
 	// GID of the file system user.
 	Gid pulumi.IntInput `pulumi:"gid"`
-	// List of secondary GIDs for the file system user..
+	// List of secondary GIDs for the file system user.
 	SecondaryGids pulumi.IntArrayInput `pulumi:"secondaryGids"`
 	// UID of the file system user.
 	Uid pulumi.IntInput `pulumi:"uid"`
@@ -6374,7 +6985,7 @@ func (o S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserOu
 	return o.ApplyT(func(v S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser) int { return v.Gid }).(pulumi.IntOutput)
 }
 
-// List of secondary GIDs for the file system user..
+// List of secondary GIDs for the file system user.
 func (o S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserOutput) SecondaryGids() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser) []int {
 		return v.SecondaryGids
@@ -6420,7 +7031,7 @@ func (o S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserPt
 	}).(pulumi.IntPtrOutput)
 }
 
-// List of secondary GIDs for the file system user..
+// List of secondary GIDs for the file system user.
 func (o S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUserPtrOutput) SecondaryGids() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser) []int {
 		if v == nil {
@@ -9465,6 +10076,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OpenZfsVolumeOriginSnapshotPtrInput)(nil)).Elem(), OpenZfsVolumeOriginSnapshotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OpenZfsVolumeUserAndGroupQuotaInput)(nil)).Elem(), OpenZfsVolumeUserAndGroupQuotaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OpenZfsVolumeUserAndGroupQuotaArrayInput)(nil)).Elem(), OpenZfsVolumeUserAndGroupQuotaArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationPtrInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationFileSystemIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrInput)(nil)).Elem(), S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOpenzfsConfigurationInput)(nil)).Elem(), S3AccessPointAttachmentOpenzfsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOpenzfsConfigurationPtrInput)(nil)).Elem(), S3AccessPointAttachmentOpenzfsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityInput)(nil)).Elem(), S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityArgs{})
@@ -9599,6 +10218,14 @@ func init() {
 	pulumi.RegisterOutputType(OpenZfsVolumeOriginSnapshotPtrOutput{})
 	pulumi.RegisterOutputType(OpenZfsVolumeUserAndGroupQuotaOutput{})
 	pulumi.RegisterOutputType(OpenZfsVolumeUserAndGroupQuotaArrayOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityPtrOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityUnixUserPtrOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserOutput{})
+	pulumi.RegisterOutputType(S3AccessPointAttachmentOntapConfigurationFileSystemIdentityWindowsUserPtrOutput{})
 	pulumi.RegisterOutputType(S3AccessPointAttachmentOpenzfsConfigurationOutput{})
 	pulumi.RegisterOutputType(S3AccessPointAttachmentOpenzfsConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityOutput{})

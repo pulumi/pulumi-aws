@@ -16,15 +16,7 @@ public final class GetProfilesProfileResult {
      * 
      */
     private String arn;
-    /**
-     * @return ID of the Profile.
-     * 
-     */
     private String id;
-    /**
-     * @return Name of the Profile.
-     * 
-     */
     private String name;
     /**
      * @return ID of the AWS account that owns the Profile.
@@ -61,17 +53,9 @@ public final class GetProfilesProfileResult {
     public String arn() {
         return this.arn;
     }
-    /**
-     * @return ID of the Profile.
-     * 
-     */
     public String id() {
         return this.id;
     }
-    /**
-     * @return Name of the Profile.
-     * 
-     */
     public String name() {
         return this.name;
     }

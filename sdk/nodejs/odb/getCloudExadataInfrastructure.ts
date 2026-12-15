@@ -117,9 +117,6 @@ export interface GetCloudExadataInfrastructureResult {
      * Display name of the Exadata infrastructure.
      */
     readonly displayName: string;
-    /**
-     * Unique identifier of the Exadata infrastructure.
-     */
     readonly id: string;
     /**
      * Oracle Cloud Identifier (OCID) of the last maintenance run for the Exadata infrastructure.

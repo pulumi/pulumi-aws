@@ -496,6 +496,20 @@ public class Subnet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.mapPublicIpOnLaunch);
     }
     /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall. AWS Network Security Manager sets this from the policy&#39;s `igwFirewallConfig`.
+     * 
+     */
+    @Export(name="networkFirewallConnectivityType", refs={String.class}, tree="[0]")
+    private Output<String> networkFirewallConnectivityType;
+
+    /**
+     * @return Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall. AWS Network Security Manager sets this from the policy&#39;s `igwFirewallConfig`.
+     * 
+     */
+    public Output<String> networkFirewallConnectivityType() {
+        return this.networkFirewallConnectivityType;
+    }
+    /**
      * ARN of the Outpost.
      * 
      */

@@ -103,6 +103,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public string? Region { get; set; }
 
         public GetPlanArgs()
@@ -123,6 +124,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public Input<string>? Region { get; set; }
 
         public GetPlanInvokeArgs()
@@ -164,6 +166,7 @@ namespace Pulumi.Aws.ArcRegionSwitch
         /// Recovery time objective in minutes.
         /// </summary>
         public readonly int RecoveryTimeObjectiveMinutes;
+        [Obsolete(@"This attribute will be removed in a future version of the provider.")]
         public readonly string Region;
         /// <summary>
         /// List of regions included in the plan.
@@ -218,7 +221,9 @@ namespace Pulumi.Aws.ArcRegionSwitch
             PrimaryRegion = primaryRegion;
             RecoveryApproach = recoveryApproach;
             RecoveryTimeObjectiveMinutes = recoveryTimeObjectiveMinutes;
+#pragma warning disable CS0618
             Region = region;
+#pragma warning restore CS0618
             Regions = regions;
             Tags = tags;
             UpdatedAt = updatedAt;

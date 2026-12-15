@@ -363,6 +363,10 @@ namespace Pulumi.Aws.Ec2
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetRouteIgwFirewallResult> IgwFirewalls;
         public readonly string InstanceId;
         public readonly string LocalGatewayId;
         public readonly string NatGatewayId;
@@ -391,6 +395,8 @@ namespace Pulumi.Aws.Ec2
 
             string id,
 
+            ImmutableArray<Outputs.GetRouteIgwFirewallResult> igwFirewalls,
+
             string instanceId,
 
             string localGatewayId,
@@ -417,6 +423,7 @@ namespace Pulumi.Aws.Ec2
             EgressOnlyGatewayId = egressOnlyGatewayId;
             GatewayId = gatewayId;
             Id = id;
+            IgwFirewalls = igwFirewalls;
             InstanceId = instanceId;
             LocalGatewayId = localGatewayId;
             NatGatewayId = natGatewayId;

@@ -96,7 +96,7 @@ export interface GetWorkspaceResult {
     readonly ipAddress: string;
     readonly region: string;
     /**
-     * Indicates whether the data stored on the root volume is encrypted.
+     * Whether the data stored on the root volume is encrypted.
      */
     readonly rootVolumeEncryptionEnabled: boolean;
     /**
@@ -109,8 +109,7 @@ export interface GetWorkspaceResult {
     readonly tags: {[key: string]: string};
     readonly userName: string;
     /**
-     * Indicates whether the data stored on the user volume
-     * is encrypted.
+     * Whether the data stored on the user volume is encrypted.
      */
     readonly userVolumeEncryptionEnabled: boolean;
     /**

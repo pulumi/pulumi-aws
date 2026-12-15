@@ -14,6 +14,10 @@ namespace Pulumi.Aws.NetworkManager.Inputs
     {
         [Input("bgpConfigurations")]
         private InputList<Inputs.ConnectPeerConfigurationBgpConfigurationGetArgs>? _bgpConfigurations;
+
+        /// <summary>
+        /// BGP configurations of the Connect peer. See `BgpConfigurations` Block for details.
+        /// </summary>
         public InputList<Inputs.ConnectPeerConfigurationBgpConfigurationGetArgs> BgpConfigurations
         {
             get => _bgpConfigurations ?? (_bgpConfigurations = new InputList<Inputs.ConnectPeerConfigurationBgpConfigurationGetArgs>());
@@ -46,6 +50,9 @@ namespace Pulumi.Aws.NetworkManager.Inputs
         [Input("peerAddress")]
         public Input<string>? PeerAddress { get; set; }
 
+        /// <summary>
+        /// Tunnel protocol used for the Connect peer.
+        /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 

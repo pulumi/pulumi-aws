@@ -34,11 +34,11 @@ __all__ = [
 class MonitorLocalResourceArgsDict(TypedDict):
     identifier: pulumi.Input[_builtins.str]
     """
-    The identifier of the resource. For VPC resources, this is the VPC ARN.
+    Identifier of the resource. For VPC resources, this is the VPC ARN.
     """
     type: pulumi.Input[_builtins.str]
     """
-    The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+    Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
     """
 
 @pulumi.input_type
@@ -47,8 +47,8 @@ class MonitorLocalResourceArgs:
                  identifier: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] identifier: The identifier of the resource. For VPC resources, this is the VPC ARN.
-        :param pulumi.Input[_builtins.str] type: The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+        :param pulumi.Input[_builtins.str] identifier: Identifier of the resource. For VPC resources, this is the VPC ARN.
+        :param pulumi.Input[_builtins.str] type: Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
         """
         pulumi.set(__self__, "identifier", identifier)
         pulumi.set(__self__, "type", type)
@@ -57,7 +57,7 @@ class MonitorLocalResourceArgs:
     @pulumi.getter
     def identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the resource. For VPC resources, this is the VPC ARN.
+        Identifier of the resource. For VPC resources, this is the VPC ARN.
         """
         return pulumi.get(self, "identifier")
 
@@ -69,7 +69,7 @@ class MonitorLocalResourceArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+        Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
         """
         return pulumi.get(self, "type")
 
@@ -81,11 +81,11 @@ class MonitorLocalResourceArgs:
 class MonitorRemoteResourceArgsDict(TypedDict):
     identifier: pulumi.Input[_builtins.str]
     """
-    The identifier of the resource. For VPC resources, this is the VPC ARN.
+    Identifier of the resource. For VPC resources, this is the VPC ARN.
     """
     type: pulumi.Input[_builtins.str]
     """
-    The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+    Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
     """
 
 @pulumi.input_type
@@ -94,8 +94,8 @@ class MonitorRemoteResourceArgs:
                  identifier: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] identifier: The identifier of the resource. For VPC resources, this is the VPC ARN.
-        :param pulumi.Input[_builtins.str] type: The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+        :param pulumi.Input[_builtins.str] identifier: Identifier of the resource. For VPC resources, this is the VPC ARN.
+        :param pulumi.Input[_builtins.str] type: Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
         """
         pulumi.set(__self__, "identifier", identifier)
         pulumi.set(__self__, "type", type)
@@ -104,7 +104,7 @@ class MonitorRemoteResourceArgs:
     @pulumi.getter
     def identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier of the resource. For VPC resources, this is the VPC ARN.
+        Identifier of the resource. For VPC resources, this is the VPC ARN.
         """
         return pulumi.get(self, "identifier")
 
@@ -116,7 +116,7 @@ class MonitorRemoteResourceArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
+        Type of the resource. Valid values are `AWS::EC2::VPC`, `AWS::EC2::Subnet`, `AWS::EC2::AvailabilityZone`, `AWS::EC2::Region`, and `AWS::EKS::Cluster`.
         """
         return pulumi.get(self, "type")
 
@@ -197,11 +197,11 @@ class MonitorTimeoutsArgs:
 class ScopeTargetArgsDict(TypedDict):
     region: pulumi.Input[_builtins.str]
     """
-    Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+    AWS Region for the scope.
     """
     target_identifier: pulumi.Input['ScopeTargetTargetIdentifierArgsDict']
     """
-    A target identifier is a pair of identifying information for a scope.
+    Pair of identifying information for a scope.
     """
 
 @pulumi.input_type
@@ -210,8 +210,8 @@ class ScopeTargetArgs:
                  region: pulumi.Input[_builtins.str],
                  target_identifier: pulumi.Input['ScopeTargetTargetIdentifierArgs']):
         """
-        :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input['ScopeTargetTargetIdentifierArgs'] target_identifier: A target identifier is a pair of identifying information for a scope.
+        :param pulumi.Input[_builtins.str] region: AWS Region for the scope.
+        :param pulumi.Input['ScopeTargetTargetIdentifierArgs'] target_identifier: Pair of identifying information for a scope.
         """
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "target_identifier", target_identifier)
@@ -220,7 +220,7 @@ class ScopeTargetArgs:
     @pulumi.getter
     def region(self) -> pulumi.Input[_builtins.str]:
         """
-        Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+        AWS Region for the scope.
         """
         return pulumi.get(self, "region")
 
@@ -232,7 +232,7 @@ class ScopeTargetArgs:
     @pulumi.getter(name="targetIdentifier")
     def target_identifier(self) -> pulumi.Input['ScopeTargetTargetIdentifierArgs']:
         """
-        A target identifier is a pair of identifying information for a scope.
+        Pair of identifying information for a scope.
         """
         return pulumi.get(self, "target_identifier")
 
@@ -244,11 +244,11 @@ class ScopeTargetArgs:
 class ScopeTargetTargetIdentifierArgsDict(TypedDict):
     target_id: pulumi.Input['ScopeTargetTargetIdentifierTargetIdArgsDict']
     """
-    The identifier for a target, which is currently always an account ID.
+    Identifier for a target, which is currently always an account ID.
     """
     target_type: pulumi.Input[_builtins.str]
     """
-    The type of a target. A target type is currently always `ACCOUNT`.
+    Type of a target. A target type is currently always `ACCOUNT`.
     """
 
 @pulumi.input_type
@@ -257,8 +257,8 @@ class ScopeTargetTargetIdentifierArgs:
                  target_id: pulumi.Input['ScopeTargetTargetIdentifierTargetIdArgs'],
                  target_type: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input['ScopeTargetTargetIdentifierTargetIdArgs'] target_id: The identifier for a target, which is currently always an account ID.
-        :param pulumi.Input[_builtins.str] target_type: The type of a target. A target type is currently always `ACCOUNT`.
+        :param pulumi.Input['ScopeTargetTargetIdentifierTargetIdArgs'] target_id: Identifier for a target, which is currently always an account ID.
+        :param pulumi.Input[_builtins.str] target_type: Type of a target. A target type is currently always `ACCOUNT`.
         """
         pulumi.set(__self__, "target_id", target_id)
         pulumi.set(__self__, "target_type", target_type)
@@ -267,7 +267,7 @@ class ScopeTargetTargetIdentifierArgs:
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Input['ScopeTargetTargetIdentifierTargetIdArgs']:
         """
-        The identifier for a target, which is currently always an account ID.
+        Identifier for a target, which is currently always an account ID.
         """
         return pulumi.get(self, "target_id")
 
@@ -279,7 +279,7 @@ class ScopeTargetTargetIdentifierArgs:
     @pulumi.getter(name="targetType")
     def target_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of a target. A target type is currently always `ACCOUNT`.
+        Type of a target. A target type is currently always `ACCOUNT`.
         """
         return pulumi.get(self, "target_type")
 

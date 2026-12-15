@@ -20,10 +20,6 @@ public final class GetAliasResult {
      * 
      */
     private String id;
-    /**
-     * @return Name of the alias
-     * 
-     */
     private String name;
     private String region;
     /**
@@ -52,10 +48,6 @@ public final class GetAliasResult {
     public String id() {
         return this.id;
     }
-    /**
-     * @return Name of the alias
-     * 
-     */
     public String name() {
         return this.name;
     }

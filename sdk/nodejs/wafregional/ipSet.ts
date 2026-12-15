@@ -79,15 +79,15 @@ export class IpSet extends pulumi.CustomResource {
     }
 
     /**
-     * The ARN of the WAF IPSet.
+     * ARN of the WAF IPSet.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ipSetDescriptor` Block below for details.
      */
     declare public readonly ipSetDescriptors: pulumi.Output<outputs.wafregional.IpSetIpSetDescriptor[] | undefined>;
     /**
-     * The name or description of the IPSet.
+     * Name or description of the IPSet.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -129,15 +129,15 @@ export class IpSet extends pulumi.CustomResource {
  */
 export interface IpSetState {
     /**
-     * The ARN of the WAF IPSet.
+     * ARN of the WAF IPSet.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ipSetDescriptor` Block below for details.
      */
     ipSetDescriptors?: pulumi.Input<pulumi.Input<inputs.wafregional.IpSetIpSetDescriptor>[] | undefined>;
     /**
-     * The name or description of the IPSet.
+     * Name or description of the IPSet.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -151,11 +151,11 @@ export interface IpSetState {
  */
 export interface IpSetArgs {
     /**
-     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate.
+     * One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ipSetDescriptor` Block below for details.
      */
     ipSetDescriptors?: pulumi.Input<pulumi.Input<inputs.wafregional.IpSetIpSetDescriptor>[] | undefined>;
     /**
-     * The name or description of the IPSet.
+     * Name or description of the IPSet.
      */
     name?: pulumi.Input<string | undefined>;
     /**

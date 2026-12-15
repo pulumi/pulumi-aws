@@ -18,49 +18,137 @@ import java.util.Objects;
 
 @CustomType
 public final class GetFirewallPolicyFirewallPolicy {
+    /**
+     * @return Whether TCP and TLS packets are prevented from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules.
+     * 
+     */
     private Boolean enableTlsSessionHolding;
+    /**
+     * @return Variables used to override default Suricata settings. See `policyVariables` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyPolicyVariable> policyVariables;
+    /**
+     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation> route53ResolvedIpValidations;
+    /**
+     * @return Set of actions taken on a packet if it does not match any stateful rules in the policy.
+     * 
+     */
     private List<String> statefulDefaultActions;
+    /**
+     * @return Options on how the policy handles stateful rules. See `statefulEngineOptions` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatefulEngineOption> statefulEngineOptions;
+    /**
+     * @return References to the stateful rule groups used in the policy. See `statefulRuleGroupReference` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference> statefulRuleGroupReferences;
+    /**
+     * @return Custom action definitions available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatelessCustomAction> statelessCustomActions;
+    /**
+     * @return Set of actions taken on a packet if it does not match any of the stateless rules in the policy.
+     * 
+     */
     private List<String> statelessDefaultActions;
+    /**
+     * @return Set of actions taken on a fragmented packet if it does not match any of the stateless rules in the policy.
+     * 
+     */
     private List<String> statelessFragmentDefaultActions;
+    /**
+     * @return References to the stateless rule groups used in the policy. See `statelessRuleGroupReference` Block below.
+     * 
+     */
     private List<GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference> statelessRuleGroupReferences;
+    /**
+     * @return ARN of the TLS Inspection configuration attached to the firewall policy.
+     * 
+     */
     private String tlsInspectionConfigurationArn;
 
     private GetFirewallPolicyFirewallPolicy() {}
+    /**
+     * @return Whether TCP and TLS packets are prevented from reaching destination servers until TLS Inspection has evaluated Server Name Indication (SNI) rules.
+     * 
+     */
     public Boolean enableTlsSessionHolding() {
         return this.enableTlsSessionHolding;
     }
+    /**
+     * @return Variables used to override default Suricata settings. See `policyVariables` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyPolicyVariable> policyVariables() {
         return this.policyVariables;
     }
+    /**
+     * @return Resolved IP validation settings, which check that a connection&#39;s destination IP address was returned by the Route 53 Resolver in a VPC associated with a DNS Firewall rule group. See `route53ResolvedIpValidation` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyRoute53ResolvedIpValidation> route53ResolvedIpValidations() {
         return this.route53ResolvedIpValidations;
     }
+    /**
+     * @return Set of actions taken on a packet if it does not match any stateful rules in the policy.
+     * 
+     */
     public List<String> statefulDefaultActions() {
         return this.statefulDefaultActions;
     }
+    /**
+     * @return Options on how the policy handles stateful rules. See `statefulEngineOptions` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatefulEngineOption> statefulEngineOptions() {
         return this.statefulEngineOptions;
     }
+    /**
+     * @return References to the stateful rule groups used in the policy. See `statefulRuleGroupReference` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference> statefulRuleGroupReferences() {
         return this.statefulRuleGroupReferences;
     }
+    /**
+     * @return Custom action definitions available for use in the firewall policy&#39;s `statelessDefaultActions`. See `statelessCustomAction` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatelessCustomAction> statelessCustomActions() {
         return this.statelessCustomActions;
     }
+    /**
+     * @return Set of actions taken on a packet if it does not match any of the stateless rules in the policy.
+     * 
+     */
     public List<String> statelessDefaultActions() {
         return this.statelessDefaultActions;
     }
+    /**
+     * @return Set of actions taken on a fragmented packet if it does not match any of the stateless rules in the policy.
+     * 
+     */
     public List<String> statelessFragmentDefaultActions() {
         return this.statelessFragmentDefaultActions;
     }
+    /**
+     * @return References to the stateless rule groups used in the policy. See `statelessRuleGroupReference` Block below.
+     * 
+     */
     public List<GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference> statelessRuleGroupReferences() {
         return this.statelessRuleGroupReferences;
     }
+    /**
+     * @return ARN of the TLS Inspection configuration attached to the firewall policy.
+     * 
+     */
     public String tlsInspectionConfigurationArn() {
         return this.tlsInspectionConfigurationArn;
     }

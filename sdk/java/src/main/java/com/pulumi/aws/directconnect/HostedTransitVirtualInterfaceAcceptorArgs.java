@@ -34,14 +34,14 @@ public final class HostedTransitVirtualInterfaceAcceptorArgs extends com.pulumi.
     }
 
     /**
-     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     @Import(name="prefixPoolAllocatedCountIpv4")
     private @Nullable Output<Integer> prefixPoolAllocatedCountIpv4;
 
     /**
-     * @return The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * @return The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     public Optional<Output<Integer>> prefixPoolAllocatedCountIpv4() {
@@ -49,14 +49,14 @@ public final class HostedTransitVirtualInterfaceAcceptorArgs extends com.pulumi.
     }
 
     /**
-     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     @Import(name="prefixPoolAllocatedCountIpv6")
     private @Nullable Output<Integer> prefixPoolAllocatedCountIpv6;
 
     /**
-     * @return The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+     * @return The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
      * 
      */
     public Optional<Output<Integer>> prefixPoolAllocatedCountIpv6() {
@@ -159,7 +159,7 @@ public final class HostedTransitVirtualInterfaceAcceptorArgs extends com.pulumi.
         }
 
         /**
-         * @param prefixPoolAllocatedCountIpv4 The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+         * @param prefixPoolAllocatedCountIpv4 The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class HostedTransitVirtualInterfaceAcceptorArgs extends com.pulumi.
         }
 
         /**
-         * @param prefixPoolAllocatedCountIpv4 The number of inbound IPv4 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+         * @param prefixPoolAllocatedCountIpv4 The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class HostedTransitVirtualInterfaceAcceptorArgs extends com.pulumi.
         }
 
         /**
-         * @param prefixPoolAllocatedCountIpv6 The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+         * @param prefixPoolAllocatedCountIpv6 The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class HostedTransitVirtualInterfaceAcceptorArgs extends com.pulumi.
         }
 
         /**
-         * @param prefixPoolAllocatedCountIpv6 The number of inbound IPv6 route prefixes to allocate to the virtual interface. Valid values are `0` to `1000`. If not specified, AWS applies the default allocation of `100`.
+         * @param prefixPoolAllocatedCountIpv6 The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
          * 
          * @return builder
          * 

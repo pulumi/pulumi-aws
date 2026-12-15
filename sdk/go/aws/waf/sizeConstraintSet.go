@@ -63,7 +63,7 @@ type SizeConstraintSet struct {
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// Name or description of the Size Constraint Set.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints SizeConstraintSetSizeConstraintArrayOutput `pulumi:"sizeConstraints"`
 }
 
@@ -101,7 +101,7 @@ type sizeConstraintSetState struct {
 	Arn *string `pulumi:"arn"`
 	// Name or description of the Size Constraint Set.
 	Name *string `pulumi:"name"`
-	// Parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints []SizeConstraintSetSizeConstraint `pulumi:"sizeConstraints"`
 }
 
@@ -110,7 +110,7 @@ type SizeConstraintSetState struct {
 	Arn pulumi.StringPtrInput
 	// Name or description of the Size Constraint Set.
 	Name pulumi.StringPtrInput
-	// Parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints SizeConstraintSetSizeConstraintArrayInput
 }
 
@@ -127,7 +127,7 @@ func SizeConstraintSetExists(ctx *pulumi.Context,
 type sizeConstraintSetArgs struct {
 	// Name or description of the Size Constraint Set.
 	Name *string `pulumi:"name"`
-	// Parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints []SizeConstraintSetSizeConstraint `pulumi:"sizeConstraints"`
 }
 
@@ -135,7 +135,7 @@ type sizeConstraintSetArgs struct {
 type SizeConstraintSetArgs struct {
 	// Name or description of the Size Constraint Set.
 	Name pulumi.StringPtrInput
-	// Parts of web requests that you want to inspect the size of.
+	// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 	SizeConstraints SizeConstraintSetSizeConstraintArrayInput
 }
 
@@ -236,7 +236,7 @@ func (o SizeConstraintSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SizeConstraintSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Parts of web requests that you want to inspect the size of.
+// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
 func (o SizeConstraintSetOutput) SizeConstraints() SizeConstraintSetSizeConstraintArrayOutput {
 	return o.ApplyT(func(v *SizeConstraintSet) SizeConstraintSetSizeConstraintArrayOutput { return v.SizeConstraints }).(SizeConstraintSetSizeConstraintArrayOutput)
 }

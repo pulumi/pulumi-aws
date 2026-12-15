@@ -19,14 +19,14 @@ public final class TrustStoreArgs extends com.pulumi.resources.ResourceArgs {
     public static final TrustStoreArgs Empty = new TrustStoreArgs();
 
     /**
-     * Set of certificates to include in the trust store. See Certificate below.
+     * Set of certificates to include in the trust store. See `certificate` Block below.
      * 
      */
     @Import(name="certificates")
     private @Nullable Output<List<TrustStoreCertificateArgs>> certificates;
 
     /**
-     * @return Set of certificates to include in the trust store. See Certificate below.
+     * @return Set of certificates to include in the trust store. See `certificate` Block below.
      * 
      */
     public Optional<Output<List<TrustStoreCertificateArgs>>> certificates() {
@@ -90,7 +90,7 @@ public final class TrustStoreArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificates Set of certificates to include in the trust store. See Certificate below.
+         * @param certificates Set of certificates to include in the trust store. See `certificate` Block below.
          * 
          * @return builder
          * 
@@ -101,7 +101,7 @@ public final class TrustStoreArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificates Set of certificates to include in the trust store. See Certificate below.
+         * @param certificates Set of certificates to include in the trust store. See `certificate` Block below.
          * 
          * @return builder
          * 
@@ -111,7 +111,7 @@ public final class TrustStoreArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param certificates Set of certificates to include in the trust store. See Certificate below.
+         * @param certificates Set of certificates to include in the trust store. See `certificate` Block below.
          * 
          * @return builder
          * 

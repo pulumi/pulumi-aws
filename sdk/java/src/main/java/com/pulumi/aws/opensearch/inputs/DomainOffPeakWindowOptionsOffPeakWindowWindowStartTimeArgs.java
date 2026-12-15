@@ -16,14 +16,14 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs ex
     public static final DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs Empty = new DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs();
 
     /**
-     * Starting hour of the 10-hour window for updates
+     * Starting hour of the 10-hour window for updates.
      * 
      */
     @Import(name="hours")
     private @Nullable Output<Integer> hours;
 
     /**
-     * @return Starting hour of the 10-hour window for updates
+     * @return Starting hour of the 10-hour window for updates.
      * 
      */
     public Optional<Output<Integer>> hours() {
@@ -31,14 +31,14 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs ex
     }
 
     /**
-     * Starting minute of the 10-hour window for updates
+     * Starting minute of the 10-hour window for updates.
      * 
      */
     @Import(name="minutes")
     private @Nullable Output<Integer> minutes;
 
     /**
-     * @return Starting minute of the 10-hour window for updates
+     * @return Starting minute of the 10-hour window for updates.
      * 
      */
     public Optional<Output<Integer>> minutes() {
@@ -71,7 +71,7 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs ex
         }
 
         /**
-         * @param hours Starting hour of the 10-hour window for updates
+         * @param hours Starting hour of the 10-hour window for updates.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs ex
         }
 
         /**
-         * @param hours Starting hour of the 10-hour window for updates
+         * @param hours Starting hour of the 10-hour window for updates.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs ex
         }
 
         /**
-         * @param minutes Starting minute of the 10-hour window for updates
+         * @param minutes Starting minute of the 10-hour window for updates.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTimeArgs ex
         }
 
         /**
-         * @param minutes Starting minute of the 10-hour window for updates
+         * @param minutes Starting minute of the 10-hour window for updates.
          * 
          * @return builder
          * 

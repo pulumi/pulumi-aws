@@ -15,14 +15,14 @@ public final class WebAclDefaultActionArgs extends com.pulumi.resources.Resource
     public static final WebAclDefaultActionArgs Empty = new WebAclDefaultActionArgs();
 
     /**
-     * Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+     * How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+     * @return How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
      * 
      */
     public Output<String> type() {
@@ -54,7 +54,7 @@ public final class WebAclDefaultActionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+         * @param type How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class WebAclDefaultActionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Specifies how you want AWS WAF Regional to respond to requests that match the settings in a ruleE.g., `ALLOW`, `BLOCK` or `COUNT`
+         * @param type How you want AWS WAF Regional to respond to requests that match the settings in a rule. For example, `ALLOW`, `BLOCK` or `COUNT`.
          * 
          * @return builder
          * 

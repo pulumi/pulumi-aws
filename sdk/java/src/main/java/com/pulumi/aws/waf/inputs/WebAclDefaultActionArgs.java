@@ -15,16 +15,14 @@ public final class WebAclDefaultActionArgs extends com.pulumi.resources.Resource
     public static final WebAclDefaultActionArgs Empty = new WebAclDefaultActionArgs();
 
     /**
-     * Specifies how you want AWS WAF to respond to requests that don&#39;t match the criteria in any of the `rules`.
-     * e.g., `ALLOW` or `BLOCK`
+     * How AWS WAF responds to requests that don&#39;t match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Specifies how you want AWS WAF to respond to requests that don&#39;t match the criteria in any of the `rules`.
-     * e.g., `ALLOW` or `BLOCK`
+     * @return How AWS WAF responds to requests that don&#39;t match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
      * 
      */
     public Output<String> type() {
@@ -56,8 +54,7 @@ public final class WebAclDefaultActionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Specifies how you want AWS WAF to respond to requests that don&#39;t match the criteria in any of the `rules`.
-         * e.g., `ALLOW` or `BLOCK`
+         * @param type How AWS WAF responds to requests that don&#39;t match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
          * 
          * @return builder
          * 
@@ -68,8 +65,7 @@ public final class WebAclDefaultActionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Specifies how you want AWS WAF to respond to requests that don&#39;t match the criteria in any of the `rules`.
-         * e.g., `ALLOW` or `BLOCK`
+         * @param type How AWS WAF responds to requests that don&#39;t match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
          * 
          * @return builder
          * 

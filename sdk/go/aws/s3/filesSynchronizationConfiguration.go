@@ -81,7 +81,7 @@ type FilesSynchronizationConfiguration struct {
 	//
 	// The following arguments are optional:
 	ImportDataRules FilesSynchronizationConfigurationImportDataRuleArrayOutput `pulumi:"importDataRules"`
-	// Latest synchronization configuration version number.
+	// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
 	LatestVersionNumber pulumi.IntOutput `pulumi:"latestVersionNumber"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -128,7 +128,7 @@ type filesSynchronizationConfigurationState struct {
 	//
 	// The following arguments are optional:
 	ImportDataRules []FilesSynchronizationConfigurationImportDataRule `pulumi:"importDataRules"`
-	// Latest synchronization configuration version number.
+	// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
 	LatestVersionNumber *int `pulumi:"latestVersionNumber"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -143,7 +143,7 @@ type FilesSynchronizationConfigurationState struct {
 	//
 	// The following arguments are optional:
 	ImportDataRules FilesSynchronizationConfigurationImportDataRuleArrayInput
-	// Latest synchronization configuration version number.
+	// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
 	LatestVersionNumber pulumi.IntPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -168,7 +168,7 @@ type filesSynchronizationConfigurationArgs struct {
 	//
 	// The following arguments are optional:
 	ImportDataRules []FilesSynchronizationConfigurationImportDataRule `pulumi:"importDataRules"`
-	// Latest synchronization configuration version number.
+	// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
 	LatestVersionNumber *int `pulumi:"latestVersionNumber"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
@@ -184,7 +184,7 @@ type FilesSynchronizationConfigurationArgs struct {
 	//
 	// The following arguments are optional:
 	ImportDataRules FilesSynchronizationConfigurationImportDataRuleArrayInput
-	// Latest synchronization configuration version number.
+	// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
 	LatestVersionNumber pulumi.IntPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
@@ -298,7 +298,7 @@ func (o FilesSynchronizationConfigurationOutput) ImportDataRules() FilesSynchron
 	}).(FilesSynchronizationConfigurationImportDataRuleArrayOutput)
 }
 
-// Latest synchronization configuration version number.
+// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
 func (o FilesSynchronizationConfigurationOutput) LatestVersionNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v *FilesSynchronizationConfiguration) pulumi.IntOutput { return v.LatestVersionNumber }).(pulumi.IntOutput)
 }

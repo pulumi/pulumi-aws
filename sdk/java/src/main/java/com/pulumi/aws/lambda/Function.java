@@ -7,6 +7,7 @@ import com.pulumi.asset.Archive;
 import com.pulumi.aws.Utilities;
 import com.pulumi.aws.lambda.FunctionArgs;
 import com.pulumi.aws.lambda.inputs.FunctionState;
+import com.pulumi.aws.lambda.outputs.FunctionAcceleratorConfig;
 import com.pulumi.aws.lambda.outputs.FunctionCapacityProviderConfig;
 import com.pulumi.aws.lambda.outputs.FunctionDeadLetterConfig;
 import com.pulumi.aws.lambda.outputs.FunctionDurableConfig;
@@ -140,7 +141,7 @@ import javax.annotation.Nullable;
  *             .name("example_layered_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .layers(example.arn())
  *             .build());
  * 
@@ -195,7 +196,7 @@ import javax.annotation.Nullable;
  *             .name("example_vpc_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("app.handler")
- *             .runtime("python3.12")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.Python3d12)
  *             .memorySize(1024)
  *             .timeout(30)
  *             .build());
@@ -223,6 +224,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.aws.efs.inputs.AccessPointRootDirectoryArgs;
  * import com.pulumi.aws.efs.inputs.AccessPointRootDirectoryCreationInfoArgs;
  * import com.pulumi.aws.efs.inputs.AccessPointPosixUserArgs;
+ * import com.pulumi.aws.AwsFunctions;
+ * import com.pulumi.aws.inputs.GetPartitionArgs;
+ * import com.pulumi.aws.iam.RolePolicyAttachment;
+ * import com.pulumi.aws.iam.RolePolicyAttachmentArgs;
  * import com.pulumi.aws.lambda.Function;
  * import com.pulumi.aws.lambda.FunctionArgs;
  * import com.pulumi.aws.lambda.inputs.FunctionVpcConfigArgs;
@@ -280,6 +285,15 @@ import javax.annotation.Nullable;
  *             .fileSystemId(example.id())
  *             .build());
  * 
+ *         final var current = AwsFunctions.getPartition(GetPartitionArgs.builder()
+ *             .build());
+ * 
+ *         // Execution role permissions for VPC networking and EFS access
+ *         var vpcAccess = new RolePolicyAttachment("vpcAccess", RolePolicyAttachmentArgs.builder()
+ *             .role(exampleAwsIamRole.get("name"))
+ *             .policyArn(String.format("arn:%s:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole", current.partition()))
+ *             .build());
+ * 
  *         // Lambda function with EFS
  *         var exampleFunction = new Function("exampleFunction", FunctionArgs.builder()
  *             .vpcConfig(FunctionVpcConfigArgs.builder()
@@ -294,10 +308,17 @@ import javax.annotation.Nullable;
  *             .name("example_efs_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
- *                 .dependsOn(exampleMountTarget)
+ *                 .dependsOn(                
+ *                     exampleMountTarget,
+ *                     vpcAccess)
  *                 .build());
+ * 
+ *         var efsAccess = new RolePolicyAttachment("efsAccess", RolePolicyAttachmentArgs.builder()
+ *             .role(exampleAwsIamRole.get("name"))
+ *             .policyArn(String.format("arn:%s:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess", current.partition()))
+ *             .build());
  * 
  *     }
  * }
@@ -433,7 +454,7 @@ import javax.annotation.Nullable;
  *             .name("example_s3files_function")
  *             .role(iamForLambda.get("arn"))
  *             .handler("exports.example")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(forLambdaAwsS3filesMountTarget)
  *                 .build());
@@ -491,7 +512,7 @@ import javax.annotation.Nullable;
  *             .name("example_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(example)
  *                 .build());
@@ -619,7 +640,7 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .name(lambdaFunctionName)
  *             .handler("index.lambda_handler")
- *             .runtime("python3.13")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.Python3d13)
  *             .role(example.get("arn"))
  *             .code(new FileArchive("function.zip"))
  *             .build(), CustomResourceOptions.builder()
@@ -671,7 +692,7 @@ import javax.annotation.Nullable;
  *             .name("example_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build());
  * 
  *         // Event invoke configuration for retries
@@ -795,7 +816,7 @@ import javax.annotation.Nullable;
  *             .name(functionName)
  *             .role(exampleRole.arn())
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .dependsOn(                
  *                     lambdaLogs,
@@ -850,7 +871,7 @@ import javax.annotation.Nullable;
  *             .name("example_durable_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .memorySize(512)
  *             .timeout(30)
  *             .tags(Map.ofEntries(
@@ -952,7 +973,7 @@ import javax.annotation.Nullable;
  *             .name("example_durable_function")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .build(), CustomResourceOptions.builder()
  *                 .customTimeouts(CustomTimeouts.builder()
  *                     .delete(CustomTimeouts.parseTimeoutString("60m"))
@@ -1016,7 +1037,7 @@ import javax.annotation.Nullable;
  *             .name("example")
  *             .role(exampleAwsIamRole.get("arn"))
  *             .handler("index.handler")
- *             .runtime("nodejs24.x")
+ *             .runtime(com.pulumi.aws.lambda.enums.Runtime.NodeJS24dX)
  *             .memorySize(2048)
  *             .publish(true)
  *             .build());
@@ -1055,6 +1076,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="aws:lambda/function:Function")
 public class Function extends com.pulumi.resources.CustomResource {
+    /**
+     * Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     * 
+     */
+    @Export(name="acceleratorConfig", refs={FunctionAcceleratorConfig.class}, tree="[0]")
+    private Output</* @Nullable */ FunctionAcceleratorConfig> acceleratorConfig;
+
+    /**
+     * @return Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+     * 
+     */
+    public Output<Optional<FunctionAcceleratorConfig>> acceleratorConfig() {
+        return Codegen.optional(this.acceleratorConfig);
+    }
     /**
      * Instruction set architecture for your Lambda function. Valid values are `[&#34;x8664&#34;]` and `[&#34;arm64&#34;]`. Default is `[&#34;x8664&#34;]`. Removing this attribute, function&#39;s architecture stays the same.
      * 
@@ -1280,14 +1315,14 @@ public class Function extends com.pulumi.resources.CustomResource {
         return this.invokeArn;
     }
     /**
-     * ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+     * ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
      * 
      */
     @Export(name="kmsKeyArn", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> kmsKeyArn;
 
     /**
-     * @return ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+     * @return ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
      * 
      */
     public Output<Optional<String>> kmsKeyArn() {
@@ -1718,14 +1753,14 @@ public class Function extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tenancyConfig);
     }
     /**
-     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+     * Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
      * 
      */
     @Export(name="timeout", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> timeout;
 
     /**
-     * @return Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+     * @return Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
      * 
      */
     public Output<Optional<Integer>> timeout() {
@@ -1746,14 +1781,14 @@ public class Function extends com.pulumi.resources.CustomResource {
         return this.tracingConfig;
     }
     /**
-     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      * 
      */
     @Export(name="useResourceTimeoutForPropagation", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> useResourceTimeoutForPropagation;
 
     /**
-     * @return Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+     * @return Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
      * 
      */
     public Output<Optional<Boolean>> useResourceTimeoutForPropagation() {

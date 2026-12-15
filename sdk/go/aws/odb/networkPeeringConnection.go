@@ -73,7 +73,7 @@ type NetworkPeeringConnection struct {
 	OdbPeeringConnectionType pulumi.StringOutput `pulumi:"odbPeeringConnectionType"`
 	// ARN of the peer network peering connection.
 	PeerNetworkArn pulumi.StringOutput `pulumi:"peerNetworkArn"`
-	// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+	// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
 	PeerNetworkCidrs pulumi.StringArrayOutput `pulumi:"peerNetworkCidrs"`
 	// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
 	//
@@ -144,7 +144,7 @@ type networkPeeringConnectionState struct {
 	OdbPeeringConnectionType *string `pulumi:"odbPeeringConnectionType"`
 	// ARN of the peer network peering connection.
 	PeerNetworkArn *string `pulumi:"peerNetworkArn"`
-	// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+	// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
 	PeerNetworkCidrs []string `pulumi:"peerNetworkCidrs"`
 	// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
 	//
@@ -180,7 +180,7 @@ type NetworkPeeringConnectionState struct {
 	OdbPeeringConnectionType pulumi.StringPtrInput
 	// ARN of the peer network peering connection.
 	PeerNetworkArn pulumi.StringPtrInput
-	// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+	// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
 	PeerNetworkCidrs pulumi.StringArrayInput
 	// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
 	//
@@ -218,7 +218,7 @@ type networkPeeringConnectionArgs struct {
 	OdbNetworkArn *string `pulumi:"odbNetworkArn"`
 	// Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
 	OdbNetworkId *string `pulumi:"odbNetworkId"`
-	// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+	// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
 	PeerNetworkCidrs []string `pulumi:"peerNetworkCidrs"`
 	// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
 	//
@@ -239,7 +239,7 @@ type NetworkPeeringConnectionArgs struct {
 	OdbNetworkArn pulumi.StringPtrInput
 	// Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
 	OdbNetworkId pulumi.StringPtrInput
-	// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+	// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
 	PeerNetworkCidrs pulumi.StringArrayInput
 	// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
 	//
@@ -374,7 +374,7 @@ func (o NetworkPeeringConnectionOutput) PeerNetworkArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkPeeringConnection) pulumi.StringOutput { return v.PeerNetworkArn }).(pulumi.StringOutput)
 }
 
-// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
 func (o NetworkPeeringConnectionOutput) PeerNetworkCidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NetworkPeeringConnection) pulumi.StringArrayOutput { return v.PeerNetworkCidrs }).(pulumi.StringArrayOutput)
 }

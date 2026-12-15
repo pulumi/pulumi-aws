@@ -21,6 +21,7 @@ __all__ = [
     'AssetContentFileBody',
     'AssetContentSourceUrl',
     'AssetContentZip',
+    'AssetFileContent',
 ]
 
 @pulumi.output_type
@@ -206,5 +207,36 @@ class AssetContentZip(dict):
         Base64-encoded ZIP archive. Use `filebase64()` to load a local ZIP file.
         """
         return pulumi.get(self, "zip_file")
+
+
+@pulumi.output_type
+class AssetFileContent(dict):
+    def __init__(__self__, *,
+                 bytes: Optional[_builtins.str] = None,
+                 text: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str bytes: Base64-encoded binary file content. Use `filebase64()` to load a local file.
+        :param _builtins.str text: Text file content.
+        """
+        if bytes is not None:
+            pulumi.set(__self__, "bytes", bytes)
+        if text is not None:
+            pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def bytes(self) -> Optional[_builtins.str]:
+        """
+        Base64-encoded binary file content. Use `filebase64()` to load a local file.
+        """
+        return pulumi.get(self, "bytes")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> Optional[_builtins.str]:
+        """
+        Text file content.
+        """
+        return pulumi.get(self, "text")
 
 

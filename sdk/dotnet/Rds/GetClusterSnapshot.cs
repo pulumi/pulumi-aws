@@ -299,9 +299,6 @@ namespace Pulumi.Aws.Rds
         /// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
         /// </summary>
         public readonly ImmutableArray<string> AvailabilityZones;
-        /// <summary>
-        /// DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
-        /// </summary>
         public readonly string? DbClusterIdentifier;
         /// <summary>
         /// ARN for the DB Cluster Snapshot.
@@ -353,9 +350,6 @@ namespace Pulumi.Aws.Rds
         /// Whether the DB cluster snapshot is encrypted.
         /// </summary>
         public readonly bool StorageEncrypted;
-        /// <summary>
-        /// Map of tags for the resource.
-        /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
         /// VPC ID associated with the DB cluster snapshot.

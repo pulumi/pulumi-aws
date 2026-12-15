@@ -61,13 +61,13 @@ namespace Pulumi.Aws.Workspaces
     public partial class IpGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The description of the IP group.
+        /// Description of the IP group.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the IP group.
+        /// Name of the IP group.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -85,13 +85,13 @@ namespace Pulumi.Aws.Workspaces
         public Output<ImmutableArray<Outputs.IpGroupRule>> Rules { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces IP group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -143,13 +143,13 @@ namespace Pulumi.Aws.Workspaces
     public sealed class IpGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the IP group.
+        /// Description of the IP group.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The name of the IP group.
+        /// Name of the IP group.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -176,7 +176,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces IP group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -193,13 +193,13 @@ namespace Pulumi.Aws.Workspaces
     public sealed class IpGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The description of the IP group.
+        /// Description of the IP group.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The name of the IP group.
+        /// Name of the IP group.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -226,7 +226,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags assigned to the WorkSpaces IP group. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -238,7 +238,7 @@ namespace Pulumi.Aws.Workspaces
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

@@ -72,6 +72,140 @@ namespace Pulumi.Aws.Sagemaker
     /// });
     /// ```
     /// 
+    /// ### Model Artifacts in Amazon S3
+    /// 
+    /// This example uses a custom inference image from Amazon ECR and model artifacts uploaded to Amazon S3. The inference image must be pushed to the repository before the model is created, and the execution role must be able to pull the image and read the model artifacts.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var exampleBucket = new Aws.S3.Bucket("example", new()
+    ///     {
+    ///         BucketName = "example",
+    ///     });
+    /// 
+    ///     var exampleBucketObjectv2 = new Aws.S3.BucketObjectv2("example", new()
+    ///     {
+    ///         Bucket = exampleBucket.BucketName,
+    ///         Key = "model.tar.gz",
+    ///         Source = new FileAsset("model.tar.gz"),
+    ///     });
+    /// 
+    ///     var exampleRepository = new Aws.Ecr.Repository("example", new()
+    ///     {
+    ///         Name = "example",
+    ///     });
+    /// 
+    ///     var assumeRole = Aws.Iam.GetPolicyDocument.Invoke(new()
+    ///     {
+    ///         Statements = new[]
+    ///         {
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Principals = new[]
+    ///                 {
+    ///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementPrincipalInputArgs
+    ///                     {
+    ///                         Type = "Service",
+    ///                         Identifiers = new[]
+    ///                         {
+    ///                             "sagemaker.amazonaws.com",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "sts:AssumeRole",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleRole = new Aws.Iam.Role("example", new()
+    ///     {
+    ///         Name = "example-sagemaker-model",
+    ///         AssumeRolePolicy = assumeRole.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
+    ///     });
+    /// 
+    ///     var example = Aws.Iam.GetPolicyDocument.Invoke(new()
+    ///     {
+    ///         Statements = new[]
+    ///         {
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "s3:GetObject",
+    ///                 },
+    ///                 Resources = new[]
+    ///                 {
+    ///                     $"{exampleBucket.Arn}/*",
+    ///                 },
+    ///             },
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "ecr:GetAuthorizationToken",
+    ///                 },
+    ///                 Resources = new[]
+    ///                 {
+    ///                     "*",
+    ///                 },
+    ///             },
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "ecr:BatchCheckLayerAvailability",
+    ///                     "ecr:BatchGetImage",
+    ///                     "ecr:GetDownloadUrlForLayer",
+    ///                 },
+    ///                 Resources = new[]
+    ///                 {
+    ///                     exampleRepository.Arn,
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleRolePolicy = new Aws.Iam.RolePolicy("example", new()
+    ///     {
+    ///         Name = "example-sagemaker-model",
+    ///         Role = exampleRole.Id,
+    ///         Policy = example.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
+    ///     });
+    /// 
+    ///     var exampleModel = new Aws.Sagemaker.Model("example", new()
+    ///     {
+    ///         PrimaryContainer = new Aws.Sagemaker.Inputs.ModelPrimaryContainerArgs
+    ///         {
+    ///             Image = exampleRepository.RepositoryUrl.Apply(repositoryUrl =&gt; $"{repositoryUrl}:latest"),
+    ///             ModelDataUrl = Output.Tuple(exampleBucketObjectv2.Bucket, exampleBucketObjectv2.Key).Apply(values =&gt;
+    ///             {
+    ///                 var bucket = values.Item1;
+    ///                 var key = values.Item2;
+    ///                 return $"s3://{bucket}/{key}";
+    ///             }),
+    ///         },
+    ///         Name = "example",
+    ///         ExecutionRoleArn = exampleRole.Arn,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             exampleRolePolicy,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Using `pulumi import`, import models using the `Name`. For example:

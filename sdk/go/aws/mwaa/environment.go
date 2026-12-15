@@ -194,7 +194,7 @@ type Environment struct {
 
 	// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
 	AirflowConfigurationOptions pulumi.StringMapOutput `pulumi:"airflowConfigurationOptions"`
-	// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+	// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
 	AirflowVersion pulumi.StringOutput `pulumi:"airflowVersion"`
 	// ARN of the MWAA Environment.
 	Arn pulumi.StringOutput `pulumi:"arn"`
@@ -317,7 +317,7 @@ func GetEnvironment(ctx *pulumi.Context,
 type environmentState struct {
 	// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
 	AirflowConfigurationOptions map[string]string `pulumi:"airflowConfigurationOptions"`
-	// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+	// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
 	AirflowVersion *string `pulumi:"airflowVersion"`
 	// ARN of the MWAA Environment.
 	Arn *string `pulumi:"arn"`
@@ -392,7 +392,7 @@ type environmentState struct {
 type EnvironmentState struct {
 	// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
 	AirflowConfigurationOptions pulumi.StringMapInput
-	// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+	// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
 	AirflowVersion pulumi.StringPtrInput
 	// ARN of the MWAA Environment.
 	Arn pulumi.StringPtrInput
@@ -477,7 +477,7 @@ func EnvironmentExists(ctx *pulumi.Context,
 type environmentArgs struct {
 	// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
 	AirflowConfigurationOptions map[string]string `pulumi:"airflowConfigurationOptions"`
-	// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+	// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
 	AirflowVersion *string `pulumi:"airflowVersion"`
 	// Relative path to the DAG folder on your Amazon S3 storage bucket. For example, dags. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
 	DagS3Path string `pulumi:"dagS3Path"`
@@ -535,7 +535,7 @@ type environmentArgs struct {
 type EnvironmentArgs struct {
 	// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
 	AirflowConfigurationOptions pulumi.StringMapInput
-	// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+	// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
 	AirflowVersion pulumi.StringPtrInput
 	// Relative path to the DAG folder on your Amazon S3 storage bucket. For example, dags. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
 	DagS3Path pulumi.StringInput
@@ -681,7 +681,7 @@ func (o EnvironmentOutput) AirflowConfigurationOptions() pulumi.StringMapOutput 
 	return o.ApplyT(func(v *Environment) pulumi.StringMapOutput { return v.AirflowConfigurationOptions }).(pulumi.StringMapOutput)
 }
 
-// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
 func (o EnvironmentOutput) AirflowVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.AirflowVersion }).(pulumi.StringOutput)
 }

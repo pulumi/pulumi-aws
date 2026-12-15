@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced.
+// Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF, AWS Shield Advanced or the Internet Gateway Firewall.
 //
 // Changes to a policy are published unless `isPublished` is `false`.
 //
@@ -91,6 +91,95 @@ import (
 //
 // ```
 //
+// ### Internet Gateway Firewall Policy
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/networksecuritymanager"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			publicSubnets, err := networksecuritymanager.NewScope(ctx, "public_subnets", &networksecuritymanager.ScopeArgs{
+//				ScopeConfiguration: &networksecuritymanager.ScopeScopeConfigurationArgs{
+//					ResourceScopes: networksecuritymanager.ScopeScopeConfigurationResourceScopeArray{
+//						&networksecuritymanager.ScopeScopeConfigurationResourceScopeArgs{
+//							Include: &networksecuritymanager.ScopeScopeConfigurationResourceScopeIncludeArgs{
+//								Expression: &networksecuritymanager.ScopeScopeConfigurationResourceScopeIncludeExpressionArgs{
+//									Criteria: &networksecuritymanager.ScopeScopeConfigurationResourceScopeIncludeExpressionCriteriaArgs{
+//										Tags: pulumi.StringMap{
+//											"Tier": pulumi.String("public"),
+//										},
+//									},
+//								},
+//							},
+//							ResourceType: pulumi.String("AWS::EC2::Subnet"),
+//						},
+//					},
+//				},
+//				Name:                 pulumi.String("public-subnets"),
+//				SpecializedScopeType: pulumi.String("IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"FirewallDefaultAction": "DROP",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			defaultAction, err := networksecuritymanager.NewRule(ctx, "default_action", &networksecuritymanager.RuleArgs{
+//				Name:          pulumi.String("igw-default-action"),
+//				FirewallType:  pulumi.String("IGW_FIREWALL"),
+//				Type:          pulumi.String("INSPECTION"),
+//				Configuration: pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = networksecuritymanager.NewPolicy(ctx, "example", &networksecuritymanager.PolicyArgs{
+//				Configuration: &networksecuritymanager.PolicyConfigurationArgs{
+//					IgwFirewallConfig: &networksecuritymanager.PolicyConfigurationIgwFirewallConfigArgs{
+//						SubnetConnectivityOverrides: networksecuritymanager.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArray{
+//							&networksecuritymanager.PolicyConfigurationIgwFirewallConfigSubnetConnectivityOverrideArgs{
+//								ConnectivityType: pulumi.String("bidirectional"),
+//								ScopeArns: pulumi.StringArray{
+//									publicSubnets.Arn,
+//								},
+//							},
+//						},
+//						DefaultSubnetConnectivity: pulumi.String("outbound-only"),
+//					},
+//					RemediationEnabled: pulumi.Bool(true),
+//					ResourcesCleanUp:   pulumi.Bool(true),
+//				},
+//				TemplateOrRules: networksecuritymanager.PolicyTemplateOrRuleArray{
+//					&networksecuritymanager.PolicyTemplateOrRuleArgs{
+//						RuleIdentifier: defaultAction.Arn,
+//					},
+//				},
+//				Name:         pulumi.String("baseline-igw-firewall"),
+//				FirewallType: pulumi.String("IGW_FIREWALL"),
+//				Priority:     pulumi.Int(3),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // ### Identity Schema
@@ -113,7 +202,7 @@ type Policy struct {
 	Configuration PolicyConfigurationOutput `pulumi:"configuration"`
 	// Description of the policy.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
 	FirewallType pulumi.StringOutput `pulumi:"firewallType"`
 	// Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished pulumi.BoolOutput `pulumi:"isPublished"`
@@ -129,7 +218,7 @@ type Policy struct {
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapOutput `pulumi:"tagsAll"`
-	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
 	//
 	// > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
 	TemplateOrRules PolicyTemplateOrRuleArrayOutput `pulumi:"templateOrRules"`
@@ -180,7 +269,7 @@ type policyState struct {
 	Configuration *PolicyConfiguration `pulumi:"configuration"`
 	// Description of the policy.
 	Description *string `pulumi:"description"`
-	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
 	FirewallType *string `pulumi:"firewallType"`
 	// Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished *bool `pulumi:"isPublished"`
@@ -196,7 +285,7 @@ type policyState struct {
 	Tags map[string]string `pulumi:"tags"`
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll map[string]string `pulumi:"tagsAll"`
-	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
 	//
 	// > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
 	TemplateOrRules []PolicyTemplateOrRule `pulumi:"templateOrRules"`
@@ -209,7 +298,7 @@ type PolicyState struct {
 	Configuration PolicyConfigurationPtrInput
 	// Description of the policy.
 	Description pulumi.StringPtrInput
-	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
 	FirewallType pulumi.StringPtrInput
 	// Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished pulumi.BoolPtrInput
@@ -225,7 +314,7 @@ type PolicyState struct {
 	Tags pulumi.StringMapInput
 	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll pulumi.StringMapInput
-	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
 	//
 	// > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
 	TemplateOrRules PolicyTemplateOrRuleArrayInput
@@ -246,7 +335,7 @@ type policyArgs struct {
 	Configuration PolicyConfiguration `pulumi:"configuration"`
 	// Description of the policy.
 	Description *string `pulumi:"description"`
-	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
 	FirewallType string `pulumi:"firewallType"`
 	// Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished *bool `pulumi:"isPublished"`
@@ -260,7 +349,7 @@ type policyArgs struct {
 	Region *string `pulumi:"region"`
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
 	//
 	// > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
 	TemplateOrRules []PolicyTemplateOrRule `pulumi:"templateOrRules"`
@@ -272,7 +361,7 @@ type PolicyArgs struct {
 	Configuration PolicyConfigurationInput
 	// Description of the policy.
 	Description pulumi.StringPtrInput
-	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+	// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
 	FirewallType pulumi.StringInput
 	// Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
 	IsPublished pulumi.BoolPtrInput
@@ -286,7 +375,7 @@ type PolicyArgs struct {
 	Region pulumi.StringPtrInput
 	// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+	// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
 	//
 	// > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
 	TemplateOrRules PolicyTemplateOrRuleArrayInput
@@ -394,7 +483,7 @@ func (o PolicyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+// Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
 func (o PolicyOutput) FirewallType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.FirewallType }).(pulumi.StringOutput)
 }
@@ -431,7 +520,7 @@ func (o PolicyOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }
 
-// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+// Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
 //
 // > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
 func (o PolicyOutput) TemplateOrRules() PolicyTemplateOrRuleArrayOutput {

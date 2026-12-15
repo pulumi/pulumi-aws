@@ -19,7 +19,7 @@ namespace Pulumi.Aws.WafRegional.Inputs
         public Input<string>? Data { get; set; }
 
         /// <summary>
-        /// The part of the web request that you want AWS WAF to search for a specified string.
+        /// Part of the web request that you want AWS WAF to search for a specified string.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

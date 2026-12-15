@@ -106,7 +106,7 @@ export class NetworkPeeringConnection extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly peerNetworkArn: pulumi.Output<string>;
     /**
-     * Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+     * Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
      */
     declare public readonly peerNetworkCidrs: pulumi.Output<string[]>;
     /**
@@ -233,7 +233,7 @@ export interface NetworkPeeringConnectionState {
      */
     peerNetworkArn?: pulumi.Input<string | undefined>;
     /**
-     * Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+     * Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
      */
     peerNetworkCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -286,7 +286,7 @@ export interface NetworkPeeringConnectionArgs {
      */
     odbNetworkId?: pulumi.Input<string | undefined>;
     /**
-     * Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+     * Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
      */
     peerNetworkCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

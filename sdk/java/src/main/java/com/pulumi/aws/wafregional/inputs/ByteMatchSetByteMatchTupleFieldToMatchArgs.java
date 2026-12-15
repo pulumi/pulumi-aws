@@ -32,14 +32,14 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
     }
 
     /**
-     * The part of the web request that you want AWS WAF to search for a specified string.
+     * Part of the web request that you want AWS WAF to search for a specified string.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The part of the web request that you want AWS WAF to search for a specified string.
+     * @return Part of the web request that you want AWS WAF to search for a specified string.
      * 
      */
     public Output<String> type() {
@@ -93,7 +93,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
         }
 
         /**
-         * @param type The part of the web request that you want AWS WAF to search for a specified string.
+         * @param type Part of the web request that you want AWS WAF to search for a specified string.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class ByteMatchSetByteMatchTupleFieldToMatchArgs extends com.pulumi
         }
 
         /**
-         * @param type The part of the web request that you want AWS WAF to search for a specified string.
+         * @param type Part of the web request that you want AWS WAF to search for a specified string.
          * 
          * @return builder
          * 

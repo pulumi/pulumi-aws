@@ -922,6 +922,92 @@ class Integration(pulumi.CustomResource):
             uri="http://example.com")
         ```
 
+        ### AWS Service Integration (S3 Proxy)
+
+        This example proxies `GET /{key}` requests to `GetObject` on an S3 bucket. An integration of type `AWS` calls an AWS service API directly using the IAM role in `credentials`. The `Content-Type` header is passed through from S3, and S3 `4xx` errors are mapped to a `400` response with `selection_pattern`.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        current = aws.get_partition()
+        current_get_region = aws.get_region()
+        example = aws.s3.Bucket("example", bucket="example")
+        assume_role = aws.iam.get_policy_document(statements=[{
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["apigateway.amazonaws.com"],
+            }],
+            "effect": "Allow",
+            "actions": ["sts:AssumeRole"],
+        }])
+        example_role = aws.iam.Role("example",
+            name="example-api-gateway-s3",
+            assume_role_policy=assume_role.json)
+        s3_read = aws.iam.get_policy_document_output(statements=[{
+            "effect": "Allow",
+            "actions": ["s3:GetObject"],
+            "resources": [example.arn.apply(lambda arn: f"{arn}/*")],
+        }])
+        example_role_policy = aws.iam.RolePolicy("example",
+            name="s3-read",
+            role=example_role.id,
+            policy=s3_read.json)
+        example_rest_api = aws.apigateway.RestApi("example", name="example")
+        example_resource = aws.apigateway.Resource("example",
+            rest_api=example_rest_api.id,
+            parent_id=example_rest_api.root_resource_id,
+            path_part="{key}")
+        example_method = aws.apigateway.Method("example",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method="GET",
+            authorization="AWS_IAM",
+            request_parameters={
+                "method.request.path.key": True,
+            })
+        example_integration = aws.apigateway.Integration("example",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            type="AWS",
+            integration_http_method="GET",
+            uri=example.bucket.apply(lambda bucket: f"arn:{current.partition}:apigateway:{current_get_region.region}:s3:path/{bucket}/{{key}}"),
+            credentials=example_role.arn,
+            request_parameters={
+                "integration.request.path.key": "method.request.path.key",
+            })
+        ok = aws.apigateway.MethodResponse("ok",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code="200",
+            response_parameters={
+                "method.response.header.Content-Type": True,
+            })
+        client_error = aws.apigateway.MethodResponse("client_error",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code="400")
+        ok_integration_response = aws.apigateway.IntegrationResponse("ok",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code=ok.status_code,
+            response_parameters={
+                "method.response.header.Content-Type": "integration.response.header.Content-Type",
+            },
+            opts = pulumi.ResourceOptions(depends_on=[example_integration]))
+        client_error_integration_response = aws.apigateway.IntegrationResponse("client_error",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code=client_error.status_code,
+            selection_pattern="4\\\\d{2}",
+            opts = pulumi.ResourceOptions(depends_on=[example_integration]))
+        ```
+
         ## Import
 
         ### Identity Schema
@@ -1194,6 +1280,92 @@ class Integration(pulumi.CustomResource):
             connection_id=example.id,
             integration_target=example_load_balancer.arn,
             uri="http://example.com")
+        ```
+
+        ### AWS Service Integration (S3 Proxy)
+
+        This example proxies `GET /{key}` requests to `GetObject` on an S3 bucket. An integration of type `AWS` calls an AWS service API directly using the IAM role in `credentials`. The `Content-Type` header is passed through from S3, and S3 `4xx` errors are mapped to a `400` response with `selection_pattern`.
+
+        ```python
+        import pulumi
+        import pulumi_aws as aws
+
+        current = aws.get_partition()
+        current_get_region = aws.get_region()
+        example = aws.s3.Bucket("example", bucket="example")
+        assume_role = aws.iam.get_policy_document(statements=[{
+            "principals": [{
+                "type": "Service",
+                "identifiers": ["apigateway.amazonaws.com"],
+            }],
+            "effect": "Allow",
+            "actions": ["sts:AssumeRole"],
+        }])
+        example_role = aws.iam.Role("example",
+            name="example-api-gateway-s3",
+            assume_role_policy=assume_role.json)
+        s3_read = aws.iam.get_policy_document_output(statements=[{
+            "effect": "Allow",
+            "actions": ["s3:GetObject"],
+            "resources": [example.arn.apply(lambda arn: f"{arn}/*")],
+        }])
+        example_role_policy = aws.iam.RolePolicy("example",
+            name="s3-read",
+            role=example_role.id,
+            policy=s3_read.json)
+        example_rest_api = aws.apigateway.RestApi("example", name="example")
+        example_resource = aws.apigateway.Resource("example",
+            rest_api=example_rest_api.id,
+            parent_id=example_rest_api.root_resource_id,
+            path_part="{key}")
+        example_method = aws.apigateway.Method("example",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method="GET",
+            authorization="AWS_IAM",
+            request_parameters={
+                "method.request.path.key": True,
+            })
+        example_integration = aws.apigateway.Integration("example",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            type="AWS",
+            integration_http_method="GET",
+            uri=example.bucket.apply(lambda bucket: f"arn:{current.partition}:apigateway:{current_get_region.region}:s3:path/{bucket}/{{key}}"),
+            credentials=example_role.arn,
+            request_parameters={
+                "integration.request.path.key": "method.request.path.key",
+            })
+        ok = aws.apigateway.MethodResponse("ok",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code="200",
+            response_parameters={
+                "method.response.header.Content-Type": True,
+            })
+        client_error = aws.apigateway.MethodResponse("client_error",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code="400")
+        ok_integration_response = aws.apigateway.IntegrationResponse("ok",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code=ok.status_code,
+            response_parameters={
+                "method.response.header.Content-Type": "integration.response.header.Content-Type",
+            },
+            opts = pulumi.ResourceOptions(depends_on=[example_integration]))
+        client_error_integration_response = aws.apigateway.IntegrationResponse("client_error",
+            rest_api=example_rest_api.id,
+            resource_id=example_resource.id,
+            http_method=example_method.http_method,
+            status_code=client_error.status_code,
+            selection_pattern="4\\\\d{2}",
+            opts = pulumi.ResourceOptions(depends_on=[example_integration]))
         ```
 
         ## Import

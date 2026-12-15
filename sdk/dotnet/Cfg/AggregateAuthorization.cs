@@ -64,6 +64,7 @@ namespace Pulumi.Aws.Cfg
         /// The region authorized to collect aggregated data. Use `AuthorizedAwsRegion` instead. Exactly one of `AuthorizedAwsRegion` or `Region` is required.
         /// </summary>
         [Output("region")]
+        [Obsolete(@"region is deprecated. Use AuthorizedAwsRegion instead.")]
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
@@ -140,6 +141,7 @@ namespace Pulumi.Aws.Cfg
         /// The region authorized to collect aggregated data. Use `AuthorizedAwsRegion` instead. Exactly one of `AuthorizedAwsRegion` or `Region` is required.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use AuthorizedAwsRegion instead.")]
         public Input<string>? Region { get; set; }
 
         [Input("tags")]
@@ -184,6 +186,7 @@ namespace Pulumi.Aws.Cfg
         /// The region authorized to collect aggregated data. Use `AuthorizedAwsRegion` instead. Exactly one of `AuthorizedAwsRegion` or `Region` is required.
         /// </summary>
         [Input("region")]
+        [Obsolete(@"region is deprecated. Use AuthorizedAwsRegion instead.")]
         public Input<string>? Region { get; set; }
 
         [Input("tags")]

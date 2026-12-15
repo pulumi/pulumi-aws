@@ -137,7 +137,7 @@ namespace Pulumi.Aws.NetworkManager
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Edges within a core network. See `Edges` Attribute Reference for details.
+        /// Edges within a core network. See `Edges` Block for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCoreNetworkEdgeResult> Edges;
         /// <summary>
@@ -145,11 +145,11 @@ namespace Pulumi.Aws.NetworkManager
         /// </summary>
         public readonly string GlobalNetworkId;
         /// <summary>
-        /// Network function groups associated with the core network. See `NetworkFunctionGroups` Attribute Reference for details.
+        /// Network function groups associated with the core network. See `NetworkFunctionGroups` Block for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCoreNetworkNetworkFunctionGroupResult> NetworkFunctionGroups;
         /// <summary>
-        /// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+        /// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCoreNetworkSegmentResult> Segments;
         /// <summary>

@@ -79,14 +79,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:wafregional/xssMatchSet:XssMatchSet")
 public class XssMatchSet extends com.pulumi.resources.CustomResource {
     /**
-     * The name of the set
+     * Name of the set.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name of the set
+     * @return Name of the set.
      * 
      */
     public Output<String> name() {
@@ -107,14 +107,14 @@ public class XssMatchSet extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
      * 
      */
     @Export(name="xssMatchTuples", refs={List.class,XssMatchSetXssMatchTuple.class}, tree="[0,1]")
     private Output</* @Nullable */ List<XssMatchSetXssMatchTuple>> xssMatchTuples;
 
     /**
-     * @return The parts of web requests that you want to inspect for cross-site scripting attacks.
+     * @return Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
      * 
      */
     public Output<Optional<List<XssMatchSetXssMatchTuple>>> xssMatchTuples() {

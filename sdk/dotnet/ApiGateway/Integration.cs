@@ -385,6 +385,186 @@ namespace Pulumi.Aws.ApiGateway
     /// });
     /// ```
     /// 
+    /// ### AWS Service Integration (S3 Proxy)
+    /// 
+    /// This example proxies `GET /{key}` requests to `GetObject` on an S3 bucket. An integration of type `AWS` calls an AWS service API directly using the IAM role in `Credentials`. The `Content-Type` header is passed through from S3, and S3 `4xx` errors are mapped to a `400` response with `SelectionPattern`.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var current = Aws.GetPartition.Invoke();
+    /// 
+    ///     var currentGetRegion = Aws.GetRegion.Invoke();
+    /// 
+    ///     var example = new Aws.S3.Bucket("example", new()
+    ///     {
+    ///         BucketName = "example",
+    ///     });
+    /// 
+    ///     var assumeRole = Aws.Iam.GetPolicyDocument.Invoke(new()
+    ///     {
+    ///         Statements = new[]
+    ///         {
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Principals = new[]
+    ///                 {
+    ///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementPrincipalInputArgs
+    ///                     {
+    ///                         Type = "Service",
+    ///                         Identifiers = new[]
+    ///                         {
+    ///                             "apigateway.amazonaws.com",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Effect = "Allow",
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "sts:AssumeRole",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleRole = new Aws.Iam.Role("example", new()
+    ///     {
+    ///         Name = "example-api-gateway-s3",
+    ///         AssumeRolePolicy = assumeRole.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
+    ///     });
+    /// 
+    ///     var s3Read = Aws.Iam.GetPolicyDocument.Invoke(new()
+    ///     {
+    ///         Statements = new[]
+    ///         {
+    ///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+    ///             {
+    ///                 Effect = "Allow",
+    ///                 Actions = new[]
+    ///                 {
+    ///                     "s3:GetObject",
+    ///                 },
+    ///                 Resources = new[]
+    ///                 {
+    ///                     $"{example.Arn}/*",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleRolePolicy = new Aws.Iam.RolePolicy("example", new()
+    ///     {
+    ///         Name = "s3-read",
+    ///         Role = exampleRole.Id,
+    ///         Policy = s3Read.Apply(getPolicyDocumentResult =&gt; getPolicyDocumentResult.Json),
+    ///     });
+    /// 
+    ///     var exampleRestApi = new Aws.ApiGateway.RestApi("example", new()
+    ///     {
+    ///         Name = "example",
+    ///     });
+    /// 
+    ///     var exampleResource = new Aws.ApiGateway.Resource("example", new()
+    ///     {
+    ///         RestApi = exampleRestApi.Id,
+    ///         ParentId = exampleRestApi.RootResourceId,
+    ///         PathPart = "{key}",
+    ///     });
+    /// 
+    ///     var exampleMethod = new Aws.ApiGateway.Method("example", new()
+    ///     {
+    ///         RestApi = exampleRestApi.Id,
+    ///         ResourceId = exampleResource.Id,
+    ///         HttpMethod = "GET",
+    ///         Authorization = "AWS_IAM",
+    ///         RequestParameters = 
+    ///         {
+    ///             { "method.request.path.key", true },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleIntegration = new Aws.ApiGateway.Integration("example", new()
+    ///     {
+    ///         RestApi = exampleRestApi.Id,
+    ///         ResourceId = exampleResource.Id,
+    ///         HttpMethod = exampleMethod.HttpMethod,
+    ///         Type = "AWS",
+    ///         IntegrationHttpMethod = "GET",
+    ///         Uri = Output.Tuple(current, currentGetRegion, example.BucketName).Apply(values =&gt;
+    ///         {
+    ///             var current = values.Item1;
+    ///             var currentGetRegion = values.Item2;
+    ///             var bucket = values.Item3;
+    ///             return $"arn:{current.Apply(getPartitionResult =&gt; getPartitionResult.Partition)}:apigateway:{currentGetRegion.Apply(getRegionResult =&gt; getRegionResult.Region)}:s3:path/{bucket}/{{key}}";
+    ///         }),
+    ///         Credentials = exampleRole.Arn,
+    ///         RequestParameters = 
+    ///         {
+    ///             { "integration.request.path.key", "method.request.path.key" },
+    ///         },
+    ///     });
+    /// 
+    ///     var ok = new Aws.ApiGateway.MethodResponse("ok", new()
+    ///     {
+    ///         RestApi = exampleRestApi.Id,
+    ///         ResourceId = exampleResource.Id,
+    ///         HttpMethod = exampleMethod.HttpMethod,
+    ///         StatusCode = "200",
+    ///         ResponseParameters = 
+    ///         {
+    ///             { "method.response.header.Content-Type", true },
+    ///         },
+    ///     });
+    /// 
+    ///     var clientError = new Aws.ApiGateway.MethodResponse("client_error", new()
+    ///     {
+    ///         RestApi = exampleRestApi.Id,
+    ///         ResourceId = exampleResource.Id,
+    ///         HttpMethod = exampleMethod.HttpMethod,
+    ///         StatusCode = "400",
+    ///     });
+    /// 
+    ///     var okIntegrationResponse = new Aws.ApiGateway.IntegrationResponse("ok", new()
+    ///     {
+    ///         RestApi = exampleRestApi.Id,
+    ///         ResourceId = exampleResource.Id,
+    ///         HttpMethod = exampleMethod.HttpMethod,
+    ///         StatusCode = ok.StatusCode,
+    ///         ResponseParameters = 
+    ///         {
+    ///             { "method.response.header.Content-Type", "integration.response.header.Content-Type" },
+    ///         },
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             exampleIntegration,
+    ///         },
+    ///     });
+    /// 
+    ///     var clientErrorIntegrationResponse = new Aws.ApiGateway.IntegrationResponse("client_error", new()
+    ///     {
+    ///         RestApi = exampleRestApi.Id,
+    ///         ResourceId = exampleResource.Id,
+    ///         HttpMethod = exampleMethod.HttpMethod,
+    ///         StatusCode = clientError.StatusCode,
+    ///         SelectionPattern = "4\\d{2}",
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             exampleIntegration,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// ### Identity Schema

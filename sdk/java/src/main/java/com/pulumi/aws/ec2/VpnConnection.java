@@ -782,14 +782,14 @@ public class VpnConnection extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tunnel1Phase2LifetimeSeconds);
     }
     /**
-     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      * 
      */
     @Export(name="tunnel1PresharedKey", refs={String.class}, tree="[0]")
     private Output<String> tunnel1PresharedKey;
 
     /**
-     * @return Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * @return Preshared key of the first VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      * 
      */
     public Output<String> tunnel1PresharedKey() {
@@ -1132,14 +1132,14 @@ public class VpnConnection extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tunnel2Phase2LifetimeSeconds);
     }
     /**
-     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      * 
      */
     @Export(name="tunnel2PresharedKey", refs={String.class}, tree="[0]")
     private Output<String> tunnel2PresharedKey;
 
     /**
-     * @return Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_).
+     * @return Preshared key of the second VPN tunnel. The preshared key must be between 8 and 64 characters in length and cannot start with zero(0). Allowed characters are alphanumeric characters, periods(.) and underscores(_). If `presharedKeyStorage` is set to `SecretsManager`, this returns strings indicating the keys are redacted and the actual values are stored in Secrets Manager.
      * 
      */
     public Output<String> tunnel2PresharedKey() {

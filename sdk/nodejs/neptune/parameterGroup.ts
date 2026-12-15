@@ -78,15 +78,15 @@ export class ParameterGroup extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+     * Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The family of the Neptune parameter group.
+     * Family of the Neptune parameter group.
      */
     declare public readonly family: pulumi.Output<string>;
     /**
-     * The name of the Neptune parameter.
+     * Name of the Neptune parameter group.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -94,7 +94,7 @@ export class ParameterGroup extends pulumi.CustomResource {
      */
     declare public readonly namePrefix: pulumi.Output<string>;
     /**
-     * A list of Neptune parameters to apply.
+     * List of Neptune parameters to apply.
      */
     declare public readonly parameters: pulumi.Output<outputs.neptune.ParameterGroupParameter[] | undefined>;
     /**
@@ -102,11 +102,11 @@ export class ParameterGroup extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
 
@@ -161,15 +161,15 @@ export interface ParameterGroupState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+     * Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The family of the Neptune parameter group.
+     * Family of the Neptune parameter group.
      */
     family?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Neptune parameter.
+     * Name of the Neptune parameter group.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -177,7 +177,7 @@ export interface ParameterGroupState {
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
-     * A list of Neptune parameters to apply.
+     * List of Neptune parameters to apply.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.neptune.ParameterGroupParameter>[] | undefined>;
     /**
@@ -185,11 +185,11 @@ export interface ParameterGroupState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
@@ -199,15 +199,15 @@ export interface ParameterGroupState {
  */
 export interface ParameterGroupArgs {
     /**
-     * The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+     * Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The family of the Neptune parameter group.
+     * Family of the Neptune parameter group.
      */
     family: pulumi.Input<string>;
     /**
-     * The name of the Neptune parameter.
+     * Name of the Neptune parameter group.
      */
     name?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +215,7 @@ export interface ParameterGroupArgs {
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
-     * A list of Neptune parameters to apply.
+     * List of Neptune parameters to apply.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.neptune.ParameterGroupParameter>[] | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface ParameterGroupArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

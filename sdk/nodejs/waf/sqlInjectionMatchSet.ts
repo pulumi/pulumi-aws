@@ -79,11 +79,11 @@ export class SqlInjectionMatchSet extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The name or description of the SQL Injection Match Set.
+     * Name or description of the SQL Injection Match Set.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
      */
     declare public readonly sqlInjectionMatchTuples: pulumi.Output<outputs.waf.SqlInjectionMatchSetSqlInjectionMatchTuple[] | undefined>;
 
@@ -123,11 +123,11 @@ export interface SqlInjectionMatchSetState {
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The name or description of the SQL Injection Match Set.
+     * Name or description of the SQL Injection Match Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
      */
     sqlInjectionMatchTuples?: pulumi.Input<pulumi.Input<inputs.waf.SqlInjectionMatchSetSqlInjectionMatchTuple>[] | undefined>;
 }
@@ -137,11 +137,11 @@ export interface SqlInjectionMatchSetState {
  */
 export interface SqlInjectionMatchSetArgs {
     /**
-     * The name or description of the SQL Injection Match Set.
+     * Name or description of the SQL Injection Match Set.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+     * Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
      */
     sqlInjectionMatchTuples?: pulumi.Input<pulumi.Input<inputs.waf.SqlInjectionMatchSetSqlInjectionMatchTuple>[] | undefined>;
 }

@@ -165,84 +165,84 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:waf/webAcl:WebAcl")
 public class WebAcl extends com.pulumi.resources.CustomResource {
     /**
-     * The ARN of the WAF WebACL.
+     * ARN of the WAF WebACL.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The ARN of the WAF WebACL.
+     * @return ARN of the WAF WebACL.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+     * Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      * 
      */
     @Export(name="defaultAction", refs={WebAclDefaultAction.class}, tree="[0]")
     private Output<WebAclDefaultAction> defaultAction;
 
     /**
-     * @return Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. Detailed below.
+     * @return Configuration block with action that you want AWS WAF to take when a request doesn&#39;t match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
      * 
      */
     public Output<WebAclDefaultAction> defaultAction() {
         return this.defaultAction;
     }
     /**
-     * Configuration block to enable WAF logging. Detailed below.
+     * Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      * 
      */
     @Export(name="loggingConfiguration", refs={WebAclLoggingConfiguration.class}, tree="[0]")
     private Output</* @Nullable */ WebAclLoggingConfiguration> loggingConfiguration;
 
     /**
-     * @return Configuration block to enable WAF logging. Detailed below.
+     * @return Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
      * 
      */
     public Output<Optional<WebAclLoggingConfiguration>> loggingConfiguration() {
         return Codegen.optional(this.loggingConfiguration);
     }
     /**
-     * The name or description for the Amazon CloudWatch metric of this web ACL.
+     * Name or description for the Amazon CloudWatch metric of this web ACL.
      * 
      */
     @Export(name="metricName", refs={String.class}, tree="[0]")
     private Output<String> metricName;
 
     /**
-     * @return The name or description for the Amazon CloudWatch metric of this web ACL.
+     * @return Name or description for the Amazon CloudWatch metric of this web ACL.
      * 
      */
     public Output<String> metricName() {
         return this.metricName;
     }
     /**
-     * The name or description of the web ACL.
+     * Name or description of the web ACL.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the web ACL.
+     * @return Name or description of the web ACL.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+     * Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
      * 
      */
     @Export(name="rules", refs={List.class,WebAclRule.class}, tree="[0,1]")
     private Output</* @Nullable */ List<WebAclRule>> rules;
 
     /**
-     * @return Configuration blocks containing rules to associate with the web ACL and the settings for each rule. Detailed below.
+     * @return Configuration blocks containing rules to associate with the web ACL and the settings for each rule. See `rules` Block below for details.
      * 
      */
     public Output<Optional<List<WebAclRule>>> rules() {
@@ -263,14 +263,14 @@ public class WebAcl extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

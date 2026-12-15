@@ -21,21 +21,15 @@ namespace Pulumi.Aws.WafV2.Outputs
         /// Name of the field in the request payload that contains your customer's email. See below.
         /// </summary>
         public readonly Outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField? EmailField;
-        /// <summary>
-        /// Details about your login page password field. See below.
-        /// </summary>
         public readonly Outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField? PasswordField;
         /// <summary>
-        /// Payload type for your login endpoint, either JSON or form encoded.
+        /// Payload type for inspection, either JSON or FORM_ENCODED.
         /// </summary>
         public readonly string PayloadType;
         /// <summary>
         /// Names of the fields in the request payload that contain your customer's primary phone number. See below.
         /// </summary>
         public readonly Outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields? PhoneNumberFields;
-        /// <summary>
-        /// Details about your login page username field. See below.
-        /// </summary>
         public readonly Outputs.WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField? UsernameField;
 
         [OutputConstructor]

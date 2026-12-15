@@ -145,7 +145,7 @@ index ad5b2e1b4810..9fecca0f38f4 100644
  			}
  		}
 diff --git a/internal/provider/sdkv2/tags_interceptor_test.go b/internal/provider/sdkv2/tags_interceptor_test.go
-index 6baf1c37ab27..bbc5585dff57 100644
+index 6baf1c37ab27..149aab66f491 100644
 --- a/internal/provider/sdkv2/tags_interceptor_test.go
 +++ b/internal/provider/sdkv2/tags_interceptor_test.go
 @@ -9,11 +9,14 @@ import (
@@ -216,7 +216,7 @@ index 6baf1c37ab27..bbc5585dff57 100644
 +			r := &schema.Resource{
 +				Schema: map[string]*schema.Schema{
 +					names.AttrTags:    tftags.TagsSchema(),
-+					names.AttrTagsAll: tftags.TagsSchemaComputed(),
++					names.AttrTagsAll: tftags.TagsSchemaOptionalComputedWarnShouldBeComputedOnly(),
 +				},
 +				CustomizeDiff: func(ctx context.Context, d *schema.ResourceDiff, meta any) error {
 +					return setTagsAll().run(ctx, customizeDiffInterceptorOptions{

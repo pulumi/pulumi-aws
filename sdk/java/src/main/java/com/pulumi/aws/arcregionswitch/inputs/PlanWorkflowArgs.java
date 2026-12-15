@@ -49,14 +49,14 @@ public final class PlanWorkflowArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Action to perform. Valid values: `activate`, `deactivate`.
+     * Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
      * 
      */
     @Import(name="workflowTargetAction", required=true)
     private Output<String> workflowTargetAction;
 
     /**
-     * @return Action to perform. Valid values: `activate`, `deactivate`.
+     * @return Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
      * 
      */
     public Output<String> workflowTargetAction() {
@@ -158,7 +158,7 @@ public final class PlanWorkflowArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workflowTargetAction Action to perform. Valid values: `activate`, `deactivate`.
+         * @param workflowTargetAction Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class PlanWorkflowArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workflowTargetAction Action to perform. Valid values: `activate`, `deactivate`.
+         * @param workflowTargetAction Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
          * 
          * @return builder
          * 

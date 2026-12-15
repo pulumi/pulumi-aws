@@ -36,7 +36,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := networkfirewall.NewFirewallTransitGatewayAttachmentAccepter(ctx, "example", &networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs{
-//				TransitGatewayAttachmentId: pulumi.Any(exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncState[0].AttachmentId),
+//				TransitGatewayAttachmentId: pulumi.Any(exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncStates[0].AttachmentId),
 //			})
 //			if err != nil {
 //				return err
@@ -47,7 +47,7 @@ import (
 //
 // ```
 //
-// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `networkfirewall.Firewall` and `networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+// For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `networkfirewall.Firewall` resource.
 //
 // ## Import
 //
@@ -62,7 +62,7 @@ type FirewallTransitGatewayAttachmentAccepter struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringOutput                                       `pulumi:"region"`
 	Timeouts FirewallTransitGatewayAttachmentAccepterTimeoutsPtrOutput `pulumi:"timeouts"`
-	// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+	// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
 	TransitGatewayAttachmentId pulumi.StringOutput `pulumi:"transitGatewayAttachmentId"`
 }
 
@@ -102,7 +102,7 @@ type firewallTransitGatewayAttachmentAccepterState struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   *string                                           `pulumi:"region"`
 	Timeouts *FirewallTransitGatewayAttachmentAccepterTimeouts `pulumi:"timeouts"`
-	// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+	// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
 	TransitGatewayAttachmentId *string `pulumi:"transitGatewayAttachmentId"`
 }
 
@@ -110,7 +110,7 @@ type FirewallTransitGatewayAttachmentAccepterState struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringPtrInput
 	Timeouts FirewallTransitGatewayAttachmentAccepterTimeoutsPtrInput
-	// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+	// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
 	TransitGatewayAttachmentId pulumi.StringPtrInput
 }
 
@@ -128,7 +128,7 @@ type firewallTransitGatewayAttachmentAccepterArgs struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   *string                                           `pulumi:"region"`
 	Timeouts *FirewallTransitGatewayAttachmentAccepterTimeouts `pulumi:"timeouts"`
-	// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+	// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
 	TransitGatewayAttachmentId string `pulumi:"transitGatewayAttachmentId"`
 }
 
@@ -137,7 +137,7 @@ type FirewallTransitGatewayAttachmentAccepterArgs struct {
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringPtrInput
 	Timeouts FirewallTransitGatewayAttachmentAccepterTimeoutsPtrInput
-	// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+	// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
 	TransitGatewayAttachmentId pulumi.StringInput
 }
 
@@ -239,7 +239,7 @@ func (o FirewallTransitGatewayAttachmentAccepterOutput) Timeouts() FirewallTrans
 	}).(FirewallTransitGatewayAttachmentAccepterTimeoutsPtrOutput)
 }
 
-// The unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
+// Unique identifier of the transit gateway attachment to accept. This ID is returned in the response when creating a transit gateway-attached firewall.
 func (o FirewallTransitGatewayAttachmentAccepterOutput) TransitGatewayAttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FirewallTransitGatewayAttachmentAccepter) pulumi.StringOutput {
 		return v.TransitGatewayAttachmentId

@@ -61,12 +61,28 @@ public final class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLam
         return Optional.ofNullable(this.externalId);
     }
 
+    /**
+     * Custom payload passed to the Lambda invocation.
+     * 
+     */
+    @Import(name="payload")
+    private @Nullable Output<String> payload;
+
+    /**
+     * @return Custom payload passed to the Lambda invocation.
+     * 
+     */
+    public Optional<Output<String>> payload() {
+        return Optional.ofNullable(this.payload);
+    }
+
     private PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs() {}
 
     private PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs(PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs $) {
         this.arn = $.arn;
         this.crossAccountRole = $.crossAccountRole;
         this.externalId = $.externalId;
+        this.payload = $.payload;
     }
 
     public static Builder builder() {
@@ -148,6 +164,27 @@ public final class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLam
          */
         public Builder externalId(String externalId) {
             return externalId(Output.of(externalId));
+        }
+
+        /**
+         * @param payload Custom payload passed to the Lambda invocation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder payload(@Nullable Output<String> payload) {
+            $.payload = payload;
+            return this;
+        }
+
+        /**
+         * @param payload Custom payload passed to the Lambda invocation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder payload(String payload) {
+            return payload(Output.of(payload));
         }
 
         public PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigLambdaArgs build() {

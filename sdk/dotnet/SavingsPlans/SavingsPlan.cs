@@ -114,6 +114,7 @@ namespace Pulumi.Aws.SavingsPlans
         /// The ID of the offering.
         /// </summary>
         [Output("offeringId")]
+        [Obsolete(@"offering_id is deprecated. Use SavingsPlanOfferingId instead.")]
         public Output<string> OfferingId { get; private set; } = null!;
 
         /// <summary>
@@ -346,6 +347,7 @@ namespace Pulumi.Aws.SavingsPlans
         /// The ID of the offering.
         /// </summary>
         [Input("offeringId")]
+        [Obsolete(@"offering_id is deprecated. Use SavingsPlanOfferingId instead.")]
         public Input<string>? OfferingId { get; set; }
 
         /// <summary>

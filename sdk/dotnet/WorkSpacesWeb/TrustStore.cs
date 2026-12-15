@@ -99,7 +99,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         public Output<ImmutableArray<string>> AssociatedPortalArns { get; private set; } = null!;
 
         /// <summary>
-        /// Set of certificates to include in the trust store. See Certificate below.
+        /// Set of certificates to include in the trust store. See `Certificate` Block below.
         /// </summary>
         [Output("certificates")]
         public Output<ImmutableArray<Outputs.TrustStoreCertificate>> Certificates { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         private InputList<Inputs.TrustStoreCertificateArgs>? _certificates;
 
         /// <summary>
-        /// Set of certificates to include in the trust store. See Certificate below.
+        /// Set of certificates to include in the trust store. See `Certificate` Block below.
         /// </summary>
         public InputList<Inputs.TrustStoreCertificateArgs> Certificates
         {
@@ -228,7 +228,7 @@ namespace Pulumi.Aws.WorkSpacesWeb
         private InputList<Inputs.TrustStoreCertificateGetArgs>? _certificates;
 
         /// <summary>
-        /// Set of certificates to include in the trust store. See Certificate below.
+        /// Set of certificates to include in the trust store. See `Certificate` Block below.
         /// </summary>
         public InputList<Inputs.TrustStoreCertificateGetArgs> Certificates
         {

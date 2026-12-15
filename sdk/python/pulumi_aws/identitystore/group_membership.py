@@ -26,9 +26,9 @@ class GroupMembershipArgs:
         """
         The set of arguments for constructing a GroupMembership resource.
 
-        :param pulumi.Input[_builtins.str] group_id: The identifier for a group in the Identity Store.
+        :param pulumi.Input[_builtins.str] group_id: Identifier for a group in the Identity Store.
         :param pulumi.Input[_builtins.str] identity_store_id: Identity Store ID associated with the Single Sign-On Instance.
-        :param pulumi.Input[_builtins.str] member_id: The identifier for a user in the Identity Store.
+        :param pulumi.Input[_builtins.str] member_id: Identifier for a user in the Identity Store.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "group_id", group_id)
@@ -41,7 +41,7 @@ class GroupMembershipArgs:
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier for a group in the Identity Store.
+        Identifier for a group in the Identity Store.
         """
         return pulumi.get(self, "group_id")
 
@@ -65,7 +65,7 @@ class GroupMembershipArgs:
     @pulumi.getter(name="memberId")
     def member_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The identifier for a user in the Identity Store.
+        Identifier for a user in the Identity Store.
         """
         return pulumi.get(self, "member_id")
 
@@ -97,10 +97,10 @@ class _GroupMembershipState:
         """
         Input properties used for looking up and filtering GroupMembership resources.
 
-        :param pulumi.Input[_builtins.str] group_id: The identifier for a group in the Identity Store.
+        :param pulumi.Input[_builtins.str] group_id: Identifier for a group in the Identity Store.
         :param pulumi.Input[_builtins.str] identity_store_id: Identity Store ID associated with the Single Sign-On Instance.
-        :param pulumi.Input[_builtins.str] member_id: The identifier for a user in the Identity Store.
-        :param pulumi.Input[_builtins.str] membership_id: The identifier of the newly created group membership in the Identity Store.
+        :param pulumi.Input[_builtins.str] member_id: Identifier for a user in the Identity Store.
+        :param pulumi.Input[_builtins.str] membership_id: Identifier of the newly created group membership in the Identity Store.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if group_id is not None:
@@ -118,7 +118,7 @@ class _GroupMembershipState:
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier for a group in the Identity Store.
+        Identifier for a group in the Identity Store.
         """
         return pulumi.get(self, "group_id")
 
@@ -142,7 +142,7 @@ class _GroupMembershipState:
     @pulumi.getter(name="memberId")
     def member_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier for a user in the Identity Store.
+        Identifier for a user in the Identity Store.
         """
         return pulumi.get(self, "member_id")
 
@@ -154,7 +154,7 @@ class _GroupMembershipState:
     @pulumi.getter(name="membershipId")
     def membership_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The identifier of the newly created group membership in the Identity Store.
+        Identifier of the newly created group membership in the Identity Store.
         """
         return pulumi.get(self, "membership_id")
 
@@ -191,6 +191,8 @@ class GroupMembership(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         ```python
         import pulumi
         import pulumi_aws as aws
@@ -216,6 +218,18 @@ class GroupMembership(pulumi.CustomResource):
 
         ## Import
 
+        ### Identity Schema
+
+        #### Required
+
+        * `identity_store_id` (String) ID of the Identity Store.
+        * `membership_id` (String) ID of the group membership.
+
+        #### Optional
+
+        * `account_id` (String) AWS Account where this resource is managed.
+        * `region` (String) Region where this resource is managed.
+
         Using `pulumi import`, import `identitystore.GroupMembership` using the `identity_store_id/membership_id`. For example:
 
         ```sh
@@ -225,9 +239,9 @@ class GroupMembership(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] group_id: The identifier for a group in the Identity Store.
+        :param pulumi.Input[_builtins.str] group_id: Identifier for a group in the Identity Store.
         :param pulumi.Input[_builtins.str] identity_store_id: Identity Store ID associated with the Single Sign-On Instance.
-        :param pulumi.Input[_builtins.str] member_id: The identifier for a user in the Identity Store.
+        :param pulumi.Input[_builtins.str] member_id: Identifier for a user in the Identity Store.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -241,6 +255,8 @@ class GroupMembership(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Basic Usage
+
         ```python
         import pulumi
         import pulumi_aws as aws
@@ -265,6 +281,18 @@ class GroupMembership(pulumi.CustomResource):
         ```
 
         ## Import
+
+        ### Identity Schema
+
+        #### Required
+
+        * `identity_store_id` (String) ID of the Identity Store.
+        * `membership_id` (String) ID of the group membership.
+
+        #### Optional
+
+        * `account_id` (String) AWS Account where this resource is managed.
+        * `region` (String) Region where this resource is managed.
 
         Using `pulumi import`, import `identitystore.GroupMembership` using the `identity_store_id/membership_id`. For example:
 
@@ -334,10 +362,10 @@ class GroupMembership(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] group_id: The identifier for a group in the Identity Store.
+        :param pulumi.Input[_builtins.str] group_id: Identifier for a group in the Identity Store.
         :param pulumi.Input[_builtins.str] identity_store_id: Identity Store ID associated with the Single Sign-On Instance.
-        :param pulumi.Input[_builtins.str] member_id: The identifier for a user in the Identity Store.
-        :param pulumi.Input[_builtins.str] membership_id: The identifier of the newly created group membership in the Identity Store.
+        :param pulumi.Input[_builtins.str] member_id: Identifier for a user in the Identity Store.
+        :param pulumi.Input[_builtins.str] membership_id: Identifier of the newly created group membership in the Identity Store.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -371,7 +399,7 @@ class GroupMembership(pulumi.CustomResource):
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier for a group in the Identity Store.
+        Identifier for a group in the Identity Store.
         """
         return pulumi.get(self, "group_id")
 
@@ -387,7 +415,7 @@ class GroupMembership(pulumi.CustomResource):
     @pulumi.getter(name="memberId")
     def member_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier for a user in the Identity Store.
+        Identifier for a user in the Identity Store.
         """
         return pulumi.get(self, "member_id")
 
@@ -395,7 +423,7 @@ class GroupMembership(pulumi.CustomResource):
     @pulumi.getter(name="membershipId")
     def membership_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The identifier of the newly created group membership in the Identity Store.
+        Identifier of the newly created group membership in the Identity Store.
         """
         return pulumi.get(self, "membership_id")
 

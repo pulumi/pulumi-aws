@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	"embed"
 	"fmt"
 	"os"
@@ -10,6 +11,7 @@ import (
 
 	awsbase "github.com/hashicorp/aws-sdk-go-base/v2"
 
+	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
 )
 
@@ -24,21 +26,48 @@ var credentialsErrorTemplates = template.Must(template.ParseFS(credentialsErrorF
 var credentialsErrors = []struct {
 	markers  []string
 	template string
+	// signIn is the sign-in that the message recommends, if any.
+	signIn *awsSignInCommand
+	// dynamicCredentials is whether short-lived credentials may help with the failure.
+	dynamicCredentials bool
 }{
 	// Normally it'd query sts.REGION.amazonaws.com
 	// but if we query sts..amazonaws.com, then we don't have a region.
-	{[]string{"endpoint rule error, Invalid Configuration: Missing Region"}, "no_region.txt"},
-	{[]string{"no EC2 IMDS role found"}, "no_credentials.txt"},
+	{markers: []string{"endpoint rule error, Invalid Configuration: Missing Region"}, template: "no_region.txt"},
+	{
+		markers:            []string{"no EC2 IMDS role found"},
+		template:           "no_credentials.txt",
+		signIn:             awsLogin,
+		dynamicCredentials: true,
+	},
 	// STS reports long-expired session tokens as invalid, so one message covers both.
-	{[]string{
-		"The security token included in the request is invalid",
-		"The security token included in the request is expired",
-	}, "invalid_credentials.txt"},
-	{[]string{"failed to get shared config profile"}, "profile_not_found.txt"},
-	{[]string{"process provider error"}, "credential_process.txt"},
-	{[]string{"login token", "oauth2 token", "login session"}, "expired_login.txt"},
-	{[]string{"SSO token", "SSO session"}, "expired_sso.txt"},
+	{
+		markers: []string{
+			"The security token included in the request is invalid",
+			"The security token included in the request is expired",
+		},
+		template:           "invalid_credentials.txt",
+		dynamicCredentials: true,
+	},
+	{markers: []string{"failed to get shared config profile"}, template: "profile_not_found.txt"},
+	{markers: []string{"process provider error"}, template: "credential_process.txt"},
+	{
+		markers:            []string{"login token", "oauth2 token", "login session"},
+		template:           "expired_login.txt",
+		signIn:             awsLogin,
+		dynamicCredentials: true,
+	},
+	{
+		markers:            []string{"SSO token", "SSO session"},
+		template:           "expired_sso.txt",
+		signIn:             awsSSOLogin,
+		dynamicCredentials: true,
+	},
 }
+
+const escHintMessage = "Pulumi ESC can give your stacks short-lived AWS credentials through OIDC. " +
+	"To set it up, run `pulumi env setup aws`.\nLearn more: " +
+	"https://www.pulumi.com/registry/packages/aws/installation-configuration/?utm_source=cli#dynamically-generate-credentials-via-pulumi-esc" //nolint:lll // URL
 
 const maxListedProfiles = 10
 
@@ -71,8 +100,27 @@ func (d credentialsErrorData) ProfileFlag() string {
 	}
 }
 
-// credentialsFailureReason turns the diagnostics of a failed credentials validation into an actionable message.
-func credentialsFailureReason(formattedDiag string, config *awsbase.Config) string {
+// credentialsFailure adds the sign-in that the message recommends as a remediation, if this machine can run it, and
+// the product hint for short-lived credentials, if they may help.
+func credentialsFailure(
+	ctx context.Context, formattedDiag string, config *awsbase.Config, cli awsCLI,
+) tfbridge.CheckFailureErrorElement {
+	reason, signIn, dynamicCredentials := credentialsFailureReason(formattedDiag, config)
+	failure := tfbridge.CheckFailureErrorElement{Reason: reason}
+	if signIn != nil {
+		if r, ok := signIn.remediation(ctx, cli, config); ok {
+			failure.Remediations = []tfbridge.CommandRemediation{r}
+		}
+	}
+	if dynamicCredentials {
+		failure.Hint = &tfbridge.Hint{Kind: tfbridge.HintDynamicCredentials, Message: escHintMessage}
+	}
+	return failure
+}
+
+// credentialsFailureReason turns the diagnostics of a failed credentials validation into an actionable message,
+// along with the sign-in it recommends, if any, and whether short-lived credentials may help with it.
+func credentialsFailureReason(formattedDiag string, config *awsbase.Config) (string, *awsSignInCommand, bool) {
 	for _, e := range credentialsErrors {
 		if !slices.ContainsFunc(e.markers, func(m string) bool { return strings.Contains(formattedDiag, m) }) {
 			continue
@@ -89,9 +137,9 @@ func credentialsFailureReason(formattedDiag string, config *awsbase.Config) stri
 			Cause:    strings.TrimSpace(cause),
 		})
 		contract.AssertNoErrorf(err, "failed to render %s", e.template)
-		return sb.String()
+		return sb.String(), e.signIn, e.dynamicCredentials
 	}
-	return fmt.Sprintf("unable to validate AWS credentials.\nDetails: %s\n", formattedDiag)
+	return fmt.Sprintf("unable to validate AWS credentials.\nDetails: %s\n", formattedDiag), nil, false
 }
 
 // sharedProfiles returns the names of the profiles defined in the shared config and credentials files, other than

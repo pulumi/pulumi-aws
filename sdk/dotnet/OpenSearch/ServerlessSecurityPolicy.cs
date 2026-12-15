@@ -16,7 +16,7 @@ namespace Pulumi.Aws.OpenSearch
     /// 
     /// ### Encryption Security Policy
     /// 
-    /// ### Applies to a single collection
+    /// ### Single Collection
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -52,7 +52,7 @@ namespace Pulumi.Aws.OpenSearch
     /// });
     /// ```
     /// 
-    /// ### Applies to multiple collections
+    /// ### Multiple Collections
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -88,7 +88,7 @@ namespace Pulumi.Aws.OpenSearch
     /// });
     /// ```
     /// 
-    /// ### Using a customer managed key
+    /// ### Customer Managed Key
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -127,7 +127,7 @@ namespace Pulumi.Aws.OpenSearch
     /// 
     /// ### Network Security Policy
     /// 
-    /// ### Allow public access to the collection endpoint and the Dashboards endpoint
+    /// ### Public Access
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -175,7 +175,7 @@ namespace Pulumi.Aws.OpenSearch
     /// });
     /// ```
     /// 
-    /// ### Allow VPC access to the collection endpoint and the Dashboards endpoint
+    /// ### VPC Access
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -227,7 +227,7 @@ namespace Pulumi.Aws.OpenSearch
     /// });
     /// ```
     /// 
-    /// ### Mixed access for different collections
+    /// ### Mixed Access by Collection
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -290,6 +290,82 @@ namespace Pulumi.Aws.OpenSearch
     ///                 ["AllowFromPublic"] = true,
     ///             },
     ///         }),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### VPC Collection with Public Dashboards
+    /// 
+    /// This example creates an OpenSearch Serverless VPC endpoint and references it in the policy, so the collection endpoint is reachable only from the VPC while the Dashboards endpoint remains public.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Aws = Pulumi.Aws;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Aws.OpenSearch.ServerlessVpcEndpoint("example", new()
+    ///     {
+    ///         Name = "example",
+    ///         VpcId = exampleAwsVpc.Id,
+    ///         SubnetIds = new[]
+    ///         {
+    ///             exampleAwsSubnet.Id,
+    ///         },
+    ///         SecurityGroupIds = new[]
+    ///         {
+    ///             exampleAwsSecurityGroup.Id,
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleServerlessSecurityPolicy = new Aws.OpenSearch.ServerlessSecurityPolicy("example", new()
+    ///     {
+    ///         Name = "example",
+    ///         Type = "network",
+    ///         Description = "VPC access for collection endpoint, public access for Dashboards",
+    ///         Policy = Output.JsonSerialize(Output.Create(new[]
+    ///         {
+    ///             new Dictionary&lt;string, object?&gt;
+    ///             {
+    ///                 ["Description"] = "VPC access for collection endpoint",
+    ///                 ["Rules"] = new[]
+    ///                 {
+    ///                     new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["ResourceType"] = "collection",
+    ///                         ["Resource"] = new[]
+    ///                         {
+    ///                             "collection/example-collection",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 ["AllowFromPublic"] = false,
+    ///                 ["SourceVPCEs"] = new[]
+    ///                 {
+    ///                     example.Id,
+    ///                 },
+    ///             },
+    ///             new Dictionary&lt;string, object?&gt;
+    ///             {
+    ///                 ["Description"] = "Public access for Dashboards",
+    ///                 ["Rules"] = new[]
+    ///                 {
+    ///                     new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["ResourceType"] = "dashboard",
+    ///                         ["Resource"] = new[]
+    ///                         {
+    ///                             "collection/example-collection",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 ["AllowFromPublic"] = true,
+    ///             },
+    ///         })),
     ///     });
     /// 
     /// });

@@ -103,15 +103,14 @@ type LookupWorkspaceResult struct {
 	// IP address of the WorkSpace.
 	IpAddress string `pulumi:"ipAddress"`
 	Region    string `pulumi:"region"`
-	// Indicates whether the data stored on the root volume is encrypted.
+	// Whether the data stored on the root volume is encrypted.
 	RootVolumeEncryptionEnabled bool `pulumi:"rootVolumeEncryptionEnabled"`
 	// Operational state of the WorkSpace.
 	State string `pulumi:"state"`
 	// Tags for the WorkSpace.
 	Tags     map[string]string `pulumi:"tags"`
 	UserName string            `pulumi:"userName"`
-	// Indicates whether the data stored on the user volume
-	// is encrypted.
+	// Whether the data stored on the user volume is encrypted.
 	UserVolumeEncryptionEnabled bool `pulumi:"userVolumeEncryptionEnabled"`
 	// Symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
 	VolumeEncryptionKey string `pulumi:"volumeEncryptionKey"`
@@ -186,7 +185,7 @@ func (o LookupWorkspaceResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWorkspaceResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Indicates whether the data stored on the root volume is encrypted.
+// Whether the data stored on the root volume is encrypted.
 func (o LookupWorkspaceResultOutput) RootVolumeEncryptionEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupWorkspaceResult) bool { return v.RootVolumeEncryptionEnabled }).(pulumi.BoolOutput)
 }
@@ -205,8 +204,7 @@ func (o LookupWorkspaceResultOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupWorkspaceResult) string { return v.UserName }).(pulumi.StringOutput)
 }
 
-// Indicates whether the data stored on the user volume
-// is encrypted.
+// Whether the data stored on the user volume is encrypted.
 func (o LookupWorkspaceResultOutput) UserVolumeEncryptionEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupWorkspaceResult) bool { return v.UserVolumeEncryptionEnabled }).(pulumi.BoolOutput)
 }

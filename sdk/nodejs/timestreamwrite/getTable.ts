@@ -63,9 +63,6 @@ export interface GetTableResult {
      * Time that table was created.
      */
     readonly creationTime: string;
-    /**
-     * Name of database.
-     */
     readonly databaseName: string;
     /**
      * Last time table was updated.

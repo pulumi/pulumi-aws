@@ -119,6 +119,12 @@ namespace Pulumi.Aws.Ec2
         [Output("mapPublicIpOnLaunch")]
         public Output<bool?> MapPublicIpOnLaunch { get; private set; } = null!;
 
+        /// <summary>
+        /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `Bidirectional`, `Exclude`, `Flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+        /// </summary>
+        [Output("networkFirewallConnectivityType")]
+        public Output<string> NetworkFirewallConnectivityType { get; private set; } = null!;
+
         [Output("outpostArn")]
         public Output<string> OutpostArn { get; private set; } = null!;
 
@@ -326,6 +332,12 @@ namespace Pulumi.Aws.Ec2
 
         [Input("mapPublicIpOnLaunch")]
         public Input<bool>? MapPublicIpOnLaunch { get; set; }
+
+        /// <summary>
+        /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `Bidirectional`, `Exclude`, `Flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+        /// </summary>
+        [Input("networkFirewallConnectivityType")]
+        public Input<string>? NetworkFirewallConnectivityType { get; set; }
 
         [Input("outpostArn")]
         public Input<string>? OutpostArn { get; set; }

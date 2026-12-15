@@ -149,6 +149,7 @@ namespace Pulumi.Aws.SavingsPlans
         /// <summary>
         /// The ID of the offering.
         /// </summary>
+        [Obsolete(@"offering_id is deprecated. Use SavingsPlanOfferingId instead.")]
         public readonly string OfferingId;
         /// <summary>
         /// The payment option for the Savings Plan.
@@ -245,7 +246,9 @@ namespace Pulumi.Aws.SavingsPlans
             Description = description;
             Ec2InstanceFamily = ec2InstanceFamily;
             End = end;
+#pragma warning disable CS0618
             OfferingId = offeringId;
+#pragma warning restore CS0618
             PaymentOption = paymentOption;
             ProductTypes = productTypes;
             PurchaseTime = purchaseTime;

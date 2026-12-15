@@ -7617,7 +7617,7 @@ func (o GetManagedRuleGroupRuleActionCountCustomRequestHandlingInsertHeaderArray
 }
 
 type GetRegexPatternSetRegularExpression struct {
-	// (Required) String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+	// String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
 	RegexString string `pulumi:"regexString"`
 }
 
@@ -7633,7 +7633,7 @@ type GetRegexPatternSetRegularExpressionInput interface {
 }
 
 type GetRegexPatternSetRegularExpressionArgs struct {
-	// (Required) String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+	// String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
 	RegexString pulumi.StringInput `pulumi:"regexString"`
 }
 
@@ -7688,7 +7688,7 @@ func (o GetRegexPatternSetRegularExpressionOutput) ToGetRegexPatternSetRegularEx
 	return o
 }
 
-// (Required) String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
+// String representing the regular expression, see the AWS WAF [documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-regex-pattern-set-creating.html) for more information.
 func (o GetRegexPatternSetRegularExpressionOutput) RegexString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegexPatternSetRegularExpression) string { return v.RegexString }).(pulumi.StringOutput)
 }

@@ -66,28 +66,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="aws:workspaces/connectionAlias:ConnectionAlias")
 public class ConnectionAlias extends com.pulumi.resources.CustomResource {
     /**
-     * The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+     * @return Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
      * 
      */
     public Output<String> connectionString() {
         return this.connectionString;
     }
     /**
-     * The identifier of the Amazon Web Services account that owns the connection alias.
+     * Identifier of the Amazon Web Services account that owns the connection alias.
      * 
      */
     @Export(name="ownerAccountId", refs={String.class}, tree="[0]")
     private Output<String> ownerAccountId;
 
     /**
-     * @return The identifier of the Amazon Web Services account that owns the connection alias.
+     * @return Identifier of the Amazon Web Services account that owns the connection alias.
      * 
      */
     public Output<String> ownerAccountId() {
@@ -108,42 +108,42 @@ public class ConnectionAlias extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * The current state of the connection alias.
+     * Current state of the connection alias.
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return The current state of the connection alias.
+     * @return Current state of the connection alias.
      * 
      */
     public Output<String> state() {
         return this.state;
     }
     /**
-     * A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     @Export(name="tags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> tags;
 
     /**
-     * @return A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * @return Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      * 
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     @Export(name="tagsAll", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> tagsAll;
 
     /**
-     * @return A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * @return Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      * 
      */
     public Output<Map<String,String>> tagsAll() {

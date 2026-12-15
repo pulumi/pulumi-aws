@@ -36,10 +36,6 @@ public final class GetDbNodeResult {
      * 
      */
     private String backupVnicId;
-    /**
-     * @return ID of the cloud VM cluster.
-     * 
-     */
     private String cloudVmClusterId;
     /**
      * @return Number of CPU cores enabled on the DB node.
@@ -190,10 +186,6 @@ public final class GetDbNodeResult {
     public String backupVnicId() {
         return this.backupVnicId;
     }
-    /**
-     * @return ID of the cloud VM cluster.
-     * 
-     */
     public String cloudVmClusterId() {
         return this.cloudVmClusterId;
     }

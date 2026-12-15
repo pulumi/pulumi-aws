@@ -56,7 +56,7 @@ class GetImageResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the image.
+        Description of the image.
         """
         return pulumi.get(self, "description")
 
@@ -77,13 +77,16 @@ class GetImageResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the image.
+        Name of the image.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="operatingSystemType")
     def operating_system_type(self) -> _builtins.str:
+        """
+        Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
+        """
         return pulumi.get(self, "operating_system_type")
 
     @_builtins.property
@@ -95,7 +98,7 @@ class GetImageResult:
     @pulumi.getter(name="requiredTenancy")
     def required_tenancy(self) -> _builtins.str:
         """
-        Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+        Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
         """
         return pulumi.get(self, "required_tenancy")
 
@@ -103,7 +106,7 @@ class GetImageResult:
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        The status of the image.
+        Status of the image.
         """
         return pulumi.get(self, "state")
 

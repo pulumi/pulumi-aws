@@ -67,7 +67,7 @@ export class ApiKey extends pulumi.CustomResource {
     }
 
     /**
-     * The generated API key. This value is sensitive.
+     * Generated API key. This value is sensitive.
      */
     declare public /*out*/ readonly apiKey: pulumi.Output<string>;
     /**
@@ -75,11 +75,11 @@ export class ApiKey extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
      */
     declare public readonly scope: pulumi.Output<string>;
     /**
-     * The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+     * Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
      */
     declare public readonly tokenDomains: pulumi.Output<string[]>;
 
@@ -125,7 +125,7 @@ export class ApiKey extends pulumi.CustomResource {
  */
 export interface ApiKeyState {
     /**
-     * The generated API key. This value is sensitive.
+     * Generated API key. This value is sensitive.
      */
     apiKey?: pulumi.Input<string | undefined>;
     /**
@@ -133,11 +133,11 @@ export interface ApiKeyState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
      */
     scope?: pulumi.Input<string | undefined>;
     /**
-     * The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+     * Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
      */
     tokenDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
@@ -151,11 +151,11 @@ export interface ApiKeyArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
+     * Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
      */
     scope: pulumi.Input<string>;
     /**
-     * The domains that you want to be able to use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
+     * Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
      */
     tokenDomains: pulumi.Input<pulumi.Input<string>[]>;
 }

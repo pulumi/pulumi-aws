@@ -34,7 +34,7 @@ class PolicyArgs:
         The set of arguments for constructing a Policy resource.
 
         :param pulumi.Input['PolicyConfigurationArgs'] configuration: Settings that control the policy's behavior. See `configuration` below.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.int] priority: Priority of the policy. A lower number indicates a higher priority. Minimum value of `1`. Must be unique across policies in the AWS account.
                
                The following arguments are optional:
@@ -43,7 +43,7 @@ class PolicyArgs:
         :param pulumi.Input[_builtins.str] name: Name of the policy. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyTemplateOrRuleArgs']]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyTemplateOrRuleArgs']]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
                
                > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `create_before_destroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         """
@@ -79,7 +79,7 @@ class PolicyArgs:
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         """
         return pulumi.get(self, "firewall_type")
 
@@ -165,7 +165,7 @@ class PolicyArgs:
     @pulumi.getter(name="templateOrRules")
     def template_or_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyTemplateOrRuleArgs']]]]:
         """
-        Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
+        Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
 
         > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `create_before_destroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         """
@@ -196,7 +196,7 @@ class _PolicyState:
         :param pulumi.Input[_builtins.str] arn: ARN of the policy.
         :param pulumi.Input['PolicyConfigurationArgs'] configuration: Settings that control the policy's behavior. See `configuration` below.
         :param pulumi.Input[_builtins.str] description: Description of the policy.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the policy. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.int] priority: Priority of the policy. A lower number indicates a higher priority. Minimum value of `1`. Must be unique across policies in the AWS account.
@@ -205,7 +205,7 @@ class _PolicyState:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyTemplateOrRuleArgs']]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyTemplateOrRuleArgs']]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
                
                > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `create_before_destroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         """
@@ -272,7 +272,7 @@ class _PolicyState:
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         """
         return pulumi.get(self, "firewall_type")
 
@@ -358,7 +358,7 @@ class _PolicyState:
     @pulumi.getter(name="templateOrRules")
     def template_or_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyTemplateOrRuleArgs']]]]:
         """
-        Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
+        Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
 
         > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `create_before_destroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         """
@@ -386,7 +386,7 @@ class Policy(pulumi.CustomResource):
                  template_or_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyTemplateOrRuleArgs', 'PolicyTemplateOrRuleArgsDict', 'outputs.PolicyTemplateOrRule']]]]] = None,
                  __props__=None):
         """
-        Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced.
+        Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF, AWS Shield Advanced or the Internet Gateway Firewall.
 
         Changes to a policy are published unless `is_published` is `false`.
 
@@ -429,6 +429,57 @@ class Policy(pulumi.CustomResource):
             name="baseline-shield",
             firewall_type="SHIELD_ADVANCED",
             priority=2)
+        ```
+
+        ### Internet Gateway Firewall Policy
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_aws as aws
+
+        public_subnets = aws.networksecuritymanager.Scope("public_subnets",
+            scope_configuration={
+                "resource_scopes": [{
+                    "include": {
+                        "expression": {
+                            "criteria": {
+                                "tags": {
+                                    "Tier": "public",
+                                },
+                            },
+                        },
+                    },
+                    "resource_type": "AWS::EC2::Subnet",
+                }],
+            },
+            name="public-subnets",
+            specialized_scope_type="IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE")
+        default_action = aws.networksecuritymanager.Rule("default_action",
+            name="igw-default-action",
+            firewall_type="IGW_FIREWALL",
+            type="INSPECTION",
+            configuration=json.dumps({
+                "FirewallDefaultAction": "DROP",
+            }))
+        example = aws.networksecuritymanager.Policy("example",
+            configuration={
+                "igw_firewall_config": {
+                    "subnet_connectivity_overrides": [{
+                        "connectivity_type": "bidirectional",
+                        "scope_arns": [public_subnets.arn],
+                    }],
+                    "default_subnet_connectivity": "outbound-only",
+                },
+                "remediation_enabled": True,
+                "resources_clean_up": True,
+            },
+            template_or_rules=[{
+                "rule_identifier": default_action.arn,
+            }],
+            name="baseline-igw-firewall",
+            firewall_type="IGW_FIREWALL",
+            priority=3)
         ```
 
         ## Import
@@ -450,7 +501,7 @@ class Policy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['PolicyConfigurationArgs', 'PolicyConfigurationArgsDict', 'outputs.PolicyConfiguration']] configuration: Settings that control the policy's behavior. See `configuration` below.
         :param pulumi.Input[_builtins.str] description: Description of the policy.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the policy. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.int] priority: Priority of the policy. A lower number indicates a higher priority. Minimum value of `1`. Must be unique across policies in the AWS account.
@@ -458,7 +509,7 @@ class Policy(pulumi.CustomResource):
                The following arguments are optional:
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyTemplateOrRuleArgs', 'PolicyTemplateOrRuleArgsDict', 'outputs.PolicyTemplateOrRule']]]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyTemplateOrRuleArgs', 'PolicyTemplateOrRuleArgsDict', 'outputs.PolicyTemplateOrRule']]]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
                
                > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `create_before_destroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         """
@@ -469,7 +520,7 @@ class Policy(pulumi.CustomResource):
                  args: PolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced.
+        Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF, AWS Shield Advanced or the Internet Gateway Firewall.
 
         Changes to a policy are published unless `is_published` is `false`.
 
@@ -512,6 +563,57 @@ class Policy(pulumi.CustomResource):
             name="baseline-shield",
             firewall_type="SHIELD_ADVANCED",
             priority=2)
+        ```
+
+        ### Internet Gateway Firewall Policy
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_aws as aws
+
+        public_subnets = aws.networksecuritymanager.Scope("public_subnets",
+            scope_configuration={
+                "resource_scopes": [{
+                    "include": {
+                        "expression": {
+                            "criteria": {
+                                "tags": {
+                                    "Tier": "public",
+                                },
+                            },
+                        },
+                    },
+                    "resource_type": "AWS::EC2::Subnet",
+                }],
+            },
+            name="public-subnets",
+            specialized_scope_type="IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE")
+        default_action = aws.networksecuritymanager.Rule("default_action",
+            name="igw-default-action",
+            firewall_type="IGW_FIREWALL",
+            type="INSPECTION",
+            configuration=json.dumps({
+                "FirewallDefaultAction": "DROP",
+            }))
+        example = aws.networksecuritymanager.Policy("example",
+            configuration={
+                "igw_firewall_config": {
+                    "subnet_connectivity_overrides": [{
+                        "connectivity_type": "bidirectional",
+                        "scope_arns": [public_subnets.arn],
+                    }],
+                    "default_subnet_connectivity": "outbound-only",
+                },
+                "remediation_enabled": True,
+                "resources_clean_up": True,
+            },
+            template_or_rules=[{
+                "rule_identifier": default_action.arn,
+            }],
+            name="baseline-igw-firewall",
+            firewall_type="IGW_FIREWALL",
+            priority=3)
         ```
 
         ## Import
@@ -610,7 +712,7 @@ class Policy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] arn: ARN of the policy.
         :param pulumi.Input[Union['PolicyConfigurationArgs', 'PolicyConfigurationArgsDict', 'outputs.PolicyConfiguration']] configuration: Settings that control the policy's behavior. See `configuration` below.
         :param pulumi.Input[_builtins.str] description: Description of the policy.
-        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        :param pulumi.Input[_builtins.str] firewall_type: Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.bool] is_published: Whether to publish the policy. When `true`, the policy is saved in the published (`ACTIVE`) state. When `false`, it is saved as a draft (`DRAFT`); for a published policy, the draft is saved on top of the published version. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: Name of the policy. Changing this value forces a new resource.
         :param pulumi.Input[_builtins.int] priority: Priority of the policy. A lower number indicates a higher priority. Minimum value of `1`. Must be unique across policies in the AWS account.
@@ -619,7 +721,7 @@ class Policy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Map of tags assigned to the resource. If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyTemplateOrRuleArgs', 'PolicyTemplateOrRuleArgsDict', 'outputs.PolicyTemplateOrRule']]]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PolicyTemplateOrRuleArgs', 'PolicyTemplateOrRuleArgsDict', 'outputs.PolicyTemplateOrRule']]]] template_or_rules: Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
                
                > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `create_before_destroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         """
@@ -696,7 +798,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="firewallType")
     def firewall_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+        Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
         """
         return pulumi.get(self, "firewall_type")
 
@@ -754,7 +856,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="templateOrRules")
     def template_or_rules(self) -> pulumi.Output[Optional[Sequence['outputs.PolicyTemplateOrRule']]]:
         """
-        Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
+        Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `template_or_rule` below.
 
         > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `create_before_destroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
         """

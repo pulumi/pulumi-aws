@@ -449,6 +449,7 @@ namespace Pulumi.Aws.Ec2
         /// <summary>
         /// (**Deprecated**) Region of the endpoint service. Use `ServiceRegion` instead.
         /// </summary>
+        [Obsolete(@"region is deprecated. Use ServiceRegion instead.")]
         public readonly string Region;
         public readonly string? Service;
         /// <summary>
@@ -466,9 +467,6 @@ namespace Pulumi.Aws.Ec2
         /// Supported IP address types.
         /// </summary>
         public readonly ImmutableArray<string> SupportedIpAddressTypes;
-        /// <summary>
-        /// Map of tags assigned to the resource.
-        /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
         /// Whether or not the service supports endpoint policies - `True` or `False`.
@@ -527,7 +525,9 @@ namespace Pulumi.Aws.Ec2
             Owner = owner;
             PrivateDnsName = privateDnsName;
             PrivateDnsNames = privateDnsNames;
+#pragma warning disable CS0618
             Region = region;
+#pragma warning restore CS0618
             Service = service;
             ServiceId = serviceId;
             ServiceName = serviceName;

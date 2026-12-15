@@ -74,7 +74,7 @@ namespace Pulumi.Aws.Networkflowmonitor
     public partial class Monitor : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        /// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         /// </summary>
         [Output("localResources")]
         public Output<ImmutableArray<Outputs.MonitorLocalResource>> LocalResources { get; private set; } = null!;
@@ -86,7 +86,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         public Output<string> MonitorArn { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the monitor. Cannot be changed after creation.
+        /// Name of the monitor. Cannot be changed after creation.
         /// </summary>
         [Output("monitorName")]
         public Output<string> MonitorName { get; private set; } = null!;
@@ -98,7 +98,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         public Output<string> Region { get; private set; } = null!;
 
         /// <summary>
-        /// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        /// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         /// </summary>
         [Output("remoteResources")]
         public Output<ImmutableArray<Outputs.MonitorRemoteResource>> RemoteResources { get; private set; } = null!;
@@ -112,13 +112,13 @@ namespace Pulumi.Aws.Networkflowmonitor
         public Output<string> ScopeArn { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         [Output("tagsAll")]
         public Output<ImmutableDictionary<string, string>> TagsAll { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputList<Inputs.MonitorLocalResourceArgs>? _localResources;
 
         /// <summary>
-        /// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        /// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         /// </summary>
         public InputList<Inputs.MonitorLocalResourceArgs> LocalResources
         {
@@ -185,7 +185,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         }
 
         /// <summary>
-        /// The name of the monitor. Cannot be changed after creation.
+        /// Name of the monitor. Cannot be changed after creation.
         /// </summary>
         [Input("monitorName", required: true)]
         public Input<string> MonitorName { get; set; } = null!;
@@ -200,7 +200,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputList<Inputs.MonitorRemoteResourceArgs>? _remoteResources;
 
         /// <summary>
-        /// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        /// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         /// </summary>
         public InputList<Inputs.MonitorRemoteResourceArgs> RemoteResources
         {
@@ -220,7 +220,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -243,7 +243,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputList<Inputs.MonitorLocalResourceGetArgs>? _localResources;
 
         /// <summary>
-        /// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+        /// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
         /// </summary>
         public InputList<Inputs.MonitorLocalResourceGetArgs> LocalResources
         {
@@ -258,7 +258,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         public Input<string>? MonitorArn { get; set; }
 
         /// <summary>
-        /// The name of the monitor. Cannot be changed after creation.
+        /// Name of the monitor. Cannot be changed after creation.
         /// </summary>
         [Input("monitorName")]
         public Input<string>? MonitorName { get; set; }
@@ -273,7 +273,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputList<Inputs.MonitorRemoteResourceGetArgs>? _remoteResources;
 
         /// <summary>
-        /// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+        /// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
         /// </summary>
         public InputList<Inputs.MonitorRemoteResourceGetArgs> RemoteResources
         {
@@ -293,7 +293,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+        /// Map of tags to assign to the resource. If configured with a provider `DefaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -305,7 +305,7 @@ namespace Pulumi.Aws.Networkflowmonitor
         private InputMap<string>? _tagsAll;
 
         /// <summary>
-        /// A map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
+        /// Map of tags assigned to the resource, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
         public InputMap<string> TagsAll
         {

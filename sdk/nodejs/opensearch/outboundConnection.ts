@@ -88,11 +88,11 @@ export class OutboundConnection extends pulumi.CustomResource {
      */
     declare public readonly acceptConnection: pulumi.Output<boolean | undefined>;
     /**
-     * Specifies the connection alias that will be used by the customer for this connection.
+     * Connection alias that will be used by the customer for this connection.
      */
     declare public readonly connectionAlias: pulumi.Output<string>;
     /**
-     * Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+     * Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
      */
     declare public readonly connectionMode: pulumi.Output<string>;
     /**
@@ -171,11 +171,11 @@ export interface OutboundConnectionState {
      */
     acceptConnection?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies the connection alias that will be used by the customer for this connection.
+     * Connection alias that will be used by the customer for this connection.
      */
     connectionAlias?: pulumi.Input<string | undefined>;
     /**
-     * Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+     * Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
      */
     connectionMode?: pulumi.Input<string | undefined>;
     /**
@@ -209,11 +209,11 @@ export interface OutboundConnectionArgs {
      */
     acceptConnection?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies the connection alias that will be used by the customer for this connection.
+     * Connection alias that will be used by the customer for this connection.
      */
     connectionAlias: pulumi.Input<string>;
     /**
-     * Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+     * Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
      */
     connectionMode?: pulumi.Input<string | undefined>;
     /**

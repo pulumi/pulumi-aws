@@ -31,7 +31,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
      */
     private String registrationPagePath;
     /**
-     * @return Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+     * @return Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
      * 
      */
     private @Nullable WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection requestInspection;
@@ -64,7 +64,7 @@ public final class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupCon
         return this.registrationPagePath;
     }
     /**
-     * @return Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+     * @return Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
      * 
      */
     public Optional<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection> requestInspection() {

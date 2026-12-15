@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class S3AccessPointAttachmentOpenzfsConfiguration {
     /**
-     * @return File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+     * @return File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
      * 
      */
     private S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity fileSystemIdentity;
@@ -24,7 +24,7 @@ public final class S3AccessPointAttachmentOpenzfsConfiguration {
 
     private S3AccessPointAttachmentOpenzfsConfiguration() {}
     /**
-     * @return File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `fileSystemIdentity` Block for details.
+     * @return File system user identity to use for authorizing file read and write requests that are made using the S3 access point. See `openzfs_configuration.file_system_identity` Block for details.
      * 
      */
     public S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity fileSystemIdentity() {

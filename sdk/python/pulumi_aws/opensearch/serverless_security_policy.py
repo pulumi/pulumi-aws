@@ -235,7 +235,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
 
         ### Encryption Security Policy
 
-        ### Applies to a single collection
+        ### Single Collection
 
         ```python
         import pulumi
@@ -255,7 +255,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }))
         ```
 
-        ### Applies to multiple collections
+        ### Multiple Collections
 
         ```python
         import pulumi
@@ -275,7 +275,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }))
         ```
 
-        ### Using a customer managed key
+        ### Customer Managed Key
 
         ```python
         import pulumi
@@ -298,7 +298,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
 
         ### Network Security Policy
 
-        ### Allow public access to the collection endpoint and the Dashboards endpoint
+        ### Public Access
 
         ```python
         import pulumi
@@ -325,7 +325,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }]))
         ```
 
-        ### Allow VPC access to the collection endpoint and the Dashboards endpoint
+        ### VPC Access
 
         ```python
         import pulumi
@@ -353,7 +353,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }]))
         ```
 
-        ### Mixed access for different collections
+        ### Mixed Access by Collection
 
         ```python
         import pulumi
@@ -385,6 +385,45 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
                     "Rules": [{
                         "ResourceType": "collection",
                         "Resource": ["collection/finance"],
+                    }],
+                    "AllowFromPublic": True,
+                },
+            ]))
+        ```
+
+        ### VPC Collection with Public Dashboards
+
+        This example creates an OpenSearch Serverless VPC endpoint and references it in the policy, so the collection endpoint is reachable only from the VPC while the Dashboards endpoint remains public.
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_aws as aws
+
+        example = aws.opensearch.ServerlessVpcEndpoint("example",
+            name="example",
+            vpc_id=example_aws_vpc["id"],
+            subnet_ids=[example_aws_subnet["id"]],
+            security_group_ids=[example_aws_security_group["id"]])
+        example_serverless_security_policy = aws.opensearch.ServerlessSecurityPolicy("example",
+            name="example",
+            type="network",
+            description="VPC access for collection endpoint, public access for Dashboards",
+            policy=pulumi.Output.json_dumps([
+                {
+                    "Description": "VPC access for collection endpoint",
+                    "Rules": [{
+                        "ResourceType": "collection",
+                        "Resource": ["collection/example-collection"],
+                    }],
+                    "AllowFromPublic": False,
+                    "SourceVPCEs": [example.id],
+                },
+                {
+                    "Description": "Public access for Dashboards",
+                    "Rules": [{
+                        "ResourceType": "dashboard",
+                        "Resource": ["collection/example-collection"],
                     }],
                     "AllowFromPublic": True,
                 },
@@ -435,7 +474,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
 
         ### Encryption Security Policy
 
-        ### Applies to a single collection
+        ### Single Collection
 
         ```python
         import pulumi
@@ -455,7 +494,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }))
         ```
 
-        ### Applies to multiple collections
+        ### Multiple Collections
 
         ```python
         import pulumi
@@ -475,7 +514,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }))
         ```
 
-        ### Using a customer managed key
+        ### Customer Managed Key
 
         ```python
         import pulumi
@@ -498,7 +537,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
 
         ### Network Security Policy
 
-        ### Allow public access to the collection endpoint and the Dashboards endpoint
+        ### Public Access
 
         ```python
         import pulumi
@@ -525,7 +564,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }]))
         ```
 
-        ### Allow VPC access to the collection endpoint and the Dashboards endpoint
+        ### VPC Access
 
         ```python
         import pulumi
@@ -553,7 +592,7 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
             }]))
         ```
 
-        ### Mixed access for different collections
+        ### Mixed Access by Collection
 
         ```python
         import pulumi
@@ -585,6 +624,45 @@ class ServerlessSecurityPolicy(pulumi.CustomResource):
                     "Rules": [{
                         "ResourceType": "collection",
                         "Resource": ["collection/finance"],
+                    }],
+                    "AllowFromPublic": True,
+                },
+            ]))
+        ```
+
+        ### VPC Collection with Public Dashboards
+
+        This example creates an OpenSearch Serverless VPC endpoint and references it in the policy, so the collection endpoint is reachable only from the VPC while the Dashboards endpoint remains public.
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_aws as aws
+
+        example = aws.opensearch.ServerlessVpcEndpoint("example",
+            name="example",
+            vpc_id=example_aws_vpc["id"],
+            subnet_ids=[example_aws_subnet["id"]],
+            security_group_ids=[example_aws_security_group["id"]])
+        example_serverless_security_policy = aws.opensearch.ServerlessSecurityPolicy("example",
+            name="example",
+            type="network",
+            description="VPC access for collection endpoint, public access for Dashboards",
+            policy=pulumi.Output.json_dumps([
+                {
+                    "Description": "VPC access for collection endpoint",
+                    "Rules": [{
+                        "ResourceType": "collection",
+                        "Resource": ["collection/example-collection"],
+                    }],
+                    "AllowFromPublic": False,
+                    "SourceVPCEs": [example.id],
+                },
+                {
+                    "Description": "Public access for Dashboards",
+                    "Rules": [{
+                        "ResourceType": "dashboard",
+                        "Resource": ["collection/example-collection"],
                     }],
                     "AllowFromPublic": True,
                 },

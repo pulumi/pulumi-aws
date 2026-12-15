@@ -56,7 +56,7 @@ class GetServerlessVpcEndpointResult:
     @pulumi.getter(name="createdDate")
     def created_date(self) -> _builtins.str:
         """
-        The date the endpoint was created.
+        Date the endpoint was created.
         """
         return pulumi.get(self, "created_date")
 
@@ -72,7 +72,7 @@ class GetServerlessVpcEndpointResult:
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the endpoint.
+        Name of the endpoint.
         """
         return pulumi.get(self, "name")
 
@@ -85,7 +85,7 @@ class GetServerlessVpcEndpointResult:
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
+        IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
         """
         return pulumi.get(self, "security_group_ids")
 
@@ -93,7 +93,7 @@ class GetServerlessVpcEndpointResult:
     @pulumi.getter(name="subnetIds")
     def subnet_ids(self) -> Sequence[_builtins.str]:
         """
-        The IDs of the subnets from which you access OpenSearch Serverless.
+        IDs of the subnets from which you access OpenSearch Serverless.
         """
         return pulumi.get(self, "subnet_ids")
 
@@ -106,7 +106,7 @@ class GetServerlessVpcEndpointResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC from which you access OpenSearch Serverless.
+        ID of the VPC from which you access OpenSearch Serverless.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -144,7 +144,7 @@ def get_serverless_vpc_endpoint(region: Optional[_builtins.str] = None,
 
 
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-    :param _builtins.str vpc_endpoint_id: The unique identifier of the endpoint.
+    :param _builtins.str vpc_endpoint_id: Unique identifier of the endpoint.
     """
     __args__ = dict()
     __args__['region'] = region
@@ -178,7 +178,7 @@ def get_serverless_vpc_endpoint_output(region: pulumi.Input[Optional[Optional[_b
 
 
     :param _builtins.str region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-    :param _builtins.str vpc_endpoint_id: The unique identifier of the endpoint.
+    :param _builtins.str vpc_endpoint_id: Unique identifier of the endpoint.
     """
     __args__ = dict()
     __args__['region'] = region

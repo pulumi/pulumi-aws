@@ -27,7 +27,7 @@ class SizeConstraintSetArgs:
         The set of arguments for constructing a SizeConstraintSet resource.
 
         :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
-        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -50,7 +50,7 @@ class SizeConstraintSetArgs:
     @pulumi.getter(name="sizeConstraints")
     def size_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]]]:
         """
-        Parts of web requests that you want to inspect the size of.
+        Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         return pulumi.get(self, "size_constraints")
 
@@ -70,7 +70,7 @@ class _SizeConstraintSetState:
 
         :param pulumi.Input[_builtins.str] arn: ARN.
         :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
-        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -107,7 +107,7 @@ class _SizeConstraintSetState:
     @pulumi.getter(name="sizeConstraints")
     def size_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SizeConstraintSetSizeConstraintArgs']]]]:
         """
-        Parts of web requests that you want to inspect the size of.
+        Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         return pulumi.get(self, "size_constraints")
 
@@ -158,7 +158,7 @@ class SizeConstraintSet(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         ...
     @overload
@@ -247,7 +247,7 @@ class SizeConstraintSet(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] arn: ARN.
         :param pulumi.Input[_builtins.str] name: Name or description of the Size Constraint Set.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Parts of web requests that you want to inspect the size of.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SizeConstraintSetSizeConstraintArgs', 'SizeConstraintSetSizeConstraintArgsDict', 'outputs.SizeConstraintSetSizeConstraint']]]] size_constraints: Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -290,7 +290,7 @@ class SizeConstraintSet(pulumi.CustomResource):
     @pulumi.getter(name="sizeConstraints")
     def size_constraints(self) -> pulumi.Output[Optional[Sequence['outputs.SizeConstraintSetSizeConstraint']]]:
         """
-        Parts of web requests that you want to inspect the size of.
+        Parts of web requests that you want to inspect the size of. See `size_constraints` Block below for details.
         """
         return pulumi.get(self, "size_constraints")
 

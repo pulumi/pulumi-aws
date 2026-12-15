@@ -190,9 +190,8 @@ type LookupBucketObjectResult struct {
 	// [Storage class](http://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html) information of the object. Available for all objects except for `Standard` storage class objects.
 	StorageClass string `pulumi:"storageClass"`
 	// Map of tags assigned to the object.
-	Tags map[string]string `pulumi:"tags"`
-	// Latest version ID of the object returned.
-	VersionId string `pulumi:"versionId"`
+	Tags      map[string]string `pulumi:"tags"`
+	VersionId string            `pulumi:"versionId"`
 	// If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
 	WebsiteRedirectLocation string `pulumi:"websiteRedirectLocation"`
 }
@@ -366,7 +365,6 @@ func (o LookupBucketObjectResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupBucketObjectResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Latest version ID of the object returned.
 func (o LookupBucketObjectResultOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBucketObjectResult) string { return v.VersionId }).(pulumi.StringOutput)
 }

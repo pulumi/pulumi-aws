@@ -310,6 +310,21 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall. AWS Network Security Manager sets this from the policy&#39;s `igwFirewallConfig`.
+     * 
+     */
+    @Import(name="networkFirewallConnectivityType")
+    private @Nullable Output<String> networkFirewallConnectivityType;
+
+    /**
+     * @return Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall. AWS Network Security Manager sets this from the policy&#39;s `igwFirewallConfig`.
+     * 
+     */
+    public Optional<Output<String>> networkFirewallConnectivityType() {
+        return Optional.ofNullable(this.networkFirewallConnectivityType);
+    }
+
+    /**
      * ARN of the Outpost.
      * 
      */
@@ -436,6 +451,7 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
         this.ipv6NetmaskLength = $.ipv6NetmaskLength;
         this.mapCustomerOwnedIpOnLaunch = $.mapCustomerOwnedIpOnLaunch;
         this.mapPublicIpOnLaunch = $.mapPublicIpOnLaunch;
+        this.networkFirewallConnectivityType = $.networkFirewallConnectivityType;
         this.outpostArn = $.outpostArn;
         this.ownerId = $.ownerId;
         this.privateDnsHostnameTypeOnLaunch = $.privateDnsHostnameTypeOnLaunch;
@@ -866,6 +882,27 @@ public final class SubnetState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder mapPublicIpOnLaunch(Boolean mapPublicIpOnLaunch) {
             return mapPublicIpOnLaunch(Output.of(mapPublicIpOnLaunch));
+        }
+
+        /**
+         * @param networkFirewallConnectivityType Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall. AWS Network Security Manager sets this from the policy&#39;s `igwFirewallConfig`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallConnectivityType(@Nullable Output<String> networkFirewallConnectivityType) {
+            $.networkFirewallConnectivityType = networkFirewallConnectivityType;
+            return this;
+        }
+
+        /**
+         * @param networkFirewallConnectivityType Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet&#39;s VPC has a firewall. AWS Network Security Manager sets this from the policy&#39;s `igwFirewallConfig`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkFirewallConnectivityType(String networkFirewallConnectivityType) {
+            return networkFirewallConnectivityType(Output.of(networkFirewallConnectivityType));
         }
 
         /**

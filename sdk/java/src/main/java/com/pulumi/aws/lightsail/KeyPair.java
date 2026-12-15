@@ -248,14 +248,14 @@ public class KeyPair extends com.pulumi.resources.CustomResource {
         return this.privateKey;
     }
     /**
-     * Public key material. This public key will be imported into Lightsail.
+     * Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
      * 
      */
     @Export(name="publicKey", refs={String.class}, tree="[0]")
     private Output<String> publicKey;
 
     /**
-     * @return Public key material. This public key will be imported into Lightsail.
+     * @return Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
      * 
      */
     public Output<String> publicKey() {

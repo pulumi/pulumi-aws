@@ -138,7 +138,7 @@ public class Group extends com.pulumi.resources.CustomResource {
     /**
      * Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     @Export(name="region", refs={String.class}, tree="[0]")
@@ -147,7 +147,7 @@ public class Group extends com.pulumi.resources.CustomResource {
     /**
      * @return Region where the group is managed. Defaults to the provider region.
      * 
-     * Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
+     * &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
      * 
      */
     public Output<String> region() {

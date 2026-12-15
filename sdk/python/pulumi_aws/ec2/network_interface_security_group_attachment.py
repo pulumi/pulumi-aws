@@ -25,8 +25,8 @@ class NetworkInterfaceSecurityGroupAttachmentArgs:
         """
         The set of arguments for constructing a NetworkInterfaceSecurityGroupAttachment resource.
 
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface to attach to.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface to attach to.
+        :param pulumi.Input[_builtins.str] security_group_id: ID of the security group.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         pulumi.set(__self__, "network_interface_id", network_interface_id)
@@ -38,7 +38,7 @@ class NetworkInterfaceSecurityGroupAttachmentArgs:
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the network interface to attach to.
+        ID of the network interface to attach to.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -50,7 +50,7 @@ class NetworkInterfaceSecurityGroupAttachmentArgs:
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the security group.
+        ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -80,9 +80,9 @@ class _NetworkInterfaceSecurityGroupAttachmentState:
         """
         Input properties used for looking up and filtering NetworkInterfaceSecurityGroupAttachment resources.
 
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface to attach to.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface to attach to.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+        :param pulumi.Input[_builtins.str] security_group_id: ID of the security group.
         """
         if network_interface_id is not None:
             pulumi.set(__self__, "network_interface_id", network_interface_id)
@@ -95,7 +95,7 @@ class _NetworkInterfaceSecurityGroupAttachmentState:
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the network interface to attach to.
+        ID of the network interface to attach to.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -119,7 +119,7 @@ class _NetworkInterfaceSecurityGroupAttachmentState:
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the security group.
+        ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -210,9 +210,9 @@ class NetworkInterfaceSecurityGroupAttachment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface to attach to.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface to attach to.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+        :param pulumi.Input[_builtins.str] security_group_id: ID of the security group.
         """
         ...
     @overload
@@ -344,9 +344,9 @@ class NetworkInterfaceSecurityGroupAttachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] network_interface_id: The ID of the network interface to attach to.
+        :param pulumi.Input[_builtins.str] network_interface_id: ID of the network interface to attach to.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+        :param pulumi.Input[_builtins.str] security_group_id: ID of the security group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -373,7 +373,7 @@ class NetworkInterfaceSecurityGroupAttachment(pulumi.CustomResource):
     @pulumi.getter(name="networkInterfaceId")
     def network_interface_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the network interface to attach to.
+        ID of the network interface to attach to.
         """
         return pulumi.get(self, "network_interface_id")
 
@@ -389,7 +389,7 @@ class NetworkInterfaceSecurityGroupAttachment(pulumi.CustomResource):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the security group.
+        ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 

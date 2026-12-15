@@ -110,19 +110,19 @@ export class NetworkAcl extends pulumi.CustomResource {
     }
 
     /**
-     * The ARN of the network ACL
+     * ARN of the network ACL
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * Specifies an egress rule. Parameters defined below.
+     * Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      */
     declare public readonly egress: pulumi.Output<outputs.ec2.NetworkAclEgress[]>;
     /**
-     * Specifies an ingress rule. Parameters defined below.
+     * Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      */
     declare public readonly ingress: pulumi.Output<outputs.ec2.NetworkAclIngress[]>;
     /**
-     * The ID of the AWS account that owns the network ACL.
+     * ID of the AWS account that owns the network ACL.
      */
     declare public /*out*/ readonly ownerId: pulumi.Output<string>;
     /**
@@ -130,19 +130,19 @@ export class NetworkAcl extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * A list of Subnet IDs to apply the ACL to
+     * List of Subnet IDs to apply the ACL to.
      */
     declare public readonly subnetIds: pulumi.Output<string[]>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
-     * The ID of the associated VPC.
+     * ID of the associated VPC.
      */
     declare public readonly vpcId: pulumi.Output<string>;
 
@@ -193,19 +193,19 @@ export class NetworkAcl extends pulumi.CustomResource {
  */
 export interface NetworkAclState {
     /**
-     * The ARN of the network ACL
+     * ARN of the network ACL
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * Specifies an egress rule. Parameters defined below.
+     * Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      */
     egress?: pulumi.Input<pulumi.Input<inputs.ec2.NetworkAclEgress>[] | undefined>;
     /**
-     * Specifies an ingress rule. Parameters defined below.
+     * Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      */
     ingress?: pulumi.Input<pulumi.Input<inputs.ec2.NetworkAclIngress>[] | undefined>;
     /**
-     * The ID of the AWS account that owns the network ACL.
+     * ID of the AWS account that owns the network ACL.
      */
     ownerId?: pulumi.Input<string | undefined>;
     /**
@@ -213,19 +213,19 @@ export interface NetworkAclState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A list of Subnet IDs to apply the ACL to
+     * List of Subnet IDs to apply the ACL to.
      */
     subnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+     * Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The ID of the associated VPC.
+     * ID of the associated VPC.
      */
     vpcId?: pulumi.Input<string | undefined>;
 }
@@ -235,11 +235,11 @@ export interface NetworkAclState {
  */
 export interface NetworkAclArgs {
     /**
-     * Specifies an egress rule. Parameters defined below.
+     * Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      */
     egress?: pulumi.Input<pulumi.Input<inputs.ec2.NetworkAclEgress>[] | undefined>;
     /**
-     * Specifies an ingress rule. Parameters defined below.
+     * Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
      */
     ingress?: pulumi.Input<pulumi.Input<inputs.ec2.NetworkAclIngress>[] | undefined>;
     /**
@@ -247,15 +247,15 @@ export interface NetworkAclArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * A list of Subnet IDs to apply the ACL to
+     * List of Subnet IDs to apply the ACL to.
      */
     subnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+     * Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The ID of the associated VPC.
+     * ID of the associated VPC.
      */
     vpcId: pulumi.Input<string>;
 }

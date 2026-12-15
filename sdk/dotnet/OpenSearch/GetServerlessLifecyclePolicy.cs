@@ -151,7 +151,7 @@ namespace Pulumi.Aws.OpenSearch
     public sealed class GetServerlessLifecyclePolicyResult
     {
         /// <summary>
-        /// The date the lifecycle policy was created.
+        /// Date the lifecycle policy was created.
         /// </summary>
         public readonly string CreatedDate;
         /// <summary>
@@ -160,7 +160,7 @@ namespace Pulumi.Aws.OpenSearch
         public readonly string Description;
         public readonly string Id;
         /// <summary>
-        /// The date the lifecycle policy was last modified.
+        /// Date the lifecycle policy was last modified.
         /// </summary>
         public readonly string LastModifiedDate;
         public readonly string Name;

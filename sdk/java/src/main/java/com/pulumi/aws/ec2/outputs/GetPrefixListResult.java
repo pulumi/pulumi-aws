@@ -25,10 +25,6 @@ public final class GetPrefixListResult {
      * 
      */
     private String id;
-    /**
-     * @return Name of the selected prefix list.
-     * 
-     */
     private String name;
     private @Nullable String prefixListId;
     private String region;
@@ -51,10 +47,6 @@ public final class GetPrefixListResult {
     public String id() {
         return this.id;
     }
-    /**
-     * @return Name of the selected prefix list.
-     * 
-     */
     public String name() {
         return this.name;
     }

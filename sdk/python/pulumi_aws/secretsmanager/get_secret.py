@@ -64,9 +64,6 @@ class GetSecretResult:
     @_builtins.property
     @pulumi.getter
     def arn(self) -> _builtins.str:
-        """
-        ARN of the secret.
-        """
         return pulumi.get(self, "arn")
 
     @_builtins.property

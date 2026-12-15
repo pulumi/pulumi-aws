@@ -225,6 +225,7 @@ namespace Pulumi.Aws.Eks
         /// <summary>
         /// (Optional) Key-value map of resource tags, including those inherited from the provider `DefaultTags` configuration block.
         /// </summary>
+        [Obsolete(@"tags_all is deprecated.")]
         public readonly ImmutableDictionary<string, string> TagsAll;
         /// <summary>
         /// Defaults to STANDARD which provides the standard workflow. EC2_LINUX, EC2_WINDOWS, FARGATE_LINUX types disallow users to input a username or groups, and prevent associations.
@@ -270,7 +271,9 @@ namespace Pulumi.Aws.Eks
             PrincipalArn = principalArn;
             Region = region;
             Tags = tags;
+#pragma warning disable CS0618
             TagsAll = tagsAll;
+#pragma warning restore CS0618
             Type = type;
             UserName = userName;
         }

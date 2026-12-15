@@ -145,6 +145,9 @@ namespace Pulumi.Aws.AutoScaling
     ///             example1.Id,
     ///             example2.Id,
     ///         },
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(delete: "15m"),
     ///     });
     /// 
     /// });
@@ -614,8 +617,7 @@ namespace Pulumi.Aws.AutoScaling
     /// {
     ///     var test = new Aws.AutoScaling.Group("test", new()
     ///     {
-    ///         TrafficSources = testAwsVpclatticeTargetGroup.Select(__item =&gt; __item).ToList().Select(entry =&gt; 
-    ///         {
+    ///         TrafficSources = testAwsVpclatticeTargetGroup.Select(__item =&gt; __item).ToList().Select(entry =&gt; {
     ///             return new Aws.AutoScaling.Inputs.GroupTrafficSourceArgs
     ///             {
     ///                 Identifier = entry.Arn,

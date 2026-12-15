@@ -136,6 +136,8 @@ type LookupInstanceResult struct {
 	Region             string `pulumi:"region"`
 	// Identifier of the source DB that this is a replica of.
 	ReplicateSourceDb string `pulumi:"replicateSourceDb"`
+	// Identifier of the source Multi-AZ DB cluster that this is a replica of.
+	ReplicateSourceDbCluster string `pulumi:"replicateSourceDbCluster"`
 	// RDS Resource ID of this instance.
 	ResourceId string `pulumi:"resourceId"`
 	// Whether the DB instance is encrypted.
@@ -378,6 +380,11 @@ func (o LookupInstanceResultOutput) Region() pulumi.StringOutput {
 // Identifier of the source DB that this is a replica of.
 func (o LookupInstanceResultOutput) ReplicateSourceDb() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInstanceResult) string { return v.ReplicateSourceDb }).(pulumi.StringOutput)
+}
+
+// Identifier of the source Multi-AZ DB cluster that this is a replica of.
+func (o LookupInstanceResultOutput) ReplicateSourceDbCluster() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupInstanceResult) string { return v.ReplicateSourceDbCluster }).(pulumi.StringOutput)
 }
 
 // RDS Resource ID of this instance.

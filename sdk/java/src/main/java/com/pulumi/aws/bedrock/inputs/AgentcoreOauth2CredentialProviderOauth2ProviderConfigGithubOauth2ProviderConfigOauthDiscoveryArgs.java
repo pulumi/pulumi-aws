@@ -17,14 +17,14 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOa
     public static final AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryArgs Empty = new AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryArgs();
 
     /**
-     * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     @Import(name="authorizationServerMetadatas", required=true)
     private Output<List<AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs>> authorizationServerMetadatas;
 
     /**
-     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+     * @return OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
      * 
      */
     public Output<List<AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadataArgs>> authorizationServerMetadatas() {
@@ -72,7 +72,7 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOa
         }
 
         /**
-         * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOa
         }
 
         /**
-         * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class AgentcoreOauth2CredentialProviderOauth2ProviderConfigGithubOa
         }
 
         /**
-         * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+         * @param authorizationServerMetadatas OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
          * 
          * @return builder
          * 

@@ -213,6 +213,18 @@ export interface GetObjectResult {
      */
     readonly metadata: {[key: string]: string};
     /**
+     * Whether this object has an active event hold. Valid values are `ON` and `OFF`.
+     */
+    readonly objectLockEventHold: string;
+    /**
+     * Number of days the object remains protected after its event hold is released.
+     */
+    readonly objectLockEventHoldDurationDays: number;
+    /**
+     * Number of years the object remains protected after its event hold is released.
+     */
+    readonly objectLockEventHoldDurationYears: number;
+    /**
      * Whether this object has an active [legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds). This field is only returned if you have permission to view an object's legal hold status.
      */
     readonly objectLockLegalHoldStatus: string;
@@ -242,9 +254,6 @@ export interface GetObjectResult {
      * Map of tags assigned to the object.
      */
     readonly tags: {[key: string]: string};
-    /**
-     * Latest version ID of the object returned.
-     */
     readonly versionId: string;
     /**
      * If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.

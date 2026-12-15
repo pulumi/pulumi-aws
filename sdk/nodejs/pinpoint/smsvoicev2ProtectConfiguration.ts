@@ -40,9 +40,28 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### Default Status
+ *
+ * Block SMS messages to every country except the United States and Canada:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = new aws.pinpoint.Smsvoicev2ProtectConfiguration("example", {
+ *     smsDefaultStatus: "BLOCK",
+ *     smsCountryRules: {
+ *         CA: "ALLOW",
+ *         US: "ALLOW",
+ *     },
+ * });
+ * ```
+ *
  * ## Import
  *
  * > **Note:** AWS doesn't allow deleting a protect configuration while it is associated with a configuration set, is the account default, or has deletion protection enabled.
+ *
+ * > **Note:** AWS doesn't store a default status. After import, the `*_default_status` arguments are unset, and every country whose status isn't `ALLOW` appears in the `*_country_rules` maps. If the configuration sets a default status, the first plan after import shows a difference. Applying it changes no country only if the configured default status and country rules describe the imported rules. Otherwise, Terraform updates the countries to match the configuration.
  *
  * ### Identity Schema
  *
@@ -117,21 +136,33 @@ export class Smsvoicev2ProtectConfiguration extends pulumi.CustomResource {
      */
     declare public readonly deletionProtectionEnabled: pulumi.Output<boolean>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mmsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      */
     declare public readonly mmsCountryRules: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+     * Protect status for every country not listed in `mmsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     */
+    declare public readonly mmsDefaultStatus: pulumi.Output<string | undefined>;
+    /**
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      */
     declare public readonly rcsCountryRules: pulumi.Output<{[key: string]: string} | undefined>;
+    /**
+     * Protect status for every country not listed in `rcsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     */
+    declare public readonly rcsDefaultStatus: pulumi.Output<string | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `smsDefaultStatus` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
      */
     declare public readonly smsCountryRules: pulumi.Output<{[key: string]: string} | undefined>;
+    /**
+     * Protect status for every country not listed in `smsCountryRules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+     */
+    declare public readonly smsDefaultStatus: pulumi.Output<string | undefined>;
     /**
      * Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
@@ -141,13 +172,17 @@ export class Smsvoicev2ProtectConfiguration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voiceDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+     */
+    declare public readonly voiceCountryRules: pulumi.Output<{[key: string]: string} | undefined>;
+    /**
+     * Protect status for every country not listed in `voiceCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
      *
-     * > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+     * > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
      *
      * > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
      */
-    declare public readonly voiceCountryRules: pulumi.Output<{[key: string]: string} | undefined>;
+    declare public readonly voiceDefaultStatus: pulumi.Output<string | undefined>;
 
     /**
      * Create a Smsvoicev2ProtectConfiguration resource with the given unique name, arguments, and options.
@@ -167,21 +202,29 @@ export class Smsvoicev2ProtectConfiguration extends pulumi.CustomResource {
             resourceInputs["createdTimestamp"] = state?.createdTimestamp;
             resourceInputs["deletionProtectionEnabled"] = state?.deletionProtectionEnabled;
             resourceInputs["mmsCountryRules"] = state?.mmsCountryRules;
+            resourceInputs["mmsDefaultStatus"] = state?.mmsDefaultStatus;
             resourceInputs["rcsCountryRules"] = state?.rcsCountryRules;
+            resourceInputs["rcsDefaultStatus"] = state?.rcsDefaultStatus;
             resourceInputs["region"] = state?.region;
             resourceInputs["smsCountryRules"] = state?.smsCountryRules;
+            resourceInputs["smsDefaultStatus"] = state?.smsDefaultStatus;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["tagsAll"] = state?.tagsAll;
             resourceInputs["voiceCountryRules"] = state?.voiceCountryRules;
+            resourceInputs["voiceDefaultStatus"] = state?.voiceDefaultStatus;
         } else {
             const args = argsOrState as Smsvoicev2ProtectConfigurationArgs | undefined;
             resourceInputs["deletionProtectionEnabled"] = args?.deletionProtectionEnabled;
             resourceInputs["mmsCountryRules"] = args?.mmsCountryRules;
+            resourceInputs["mmsDefaultStatus"] = args?.mmsDefaultStatus;
             resourceInputs["rcsCountryRules"] = args?.rcsCountryRules;
+            resourceInputs["rcsDefaultStatus"] = args?.rcsDefaultStatus;
             resourceInputs["region"] = args?.region;
             resourceInputs["smsCountryRules"] = args?.smsCountryRules;
+            resourceInputs["smsDefaultStatus"] = args?.smsDefaultStatus;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["voiceCountryRules"] = args?.voiceCountryRules;
+            resourceInputs["voiceDefaultStatus"] = args?.voiceDefaultStatus;
             resourceInputs["accountDefault"] = undefined /*out*/;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["createdTimestamp"] = undefined /*out*/;
@@ -213,21 +256,33 @@ export interface Smsvoicev2ProtectConfigurationState {
      */
     deletionProtectionEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mmsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      */
     mmsCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+     * Protect status for every country not listed in `mmsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     */
+    mmsDefaultStatus?: pulumi.Input<string | undefined>;
+    /**
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      */
     rcsCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Protect status for every country not listed in `rcsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     */
+    rcsDefaultStatus?: pulumi.Input<string | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `smsDefaultStatus` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
      */
     smsCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Protect status for every country not listed in `smsCountryRules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+     */
+    smsDefaultStatus?: pulumi.Input<string | undefined>;
     /**
      * Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
@@ -237,13 +292,17 @@ export interface Smsvoicev2ProtectConfigurationState {
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voiceDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+     */
+    voiceCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Protect status for every country not listed in `voiceCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
      *
-     * > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+     * > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
      *
      * > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
      */
-    voiceCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    voiceDefaultStatus?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -255,31 +314,47 @@ export interface Smsvoicev2ProtectConfigurationArgs {
      */
     deletionProtectionEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Valid value is `BLOCK`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mmsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      */
     mmsCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Valid value is `BLOCK`.
+     * Protect status for every country not listed in `mmsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     */
+    mmsDefaultStatus?: pulumi.Input<string | undefined>;
+    /**
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
      */
     rcsCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Protect status for every country not listed in `rcsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
+     */
+    rcsDefaultStatus?: pulumi.Input<string | undefined>;
     /**
      * Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Valid values are `BLOCK`, `FILTER`, and `MONITOR`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `smsDefaultStatus` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
      */
     smsCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Protect status for every country not listed in `smsCountryRules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
+     */
+    smsDefaultStatus?: pulumi.Input<string | undefined>;
     /**
      * Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Valid value is `BLOCK`.
+     * Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voiceDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
+     */
+    voiceCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Protect status for every country not listed in `voiceCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
      *
-     * > **Note:** AWS allows messages to every country by default. Each `*_country_rules` map lists only the countries that differ from that default, so `ALLOW` is not a valid value. Removing a country from a map resets it to `ALLOW`. Removing a map resets every country for that message type to `ALLOW`.
+     * > **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
      *
      * > **Note:** The countries each message type supports differ and are validated by AWS. See [Supported countries and regions](https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-sms-by-country.html) in the AWS End User Messaging SMS User Guide. `FILTER` and `MONITOR` incur additional charges for AIT risk evaluation. See [Country rule modes](https://docs.aws.amazon.com/sms-voice/latest/userguide/filter-and-monitor-messages.html) for details.
      */
-    voiceCountryRules?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    voiceDefaultStatus?: pulumi.Input<string | undefined>;
 }

@@ -35,14 +35,14 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Firewall type of the template. Valid values: `WAF`.
+     * Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
      * 
      */
     @Import(name="firewallType", required=true)
     private Output<String> firewallType;
 
     /**
-     * @return Firewall type of the template. Valid values: `WAF`.
+     * @return Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
      * 
      */
     public Output<String> firewallType() {
@@ -180,7 +180,7 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallType Firewall type of the template. Valid values: `WAF`.
+         * @param firewallType Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallType Firewall type of the template. Valid values: `WAF`.
+         * @param firewallType Firewall type of the template. Valid values: `WAF`, `IGW_FIREWALL`.
          * 
          * @return builder
          * 

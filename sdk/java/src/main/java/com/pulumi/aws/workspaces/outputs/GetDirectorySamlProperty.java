@@ -10,17 +10,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDirectorySamlProperty {
+    /**
+     * @return Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
+     * 
+     */
     private String relayStateParameterName;
+    /**
+     * @return Status of SAML 2.0 authentication.
+     * 
+     */
     private String status;
+    /**
+     * @return SAML 2.0 identity provider (IdP) user access URL.
+     * 
+     */
     private String userAccessUrl;
 
     private GetDirectorySamlProperty() {}
+    /**
+     * @return Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
+     * 
+     */
     public String relayStateParameterName() {
         return this.relayStateParameterName;
     }
+    /**
+     * @return Status of SAML 2.0 authentication.
+     * 
+     */
     public String status() {
         return this.status;
     }
+    /**
+     * @return SAML 2.0 identity provider (IdP) user access URL.
+     * 
+     */
     public String userAccessUrl() {
         return this.userAccessUrl;
     }

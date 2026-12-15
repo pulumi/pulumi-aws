@@ -286,25 +286,25 @@ import (
 type Application struct {
 	pulumi.CustomResourceState
 
-	// Configuration block(s) for OpenSearch application settings. See App Config below.
+	// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
 	AppConfigs ApplicationAppConfigArrayOutput `pulumi:"appConfigs"`
 	// ARN of the OpenSearch application.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+	// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
 	DataSources ApplicationDataSourceArrayOutput `pulumi:"dataSources"`
 	// Endpoint URL of the OpenSearch application.
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
-	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
 	IamIdentityCenterOptions ApplicationIamIdentityCenterOptionsPtrOutput `pulumi:"iamIdentityCenterOptions"`
 	// ARN of the KMS key used to encrypt the application's data at rest.
 	KmsKeyArn pulumi.StringPtrOutput `pulumi:"kmsKeyArn"`
-	// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+	// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapOutput       `pulumi:"tagsAll"`
 	Timeouts ApplicationTimeoutsPtrOutput `pulumi:"timeouts"`
 }
@@ -339,49 +339,49 @@ func GetApplication(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Application resources.
 type applicationState struct {
-	// Configuration block(s) for OpenSearch application settings. See App Config below.
+	// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
 	AppConfigs []ApplicationAppConfig `pulumi:"appConfigs"`
 	// ARN of the OpenSearch application.
 	Arn *string `pulumi:"arn"`
-	// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+	// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
 	DataSources []ApplicationDataSource `pulumi:"dataSources"`
 	// Endpoint URL of the OpenSearch application.
 	Endpoint *string `pulumi:"endpoint"`
-	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
 	IamIdentityCenterOptions *ApplicationIamIdentityCenterOptions `pulumi:"iamIdentityCenterOptions"`
 	// ARN of the KMS key used to encrypt the application's data at rest.
 	KmsKeyArn *string `pulumi:"kmsKeyArn"`
-	// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+	// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags map[string]string `pulumi:"tags"`
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  map[string]string    `pulumi:"tagsAll"`
 	Timeouts *ApplicationTimeouts `pulumi:"timeouts"`
 }
 
 type ApplicationState struct {
-	// Configuration block(s) for OpenSearch application settings. See App Config below.
+	// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
 	AppConfigs ApplicationAppConfigArrayInput
 	// ARN of the OpenSearch application.
 	Arn pulumi.StringPtrInput
-	// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+	// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
 	DataSources ApplicationDataSourceArrayInput
 	// Endpoint URL of the OpenSearch application.
 	Endpoint pulumi.StringPtrInput
-	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
 	IamIdentityCenterOptions ApplicationIamIdentityCenterOptionsPtrInput
 	// ARN of the KMS key used to encrypt the application's data at rest.
 	KmsKeyArn pulumi.StringPtrInput
-	// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+	// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags pulumi.StringMapInput
-	// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+	// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 	TagsAll  pulumi.StringMapInput
 	Timeouts ApplicationTimeoutsPtrInput
 }
@@ -397,38 +397,38 @@ func ApplicationExists(ctx *pulumi.Context,
 }
 
 type applicationArgs struct {
-	// Configuration block(s) for OpenSearch application settings. See App Config below.
+	// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
 	AppConfigs []ApplicationAppConfig `pulumi:"appConfigs"`
-	// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+	// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
 	DataSources []ApplicationDataSource `pulumi:"dataSources"`
-	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
 	IamIdentityCenterOptions *ApplicationIamIdentityCenterOptions `pulumi:"iamIdentityCenterOptions"`
 	// ARN of the KMS key used to encrypt the application's data at rest.
 	KmsKeyArn *string `pulumi:"kmsKeyArn"`
-	// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+	// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
 	Name *string `pulumi:"name"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region *string `pulumi:"region"`
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     map[string]string    `pulumi:"tags"`
 	Timeouts *ApplicationTimeouts `pulumi:"timeouts"`
 }
 
 // The set of arguments for constructing a Application resource.
 type ApplicationArgs struct {
-	// Configuration block(s) for OpenSearch application settings. See App Config below.
+	// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
 	AppConfigs ApplicationAppConfigArrayInput
-	// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+	// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
 	DataSources ApplicationDataSourceArrayInput
-	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+	// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
 	IamIdentityCenterOptions ApplicationIamIdentityCenterOptionsPtrInput
 	// ARN of the KMS key used to encrypt the application's data at rest.
 	KmsKeyArn pulumi.StringPtrInput
-	// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+	// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
 	Name pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region pulumi.StringPtrInput
-	// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 	Tags     pulumi.StringMapInput
 	Timeouts ApplicationTimeoutsPtrInput
 }
@@ -520,7 +520,7 @@ func (o ApplicationOutput) ToApplicationOutputWithContext(ctx context.Context) A
 	return o
 }
 
-// Configuration block(s) for OpenSearch application settings. See App Config below.
+// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
 func (o ApplicationOutput) AppConfigs() ApplicationAppConfigArrayOutput {
 	return o.ApplyT(func(v *Application) ApplicationAppConfigArrayOutput { return v.AppConfigs }).(ApplicationAppConfigArrayOutput)
 }
@@ -530,7 +530,7 @@ func (o ApplicationOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
 func (o ApplicationOutput) DataSources() ApplicationDataSourceArrayOutput {
 	return o.ApplyT(func(v *Application) ApplicationDataSourceArrayOutput { return v.DataSources }).(ApplicationDataSourceArrayOutput)
 }
@@ -540,7 +540,7 @@ func (o ApplicationOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
 func (o ApplicationOutput) IamIdentityCenterOptions() ApplicationIamIdentityCenterOptionsPtrOutput {
 	return o.ApplyT(func(v *Application) ApplicationIamIdentityCenterOptionsPtrOutput { return v.IamIdentityCenterOptions }).(ApplicationIamIdentityCenterOptionsPtrOutput)
 }
@@ -550,7 +550,7 @@ func (o ApplicationOutput) KmsKeyArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringPtrOutput { return v.KmsKeyArn }).(pulumi.StringPtrOutput)
 }
 
-// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
 func (o ApplicationOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -560,12 +560,12 @@ func (o ApplicationOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
 func (o ApplicationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
 func (o ApplicationOutput) TagsAll() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Application) pulumi.StringMapOutput { return v.TagsAll }).(pulumi.StringMapOutput)
 }

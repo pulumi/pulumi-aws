@@ -123,9 +123,6 @@ class GetSecretVersionResult:
     @_builtins.property
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
-        """
-        Unique identifier of this version of the secret.
-        """
         return pulumi.get(self, "version_id")
 
     @_builtins.property

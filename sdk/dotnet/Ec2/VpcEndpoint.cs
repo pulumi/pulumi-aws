@@ -311,7 +311,7 @@ namespace Pulumi.Aws.Ec2
     ///         Ttl = 300,
     ///         Records = new[]
     ///         {
-    ///             ptfeService.DnsEntries.Apply(dnsEntries =&gt; dnsEntries[0].Dns_name),
+    ///             ptfeService.DnsEntries.Apply(dnsEntries =&gt; dnsEntries[0]["dns_name"]),
     ///         },
     ///     });
     /// 

@@ -76,9 +76,8 @@ type LookupStreamResult struct {
 	// Identifier for the customer-managed KMS key to use for encryption. This can be a Key ID (UUID), a Key ARN, an Alias Name (prefixed with `alias/`), or an Alias ARN.
 	KmsKeyId string `pulumi:"kmsKeyId"`
 	// Maximum size for a single data record in KiB.
-	MaxRecordSizeInKib int `pulumi:"maxRecordSizeInKib"`
-	// Name of the Kinesis Stream.
-	Name string `pulumi:"name"`
+	MaxRecordSizeInKib int    `pulumi:"maxRecordSizeInKib"`
+	Name               string `pulumi:"name"`
 	// List of shard IDs in the OPEN state. See [Shard State](https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.html#kinesis-using-sdk-java-resharding-data-routing) for more.
 	OpenShards []string `pulumi:"openShards"`
 	Region     string   `pulumi:"region"`
@@ -165,7 +164,6 @@ func (o LookupStreamResultOutput) MaxRecordSizeInKib() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStreamResult) int { return v.MaxRecordSizeInKib }).(pulumi.IntOutput)
 }
 
-// Name of the Kinesis Stream.
 func (o LookupStreamResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStreamResult) string { return v.Name }).(pulumi.StringOutput)
 }

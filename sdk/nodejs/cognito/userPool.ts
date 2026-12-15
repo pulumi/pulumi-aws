@@ -23,14 +23,35 @@ import * as utilities from "../utilities";
  *
  * ### Enabling SMS and Software Token Multi-Factor Authentication
  *
+ * The IAM role in `snsCallerArn` must trust Amazon Cognito, with an `sts:ExternalId` condition matching `externalId`, and allow `sns:Publish`.
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aws from "@pulumi/aws";
  *
+ * const assumeRole = aws.iam.getPolicyDocument({
+ *     statements: [{
+ *         conditions: [{
+ *             test: "StringEquals",
+ *             variable: "sts:ExternalId",
+ *             values: ["example"],
+ *         }],
+ *         principals: [{
+ *             type: "Service",
+ *             identifiers: ["cognito-idp.amazonaws.com"],
+ *         }],
+ *         effect: "Allow",
+ *         actions: ["sts:AssumeRole"],
+ *     }],
+ * });
+ * const exampleRole = new aws.iam.Role("example", {
+ *     name: "example-cognito-sms",
+ *     assumeRolePolicy: assumeRole.then(assumeRole => assumeRole.json),
+ * });
  * const example = new aws.cognito.UserPool("example", {
  *     smsConfiguration: {
  *         externalId: "example",
- *         snsCallerArn: exampleAwsIamRole.arn,
+ *         snsCallerArn: exampleRole.arn,
  *         snsRegion: "us-east-1",
  *     },
  *     softwareTokenMfaConfiguration: {
@@ -38,6 +59,18 @@ import * as utilities from "../utilities";
  *     },
  *     mfaConfiguration: "ON",
  *     smsAuthenticationMessage: "Your code is {####}",
+ * });
+ * const snsPublish = aws.iam.getPolicyDocument({
+ *     statements: [{
+ *         effect: "Allow",
+ *         actions: ["sns:Publish"],
+ *         resources: ["*"],
+ *     }],
+ * });
+ * const exampleRolePolicy = new aws.iam.RolePolicy("example", {
+ *     name: "sns-publish",
+ *     role: exampleRole.id,
+ *     policy: snsPublish.then(snsPublish => snsPublish.json),
  * });
  * ```
  *
@@ -61,6 +94,34 @@ import * as utilities from "../utilities";
  *         ],
  *     },
  *     name: "mypool",
+ * });
+ * ```
+ *
+ * ### Lambda Triggers
+ *
+ * Each Lambda function used as a trigger must grant Amazon Cognito permission to invoke it. Access token customization with `preTokenGenerationConfig` `lambdaVersion` `V2_0` or `V3_0` requires the `ESSENTIALS` or `PLUS` `userPoolTier`.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const example = new aws.cognito.UserPool("example", {
+ *     lambdaConfig: {
+ *         preTokenGenerationConfig: {
+ *             lambdaArn: exampleAwsLambdaFunction.arn,
+ *             lambdaVersion: "V2_0",
+ *         },
+ *         preSignUp: exampleAwsLambdaFunction.arn,
+ *         postConfirmation: exampleAwsLambdaFunction.arn,
+ *     },
+ *     name: "example",
+ *     userPoolTier: "ESSENTIALS",
+ * });
+ * const examplePermission = new aws.lambda.Permission("example", {
+ *     action: "lambda:InvokeFunction",
+ *     "function": exampleAwsLambdaFunction.functionName,
+ *     principal: "cognito-idp.amazonaws.com",
+ *     sourceArn: example.arn,
  * });
  * ```
  *

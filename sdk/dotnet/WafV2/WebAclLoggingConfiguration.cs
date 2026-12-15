@@ -132,13 +132,13 @@ namespace Pulumi.Aws.WafV2
         public Output<ImmutableArray<string>> LogDestinationConfigs { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the Logging Filter section below.
+        /// Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `LoggingFilter` Block section below.
         /// </summary>
         [Output("loggingFilter")]
         public Output<Outputs.WebAclLoggingConfigurationLoggingFilter?> LoggingFilter { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration for parts of the request that you want to keep out of the logs. Up to 100 `RedactedFields` blocks are supported. See Redacted Fields below for more details.
+        /// Configuration for parts of the request that you want to keep out of the logs. Up to 100 `RedactedFields` blocks are supported. See `RedactedFields` Block below for more details.
         /// </summary>
         [Output("redactedFields")]
         public Output<ImmutableArray<Outputs.WebAclLoggingConfigurationRedactedField>> RedactedFields { get; private set; } = null!;
@@ -214,7 +214,7 @@ namespace Pulumi.Aws.WafV2
         }
 
         /// <summary>
-        /// Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the Logging Filter section below.
+        /// Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `LoggingFilter` Block section below.
         /// </summary>
         [Input("loggingFilter")]
         public Input<Inputs.WebAclLoggingConfigurationLoggingFilterArgs>? LoggingFilter { get; set; }
@@ -223,7 +223,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<Inputs.WebAclLoggingConfigurationRedactedFieldArgs>? _redactedFields;
 
         /// <summary>
-        /// Configuration for parts of the request that you want to keep out of the logs. Up to 100 `RedactedFields` blocks are supported. See Redacted Fields below for more details.
+        /// Configuration for parts of the request that you want to keep out of the logs. Up to 100 `RedactedFields` blocks are supported. See `RedactedFields` Block below for more details.
         /// </summary>
         public InputList<Inputs.WebAclLoggingConfigurationRedactedFieldArgs> RedactedFields
         {
@@ -264,7 +264,7 @@ namespace Pulumi.Aws.WafV2
         }
 
         /// <summary>
-        /// Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the Logging Filter section below.
+        /// Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `LoggingFilter` Block section below.
         /// </summary>
         [Input("loggingFilter")]
         public Input<Inputs.WebAclLoggingConfigurationLoggingFilterGetArgs>? LoggingFilter { get; set; }
@@ -273,7 +273,7 @@ namespace Pulumi.Aws.WafV2
         private InputList<Inputs.WebAclLoggingConfigurationRedactedFieldGetArgs>? _redactedFields;
 
         /// <summary>
-        /// Configuration for parts of the request that you want to keep out of the logs. Up to 100 `RedactedFields` blocks are supported. See Redacted Fields below for more details.
+        /// Configuration for parts of the request that you want to keep out of the logs. Up to 100 `RedactedFields` blocks are supported. See `RedactedFields` Block below for more details.
         /// </summary>
         public InputList<Inputs.WebAclLoggingConfigurationRedactedFieldGetArgs> RedactedFields
         {

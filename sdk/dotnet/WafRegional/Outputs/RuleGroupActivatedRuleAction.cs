@@ -13,6 +13,9 @@ namespace Pulumi.Aws.WafRegional.Outputs
     [OutputType]
     public sealed class RuleGroupActivatedRuleAction
     {
+        /// <summary>
+        /// Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
+        /// </summary>
         public readonly string Type;
 
         [OutputConstructor]

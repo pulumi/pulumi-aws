@@ -25,8 +25,8 @@ class RegexPatternSetArgs:
         """
         The set of arguments for constructing a RegexPatternSet resource.
 
-        :param pulumi.Input[_builtins.str] name: The name or description of the Regex Pattern Set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Regex Pattern Set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if name is not None:
@@ -40,7 +40,7 @@ class RegexPatternSetArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the Regex Pattern Set.
+        Name or description of the Regex Pattern Set.
         """
         return pulumi.get(self, "name")
 
@@ -52,7 +52,7 @@ class RegexPatternSetArgs:
     @pulumi.getter(name="regexPatternStrings")
     def regex_pattern_strings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         """
         return pulumi.get(self, "regex_pattern_strings")
 
@@ -82,8 +82,8 @@ class _RegexPatternSetState:
         """
         Input properties used for looking up and filtering RegexPatternSet resources.
 
-        :param pulumi.Input[_builtins.str] name: The name or description of the Regex Pattern Set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Regex Pattern Set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         if name is not None:
@@ -97,7 +97,7 @@ class _RegexPatternSetState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the Regex Pattern Set.
+        Name or description of the Regex Pattern Set.
         """
         return pulumi.get(self, "name")
 
@@ -109,7 +109,7 @@ class _RegexPatternSetState:
     @pulumi.getter(name="regexPatternStrings")
     def regex_pattern_strings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         """
         return pulumi.get(self, "regex_pattern_strings")
 
@@ -168,8 +168,8 @@ class RegexPatternSet(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Regex Pattern Set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Regex Pattern Set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         ...
@@ -254,8 +254,8 @@ class RegexPatternSet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] name: The name or description of the Regex Pattern Set.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        :param pulumi.Input[_builtins.str] name: Name or description of the Regex Pattern Set.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_pattern_strings: List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -283,7 +283,7 @@ class RegexPatternSet(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the Regex Pattern Set.
+        Name or description of the Regex Pattern Set.
         """
         return pulumi.get(self, "name")
 
@@ -291,7 +291,7 @@ class RegexPatternSet(pulumi.CustomResource):
     @pulumi.getter(name="regexPatternStrings")
     def regex_pattern_strings(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+        List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
         """
         return pulumi.get(self, "regex_pattern_strings")
 

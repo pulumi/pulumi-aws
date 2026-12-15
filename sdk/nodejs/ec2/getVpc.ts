@@ -151,6 +151,10 @@ export interface GetVpcResult {
      */
     readonly mainRouteTableId: string;
     /**
+     * Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
+     */
+    readonly networkFirewallAssociations: outputs.ec2.GetVpcNetworkFirewallAssociation[];
+    /**
      * ID of the AWS account that owns the VPC.
      */
     readonly ownerId: string;

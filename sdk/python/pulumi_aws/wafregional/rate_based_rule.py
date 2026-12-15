@@ -31,11 +31,11 @@ class RateBasedRuleArgs:
         """
         The set of arguments for constructing a RateBasedRule resource.
 
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule.
         :param pulumi.Input[_builtins.str] rate_key: Valid value is IP.
-        :param pulumi.Input[_builtins.int] rate_limit: The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input['RateBasedRulePredicateArgs']]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.int] rate_limit: Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input['RateBasedRulePredicateArgs']]] predicates: Objects to include in a rule. See `predicate` Block below for details.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -55,7 +55,7 @@ class RateBasedRuleArgs:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name or description for the Amazon CloudWatch metric of this rule.
+        Name or description for the Amazon CloudWatch metric of this rule.
         """
         return pulumi.get(self, "metric_name")
 
@@ -79,7 +79,7 @@ class RateBasedRuleArgs:
     @pulumi.getter(name="rateLimit")
     def rate_limit(self) -> pulumi.Input[_builtins.int]:
         """
-        The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         """
         return pulumi.get(self, "rate_limit")
 
@@ -91,7 +91,7 @@ class RateBasedRuleArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the rule.
+        Name or description of the rule.
         """
         return pulumi.get(self, "name")
 
@@ -103,7 +103,7 @@ class RateBasedRuleArgs:
     @pulumi.getter
     def predicates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RateBasedRulePredicateArgs']]]]:
         """
-        The objects to include in a rule (documented below).
+        Objects to include in a rule. See `predicate` Block below for details.
         """
         return pulumi.get(self, "predicates")
 
@@ -151,15 +151,15 @@ class _RateBasedRuleState:
         """
         Input properties used for looking up and filtering RateBasedRule resources.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF Regional Rate Based Rule.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input['RateBasedRulePredicateArgs']]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF Regional Rate Based Rule.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input['RateBasedRulePredicateArgs']]] predicates: Objects to include in a rule. See `predicate` Block below for details.
         :param pulumi.Input[_builtins.str] rate_key: Valid value is IP.
-        :param pulumi.Input[_builtins.int] rate_limit: The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        :param pulumi.Input[_builtins.int] rate_limit: Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         if arn is not None:
             pulumi.set(__self__, "arn", arn)
@@ -184,7 +184,7 @@ class _RateBasedRuleState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the WAF Regional Rate Based Rule.
+        ARN of the WAF Regional Rate Based Rule.
         """
         return pulumi.get(self, "arn")
 
@@ -196,7 +196,7 @@ class _RateBasedRuleState:
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description for the Amazon CloudWatch metric of this rule.
+        Name or description for the Amazon CloudWatch metric of this rule.
         """
         return pulumi.get(self, "metric_name")
 
@@ -208,7 +208,7 @@ class _RateBasedRuleState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name or description of the rule.
+        Name or description of the rule.
         """
         return pulumi.get(self, "name")
 
@@ -220,7 +220,7 @@ class _RateBasedRuleState:
     @pulumi.getter
     def predicates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RateBasedRulePredicateArgs']]]]:
         """
-        The objects to include in a rule (documented below).
+        Objects to include in a rule. See `predicate` Block below for details.
         """
         return pulumi.get(self, "predicates")
 
@@ -244,7 +244,7 @@ class _RateBasedRuleState:
     @pulumi.getter(name="rateLimit")
     def rate_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         """
         return pulumi.get(self, "rate_limit")
 
@@ -280,7 +280,7 @@ class _RateBasedRuleState:
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 
@@ -342,11 +342,11 @@ class RateBasedRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RateBasedRulePredicateArgs', 'RateBasedRulePredicateArgsDict', 'outputs.RateBasedRulePredicate']]]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RateBasedRulePredicateArgs', 'RateBasedRulePredicateArgsDict', 'outputs.RateBasedRulePredicate']]]] predicates: Objects to include in a rule. See `predicate` Block below for details.
         :param pulumi.Input[_builtins.str] rate_key: Valid value is IP.
-        :param pulumi.Input[_builtins.int] rate_limit: The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        :param pulumi.Input[_builtins.int] rate_limit: Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
         """
@@ -465,15 +465,15 @@ class RateBasedRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: The ARN of the WAF Regional Rate Based Rule.
-        :param pulumi.Input[_builtins.str] metric_name: The name or description for the Amazon CloudWatch metric of this rule.
-        :param pulumi.Input[_builtins.str] name: The name or description of the rule.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RateBasedRulePredicateArgs', 'RateBasedRulePredicateArgsDict', 'outputs.RateBasedRulePredicate']]]] predicates: The objects to include in a rule (documented below).
+        :param pulumi.Input[_builtins.str] arn: ARN of the WAF Regional Rate Based Rule.
+        :param pulumi.Input[_builtins.str] metric_name: Name or description for the Amazon CloudWatch metric of this rule.
+        :param pulumi.Input[_builtins.str] name: Name or description of the rule.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RateBasedRulePredicateArgs', 'RateBasedRulePredicateArgsDict', 'outputs.RateBasedRulePredicate']]]] predicates: Objects to include in a rule. See `predicate` Block below for details.
         :param pulumi.Input[_builtins.str] rate_key: Valid value is IP.
-        :param pulumi.Input[_builtins.int] rate_limit: The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        :param pulumi.Input[_builtins.int] rate_limit: Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         :param pulumi.Input[_builtins.str] region: Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Key-value map of resource tags. .If configured with a provider `default_tags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags_all: Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -518,7 +518,7 @@ class RateBasedRule(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the WAF Regional Rate Based Rule.
+        ARN of the WAF Regional Rate Based Rule.
         """
         return pulumi.get(self, "arn")
 
@@ -526,7 +526,7 @@ class RateBasedRule(pulumi.CustomResource):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description for the Amazon CloudWatch metric of this rule.
+        Name or description for the Amazon CloudWatch metric of this rule.
         """
         return pulumi.get(self, "metric_name")
 
@@ -534,7 +534,7 @@ class RateBasedRule(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name or description of the rule.
+        Name or description of the rule.
         """
         return pulumi.get(self, "name")
 
@@ -542,7 +542,7 @@ class RateBasedRule(pulumi.CustomResource):
     @pulumi.getter
     def predicates(self) -> pulumi.Output[Optional[Sequence['outputs.RateBasedRulePredicate']]]:
         """
-        The objects to include in a rule (documented below).
+        Objects to include in a rule. See `predicate` Block below for details.
         """
         return pulumi.get(self, "predicates")
 
@@ -558,7 +558,7 @@ class RateBasedRule(pulumi.CustomResource):
     @pulumi.getter(name="rateLimit")
     def rate_limit(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+        Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
         """
         return pulumi.get(self, "rate_limit")
 
@@ -582,7 +582,7 @@ class RateBasedRule(pulumi.CustomResource):
     @pulumi.getter(name="tagsAll")
     def tags_all(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
+        Map of tags assigned to the resource, including those inherited from the provider `default_tags` configuration block.
         """
         return pulumi.get(self, "tags_all")
 

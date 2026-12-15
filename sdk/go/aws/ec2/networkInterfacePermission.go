@@ -70,13 +70,13 @@ import (
 type NetworkInterfacePermission struct {
 	pulumi.CustomResourceState
 
-	// The Amazon Web Services account ID.
+	// Amazon Web Services account ID.
 	AwsAccountId pulumi.StringOutput `pulumi:"awsAccountId"`
-	// The ID of the network interface.
+	// ID of the network interface.
 	NetworkInterfaceId pulumi.StringOutput `pulumi:"networkInterfaceId"`
 	// ENI permission ID.
 	NetworkInterfacePermissionId pulumi.StringOutput `pulumi:"networkInterfacePermissionId"`
-	// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+	// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
 	Permission pulumi.StringOutput `pulumi:"permission"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringOutput                         `pulumi:"region"`
@@ -122,13 +122,13 @@ func GetNetworkInterfacePermission(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkInterfacePermission resources.
 type networkInterfacePermissionState struct {
-	// The Amazon Web Services account ID.
+	// Amazon Web Services account ID.
 	AwsAccountId *string `pulumi:"awsAccountId"`
-	// The ID of the network interface.
+	// ID of the network interface.
 	NetworkInterfaceId *string `pulumi:"networkInterfaceId"`
 	// ENI permission ID.
 	NetworkInterfacePermissionId *string `pulumi:"networkInterfacePermissionId"`
-	// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+	// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
 	Permission *string `pulumi:"permission"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   *string                             `pulumi:"region"`
@@ -136,13 +136,13 @@ type networkInterfacePermissionState struct {
 }
 
 type NetworkInterfacePermissionState struct {
-	// The Amazon Web Services account ID.
+	// Amazon Web Services account ID.
 	AwsAccountId pulumi.StringPtrInput
-	// The ID of the network interface.
+	// ID of the network interface.
 	NetworkInterfaceId pulumi.StringPtrInput
 	// ENI permission ID.
 	NetworkInterfacePermissionId pulumi.StringPtrInput
-	// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+	// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
 	Permission pulumi.StringPtrInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringPtrInput
@@ -160,11 +160,11 @@ func NetworkInterfacePermissionExists(ctx *pulumi.Context,
 }
 
 type networkInterfacePermissionArgs struct {
-	// The Amazon Web Services account ID.
+	// Amazon Web Services account ID.
 	AwsAccountId string `pulumi:"awsAccountId"`
-	// The ID of the network interface.
+	// ID of the network interface.
 	NetworkInterfaceId string `pulumi:"networkInterfaceId"`
-	// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+	// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
 	Permission string `pulumi:"permission"`
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   *string                             `pulumi:"region"`
@@ -173,11 +173,11 @@ type networkInterfacePermissionArgs struct {
 
 // The set of arguments for constructing a NetworkInterfacePermission resource.
 type NetworkInterfacePermissionArgs struct {
-	// The Amazon Web Services account ID.
+	// Amazon Web Services account ID.
 	AwsAccountId pulumi.StringInput
-	// The ID of the network interface.
+	// ID of the network interface.
 	NetworkInterfaceId pulumi.StringInput
-	// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+	// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
 	Permission pulumi.StringInput
 	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
 	Region   pulumi.StringPtrInput
@@ -271,12 +271,12 @@ func (o NetworkInterfacePermissionOutput) ToNetworkInterfacePermissionOutputWith
 	return o
 }
 
-// The Amazon Web Services account ID.
+// Amazon Web Services account ID.
 func (o NetworkInterfacePermissionOutput) AwsAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfacePermission) pulumi.StringOutput { return v.AwsAccountId }).(pulumi.StringOutput)
 }
 
-// The ID of the network interface.
+// ID of the network interface.
 func (o NetworkInterfacePermissionOutput) NetworkInterfaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfacePermission) pulumi.StringOutput { return v.NetworkInterfaceId }).(pulumi.StringOutput)
 }
@@ -286,7 +286,7 @@ func (o NetworkInterfacePermissionOutput) NetworkInterfacePermissionId() pulumi.
 	return o.ApplyT(func(v *NetworkInterfacePermission) pulumi.StringOutput { return v.NetworkInterfacePermissionId }).(pulumi.StringOutput)
 }
 
-// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
 func (o NetworkInterfacePermissionOutput) Permission() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkInterfacePermission) pulumi.StringOutput { return v.Permission }).(pulumi.StringOutput)
 }

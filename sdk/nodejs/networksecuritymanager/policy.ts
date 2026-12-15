@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced.
+ * Manages an AWS Network Security Manager Policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF, AWS Shield Advanced or the Internet Gateway Firewall.
  *
  * Changes to a policy are published unless `isPublished` is `false`.
  *
@@ -52,6 +52,59 @@ import * as utilities from "../utilities";
  *     name: "baseline-shield",
  *     firewallType: "SHIELD_ADVANCED",
  *     priority: 2,
+ * });
+ * ```
+ *
+ * ### Internet Gateway Firewall Policy
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as aws from "@pulumi/aws";
+ *
+ * const publicSubnets = new aws.networksecuritymanager.Scope("public_subnets", {
+ *     scopeConfiguration: {
+ *         resourceScopes: [{
+ *             include: {
+ *                 expression: {
+ *                     criteria: {
+ *                         tags: {
+ *                             Tier: "public",
+ *                         },
+ *                     },
+ *                 },
+ *             },
+ *             resourceType: "AWS::EC2::Subnet",
+ *         }],
+ *     },
+ *     name: "public-subnets",
+ *     specializedScopeType: "IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE",
+ * });
+ * const defaultAction = new aws.networksecuritymanager.Rule("default_action", {
+ *     name: "igw-default-action",
+ *     firewallType: "IGW_FIREWALL",
+ *     type: "INSPECTION",
+ *     configuration: JSON.stringify({
+ *         FirewallDefaultAction: "DROP",
+ *     }),
+ * });
+ * const example = new aws.networksecuritymanager.Policy("example", {
+ *     configuration: {
+ *         igwFirewallConfig: {
+ *             subnetConnectivityOverrides: [{
+ *                 connectivityType: "bidirectional",
+ *                 scopeArns: [publicSubnets.arn],
+ *             }],
+ *             defaultSubnetConnectivity: "outbound-only",
+ *         },
+ *         remediationEnabled: true,
+ *         resourcesCleanUp: true,
+ *     },
+ *     templateOrRules: [{
+ *         ruleIdentifier: defaultAction.arn,
+ *     }],
+ *     name: "baseline-igw-firewall",
+ *     firewallType: "IGW_FIREWALL",
+ *     priority: 3,
  * });
  * ```
  *
@@ -121,7 +174,7 @@ export class Policy extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
      */
     declare public readonly firewallType: pulumi.Output<string>;
     /**
@@ -151,7 +204,7 @@ export class Policy extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly tagsAll: pulumi.Output<{[key: string]: string}>;
     /**
-     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
      *
      * > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
      */
@@ -226,7 +279,7 @@ export interface PolicyState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
      */
     firewallType?: pulumi.Input<string | undefined>;
     /**
@@ -256,7 +309,7 @@ export interface PolicyState {
      */
     tagsAll?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
      *
      * > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
      */
@@ -276,7 +329,7 @@ export interface PolicyArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`. Changing this value forces a new resource.
+     * Firewall type of the policy. Valid values: `WAF`, `SHIELD_ADVANCED`, `IGW_FIREWALL`. Changing this value forces a new resource.
      */
     firewallType: pulumi.Input<string>;
     /**
@@ -302,7 +355,7 @@ export interface PolicyArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
+     * Ordered list of templates and rules to associate with the policy. For `WAF` policies, specify 1 to 100 entries, of which at most 2 can be templates. `IGW_FIREWALL` policies require at least 1 entry. Must be omitted for `SHIELD_ADVANCED` policies. See `templateOrRule` below.
      *
      * > **Note:** A rule or template referenced by a published policy cannot be deleted. Configure `createBeforeDestroy` on referenced rule and template resources so that a replacement is associated with the policy before the old resource is deleted.
      */

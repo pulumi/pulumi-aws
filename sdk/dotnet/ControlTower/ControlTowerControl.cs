@@ -47,8 +47,9 @@ namespace Pulumi.Aws.ControlTower
     ///             },
     ///         },
     ///         ControlIdentifier = $"arn:aws:controltower:{current.Apply(getRegionResult =&gt; getRegionResult.Region)}::control/AWS-GR_EC2_VOLUME_INUSE_CHECK",
-    ///         TargetIdentifier = .Where(x =&gt; x.Name == "Infrastructure").Select(x =&gt; 
-    ///         {
+    ///         TargetIdentifier = .Where(x =&gt; {
+    ///             return x.Name == "Infrastructure";
+    ///         }).Select(x =&gt; {
     ///             return x.Arn;
     ///         }).ToList()[0],
     ///     });

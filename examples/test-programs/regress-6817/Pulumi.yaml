@@ -1,0 +1,24 @@
+name: regress-6817
+runtime: yaml
+description: Regress aws_route perpetual igwFirewalls diff after 7.55.0 -> 7.56.0 upgrade
+resources:
+  vpc:
+    type: aws:ec2:Vpc
+    properties:
+      cidrBlock: 10.99.0.0/16
+  igw:
+    type: aws:ec2:InternetGateway
+    properties:
+      vpcId: ${vpc.id}
+  rt:
+    type: aws:ec2:RouteTable
+    properties:
+      vpcId: ${vpc.id}
+  route:
+    type: aws:ec2:Route
+    properties:
+      routeTableId: ${rt.id}
+      destinationCidrBlock: 0.0.0.0/0
+      gatewayId: ${igw.id}
+outputs:
+  routeId: ${route.id}

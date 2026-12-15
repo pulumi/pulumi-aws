@@ -80,16 +80,12 @@ public class UserAccessLoggingSettingsAssociation extends com.pulumi.resources.C
     /**
      * ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
      * 
-     * The following arguments are optional:
-     * 
      */
     @Export(name="portalArn", refs={String.class}, tree="[0]")
     private Output<String> portalArn;
 
     /**
      * @return ARN of the portal to associate with the user access logging settings. Forces replacement if changed.
-     * 
-     * The following arguments are optional:
      * 
      */
     public Output<String> portalArn() {
@@ -112,12 +108,16 @@ public class UserAccessLoggingSettingsAssociation extends com.pulumi.resources.C
     /**
      * ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
      * 
+     * The following arguments are optional:
+     * 
      */
     @Export(name="userAccessLoggingSettingsArn", refs={String.class}, tree="[0]")
     private Output<String> userAccessLoggingSettingsArn;
 
     /**
      * @return ARN of the user access logging settings to associate with the portal. Forces replacement if changed.
+     * 
+     * The following arguments are optional:
      * 
      */
     public Output<String> userAccessLoggingSettingsArn() {

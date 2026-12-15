@@ -558,9 +558,7 @@ namespace Pulumi.Aws.OpenSearch
         public Output<string> EndpointV2 { get; private set; } = null!;
 
         /// <summary>
-        /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-        /// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-        /// Defaults to the lastest version of OpenSearch.
+        /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -572,7 +570,7 @@ namespace Pulumi.Aws.OpenSearch
         public Output<Outputs.DomainIdentityCenterOptions?> IdentityCenterOptions { get; private set; } = null!;
 
         /// <summary>
-        /// The IP address type for the endpoint. Valid values are `Ipv4` and `Dualstack`.
+        /// IP address type for the endpoint. Valid values are `Ipv4` and `Dualstack`.
         /// </summary>
         [Output("ipAddressType")]
         public Output<string> IpAddressType { get; private set; } = null!;
@@ -758,9 +756,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<Inputs.DomainEncryptAtRestArgs>? EncryptAtRest { get; set; }
 
         /// <summary>
-        /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-        /// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-        /// Defaults to the lastest version of OpenSearch.
+        /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -772,7 +768,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<Inputs.DomainIdentityCenterOptionsArgs>? IdentityCenterOptions { get; set; }
 
         /// <summary>
-        /// The IP address type for the endpoint. Valid values are `Ipv4` and `Dualstack`.
+        /// IP address type for the endpoint. Valid values are `Ipv4` and `Dualstack`.
         /// </summary>
         [Input("ipAddressType")]
         public Input<string>? IpAddressType { get; set; }
@@ -968,9 +964,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<string>? EndpointV2 { get; set; }
 
         /// <summary>
-        /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-        /// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-        /// Defaults to the lastest version of OpenSearch.
+        /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -982,7 +976,7 @@ namespace Pulumi.Aws.OpenSearch
         public Input<Inputs.DomainIdentityCenterOptionsGetArgs>? IdentityCenterOptions { get; set; }
 
         /// <summary>
-        /// The IP address type for the endpoint. Valid values are `Ipv4` and `Dualstack`.
+        /// IP address type for the endpoint. Valid values are `Ipv4` and `Dualstack`.
         /// </summary>
         [Input("ipAddressType")]
         public Input<string>? IpAddressType { get; set; }

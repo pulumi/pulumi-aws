@@ -294,7 +294,7 @@ namespace Pulumi.Aws.S3
         public Output<string> ContentType { get; private set; } = null!;
 
         /// <summary>
-        /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `KmsKeyId` or `ServerSideEncryption = "aws:kms"` (see `SourceHash` instead).
+        /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `KmsKeyId` or `ServerSideEncryption = "aws:kms"` (see `SourceHash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         /// </summary>
         [Output("etag")]
         public Output<string> Etag { get; private set; } = null!;
@@ -506,7 +506,7 @@ namespace Pulumi.Aws.S3
         public Input<string>? ContentType { get; set; }
 
         /// <summary>
-        /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `KmsKeyId` or `ServerSideEncryption = "aws:kms"` (see `SourceHash` instead).
+        /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `KmsKeyId` or `ServerSideEncryption = "aws:kms"` (see `SourceHash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         /// </summary>
         [Input("etag")]
         public Input<string>? Etag { get; set; }
@@ -686,7 +686,7 @@ namespace Pulumi.Aws.S3
         public Input<string>? ContentType { get; set; }
 
         /// <summary>
-        /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `KmsKeyId` or `ServerSideEncryption = "aws:kms"` (see `SourceHash` instead).
+        /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `KmsKeyId` or `ServerSideEncryption = "aws:kms"` (see `SourceHash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
         /// </summary>
         [Input("etag")]
         public Input<string>? Etag { get; set; }

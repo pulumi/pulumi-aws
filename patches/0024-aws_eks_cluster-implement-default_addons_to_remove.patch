@@ -5,7 +5,7 @@ Subject: [PATCH] aws_eks_cluster: implement default_addons_to_remove
 
 
 diff --git a/internal/service/eks/cluster.go b/internal/service/eks/cluster.go
-index 3bffa4aae659..9d30ab9d17c6 100644
+index 3328fff2f880..fcd30d91270f 100644
 --- a/internal/service/eks/cluster.go
 +++ b/internal/service/eks/cluster.go
 @@ -136,6 +136,14 @@ func resourceCluster() *schema.Resource {

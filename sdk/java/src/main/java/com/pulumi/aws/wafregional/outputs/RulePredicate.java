@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class RulePredicate {
     /**
-     * @return The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+     * @return Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
      * 
      */
     private String dataId;
@@ -22,14 +22,14 @@ public final class RulePredicate {
      */
     private Boolean negated;
     /**
-     * @return The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+     * @return Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
      * 
      */
     private String type;
 
     private RulePredicate() {}
     /**
-     * @return The unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
+     * @return Unique identifier of a predicate, such as the ID of a `ByteMatchSet` or `IPSet`.
      * 
      */
     public String dataId() {
@@ -43,7 +43,7 @@ public final class RulePredicate {
         return this.negated;
     }
     /**
-     * @return The type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`
+     * @return Type of predicate in a rule. Valid values: `ByteMatch`, `GeoMatch`, `IPMatch`, `RegexMatch`, `SizeConstraint`, `SqlInjectionMatch`, or `XssMatch`.
      * 
      */
     public String type() {

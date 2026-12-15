@@ -73,21 +73,29 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="aws:wafregional/sizeConstraintSet:SizeConstraintSet")
 public class SizeConstraintSet extends com.pulumi.resources.CustomResource {
+    /**
+     * ARN of the WAF Size Constraint Set.
+     * 
+     */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
+    /**
+     * @return ARN of the WAF Size Constraint Set.
+     * 
+     */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The name or description of the Size Constraint Set.
+     * Name or description of the Size Constraint Set.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return The name or description of the Size Constraint Set.
+     * @return Name or description of the Size Constraint Set.
      * 
      */
     public Output<String> name() {
@@ -108,14 +116,14 @@ public class SizeConstraintSet extends com.pulumi.resources.CustomResource {
         return this.region;
     }
     /**
-     * Specifies the parts of web requests that you want to inspect the size of.
+     * Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     @Export(name="sizeConstraints", refs={List.class,SizeConstraintSetSizeConstraint.class}, tree="[0,1]")
     private Output</* @Nullable */ List<SizeConstraintSetSizeConstraint>> sizeConstraints;
 
     /**
-     * @return Specifies the parts of web requests that you want to inspect the size of.
+     * @return Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
      * 
      */
     public Output<Optional<List<SizeConstraintSetSizeConstraint>>> sizeConstraints() {

@@ -179,9 +179,6 @@ class GetOntapFileSystemResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        Identifier of the file system (e.g. `fs-12345678`).
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property

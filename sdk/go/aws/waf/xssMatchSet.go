@@ -63,11 +63,11 @@ import (
 type XssMatchSet struct {
 	pulumi.CustomResourceState
 
-	// ARN
+	// ARN.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The name or description of the SizeConstraintSet.
+	// Name or description of the XssMatchSet.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
 	XssMatchTuples XssMatchSetXssMatchTupleArrayOutput `pulumi:"xssMatchTuples"`
 }
 
@@ -101,20 +101,20 @@ func GetXssMatchSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering XssMatchSet resources.
 type xssMatchSetState struct {
-	// ARN
+	// ARN.
 	Arn *string `pulumi:"arn"`
-	// The name or description of the SizeConstraintSet.
+	// Name or description of the XssMatchSet.
 	Name *string `pulumi:"name"`
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
 	XssMatchTuples []XssMatchSetXssMatchTuple `pulumi:"xssMatchTuples"`
 }
 
 type XssMatchSetState struct {
-	// ARN
+	// ARN.
 	Arn pulumi.StringPtrInput
-	// The name or description of the SizeConstraintSet.
+	// Name or description of the XssMatchSet.
 	Name pulumi.StringPtrInput
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
 	XssMatchTuples XssMatchSetXssMatchTupleArrayInput
 }
 
@@ -129,17 +129,17 @@ func XssMatchSetExists(ctx *pulumi.Context,
 }
 
 type xssMatchSetArgs struct {
-	// The name or description of the SizeConstraintSet.
+	// Name or description of the XssMatchSet.
 	Name *string `pulumi:"name"`
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
 	XssMatchTuples []XssMatchSetXssMatchTuple `pulumi:"xssMatchTuples"`
 }
 
 // The set of arguments for constructing a XssMatchSet resource.
 type XssMatchSetArgs struct {
-	// The name or description of the SizeConstraintSet.
+	// Name or description of the XssMatchSet.
 	Name pulumi.StringPtrInput
-	// The parts of web requests that you want to inspect for cross-site scripting attacks.
+	// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
 	XssMatchTuples XssMatchSetXssMatchTupleArrayInput
 }
 
@@ -230,17 +230,17 @@ func (o XssMatchSetOutput) ToXssMatchSetOutputWithContext(ctx context.Context) X
 	return o
 }
 
-// ARN
+// ARN.
 func (o XssMatchSetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *XssMatchSet) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The name or description of the SizeConstraintSet.
+// Name or description of the XssMatchSet.
 func (o XssMatchSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *XssMatchSet) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The parts of web requests that you want to inspect for cross-site scripting attacks.
+// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
 func (o XssMatchSetOutput) XssMatchTuples() XssMatchSetXssMatchTupleArrayOutput {
 	return o.ApplyT(func(v *XssMatchSet) XssMatchSetXssMatchTupleArrayOutput { return v.XssMatchTuples }).(XssMatchSetXssMatchTupleArrayOutput)
 }

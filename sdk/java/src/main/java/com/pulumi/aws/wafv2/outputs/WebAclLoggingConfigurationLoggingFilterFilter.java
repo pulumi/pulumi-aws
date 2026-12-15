@@ -18,7 +18,7 @@ public final class WebAclLoggingConfigurationLoggingFilterFilter {
      */
     private String behavior;
     /**
-     * @return Match condition(s) for the filter. See Condition below for more details.
+     * @return Match condition(s) for the filter. See `condition` Block below for more details.
      * 
      */
     private List<WebAclLoggingConfigurationLoggingFilterFilterCondition> conditions;
@@ -37,7 +37,7 @@ public final class WebAclLoggingConfigurationLoggingFilterFilter {
         return this.behavior;
     }
     /**
-     * @return Match condition(s) for the filter. See Condition below for more details.
+     * @return Match condition(s) for the filter. See `condition` Block below for more details.
      * 
      */
     public List<WebAclLoggingConfigurationLoggingFilterFilterCondition> conditions() {

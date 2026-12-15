@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetServerlessLifecyclePolicyResult {
     /**
-     * @return The date the lifecycle policy was created.
+     * @return Date the lifecycle policy was created.
      * 
      */
     private String createdDate;
@@ -22,7 +22,7 @@ public final class GetServerlessLifecyclePolicyResult {
     private String description;
     private String id;
     /**
-     * @return The date the lifecycle policy was last modified.
+     * @return Date the lifecycle policy was last modified.
      * 
      */
     private String lastModifiedDate;
@@ -42,7 +42,7 @@ public final class GetServerlessLifecyclePolicyResult {
 
     private GetServerlessLifecyclePolicyResult() {}
     /**
-     * @return The date the lifecycle policy was created.
+     * @return Date the lifecycle policy was created.
      * 
      */
     public String createdDate() {
@@ -59,7 +59,7 @@ public final class GetServerlessLifecyclePolicyResult {
         return this.id;
     }
     /**
-     * @return The date the lifecycle policy was last modified.
+     * @return Date the lifecycle policy was last modified.
      * 
      */
     public String lastModifiedDate() {

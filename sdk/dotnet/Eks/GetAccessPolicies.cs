@@ -31,12 +31,12 @@ namespace Pulumi.Aws.Eks
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["eksAccessPolicies"] = example.Apply(getAccessPoliciesResult =&gt; getAccessPoliciesResult.AccessPolicies),
-        ///         ["eksNetworkingPolicy"] = .Where(ap =&gt; ap.Name == "AmazonEKSNetworkingPolicy").Select(ap =&gt; 
-        ///         {
+        ///         ["eksNetworkingPolicy"] = .Where(ap =&gt; {
+        ///             return ap.Name == "AmazonEKSNetworkingPolicy";
+        ///         }).Select(ap =&gt; {
         ///             return ap;
         ///         }).ToList(),
-        ///         ["eksAccessPolicyNames"] = .Select(ap =&gt; 
-        ///         {
+        ///         ["eksAccessPolicyNames"] = .Select(ap =&gt; {
         ///             return ap.Name;
         ///         }).ToList(),
         ///     };
@@ -66,12 +66,12 @@ namespace Pulumi.Aws.Eks
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["eksAccessPolicies"] = example.Apply(getAccessPoliciesResult =&gt; getAccessPoliciesResult.AccessPolicies),
-        ///         ["eksNetworkingPolicy"] = .Where(ap =&gt; ap.Name == "AmazonEKSNetworkingPolicy").Select(ap =&gt; 
-        ///         {
+        ///         ["eksNetworkingPolicy"] = .Where(ap =&gt; {
+        ///             return ap.Name == "AmazonEKSNetworkingPolicy";
+        ///         }).Select(ap =&gt; {
         ///             return ap;
         ///         }).ToList(),
-        ///         ["eksAccessPolicyNames"] = .Select(ap =&gt; 
-        ///         {
+        ///         ["eksAccessPolicyNames"] = .Select(ap =&gt; {
         ///             return ap.Name;
         ///         }).ToList(),
         ///     };
@@ -101,12 +101,12 @@ namespace Pulumi.Aws.Eks
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["eksAccessPolicies"] = example.Apply(getAccessPoliciesResult =&gt; getAccessPoliciesResult.AccessPolicies),
-        ///         ["eksNetworkingPolicy"] = .Where(ap =&gt; ap.Name == "AmazonEKSNetworkingPolicy").Select(ap =&gt; 
-        ///         {
+        ///         ["eksNetworkingPolicy"] = .Where(ap =&gt; {
+        ///             return ap.Name == "AmazonEKSNetworkingPolicy";
+        ///         }).Select(ap =&gt; {
         ///             return ap;
         ///         }).ToList(),
-        ///         ["eksAccessPolicyNames"] = .Select(ap =&gt; 
-        ///         {
+        ///         ["eksAccessPolicyNames"] = .Select(ap =&gt; {
         ///             return ap.Name;
         ///         }).ToList(),
         ///     };

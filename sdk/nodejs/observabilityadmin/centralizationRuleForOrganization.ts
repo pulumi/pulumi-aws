@@ -213,9 +213,7 @@ export class CentralizationRuleForOrganization extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<string>;
     /**
-     * Configuration block for the centralization rule. See `rule` below.
-     *
-     * The following arguments are optional:
+     * Configuration block for the centralization rule. See `rule` Block below.
      */
     declare public readonly rule: pulumi.Output<outputs.observabilityadmin.CentralizationRuleForOrganizationRule>;
     /**
@@ -298,9 +296,7 @@ export interface CentralizationRuleForOrganizationState {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Configuration block for the centralization rule. See `rule` below.
-     *
-     * The following arguments are optional:
+     * Configuration block for the centralization rule. See `rule` Block below.
      */
     rule?: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRule | undefined>;
     /**
@@ -339,9 +335,7 @@ export interface CentralizationRuleForOrganizationArgs {
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Configuration block for the centralization rule. See `rule` below.
-     *
-     * The following arguments are optional:
+     * Configuration block for the centralization rule. See `rule` Block below.
      */
     rule: pulumi.Input<inputs.observabilityadmin.CentralizationRuleForOrganizationRule>;
     /**

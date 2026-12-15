@@ -13,6 +13,7 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -603,6 +604,48 @@ public class ObjectCopy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.metadataDirective);
     }
     /**
+     * [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+     * 
+     */
+    @Export(name="objectLockEventHold", refs={String.class}, tree="[0]")
+    private Output<String> objectLockEventHold;
+
+    /**
+     * @return [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+     * 
+     */
+    public Output<String> objectLockEventHold() {
+        return this.objectLockEventHold;
+    }
+    /**
+     * Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     * 
+     */
+    @Export(name="objectLockEventHoldDurationDays", refs={Integer.class}, tree="[0]")
+    private Output<Integer> objectLockEventHoldDurationDays;
+
+    /**
+     * @return Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+     * 
+     */
+    public Output<Integer> objectLockEventHoldDurationDays() {
+        return this.objectLockEventHoldDurationDays;
+    }
+    /**
+     * Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     * 
+     */
+    @Export(name="objectLockEventHoldDurationYears", refs={Integer.class}, tree="[0]")
+    private Output<Integer> objectLockEventHoldDurationYears;
+
+    /**
+     * @return Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+     * 
+     */
+    public Output<Integer> objectLockEventHoldDurationYears() {
+        return this.objectLockEventHoldDurationYears;
+    }
+    /**
      * [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
      * 
      */
@@ -853,12 +896,16 @@ public class ObjectCopy extends com.pulumi.resources.CustomResource {
     /**
      * Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
      * 
+     * &gt; **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
+     * 
      */
     @Export(name="websiteRedirect", refs={String.class}, tree="[0]")
     private Output<String> websiteRedirect;
 
     /**
      * @return Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+     * 
+     * &gt; **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket&#39;s `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
      * 
      */
     public Output<String> websiteRedirect() {

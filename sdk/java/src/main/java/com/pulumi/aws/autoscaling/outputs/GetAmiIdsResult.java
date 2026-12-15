@@ -24,10 +24,6 @@ public final class GetAmiIdsResult {
      * 
      */
     private String id;
-    /**
-     * @return List of the Auto Scaling groups in the current region.
-     * 
-     */
     private List<String> names;
     private String region;
 
@@ -49,10 +45,6 @@ public final class GetAmiIdsResult {
     public String id() {
         return this.id;
     }
-    /**
-     * @return List of the Auto Scaling groups in the current region.
-     * 
-     */
     public List<String> names() {
         return this.names;
     }

@@ -22,7 +22,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
      */
     private String action;
     /**
-     * @return A user-defined string describing the segment action.
+     * @return User-defined string describing the segment action.
      * 
      */
     private @Nullable String description;
@@ -32,7 +32,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
      */
     private @Nullable List<String> destinationCidrBlocks;
     /**
-     * @return A list of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
+     * @return List of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
      * 
      */
     private @Nullable List<String> destinations;
@@ -47,7 +47,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
      */
     private @Nullable String mode;
     /**
-     * @return A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+     * @return List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
      * 
      */
     private @Nullable List<String> routingPolicyNames;
@@ -57,22 +57,22 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
      */
     private String segment;
     /**
-     * @return A set subtraction of segments to not share with.
+     * @return Set subtraction of segments to not share with.
      * 
      */
     private @Nullable List<String> shareWithExcepts;
     /**
-     * @return A list of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
+     * @return List of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
      * 
      */
     private @Nullable List<String> shareWiths;
     /**
-     * @return The network function groups and any edge overrides associated with the action.
+     * @return Network function groups and any edge overrides associated with the action. Detailed below.
      * 
      */
     private @Nullable GetCoreNetworkPolicyDocumentSegmentActionVia via;
     /**
-     * @return The destination segments for the `send-via` or `send-to` `action`.
+     * @return Destination segments for the `send-via` or `send-to` `action`. Detailed below.
      * 
      */
     private @Nullable GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo whenSentTo;
@@ -86,7 +86,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
         return this.action;
     }
     /**
-     * @return A user-defined string describing the segment action.
+     * @return User-defined string describing the segment action.
      * 
      */
     public Optional<String> description() {
@@ -100,7 +100,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
         return this.destinationCidrBlocks == null ? List.of() : this.destinationCidrBlocks;
     }
     /**
-     * @return A list of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
+     * @return List of strings. Valid values include `[&#34;blackhole&#34;]` or a list of attachment IDs.
      * 
      */
     public List<String> destinations() {
@@ -121,7 +121,7 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
         return Optional.ofNullable(this.mode);
     }
     /**
-     * @return A list of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
+     * @return List of routing policy names to apply to segment sharing. The routing policies control how routes are propagated between the shared segments. Only applicable when `action` is `share`. Available in policy version `2025.11` and later.
      * 
      */
     public List<String> routingPolicyNames() {
@@ -135,28 +135,28 @@ public final class GetCoreNetworkPolicyDocumentSegmentAction {
         return this.segment;
     }
     /**
-     * @return A set subtraction of segments to not share with.
+     * @return Set subtraction of segments to not share with.
      * 
      */
     public List<String> shareWithExcepts() {
         return this.shareWithExcepts == null ? List.of() : this.shareWithExcepts;
     }
     /**
-     * @return A list of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
+     * @return List of strings to share with. Must be a substring is all segments. Valid values include: `[&#34;*&#34;]` or `[&#34;&lt;segment-names&gt;&#34;]`.
      * 
      */
     public List<String> shareWiths() {
         return this.shareWiths == null ? List.of() : this.shareWiths;
     }
     /**
-     * @return The network function groups and any edge overrides associated with the action.
+     * @return Network function groups and any edge overrides associated with the action. Detailed below.
      * 
      */
     public Optional<GetCoreNetworkPolicyDocumentSegmentActionVia> via() {
         return Optional.ofNullable(this.via);
     }
     /**
-     * @return The destination segments for the `send-via` or `send-to` `action`.
+     * @return Destination segments for the `send-via` or `send-to` `action`. Detailed below.
      * 
      */
     public Optional<GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo> whenSentTo() {

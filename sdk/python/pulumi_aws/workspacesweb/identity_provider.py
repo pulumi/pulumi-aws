@@ -28,8 +28,7 @@ class IdentityProviderArgs:
         """
         The set of arguments for constructing a IdentityProvider resource.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The following list describes the provider detail keys for each identity provider type:
-               * For Google and Login with Amazon:
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The keys depend on `identity_provider_type`: `Google` and `LoginWithAmazon` use `client_id`, `client_secret`, and `authorize_scopes`. `Facebook` uses `client_id`, `client_secret`, `authorize_scopes`, and `api_version`. `SignInWithApple` uses `client_id`, `team_id`, `key_id`, `private_key`, and `authorize_scopes`. `OIDC` uses `client_id`, `client_secret`, `attributes_request_method`, `oidc_issuer`, and `authorize_scopes`, plus `authorize_url`, `token_url`, `attributes_url`, and `jwks_uri` if they aren't available from the discovery URL in `oidc_issuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         :param pulumi.Input[_builtins.str] identity_provider_name: Identity provider name.
         :param pulumi.Input[_builtins.str] identity_provider_type: Identity provider type. Valid values: `SAML`, `Facebook`, `Google`, `LoginWithAmazon`, `SignInWithApple`, `OIDC`.
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the web portal. Forces replacement if changed.
@@ -51,8 +50,7 @@ class IdentityProviderArgs:
     @pulumi.getter(name="identityProviderDetails")
     def identity_provider_details(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
-        Identity provider details. The following list describes the provider detail keys for each identity provider type:
-        * For Google and Login with Amazon:
+        Identity provider details. The keys depend on `identity_provider_type`: `Google` and `LoginWithAmazon` use `client_id`, `client_secret`, and `authorize_scopes`. `Facebook` uses `client_id`, `client_secret`, `authorize_scopes`, and `api_version`. `SignInWithApple` uses `client_id`, `team_id`, `key_id`, `private_key`, and `authorize_scopes`. `OIDC` uses `client_id`, `client_secret`, `attributes_request_method`, `oidc_issuer`, and `authorize_scopes`, plus `authorize_url`, `token_url`, `attributes_url`, and `jwks_uri` if they aren't available from the discovery URL in `oidc_issuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         """
         return pulumi.get(self, "identity_provider_details")
 
@@ -138,8 +136,7 @@ class _IdentityProviderState:
         Input properties used for looking up and filtering IdentityProvider resources.
 
         :param pulumi.Input[_builtins.str] identity_provider_arn: ARN of the identity provider.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The following list describes the provider detail keys for each identity provider type:
-               * For Google and Login with Amazon:
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The keys depend on `identity_provider_type`: `Google` and `LoginWithAmazon` use `client_id`, `client_secret`, and `authorize_scopes`. `Facebook` uses `client_id`, `client_secret`, `authorize_scopes`, and `api_version`. `SignInWithApple` uses `client_id`, `team_id`, `key_id`, `private_key`, and `authorize_scopes`. `OIDC` uses `client_id`, `client_secret`, `attributes_request_method`, `oidc_issuer`, and `authorize_scopes`, plus `authorize_url`, `token_url`, `attributes_url`, and `jwks_uri` if they aren't available from the discovery URL in `oidc_issuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         :param pulumi.Input[_builtins.str] identity_provider_name: Identity provider name.
         :param pulumi.Input[_builtins.str] identity_provider_type: Identity provider type. Valid values: `SAML`, `Facebook`, `Google`, `LoginWithAmazon`, `SignInWithApple`, `OIDC`.
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the web portal. Forces replacement if changed.
@@ -182,8 +179,7 @@ class _IdentityProviderState:
     @pulumi.getter(name="identityProviderDetails")
     def identity_provider_details(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Identity provider details. The following list describes the provider detail keys for each identity provider type:
-        * For Google and Login with Amazon:
+        Identity provider details. The keys depend on `identity_provider_type`: `Google` and `LoginWithAmazon` use `client_id`, `client_secret`, and `authorize_scopes`. `Facebook` uses `client_id`, `client_secret`, `authorize_scopes`, and `api_version`. `SignInWithApple` uses `client_id`, `team_id`, `key_id`, `private_key`, and `authorize_scopes`. `OIDC` uses `client_id`, `client_secret`, `attributes_request_method`, `oidc_issuer`, and `authorize_scopes`, plus `authorize_url`, `token_url`, `attributes_url`, and `jwks_uri` if they aren't available from the discovery URL in `oidc_issuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         """
         return pulumi.get(self, "identity_provider_details")
 
@@ -331,8 +327,7 @@ class IdentityProvider(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The following list describes the provider detail keys for each identity provider type:
-               * For Google and Login with Amazon:
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The keys depend on `identity_provider_type`: `Google` and `LoginWithAmazon` use `client_id`, `client_secret`, and `authorize_scopes`. `Facebook` uses `client_id`, `client_secret`, `authorize_scopes`, and `api_version`. `SignInWithApple` uses `client_id`, `team_id`, `key_id`, `private_key`, and `authorize_scopes`. `OIDC` uses `client_id`, `client_secret`, `attributes_request_method`, `oidc_issuer`, and `authorize_scopes`, plus `authorize_url`, `token_url`, `attributes_url`, and `jwks_uri` if they aren't available from the discovery URL in `oidc_issuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         :param pulumi.Input[_builtins.str] identity_provider_name: Identity provider name.
         :param pulumi.Input[_builtins.str] identity_provider_type: Identity provider type. Valid values: `SAML`, `Facebook`, `Google`, `LoginWithAmazon`, `SignInWithApple`, `OIDC`.
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the web portal. Forces replacement if changed.
@@ -469,8 +464,7 @@ class IdentityProvider(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] identity_provider_arn: ARN of the identity provider.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The following list describes the provider detail keys for each identity provider type:
-               * For Google and Login with Amazon:
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] identity_provider_details: Identity provider details. The keys depend on `identity_provider_type`: `Google` and `LoginWithAmazon` use `client_id`, `client_secret`, and `authorize_scopes`. `Facebook` uses `client_id`, `client_secret`, `authorize_scopes`, and `api_version`. `SignInWithApple` uses `client_id`, `team_id`, `key_id`, `private_key`, and `authorize_scopes`. `OIDC` uses `client_id`, `client_secret`, `attributes_request_method`, `oidc_issuer`, and `authorize_scopes`, plus `authorize_url`, `token_url`, `attributes_url`, and `jwks_uri` if they aren't available from the discovery URL in `oidc_issuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         :param pulumi.Input[_builtins.str] identity_provider_name: Identity provider name.
         :param pulumi.Input[_builtins.str] identity_provider_type: Identity provider type. Valid values: `SAML`, `Facebook`, `Google`, `LoginWithAmazon`, `SignInWithApple`, `OIDC`.
         :param pulumi.Input[_builtins.str] portal_arn: ARN of the web portal. Forces replacement if changed.
@@ -528,8 +522,7 @@ class IdentityProvider(pulumi.CustomResource):
     @pulumi.getter(name="identityProviderDetails")
     def identity_provider_details(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Identity provider details. The following list describes the provider detail keys for each identity provider type:
-        * For Google and Login with Amazon:
+        Identity provider details. The keys depend on `identity_provider_type`: `Google` and `LoginWithAmazon` use `client_id`, `client_secret`, and `authorize_scopes`. `Facebook` uses `client_id`, `client_secret`, `authorize_scopes`, and `api_version`. `SignInWithApple` uses `client_id`, `team_id`, `key_id`, `private_key`, and `authorize_scopes`. `OIDC` uses `client_id`, `client_secret`, `attributes_request_method`, `oidc_issuer`, and `authorize_scopes`, plus `authorize_url`, `token_url`, `attributes_url`, and `jwks_uri` if they aren't available from the discovery URL in `oidc_issuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
         """
         return pulumi.get(self, "identity_provider_details")
 

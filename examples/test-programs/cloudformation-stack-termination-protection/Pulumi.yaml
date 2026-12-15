@@ -1,0 +1,13 @@
+name: cloudformation-stack-termination-protection
+runtime: yaml
+description: Deleting a termination-protected CloudFormation stack must fail and keep it in state
+resources:
+  stack:
+    type: aws:cloudformation:Stack
+    properties:
+      templateBody: |
+        Resources:
+          WaitHandle:
+            Type: AWS::CloudFormation::WaitConditionHandle
+outputs:
+  stackId: ${stack.id}
