@@ -51,6 +51,7 @@ jobs:
           - cognitoidp
           - rds
           - cloudformation
+          - provider-sdkv2
         include:
           - service: ec2
             tests: 'TestAccEC2KeyPair_publicKey|TestAccVPCRoute_timeoutsOnlyChange|TestAccVPCRoute_upgradeNoRefresh'
@@ -60,6 +61,9 @@ jobs:
             tests: 'TestAccCognitoIDPIdentityProvider_(defaultProviderDetails|samlDefaultProviderDetails)'
           - service: cloudformation
             tests: TestAccCloudFormationStack_deleteFailsWithTerminationProtection
+          - service: provider-sdkv2
+            pkg_name: internal/provider/sdkv2
+            tests: 'TestAccProvider_DefaultTags_removeAllNoRefresh|TestSetTagsAll'
           # TODO[pulumi/pulumi-aws#5388] route53resolver tests flaky
           # - service: route53resolver
           #   tests: TestAccRoute53Resolver
@@ -108,4 +112,8 @@ jobs:
         # TODO[pulumi/pulumi-aws#6517]: reenable TestAccSQSQueue_managedEncryption
         run: |
           cd upstream
-          TF_ACC=1 make testacc GO_VER=go PKG=${{ matrix.service }} ACCTEST_PARALLELISM=6 TESTS="${{ matrix.tests }}" TESTARGS="-skip 'tags|TestAccSQSQueue_List_basic|TestAccSQSQueue_managedEncryption|.*/.*/Tags'"
+          if [ -n "${{ matrix.pkg_name }}" ]; then
+            TF_ACC=1 make testacc GO_VER=go PKG_NAME="${{ matrix.pkg_name }}" ACCTEST_PARALLELISM=6 TESTS="${{ matrix.tests }}" TESTARGS="-skip 'tags|TestAccSQSQueue_List_basic|TestAccSQSQueue_managedEncryption|.*/.*/Tags'"
+          else
+            TF_ACC=1 make testacc GO_VER=go PKG=${{ matrix.service }} ACCTEST_PARALLELISM=6 TESTS="${{ matrix.tests }}" TESTARGS="-skip 'tags|TestAccSQSQueue_List_basic|TestAccSQSQueue_managedEncryption|.*/.*/Tags'"
+          fi

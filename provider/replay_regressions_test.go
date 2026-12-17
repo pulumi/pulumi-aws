@@ -55,7 +55,6 @@ func TestRegressUnknownTags(t *testing.T) {
 	    },
 	    "response": {
 	      "inputs": {
-					"tagsAll": {},
 		"__defaults": [
 		  "name"
 		],
@@ -63,8 +62,7 @@ func TestRegressUnknownTags(t *testing.T) {
 		"name": %q,
 		"revokeRulesOnDelete": true,
 		"vpcId": "vpc-4b82e033",
-		"tags": "04da6b54-80e4-46f7-96ec-b56ff0331ba9",
-                "tagsAll": "04da6b54-80e4-46f7-96ec-b56ff0331ba9"
+		"tags": "04da6b54-80e4-46f7-96ec-b56ff0331ba9"
               }
             }
           }
@@ -141,7 +139,6 @@ func TestSourceCodeHashImportedLambdaChecksCleanly(t *testing.T) {
             "role": "arn:aws:iam::616138583583:role/iamForLambda-d5757fe",
             "runtime": "nodejs18.x",
             "sourceCodeHash": "WUsPYQdwiMj+sDZzl3tNaSzS42vqVfng2CZtgcy+TRs=",
-						"tagsAll": {},
             "tracingConfig": {
                 "__defaults": [],
                 "mode": "PassThrough"
@@ -184,7 +181,6 @@ func TestSourceCodeHashImportedLambdaChecksCleanly(t *testing.T) {
             "runtime": "nodejs18.x",
             "sourceCodeHash": "WUsPYQdwiMj+sDZzl3tNaSzS42vqVfng2CZtgcy+TRs=",
             "timeout": 3,
-						"tagsAll": {},
             "tracingConfig": {
                 "__defaults": [],
                 "mode": "PassThrough"

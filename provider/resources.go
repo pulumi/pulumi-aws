@@ -330,7 +330,7 @@ func providerFromMeta(
 			}
 
 			if _, isSDKV2 := up.ResourcesMap[key]; isSDKV2 && metadata.HasTagsAndTagsAll {
-				applyTagsPreCheckCallback(prov, key)
+				markTagsAllComputedOnly(prov, key)
 			}
 		}
 

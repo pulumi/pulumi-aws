@@ -243,21 +243,23 @@ func TestRegionPreCheckCallbackInstalledFromMetadata(t *testing.T) {
 	assert.Equal(t, "us-east-1", actual["region"].StringValue(), "%q", key)
 }
 
-func TestTagsPreCheckCallbackAppliesOnlyToSDKV2Resources(t *testing.T) {
+func TestTagsAllComputedOnlyAppliesOnlyToSDKV2Resources(t *testing.T) {
 	t.Parallel()
 
 	p := Provider()
 	upstreamProvider := newUpstreamProvider(context.Background())
 
-	sdkv2Key := findProviderResource(t, p, "SDKv2 resource with tags", func(key string) bool {
-		_, isSDKV2 := upstreamProvider.SDKV2Provider.ResourcesMap[key]
-		return isSDKV2 && awsResourceMetadatas[key].HasTagsAndTagsAll
-	})
+	// Pin deterministic regional resources with tags/tags_all so PreCheckCallback
+	// is always exercised instead of depending on map iteration order.
+	const sdkv2Key = "aws_s3_bucket"
+	_, isSDKV2 := upstreamProvider.SDKV2Provider.ResourcesMap[sdkv2Key]
+	require.True(t, isSDKV2, "%q should be an SDKv2 resource", sdkv2Key)
+	require.True(t, awsResourceMetadatas[sdkv2Key].HasTagsAndTagsAll, "%q should have tags and tags_all", sdkv2Key)
 	sdkv2Res := p.Resources[sdkv2Key]
-	assert.NotNil(t, sdkv2Res.PreCheckCallback, "%q", sdkv2Key)
+	require.NotNil(t, sdkv2Res)
 
 	tagsAllField := sdkv2Res.GetFields()["tags_all"]
-	assert.NotNil(t, tagsAllField, "%q", sdkv2Key)
+	require.NotNil(t, tagsAllField, "%q", sdkv2Key)
 	assertBoolPtr(t, tagsAllField.MarkAsComputedOnly, true, "%q", sdkv2Key)
 	assertBoolPtr(t, tagsAllField.MarkAsOptional, false, "%q", sdkv2Key)
 
@@ -275,37 +277,28 @@ func TestTagsPreCheckCallbackAppliesOnlyToSDKV2Resources(t *testing.T) {
 			}),
 		}),
 	}
+	require.NotNil(t, sdkv2Res.PreCheckCallback, "%q should have a PreCheckCallback", sdkv2Key)
 	actual, err := sdkv2Res.PreCheckCallback(context.Background(), config, meta)
-	assert.NoError(t, err, "%q", sdkv2Key)
-	tagsAll := actual["tagsAll"]
-	assert.True(t, tagsAll.IsObject(), "%q", sdkv2Key)
-	assert.Equal(t, "from-default", tagsAll.ObjectValue()["default"].StringValue(), "%q", sdkv2Key)
-	assert.Equal(t, "from-resource", tagsAll.ObjectValue()["explicit"].StringValue(), "%q", sdkv2Key)
-	assert.Equal(t, "from-resource", tagsAll.ObjectValue()["shared"].StringValue(), "%q", sdkv2Key)
+	require.NoError(t, err, "%q", sdkv2Key)
+	assert.NotContains(t, actual, resource.PropertyKey("tagsAll"), "%q should not inject tagsAll in PreCheckCallback", sdkv2Key)
 
 	const pfKey = "aws_appconfig_environment"
 	_, pfIsSDKV2 := upstreamProvider.SDKV2Provider.ResourcesMap[pfKey]
-	assert.False(t, pfIsSDKV2, "%q should be a Plugin Framework resource", pfKey)
+	require.False(t, pfIsSDKV2, "%q should be a Plugin Framework resource", pfKey)
 	pfSchemaRes := p.P.ResourcesMap().Get(pfKey)
-	assert.NotNil(t, pfSchemaRes, "%q", pfKey)
-	if pfSchemaRes != nil {
-		_, hasTags := pfSchemaRes.Schema().GetOk("tags")
-		_, hasTagsAll := pfSchemaRes.Schema().GetOk("tags_all")
-		assert.True(t, hasTags && hasTagsAll, "%q should have tags and tags_all", pfKey)
-	}
+	require.NotNil(t, pfSchemaRes, "%q", pfKey)
+	_, hasTags := pfSchemaRes.Schema().GetOk("tags")
+	_, hasTagsAll := pfSchemaRes.Schema().GetOk("tags_all")
+	assert.True(t, hasTags && hasTagsAll, "%q should have tags and tags_all", pfKey)
 	assert.False(t, awsResourceMetadatas[pfKey].HasTagsAndTagsAll, "%q", pfKey)
 	pfRes := p.Resources[pfKey]
-	assert.NotNil(t, pfRes, "%q", pfKey)
-	if fields := pfRes.GetFields(); fields != nil {
-		if tagsAllField := fields["tags_all"]; tagsAllField != nil && tagsAllField.MarkAsComputedOnly != nil {
-			assert.False(t, *tagsAllField.MarkAsComputedOnly, "%q", pfKey)
-		}
-	}
-	if pfRes.PreCheckCallback != nil {
-		actual, err := pfRes.PreCheckCallback(context.Background(), config, meta)
-		assert.NoError(t, err, "%q", pfKey)
-		assert.False(t, actual["tagsAll"].IsObject(), "%q", pfKey)
-	}
+	require.NotNil(t, pfRes, "%q", pfKey)
+	assert.Nil(t, pfRes.GetFields()["tags_all"], "%q should not have a tags_all SchemaInfo override", pfKey)
+
+	require.NotNil(t, pfRes.PreCheckCallback, "%q should have a PreCheckCallback", pfKey)
+	actual, err = pfRes.PreCheckCallback(context.Background(), config, meta)
+	require.NoError(t, err, "%q", pfKey)
+	assert.NotContains(t, actual, resource.PropertyKey("tagsAll"), "%q should not inject tagsAll in PreCheckCallback", pfKey)
 }
 
 func TestSetAutonamingAddsGenericNameWithoutOverwritingFields(t *testing.T) {
