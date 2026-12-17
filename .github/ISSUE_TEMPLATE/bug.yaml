@@ -1,6 +1,6 @@
 name: Bug Report
 description: Report something that's not working correctly
-labels: ["kind/bug", "needs-triage"]
+labels: ["kind/bug"]
 body:
   - type: markdown
     attributes:
