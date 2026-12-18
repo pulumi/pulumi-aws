@@ -243,9 +243,10 @@ jobs:
       with:
         sdk: dotnet
         version: ${{ inputs.version }}
-        nugetTrustedPublishing: false
+        nugetTrustedPublishing: true
+        nugetUser: ${{ steps.esc-secrets.outputs.NUGET_USER }}
       env:
-        NUGET_PUBLISH_KEY: ${{ steps.esc-secrets.outputs.NUGET_PUBLISH_KEY }}
+        NUGET_PUBLISH_KEY: ""
 
   publish_python:
     name: publish_python
@@ -266,21 +267,7 @@ jobs:
           /.config/
           /provider/go.mod
         sparse-checkout-cone-mode: false
-        persist-credentials: false    
-    - id: esc-auth
-      name: Authenticate with Pulumi Cloud
-      uses: pulumi/auth-actions@141415910c3beb54e03b48e9057c204c97b956f2
-      with:
-        export-environment-variables: "false"
-        organization: pulumi
-        requested-token-type: urn:pulumi:token-type:access_token:organization
-    - id: esc-secrets
-      name: Fetch secrets from ESC
-      uses: pulumi/esc-action@ce885ce2ea6bf59194b7b0a3e94a4d3f7bacece0
-      with:
-        environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
-        export-environment-variables: "false"
-        pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
+        persist-credentials: false
     - name: Setup mise
       uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       env:
@@ -300,10 +287,9 @@ jobs:
       with:
         sdk: python
         version: ${{ inputs.version }}
-        pypiTrustedPublishing: false
+        pypiTrustedPublishing: true
       env:
-        PYPI_USERNAME: __token__
-        PYPI_PASSWORD: ${{ steps.esc-secrets.outputs.PYPI_API_TOKEN }}
+        PYPI_PASSWORD: ""
     # Read after the publisher has extracted the built SDK over sdk/python; the
     # checked-in pyproject.toml only carries a placeholder version. Uses the stdlib
     # tomllib (Python 3.11+) so nothing is installed into this id-token job.
