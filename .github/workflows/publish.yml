@@ -42,6 +42,12 @@ jobs:
     - name: Validate skipGoSdk
       if: inputs.skipGoSdk && inputs.isPrerelease == false
       run: echo "Can't skip Go SDK for stable releases. This is likely a bug in the calling workflow." && exit 1
+    - name: Validate skipJavaSdk
+      # A stable release must publish Java. A skipped publish_java would also skip
+      # create_docs_build and clean_up_release_labels: a skip propagates down the whole
+      # needs chain, past publish_sdk's own status check (actions/runner#2205).
+      if: inputs.skipJavaSdk && inputs.isPrerelease == false
+      run: echo "Can't skip Java SDK for stable releases. This is likely a bug in the calling workflow." && exit 1
     - name: Checkout Repo
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -139,12 +145,251 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  publish_sdk:
-    name: publish_sdk
+  publish_nodejs:
+    name: publish_nodejs
     needs: publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing.
+    steps:
+    - name: Checkout Repo
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # Only what mise needs to resolve tool versions.
+        sparse-checkout: |
+          /*.toml
+          /.config/
+          /provider/go.mod
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
+    - name: Setup mise
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      env:
+        MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
+        # The postinstall hook runs `mise deps`, which needs experimental features. With
+        # them off the hook fails with a logged warning instead of installing the rest
+        # of the toolchain, so only install_args is installed.
+        MISE_EXPERIMENTAL: "false"
+      with:
+        version: 2026.10.21
+        add_shims_to_path: false
+        github_token: ${{ github.token }}
+        cache: false
+        # `pulumi package publish-sdk` does the publish; pulumictl validates the version.
+        install_args: github:pulumi/pulumi github:pulumi/pulumictl
+    - name: Setup Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      with:
+        # The publisher installs its own Node.js; this step only writes the npm registry config.
+        registry-url: https://registry.npmjs.org
+    - name: Publish Node.js SDK
+      uses: pulumi/pulumi-package-publisher@v0.3.0
+      with:
+        sdk: nodejs
+        version: ${{ inputs.version }}
+        npmTrustedPublishing: true
+      env:
+        NODE_AUTH_TOKEN: ""
+
+  publish_dotnet:
+    name: publish_dotnet
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # ESC and NuGet trusted publishing.
+    steps:
+    - name: Checkout Repo
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # Only what mise needs to resolve tool versions.
+        sparse-checkout: |
+          /*.toml
+          /.config/
+          /provider/go.mod
+        sparse-checkout-cone-mode: false
+        persist-credentials: false    
+    - id: esc-auth
+      name: Authenticate with Pulumi Cloud
+      uses: pulumi/auth-actions@141415910c3beb54e03b48e9057c204c97b956f2
+      with:
+        export-environment-variables: "false"
+        organization: pulumi
+        requested-token-type: urn:pulumi:token-type:access_token:organization
+    - id: esc-secrets
+      name: Fetch secrets from ESC
+      uses: pulumi/esc-action@ce885ce2ea6bf59194b7b0a3e94a4d3f7bacece0
+      with:
+        environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
+        export-environment-variables: "false"
+        pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
+    - name: Setup mise
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      env:
+        MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
+        # The postinstall hook runs `mise deps`, which needs experimental features. With
+        # them off the hook fails with a logged warning instead of installing the rest
+        # of the toolchain, so only install_args is installed.
+        MISE_EXPERIMENTAL: "false"
+      with:
+        version: 2026.10.21
+        add_shims_to_path: false
+        github_token: ${{ github.token }}
+        cache: false
+        install_args: vfox:version-fox/vfox-dotnet
+    - name: Publish .NET SDK
+      uses: pulumi/pulumi-package-publisher@v0.3.0
+      with:
+        sdk: dotnet
+        version: ${{ inputs.version }}
+        nugetTrustedPublishing: false
+      env:
+        NUGET_PUBLISH_KEY: ${{ steps.esc-secrets.outputs.NUGET_PUBLISH_KEY }}
+
+  publish_python:
+    name: publish_python
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # ESC and PyPI trusted publishing.
     outputs:
       python_version: ${{ steps.python_version.outputs.version }}
+    steps:
+    - name: Checkout Repo
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # Only what mise needs to resolve tool versions.
+        sparse-checkout: |
+          /*.toml
+          /.config/
+          /provider/go.mod
+        sparse-checkout-cone-mode: false
+        persist-credentials: false    
+    - id: esc-auth
+      name: Authenticate with Pulumi Cloud
+      uses: pulumi/auth-actions@141415910c3beb54e03b48e9057c204c97b956f2
+      with:
+        export-environment-variables: "false"
+        organization: pulumi
+        requested-token-type: urn:pulumi:token-type:access_token:organization
+    - id: esc-secrets
+      name: Fetch secrets from ESC
+      uses: pulumi/esc-action@ce885ce2ea6bf59194b7b0a3e94a4d3f7bacece0
+      with:
+        environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
+        export-environment-variables: "false"
+        pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
+    - name: Setup mise
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      env:
+        MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
+        # The postinstall hook runs `mise deps`, which needs experimental features. With
+        # them off the hook fails with a logged warning instead of installing the rest
+        # of the toolchain, so only install_args is installed.
+        MISE_EXPERIMENTAL: "false"
+      with:
+        version: 2026.10.21
+        add_shims_to_path: false
+        github_token: ${{ github.token }}
+        cache: false
+        install_args: python
+    - name: Publish Python SDK
+      uses: pulumi/pulumi-package-publisher@v0.3.0
+      with:
+        sdk: python
+        version: ${{ inputs.version }}
+        pypiTrustedPublishing: false
+      env:
+        PYPI_USERNAME: __token__
+        PYPI_PASSWORD: ${{ steps.esc-secrets.outputs.PYPI_API_TOKEN }}
+    # Read after the publisher has extracted the built SDK over sdk/python; the
+    # checked-in pyproject.toml only carries a placeholder version. Uses the stdlib
+    # tomllib (Python 3.11+) so nothing is installed into this id-token job.
+    - name: Extract python version
+      id: python_version
+      working-directory: sdk/python
+      run: |
+        version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+        echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+  publish_java:
+    name: publish_java
+    needs: publish
+    if: inputs.skipJavaSdk == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # ESC.
+    steps:
+    - name: Checkout Repo
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # Only what mise needs to resolve tool versions.
+        sparse-checkout: |
+          /*.toml
+          /.config/
+          /provider/go.mod
+        sparse-checkout-cone-mode: false
+        persist-credentials: false    
+    - id: esc-auth
+      name: Authenticate with Pulumi Cloud
+      uses: pulumi/auth-actions@141415910c3beb54e03b48e9057c204c97b956f2
+      with:
+        export-environment-variables: "false"
+        organization: pulumi
+        requested-token-type: urn:pulumi:token-type:access_token:organization
+    - id: esc-secrets
+      name: Fetch secrets from ESC
+      uses: pulumi/esc-action@ce885ce2ea6bf59194b7b0a3e94a4d3f7bacece0
+      with:
+        environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
+        export-environment-variables: "false"
+        pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
+    - name: Setup mise
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      env:
+        MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
+        # The postinstall hook runs `mise deps`, which needs experimental features. With
+        # them off the hook fails with a logged warning instead of installing the rest
+        # of the toolchain, so only install_args is installed.
+        MISE_EXPERIMENTAL: "false"
+      with:
+        version: 2026.10.21
+        add_shims_to_path: false
+        github_token: ${{ github.token }}
+        cache: false
+        # Gradle comes from the publisher's gradle-build-action.
+        install_args: java
+    - name: Publish Java SDK
+      uses: pulumi/pulumi-package-publisher@v0.3.0
+      with:
+        sdk: java
+        version: ${{ inputs.version }}
+      env:
+        SIGNING_KEY: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_KEY }}
+        SIGNING_KEY_ID: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_KEY_ID }}
+        SIGNING_PASSWORD: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_PASSWORD }}
+        PUBLISH_REPO_PASSWORD: ${{ steps.esc-secrets.outputs.OSSRH_PASSWORD }}
+        PUBLISH_REPO_USERNAME: ${{ steps.esc-secrets.outputs.OSSRH_USERNAME }}
+
+  publish_sdk:
+    name: publish_sdk
+    # Runs once every publish_<language> job has succeeded or been skipped (skipJavaSdk),
+    # keeping the old ordering where the Go SDK tag is pushed only after the other
+    # registries. Downstream jobs keep depending on publish_sdk and its python_version
+    # output, which passes through publish_python's.
+    needs:
+    - publish
+    - publish_nodejs
+    - publish_dotnet
+    - publish_python
+    - publish_java
+    if: ${{ !cancelled() && !failure() }}
+    runs-on: ubuntu-latest
+    outputs:
+      python_version: ${{ needs.publish_python.outputs.python_version }}
     steps:
     - name: Checkout Repo
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -184,48 +429,6 @@ jobs:
         cache_save: false
     - name: Install project dependencies
       run: mise deps install
-    - name: Setup Node
-      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-      with:
-        # we don't set node-version because we install with mise.
-        # this step is needed to setup npm auth
-        registry-url: https://registry.npmjs.org
-    - name: Publish SDKs
-      if: inputs.skipJavaSdk == false
-      uses: pulumi/pulumi-package-publisher@v0.2.0
-      with:
-        sdk: all
-        version: ${{ inputs.version }}
-        npmTrustedPublishing: true
-        nugetTrustedPublishing: false
-        pypiTrustedPublishing: false
-      env:
-        PYPI_USERNAME: __token__
-        PYPI_PASSWORD: ${{ steps.esc-secrets.outputs.PYPI_API_TOKEN }}
-        NODE_AUTH_TOKEN: ""
-        SIGNING_KEY: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_KEY }}
-        SIGNING_KEY_ID: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_KEY_ID }}
-        SIGNING_PASSWORD: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_PASSWORD }}
-        PUBLISH_REPO_PASSWORD: ${{ steps.esc-secrets.outputs.OSSRH_PASSWORD }}
-        PUBLISH_REPO_USERNAME: ${{ steps.esc-secrets.outputs.OSSRH_USERNAME }}
-        NUGET_PUBLISH_KEY: ${{ steps.esc-secrets.outputs.NUGET_PUBLISH_KEY }}
-    - name: Publish SDKs (except Java)
-      if: inputs.skipJavaSdk == true
-      uses: pulumi/pulumi-package-publisher@v0.2.0
-      with:
-        sdk: all,!java
-        version: ${{ inputs.version }}
-        npmTrustedPublishing: true
-        nugetTrustedPublishing: false
-        pypiTrustedPublishing: false
-      env:
-        PYPI_USERNAME: __token__
-        PYPI_PASSWORD: ${{ steps.esc-secrets.outputs.PYPI_API_TOKEN }}
-        NODE_AUTH_TOKEN: ""
-        SIGNING_KEY: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_KEY }}
-        SIGNING_KEY_ID: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_KEY_ID }}
-        SIGNING_PASSWORD: ${{ steps.esc-secrets.outputs.JAVA_SIGNING_PASSWORD }}
-        NUGET_PUBLISH_KEY: ${{ steps.esc-secrets.outputs.NUGET_PUBLISH_KEY }}
     - name: Download Go SDK
       uses: ./.github/actions/download-sdk
       with:
@@ -244,13 +447,6 @@ jobs:
           go.*
           go/**
           !*.tar.gz
-    - name: Extract python version
-      id: python_version
-      working-directory: sdk/python
-      run: |
-        pip install toml-cli==0.7.0
-        version=$(toml get --toml-path pyproject.toml project.version)
-        echo "version=${version}" >> "$GITHUB_OUTPUT"
   create_docs_build:
     name: create_docs_build
     needs: publish_sdk
@@ -338,6 +534,10 @@ jobs:
 
   verify_release:
     name: verify_release
+    # Not redundant with publish_sdk's identical check: the implicit success() also fails
+    # when any job further up the needs chain was skipped (actions/runner#2205).
+    # Default-branch prereleases skip publish_java (skipJavaSdk).
+    if: ${{ !cancelled() && !failure() }}
     needs: publish_sdk
     permissions:
       contents: write
