@@ -105,7 +105,7 @@ jobs:
           aws-secret-access-key: ${{ steps.esc-secrets.outputs.AWS_SECRET_ACCESS_KEY }}
           role-duration-seconds: 7200
           role-session-name: aws@githubActions
-          role-to-assume: ${{ secrets.AWS_CI_ROLE_ARN }}
+          role-to-assume: ${{ steps.esc-secrets.outputs.AWS_CI_ROLE_ARN }}
       - if: ${{ matrix.tests }}
         name: Test ${{ matrix.service }}
         # TODO[pulumi/pulumi-aws#6115]: reenable TestAccSQSQueue_List_basic
