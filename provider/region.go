@@ -13,9 +13,11 @@ import (
 // Pulumi runs `Check` which causes issues. This workaround sets the `region` the same way upstream will
 // but does it on the pulumi side before `Check`
 //
-// The caller is responsible for applying this only to resources with a usable, non-deprecated
-// `region` schema field. ProviderFromMeta enforces that with generated AWS resource metadata so
-// this helper does not inspect schemas at runtime.
+// The caller is responsible for applying this only to resources with a configurable,
+// non-deprecated `region` schema field. ProviderFromMeta enforces that with generated AWS
+// resource metadata so this helper does not inspect schemas at runtime. Resources with a
+// Computed-only `region` attribute (such as `aws_savingsplans_savings_plan`) are excluded
+// because Terraform rejects configured values for read-only attributes.
 // TODO[pulumi/pulumi-aws#5521]
 func applyRegionPreCheckCallback(
 	prov tfbridge.ProviderInfo,

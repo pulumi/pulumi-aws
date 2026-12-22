@@ -5109,9 +5109,6 @@
     "hasUsableRegion": true,
     "hasTagsAndTagsAll": true
   },
-  "aws_savingsplans_savings_plan": {
-    "hasUsableRegion": true
-  },
   "aws_scheduler_schedule": {
     "hasInputName": true,
     "hasUsableRegion": true
