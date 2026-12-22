@@ -214,7 +214,7 @@ func TestHasUsableRegionMetadata(t *testing.T) {
 	p := Provider()
 	p.P.ResourcesMap().Range(func(key string, value shim.Resource) bool {
 		region, ok := value.Schema().GetOk("region")
-		expected := ok && region.Deprecated() == ""
+		expected := ok && region.Deprecated() == "" && (region.Optional() || region.Required())
 		actual := awsResourceMetadatas[key].HasUsableRegion
 		assert.Equal(t, expected, actual, "%q", key)
 		return true
