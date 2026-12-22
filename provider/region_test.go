@@ -23,6 +23,7 @@ import (
 
 	pfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 	shim "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim"
+	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 )
@@ -104,5 +105,11 @@ func TestComputedOnlyRegionSkipsApplyRegion(t *testing.T) {
 		Preview:    true,
 	})
 	require.NoError(t, err)
-	assert.Contains(t, previewResp.Properties.AsMap(), "region")
+	previewProps, err := plugin.UnmarshalProperties(previewResp.Properties, plugin.MarshalOptions{
+		KeepUnknowns: true,
+	})
+	require.NoError(t, err)
+	assert.True(t, previewProps["region"].IsComputed(),
+		"region should be computed during preview, not copied from provider config (got %v)",
+		previewProps["region"])
 }
