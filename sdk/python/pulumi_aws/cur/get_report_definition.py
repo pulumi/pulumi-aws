@@ -234,7 +234,7 @@ def get_report_definition(report_name: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         time_unit=pulumi.get(__ret__, 'time_unit'))
 def get_report_definition_output(report_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReportDefinitionResult]:
     """
     Use this data source to get information on an AWS Cost and Usage Report Definition.

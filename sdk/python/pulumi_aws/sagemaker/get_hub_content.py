@@ -365,9 +365,9 @@ def get_hub_content(hub_content_name: Optional[_builtins.str] = None,
         versioned_hub_content_arn=pulumi.get(__ret__, 'versioned_hub_content_arn'))
 def get_hub_content_output(hub_content_name: pulumi.Input[Optional[_builtins.str]] = None,
                            hub_content_type: pulumi.Input[Optional[_builtins.str]] = None,
-                           hub_content_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           hub_content_version: pulumi.Input[Optional[_builtins.str]] = None,
                            hub_name: pulumi.Input[Optional[_builtins.str]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHubContentResult]:
     """
     Provides details about an AWS SageMaker AI Hub Content, such as a model in the SageMaker JumpStart public hub or a model reference in a private hub.

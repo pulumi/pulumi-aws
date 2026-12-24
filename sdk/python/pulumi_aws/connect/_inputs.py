@@ -2321,11 +2321,11 @@ class UserPhoneConfigArgs:
 
 
 class GetBotAssociationLexBotArgsDict(TypedDict):
-    lex_region: _builtins.str
+    lex_region: pulumi.Input[_builtins.str]
     """
     Region that the Amazon Lex (V1) bot was created in.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the Amazon Lex (V1) bot.
     """
@@ -2333,37 +2333,37 @@ class GetBotAssociationLexBotArgsDict(TypedDict):
 @pulumi.input_type
 class GetBotAssociationLexBotArgs:
     def __init__(__self__, *,
-                 lex_region: _builtins.str,
-                 name: _builtins.str):
+                 lex_region: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str lex_region: Region that the Amazon Lex (V1) bot was created in.
-        :param _builtins.str name: Name of the Amazon Lex (V1) bot.
+        :param pulumi.Input[_builtins.str] lex_region: Region that the Amazon Lex (V1) bot was created in.
+        :param pulumi.Input[_builtins.str] name: Name of the Amazon Lex (V1) bot.
         """
         pulumi.set(__self__, "lex_region", lex_region)
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter(name="lexRegion")
-    def lex_region(self) -> _builtins.str:
+    def lex_region(self) -> pulumi.Input[_builtins.str]:
         """
         Region that the Amazon Lex (V1) bot was created in.
         """
         return pulumi.get(self, "lex_region")
 
     @lex_region.setter
-    def lex_region(self, value: _builtins.str):
+    def lex_region(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lex_region", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the Amazon Lex (V1) bot.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
 

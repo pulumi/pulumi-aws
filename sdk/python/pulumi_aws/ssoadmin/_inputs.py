@@ -680,15 +680,15 @@ class TrustedTokenIssuerTrustedTokenIssuerConfigurationOidcJwtConfigurationArgs:
 
 
 class GetPrincipalApplicationAssignmentsApplicationAssignmentArgsDict(TypedDict):
-    application_arn: _builtins.str
+    application_arn: pulumi.Input[_builtins.str]
     """
     ARN of the application.
     """
-    principal_id: _builtins.str
+    principal_id: pulumi.Input[_builtins.str]
     """
     An identifier for an object in IAM Identity Center, such as a user or group.
     """
-    principal_type: _builtins.str
+    principal_type: pulumi.Input[_builtins.str]
     """
     Entity type for which the assignment will be created. Valid values are `USER` or `GROUP`.
     """
@@ -696,13 +696,13 @@ class GetPrincipalApplicationAssignmentsApplicationAssignmentArgsDict(TypedDict)
 @pulumi.input_type
 class GetPrincipalApplicationAssignmentsApplicationAssignmentArgs:
     def __init__(__self__, *,
-                 application_arn: _builtins.str,
-                 principal_id: _builtins.str,
-                 principal_type: _builtins.str):
+                 application_arn: pulumi.Input[_builtins.str],
+                 principal_id: pulumi.Input[_builtins.str],
+                 principal_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str application_arn: ARN of the application.
-        :param _builtins.str principal_id: An identifier for an object in IAM Identity Center, such as a user or group.
-        :param _builtins.str principal_type: Entity type for which the assignment will be created. Valid values are `USER` or `GROUP`.
+        :param pulumi.Input[_builtins.str] application_arn: ARN of the application.
+        :param pulumi.Input[_builtins.str] principal_id: An identifier for an object in IAM Identity Center, such as a user or group.
+        :param pulumi.Input[_builtins.str] principal_type: Entity type for which the assignment will be created. Valid values are `USER` or `GROUP`.
         """
         pulumi.set(__self__, "application_arn", application_arn)
         pulumi.set(__self__, "principal_id", principal_id)
@@ -710,38 +710,38 @@ class GetPrincipalApplicationAssignmentsApplicationAssignmentArgs:
 
     @_builtins.property
     @pulumi.getter(name="applicationArn")
-    def application_arn(self) -> _builtins.str:
+    def application_arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of the application.
         """
         return pulumi.get(self, "application_arn")
 
     @application_arn.setter
-    def application_arn(self, value: _builtins.str):
+    def application_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "application_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="principalId")
-    def principal_id(self) -> _builtins.str:
+    def principal_id(self) -> pulumi.Input[_builtins.str]:
         """
         An identifier for an object in IAM Identity Center, such as a user or group.
         """
         return pulumi.get(self, "principal_id")
 
     @principal_id.setter
-    def principal_id(self, value: _builtins.str):
+    def principal_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "principal_id", value)
 
     @_builtins.property
     @pulumi.getter(name="principalType")
-    def principal_type(self) -> _builtins.str:
+    def principal_type(self) -> pulumi.Input[_builtins.str]:
         """
         Entity type for which the assignment will be created. Valid values are `USER` or `GROUP`.
         """
         return pulumi.get(self, "principal_type")
 
     @principal_type.setter
-    def principal_type(self, value: _builtins.str):
+    def principal_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "principal_type", value)
 
 

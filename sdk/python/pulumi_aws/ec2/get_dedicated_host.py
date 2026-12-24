@@ -427,10 +427,10 @@ def get_dedicated_host(filters: Optional[Sequence[Union['GetDedicatedHostFilterA
         state=pulumi.get(__ret__, 'state'),
         tags=pulumi.get(__ret__, 'tags'),
         total_vcpus=pulumi.get(__ret__, 'total_vcpus'))
-def get_dedicated_host_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedHostFilterArgs', 'GetDedicatedHostFilterArgsDict', 'outputs.GetDedicatedHostFilterResult']]]]] = None,
-                              host_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_dedicated_host_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedHostFilterArgs', 'GetDedicatedHostFilterArgsDict', 'outputs.GetDedicatedHostFilterResult']]]]] = None,
+                              host_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              region: pulumi.Input[Optional[_builtins.str]] = None,
+                              tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedHostResult]:
     """
     Use this data source to get information about an EC2 Dedicated Host.

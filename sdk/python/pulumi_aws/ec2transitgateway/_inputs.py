@@ -584,11 +584,11 @@ class PolicyTableEntryPolicyRuleMetadataArgs:
 
 
 class GetAttachmentFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -596,46 +596,46 @@ class GetAttachmentFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAttachmentFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetAttachmentsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html)
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -643,46 +643,46 @@ class GetAttachmentsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetAttachmentsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html)
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetConnectFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -690,46 +690,46 @@ class GetConnectFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter.
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the filter.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetConnectPeerFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -737,46 +737,46 @@ class GetConnectPeerFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectPeerFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter.
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the filter.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetDirectConnectGatewayAttachmentFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
     """
@@ -784,46 +784,46 @@ class GetDirectConnectGatewayAttachmentFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetDirectConnectGatewayAttachmentFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
+        :param pulumi.Input[_builtins.str] name: Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetMulticastDomainFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayMulticastDomains.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of values that are accepted for the given field. A multicast domain will be selected if any one of the given values matches.
     """
@@ -831,47 +831,47 @@ class GetMulticastDomainFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetMulticastDomainFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayMulticastDomains.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field. A multicast domain will be selected if any one of the given values matches.
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayMulticastDomains.html).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given field. A multicast domain will be selected if any one of the given values matches.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayMulticastDomains.html).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of values that are accepted for the given field. A multicast domain will be selected if any one of the given values matches.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetPeeringAttachmentFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by
     [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of values that are accepted for the given field.
     An EC2 Transit Gateway Peering Attachment be selected if any one of the given values matches.
@@ -880,12 +880,12 @@ class GetPeeringAttachmentFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetPeeringAttachmentFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by
                [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given field.
                An EC2 Transit Gateway Peering Attachment be selected if any one of the given values matches.
         """
         pulumi.set(__self__, "name", name)
@@ -893,7 +893,7 @@ class GetPeeringAttachmentFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by
         [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html).
@@ -901,12 +901,12 @@ class GetPeeringAttachmentFilterArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of values that are accepted for the given field.
         An EC2 Transit Gateway Peering Attachment be selected if any one of the given values matches.
@@ -914,16 +914,16 @@ class GetPeeringAttachmentFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetPeeringAttachmentsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html)
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -931,47 +931,47 @@ class GetPeeringAttachmentsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetPeeringAttachmentsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html)
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayPeeringAttachments.html)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetRouteTableAssociationsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by
     [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetTransitGatewayRouteTableAssociations.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of values that are accepted for the given field.
     A Transit Gateway Route Table will be selected if any one of the given values matches.
@@ -980,12 +980,12 @@ class GetRouteTableAssociationsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetRouteTableAssociationsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by
                [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetTransitGatewayRouteTableAssociations.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given field.
                A Transit Gateway Route Table will be selected if any one of the given values matches.
         """
         pulumi.set(__self__, "name", name)
@@ -993,7 +993,7 @@ class GetRouteTableAssociationsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by
         [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetTransitGatewayRouteTableAssociations.html).
@@ -1001,12 +1001,12 @@ class GetRouteTableAssociationsFilterArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of values that are accepted for the given field.
         A Transit Gateway Route Table will be selected if any one of the given values matches.
@@ -1014,16 +1014,16 @@ class GetRouteTableAssociationsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetRouteTableFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -1031,47 +1031,47 @@ class GetRouteTableFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetRouteTableFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter.
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the filter.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetRouteTablePropagationsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by
     [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetTransitGatewayRouteTablePropagations.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of values that are accepted for the given field.
     A Transit Gateway Route Table will be selected if any one of the given values matches.
@@ -1080,12 +1080,12 @@ class GetRouteTablePropagationsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetRouteTablePropagationsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by
                [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetTransitGatewayRouteTablePropagations.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given field.
                A Transit Gateway Route Table will be selected if any one of the given values matches.
         """
         pulumi.set(__self__, "name", name)
@@ -1093,7 +1093,7 @@ class GetRouteTablePropagationsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by
         [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetTransitGatewayRouteTablePropagations.html).
@@ -1101,12 +1101,12 @@ class GetRouteTablePropagationsFilterArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of values that are accepted for the given field.
         A Transit Gateway Route Table will be selected if any one of the given values matches.
@@ -1114,17 +1114,17 @@ class GetRouteTablePropagationsFilterArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetRouteTableRoutesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by
     [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SearchTransitGatewayRoutes.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of values that are accepted for the given field.
     """
@@ -1132,19 +1132,19 @@ class GetRouteTableRoutesFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetRouteTableRoutesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by
                [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SearchTransitGatewayRoutes.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given field.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given field.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by
         [the underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SearchTransitGatewayRoutes.html).
@@ -1152,28 +1152,28 @@ class GetRouteTableRoutesFilterArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of values that are accepted for the given field.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTransitGatewayFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGateways.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -1181,46 +1181,46 @@ class GetTransitGatewayFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetTransitGatewayFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGateways.html).
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGateways.html).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the field to filter by, as defined by the [underlying AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGateways.html).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetVpcAttachmentFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -1228,46 +1228,46 @@ class GetVpcAttachmentFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVpcAttachmentFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter.
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the filter.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetVpcAttachmentsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayVpcAttachments.html)
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of one or more values for the filter.
     """
@@ -1275,46 +1275,46 @@ class GetVpcAttachmentsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVpcAttachmentsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayVpcAttachments.html)
-        :param Sequence[_builtins.str] values: List of one or more values for the filter.
+        :param pulumi.Input[_builtins.str] name: Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayVpcAttachments.html)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of one or more values for the filter.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter check available value on [official documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayVpcAttachments.html)
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of one or more values for the filter.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetVpnAttachmentFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
     """
@@ -1322,37 +1322,37 @@ class GetVpnAttachmentFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetVpnAttachmentFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str name: Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
-        :param Sequence[_builtins.str] values: Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
+        :param pulumi.Input[_builtins.str] name: Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the filter field. Valid values can be found in the [EC2 DescribeTransitGatewayAttachments API Reference](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeTransitGatewayAttachments.html).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of values that are accepted for the given filter field. Results will be selected if any given value matches.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 

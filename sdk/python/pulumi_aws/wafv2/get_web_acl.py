@@ -139,9 +139,9 @@ def get_web_acl(name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         resource_arn=pulumi.get(__ret__, 'resource_arn'),
         scope=pulumi.get(__ret__, 'scope'))
-def get_web_acl_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       resource_arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_web_acl_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
+                       resource_arn: pulumi.Input[Optional[_builtins.str]] = None,
                        scope: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWebAclResult]:
     """

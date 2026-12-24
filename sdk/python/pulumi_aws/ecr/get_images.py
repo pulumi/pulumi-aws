@@ -112,8 +112,8 @@ def get_images(region: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         registry_id=pulumi.get(__ret__, 'registry_id'),
         repository_name=pulumi.get(__ret__, 'repository_name'))
-def get_images_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      registry_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_images_output(region: pulumi.Input[Optional[_builtins.str]] = None,
+                      registry_id: pulumi.Input[Optional[_builtins.str]] = None,
                       repository_name: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImagesResult]:
     """

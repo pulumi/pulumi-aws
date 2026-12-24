@@ -38511,31 +38511,31 @@ class ProvisionedModelThroughputTimeoutsArgs:
 
 
 class GetAgentAgentVersionsAgentVersionSummaryArgsDict(TypedDict):
-    agent_name: _builtins.str
+    agent_name: pulumi.Input[_builtins.str]
     """
     Name of agent to which the version belongs.
     """
-    agent_status: _builtins.str
+    agent_status: pulumi.Input[_builtins.str]
     """
     Status of the agent to which the version belongs.
     """
-    agent_version: _builtins.str
+    agent_version: pulumi.Input[_builtins.str]
     """
     Version of the agent.
     """
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Time at which the version was created.
     """
-    description: _builtins.str
+    description: pulumi.Input[_builtins.str]
     """
     Description of the version of the agent.
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Time at which the version was last updated.
     """
-    guardrail_configurations: NotRequired[Sequence['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgsDict']]
+    guardrail_configurations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgsDict']]]]]
     """
     Details about the guardrail associated with the agent. See `guardrail_configuration` Block.
     """
@@ -38543,21 +38543,21 @@ class GetAgentAgentVersionsAgentVersionSummaryArgsDict(TypedDict):
 @pulumi.input_type
 class GetAgentAgentVersionsAgentVersionSummaryArgs:
     def __init__(__self__, *,
-                 agent_name: _builtins.str,
-                 agent_status: _builtins.str,
-                 agent_version: _builtins.str,
-                 created_at: _builtins.str,
-                 description: _builtins.str,
-                 updated_at: _builtins.str,
-                 guardrail_configurations: Optional[Sequence['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs']] = None):
+                 agent_name: pulumi.Input[_builtins.str],
+                 agent_status: pulumi.Input[_builtins.str],
+                 agent_version: pulumi.Input[_builtins.str],
+                 created_at: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 guardrail_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs']]]] = None):
         """
-        :param _builtins.str agent_name: Name of agent to which the version belongs.
-        :param _builtins.str agent_status: Status of the agent to which the version belongs.
-        :param _builtins.str agent_version: Version of the agent.
-        :param _builtins.str created_at: Time at which the version was created.
-        :param _builtins.str description: Description of the version of the agent.
-        :param _builtins.str updated_at: Time at which the version was last updated.
-        :param Sequence['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs'] guardrail_configurations: Details about the guardrail associated with the agent. See `guardrail_configuration` Block.
+        :param pulumi.Input[_builtins.str] agent_name: Name of agent to which the version belongs.
+        :param pulumi.Input[_builtins.str] agent_status: Status of the agent to which the version belongs.
+        :param pulumi.Input[_builtins.str] agent_version: Version of the agent.
+        :param pulumi.Input[_builtins.str] created_at: Time at which the version was created.
+        :param pulumi.Input[_builtins.str] description: Description of the version of the agent.
+        :param pulumi.Input[_builtins.str] updated_at: Time at which the version was last updated.
+        :param pulumi.Input[Sequence[pulumi.Input['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs']]] guardrail_configurations: Details about the guardrail associated with the agent. See `guardrail_configuration` Block.
         """
         pulumi.set(__self__, "agent_name", agent_name)
         pulumi.set(__self__, "agent_status", agent_status)
@@ -38570,95 +38570,95 @@ class GetAgentAgentVersionsAgentVersionSummaryArgs:
 
     @_builtins.property
     @pulumi.getter(name="agentName")
-    def agent_name(self) -> _builtins.str:
+    def agent_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of agent to which the version belongs.
         """
         return pulumi.get(self, "agent_name")
 
     @agent_name.setter
-    def agent_name(self, value: _builtins.str):
+    def agent_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "agent_name", value)
 
     @_builtins.property
     @pulumi.getter(name="agentStatus")
-    def agent_status(self) -> _builtins.str:
+    def agent_status(self) -> pulumi.Input[_builtins.str]:
         """
         Status of the agent to which the version belongs.
         """
         return pulumi.get(self, "agent_status")
 
     @agent_status.setter
-    def agent_status(self, value: _builtins.str):
+    def agent_status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "agent_status", value)
 
     @_builtins.property
     @pulumi.getter(name="agentVersion")
-    def agent_version(self) -> _builtins.str:
+    def agent_version(self) -> pulumi.Input[_builtins.str]:
         """
         Version of the agent.
         """
         return pulumi.get(self, "agent_version")
 
     @agent_version.setter
-    def agent_version(self, value: _builtins.str):
+    def agent_version(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "agent_version", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Time at which the version was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> _builtins.str:
+    def description(self) -> pulumi.Input[_builtins.str]:
         """
         Description of the version of the agent.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: _builtins.str):
+    def description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Time at which the version was last updated.
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="guardrailConfigurations")
-    def guardrail_configurations(self) -> Optional[Sequence['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs']]:
+    def guardrail_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs']]]]:
         """
         Details about the guardrail associated with the agent. See `guardrail_configuration` Block.
         """
         return pulumi.get(self, "guardrail_configurations")
 
     @guardrail_configurations.setter
-    def guardrail_configurations(self, value: Optional[Sequence['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs']]):
+    def guardrail_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs']]]]):
         pulumi.set(self, "guardrail_configurations", value)
 
 
 class GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgsDict(TypedDict):
-    guardrail_identifier: _builtins.str
+    guardrail_identifier: pulumi.Input[_builtins.str]
     """
     Unique identifier of the guardrail.
     """
-    guardrail_version: _builtins.str
+    guardrail_version: pulumi.Input[_builtins.str]
     """
     Version of the guardrail.
     """
@@ -38666,37 +38666,37 @@ class GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgsDict(Typ
 @pulumi.input_type
 class GetAgentAgentVersionsAgentVersionSummaryGuardrailConfigurationArgs:
     def __init__(__self__, *,
-                 guardrail_identifier: _builtins.str,
-                 guardrail_version: _builtins.str):
+                 guardrail_identifier: pulumi.Input[_builtins.str],
+                 guardrail_version: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str guardrail_identifier: Unique identifier of the guardrail.
-        :param _builtins.str guardrail_version: Version of the guardrail.
+        :param pulumi.Input[_builtins.str] guardrail_identifier: Unique identifier of the guardrail.
+        :param pulumi.Input[_builtins.str] guardrail_version: Version of the guardrail.
         """
         pulumi.set(__self__, "guardrail_identifier", guardrail_identifier)
         pulumi.set(__self__, "guardrail_version", guardrail_version)
 
     @_builtins.property
     @pulumi.getter(name="guardrailIdentifier")
-    def guardrail_identifier(self) -> _builtins.str:
+    def guardrail_identifier(self) -> pulumi.Input[_builtins.str]:
         """
         Unique identifier of the guardrail.
         """
         return pulumi.get(self, "guardrail_identifier")
 
     @guardrail_identifier.setter
-    def guardrail_identifier(self, value: _builtins.str):
+    def guardrail_identifier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "guardrail_identifier", value)
 
     @_builtins.property
     @pulumi.getter(name="guardrailVersion")
-    def guardrail_version(self) -> _builtins.str:
+    def guardrail_version(self) -> pulumi.Input[_builtins.str]:
         """
         Version of the guardrail.
         """
         return pulumi.get(self, "guardrail_version")
 
     @guardrail_version.setter
-    def guardrail_version(self, value: _builtins.str):
+    def guardrail_version(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "guardrail_version", value)
 
 

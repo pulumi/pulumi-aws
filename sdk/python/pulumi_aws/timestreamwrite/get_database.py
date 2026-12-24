@@ -151,7 +151,7 @@ def get_database(name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         table_count=pulumi.get(__ret__, 'table_count'))
 def get_database_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        region: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseResult]:
     """
     Data source for managing an AWS Timestream Write Database.

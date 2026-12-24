@@ -190,7 +190,7 @@ def get_v2_system(arn: Optional[_builtins.str] = None,
         system_id=pulumi.get(__ret__, 'system_id'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_v2_system_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         region: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetV2SystemResult]:
     """
     Data source for reading an AWS Resilience Hub V2 System.

@@ -113,7 +113,7 @@ def get_application_assignments(application_arn: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         region=pulumi.get(__ret__, 'region'))
 def get_application_assignments_output(application_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       region: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApplicationAssignmentsResult]:
     """
     Data source for managing AWS SSO Admin Application Assignments.

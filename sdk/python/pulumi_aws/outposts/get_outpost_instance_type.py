@@ -130,9 +130,9 @@ def get_outpost_instance_type(arn: Optional[_builtins.str] = None,
         preferred_instance_types=pulumi.get(__ret__, 'preferred_instance_types'),
         region=pulumi.get(__ret__, 'region'))
 def get_outpost_instance_type_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                                     instance_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     preferred_instance_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     instance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                     preferred_instance_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                     region: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOutpostInstanceTypeResult]:
     """
     Information about single Outpost Instance Type.

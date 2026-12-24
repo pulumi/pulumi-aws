@@ -86,7 +86,7 @@ def get_serverless_collection_groups(region: Optional[_builtins.str] = None,
     return AwaitableGetServerlessCollectionGroupsResult(
         collection_group_summaries=pulumi.get(__ret__, 'collection_group_summaries'),
         region=pulumi.get(__ret__, 'region'))
-def get_serverless_collection_groups_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_serverless_collection_groups_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServerlessCollectionGroupsResult]:
     """
     Data source for listing AWS OpenSearch Serverless Collection Groups.

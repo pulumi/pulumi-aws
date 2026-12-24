@@ -232,7 +232,7 @@ def get_global_cluster(identifier: Optional[_builtins.str] = None,
         storage_encrypted=pulumi.get(__ret__, 'storage_encrypted'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_global_cluster_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                              region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              region: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGlobalClusterResult]:
     """
     Data source for managing an AWS RDS (Relational Database) Global Cluster.

@@ -19,7 +19,7 @@ import * as utilities from "../utilities";
  * import * as aws from "@pulumi/aws";
  *
  * const example = aws.organizations.getOrganization({});
- * export const accountIds = example.then(example => example.accounts.map(__item => __item.id));
+ * export const accountIds = example.then(example => example.accounts!.map(__item => __item.id));
  * ```
  *
  * ### Limit SNS Topic Access to an Organization
@@ -139,7 +139,7 @@ export interface GetOrganizationResult {
  * import * as aws from "@pulumi/aws";
  *
  * const example = aws.organizations.getOrganization({});
- * export const accountIds = example.then(example => example.accounts.map(__item => __item.id));
+ * export const accountIds = example.then(example => example.accounts!.map(__item => __item.id));
  * ```
  *
  * ### Limit SNS Topic Access to an Organization

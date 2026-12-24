@@ -198,9 +198,9 @@ def get_files_access_point(id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_files_access_point_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  posix_users: pulumi.Input[Optional[Optional[Sequence[Union['GetFilesAccessPointPosixUserArgs', 'GetFilesAccessPointPosixUserArgsDict', 'outputs.GetFilesAccessPointPosixUserResult']]]]] = None,
-                                  region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  root_directories: pulumi.Input[Optional[Optional[Sequence[Union['GetFilesAccessPointRootDirectoryArgs', 'GetFilesAccessPointRootDirectoryArgsDict', 'outputs.GetFilesAccessPointRootDirectoryResult']]]]] = None,
+                                  posix_users: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFilesAccessPointPosixUserArgs', 'GetFilesAccessPointPosixUserArgsDict', 'outputs.GetFilesAccessPointPosixUserResult']]]]] = None,
+                                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                                  root_directories: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFilesAccessPointRootDirectoryArgs', 'GetFilesAccessPointRootDirectoryArgsDict', 'outputs.GetFilesAccessPointRootDirectoryResult']]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFilesAccessPointResult]:
     """
     Data source for managing an S3 Files Access Point.

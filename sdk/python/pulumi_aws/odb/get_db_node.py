@@ -456,7 +456,7 @@ def get_db_node(cloud_vm_cluster_id: Optional[_builtins.str] = None,
         vnic_id=pulumi.get(__ret__, 'vnic_id'))
 def get_db_node_output(cloud_vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                        id: pulumi.Input[Optional[_builtins.str]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbNodeResult]:
     """
     Data source for managing DB nodes linked to cloud vm cluster of Oracle Database@AWS.

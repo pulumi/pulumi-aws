@@ -459,9 +459,9 @@ def get_capacity_block_reservation(filters: Optional[Sequence[Union['GetCapacity
         state=pulumi.get(__ret__, 'state'),
         tags=pulumi.get(__ret__, 'tags'),
         tenancy=pulumi.get(__ret__, 'tenancy'))
-def get_capacity_block_reservation_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCapacityBlockReservationFilterArgs', 'GetCapacityBlockReservationFilterArgsDict', 'outputs.GetCapacityBlockReservationFilterResult']]]]] = None,
-                                          id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_capacity_block_reservation_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCapacityBlockReservationFilterArgs', 'GetCapacityBlockReservationFilterArgsDict', 'outputs.GetCapacityBlockReservationFilterResult']]]]] = None,
+                                          id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          region: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCapacityBlockReservationResult]:
     """
     Information about an existing EC2 Capacity Block reservation.

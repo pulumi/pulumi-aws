@@ -351,7 +351,7 @@ def get_image_version(image_identifier: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_image_version_output(image_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                              image_version: pulumi.Input[Optional[_builtins.str]] = None,
-                             region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             region: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImageVersionResult]:
     """
     Provides details about an AWS Lambda MicroVMs Image Version.

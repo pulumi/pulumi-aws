@@ -919,7 +919,7 @@ def get_autonomous_database(id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         time_of_auto_refresh_start=pulumi.get(__ret__, 'time_of_auto_refresh_start'))
 def get_autonomous_database_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   region: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousDatabaseResult]:
     """
     Provides details about an Oracle Database@AWS Autonomous Database Serverless (ADB-S) instance by its unique identifier.

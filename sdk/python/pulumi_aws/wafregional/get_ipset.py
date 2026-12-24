@@ -97,7 +97,7 @@ def get_ipset(name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         region=pulumi.get(__ret__, 'region'))
 def get_ipset_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIpsetResult]:
     """
     `wafregional.IpSet` Retrieves a WAF Regional IP Set Resource ID.

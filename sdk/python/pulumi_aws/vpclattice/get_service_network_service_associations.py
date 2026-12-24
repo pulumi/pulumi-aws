@@ -121,9 +121,9 @@ def get_service_network_service_associations(region: Optional[_builtins.str] = N
         region=pulumi.get(__ret__, 'region'),
         service_identifier=pulumi.get(__ret__, 'service_identifier'),
         service_network_identifier=pulumi.get(__ret__, 'service_network_identifier'))
-def get_service_network_service_associations_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    service_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    service_network_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_service_network_service_associations_output(region: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    service_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    service_network_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceNetworkServiceAssociationsResult]:
     """
     Data source for listing AWS VPC Lattice Service Network Service Associations.

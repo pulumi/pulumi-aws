@@ -156,10 +156,10 @@ def get_route_tables(filters: Optional[Sequence[Union['GetRouteTablesFilterArgs'
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_route_tables_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRouteTablesFilterArgs', 'GetRouteTablesFilterArgsDict', 'outputs.GetRouteTablesFilterResult']]]]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                            vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_route_tables_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRouteTablesFilterArgs', 'GetRouteTablesFilterArgsDict', 'outputs.GetRouteTablesFilterResult']]]]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
+                            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                            vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouteTablesResult]:
     """
     This resource can be useful for getting back a list of route table IDs to be referenced elsewhere.

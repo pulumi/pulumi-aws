@@ -252,8 +252,8 @@ def get_function_url(function_name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         url_id=pulumi.get(__ret__, 'url_id'))
 def get_function_url_output(function_name: pulumi.Input[Optional[_builtins.str]] = None,
-                            qualifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            qualifier: pulumi.Input[Optional[_builtins.str]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionUrlResult]:
     """
     Provides details about an AWS Lambda Function URL. Use this data source to retrieve information about an existing function URL configuration.

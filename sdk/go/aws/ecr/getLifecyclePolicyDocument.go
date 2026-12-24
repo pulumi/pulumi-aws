@@ -32,7 +32,7 @@ import (
 //			example, err := ecr.GetLifecyclePolicyDocument(ctx, &ecr.GetLifecyclePolicyDocumentArgs{
 //				Rules: []ecr.GetLifecyclePolicyDocumentRule{
 //					{
-//						Selection: {
+//						Selection: ecr.GetLifecyclePolicyDocumentRuleSelection{
 //							TagStatus: "tagged",
 //							TagPrefixLists: []string{
 //								"prod",

@@ -34,7 +34,7 @@ import (
 //			_, err := networkmanager.GetCoreNetworkPolicyDocument(ctx, &networkmanager.GetCoreNetworkPolicyDocumentArgs{
 //				AttachmentPolicies: []networkmanager.GetCoreNetworkPolicyDocumentAttachmentPolicy{
 //					{
-//						Action: {
+//						Action: networkmanager.GetCoreNetworkPolicyDocumentAttachmentPolicyAction{
 //							AssociationMethod: pulumi.StringRef("constant"),
 //							Segment:           pulumi.StringRef("shared"),
 //						},
@@ -50,7 +50,7 @@ import (
 //						ConditionLogic: pulumi.StringRef("or"),
 //					},
 //					{
-//						Action: {
+//						Action: networkmanager.GetCoreNetworkPolicyDocumentAttachmentPolicyAction{
 //							AssociationMethod: pulumi.StringRef("constant"),
 //							Segment:           pulumi.StringRef("prod"),
 //						},

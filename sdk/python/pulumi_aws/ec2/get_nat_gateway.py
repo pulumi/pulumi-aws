@@ -361,13 +361,13 @@ def get_nat_gateway(filters: Optional[Sequence[Union['GetNatGatewayFilterArgs', 
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         tags=pulumi.get(__ret__, 'tags'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_nat_gateway_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNatGatewayFilterArgs', 'GetNatGatewayFilterArgsDict', 'outputs.GetNatGatewayFilterResult']]]]] = None,
-                           id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           subnet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                           vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_nat_gateway_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNatGatewayFilterArgs', 'GetNatGatewayFilterArgsDict', 'outputs.GetNatGatewayFilterResult']]]]] = None,
+                           id: pulumi.Input[Optional[_builtins.str]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
+                           subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                           vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNatGatewayResult]:
     """
     Provides details about a specific VPC NAT Gateway.

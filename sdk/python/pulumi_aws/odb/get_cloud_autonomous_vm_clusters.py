@@ -88,7 +88,7 @@ def get_cloud_autonomous_vm_clusters(region: Optional[_builtins.str] = None,
     return AwaitableGetCloudAutonomousVmClustersResult(
         cloud_autonomous_vm_clusters=pulumi.get(__ret__, 'cloud_autonomous_vm_clusters'),
         region=pulumi.get(__ret__, 'region'))
-def get_cloud_autonomous_vm_clusters_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_cloud_autonomous_vm_clusters_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudAutonomousVmClustersResult]:
     """
     Data source for managing cloud autonomous vm clusters in AWS for Oracle Database@AWS.

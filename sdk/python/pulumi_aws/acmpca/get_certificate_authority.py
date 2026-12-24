@@ -257,8 +257,8 @@ def get_certificate_authority(arn: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         usage_mode=pulumi.get(__ret__, 'usage_mode'))
 def get_certificate_authority_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                                     region: pulumi.Input[Optional[_builtins.str]] = None,
+                                     tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCertificateAuthorityResult]:
     """
     Get information on a AWS Certificate Manager Private Certificate Authority (ACM PCA Certificate Authority).

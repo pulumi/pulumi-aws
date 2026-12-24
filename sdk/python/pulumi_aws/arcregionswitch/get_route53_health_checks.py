@@ -104,7 +104,7 @@ def get_route53_health_checks(plan_arn: Optional[_builtins.str] = None,
         plan_arn=pulumi.get(__ret__, 'plan_arn'),
         region=pulumi.get(__ret__, 'region'))
 def get_route53_health_checks_output(plan_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     region: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoute53HealthChecksResult]:
     """
     Data source for managing Amazon ARC Region Switch Route53 Health Checks.

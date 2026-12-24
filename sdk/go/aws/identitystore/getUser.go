@@ -33,8 +33,8 @@ import (
 //				return err
 //			}
 //			exampleGetUser, err := identitystore.LookupUser(ctx, &identitystore.LookupUserArgs{
-//				AlternateIdentifier: identitystore.GetUserAlternateIdentifier{
-//					UniqueAttribute: identitystore.GetUserAlternateIdentifierUniqueAttribute{
+//				AlternateIdentifier: &identitystore.GetUserAlternateIdentifier{
+//					UniqueAttribute: &identitystore.GetUserAlternateIdentifierUniqueAttribute{
 //						AttributePath:  "UserName",
 //						AttributeValue: "ExampleUser",
 //					},

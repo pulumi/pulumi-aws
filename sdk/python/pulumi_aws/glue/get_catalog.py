@@ -256,7 +256,7 @@ def get_catalog(name: Optional[_builtins.str] = None,
         target_redshift_catalogs=pulumi.get(__ret__, 'target_redshift_catalogs'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_catalog_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCatalogResult]:
     """
     Provides details about an AWS Glue Catalog.

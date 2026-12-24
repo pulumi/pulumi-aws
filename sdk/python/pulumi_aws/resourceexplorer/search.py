@@ -145,8 +145,8 @@ def search(query_string: Optional[_builtins.str] = None,
         resources=pulumi.get(__ret__, 'resources'),
         view_arn=pulumi.get(__ret__, 'view_arn'))
 def search_output(query_string: pulumi.Input[Optional[_builtins.str]] = None,
-                  region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                  view_arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                  view_arn: pulumi.Input[Optional[_builtins.str]] = None,
                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[SearchResult]:
     """
     Data source for managing an AWS Resource Explorer Search.

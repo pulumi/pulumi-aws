@@ -140,7 +140,7 @@ def get_entitlements(application_arn: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'))
 def get_entitlements_output(application_arn: pulumi.Input[Optional[_builtins.str]] = None,
                             filter: pulumi.Input[Optional[Union['GetEntitlementsFilterArgs', 'GetEntitlementsFilterArgsDict', 'outputs.GetEntitlementsFilterResult']]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEntitlementsResult]:
     """
     Lists AWS Account Access Entitlements for a given Application.

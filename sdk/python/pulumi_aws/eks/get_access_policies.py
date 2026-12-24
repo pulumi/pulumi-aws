@@ -89,7 +89,7 @@ def get_access_policies(region: Optional[_builtins.str] = None,
     return AwaitableGetAccessPoliciesResult(
         access_policies=pulumi.get(__ret__, 'access_policies'),
         region=pulumi.get(__ret__, 'region'))
-def get_access_policies_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_access_policies_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessPoliciesResult]:
     """
     Data source for managing AWS EKS (Elastic Kubernetes) Access Policies.

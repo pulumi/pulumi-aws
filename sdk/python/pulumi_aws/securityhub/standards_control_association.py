@@ -244,11 +244,12 @@ class StandardsControlAssociation(pulumi.CustomResource):
         import pulumi
         from typing import Any
         import pulumi_aws as aws
+        import typing
 
         example = aws.securityhub.Account("example")
         iam1 = aws.securityhub.get_standards_control_associations(security_control_id="IAM.1")
         iam1_standards_control_association: list[aws.securityhub.StandardsControlAssociation] = []
-        for iam1_standards_control_association_range in [{"key": k, "value": v} for [k, v] in enumerate({entry: entry for entry in [__item.standards_arn for __item in iam1.standards_control_associations]})]:
+        for iam1_standards_control_association_range in [{"key": k, "value": v} for [k, v] in enumerate({entry: entry for entry in [__item.standards_arn for __item in typing.cast(typing.Iterable, iam1.standards_control_associations)]})]:
             iam1_standards_control_association.append(aws.securityhub.StandardsControlAssociation(f"iam_1-{iam1_standards_control_association_range['key']}",
                 standards_arn=iam1_standards_control_association_range["key"],
                 security_control_id=iam1.security_control_id,
@@ -326,11 +327,12 @@ class StandardsControlAssociation(pulumi.CustomResource):
         import pulumi
         from typing import Any
         import pulumi_aws as aws
+        import typing
 
         example = aws.securityhub.Account("example")
         iam1 = aws.securityhub.get_standards_control_associations(security_control_id="IAM.1")
         iam1_standards_control_association: list[aws.securityhub.StandardsControlAssociation] = []
-        for iam1_standards_control_association_range in [{"key": k, "value": v} for [k, v] in enumerate({entry: entry for entry in [__item.standards_arn for __item in iam1.standards_control_associations]})]:
+        for iam1_standards_control_association_range in [{"key": k, "value": v} for [k, v] in enumerate({entry: entry for entry in [__item.standards_arn for __item in typing.cast(typing.Iterable, iam1.standards_control_associations)]})]:
             iam1_standards_control_association.append(aws.securityhub.StandardsControlAssociation(f"iam_1-{iam1_standards_control_association_range['key']}",
                 standards_arn=iam1_standards_control_association_range["key"],
                 security_control_id=iam1.security_control_id,

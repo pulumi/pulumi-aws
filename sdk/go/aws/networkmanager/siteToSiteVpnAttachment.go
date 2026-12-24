@@ -90,7 +90,7 @@ import (
 // test, err := networkmanager.GetCoreNetworkPolicyDocument(ctx, &networkmanager.GetCoreNetworkPolicyDocumentArgs{
 // AttachmentPolicies: []networkmanager.GetCoreNetworkPolicyDocumentAttachmentPolicy{
 // {
-// Action: {
+// Action: networkmanager.GetCoreNetworkPolicyDocumentAttachmentPolicyAction{
 // AssociationMethod: pulumi.StringRef("constant"),
 // Segment: pulumi.StringRef("shared"),
 // },

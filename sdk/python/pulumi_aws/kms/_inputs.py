@@ -122,18 +122,18 @@ class GrantConstraintArgs:
 
 
 class GetSecretSecretArgsDict(TypedDict):
-    name: _builtins.str
-    payload: _builtins.str
-    context: NotRequired[Mapping[str, _builtins.str]]
-    grant_tokens: NotRequired[Sequence[_builtins.str]]
+    name: pulumi.Input[_builtins.str]
+    payload: pulumi.Input[_builtins.str]
+    context: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    grant_tokens: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetSecretSecretArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 payload: _builtins.str,
-                 context: Optional[Mapping[str, _builtins.str]] = None,
-                 grant_tokens: Optional[Sequence[_builtins.str]] = None):
+                 name: pulumi.Input[_builtins.str],
+                 payload: pulumi.Input[_builtins.str],
+                 context: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 grant_tokens: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "payload", payload)
         if context is not None:
@@ -143,63 +143,63 @@ class GetSecretSecretArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def payload(self) -> _builtins.str:
+    def payload(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "payload")
 
     @payload.setter
-    def payload(self, value: _builtins.str):
+    def payload(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payload", value)
 
     @_builtins.property
     @pulumi.getter
-    def context(self) -> Optional[Mapping[str, _builtins.str]]:
+    def context(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "context")
 
     @context.setter
-    def context(self, value: Optional[Mapping[str, _builtins.str]]):
+    def context(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "context", value)
 
     @_builtins.property
     @pulumi.getter(name="grantTokens")
-    def grant_tokens(self) -> Optional[Sequence[_builtins.str]]:
+    def grant_tokens(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "grant_tokens")
 
     @grant_tokens.setter
-    def grant_tokens(self, value: Optional[Sequence[_builtins.str]]):
+    def grant_tokens(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "grant_tokens", value)
 
 
 class GetSecretsSecretArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name to export this secret under in the attributes.
     """
-    payload: _builtins.str
+    payload: pulumi.Input[_builtins.str]
     """
     Base64 encoded payload, as returned from a KMS encrypt operation.
     """
-    context: NotRequired[Mapping[str, _builtins.str]]
+    context: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Mapping that makes up the Encryption Context for the secret.
     """
-    encryption_algorithm: NotRequired[_builtins.str]
+    encryption_algorithm: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Encryption algorithm used to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key. Valid Values: SYMMETRIC_DEFAULT | RSAES_OAEP_SHA_1 | RSAES_OAEP_SHA_256 | SM2PKE
     """
-    grant_tokens: NotRequired[Sequence[_builtins.str]]
+    grant_tokens: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Grant Tokens for the secret.
     """
-    key_id: NotRequired[_builtins.str]
+    key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     KMS key that AWS KMS uses to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key.
     """
@@ -207,19 +207,19 @@ class GetSecretsSecretArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecretsSecretArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 payload: _builtins.str,
-                 context: Optional[Mapping[str, _builtins.str]] = None,
-                 encryption_algorithm: Optional[_builtins.str] = None,
-                 grant_tokens: Optional[Sequence[_builtins.str]] = None,
-                 key_id: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 payload: pulumi.Input[_builtins.str],
+                 context: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 encryption_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
+                 grant_tokens: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: Name to export this secret under in the attributes.
-        :param _builtins.str payload: Base64 encoded payload, as returned from a KMS encrypt operation.
-        :param Mapping[str, _builtins.str] context: Mapping that makes up the Encryption Context for the secret.
-        :param _builtins.str encryption_algorithm: Encryption algorithm used to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key. Valid Values: SYMMETRIC_DEFAULT | RSAES_OAEP_SHA_1 | RSAES_OAEP_SHA_256 | SM2PKE
-        :param Sequence[_builtins.str] grant_tokens: List of Grant Tokens for the secret.
-        :param _builtins.str key_id: KMS key that AWS KMS uses to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key.
+        :param pulumi.Input[_builtins.str] name: Name to export this secret under in the attributes.
+        :param pulumi.Input[_builtins.str] payload: Base64 encoded payload, as returned from a KMS encrypt operation.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] context: Mapping that makes up the Encryption Context for the secret.
+        :param pulumi.Input[_builtins.str] encryption_algorithm: Encryption algorithm used to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key. Valid Values: SYMMETRIC_DEFAULT | RSAES_OAEP_SHA_1 | RSAES_OAEP_SHA_256 | SM2PKE
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grant_tokens: List of Grant Tokens for the secret.
+        :param pulumi.Input[_builtins.str] key_id: KMS key that AWS KMS uses to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "payload", payload)
@@ -234,74 +234,74 @@ class GetSecretsSecretArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name to export this secret under in the attributes.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def payload(self) -> _builtins.str:
+    def payload(self) -> pulumi.Input[_builtins.str]:
         """
         Base64 encoded payload, as returned from a KMS encrypt operation.
         """
         return pulumi.get(self, "payload")
 
     @payload.setter
-    def payload(self, value: _builtins.str):
+    def payload(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payload", value)
 
     @_builtins.property
     @pulumi.getter
-    def context(self) -> Optional[Mapping[str, _builtins.str]]:
+    def context(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Mapping that makes up the Encryption Context for the secret.
         """
         return pulumi.get(self, "context")
 
     @context.setter
-    def context(self, value: Optional[Mapping[str, _builtins.str]]):
+    def context(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "context", value)
 
     @_builtins.property
     @pulumi.getter(name="encryptionAlgorithm")
-    def encryption_algorithm(self) -> Optional[_builtins.str]:
+    def encryption_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Encryption algorithm used to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key. Valid Values: SYMMETRIC_DEFAULT | RSAES_OAEP_SHA_1 | RSAES_OAEP_SHA_256 | SM2PKE
         """
         return pulumi.get(self, "encryption_algorithm")
 
     @encryption_algorithm.setter
-    def encryption_algorithm(self, value: Optional[_builtins.str]):
+    def encryption_algorithm(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "encryption_algorithm", value)
 
     @_builtins.property
     @pulumi.getter(name="grantTokens")
-    def grant_tokens(self) -> Optional[Sequence[_builtins.str]]:
+    def grant_tokens(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Grant Tokens for the secret.
         """
         return pulumi.get(self, "grant_tokens")
 
     @grant_tokens.setter
-    def grant_tokens(self, value: Optional[Sequence[_builtins.str]]):
+    def grant_tokens(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "grant_tokens", value)
 
     @_builtins.property
     @pulumi.getter(name="keyId")
-    def key_id(self) -> Optional[_builtins.str]:
+    def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         KMS key that AWS KMS uses to decrypt the ciphertext. This parameter is required only when the ciphertext was encrypted under an asymmetric KMS key.
         """
         return pulumi.get(self, "key_id")
 
     @key_id.setter
-    def key_id(self, value: Optional[_builtins.str]):
+    def key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_id", value)
 
 

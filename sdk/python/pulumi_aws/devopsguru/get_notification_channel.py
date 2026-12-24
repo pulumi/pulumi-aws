@@ -119,10 +119,10 @@ def get_notification_channel(filters: Optional[Sequence[Union['GetNotificationCh
         id=pulumi.get(__ret__, 'id'),
         region=pulumi.get(__ret__, 'region'),
         sns=pulumi.get(__ret__, 'sns'))
-def get_notification_channel_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNotificationChannelFilterArgs', 'GetNotificationChannelFilterArgsDict', 'outputs.GetNotificationChannelFilterResult']]]]] = None,
+def get_notification_channel_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNotificationChannelFilterArgs', 'GetNotificationChannelFilterArgsDict', 'outputs.GetNotificationChannelFilterResult']]]]] = None,
                                     id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    sns: pulumi.Input[Optional[Optional[Sequence[Union['GetNotificationChannelSnArgs', 'GetNotificationChannelSnArgsDict', 'outputs.GetNotificationChannelSnResult']]]]] = None,
+                                    region: pulumi.Input[Optional[_builtins.str]] = None,
+                                    sns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNotificationChannelSnArgs', 'GetNotificationChannelSnArgsDict', 'outputs.GetNotificationChannelSnResult']]]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNotificationChannelResult]:
     """
     Data source for managing an AWS DevOps Guru Notification Channel.

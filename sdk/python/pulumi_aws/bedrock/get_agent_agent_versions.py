@@ -104,8 +104,8 @@ def get_agent_agent_versions(agent_id: Optional[_builtins.str] = None,
         agent_version_summaries=pulumi.get(__ret__, 'agent_version_summaries'),
         region=pulumi.get(__ret__, 'region'))
 def get_agent_agent_versions_output(agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    agent_version_summaries: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentAgentVersionsAgentVersionSummaryArgs', 'GetAgentAgentVersionsAgentVersionSummaryArgsDict', 'outputs.GetAgentAgentVersionsAgentVersionSummaryResult']]]]] = None,
-                                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    agent_version_summaries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentAgentVersionsAgentVersionSummaryArgs', 'GetAgentAgentVersionsAgentVersionSummaryArgsDict', 'outputs.GetAgentAgentVersionsAgentVersionSummaryResult']]]]] = None,
+                                    region: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentAgentVersionsResult]:
     """
     Provides details about AWS Bedrock Agents Agent Versions.

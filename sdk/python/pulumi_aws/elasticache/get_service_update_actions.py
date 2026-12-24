@@ -139,10 +139,10 @@ def get_service_update_actions(cache_cluster_id: Optional[_builtins.str] = None,
         replication_group_id=pulumi.get(__ret__, 'replication_group_id'),
         service_update_statuses=pulumi.get(__ret__, 'service_update_statuses'),
         update_actions=pulumi.get(__ret__, 'update_actions'))
-def get_service_update_actions_output(cache_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      replication_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      service_update_statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_service_update_actions_output(cache_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      region: pulumi.Input[Optional[_builtins.str]] = None,
+                                      replication_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      service_update_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceUpdateActionsResult]:
     """
     Provides details about an AWS ElastiCache Service Update Actions for a given Cache Cluster or Replication Group.

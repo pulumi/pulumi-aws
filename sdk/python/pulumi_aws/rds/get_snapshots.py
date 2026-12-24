@@ -186,13 +186,13 @@ def get_snapshots(db_instance_identifier: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         snapshot_type=pulumi.get(__ret__, 'snapshot_type'),
         snapshots=pulumi.get(__ret__, 'snapshots'))
-def get_snapshots_output(db_instance_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         db_snapshot_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSnapshotsFilterArgs', 'GetSnapshotsFilterArgsDict', 'outputs.GetSnapshotsFilterResult']]]]] = None,
-                         include_public: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                         include_shared: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         snapshot_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_snapshots_output(db_instance_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                         db_snapshot_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSnapshotsFilterArgs', 'GetSnapshotsFilterArgsDict', 'outputs.GetSnapshotsFilterResult']]]]] = None,
+                         include_public: pulumi.Input[Optional[_builtins.bool]] = None,
+                         include_shared: pulumi.Input[Optional[_builtins.bool]] = None,
+                         region: pulumi.Input[Optional[_builtins.str]] = None,
+                         snapshot_type: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSnapshotsResult]:
     """
     Provides details about an AWS RDS (Relational Database) Snapshots.

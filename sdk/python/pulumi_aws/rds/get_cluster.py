@@ -582,8 +582,8 @@ def get_cluster(cluster_identifier: Optional[_builtins.str] = None,
         upgrade_rollout_order=pulumi.get(__ret__, 'upgrade_rollout_order'),
         vpc_security_group_ids=pulumi.get(__ret__, 'vpc_security_group_ids'))
 def get_cluster_output(cluster_identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
+                       tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """
     Provides information about an RDS cluster.

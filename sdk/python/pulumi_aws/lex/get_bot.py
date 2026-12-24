@@ -299,8 +299,8 @@ def get_bot(name: Optional[_builtins.str] = None,
         version=pulumi.get(__ret__, 'version'),
         voice_id=pulumi.get(__ret__, 'voice_id'))
 def get_bot_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                   region: pulumi.Input[Optional[_builtins.str]] = None,
+                   version: pulumi.Input[Optional[_builtins.str]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBotResult]:
     """
     Provides details about a specific Amazon Lex Bot.

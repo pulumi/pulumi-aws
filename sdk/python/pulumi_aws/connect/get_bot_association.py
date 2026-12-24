@@ -118,7 +118,7 @@ def get_bot_association(instance_id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'))
 def get_bot_association_output(instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                lex_bot: pulumi.Input[Optional[Union['GetBotAssociationLexBotArgs', 'GetBotAssociationLexBotArgsDict', 'outputs.GetBotAssociationLexBotResult']]] = None,
-                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               region: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBotAssociationResult]:
     """
     Provides details about a specific Lex (V1) Bot associated with an Amazon Connect instance.

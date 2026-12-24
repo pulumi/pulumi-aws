@@ -74,7 +74,7 @@ import (
 //				}
 //				cloudhsmV2Subnets = append(cloudhsmV2Subnets, __res)
 //			}
-//			var splat0 pulumi.IDArray
+//			splat0 := pulumi.IDArray{}
 //			for _, val0 := range cloudhsmV2Subnets {
 //				splat0 = append(splat0, val0.ID())
 //			}

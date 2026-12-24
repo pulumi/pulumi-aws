@@ -191,7 +191,7 @@ def get_v2_service(arn: Optional[_builtins.str] = None,
         regions=pulumi.get(__ret__, 'regions'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_v2_service_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetV2ServiceResult]:
     """
     Data source for reading an AWS Resilience Hub V2 Service.

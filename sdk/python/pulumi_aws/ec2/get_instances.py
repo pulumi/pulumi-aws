@@ -203,10 +203,10 @@ def get_instances(filters: Optional[Sequence[Union['GetInstancesFilterArgs', 'Ge
         private_ips=pulumi.get(__ret__, 'private_ips'),
         public_ips=pulumi.get(__ret__, 'public_ips'),
         region=pulumi.get(__ret__, 'region'))
-def get_instances_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstancesFilterArgs', 'GetInstancesFilterArgsDict', 'outputs.GetInstancesFilterResult']]]]] = None,
-                         instance_state_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                         instance_tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_instances_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstancesFilterArgs', 'GetInstancesFilterArgsDict', 'outputs.GetInstancesFilterResult']]]]] = None,
+                         instance_state_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                         instance_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                         region: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
     Use this data source to get IDs or IPs of Amazon EC2 instances to be referenced elsewhere,

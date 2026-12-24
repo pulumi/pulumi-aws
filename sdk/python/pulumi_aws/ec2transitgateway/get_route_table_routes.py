@@ -131,8 +131,8 @@ def get_route_table_routes(filters: Optional[Sequence[Union['GetRouteTableRoutes
         region=pulumi.get(__ret__, 'region'),
         routes=pulumi.get(__ret__, 'routes'),
         transit_gateway_route_table_id=pulumi.get(__ret__, 'transit_gateway_route_table_id'))
-def get_route_table_routes_output(filters: pulumi.Input[Optional[Sequence[Union['GetRouteTableRoutesFilterArgs', 'GetRouteTableRoutesFilterArgsDict', 'outputs.GetRouteTableRoutesFilterResult']]]] = None,
-                                  region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_route_table_routes_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRouteTableRoutesFilterArgs', 'GetRouteTableRoutesFilterArgsDict', 'outputs.GetRouteTableRoutesFilterResult']]]]] = None,
+                                  region: pulumi.Input[Optional[_builtins.str]] = None,
                                   transit_gateway_route_table_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouteTableRoutesResult]:
     """

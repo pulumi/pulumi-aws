@@ -179,8 +179,8 @@ def get_map(map_name: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_map_output(map_name: pulumi.Input[Optional[_builtins.str]] = None,
-                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                   region: pulumi.Input[Optional[_builtins.str]] = None,
+                   tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMapResult]:
     """
     Retrieve information about a Location Service Map.

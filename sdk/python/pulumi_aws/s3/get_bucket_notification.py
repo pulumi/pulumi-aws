@@ -220,7 +220,7 @@ def get_bucket_notification(bucket: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         topics=pulumi.get(__ret__, 'topics'))
 def get_bucket_notification_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   region: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketNotificationResult]:
     """
     Provides details about the notification configuration of an S3 bucket.

@@ -7197,15 +7197,15 @@ class UserDefinedFunctionResourceUriArgs:
 
 
 class GetScriptDagEdgeArgsDict(TypedDict):
-    source: _builtins.str
+    source: pulumi.Input[_builtins.str]
     """
     ID of the node at which the edge starts.
     """
-    target: _builtins.str
+    target: pulumi.Input[_builtins.str]
     """
     ID of the node at which the edge ends.
     """
-    target_parameter: NotRequired[_builtins.str]
+    target_parameter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Target of the edge.
     """
@@ -7213,13 +7213,13 @@ class GetScriptDagEdgeArgsDict(TypedDict):
 @pulumi.input_type
 class GetScriptDagEdgeArgs:
     def __init__(__self__, *,
-                 source: _builtins.str,
-                 target: _builtins.str,
-                 target_parameter: Optional[_builtins.str] = None):
+                 source: pulumi.Input[_builtins.str],
+                 target: pulumi.Input[_builtins.str],
+                 target_parameter: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str source: ID of the node at which the edge starts.
-        :param _builtins.str target: ID of the node at which the edge ends.
-        :param _builtins.str target_parameter: Target of the edge.
+        :param pulumi.Input[_builtins.str] source: ID of the node at which the edge starts.
+        :param pulumi.Input[_builtins.str] target: ID of the node at which the edge ends.
+        :param pulumi.Input[_builtins.str] target_parameter: Target of the edge.
         """
         pulumi.set(__self__, "source", source)
         pulumi.set(__self__, "target", target)
@@ -7228,55 +7228,55 @@ class GetScriptDagEdgeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> _builtins.str:
+    def source(self) -> pulumi.Input[_builtins.str]:
         """
         ID of the node at which the edge starts.
         """
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: _builtins.str):
+    def source(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "source", value)
 
     @_builtins.property
     @pulumi.getter
-    def target(self) -> _builtins.str:
+    def target(self) -> pulumi.Input[_builtins.str]:
         """
         ID of the node at which the edge ends.
         """
         return pulumi.get(self, "target")
 
     @target.setter
-    def target(self, value: _builtins.str):
+    def target(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "target", value)
 
     @_builtins.property
     @pulumi.getter(name="targetParameter")
-    def target_parameter(self) -> Optional[_builtins.str]:
+    def target_parameter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Target of the edge.
         """
         return pulumi.get(self, "target_parameter")
 
     @target_parameter.setter
-    def target_parameter(self, value: Optional[_builtins.str]):
+    def target_parameter(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_parameter", value)
 
 
 class GetScriptDagNodeArgsDict(TypedDict):
-    args: Sequence['GetScriptDagNodeArgArgsDict']
+    args: pulumi.Input[Sequence[pulumi.Input['GetScriptDagNodeArgArgsDict']]]
     """
     Nested configuration an argument or property of a node. Defined below.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     Node identifier that is unique within the node's graph.
     """
-    node_type: _builtins.str
+    node_type: pulumi.Input[_builtins.str]
     """
     Type of node this is.
     """
-    line_number: NotRequired[_builtins.int]
+    line_number: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Line number of the node.
     """
@@ -7284,15 +7284,15 @@ class GetScriptDagNodeArgsDict(TypedDict):
 @pulumi.input_type
 class GetScriptDagNodeArgs:
     def __init__(__self__, *,
-                 args: Sequence['GetScriptDagNodeArgArgs'],
-                 id: _builtins.str,
-                 node_type: _builtins.str,
-                 line_number: Optional[_builtins.int] = None):
+                 args: pulumi.Input[Sequence[pulumi.Input['GetScriptDagNodeArgArgs']]],
+                 id: pulumi.Input[_builtins.str],
+                 node_type: pulumi.Input[_builtins.str],
+                 line_number: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param Sequence['GetScriptDagNodeArgArgs'] args: Nested configuration an argument or property of a node. Defined below.
-        :param _builtins.str id: Node identifier that is unique within the node's graph.
-        :param _builtins.str node_type: Type of node this is.
-        :param _builtins.int line_number: Line number of the node.
+        :param pulumi.Input[Sequence[pulumi.Input['GetScriptDagNodeArgArgs']]] args: Nested configuration an argument or property of a node. Defined below.
+        :param pulumi.Input[_builtins.str] id: Node identifier that is unique within the node's graph.
+        :param pulumi.Input[_builtins.str] node_type: Type of node this is.
+        :param pulumi.Input[_builtins.int] line_number: Line number of the node.
         """
         pulumi.set(__self__, "args", args)
         pulumi.set(__self__, "id", id)
@@ -7302,63 +7302,63 @@ class GetScriptDagNodeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def args(self) -> Sequence['GetScriptDagNodeArgArgs']:
+    def args(self) -> pulumi.Input[Sequence[pulumi.Input['GetScriptDagNodeArgArgs']]]:
         """
         Nested configuration an argument or property of a node. Defined below.
         """
         return pulumi.get(self, "args")
 
     @args.setter
-    def args(self, value: Sequence['GetScriptDagNodeArgArgs']):
+    def args(self, value: pulumi.Input[Sequence[pulumi.Input['GetScriptDagNodeArgArgs']]]):
         pulumi.set(self, "args", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         Node identifier that is unique within the node's graph.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeType")
-    def node_type(self) -> _builtins.str:
+    def node_type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of node this is.
         """
         return pulumi.get(self, "node_type")
 
     @node_type.setter
-    def node_type(self, value: _builtins.str):
+    def node_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "node_type", value)
 
     @_builtins.property
     @pulumi.getter(name="lineNumber")
-    def line_number(self) -> Optional[_builtins.int]:
+    def line_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Line number of the node.
         """
         return pulumi.get(self, "line_number")
 
     @line_number.setter
-    def line_number(self, value: Optional[_builtins.int]):
+    def line_number(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "line_number", value)
 
 
 class GetScriptDagNodeArgArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the argument or property.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Value of the argument or property.
     """
-    param: NotRequired[_builtins.bool]
+    param: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Boolean if the value is used as a parameter. Defaults to `false`.
     """
@@ -7366,13 +7366,13 @@ class GetScriptDagNodeArgArgsDict(TypedDict):
 @pulumi.input_type
 class GetScriptDagNodeArgArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str,
-                 param: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 param: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name of the argument or property.
-        :param _builtins.str value: Value of the argument or property.
-        :param _builtins.bool param: Boolean if the value is used as a parameter. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] name: Name of the argument or property.
+        :param pulumi.Input[_builtins.str] value: Value of the argument or property.
+        :param pulumi.Input[_builtins.bool] param: Boolean if the value is used as a parameter. Defaults to `false`.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -7381,38 +7381,38 @@ class GetScriptDagNodeArgArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the argument or property.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Value of the argument or property.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def param(self) -> Optional[_builtins.bool]:
+    def param(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Boolean if the value is used as a parameter. Defaults to `false`.
         """
         return pulumi.get(self, "param")
 
     @param.setter
-    def param(self, value: Optional[_builtins.bool]):
+    def param(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "param", value)
 
 

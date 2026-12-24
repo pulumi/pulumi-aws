@@ -691,9 +691,9 @@ def get_function(function_name: Optional[_builtins.str] = None,
         version=pulumi.get(__ret__, 'version'),
         vpc_config=pulumi.get(__ret__, 'vpc_config'))
 def get_function_output(function_name: pulumi.Input[Optional[_builtins.str]] = None,
-                        qualifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                        qualifier: pulumi.Input[Optional[_builtins.str]] = None,
+                        region: pulumi.Input[Optional[_builtins.str]] = None,
+                        tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionResult]:
     """
     Provides details about an AWS Lambda Function. Use this data source to obtain information about an existing Lambda function for use in other resources or as a reference for function configurations.

@@ -32,7 +32,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := lakeformation.LookupPermissions(ctx, &lakeformation.LookupPermissionsArgs{
-//				DataLocation: lakeformation.GetPermissionsDataLocation{
+//				DataLocation: &lakeformation.GetPermissionsDataLocation{
 //					Arn: testAwsLakeformationResource.Arn,
 //				},
 //				Principal: workflowRole.Arn,
@@ -61,7 +61,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := lakeformation.LookupPermissions(ctx, &lakeformation.LookupPermissionsArgs{
-//				Database: lakeformation.GetPermissionsDatabase{
+//				Database: &lakeformation.GetPermissionsDatabase{
 //					Name:      testAwsGlueCatalogDatabase.Name,
 //					CatalogId: "110376042874",
 //				},
@@ -91,7 +91,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := lakeformation.LookupPermissions(ctx, &lakeformation.LookupPermissionsArgs{
-//				LfTagPolicy: lakeformation.GetPermissionsLfTagPolicy{
+//				LfTagPolicy: &lakeformation.GetPermissionsLfTagPolicy{
 //					Expressions: []lakeformation.GetPermissionsLfTagPolicyExpression{
 //						{
 //							Key: "Team",

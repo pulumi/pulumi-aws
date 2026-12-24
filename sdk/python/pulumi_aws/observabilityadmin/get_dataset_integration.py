@@ -137,7 +137,7 @@ def get_dataset_integration(region: Optional[_builtins.str] = None,
         role_arn=pulumi.get(__ret__, 'role_arn'),
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_dataset_integration_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dataset_integration_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatasetIntegrationResult]:
     """
     Provides details about the CloudWatch Observability Admin Dataset Integration for the current account and Region. Reading fails if no dataset integration exists in the Region.

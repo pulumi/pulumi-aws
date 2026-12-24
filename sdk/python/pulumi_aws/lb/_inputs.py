@@ -3990,40 +3990,40 @@ class TargetGroupTargetHealthStateArgs:
 
 
 class GetListenerRuleActionArgsDict(TypedDict):
-    order: _builtins.int
+    order: pulumi.Input[_builtins.int]
     """
     The evaluation order of the action.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of transform.
     """
-    authenticate_cognitos: NotRequired[Sequence['GetListenerRuleActionAuthenticateCognitoArgsDict']]
+    authenticate_cognitos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateCognitoArgsDict']]]]]
     """
     An action to authenticate using Amazon Cognito.
     Detailed below.
     """
-    authenticate_oidcs: NotRequired[Sequence['GetListenerRuleActionAuthenticateOidcArgsDict']]
+    authenticate_oidcs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateOidcArgsDict']]]]]
     """
     An action to authenticate using OIDC.
     Detailed below.
     """
-    fixed_responses: NotRequired[Sequence['GetListenerRuleActionFixedResponseArgsDict']]
+    fixed_responses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionFixedResponseArgsDict']]]]]
     """
     An action to return a fixed response.
     Detailed below.
     """
-    forwards: NotRequired[Sequence['GetListenerRuleActionForwardArgsDict']]
+    forwards: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardArgsDict']]]]]
     """
     An action to forward the request.
     Detailed below.
     """
-    jwt_validations: NotRequired[Sequence['GetListenerRuleActionJwtValidationArgsDict']]
+    jwt_validations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationArgsDict']]]]]
     """
     An action to validate using JWT.
     Detailed below.
     """
-    redirects: NotRequired[Sequence['GetListenerRuleActionRedirectArgsDict']]
+    redirects: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionRedirectArgsDict']]]]]
     """
     An action to redirect the request.
     Detailed below.
@@ -4032,28 +4032,28 @@ class GetListenerRuleActionArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionArgs:
     def __init__(__self__, *,
-                 order: _builtins.int,
-                 type: _builtins.str,
-                 authenticate_cognitos: Optional[Sequence['GetListenerRuleActionAuthenticateCognitoArgs']] = None,
-                 authenticate_oidcs: Optional[Sequence['GetListenerRuleActionAuthenticateOidcArgs']] = None,
-                 fixed_responses: Optional[Sequence['GetListenerRuleActionFixedResponseArgs']] = None,
-                 forwards: Optional[Sequence['GetListenerRuleActionForwardArgs']] = None,
-                 jwt_validations: Optional[Sequence['GetListenerRuleActionJwtValidationArgs']] = None,
-                 redirects: Optional[Sequence['GetListenerRuleActionRedirectArgs']] = None):
+                 order: pulumi.Input[_builtins.int],
+                 type: pulumi.Input[_builtins.str],
+                 authenticate_cognitos: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateCognitoArgs']]]] = None,
+                 authenticate_oidcs: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateOidcArgs']]]] = None,
+                 fixed_responses: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionFixedResponseArgs']]]] = None,
+                 forwards: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardArgs']]]] = None,
+                 jwt_validations: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationArgs']]]] = None,
+                 redirects: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionRedirectArgs']]]] = None):
         """
-        :param _builtins.int order: The evaluation order of the action.
-        :param _builtins.str type: Type of transform.
-        :param Sequence['GetListenerRuleActionAuthenticateCognitoArgs'] authenticate_cognitos: An action to authenticate using Amazon Cognito.
+        :param pulumi.Input[_builtins.int] order: The evaluation order of the action.
+        :param pulumi.Input[_builtins.str] type: Type of transform.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateCognitoArgs']]] authenticate_cognitos: An action to authenticate using Amazon Cognito.
                Detailed below.
-        :param Sequence['GetListenerRuleActionAuthenticateOidcArgs'] authenticate_oidcs: An action to authenticate using OIDC.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateOidcArgs']]] authenticate_oidcs: An action to authenticate using OIDC.
                Detailed below.
-        :param Sequence['GetListenerRuleActionFixedResponseArgs'] fixed_responses: An action to return a fixed response.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionFixedResponseArgs']]] fixed_responses: An action to return a fixed response.
                Detailed below.
-        :param Sequence['GetListenerRuleActionForwardArgs'] forwards: An action to forward the request.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionForwardArgs']]] forwards: An action to forward the request.
                Detailed below.
-        :param Sequence['GetListenerRuleActionJwtValidationArgs'] jwt_validations: An action to validate using JWT.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationArgs']]] jwt_validations: An action to validate using JWT.
                Detailed below.
-        :param Sequence['GetListenerRuleActionRedirectArgs'] redirects: An action to redirect the request.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionRedirectArgs']]] redirects: An action to redirect the request.
                Detailed below.
         """
         pulumi.set(__self__, "order", order)
@@ -4073,31 +4073,31 @@ class GetListenerRuleActionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def order(self) -> _builtins.int:
+    def order(self) -> pulumi.Input[_builtins.int]:
         """
         The evaluation order of the action.
         """
         return pulumi.get(self, "order")
 
     @order.setter
-    def order(self, value: _builtins.int):
+    def order(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of transform.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticateCognitos")
-    def authenticate_cognitos(self) -> Optional[Sequence['GetListenerRuleActionAuthenticateCognitoArgs']]:
+    def authenticate_cognitos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateCognitoArgs']]]]:
         """
         An action to authenticate using Amazon Cognito.
         Detailed below.
@@ -4105,12 +4105,12 @@ class GetListenerRuleActionArgs:
         return pulumi.get(self, "authenticate_cognitos")
 
     @authenticate_cognitos.setter
-    def authenticate_cognitos(self, value: Optional[Sequence['GetListenerRuleActionAuthenticateCognitoArgs']]):
+    def authenticate_cognitos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateCognitoArgs']]]]):
         pulumi.set(self, "authenticate_cognitos", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticateOidcs")
-    def authenticate_oidcs(self) -> Optional[Sequence['GetListenerRuleActionAuthenticateOidcArgs']]:
+    def authenticate_oidcs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateOidcArgs']]]]:
         """
         An action to authenticate using OIDC.
         Detailed below.
@@ -4118,12 +4118,12 @@ class GetListenerRuleActionArgs:
         return pulumi.get(self, "authenticate_oidcs")
 
     @authenticate_oidcs.setter
-    def authenticate_oidcs(self, value: Optional[Sequence['GetListenerRuleActionAuthenticateOidcArgs']]):
+    def authenticate_oidcs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionAuthenticateOidcArgs']]]]):
         pulumi.set(self, "authenticate_oidcs", value)
 
     @_builtins.property
     @pulumi.getter(name="fixedResponses")
-    def fixed_responses(self) -> Optional[Sequence['GetListenerRuleActionFixedResponseArgs']]:
+    def fixed_responses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionFixedResponseArgs']]]]:
         """
         An action to return a fixed response.
         Detailed below.
@@ -4131,12 +4131,12 @@ class GetListenerRuleActionArgs:
         return pulumi.get(self, "fixed_responses")
 
     @fixed_responses.setter
-    def fixed_responses(self, value: Optional[Sequence['GetListenerRuleActionFixedResponseArgs']]):
+    def fixed_responses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionFixedResponseArgs']]]]):
         pulumi.set(self, "fixed_responses", value)
 
     @_builtins.property
     @pulumi.getter
-    def forwards(self) -> Optional[Sequence['GetListenerRuleActionForwardArgs']]:
+    def forwards(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardArgs']]]]:
         """
         An action to forward the request.
         Detailed below.
@@ -4144,12 +4144,12 @@ class GetListenerRuleActionArgs:
         return pulumi.get(self, "forwards")
 
     @forwards.setter
-    def forwards(self, value: Optional[Sequence['GetListenerRuleActionForwardArgs']]):
+    def forwards(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardArgs']]]]):
         pulumi.set(self, "forwards", value)
 
     @_builtins.property
     @pulumi.getter(name="jwtValidations")
-    def jwt_validations(self) -> Optional[Sequence['GetListenerRuleActionJwtValidationArgs']]:
+    def jwt_validations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationArgs']]]]:
         """
         An action to validate using JWT.
         Detailed below.
@@ -4157,12 +4157,12 @@ class GetListenerRuleActionArgs:
         return pulumi.get(self, "jwt_validations")
 
     @jwt_validations.setter
-    def jwt_validations(self, value: Optional[Sequence['GetListenerRuleActionJwtValidationArgs']]):
+    def jwt_validations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationArgs']]]]):
         pulumi.set(self, "jwt_validations", value)
 
     @_builtins.property
     @pulumi.getter
-    def redirects(self) -> Optional[Sequence['GetListenerRuleActionRedirectArgs']]:
+    def redirects(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionRedirectArgs']]]]:
         """
         An action to redirect the request.
         Detailed below.
@@ -4170,41 +4170,41 @@ class GetListenerRuleActionArgs:
         return pulumi.get(self, "redirects")
 
     @redirects.setter
-    def redirects(self, value: Optional[Sequence['GetListenerRuleActionRedirectArgs']]):
+    def redirects(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionRedirectArgs']]]]):
         pulumi.set(self, "redirects", value)
 
 
 class GetListenerRuleActionAuthenticateCognitoArgsDict(TypedDict):
-    authentication_request_extra_params: Mapping[str, _builtins.str]
+    authentication_request_extra_params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
     Set of additional parameters for the request.
     Detailed below.
     """
-    on_unauthenticated_request: _builtins.str
+    on_unauthenticated_request: pulumi.Input[_builtins.str]
     """
     Behavior when the client is not authenticated.
     """
-    scope: _builtins.str
+    scope: pulumi.Input[_builtins.str]
     """
     Set of user claims requested.
     """
-    session_cookie_name: _builtins.str
+    session_cookie_name: pulumi.Input[_builtins.str]
     """
     Name of the cookie used to maintain session information.
     """
-    session_timeout: _builtins.int
+    session_timeout: pulumi.Input[_builtins.int]
     """
     Maximum duration of the authentication session in seconds.
     """
-    user_pool_arn: _builtins.str
+    user_pool_arn: pulumi.Input[_builtins.str]
     """
     ARN of the Cognito user pool.
     """
-    user_pool_client_id: _builtins.str
+    user_pool_client_id: pulumi.Input[_builtins.str]
     """
     ID of the Cognito user pool client.
     """
-    user_pool_domain: _builtins.str
+    user_pool_domain: pulumi.Input[_builtins.str]
     """
     Domain prefix or fully-qualified domain name of the Cognito user pool.
     """
@@ -4212,24 +4212,24 @@ class GetListenerRuleActionAuthenticateCognitoArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionAuthenticateCognitoArgs:
     def __init__(__self__, *,
-                 authentication_request_extra_params: Mapping[str, _builtins.str],
-                 on_unauthenticated_request: _builtins.str,
-                 scope: _builtins.str,
-                 session_cookie_name: _builtins.str,
-                 session_timeout: _builtins.int,
-                 user_pool_arn: _builtins.str,
-                 user_pool_client_id: _builtins.str,
-                 user_pool_domain: _builtins.str):
+                 authentication_request_extra_params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 on_unauthenticated_request: pulumi.Input[_builtins.str],
+                 scope: pulumi.Input[_builtins.str],
+                 session_cookie_name: pulumi.Input[_builtins.str],
+                 session_timeout: pulumi.Input[_builtins.int],
+                 user_pool_arn: pulumi.Input[_builtins.str],
+                 user_pool_client_id: pulumi.Input[_builtins.str],
+                 user_pool_domain: pulumi.Input[_builtins.str]):
         """
-        :param Mapping[str, _builtins.str] authentication_request_extra_params: Set of additional parameters for the request.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] authentication_request_extra_params: Set of additional parameters for the request.
                Detailed below.
-        :param _builtins.str on_unauthenticated_request: Behavior when the client is not authenticated.
-        :param _builtins.str scope: Set of user claims requested.
-        :param _builtins.str session_cookie_name: Name of the cookie used to maintain session information.
-        :param _builtins.int session_timeout: Maximum duration of the authentication session in seconds.
-        :param _builtins.str user_pool_arn: ARN of the Cognito user pool.
-        :param _builtins.str user_pool_client_id: ID of the Cognito user pool client.
-        :param _builtins.str user_pool_domain: Domain prefix or fully-qualified domain name of the Cognito user pool.
+        :param pulumi.Input[_builtins.str] on_unauthenticated_request: Behavior when the client is not authenticated.
+        :param pulumi.Input[_builtins.str] scope: Set of user claims requested.
+        :param pulumi.Input[_builtins.str] session_cookie_name: Name of the cookie used to maintain session information.
+        :param pulumi.Input[_builtins.int] session_timeout: Maximum duration of the authentication session in seconds.
+        :param pulumi.Input[_builtins.str] user_pool_arn: ARN of the Cognito user pool.
+        :param pulumi.Input[_builtins.str] user_pool_client_id: ID of the Cognito user pool client.
+        :param pulumi.Input[_builtins.str] user_pool_domain: Domain prefix or fully-qualified domain name of the Cognito user pool.
         """
         pulumi.set(__self__, "authentication_request_extra_params", authentication_request_extra_params)
         pulumi.set(__self__, "on_unauthenticated_request", on_unauthenticated_request)
@@ -4242,7 +4242,7 @@ class GetListenerRuleActionAuthenticateCognitoArgs:
 
     @_builtins.property
     @pulumi.getter(name="authenticationRequestExtraParams")
-    def authentication_request_extra_params(self) -> Mapping[str, _builtins.str]:
+    def authentication_request_extra_params(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
         Set of additional parameters for the request.
         Detailed below.
@@ -4250,133 +4250,133 @@ class GetListenerRuleActionAuthenticateCognitoArgs:
         return pulumi.get(self, "authentication_request_extra_params")
 
     @authentication_request_extra_params.setter
-    def authentication_request_extra_params(self, value: Mapping[str, _builtins.str]):
+    def authentication_request_extra_params(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "authentication_request_extra_params", value)
 
     @_builtins.property
     @pulumi.getter(name="onUnauthenticatedRequest")
-    def on_unauthenticated_request(self) -> _builtins.str:
+    def on_unauthenticated_request(self) -> pulumi.Input[_builtins.str]:
         """
         Behavior when the client is not authenticated.
         """
         return pulumi.get(self, "on_unauthenticated_request")
 
     @on_unauthenticated_request.setter
-    def on_unauthenticated_request(self, value: _builtins.str):
+    def on_unauthenticated_request(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "on_unauthenticated_request", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> _builtins.str:
+    def scope(self) -> pulumi.Input[_builtins.str]:
         """
         Set of user claims requested.
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: _builtins.str):
+    def scope(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "scope", value)
 
     @_builtins.property
     @pulumi.getter(name="sessionCookieName")
-    def session_cookie_name(self) -> _builtins.str:
+    def session_cookie_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the cookie used to maintain session information.
         """
         return pulumi.get(self, "session_cookie_name")
 
     @session_cookie_name.setter
-    def session_cookie_name(self, value: _builtins.str):
+    def session_cookie_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "session_cookie_name", value)
 
     @_builtins.property
     @pulumi.getter(name="sessionTimeout")
-    def session_timeout(self) -> _builtins.int:
+    def session_timeout(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum duration of the authentication session in seconds.
         """
         return pulumi.get(self, "session_timeout")
 
     @session_timeout.setter
-    def session_timeout(self, value: _builtins.int):
+    def session_timeout(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "session_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="userPoolArn")
-    def user_pool_arn(self) -> _builtins.str:
+    def user_pool_arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of the Cognito user pool.
         """
         return pulumi.get(self, "user_pool_arn")
 
     @user_pool_arn.setter
-    def user_pool_arn(self, value: _builtins.str):
+    def user_pool_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_pool_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="userPoolClientId")
-    def user_pool_client_id(self) -> _builtins.str:
+    def user_pool_client_id(self) -> pulumi.Input[_builtins.str]:
         """
         ID of the Cognito user pool client.
         """
         return pulumi.get(self, "user_pool_client_id")
 
     @user_pool_client_id.setter
-    def user_pool_client_id(self, value: _builtins.str):
+    def user_pool_client_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_pool_client_id", value)
 
     @_builtins.property
     @pulumi.getter(name="userPoolDomain")
-    def user_pool_domain(self) -> _builtins.str:
+    def user_pool_domain(self) -> pulumi.Input[_builtins.str]:
         """
         Domain prefix or fully-qualified domain name of the Cognito user pool.
         """
         return pulumi.get(self, "user_pool_domain")
 
     @user_pool_domain.setter
-    def user_pool_domain(self, value: _builtins.str):
+    def user_pool_domain(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_pool_domain", value)
 
 
 class GetListenerRuleActionAuthenticateOidcArgsDict(TypedDict):
-    authentication_request_extra_params: Mapping[str, _builtins.str]
+    authentication_request_extra_params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
     Set of additional parameters for the request.
     Detailed below.
     """
-    authorization_endpoint: _builtins.str
+    authorization_endpoint: pulumi.Input[_builtins.str]
     """
     The authorization endpoint of the IdP.
     """
-    client_id: _builtins.str
+    client_id: pulumi.Input[_builtins.str]
     """
     OAuth 2.0 client identifier.
     """
-    issuer: _builtins.str
+    issuer: pulumi.Input[_builtins.str]
     """
     Issuer of the JWT.
     """
-    on_unauthenticated_request: _builtins.str
+    on_unauthenticated_request: pulumi.Input[_builtins.str]
     """
     Behavior when the client is not authenticated.
     """
-    scope: _builtins.str
+    scope: pulumi.Input[_builtins.str]
     """
     Set of user claims requested.
     """
-    session_cookie_name: _builtins.str
+    session_cookie_name: pulumi.Input[_builtins.str]
     """
     Name of the cookie used to maintain session information.
     """
-    session_timeout: _builtins.int
+    session_timeout: pulumi.Input[_builtins.int]
     """
     Maximum duration of the authentication session in seconds.
     """
-    token_endpoint: _builtins.str
+    token_endpoint: pulumi.Input[_builtins.str]
     """
     The token endpoint of the IdP.
     """
-    user_info_endpoint: _builtins.str
+    user_info_endpoint: pulumi.Input[_builtins.str]
     """
     The user info endpoint of the IdP.
     """
@@ -4384,28 +4384,28 @@ class GetListenerRuleActionAuthenticateOidcArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionAuthenticateOidcArgs:
     def __init__(__self__, *,
-                 authentication_request_extra_params: Mapping[str, _builtins.str],
-                 authorization_endpoint: _builtins.str,
-                 client_id: _builtins.str,
-                 issuer: _builtins.str,
-                 on_unauthenticated_request: _builtins.str,
-                 scope: _builtins.str,
-                 session_cookie_name: _builtins.str,
-                 session_timeout: _builtins.int,
-                 token_endpoint: _builtins.str,
-                 user_info_endpoint: _builtins.str):
+                 authentication_request_extra_params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 authorization_endpoint: pulumi.Input[_builtins.str],
+                 client_id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str],
+                 on_unauthenticated_request: pulumi.Input[_builtins.str],
+                 scope: pulumi.Input[_builtins.str],
+                 session_cookie_name: pulumi.Input[_builtins.str],
+                 session_timeout: pulumi.Input[_builtins.int],
+                 token_endpoint: pulumi.Input[_builtins.str],
+                 user_info_endpoint: pulumi.Input[_builtins.str]):
         """
-        :param Mapping[str, _builtins.str] authentication_request_extra_params: Set of additional parameters for the request.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] authentication_request_extra_params: Set of additional parameters for the request.
                Detailed below.
-        :param _builtins.str authorization_endpoint: The authorization endpoint of the IdP.
-        :param _builtins.str client_id: OAuth 2.0 client identifier.
-        :param _builtins.str issuer: Issuer of the JWT.
-        :param _builtins.str on_unauthenticated_request: Behavior when the client is not authenticated.
-        :param _builtins.str scope: Set of user claims requested.
-        :param _builtins.str session_cookie_name: Name of the cookie used to maintain session information.
-        :param _builtins.int session_timeout: Maximum duration of the authentication session in seconds.
-        :param _builtins.str token_endpoint: The token endpoint of the IdP.
-        :param _builtins.str user_info_endpoint: The user info endpoint of the IdP.
+        :param pulumi.Input[_builtins.str] authorization_endpoint: The authorization endpoint of the IdP.
+        :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client identifier.
+        :param pulumi.Input[_builtins.str] issuer: Issuer of the JWT.
+        :param pulumi.Input[_builtins.str] on_unauthenticated_request: Behavior when the client is not authenticated.
+        :param pulumi.Input[_builtins.str] scope: Set of user claims requested.
+        :param pulumi.Input[_builtins.str] session_cookie_name: Name of the cookie used to maintain session information.
+        :param pulumi.Input[_builtins.int] session_timeout: Maximum duration of the authentication session in seconds.
+        :param pulumi.Input[_builtins.str] token_endpoint: The token endpoint of the IdP.
+        :param pulumi.Input[_builtins.str] user_info_endpoint: The user info endpoint of the IdP.
         """
         pulumi.set(__self__, "authentication_request_extra_params", authentication_request_extra_params)
         pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
@@ -4420,7 +4420,7 @@ class GetListenerRuleActionAuthenticateOidcArgs:
 
     @_builtins.property
     @pulumi.getter(name="authenticationRequestExtraParams")
-    def authentication_request_extra_params(self) -> Mapping[str, _builtins.str]:
+    def authentication_request_extra_params(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
         Set of additional parameters for the request.
         Detailed below.
@@ -4428,128 +4428,128 @@ class GetListenerRuleActionAuthenticateOidcArgs:
         return pulumi.get(self, "authentication_request_extra_params")
 
     @authentication_request_extra_params.setter
-    def authentication_request_extra_params(self, value: Mapping[str, _builtins.str]):
+    def authentication_request_extra_params(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "authentication_request_extra_params", value)
 
     @_builtins.property
     @pulumi.getter(name="authorizationEndpoint")
-    def authorization_endpoint(self) -> _builtins.str:
+    def authorization_endpoint(self) -> pulumi.Input[_builtins.str]:
         """
         The authorization endpoint of the IdP.
         """
         return pulumi.get(self, "authorization_endpoint")
 
     @authorization_endpoint.setter
-    def authorization_endpoint(self, value: _builtins.str):
+    def authorization_endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "authorization_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="clientId")
-    def client_id(self) -> _builtins.str:
+    def client_id(self) -> pulumi.Input[_builtins.str]:
         """
         OAuth 2.0 client identifier.
         """
         return pulumi.get(self, "client_id")
 
     @client_id.setter
-    def client_id(self, value: _builtins.str):
+    def client_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "client_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def issuer(self) -> _builtins.str:
+    def issuer(self) -> pulumi.Input[_builtins.str]:
         """
         Issuer of the JWT.
         """
         return pulumi.get(self, "issuer")
 
     @issuer.setter
-    def issuer(self, value: _builtins.str):
+    def issuer(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "issuer", value)
 
     @_builtins.property
     @pulumi.getter(name="onUnauthenticatedRequest")
-    def on_unauthenticated_request(self) -> _builtins.str:
+    def on_unauthenticated_request(self) -> pulumi.Input[_builtins.str]:
         """
         Behavior when the client is not authenticated.
         """
         return pulumi.get(self, "on_unauthenticated_request")
 
     @on_unauthenticated_request.setter
-    def on_unauthenticated_request(self, value: _builtins.str):
+    def on_unauthenticated_request(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "on_unauthenticated_request", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> _builtins.str:
+    def scope(self) -> pulumi.Input[_builtins.str]:
         """
         Set of user claims requested.
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: _builtins.str):
+    def scope(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "scope", value)
 
     @_builtins.property
     @pulumi.getter(name="sessionCookieName")
-    def session_cookie_name(self) -> _builtins.str:
+    def session_cookie_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the cookie used to maintain session information.
         """
         return pulumi.get(self, "session_cookie_name")
 
     @session_cookie_name.setter
-    def session_cookie_name(self, value: _builtins.str):
+    def session_cookie_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "session_cookie_name", value)
 
     @_builtins.property
     @pulumi.getter(name="sessionTimeout")
-    def session_timeout(self) -> _builtins.int:
+    def session_timeout(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum duration of the authentication session in seconds.
         """
         return pulumi.get(self, "session_timeout")
 
     @session_timeout.setter
-    def session_timeout(self, value: _builtins.int):
+    def session_timeout(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "session_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenEndpoint")
-    def token_endpoint(self) -> _builtins.str:
+    def token_endpoint(self) -> pulumi.Input[_builtins.str]:
         """
         The token endpoint of the IdP.
         """
         return pulumi.get(self, "token_endpoint")
 
     @token_endpoint.setter
-    def token_endpoint(self, value: _builtins.str):
+    def token_endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "token_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="userInfoEndpoint")
-    def user_info_endpoint(self) -> _builtins.str:
+    def user_info_endpoint(self) -> pulumi.Input[_builtins.str]:
         """
         The user info endpoint of the IdP.
         """
         return pulumi.get(self, "user_info_endpoint")
 
     @user_info_endpoint.setter
-    def user_info_endpoint(self, value: _builtins.str):
+    def user_info_endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_info_endpoint", value)
 
 
 class GetListenerRuleActionFixedResponseArgsDict(TypedDict):
-    content_type: _builtins.str
+    content_type: pulumi.Input[_builtins.str]
     """
     Content type of the response.
     """
-    message_body: _builtins.str
+    message_body: pulumi.Input[_builtins.str]
     """
     Message body of the response.
     """
-    status_code: _builtins.str
+    status_code: pulumi.Input[_builtins.str]
     """
     The HTTP redirect code.
     """
@@ -4557,13 +4557,13 @@ class GetListenerRuleActionFixedResponseArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionFixedResponseArgs:
     def __init__(__self__, *,
-                 content_type: _builtins.str,
-                 message_body: _builtins.str,
-                 status_code: _builtins.str):
+                 content_type: pulumi.Input[_builtins.str],
+                 message_body: pulumi.Input[_builtins.str],
+                 status_code: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str content_type: Content type of the response.
-        :param _builtins.str message_body: Message body of the response.
-        :param _builtins.str status_code: The HTTP redirect code.
+        :param pulumi.Input[_builtins.str] content_type: Content type of the response.
+        :param pulumi.Input[_builtins.str] message_body: Message body of the response.
+        :param pulumi.Input[_builtins.str] status_code: The HTTP redirect code.
         """
         pulumi.set(__self__, "content_type", content_type)
         pulumi.set(__self__, "message_body", message_body)
@@ -4571,48 +4571,48 @@ class GetListenerRuleActionFixedResponseArgs:
 
     @_builtins.property
     @pulumi.getter(name="contentType")
-    def content_type(self) -> _builtins.str:
+    def content_type(self) -> pulumi.Input[_builtins.str]:
         """
         Content type of the response.
         """
         return pulumi.get(self, "content_type")
 
     @content_type.setter
-    def content_type(self, value: _builtins.str):
+    def content_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "content_type", value)
 
     @_builtins.property
     @pulumi.getter(name="messageBody")
-    def message_body(self) -> _builtins.str:
+    def message_body(self) -> pulumi.Input[_builtins.str]:
         """
         Message body of the response.
         """
         return pulumi.get(self, "message_body")
 
     @message_body.setter
-    def message_body(self, value: _builtins.str):
+    def message_body(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "message_body", value)
 
     @_builtins.property
     @pulumi.getter(name="statusCode")
-    def status_code(self) -> _builtins.str:
+    def status_code(self) -> pulumi.Input[_builtins.str]:
         """
         The HTTP redirect code.
         """
         return pulumi.get(self, "status_code")
 
     @status_code.setter
-    def status_code(self, value: _builtins.str):
+    def status_code(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status_code", value)
 
 
 class GetListenerRuleActionForwardArgsDict(TypedDict):
-    stickinesses: NotRequired[Sequence['GetListenerRuleActionForwardStickinessArgsDict']]
+    stickinesses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardStickinessArgsDict']]]]]
     """
     Target group stickiness for the rule.
     Detailed below.
     """
-    target_groups: NotRequired[Sequence['GetListenerRuleActionForwardTargetGroupArgsDict']]
+    target_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardTargetGroupArgsDict']]]]]
     """
     Set of target groups for the action.
     Detailed below.
@@ -4621,12 +4621,12 @@ class GetListenerRuleActionForwardArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionForwardArgs:
     def __init__(__self__, *,
-                 stickinesses: Optional[Sequence['GetListenerRuleActionForwardStickinessArgs']] = None,
-                 target_groups: Optional[Sequence['GetListenerRuleActionForwardTargetGroupArgs']] = None):
+                 stickinesses: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardStickinessArgs']]]] = None,
+                 target_groups: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardTargetGroupArgs']]]] = None):
         """
-        :param Sequence['GetListenerRuleActionForwardStickinessArgs'] stickinesses: Target group stickiness for the rule.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionForwardStickinessArgs']]] stickinesses: Target group stickiness for the rule.
                Detailed below.
-        :param Sequence['GetListenerRuleActionForwardTargetGroupArgs'] target_groups: Set of target groups for the action.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionForwardTargetGroupArgs']]] target_groups: Set of target groups for the action.
                Detailed below.
         """
         if stickinesses is not None:
@@ -4636,7 +4636,7 @@ class GetListenerRuleActionForwardArgs:
 
     @_builtins.property
     @pulumi.getter
-    def stickinesses(self) -> Optional[Sequence['GetListenerRuleActionForwardStickinessArgs']]:
+    def stickinesses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardStickinessArgs']]]]:
         """
         Target group stickiness for the rule.
         Detailed below.
@@ -4644,12 +4644,12 @@ class GetListenerRuleActionForwardArgs:
         return pulumi.get(self, "stickinesses")
 
     @stickinesses.setter
-    def stickinesses(self, value: Optional[Sequence['GetListenerRuleActionForwardStickinessArgs']]):
+    def stickinesses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardStickinessArgs']]]]):
         pulumi.set(self, "stickinesses", value)
 
     @_builtins.property
     @pulumi.getter(name="targetGroups")
-    def target_groups(self) -> Optional[Sequence['GetListenerRuleActionForwardTargetGroupArgs']]:
+    def target_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardTargetGroupArgs']]]]:
         """
         Set of target groups for the action.
         Detailed below.
@@ -4657,16 +4657,16 @@ class GetListenerRuleActionForwardArgs:
         return pulumi.get(self, "target_groups")
 
     @target_groups.setter
-    def target_groups(self, value: Optional[Sequence['GetListenerRuleActionForwardTargetGroupArgs']]):
+    def target_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionForwardTargetGroupArgs']]]]):
         pulumi.set(self, "target_groups", value)
 
 
 class GetListenerRuleActionForwardStickinessArgsDict(TypedDict):
-    duration: _builtins.int
+    duration: pulumi.Input[_builtins.int]
     """
     The time period, in seconds, during which requests from a client should be routed to the same target group.
     """
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Indicates whether target group stickiness is enabled.
     """
@@ -4674,47 +4674,47 @@ class GetListenerRuleActionForwardStickinessArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionForwardStickinessArgs:
     def __init__(__self__, *,
-                 duration: _builtins.int,
-                 enabled: _builtins.bool):
+                 duration: pulumi.Input[_builtins.int],
+                 enabled: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.int duration: The time period, in seconds, during which requests from a client should be routed to the same target group.
-        :param _builtins.bool enabled: Indicates whether target group stickiness is enabled.
+        :param pulumi.Input[_builtins.int] duration: The time period, in seconds, during which requests from a client should be routed to the same target group.
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether target group stickiness is enabled.
         """
         pulumi.set(__self__, "duration", duration)
         pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> _builtins.int:
+    def duration(self) -> pulumi.Input[_builtins.int]:
         """
         The time period, in seconds, during which requests from a client should be routed to the same target group.
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: _builtins.int):
+    def duration(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates whether target group stickiness is enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
 
 class GetListenerRuleActionForwardTargetGroupArgsDict(TypedDict):
-    arn: _builtins.str
+    arn: pulumi.Input[_builtins.str]
     """
     ARN of the Listener Rule.
     Either `arn` or `listener_arn` must be set.
     """
-    weight: _builtins.int
+    weight: pulumi.Input[_builtins.int]
     """
     Weight of the target group.
     """
@@ -4722,19 +4722,19 @@ class GetListenerRuleActionForwardTargetGroupArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionForwardTargetGroupArgs:
     def __init__(__self__, *,
-                 arn: _builtins.str,
-                 weight: _builtins.int):
+                 arn: pulumi.Input[_builtins.str],
+                 weight: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.str arn: ARN of the Listener Rule.
+        :param pulumi.Input[_builtins.str] arn: ARN of the Listener Rule.
                Either `arn` or `listener_arn` must be set.
-        :param _builtins.int weight: Weight of the target group.
+        :param pulumi.Input[_builtins.int] weight: Weight of the target group.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "weight", weight)
 
     @_builtins.property
     @pulumi.getter
-    def arn(self) -> _builtins.str:
+    def arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of the Listener Rule.
         Either `arn` or `listener_arn` must be set.
@@ -4742,32 +4742,32 @@ class GetListenerRuleActionForwardTargetGroupArgs:
         return pulumi.get(self, "arn")
 
     @arn.setter
-    def arn(self, value: _builtins.str):
+    def arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "arn", value)
 
     @_builtins.property
     @pulumi.getter
-    def weight(self) -> _builtins.int:
+    def weight(self) -> pulumi.Input[_builtins.int]:
         """
         Weight of the target group.
         """
         return pulumi.get(self, "weight")
 
     @weight.setter
-    def weight(self, value: _builtins.int):
+    def weight(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "weight", value)
 
 
 class GetListenerRuleActionJwtValidationArgsDict(TypedDict):
-    issuer: _builtins.str
+    issuer: pulumi.Input[_builtins.str]
     """
     Issuer of the JWT.
     """
-    jwks_endpoint: _builtins.str
+    jwks_endpoint: pulumi.Input[_builtins.str]
     """
     JSON Web Key Set (JWKS) endpoint.
     """
-    additional_claims: NotRequired[Sequence['GetListenerRuleActionJwtValidationAdditionalClaimArgsDict']]
+    additional_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationAdditionalClaimArgsDict']]]]]
     """
     Additional claims to validate.
     """
@@ -4775,13 +4775,13 @@ class GetListenerRuleActionJwtValidationArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionJwtValidationArgs:
     def __init__(__self__, *,
-                 issuer: _builtins.str,
-                 jwks_endpoint: _builtins.str,
-                 additional_claims: Optional[Sequence['GetListenerRuleActionJwtValidationAdditionalClaimArgs']] = None):
+                 issuer: pulumi.Input[_builtins.str],
+                 jwks_endpoint: pulumi.Input[_builtins.str],
+                 additional_claims: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationAdditionalClaimArgs']]]] = None):
         """
-        :param _builtins.str issuer: Issuer of the JWT.
-        :param _builtins.str jwks_endpoint: JSON Web Key Set (JWKS) endpoint.
-        :param Sequence['GetListenerRuleActionJwtValidationAdditionalClaimArgs'] additional_claims: Additional claims to validate.
+        :param pulumi.Input[_builtins.str] issuer: Issuer of the JWT.
+        :param pulumi.Input[_builtins.str] jwks_endpoint: JSON Web Key Set (JWKS) endpoint.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationAdditionalClaimArgs']]] additional_claims: Additional claims to validate.
         """
         pulumi.set(__self__, "issuer", issuer)
         pulumi.set(__self__, "jwks_endpoint", jwks_endpoint)
@@ -4790,51 +4790,51 @@ class GetListenerRuleActionJwtValidationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def issuer(self) -> _builtins.str:
+    def issuer(self) -> pulumi.Input[_builtins.str]:
         """
         Issuer of the JWT.
         """
         return pulumi.get(self, "issuer")
 
     @issuer.setter
-    def issuer(self, value: _builtins.str):
+    def issuer(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "issuer", value)
 
     @_builtins.property
     @pulumi.getter(name="jwksEndpoint")
-    def jwks_endpoint(self) -> _builtins.str:
+    def jwks_endpoint(self) -> pulumi.Input[_builtins.str]:
         """
         JSON Web Key Set (JWKS) endpoint.
         """
         return pulumi.get(self, "jwks_endpoint")
 
     @jwks_endpoint.setter
-    def jwks_endpoint(self, value: _builtins.str):
+    def jwks_endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "jwks_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalClaims")
-    def additional_claims(self) -> Optional[Sequence['GetListenerRuleActionJwtValidationAdditionalClaimArgs']]:
+    def additional_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationAdditionalClaimArgs']]]]:
         """
         Additional claims to validate.
         """
         return pulumi.get(self, "additional_claims")
 
     @additional_claims.setter
-    def additional_claims(self, value: Optional[Sequence['GetListenerRuleActionJwtValidationAdditionalClaimArgs']]):
+    def additional_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleActionJwtValidationAdditionalClaimArgs']]]]):
         pulumi.set(self, "additional_claims", value)
 
 
 class GetListenerRuleActionJwtValidationAdditionalClaimArgsDict(TypedDict):
-    format: _builtins.str
+    format: pulumi.Input[_builtins.str]
     """
     Format of the claim value.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the claim to validate.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of source IP addresses in CIDR format for Application Load Balancers
     """
@@ -4842,13 +4842,13 @@ class GetListenerRuleActionJwtValidationAdditionalClaimArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionJwtValidationAdditionalClaimArgs:
     def __init__(__self__, *,
-                 format: _builtins.str,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 format: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str format: Format of the claim value.
-        :param _builtins.str name: Name of the claim to validate.
-        :param Sequence[_builtins.str] values: Set of source IP addresses in CIDR format for Application Load Balancers
+        :param pulumi.Input[_builtins.str] format: Format of the claim value.
+        :param pulumi.Input[_builtins.str] name: Name of the claim to validate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of source IP addresses in CIDR format for Application Load Balancers
         """
         pulumi.set(__self__, "format", format)
         pulumi.set(__self__, "name", name)
@@ -4856,63 +4856,63 @@ class GetListenerRuleActionJwtValidationAdditionalClaimArgs:
 
     @_builtins.property
     @pulumi.getter
-    def format(self) -> _builtins.str:
+    def format(self) -> pulumi.Input[_builtins.str]:
         """
         Format of the claim value.
         """
         return pulumi.get(self, "format")
 
     @format.setter
-    def format(self, value: _builtins.str):
+    def format(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "format", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the claim to validate.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of source IP addresses in CIDR format for Application Load Balancers
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetListenerRuleActionRedirectArgsDict(TypedDict):
-    host: _builtins.str
+    host: pulumi.Input[_builtins.str]
     """
     The hostname.
     """
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     The absolute path, starting with `/`.
     """
-    port: _builtins.str
+    port: pulumi.Input[_builtins.str]
     """
     The port.
     """
-    protocol: _builtins.str
+    protocol: pulumi.Input[_builtins.str]
     """
     The protocol.
     """
-    query: _builtins.str
+    query: pulumi.Input[_builtins.str]
     """
     The query parameters.
     """
-    status_code: _builtins.str
+    status_code: pulumi.Input[_builtins.str]
     """
     The HTTP redirect code.
     """
@@ -4920,19 +4920,19 @@ class GetListenerRuleActionRedirectArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleActionRedirectArgs:
     def __init__(__self__, *,
-                 host: _builtins.str,
-                 path: _builtins.str,
-                 port: _builtins.str,
-                 protocol: _builtins.str,
-                 query: _builtins.str,
-                 status_code: _builtins.str):
+                 host: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str],
+                 port: pulumi.Input[_builtins.str],
+                 protocol: pulumi.Input[_builtins.str],
+                 query: pulumi.Input[_builtins.str],
+                 status_code: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str host: The hostname.
-        :param _builtins.str path: The absolute path, starting with `/`.
-        :param _builtins.str port: The port.
-        :param _builtins.str protocol: The protocol.
-        :param _builtins.str query: The query parameters.
-        :param _builtins.str status_code: The HTTP redirect code.
+        :param pulumi.Input[_builtins.str] host: The hostname.
+        :param pulumi.Input[_builtins.str] path: The absolute path, starting with `/`.
+        :param pulumi.Input[_builtins.str] port: The port.
+        :param pulumi.Input[_builtins.str] protocol: The protocol.
+        :param pulumi.Input[_builtins.str] query: The query parameters.
+        :param pulumi.Input[_builtins.str] status_code: The HTTP redirect code.
         """
         pulumi.set(__self__, "host", host)
         pulumi.set(__self__, "path", path)
@@ -4943,103 +4943,103 @@ class GetListenerRuleActionRedirectArgs:
 
     @_builtins.property
     @pulumi.getter
-    def host(self) -> _builtins.str:
+    def host(self) -> pulumi.Input[_builtins.str]:
         """
         The hostname.
         """
         return pulumi.get(self, "host")
 
     @host.setter
-    def host(self, value: _builtins.str):
+    def host(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         The absolute path, starting with `/`.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> _builtins.str:
+    def port(self) -> pulumi.Input[_builtins.str]:
         """
         The port.
         """
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: _builtins.str):
+    def port(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter
-    def protocol(self) -> _builtins.str:
+    def protocol(self) -> pulumi.Input[_builtins.str]:
         """
         The protocol.
         """
         return pulumi.get(self, "protocol")
 
     @protocol.setter
-    def protocol(self, value: _builtins.str):
+    def protocol(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "protocol", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> _builtins.str:
+    def query(self) -> pulumi.Input[_builtins.str]:
         """
         The query parameters.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: _builtins.str):
+    def query(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="statusCode")
-    def status_code(self) -> _builtins.str:
+    def status_code(self) -> pulumi.Input[_builtins.str]:
         """
         The HTTP redirect code.
         """
         return pulumi.get(self, "status_code")
 
     @status_code.setter
-    def status_code(self, value: _builtins.str):
+    def status_code(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status_code", value)
 
 
 class GetListenerRuleConditionArgsDict(TypedDict):
-    host_headers: NotRequired[Sequence['GetListenerRuleConditionHostHeaderArgsDict']]
+    host_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHostHeaderArgsDict']]]]]
     """
     Host header patterns to match.
     Detailed below.
     """
-    http_headers: NotRequired[Sequence['GetListenerRuleConditionHttpHeaderArgsDict']]
+    http_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpHeaderArgsDict']]]]]
     """
     HTTP header and values to match.
     Detailed below.
     """
-    http_request_methods: NotRequired[Sequence['GetListenerRuleConditionHttpRequestMethodArgsDict']]
+    http_request_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpRequestMethodArgsDict']]]]]
     """
     Contains a single attribute `values`, which contains a set of HTTP request methods.
     """
-    path_patterns: NotRequired[Sequence['GetListenerRuleConditionPathPatternArgsDict']]
+    path_patterns: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionPathPatternArgsDict']]]]]
     """
     Path patterns to compare against the request URL.
     Detailed below.
     """
-    query_strings: NotRequired[Sequence['GetListenerRuleConditionQueryStringArgsDict']]
+    query_strings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringArgsDict']]]]]
     """
     Query string parameters to match.
     Detailed below.
     """
-    source_ips: NotRequired[Sequence['GetListenerRuleConditionSourceIpArgsDict']]
+    source_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionSourceIpArgsDict']]]]]
     """
     Source IP address to match.
     Detailed below.
@@ -5048,23 +5048,23 @@ class GetListenerRuleConditionArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionArgs:
     def __init__(__self__, *,
-                 host_headers: Optional[Sequence['GetListenerRuleConditionHostHeaderArgs']] = None,
-                 http_headers: Optional[Sequence['GetListenerRuleConditionHttpHeaderArgs']] = None,
-                 http_request_methods: Optional[Sequence['GetListenerRuleConditionHttpRequestMethodArgs']] = None,
-                 path_patterns: Optional[Sequence['GetListenerRuleConditionPathPatternArgs']] = None,
-                 query_strings: Optional[Sequence['GetListenerRuleConditionQueryStringArgs']] = None,
-                 source_ips: Optional[Sequence['GetListenerRuleConditionSourceIpArgs']] = None):
+                 host_headers: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHostHeaderArgs']]]] = None,
+                 http_headers: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpHeaderArgs']]]] = None,
+                 http_request_methods: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpRequestMethodArgs']]]] = None,
+                 path_patterns: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionPathPatternArgs']]]] = None,
+                 query_strings: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringArgs']]]] = None,
+                 source_ips: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionSourceIpArgs']]]] = None):
         """
-        :param Sequence['GetListenerRuleConditionHostHeaderArgs'] host_headers: Host header patterns to match.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleConditionHostHeaderArgs']]] host_headers: Host header patterns to match.
                Detailed below.
-        :param Sequence['GetListenerRuleConditionHttpHeaderArgs'] http_headers: HTTP header and values to match.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleConditionHttpHeaderArgs']]] http_headers: HTTP header and values to match.
                Detailed below.
-        :param Sequence['GetListenerRuleConditionHttpRequestMethodArgs'] http_request_methods: Contains a single attribute `values`, which contains a set of HTTP request methods.
-        :param Sequence['GetListenerRuleConditionPathPatternArgs'] path_patterns: Path patterns to compare against the request URL.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleConditionHttpRequestMethodArgs']]] http_request_methods: Contains a single attribute `values`, which contains a set of HTTP request methods.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleConditionPathPatternArgs']]] path_patterns: Path patterns to compare against the request URL.
                Detailed below.
-        :param Sequence['GetListenerRuleConditionQueryStringArgs'] query_strings: Query string parameters to match.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringArgs']]] query_strings: Query string parameters to match.
                Detailed below.
-        :param Sequence['GetListenerRuleConditionSourceIpArgs'] source_ips: Source IP address to match.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleConditionSourceIpArgs']]] source_ips: Source IP address to match.
                Detailed below.
         """
         if host_headers is not None:
@@ -5082,7 +5082,7 @@ class GetListenerRuleConditionArgs:
 
     @_builtins.property
     @pulumi.getter(name="hostHeaders")
-    def host_headers(self) -> Optional[Sequence['GetListenerRuleConditionHostHeaderArgs']]:
+    def host_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHostHeaderArgs']]]]:
         """
         Host header patterns to match.
         Detailed below.
@@ -5090,12 +5090,12 @@ class GetListenerRuleConditionArgs:
         return pulumi.get(self, "host_headers")
 
     @host_headers.setter
-    def host_headers(self, value: Optional[Sequence['GetListenerRuleConditionHostHeaderArgs']]):
+    def host_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHostHeaderArgs']]]]):
         pulumi.set(self, "host_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="httpHeaders")
-    def http_headers(self) -> Optional[Sequence['GetListenerRuleConditionHttpHeaderArgs']]:
+    def http_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpHeaderArgs']]]]:
         """
         HTTP header and values to match.
         Detailed below.
@@ -5103,24 +5103,24 @@ class GetListenerRuleConditionArgs:
         return pulumi.get(self, "http_headers")
 
     @http_headers.setter
-    def http_headers(self, value: Optional[Sequence['GetListenerRuleConditionHttpHeaderArgs']]):
+    def http_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpHeaderArgs']]]]):
         pulumi.set(self, "http_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="httpRequestMethods")
-    def http_request_methods(self) -> Optional[Sequence['GetListenerRuleConditionHttpRequestMethodArgs']]:
+    def http_request_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpRequestMethodArgs']]]]:
         """
         Contains a single attribute `values`, which contains a set of HTTP request methods.
         """
         return pulumi.get(self, "http_request_methods")
 
     @http_request_methods.setter
-    def http_request_methods(self, value: Optional[Sequence['GetListenerRuleConditionHttpRequestMethodArgs']]):
+    def http_request_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionHttpRequestMethodArgs']]]]):
         pulumi.set(self, "http_request_methods", value)
 
     @_builtins.property
     @pulumi.getter(name="pathPatterns")
-    def path_patterns(self) -> Optional[Sequence['GetListenerRuleConditionPathPatternArgs']]:
+    def path_patterns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionPathPatternArgs']]]]:
         """
         Path patterns to compare against the request URL.
         Detailed below.
@@ -5128,12 +5128,12 @@ class GetListenerRuleConditionArgs:
         return pulumi.get(self, "path_patterns")
 
     @path_patterns.setter
-    def path_patterns(self, value: Optional[Sequence['GetListenerRuleConditionPathPatternArgs']]):
+    def path_patterns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionPathPatternArgs']]]]):
         pulumi.set(self, "path_patterns", value)
 
     @_builtins.property
     @pulumi.getter(name="queryStrings")
-    def query_strings(self) -> Optional[Sequence['GetListenerRuleConditionQueryStringArgs']]:
+    def query_strings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringArgs']]]]:
         """
         Query string parameters to match.
         Detailed below.
@@ -5141,12 +5141,12 @@ class GetListenerRuleConditionArgs:
         return pulumi.get(self, "query_strings")
 
     @query_strings.setter
-    def query_strings(self, value: Optional[Sequence['GetListenerRuleConditionQueryStringArgs']]):
+    def query_strings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringArgs']]]]):
         pulumi.set(self, "query_strings", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceIps")
-    def source_ips(self) -> Optional[Sequence['GetListenerRuleConditionSourceIpArgs']]:
+    def source_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionSourceIpArgs']]]]:
         """
         Source IP address to match.
         Detailed below.
@@ -5154,16 +5154,16 @@ class GetListenerRuleConditionArgs:
         return pulumi.get(self, "source_ips")
 
     @source_ips.setter
-    def source_ips(self, value: Optional[Sequence['GetListenerRuleConditionSourceIpArgs']]):
+    def source_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionSourceIpArgs']]]]):
         pulumi.set(self, "source_ips", value)
 
 
 class GetListenerRuleConditionHostHeaderArgsDict(TypedDict):
-    regex_values: Sequence[_builtins.str]
+    regex_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of regular expressions to compare against the request URL.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of source IP addresses in CIDR format for Application Load Balancers
     """
@@ -5171,50 +5171,50 @@ class GetListenerRuleConditionHostHeaderArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionHostHeaderArgs:
     def __init__(__self__, *,
-                 regex_values: Sequence[_builtins.str],
-                 values: Sequence[_builtins.str]):
+                 regex_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] regex_values: Set of regular expressions to compare against the request URL.
-        :param Sequence[_builtins.str] values: Set of source IP addresses in CIDR format for Application Load Balancers
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_values: Set of regular expressions to compare against the request URL.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of source IP addresses in CIDR format for Application Load Balancers
         """
         pulumi.set(__self__, "regex_values", regex_values)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter(name="regexValues")
-    def regex_values(self) -> Sequence[_builtins.str]:
+    def regex_values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of regular expressions to compare against the request URL.
         """
         return pulumi.get(self, "regex_values")
 
     @regex_values.setter
-    def regex_values(self, value: Sequence[_builtins.str]):
+    def regex_values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "regex_values", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of source IP addresses in CIDR format for Application Load Balancers
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetListenerRuleConditionHttpHeaderArgsDict(TypedDict):
-    http_header_name: _builtins.str
+    http_header_name: pulumi.Input[_builtins.str]
     """
     Name of the HTTP header to match.
     """
-    regex_values: Sequence[_builtins.str]
+    regex_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of regular expressions to compare against the request URL.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of source IP addresses in CIDR format for Application Load Balancers
     """
@@ -5222,13 +5222,13 @@ class GetListenerRuleConditionHttpHeaderArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionHttpHeaderArgs:
     def __init__(__self__, *,
-                 http_header_name: _builtins.str,
-                 regex_values: Sequence[_builtins.str],
-                 values: Sequence[_builtins.str]):
+                 http_header_name: pulumi.Input[_builtins.str],
+                 regex_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str http_header_name: Name of the HTTP header to match.
-        :param Sequence[_builtins.str] regex_values: Set of regular expressions to compare against the request URL.
-        :param Sequence[_builtins.str] values: Set of source IP addresses in CIDR format for Application Load Balancers
+        :param pulumi.Input[_builtins.str] http_header_name: Name of the HTTP header to match.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_values: Set of regular expressions to compare against the request URL.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of source IP addresses in CIDR format for Application Load Balancers
         """
         pulumi.set(__self__, "http_header_name", http_header_name)
         pulumi.set(__self__, "regex_values", regex_values)
@@ -5236,43 +5236,43 @@ class GetListenerRuleConditionHttpHeaderArgs:
 
     @_builtins.property
     @pulumi.getter(name="httpHeaderName")
-    def http_header_name(self) -> _builtins.str:
+    def http_header_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the HTTP header to match.
         """
         return pulumi.get(self, "http_header_name")
 
     @http_header_name.setter
-    def http_header_name(self, value: _builtins.str):
+    def http_header_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "http_header_name", value)
 
     @_builtins.property
     @pulumi.getter(name="regexValues")
-    def regex_values(self) -> Sequence[_builtins.str]:
+    def regex_values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of regular expressions to compare against the request URL.
         """
         return pulumi.get(self, "regex_values")
 
     @regex_values.setter
-    def regex_values(self, value: Sequence[_builtins.str]):
+    def regex_values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "regex_values", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of source IP addresses in CIDR format for Application Load Balancers
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetListenerRuleConditionHttpRequestMethodArgsDict(TypedDict):
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of source IP addresses in CIDR format for Application Load Balancers
     """
@@ -5280,31 +5280,31 @@ class GetListenerRuleConditionHttpRequestMethodArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionHttpRequestMethodArgs:
     def __init__(__self__, *,
-                 values: Sequence[_builtins.str]):
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] values: Set of source IP addresses in CIDR format for Application Load Balancers
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of source IP addresses in CIDR format for Application Load Balancers
         """
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of source IP addresses in CIDR format for Application Load Balancers
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetListenerRuleConditionPathPatternArgsDict(TypedDict):
-    regex_values: Sequence[_builtins.str]
+    regex_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of regular expressions to compare against the request URL.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of source IP addresses in CIDR format for Application Load Balancers
     """
@@ -5312,42 +5312,42 @@ class GetListenerRuleConditionPathPatternArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionPathPatternArgs:
     def __init__(__self__, *,
-                 regex_values: Sequence[_builtins.str],
-                 values: Sequence[_builtins.str]):
+                 regex_values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] regex_values: Set of regular expressions to compare against the request URL.
-        :param Sequence[_builtins.str] values: Set of source IP addresses in CIDR format for Application Load Balancers
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regex_values: Set of regular expressions to compare against the request URL.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of source IP addresses in CIDR format for Application Load Balancers
         """
         pulumi.set(__self__, "regex_values", regex_values)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter(name="regexValues")
-    def regex_values(self) -> Sequence[_builtins.str]:
+    def regex_values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of regular expressions to compare against the request URL.
         """
         return pulumi.get(self, "regex_values")
 
     @regex_values.setter
-    def regex_values(self, value: Sequence[_builtins.str]):
+    def regex_values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "regex_values", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of source IP addresses in CIDR format for Application Load Balancers
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetListenerRuleConditionQueryStringArgsDict(TypedDict):
-    values: NotRequired[Sequence['GetListenerRuleConditionQueryStringValueArgsDict']]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringValueArgsDict']]]]]
     """
     Set of source IP addresses in CIDR format for Application Load Balancers
     """
@@ -5355,32 +5355,32 @@ class GetListenerRuleConditionQueryStringArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionQueryStringArgs:
     def __init__(__self__, *,
-                 values: Optional[Sequence['GetListenerRuleConditionQueryStringValueArgs']] = None):
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringValueArgs']]]] = None):
         """
-        :param Sequence['GetListenerRuleConditionQueryStringValueArgs'] values: Set of source IP addresses in CIDR format for Application Load Balancers
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringValueArgs']]] values: Set of source IP addresses in CIDR format for Application Load Balancers
         """
         if values is not None:
             pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence['GetListenerRuleConditionQueryStringValueArgs']]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringValueArgs']]]]:
         """
         Set of source IP addresses in CIDR format for Application Load Balancers
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence['GetListenerRuleConditionQueryStringValueArgs']]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleConditionQueryStringValueArgs']]]]):
         pulumi.set(self, "values", value)
 
 
 class GetListenerRuleConditionQueryStringValueArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Key of query parameter
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Value of query parameter
     """
@@ -5388,46 +5388,46 @@ class GetListenerRuleConditionQueryStringValueArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionQueryStringValueArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Key of query parameter
-        :param _builtins.str value: Value of query parameter
+        :param pulumi.Input[_builtins.str] key: Key of query parameter
+        :param pulumi.Input[_builtins.str] value: Value of query parameter
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Key of query parameter
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Value of query parameter
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetListenerRuleConditionSourceIpArgsDict(TypedDict):
-    ip_address_type: _builtins.str
+    ip_address_type: pulumi.Input[_builtins.str]
     """
     IP address type for Network Load Balancers.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of source IP addresses in CIDR format for Application Load Balancers
     """
@@ -5435,50 +5435,50 @@ class GetListenerRuleConditionSourceIpArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleConditionSourceIpArgs:
     def __init__(__self__, *,
-                 ip_address_type: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 ip_address_type: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str ip_address_type: IP address type for Network Load Balancers.
-        :param Sequence[_builtins.str] values: Set of source IP addresses in CIDR format for Application Load Balancers
+        :param pulumi.Input[_builtins.str] ip_address_type: IP address type for Network Load Balancers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Set of source IP addresses in CIDR format for Application Load Balancers
         """
         pulumi.set(__self__, "ip_address_type", ip_address_type)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter(name="ipAddressType")
-    def ip_address_type(self) -> _builtins.str:
+    def ip_address_type(self) -> pulumi.Input[_builtins.str]:
         """
         IP address type for Network Load Balancers.
         """
         return pulumi.get(self, "ip_address_type")
 
     @ip_address_type.setter
-    def ip_address_type(self, value: _builtins.str):
+    def ip_address_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ip_address_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of source IP addresses in CIDR format for Application Load Balancers
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetListenerRuleTransformArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of transform.
     """
-    host_header_rewrite_configs: NotRequired[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigArgsDict']]
+    host_header_rewrite_configs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigArgsDict']]]]]
     """
     Block for host header rewrite. Detailed below.
     """
-    url_rewrite_configs: NotRequired[Sequence['GetListenerRuleTransformUrlRewriteConfigArgsDict']]
+    url_rewrite_configs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigArgsDict']]]]]
     """
     Block for URL rewrite. Detailed below.
     """
@@ -5486,13 +5486,13 @@ class GetListenerRuleTransformArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleTransformArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 host_header_rewrite_configs: Optional[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigArgs']] = None,
-                 url_rewrite_configs: Optional[Sequence['GetListenerRuleTransformUrlRewriteConfigArgs']] = None):
+                 type: pulumi.Input[_builtins.str],
+                 host_header_rewrite_configs: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigArgs']]]] = None,
+                 url_rewrite_configs: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigArgs']]]] = None):
         """
-        :param _builtins.str type: Type of transform.
-        :param Sequence['GetListenerRuleTransformHostHeaderRewriteConfigArgs'] host_header_rewrite_configs: Block for host header rewrite. Detailed below.
-        :param Sequence['GetListenerRuleTransformUrlRewriteConfigArgs'] url_rewrite_configs: Block for URL rewrite. Detailed below.
+        :param pulumi.Input[_builtins.str] type: Type of transform.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigArgs']]] host_header_rewrite_configs: Block for host header rewrite. Detailed below.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigArgs']]] url_rewrite_configs: Block for URL rewrite. Detailed below.
         """
         pulumi.set(__self__, "type", type)
         if host_header_rewrite_configs is not None:
@@ -5502,43 +5502,43 @@ class GetListenerRuleTransformArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of transform.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="hostHeaderRewriteConfigs")
-    def host_header_rewrite_configs(self) -> Optional[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigArgs']]:
+    def host_header_rewrite_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigArgs']]]]:
         """
         Block for host header rewrite. Detailed below.
         """
         return pulumi.get(self, "host_header_rewrite_configs")
 
     @host_header_rewrite_configs.setter
-    def host_header_rewrite_configs(self, value: Optional[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigArgs']]):
+    def host_header_rewrite_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigArgs']]]]):
         pulumi.set(self, "host_header_rewrite_configs", value)
 
     @_builtins.property
     @pulumi.getter(name="urlRewriteConfigs")
-    def url_rewrite_configs(self) -> Optional[Sequence['GetListenerRuleTransformUrlRewriteConfigArgs']]:
+    def url_rewrite_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigArgs']]]]:
         """
         Block for URL rewrite. Detailed below.
         """
         return pulumi.get(self, "url_rewrite_configs")
 
     @url_rewrite_configs.setter
-    def url_rewrite_configs(self, value: Optional[Sequence['GetListenerRuleTransformUrlRewriteConfigArgs']]):
+    def url_rewrite_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigArgs']]]]):
         pulumi.set(self, "url_rewrite_configs", value)
 
 
 class GetListenerRuleTransformHostHeaderRewriteConfigArgsDict(TypedDict):
-    rewrites: NotRequired[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgsDict']]
+    rewrites: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgsDict']]]]]
     """
     Block for URL rewrite configuration. Detailed below.
     """
@@ -5546,32 +5546,32 @@ class GetListenerRuleTransformHostHeaderRewriteConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleTransformHostHeaderRewriteConfigArgs:
     def __init__(__self__, *,
-                 rewrites: Optional[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs']] = None):
+                 rewrites: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs']]]] = None):
         """
-        :param Sequence['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs'] rewrites: Block for URL rewrite configuration. Detailed below.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs']]] rewrites: Block for URL rewrite configuration. Detailed below.
         """
         if rewrites is not None:
             pulumi.set(__self__, "rewrites", rewrites)
 
     @_builtins.property
     @pulumi.getter
-    def rewrites(self) -> Optional[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs']]:
+    def rewrites(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs']]]]:
         """
         Block for URL rewrite configuration. Detailed below.
         """
         return pulumi.get(self, "rewrites")
 
     @rewrites.setter
-    def rewrites(self, value: Optional[Sequence['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs']]):
+    def rewrites(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs']]]]):
         pulumi.set(self, "rewrites", value)
 
 
 class GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgsDict(TypedDict):
-    regex: _builtins.str
+    regex: pulumi.Input[_builtins.str]
     """
     Regular expression to match in the input string.
     """
-    replace: _builtins.str
+    replace: pulumi.Input[_builtins.str]
     """
     Replacement string to use when rewriting the matched input.
     """
@@ -5579,42 +5579,42 @@ class GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleTransformHostHeaderRewriteConfigRewriteArgs:
     def __init__(__self__, *,
-                 regex: _builtins.str,
-                 replace: _builtins.str):
+                 regex: pulumi.Input[_builtins.str],
+                 replace: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str regex: Regular expression to match in the input string.
-        :param _builtins.str replace: Replacement string to use when rewriting the matched input.
+        :param pulumi.Input[_builtins.str] regex: Regular expression to match in the input string.
+        :param pulumi.Input[_builtins.str] replace: Replacement string to use when rewriting the matched input.
         """
         pulumi.set(__self__, "regex", regex)
         pulumi.set(__self__, "replace", replace)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> _builtins.str:
+    def regex(self) -> pulumi.Input[_builtins.str]:
         """
         Regular expression to match in the input string.
         """
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: _builtins.str):
+    def regex(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "regex", value)
 
     @_builtins.property
     @pulumi.getter
-    def replace(self) -> _builtins.str:
+    def replace(self) -> pulumi.Input[_builtins.str]:
         """
         Replacement string to use when rewriting the matched input.
         """
         return pulumi.get(self, "replace")
 
     @replace.setter
-    def replace(self, value: _builtins.str):
+    def replace(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "replace", value)
 
 
 class GetListenerRuleTransformUrlRewriteConfigArgsDict(TypedDict):
-    rewrites: NotRequired[Sequence['GetListenerRuleTransformUrlRewriteConfigRewriteArgsDict']]
+    rewrites: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigRewriteArgsDict']]]]]
     """
     Block for URL rewrite configuration. Detailed below.
     """
@@ -5622,32 +5622,32 @@ class GetListenerRuleTransformUrlRewriteConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleTransformUrlRewriteConfigArgs:
     def __init__(__self__, *,
-                 rewrites: Optional[Sequence['GetListenerRuleTransformUrlRewriteConfigRewriteArgs']] = None):
+                 rewrites: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigRewriteArgs']]]] = None):
         """
-        :param Sequence['GetListenerRuleTransformUrlRewriteConfigRewriteArgs'] rewrites: Block for URL rewrite configuration. Detailed below.
+        :param pulumi.Input[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigRewriteArgs']]] rewrites: Block for URL rewrite configuration. Detailed below.
         """
         if rewrites is not None:
             pulumi.set(__self__, "rewrites", rewrites)
 
     @_builtins.property
     @pulumi.getter
-    def rewrites(self) -> Optional[Sequence['GetListenerRuleTransformUrlRewriteConfigRewriteArgs']]:
+    def rewrites(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigRewriteArgs']]]]:
         """
         Block for URL rewrite configuration. Detailed below.
         """
         return pulumi.get(self, "rewrites")
 
     @rewrites.setter
-    def rewrites(self, value: Optional[Sequence['GetListenerRuleTransformUrlRewriteConfigRewriteArgs']]):
+    def rewrites(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetListenerRuleTransformUrlRewriteConfigRewriteArgs']]]]):
         pulumi.set(self, "rewrites", value)
 
 
 class GetListenerRuleTransformUrlRewriteConfigRewriteArgsDict(TypedDict):
-    regex: _builtins.str
+    regex: pulumi.Input[_builtins.str]
     """
     Regular expression to match in the input string.
     """
-    replace: _builtins.str
+    replace: pulumi.Input[_builtins.str]
     """
     Replacement string to use when rewriting the matched input.
     """
@@ -5655,37 +5655,37 @@ class GetListenerRuleTransformUrlRewriteConfigRewriteArgsDict(TypedDict):
 @pulumi.input_type
 class GetListenerRuleTransformUrlRewriteConfigRewriteArgs:
     def __init__(__self__, *,
-                 regex: _builtins.str,
-                 replace: _builtins.str):
+                 regex: pulumi.Input[_builtins.str],
+                 replace: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str regex: Regular expression to match in the input string.
-        :param _builtins.str replace: Replacement string to use when rewriting the matched input.
+        :param pulumi.Input[_builtins.str] regex: Regular expression to match in the input string.
+        :param pulumi.Input[_builtins.str] replace: Replacement string to use when rewriting the matched input.
         """
         pulumi.set(__self__, "regex", regex)
         pulumi.set(__self__, "replace", replace)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> _builtins.str:
+    def regex(self) -> pulumi.Input[_builtins.str]:
         """
         Regular expression to match in the input string.
         """
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: _builtins.str):
+    def regex(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "regex", value)
 
     @_builtins.property
     @pulumi.getter
-    def replace(self) -> _builtins.str:
+    def replace(self) -> pulumi.Input[_builtins.str]:
         """
         Replacement string to use when rewriting the matched input.
         """
         return pulumi.get(self, "replace")
 
     @replace.setter
-    def replace(self, value: _builtins.str):
+    def replace(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "replace", value)
 
 

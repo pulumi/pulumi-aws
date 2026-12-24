@@ -309,9 +309,9 @@ def get_infrastructure_configuration(arn: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         terminate_instance_on_failure=pulumi.get(__ret__, 'terminate_instance_on_failure'))
 def get_infrastructure_configuration_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            resource_tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                                            tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                                            region: pulumi.Input[Optional[_builtins.str]] = None,
+                                            resource_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                                            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInfrastructureConfigurationResult]:
     """
     Provides details about an Image Builder Infrastructure Configuration.

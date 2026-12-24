@@ -128,8 +128,8 @@ def get_bucket_object_lock_configuration(bucket: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         rules=pulumi.get(__ret__, 'rules'))
 def get_bucket_object_lock_configuration_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                                                expected_bucket_owner: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                expected_bucket_owner: pulumi.Input[Optional[_builtins.str]] = None,
+                                                region: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketObjectLockConfigurationResult]:
     """
     Provides details about an AWS S3 (Simple Storage) Bucket Object Lock Configuration.

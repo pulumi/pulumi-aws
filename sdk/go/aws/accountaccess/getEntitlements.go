@@ -31,9 +31,9 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := accountaccess.GetEntitlements(ctx, &accountaccess.GetEntitlementsArgs{
 //				Filter: accountaccess.GetEntitlementsFilter{
-//					PrincipalRole: accountaccess.GetEntitlementsFilterPrincipalRole{
-//						Principal: accountaccess.GetEntitlementsFilterPrincipalRolePrincipal{
-//							IdentityCenter: accountaccess.GetEntitlementsFilterPrincipalRolePrincipalIdentityCenter{
+//					PrincipalRole: &accountaccess.GetEntitlementsFilterPrincipalRole{
+//						Principal: &accountaccess.GetEntitlementsFilterPrincipalRolePrincipal{
+//							IdentityCenter: &accountaccess.GetEntitlementsFilterPrincipalRolePrincipalIdentityCenter{
 //								UserId: pulumi.StringRef("11111111-2222-3333-4444-555555555555"),
 //							},
 //						},
@@ -66,7 +66,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := accountaccess.GetEntitlements(ctx, &accountaccess.GetEntitlementsArgs{
 //				Filter: accountaccess.GetEntitlementsFilter{
-//					PrincipalRole: accountaccess.GetEntitlementsFilterPrincipalRole{
+//					PrincipalRole: &accountaccess.GetEntitlementsFilterPrincipalRole{
 //						AccountId: pulumi.StringRef("123456789012"),
 //					},
 //				},

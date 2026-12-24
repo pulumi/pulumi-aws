@@ -375,11 +375,11 @@ class ServiceIntegrationOpsCenterArgs:
 
 
 class GetNotificationChannelFilterArgsDict(TypedDict):
-    message_types: Sequence[_builtins.str]
+    message_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Events to receive notifications for.
     """
-    severities: Sequence[_builtins.str]
+    severities: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Severity levels to receive notifications for.
     """
@@ -387,42 +387,42 @@ class GetNotificationChannelFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetNotificationChannelFilterArgs:
     def __init__(__self__, *,
-                 message_types: Sequence[_builtins.str],
-                 severities: Sequence[_builtins.str]):
+                 message_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 severities: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] message_types: Events to receive notifications for.
-        :param Sequence[_builtins.str] severities: Severity levels to receive notifications for.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] message_types: Events to receive notifications for.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] severities: Severity levels to receive notifications for.
         """
         pulumi.set(__self__, "message_types", message_types)
         pulumi.set(__self__, "severities", severities)
 
     @_builtins.property
     @pulumi.getter(name="messageTypes")
-    def message_types(self) -> Sequence[_builtins.str]:
+    def message_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Events to receive notifications for.
         """
         return pulumi.get(self, "message_types")
 
     @message_types.setter
-    def message_types(self, value: Sequence[_builtins.str]):
+    def message_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "message_types", value)
 
     @_builtins.property
     @pulumi.getter
-    def severities(self) -> Sequence[_builtins.str]:
+    def severities(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Severity levels to receive notifications for.
         """
         return pulumi.get(self, "severities")
 
     @severities.setter
-    def severities(self, value: Sequence[_builtins.str]):
+    def severities(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "severities", value)
 
 
 class GetNotificationChannelSnArgsDict(TypedDict):
-    topic_arn: _builtins.str
+    topic_arn: pulumi.Input[_builtins.str]
     """
     ARN of an Amazon Simple Notification Service topic.
     """
@@ -430,22 +430,22 @@ class GetNotificationChannelSnArgsDict(TypedDict):
 @pulumi.input_type
 class GetNotificationChannelSnArgs:
     def __init__(__self__, *,
-                 topic_arn: _builtins.str):
+                 topic_arn: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str topic_arn: ARN of an Amazon Simple Notification Service topic.
+        :param pulumi.Input[_builtins.str] topic_arn: ARN of an Amazon Simple Notification Service topic.
         """
         pulumi.set(__self__, "topic_arn", topic_arn)
 
     @_builtins.property
     @pulumi.getter(name="topicArn")
-    def topic_arn(self) -> _builtins.str:
+    def topic_arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of an Amazon Simple Notification Service topic.
         """
         return pulumi.get(self, "topic_arn")
 
     @topic_arn.setter
-    def topic_arn(self, value: _builtins.str):
+    def topic_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "topic_arn", value)
 
 

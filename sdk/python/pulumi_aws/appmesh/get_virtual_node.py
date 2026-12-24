@@ -206,10 +206,10 @@ def get_virtual_node(mesh_name: Optional[_builtins.str] = None,
         specs=pulumi.get(__ret__, 'specs'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_virtual_node_output(mesh_name: pulumi.Input[Optional[_builtins.str]] = None,
-                            mesh_owner: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            mesh_owner: pulumi.Input[Optional[_builtins.str]] = None,
                             name: pulumi.Input[Optional[_builtins.str]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
+                            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVirtualNodeResult]:
     """
     Data source for managing an AWS App Mesh Virtual Node.

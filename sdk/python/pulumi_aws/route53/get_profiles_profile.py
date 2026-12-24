@@ -185,9 +185,9 @@ def get_profiles_profile(id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         status_message=pulumi.get(__ret__, 'status_message'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_profiles_profile_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_profiles_profile_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                name: pulumi.Input[Optional[_builtins.str]] = None,
+                                region: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProfilesProfileResult]:
     """
     Provides details about an AWS Route 53 Profile.

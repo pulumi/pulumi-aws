@@ -115,7 +115,7 @@ def get_configuration_profiles(application_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         region=pulumi.get(__ret__, 'region'))
 def get_configuration_profiles_output(application_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      region: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConfigurationProfilesResult]:
     """
     Provides access to all Configuration Properties for an AppConfig Application. This will allow you to pass Configuration

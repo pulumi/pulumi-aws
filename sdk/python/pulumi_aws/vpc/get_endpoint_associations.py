@@ -99,7 +99,7 @@ def get_endpoint_associations(region: Optional[_builtins.str] = None,
         associations=pulumi.get(__ret__, 'associations'),
         region=pulumi.get(__ret__, 'region'),
         vpc_endpoint_id=pulumi.get(__ret__, 'vpc_endpoint_id'))
-def get_endpoint_associations_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_endpoint_associations_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                                      vpc_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEndpointAssociationsResult]:
     """

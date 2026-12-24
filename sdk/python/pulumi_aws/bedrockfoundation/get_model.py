@@ -201,7 +201,7 @@ def get_model(model_id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         response_streaming_supported=pulumi.get(__ret__, 'response_streaming_supported'))
 def get_model_output(model_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelResult]:
     """
     Provides details about an AWS Bedrock Foundation Model.

@@ -149,9 +149,9 @@ def get_vpcs(filters: Optional[Sequence[Union['GetVpcsFilterArgs', 'GetVpcsFilte
         ids=pulumi.get(__ret__, 'ids'),
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_vpcs_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVpcsFilterArgs', 'GetVpcsFilterArgsDict', 'outputs.GetVpcsFilterResult']]]]] = None,
-                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_vpcs_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVpcsFilterArgs', 'GetVpcsFilterArgsDict', 'outputs.GetVpcsFilterResult']]]]] = None,
+                    region: pulumi.Input[Optional[_builtins.str]] = None,
+                    tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcsResult]:
     """
     This resource can be useful for getting back a list of VPC IDs for a region.

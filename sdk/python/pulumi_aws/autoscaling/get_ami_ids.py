@@ -143,9 +143,9 @@ def get_ami_ids(filters: Optional[Sequence[Union['GetAmiIdsFilterArgs', 'GetAmiI
         id=pulumi.get(__ret__, 'id'),
         names=pulumi.get(__ret__, 'names'),
         region=pulumi.get(__ret__, 'region'))
-def get_ami_ids_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAmiIdsFilterArgs', 'GetAmiIdsFilterArgsDict', 'outputs.GetAmiIdsFilterResult']]]]] = None,
-                       names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ami_ids_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAmiIdsFilterArgs', 'GetAmiIdsFilterArgsDict', 'outputs.GetAmiIdsFilterResult']]]]] = None,
+                       names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAmiIdsResult]:
     """
     The Auto Scaling groups data source allows access to the list of AWS

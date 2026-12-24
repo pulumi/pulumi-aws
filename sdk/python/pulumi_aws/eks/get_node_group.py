@@ -360,8 +360,8 @@ def get_node_group(cluster_name: Optional[_builtins.str] = None,
         warm_pool_configs=pulumi.get(__ret__, 'warm_pool_configs'))
 def get_node_group_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                           node_group_name: pulumi.Input[Optional[_builtins.str]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
+                          tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNodeGroupResult]:
     """
     Retrieve information about an EKS Node Group.

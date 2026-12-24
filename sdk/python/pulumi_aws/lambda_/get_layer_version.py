@@ -398,12 +398,12 @@ def get_layer_version(compatible_architecture: Optional[_builtins.str] = None,
         source_code_hash=pulumi.get(__ret__, 'source_code_hash'),
         source_code_size=pulumi.get(__ret__, 'source_code_size'),
         version=pulumi.get(__ret__, 'version'))
-def get_layer_version_output(compatible_architecture: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             compatible_runtime: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             layer_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             layer_version_arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             version: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_layer_version_output(compatible_architecture: pulumi.Input[Optional[_builtins.str]] = None,
+                             compatible_runtime: pulumi.Input[Optional[_builtins.str]] = None,
+                             layer_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             layer_version_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                             region: pulumi.Input[Optional[_builtins.str]] = None,
+                             version: pulumi.Input[Optional[_builtins.int]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLayerVersionResult]:
     """
     Provides details about an AWS Lambda Layer Version. Use this data source to retrieve information about a specific layer version or find the latest version compatible with your runtime and architecture requirements.

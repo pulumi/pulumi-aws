@@ -227,7 +227,7 @@ def get_registry(region: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_registry_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_registry_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                         registry_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistryResult]:
     """

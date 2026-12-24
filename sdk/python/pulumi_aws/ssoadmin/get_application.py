@@ -191,7 +191,7 @@ def get_application(application_arn: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         status=pulumi.get(__ret__, 'status'))
 def get_application_output(application_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApplicationResult]:
     """
     Data source for managing an AWS SSO Admin Application.

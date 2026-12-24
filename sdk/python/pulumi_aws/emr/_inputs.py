@@ -3008,11 +3008,11 @@ class ManagedScalingPolicyComputeLimitArgs:
 
 
 class GetReleaseLabelsFiltersArgsDict(TypedDict):
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional release label application filter. For example, `Spark@2.1.0` or `Spark`.
     """
-    prefix: NotRequired[_builtins.str]
+    prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional release label version prefix filter. For example, `emr-5`.
     """
@@ -3020,11 +3020,11 @@ class GetReleaseLabelsFiltersArgsDict(TypedDict):
 @pulumi.input_type
 class GetReleaseLabelsFiltersArgs:
     def __init__(__self__, *,
-                 application: Optional[_builtins.str] = None,
-                 prefix: Optional[_builtins.str] = None):
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 prefix: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str application: Optional release label application filter. For example, `Spark@2.1.0` or `Spark`.
-        :param _builtins.str prefix: Optional release label version prefix filter. For example, `emr-5`.
+        :param pulumi.Input[_builtins.str] application: Optional release label application filter. For example, `Spark@2.1.0` or `Spark`.
+        :param pulumi.Input[_builtins.str] prefix: Optional release label version prefix filter. For example, `emr-5`.
         """
         if application is not None:
             pulumi.set(__self__, "application", application)
@@ -3033,26 +3033,26 @@ class GetReleaseLabelsFiltersArgs:
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional release label application filter. For example, `Spark@2.1.0` or `Spark`.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter
-    def prefix(self) -> Optional[_builtins.str]:
+    def prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional release label version prefix filter. For example, `emr-5`.
         """
         return pulumi.get(self, "prefix")
 
     @prefix.setter
-    def prefix(self, value: Optional[_builtins.str]):
+    def prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prefix", value)
 
 

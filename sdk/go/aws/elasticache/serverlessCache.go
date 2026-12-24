@@ -29,7 +29,7 @@ import (
 // )
 // func main() {
 // pulumi.Run(func(ctx *pulumi.Context) error {
-// var splat0 []interface{}
+// splat0 := []interface{}{}
 // for _, val0 := range testAwsSubnet {
 // splat0 = append(splat0, val0.(map[string]interface{})["id"])
 // }
@@ -83,7 +83,7 @@ import (
 // )
 // func main() {
 // pulumi.Run(func(ctx *pulumi.Context) error {
-// var splat0 []interface{}
+// splat0 := []interface{}{}
 // for _, val0 := range testAwsSubnet {
 // splat0 = append(splat0, val0.(map[string]interface{})["id"])
 // }
@@ -139,7 +139,7 @@ import (
 // )
 // func main() {
 // pulumi.Run(func(ctx *pulumi.Context) error {
-// var splat0 []interface{}
+// splat0 := []interface{}{}
 // for _, val0 := range testAwsSubnet {
 // splat0 = append(splat0, val0.(map[string]interface{})["id"])
 // }

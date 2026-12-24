@@ -307,11 +307,11 @@ class PipelineDefinitionPipelineObjectFieldArgs:
 
 
 class GetPipelineDefinitionParameterValueArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     ID of the object.
     """
-    string_value: _builtins.str
+    string_value: pulumi.Input[_builtins.str]
     """
     Field value, expressed as a String.
     """
@@ -319,37 +319,37 @@ class GetPipelineDefinitionParameterValueArgsDict(TypedDict):
 @pulumi.input_type
 class GetPipelineDefinitionParameterValueArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 string_value: _builtins.str):
+                 id: pulumi.Input[_builtins.str],
+                 string_value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str id: ID of the object.
-        :param _builtins.str string_value: Field value, expressed as a String.
+        :param pulumi.Input[_builtins.str] id: ID of the object.
+        :param pulumi.Input[_builtins.str] string_value: Field value, expressed as a String.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "string_value", string_value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         ID of the object.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="stringValue")
-    def string_value(self) -> _builtins.str:
+    def string_value(self) -> pulumi.Input[_builtins.str]:
         """
         Field value, expressed as a String.
         """
         return pulumi.get(self, "string_value")
 
     @string_value.setter
-    def string_value(self, value: _builtins.str):
+    def string_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "string_value", value)
 
 

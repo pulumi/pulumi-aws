@@ -112,7 +112,7 @@ def get_node_groups(cluster_name: Optional[_builtins.str] = None,
         names=pulumi.get(__ret__, 'names'),
         region=pulumi.get(__ret__, 'region'))
 def get_node_groups_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNodeGroupsResult]:
     """
     Retrieve the EKS Node Groups associated with a named EKS cluster. This will allow you to pass a list of Node Group names to other resources.

@@ -161,7 +161,7 @@ def get_repository(region: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         repository_id=pulumi.get(__ret__, 'repository_id'),
         repository_name=pulumi.get(__ret__, 'repository_name'))
-def get_repository_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repository_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                           repository_name: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryResult]:
     """

@@ -126,8 +126,8 @@ def get_devices(global_network_id: Optional[_builtins.str] = None,
         site_id=pulumi.get(__ret__, 'site_id'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_devices_output(global_network_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       site_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                       site_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDevicesResult]:
     """
     Provides details about existing Network Manager devices.

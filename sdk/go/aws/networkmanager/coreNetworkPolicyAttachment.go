@@ -108,7 +108,7 @@ import (
 // if err != nil {
 // return err
 // }
-// var splat0 []interface{}
+// splat0 := []interface{}{}
 // for _, val0 := range exampleAwsSubnet {
 // splat0 = append(splat0, val0.(map[string]interface{})["arn"])
 // }
@@ -195,7 +195,7 @@ import (
 // if err != nil {
 // return err
 // }
-// var splat0 []interface{}
+// splat0 := []interface{}{}
 // for _, val0 := range exampleAwsSubnet {
 // splat0 = append(splat0, val0.(map[string]interface{})["arn"])
 // }
@@ -316,7 +316,7 @@ import (
 // if err != nil {
 // return err
 // }
-// var splat0 []interface{}
+// splat0 := []interface{}{}
 // for _, val0 := range exampleUsWest2AwsSubnet {
 // splat0 = append(splat0, val0.(map[string]interface{})["arn"])
 // }
@@ -328,7 +328,7 @@ import (
 // if err != nil {
 // return err
 // }
-// var splat1 []interface{}
+// splat1 := []interface{}{}
 // for _, val0 := range exampleUsEast1AwsSubnet {
 // splat1 = append(splat1, val0.(map[string]interface{})["arn"])
 // }
@@ -436,7 +436,7 @@ import (
 // if err != nil {
 // return err
 // }
-// var splat0 []interface{}
+// splat0 := []interface{}{}
 // for _, val0 := range exampleUsWest2AwsSubnet {
 // splat0 = append(splat0, val0.(map[string]interface{})["arn"])
 // }
@@ -448,7 +448,7 @@ import (
 // if err != nil {
 // return err
 // }
-// var splat1 []interface{}
+// splat1 := []interface{}{}
 // for _, val0 := range exampleUsEast1AwsSubnet {
 // splat1 = append(splat1, val0.(map[string]interface{})["arn"])
 // }

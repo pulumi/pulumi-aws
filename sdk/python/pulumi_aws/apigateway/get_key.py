@@ -205,8 +205,8 @@ def get_key(id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         value=pulumi.get(__ret__, 'value'))
 def get_key_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                   region: pulumi.Input[Optional[_builtins.str]] = None,
+                   tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKeyResult]:
     """
     Use this data source to get the name and value of a pre-existing API Key, for

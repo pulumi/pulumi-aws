@@ -178,8 +178,8 @@ def get_route_calculator(calculator_name: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         update_time=pulumi.get(__ret__, 'update_time'))
 def get_route_calculator_output(calculator_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                                region: pulumi.Input[Optional[_builtins.str]] = None,
+                                tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRouteCalculatorResult]:
     """
     Retrieve information about a Location Service Route Calculator.

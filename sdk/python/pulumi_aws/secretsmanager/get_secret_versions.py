@@ -189,8 +189,8 @@ def get_secret_versions(include_deprecated: Optional[_builtins.bool] = None,
         secret_id=pulumi.get(__ret__, 'secret_id'),
         secret_name=pulumi.get(__ret__, 'secret_name'),
         versions=pulumi.get(__ret__, 'versions'))
-def get_secret_versions_output(include_deprecated: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_secret_versions_output(include_deprecated: pulumi.Input[Optional[_builtins.bool]] = None,
+                               region: pulumi.Input[Optional[_builtins.str]] = None,
                                secret_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretVersionsResult]:
     """

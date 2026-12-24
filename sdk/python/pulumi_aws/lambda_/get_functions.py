@@ -192,7 +192,7 @@ def get_functions(region: Optional[_builtins.str] = None,
         function_names=pulumi.get(__ret__, 'function_names'),
         id=pulumi.get(__ret__, 'id'),
         region=pulumi.get(__ret__, 'region'))
-def get_functions_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_functions_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionsResult]:
     """
     Provides a list of AWS Lambda Functions in the current region. Use this data source to discover existing Lambda functions for inventory, monitoring, or bulk operations.

@@ -140,7 +140,7 @@ def get_prompt(instance_id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'))
 def get_prompt_output(instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                       name: pulumi.Input[Optional[_builtins.str]] = None,
-                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      region: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPromptResult]:
     """
     Provides details about a specific Amazon Connect Prompt.

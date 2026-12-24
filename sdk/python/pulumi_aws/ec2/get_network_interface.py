@@ -348,10 +348,10 @@ def get_network_interface(filters: Optional[Sequence[Union['GetNetworkInterfaceF
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         tags=pulumi.get(__ret__, 'tags'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_network_interface_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkInterfaceFilterArgs', 'GetNetworkInterfaceFilterArgsDict', 'outputs.GetNetworkInterfaceFilterResult']]]]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_network_interface_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkInterfaceFilterArgs', 'GetNetworkInterfaceFilterArgsDict', 'outputs.GetNetworkInterfaceFilterResult']]]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkInterfaceResult]:
     """
     Use this data source to get information about a Network Interface.

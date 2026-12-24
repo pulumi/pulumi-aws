@@ -139,10 +139,10 @@ def get_buckets(bucket_region: Optional[_builtins.str] = None,
         max_buckets=pulumi.get(__ret__, 'max_buckets'),
         prefix=pulumi.get(__ret__, 'prefix'),
         region=pulumi.get(__ret__, 'region'))
-def get_buckets_output(bucket_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       max_buckets: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                       prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_buckets_output(bucket_region: pulumi.Input[Optional[_builtins.str]] = None,
+                       max_buckets: pulumi.Input[Optional[_builtins.int]] = None,
+                       prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketsResult]:
     """
     Provides details about AWS S3 (Simple Storage) buckets with optional filters.

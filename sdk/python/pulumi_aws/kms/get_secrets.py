@@ -111,8 +111,8 @@ def get_secrets(region: Optional[_builtins.str] = None,
         plaintext=pulumi.get(__ret__, 'plaintext'),
         region=pulumi.get(__ret__, 'region'),
         secrets=pulumi.get(__ret__, 'secrets'))
-def get_secrets_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       secrets: pulumi.Input[Optional[Sequence[Union['GetSecretsSecretArgs', 'GetSecretsSecretArgsDict', 'outputs.GetSecretsSecretResult']]]] = None,
+def get_secrets_output(region: pulumi.Input[Optional[_builtins.str]] = None,
+                       secrets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecretsSecretArgs', 'GetSecretsSecretArgsDict', 'outputs.GetSecretsSecretResult']]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretsResult]:
     """
     Decrypt multiple secrets from data encrypted with the AWS KMS service.

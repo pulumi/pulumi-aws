@@ -274,7 +274,7 @@ def get_function_endpoint(endpoint_name: Optional[_builtins.str] = None,
         throttle_configs=pulumi.get(__ret__, 'throttle_configs'))
 def get_function_endpoint_output(endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  function_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 region: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionEndpointResult]:
     """
     <!-- Copyright IBM Corp. 2014, 2026 -->

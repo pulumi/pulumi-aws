@@ -151,7 +151,7 @@ def get_topic(cluster_arn: Optional[_builtins.str] = None,
         replication_factor=pulumi.get(__ret__, 'replication_factor'))
 def get_topic_output(cluster_arn: pulumi.Input[Optional[_builtins.str]] = None,
                      name: pulumi.Input[Optional[_builtins.str]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTopicResult]:
     """
     Get information on an Amazon MSK Topic.

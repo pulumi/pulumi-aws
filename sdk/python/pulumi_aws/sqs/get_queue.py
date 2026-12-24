@@ -143,8 +143,8 @@ def get_queue(name: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         url=pulumi.get(__ret__, 'url'))
 def get_queue_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
+                     tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetQueueResult]:
     """
     Use this data source to get the ARN and URL of queue in AWS Simple Queue Service (SQS).

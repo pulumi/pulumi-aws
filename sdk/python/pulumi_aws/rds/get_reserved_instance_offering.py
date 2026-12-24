@@ -196,7 +196,7 @@ def get_reserved_instance_offering_output(db_instance_class: pulumi.Input[Option
                                           multi_az: pulumi.Input[Optional[_builtins.bool]] = None,
                                           offering_type: pulumi.Input[Optional[_builtins.str]] = None,
                                           product_description: pulumi.Input[Optional[_builtins.str]] = None,
-                                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          region: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReservedInstanceOfferingResult]:
     """
     Information about a single RDS Reserved Instance Offering.
