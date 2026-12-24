@@ -165,7 +165,7 @@ def get_contact_channel(arn: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         type=pulumi.get(__ret__, 'type'))
 def get_contact_channel_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               region: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContactChannelResult]:
     """
     Data source for managing an AWS SSM Contacts Contact Channel.

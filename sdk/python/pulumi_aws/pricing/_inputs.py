@@ -20,11 +20,11 @@ __all__ = [
 ]
 
 class GetProductFilterArgsDict(TypedDict):
-    field: _builtins.str
+    field: pulumi.Input[_builtins.str]
     """
     Product attribute name that you want to filter on.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Product attribute value that you want to filter on.
     """
@@ -32,37 +32,37 @@ class GetProductFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetProductFilterArgs:
     def __init__(__self__, *,
-                 field: _builtins.str,
-                 value: _builtins.str):
+                 field: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str field: Product attribute name that you want to filter on.
-        :param _builtins.str value: Product attribute value that you want to filter on.
+        :param pulumi.Input[_builtins.str] field: Product attribute name that you want to filter on.
+        :param pulumi.Input[_builtins.str] value: Product attribute value that you want to filter on.
         """
         pulumi.set(__self__, "field", field)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def field(self) -> _builtins.str:
+    def field(self) -> pulumi.Input[_builtins.str]:
         """
         Product attribute name that you want to filter on.
         """
         return pulumi.get(self, "field")
 
     @field.setter
-    def field(self, value: _builtins.str):
+    def field(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "field", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Product attribute value that you want to filter on.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 

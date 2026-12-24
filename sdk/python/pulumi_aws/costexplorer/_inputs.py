@@ -5512,27 +5512,27 @@ class CostCategorySplitChargeRuleParameterArgs:
 
 
 class GetTagsFilterArgsDict(TypedDict):
-    ands: NotRequired[Sequence['GetTagsFilterAndArgsDict']]
+    ands: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterAndArgsDict']]]]]
     """
     Return results that match both `Dimension` objects.
     """
-    cost_category: NotRequired['GetTagsFilterCostCategoryArgsDict']
+    cost_category: NotRequired[pulumi.Input[Optional['GetTagsFilterCostCategoryArgsDict']]]
     """
     Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
     """
-    dimension: NotRequired['GetTagsFilterDimensionArgsDict']
+    dimension: NotRequired[pulumi.Input[Optional['GetTagsFilterDimensionArgsDict']]]
     """
     Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
     """
-    not_: NotRequired['GetTagsFilterNotArgsDict']
+    not_: NotRequired[pulumi.Input[Optional['GetTagsFilterNotArgsDict']]]
     """
     Return results that match both `Dimension` object.
     """
-    ors: NotRequired[Sequence['GetTagsFilterOrArgsDict']]
+    ors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterOrArgsDict']]]]]
     """
     Return results that match both `Dimension` object.
     """
-    tags: NotRequired['GetTagsFilterTagsArgsDict']
+    tags: NotRequired[pulumi.Input[Optional['GetTagsFilterTagsArgsDict']]]
     """
     Tags that match your request.
     """
@@ -5540,19 +5540,19 @@ class GetTagsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterArgs:
     def __init__(__self__, *,
-                 ands: Optional[Sequence['GetTagsFilterAndArgs']] = None,
-                 cost_category: Optional['GetTagsFilterCostCategoryArgs'] = None,
-                 dimension: Optional['GetTagsFilterDimensionArgs'] = None,
-                 not_: Optional['GetTagsFilterNotArgs'] = None,
-                 ors: Optional[Sequence['GetTagsFilterOrArgs']] = None,
-                 tags: Optional['GetTagsFilterTagsArgs'] = None):
+                 ands: pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterAndArgs']]]] = None,
+                 cost_category: pulumi.Input[Optional['GetTagsFilterCostCategoryArgs']] = None,
+                 dimension: pulumi.Input[Optional['GetTagsFilterDimensionArgs']] = None,
+                 not_: pulumi.Input[Optional['GetTagsFilterNotArgs']] = None,
+                 ors: pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterOrArgs']]]] = None,
+                 tags: pulumi.Input[Optional['GetTagsFilterTagsArgs']] = None):
         """
-        :param Sequence['GetTagsFilterAndArgs'] ands: Return results that match both `Dimension` objects.
-        :param 'GetTagsFilterCostCategoryArgs' cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
-        :param 'GetTagsFilterDimensionArgs' dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
-        :param 'GetTagsFilterNotArgs' not_: Return results that match both `Dimension` object.
-        :param Sequence['GetTagsFilterOrArgs'] ors: Return results that match both `Dimension` object.
-        :param 'GetTagsFilterTagsArgs' tags: Tags that match your request.
+        :param pulumi.Input[Sequence[pulumi.Input['GetTagsFilterAndArgs']]] ands: Return results that match both `Dimension` objects.
+        :param pulumi.Input['GetTagsFilterCostCategoryArgs'] cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
+        :param pulumi.Input['GetTagsFilterDimensionArgs'] dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
+        :param pulumi.Input['GetTagsFilterNotArgs'] not_: Return results that match both `Dimension` object.
+        :param pulumi.Input[Sequence[pulumi.Input['GetTagsFilterOrArgs']]] ors: Return results that match both `Dimension` object.
+        :param pulumi.Input['GetTagsFilterTagsArgs'] tags: Tags that match your request.
         """
         if ands is not None:
             pulumi.set(__self__, "ands", ands)
@@ -5569,87 +5569,87 @@ class GetTagsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def ands(self) -> Optional[Sequence['GetTagsFilterAndArgs']]:
+    def ands(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterAndArgs']]]]:
         """
         Return results that match both `Dimension` objects.
         """
         return pulumi.get(self, "ands")
 
     @ands.setter
-    def ands(self, value: Optional[Sequence['GetTagsFilterAndArgs']]):
+    def ands(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterAndArgs']]]]):
         pulumi.set(self, "ands", value)
 
     @_builtins.property
     @pulumi.getter(name="costCategory")
-    def cost_category(self) -> Optional['GetTagsFilterCostCategoryArgs']:
+    def cost_category(self) -> pulumi.Input[Optional['GetTagsFilterCostCategoryArgs']]:
         """
         Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
         """
         return pulumi.get(self, "cost_category")
 
     @cost_category.setter
-    def cost_category(self, value: Optional['GetTagsFilterCostCategoryArgs']):
+    def cost_category(self, value: pulumi.Input[Optional['GetTagsFilterCostCategoryArgs']]):
         pulumi.set(self, "cost_category", value)
 
     @_builtins.property
     @pulumi.getter
-    def dimension(self) -> Optional['GetTagsFilterDimensionArgs']:
+    def dimension(self) -> pulumi.Input[Optional['GetTagsFilterDimensionArgs']]:
         """
         Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
         """
         return pulumi.get(self, "dimension")
 
     @dimension.setter
-    def dimension(self, value: Optional['GetTagsFilterDimensionArgs']):
+    def dimension(self, value: pulumi.Input[Optional['GetTagsFilterDimensionArgs']]):
         pulumi.set(self, "dimension", value)
 
     @_builtins.property
     @pulumi.getter(name="not")
-    def not_(self) -> Optional['GetTagsFilterNotArgs']:
+    def not_(self) -> pulumi.Input[Optional['GetTagsFilterNotArgs']]:
         """
         Return results that match both `Dimension` object.
         """
         return pulumi.get(self, "not_")
 
     @not_.setter
-    def not_(self, value: Optional['GetTagsFilterNotArgs']):
+    def not_(self, value: pulumi.Input[Optional['GetTagsFilterNotArgs']]):
         pulumi.set(self, "not_", value)
 
     @_builtins.property
     @pulumi.getter
-    def ors(self) -> Optional[Sequence['GetTagsFilterOrArgs']]:
+    def ors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterOrArgs']]]]:
         """
         Return results that match both `Dimension` object.
         """
         return pulumi.get(self, "ors")
 
     @ors.setter
-    def ors(self, value: Optional[Sequence['GetTagsFilterOrArgs']]):
+    def ors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetTagsFilterOrArgs']]]]):
         pulumi.set(self, "ors", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional['GetTagsFilterTagsArgs']:
+    def tags(self) -> pulumi.Input[Optional['GetTagsFilterTagsArgs']]:
         """
         Tags that match your request.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional['GetTagsFilterTagsArgs']):
+    def tags(self, value: pulumi.Input[Optional['GetTagsFilterTagsArgs']]):
         pulumi.set(self, "tags", value)
 
 
 class GetTagsFilterAndArgsDict(TypedDict):
-    cost_category: NotRequired['GetTagsFilterAndCostCategoryArgsDict']
+    cost_category: NotRequired[pulumi.Input[Optional['GetTagsFilterAndCostCategoryArgsDict']]]
     """
     Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
     """
-    dimension: NotRequired['GetTagsFilterAndDimensionArgsDict']
+    dimension: NotRequired[pulumi.Input[Optional['GetTagsFilterAndDimensionArgsDict']]]
     """
     Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
     """
-    tags: NotRequired['GetTagsFilterAndTagsArgsDict']
+    tags: NotRequired[pulumi.Input[Optional['GetTagsFilterAndTagsArgsDict']]]
     """
     Tags that match your request.
     """
@@ -5657,13 +5657,13 @@ class GetTagsFilterAndArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterAndArgs:
     def __init__(__self__, *,
-                 cost_category: Optional['GetTagsFilterAndCostCategoryArgs'] = None,
-                 dimension: Optional['GetTagsFilterAndDimensionArgs'] = None,
-                 tags: Optional['GetTagsFilterAndTagsArgs'] = None):
+                 cost_category: pulumi.Input[Optional['GetTagsFilterAndCostCategoryArgs']] = None,
+                 dimension: pulumi.Input[Optional['GetTagsFilterAndDimensionArgs']] = None,
+                 tags: pulumi.Input[Optional['GetTagsFilterAndTagsArgs']] = None):
         """
-        :param 'GetTagsFilterAndCostCategoryArgs' cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
-        :param 'GetTagsFilterAndDimensionArgs' dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
-        :param 'GetTagsFilterAndTagsArgs' tags: Tags that match your request.
+        :param pulumi.Input['GetTagsFilterAndCostCategoryArgs'] cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
+        :param pulumi.Input['GetTagsFilterAndDimensionArgs'] dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
+        :param pulumi.Input['GetTagsFilterAndTagsArgs'] tags: Tags that match your request.
         """
         if cost_category is not None:
             pulumi.set(__self__, "cost_category", cost_category)
@@ -5674,51 +5674,51 @@ class GetTagsFilterAndArgs:
 
     @_builtins.property
     @pulumi.getter(name="costCategory")
-    def cost_category(self) -> Optional['GetTagsFilterAndCostCategoryArgs']:
+    def cost_category(self) -> pulumi.Input[Optional['GetTagsFilterAndCostCategoryArgs']]:
         """
         Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
         """
         return pulumi.get(self, "cost_category")
 
     @cost_category.setter
-    def cost_category(self, value: Optional['GetTagsFilterAndCostCategoryArgs']):
+    def cost_category(self, value: pulumi.Input[Optional['GetTagsFilterAndCostCategoryArgs']]):
         pulumi.set(self, "cost_category", value)
 
     @_builtins.property
     @pulumi.getter
-    def dimension(self) -> Optional['GetTagsFilterAndDimensionArgs']:
+    def dimension(self) -> pulumi.Input[Optional['GetTagsFilterAndDimensionArgs']]:
         """
         Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
         """
         return pulumi.get(self, "dimension")
 
     @dimension.setter
-    def dimension(self, value: Optional['GetTagsFilterAndDimensionArgs']):
+    def dimension(self, value: pulumi.Input[Optional['GetTagsFilterAndDimensionArgs']]):
         pulumi.set(self, "dimension", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional['GetTagsFilterAndTagsArgs']:
+    def tags(self) -> pulumi.Input[Optional['GetTagsFilterAndTagsArgs']]:
         """
         Tags that match your request.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional['GetTagsFilterAndTagsArgs']):
+    def tags(self, value: pulumi.Input[Optional['GetTagsFilterAndTagsArgs']]):
         pulumi.set(self, "tags", value)
 
 
 class GetTagsFilterAndCostCategoryArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -5726,13 +5726,13 @@ class GetTagsFilterAndCostCategoryArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterAndCostCategoryArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -5743,51 +5743,51 @@ class GetTagsFilterAndCostCategoryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterAndDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -5795,13 +5795,13 @@ class GetTagsFilterAndDimensionArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterAndDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -5812,52 +5812,52 @@ class GetTagsFilterAndDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterAndTagsArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    match_options: NotRequired[Sequence[_builtins.str]]
-    values: NotRequired[Sequence[_builtins.str]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetTagsFilterAndTagsArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if match_options is not None:
@@ -5867,42 +5867,42 @@ class GetTagsFilterAndTagsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterCostCategoryArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -5910,13 +5910,13 @@ class GetTagsFilterCostCategoryArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterCostCategoryArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -5927,51 +5927,51 @@ class GetTagsFilterCostCategoryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -5979,13 +5979,13 @@ class GetTagsFilterDimensionArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -5996,51 +5996,51 @@ class GetTagsFilterDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterNotArgsDict(TypedDict):
-    cost_category: NotRequired['GetTagsFilterNotCostCategoryArgsDict']
+    cost_category: NotRequired[pulumi.Input[Optional['GetTagsFilterNotCostCategoryArgsDict']]]
     """
     Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
     """
-    dimension: NotRequired['GetTagsFilterNotDimensionArgsDict']
+    dimension: NotRequired[pulumi.Input[Optional['GetTagsFilterNotDimensionArgsDict']]]
     """
     Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
     """
-    tags: NotRequired['GetTagsFilterNotTagsArgsDict']
+    tags: NotRequired[pulumi.Input[Optional['GetTagsFilterNotTagsArgsDict']]]
     """
     Tags that match your request.
     """
@@ -6048,13 +6048,13 @@ class GetTagsFilterNotArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterNotArgs:
     def __init__(__self__, *,
-                 cost_category: Optional['GetTagsFilterNotCostCategoryArgs'] = None,
-                 dimension: Optional['GetTagsFilterNotDimensionArgs'] = None,
-                 tags: Optional['GetTagsFilterNotTagsArgs'] = None):
+                 cost_category: pulumi.Input[Optional['GetTagsFilterNotCostCategoryArgs']] = None,
+                 dimension: pulumi.Input[Optional['GetTagsFilterNotDimensionArgs']] = None,
+                 tags: pulumi.Input[Optional['GetTagsFilterNotTagsArgs']] = None):
         """
-        :param 'GetTagsFilterNotCostCategoryArgs' cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
-        :param 'GetTagsFilterNotDimensionArgs' dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
-        :param 'GetTagsFilterNotTagsArgs' tags: Tags that match your request.
+        :param pulumi.Input['GetTagsFilterNotCostCategoryArgs'] cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
+        :param pulumi.Input['GetTagsFilterNotDimensionArgs'] dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
+        :param pulumi.Input['GetTagsFilterNotTagsArgs'] tags: Tags that match your request.
         """
         if cost_category is not None:
             pulumi.set(__self__, "cost_category", cost_category)
@@ -6065,51 +6065,51 @@ class GetTagsFilterNotArgs:
 
     @_builtins.property
     @pulumi.getter(name="costCategory")
-    def cost_category(self) -> Optional['GetTagsFilterNotCostCategoryArgs']:
+    def cost_category(self) -> pulumi.Input[Optional['GetTagsFilterNotCostCategoryArgs']]:
         """
         Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
         """
         return pulumi.get(self, "cost_category")
 
     @cost_category.setter
-    def cost_category(self, value: Optional['GetTagsFilterNotCostCategoryArgs']):
+    def cost_category(self, value: pulumi.Input[Optional['GetTagsFilterNotCostCategoryArgs']]):
         pulumi.set(self, "cost_category", value)
 
     @_builtins.property
     @pulumi.getter
-    def dimension(self) -> Optional['GetTagsFilterNotDimensionArgs']:
+    def dimension(self) -> pulumi.Input[Optional['GetTagsFilterNotDimensionArgs']]:
         """
         Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
         """
         return pulumi.get(self, "dimension")
 
     @dimension.setter
-    def dimension(self, value: Optional['GetTagsFilterNotDimensionArgs']):
+    def dimension(self, value: pulumi.Input[Optional['GetTagsFilterNotDimensionArgs']]):
         pulumi.set(self, "dimension", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional['GetTagsFilterNotTagsArgs']:
+    def tags(self) -> pulumi.Input[Optional['GetTagsFilterNotTagsArgs']]:
         """
         Tags that match your request.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional['GetTagsFilterNotTagsArgs']):
+    def tags(self, value: pulumi.Input[Optional['GetTagsFilterNotTagsArgs']]):
         pulumi.set(self, "tags", value)
 
 
 class GetTagsFilterNotCostCategoryArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -6117,13 +6117,13 @@ class GetTagsFilterNotCostCategoryArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterNotCostCategoryArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -6134,51 +6134,51 @@ class GetTagsFilterNotCostCategoryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterNotDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -6186,13 +6186,13 @@ class GetTagsFilterNotDimensionArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterNotDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -6203,52 +6203,52 @@ class GetTagsFilterNotDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterNotTagsArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    match_options: NotRequired[Sequence[_builtins.str]]
-    values: NotRequired[Sequence[_builtins.str]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetTagsFilterNotTagsArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if match_options is not None:
@@ -6258,42 +6258,42 @@ class GetTagsFilterNotTagsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterOrArgsDict(TypedDict):
-    cost_category: NotRequired['GetTagsFilterOrCostCategoryArgsDict']
+    cost_category: NotRequired[pulumi.Input[Optional['GetTagsFilterOrCostCategoryArgsDict']]]
     """
     Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
     """
-    dimension: NotRequired['GetTagsFilterOrDimensionArgsDict']
+    dimension: NotRequired[pulumi.Input[Optional['GetTagsFilterOrDimensionArgsDict']]]
     """
     Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
     """
-    tags: NotRequired['GetTagsFilterOrTagsArgsDict']
+    tags: NotRequired[pulumi.Input[Optional['GetTagsFilterOrTagsArgsDict']]]
     """
     Tags that match your request.
     """
@@ -6301,13 +6301,13 @@ class GetTagsFilterOrArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterOrArgs:
     def __init__(__self__, *,
-                 cost_category: Optional['GetTagsFilterOrCostCategoryArgs'] = None,
-                 dimension: Optional['GetTagsFilterOrDimensionArgs'] = None,
-                 tags: Optional['GetTagsFilterOrTagsArgs'] = None):
+                 cost_category: pulumi.Input[Optional['GetTagsFilterOrCostCategoryArgs']] = None,
+                 dimension: pulumi.Input[Optional['GetTagsFilterOrDimensionArgs']] = None,
+                 tags: pulumi.Input[Optional['GetTagsFilterOrTagsArgs']] = None):
         """
-        :param 'GetTagsFilterOrCostCategoryArgs' cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
-        :param 'GetTagsFilterOrDimensionArgs' dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
-        :param 'GetTagsFilterOrTagsArgs' tags: Tags that match your request.
+        :param pulumi.Input['GetTagsFilterOrCostCategoryArgs'] cost_category: Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
+        :param pulumi.Input['GetTagsFilterOrDimensionArgs'] dimension: Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
+        :param pulumi.Input['GetTagsFilterOrTagsArgs'] tags: Tags that match your request.
         """
         if cost_category is not None:
             pulumi.set(__self__, "cost_category", cost_category)
@@ -6318,51 +6318,51 @@ class GetTagsFilterOrArgs:
 
     @_builtins.property
     @pulumi.getter(name="costCategory")
-    def cost_category(self) -> Optional['GetTagsFilterOrCostCategoryArgs']:
+    def cost_category(self) -> pulumi.Input[Optional['GetTagsFilterOrCostCategoryArgs']]:
         """
         Configuration block for the filter that's based on `CostCategory` values. See `cost_category` block below for details.
         """
         return pulumi.get(self, "cost_category")
 
     @cost_category.setter
-    def cost_category(self, value: Optional['GetTagsFilterOrCostCategoryArgs']):
+    def cost_category(self, value: pulumi.Input[Optional['GetTagsFilterOrCostCategoryArgs']]):
         pulumi.set(self, "cost_category", value)
 
     @_builtins.property
     @pulumi.getter
-    def dimension(self) -> Optional['GetTagsFilterOrDimensionArgs']:
+    def dimension(self) -> pulumi.Input[Optional['GetTagsFilterOrDimensionArgs']]:
         """
         Configuration block for the specific `Dimension` to use for `Expression`. See `dimension` block below for details.
         """
         return pulumi.get(self, "dimension")
 
     @dimension.setter
-    def dimension(self, value: Optional['GetTagsFilterOrDimensionArgs']):
+    def dimension(self, value: pulumi.Input[Optional['GetTagsFilterOrDimensionArgs']]):
         pulumi.set(self, "dimension", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional['GetTagsFilterOrTagsArgs']:
+    def tags(self) -> pulumi.Input[Optional['GetTagsFilterOrTagsArgs']]:
         """
         Tags that match your request.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional['GetTagsFilterOrTagsArgs']):
+    def tags(self, value: pulumi.Input[Optional['GetTagsFilterOrTagsArgs']]):
         pulumi.set(self, "tags", value)
 
 
 class GetTagsFilterOrCostCategoryArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -6370,13 +6370,13 @@ class GetTagsFilterOrCostCategoryArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterOrCostCategoryArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -6387,51 +6387,51 @@ class GetTagsFilterOrCostCategoryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterOrDimensionArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Unique name of the Cost Category.
     """
-    match_options: NotRequired[Sequence[_builtins.str]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific value of the Cost Category.
     """
@@ -6439,13 +6439,13 @@ class GetTagsFilterOrDimensionArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsFilterOrDimensionArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: Unique name of the Cost Category.
-        :param Sequence[_builtins.str] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
-        :param Sequence[_builtins.str] values: Specific value of the Cost Category.
+        :param pulumi.Input[_builtins.str] key: Unique name of the Cost Category.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] match_options: Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Specific value of the Cost Category.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -6456,52 +6456,52 @@ class GetTagsFilterOrDimensionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique name of the Cost Category.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for MatchOptions is `EQUALS` and `CASE_SENSITIVE`. Valid values are: `EQUALS`,  `ABSENT`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `CASE_SENSITIVE`, `CASE_INSENSITIVE`.
         """
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific value of the Cost Category.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterOrTagsArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    match_options: NotRequired[Sequence[_builtins.str]]
-    values: NotRequired[Sequence[_builtins.str]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetTagsFilterOrTagsArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if match_options is not None:
@@ -6511,43 +6511,43 @@ class GetTagsFilterOrTagsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsFilterTagsArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
-    match_options: NotRequired[Sequence[_builtins.str]]
-    values: NotRequired[Sequence[_builtins.str]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    match_options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetTagsFilterTagsArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_options: Optional[Sequence[_builtins.str]] = None,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 match_options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         if key is not None:
             pulumi.set(__self__, "key", key)
         if match_options is not None:
@@ -6557,38 +6557,38 @@ class GetTagsFilterTagsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="matchOptions")
-    def match_options(self) -> Optional[Sequence[_builtins.str]]:
+    def match_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "match_options")
 
     @match_options.setter
-    def match_options(self, value: Optional[Sequence[_builtins.str]]):
+    def match_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "match_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
 class GetTagsSortByArgsDict(TypedDict):
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Key used to sort the data. Valid values are: `BlendedCost`, `UnblendedCost`, `AmortizedCost`, `NetAmortizedCost`, `NetUnblendedCost`, `UsageQuantity`, `NormalizedUsageAmount`. The equivalent uppercase values (for example, `BLENDED_COST`) are also accepted.
     """
-    sort_order: NotRequired[_builtins.str]
+    sort_order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     order that's used to sort the data. Valid values are: `ASCENDING`,  `DESCENDING`.
     """
@@ -6596,11 +6596,11 @@ class GetTagsSortByArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsSortByArgs:
     def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 sort_order: Optional[_builtins.str] = None):
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_order: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: Key used to sort the data. Valid values are: `BlendedCost`, `UnblendedCost`, `AmortizedCost`, `NetAmortizedCost`, `NetUnblendedCost`, `UsageQuantity`, `NormalizedUsageAmount`. The equivalent uppercase values (for example, `BLENDED_COST`) are also accepted.
-        :param _builtins.str sort_order: order that's used to sort the data. Valid values are: `ASCENDING`,  `DESCENDING`.
+        :param pulumi.Input[_builtins.str] key: Key used to sort the data. Valid values are: `BlendedCost`, `UnblendedCost`, `AmortizedCost`, `NetAmortizedCost`, `NetUnblendedCost`, `UsageQuantity`, `NormalizedUsageAmount`. The equivalent uppercase values (for example, `BLENDED_COST`) are also accepted.
+        :param pulumi.Input[_builtins.str] sort_order: order that's used to sort the data. Valid values are: `ASCENDING`,  `DESCENDING`.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -6609,35 +6609,35 @@ class GetTagsSortByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Key used to sort the data. Valid values are: `BlendedCost`, `UnblendedCost`, `AmortizedCost`, `NetAmortizedCost`, `NetUnblendedCost`, `UsageQuantity`, `NormalizedUsageAmount`. The equivalent uppercase values (for example, `BLENDED_COST`) are also accepted.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="sortOrder")
-    def sort_order(self) -> Optional[_builtins.str]:
+    def sort_order(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         order that's used to sort the data. Valid values are: `ASCENDING`,  `DESCENDING`.
         """
         return pulumi.get(self, "sort_order")
 
     @sort_order.setter
-    def sort_order(self, value: Optional[_builtins.str]):
+    def sort_order(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sort_order", value)
 
 
 class GetTagsTimePeriodArgsDict(TypedDict):
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     Beginning of the time period.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     End of the time period.
     """
@@ -6645,37 +6645,37 @@ class GetTagsTimePeriodArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsTimePeriodArgs:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 start: _builtins.str):
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str end: Beginning of the time period.
-        :param _builtins.str start: End of the time period.
+        :param pulumi.Input[_builtins.str] end: Beginning of the time period.
+        :param pulumi.Input[_builtins.str] start: End of the time period.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "start", start)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         Beginning of the time period.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         End of the time period.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
 

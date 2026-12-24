@@ -157,9 +157,9 @@ def get_subnets(filters: Optional[Sequence[Union['GetSubnetsFilterArgs', 'GetSub
         ids=pulumi.get(__ret__, 'ids'),
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_subnets_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubnetsFilterArgs', 'GetSubnetsFilterArgsDict', 'outputs.GetSubnetsFilterResult']]]]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_subnets_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubnetsFilterArgs', 'GetSubnetsFilterArgsDict', 'outputs.GetSubnetsFilterResult']]]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
+                       tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubnetsResult]:
     """
     This resource can be useful for getting back a set of subnet IDs.

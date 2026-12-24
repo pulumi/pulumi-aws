@@ -139,7 +139,7 @@ def get_resource(path: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         rest_api_id=pulumi.get(__ret__, 'rest_api_id'))
 def get_resource_output(path: pulumi.Input[Optional[_builtins.str]] = None,
-                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        region: pulumi.Input[Optional[_builtins.str]] = None,
                         rest_api_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResourceResult]:
     """

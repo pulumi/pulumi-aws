@@ -43,8 +43,8 @@ import (
 //				return err
 //			}
 //			exampleGetGroup, err := identitystore.LookupGroup(ctx, &identitystore.LookupGroupArgs{
-//				AlternateIdentifier: identitystore.GetGroupAlternateIdentifier{
-//					UniqueAttribute: identitystore.GetGroupAlternateIdentifierUniqueAttribute{
+//				AlternateIdentifier: &identitystore.GetGroupAlternateIdentifier{
+//					UniqueAttribute: &identitystore.GetGroupAlternateIdentifierUniqueAttribute{
 //						AttributePath:  "DisplayName",
 //						AttributeValue: "ExampleGroup",
 //					},

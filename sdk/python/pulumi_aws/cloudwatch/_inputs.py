@@ -6273,7 +6273,7 @@ class ResourceMetricsConfigurationMetricSelectionArgs:
 
 
 class GetLogDataProtectionPolicyDocumentConfigurationArgsDict(TypedDict):
-    custom_data_identifiers: NotRequired[Sequence['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgsDict']]
+    custom_data_identifiers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgsDict']]]]]
     """
     Configures custom regular expressions to detect sensitive data. Read more in [Custom data identifiers](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL-custom-data-identifiers.html).
     """
@@ -6281,32 +6281,32 @@ class GetLogDataProtectionPolicyDocumentConfigurationArgsDict(TypedDict):
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentConfigurationArgs:
     def __init__(__self__, *,
-                 custom_data_identifiers: Optional[Sequence['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs']] = None):
+                 custom_data_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs']]]] = None):
         """
-        :param Sequence['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs'] custom_data_identifiers: Configures custom regular expressions to detect sensitive data. Read more in [Custom data identifiers](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL-custom-data-identifiers.html).
+        :param pulumi.Input[Sequence[pulumi.Input['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs']]] custom_data_identifiers: Configures custom regular expressions to detect sensitive data. Read more in [Custom data identifiers](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL-custom-data-identifiers.html).
         """
         if custom_data_identifiers is not None:
             pulumi.set(__self__, "custom_data_identifiers", custom_data_identifiers)
 
     @_builtins.property
     @pulumi.getter(name="customDataIdentifiers")
-    def custom_data_identifiers(self) -> Optional[Sequence['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs']]:
+    def custom_data_identifiers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs']]]]:
         """
         Configures custom regular expressions to detect sensitive data. Read more in [Custom data identifiers](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL-custom-data-identifiers.html).
         """
         return pulumi.get(self, "custom_data_identifiers")
 
     @custom_data_identifiers.setter
-    def custom_data_identifiers(self, value: Optional[Sequence['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs']]):
+    def custom_data_identifiers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs']]]]):
         pulumi.set(self, "custom_data_identifiers", value)
 
 
 class GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the custom data identifier
     """
-    regex: _builtins.str
+    regex: pulumi.Input[_builtins.str]
     """
     Regular expression to match sensitive data
     """
@@ -6314,50 +6314,50 @@ class GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgsDic
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifierArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 regex: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 regex: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: Name of the custom data identifier
-        :param _builtins.str regex: Regular expression to match sensitive data
+        :param pulumi.Input[_builtins.str] name: Name of the custom data identifier
+        :param pulumi.Input[_builtins.str] regex: Regular expression to match sensitive data
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "regex", regex)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the custom data identifier
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> _builtins.str:
+    def regex(self) -> pulumi.Input[_builtins.str]:
         """
         Regular expression to match sensitive data
         """
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: _builtins.str):
+    def regex(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "regex", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementArgsDict(TypedDict):
-    data_identifiers: Sequence[_builtins.str]
+    data_identifiers: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Set of at least 1 sensitive data identifiers that you want to mask. Read more in [Types of data that you can protect](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html).
     """
-    operation: 'GetLogDataProtectionPolicyDocumentStatementOperationArgsDict'
+    operation: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationArgsDict']
     """
     Configures the data protection operation applied by this statement.
     """
-    sid: NotRequired[_builtins.str]
+    sid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of this statement.
     """
@@ -6365,13 +6365,13 @@ class GetLogDataProtectionPolicyDocumentStatementArgsDict(TypedDict):
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementArgs:
     def __init__(__self__, *,
-                 data_identifiers: Sequence[_builtins.str],
-                 operation: 'GetLogDataProtectionPolicyDocumentStatementOperationArgs',
-                 sid: Optional[_builtins.str] = None):
+                 data_identifiers: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 operation: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationArgs'],
+                 sid: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] data_identifiers: Set of at least 1 sensitive data identifiers that you want to mask. Read more in [Types of data that you can protect](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html).
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationArgs' operation: Configures the data protection operation applied by this statement.
-        :param _builtins.str sid: Name of this statement.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] data_identifiers: Set of at least 1 sensitive data identifiers that you want to mask. Read more in [Types of data that you can protect](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html).
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationArgs'] operation: Configures the data protection operation applied by this statement.
+        :param pulumi.Input[_builtins.str] sid: Name of this statement.
         """
         pulumi.set(__self__, "data_identifiers", data_identifiers)
         pulumi.set(__self__, "operation", operation)
@@ -6380,47 +6380,47 @@ class GetLogDataProtectionPolicyDocumentStatementArgs:
 
     @_builtins.property
     @pulumi.getter(name="dataIdentifiers")
-    def data_identifiers(self) -> Sequence[_builtins.str]:
+    def data_identifiers(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Set of at least 1 sensitive data identifiers that you want to mask. Read more in [Types of data that you can protect](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html).
         """
         return pulumi.get(self, "data_identifiers")
 
     @data_identifiers.setter
-    def data_identifiers(self, value: Sequence[_builtins.str]):
+    def data_identifiers(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "data_identifiers", value)
 
     @_builtins.property
     @pulumi.getter
-    def operation(self) -> 'GetLogDataProtectionPolicyDocumentStatementOperationArgs':
+    def operation(self) -> pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationArgs']:
         """
         Configures the data protection operation applied by this statement.
         """
         return pulumi.get(self, "operation")
 
     @operation.setter
-    def operation(self, value: 'GetLogDataProtectionPolicyDocumentStatementOperationArgs'):
+    def operation(self, value: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationArgs']):
         pulumi.set(self, "operation", value)
 
     @_builtins.property
     @pulumi.getter
-    def sid(self) -> Optional[_builtins.str]:
+    def sid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of this statement.
         """
         return pulumi.get(self, "sid")
 
     @sid.setter
-    def sid(self, value: Optional[_builtins.str]):
+    def sid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sid", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementOperationArgsDict(TypedDict):
-    audit: NotRequired['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgsDict']
+    audit: NotRequired[pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgsDict']]]
     """
     Configures the detection of sensitive data.
     """
-    deidentify: NotRequired['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgsDict']
+    deidentify: NotRequired[pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgsDict']]]
     """
     Configures the masking of sensitive data.
 
@@ -6430,11 +6430,11 @@ class GetLogDataProtectionPolicyDocumentStatementOperationArgsDict(TypedDict):
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementOperationArgs:
     def __init__(__self__, *,
-                 audit: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs'] = None,
-                 deidentify: Optional['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs'] = None):
+                 audit: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs']] = None,
+                 deidentify: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs']] = None):
         """
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs' audit: Configures the detection of sensitive data.
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs' deidentify: Configures the masking of sensitive data.
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs'] audit: Configures the detection of sensitive data.
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs'] deidentify: Configures the masking of sensitive data.
                
                > Every policy statement must specify exactly one operation.
         """
@@ -6445,19 +6445,19 @@ class GetLogDataProtectionPolicyDocumentStatementOperationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def audit(self) -> Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs']:
+    def audit(self) -> pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs']]:
         """
         Configures the detection of sensitive data.
         """
         return pulumi.get(self, "audit")
 
     @audit.setter
-    def audit(self, value: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs']):
+    def audit(self, value: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs']]):
         pulumi.set(self, "audit", value)
 
     @_builtins.property
     @pulumi.getter
-    def deidentify(self) -> Optional['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs']:
+    def deidentify(self) -> pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs']]:
         """
         Configures the masking of sensitive data.
 
@@ -6466,12 +6466,12 @@ class GetLogDataProtectionPolicyDocumentStatementOperationArgs:
         return pulumi.get(self, "deidentify")
 
     @deidentify.setter
-    def deidentify(self, value: Optional['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs']):
+    def deidentify(self, value: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs']]):
         pulumi.set(self, "deidentify", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditArgsDict(TypedDict):
-    findings_destination: 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgsDict'
+    findings_destination: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgsDict']
     """
     Configures destinations to send audit findings to.
     """
@@ -6479,35 +6479,35 @@ class GetLogDataProtectionPolicyDocumentStatementOperationAuditArgsDict(TypedDic
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditArgs:
     def __init__(__self__, *,
-                 findings_destination: 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs'):
+                 findings_destination: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs']):
         """
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs' findings_destination: Configures destinations to send audit findings to.
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs'] findings_destination: Configures destinations to send audit findings to.
         """
         pulumi.set(__self__, "findings_destination", findings_destination)
 
     @_builtins.property
     @pulumi.getter(name="findingsDestination")
-    def findings_destination(self) -> 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs':
+    def findings_destination(self) -> pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs']:
         """
         Configures destinations to send audit findings to.
         """
         return pulumi.get(self, "findings_destination")
 
     @findings_destination.setter
-    def findings_destination(self, value: 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs'):
+    def findings_destination(self, value: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs']):
         pulumi.set(self, "findings_destination", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgsDict(TypedDict):
-    cloudwatch_logs: NotRequired['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgsDict']
+    cloudwatch_logs: NotRequired[pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgsDict']]]
     """
     Configures CloudWatch Logs as a findings destination.
     """
-    firehose: NotRequired['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgsDict']
+    firehose: NotRequired[pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgsDict']]]
     """
     Configures Kinesis Firehose as a findings destination.
     """
-    s3: NotRequired['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3ArgsDict']
+    s3: NotRequired[pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3ArgsDict']]]
     """
     Configures S3 as a findings destination.
     """
@@ -6515,13 +6515,13 @@ class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinati
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationArgs:
     def __init__(__self__, *,
-                 cloudwatch_logs: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs'] = None,
-                 firehose: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs'] = None,
-                 s3: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args'] = None):
+                 cloudwatch_logs: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs']] = None,
+                 firehose: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs']] = None,
+                 s3: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args']] = None):
         """
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs' cloudwatch_logs: Configures CloudWatch Logs as a findings destination.
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs' firehose: Configures Kinesis Firehose as a findings destination.
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args' s3: Configures S3 as a findings destination.
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs'] cloudwatch_logs: Configures CloudWatch Logs as a findings destination.
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs'] firehose: Configures Kinesis Firehose as a findings destination.
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args'] s3: Configures S3 as a findings destination.
         """
         if cloudwatch_logs is not None:
             pulumi.set(__self__, "cloudwatch_logs", cloudwatch_logs)
@@ -6532,43 +6532,43 @@ class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinati
 
     @_builtins.property
     @pulumi.getter(name="cloudwatchLogs")
-    def cloudwatch_logs(self) -> Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs']:
+    def cloudwatch_logs(self) -> pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs']]:
         """
         Configures CloudWatch Logs as a findings destination.
         """
         return pulumi.get(self, "cloudwatch_logs")
 
     @cloudwatch_logs.setter
-    def cloudwatch_logs(self, value: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs']):
+    def cloudwatch_logs(self, value: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs']]):
         pulumi.set(self, "cloudwatch_logs", value)
 
     @_builtins.property
     @pulumi.getter
-    def firehose(self) -> Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs']:
+    def firehose(self) -> pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs']]:
         """
         Configures Kinesis Firehose as a findings destination.
         """
         return pulumi.get(self, "firehose")
 
     @firehose.setter
-    def firehose(self, value: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs']):
+    def firehose(self, value: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs']]):
         pulumi.set(self, "firehose", value)
 
     @_builtins.property
     @pulumi.getter
-    def s3(self) -> Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args']:
+    def s3(self) -> pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args']]:
         """
         Configures S3 as a findings destination.
         """
         return pulumi.get(self, "s3")
 
     @s3.setter
-    def s3(self, value: Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args']):
+    def s3(self, value: pulumi.Input[Optional['GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args']]):
         pulumi.set(self, "s3", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgsDict(TypedDict):
-    log_group: _builtins.str
+    log_group: pulumi.Input[_builtins.str]
     """
     Name of the CloudWatch Log Group to send findings to.
     """
@@ -6576,27 +6576,27 @@ class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinati
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogsArgs:
     def __init__(__self__, *,
-                 log_group: _builtins.str):
+                 log_group: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str log_group: Name of the CloudWatch Log Group to send findings to.
+        :param pulumi.Input[_builtins.str] log_group: Name of the CloudWatch Log Group to send findings to.
         """
         pulumi.set(__self__, "log_group", log_group)
 
     @_builtins.property
     @pulumi.getter(name="logGroup")
-    def log_group(self) -> _builtins.str:
+    def log_group(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the CloudWatch Log Group to send findings to.
         """
         return pulumi.get(self, "log_group")
 
     @log_group.setter
-    def log_group(self, value: _builtins.str):
+    def log_group(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "log_group", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgsDict(TypedDict):
-    delivery_stream: _builtins.str
+    delivery_stream: pulumi.Input[_builtins.str]
     """
     Name of the Kinesis Firehose Delivery Stream to send findings to.
     """
@@ -6604,27 +6604,27 @@ class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinati
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehoseArgs:
     def __init__(__self__, *,
-                 delivery_stream: _builtins.str):
+                 delivery_stream: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str delivery_stream: Name of the Kinesis Firehose Delivery Stream to send findings to.
+        :param pulumi.Input[_builtins.str] delivery_stream: Name of the Kinesis Firehose Delivery Stream to send findings to.
         """
         pulumi.set(__self__, "delivery_stream", delivery_stream)
 
     @_builtins.property
     @pulumi.getter(name="deliveryStream")
-    def delivery_stream(self) -> _builtins.str:
+    def delivery_stream(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the Kinesis Firehose Delivery Stream to send findings to.
         """
         return pulumi.get(self, "delivery_stream")
 
     @delivery_stream.setter
-    def delivery_stream(self, value: _builtins.str):
+    def delivery_stream(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "delivery_stream", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3ArgsDict(TypedDict):
-    bucket: _builtins.str
+    bucket: pulumi.Input[_builtins.str]
     """
     Name of the S3 Bucket to send findings to.
     """
@@ -6632,27 +6632,27 @@ class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinati
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3Args:
     def __init__(__self__, *,
-                 bucket: _builtins.str):
+                 bucket: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str bucket: Name of the S3 Bucket to send findings to.
+        :param pulumi.Input[_builtins.str] bucket: Name of the S3 Bucket to send findings to.
         """
         pulumi.set(__self__, "bucket", bucket)
 
     @_builtins.property
     @pulumi.getter
-    def bucket(self) -> _builtins.str:
+    def bucket(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the S3 Bucket to send findings to.
         """
         return pulumi.get(self, "bucket")
 
     @bucket.setter
-    def bucket(self, value: _builtins.str):
+    def bucket(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "bucket", value)
 
 
 class GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgsDict(TypedDict):
-    mask_config: 'GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgsDict'
+    mask_config: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgsDict']
     """
     An empty object that configures masking.
     """
@@ -6660,22 +6660,22 @@ class GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgsDict(Typ
 @pulumi.input_type
 class GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyArgs:
     def __init__(__self__, *,
-                 mask_config: 'GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs'):
+                 mask_config: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs']):
         """
-        :param 'GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs' mask_config: An empty object that configures masking.
+        :param pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs'] mask_config: An empty object that configures masking.
         """
         pulumi.set(__self__, "mask_config", mask_config)
 
     @_builtins.property
     @pulumi.getter(name="maskConfig")
-    def mask_config(self) -> 'GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs':
+    def mask_config(self) -> pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs']:
         """
         An empty object that configures masking.
         """
         return pulumi.get(self, "mask_config")
 
     @mask_config.setter
-    def mask_config(self, value: 'GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs'):
+    def mask_config(self, value: pulumi.Input['GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfigArgs']):
         pulumi.set(self, "mask_config", value)
 
 

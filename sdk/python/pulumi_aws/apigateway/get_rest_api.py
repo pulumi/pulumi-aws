@@ -260,8 +260,8 @@ def get_rest_api(name: Optional[_builtins.str] = None,
         security_policy=pulumi.get(__ret__, 'security_policy'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_rest_api_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                        region: pulumi.Input[Optional[_builtins.str]] = None,
+                        tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRestApiResult]:
     """
     Use this data source to get the ID and root_resource_id of a REST API in

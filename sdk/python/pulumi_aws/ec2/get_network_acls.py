@@ -165,10 +165,10 @@ def get_network_acls(filters: Optional[Sequence[Union['GetNetworkAclsFilterArgs'
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
-def get_network_acls_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkAclsFilterArgs', 'GetNetworkAclsFilterArgsDict', 'outputs.GetNetworkAclsFilterResult']]]]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                            vpc_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_network_acls_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkAclsFilterArgs', 'GetNetworkAclsFilterArgsDict', 'outputs.GetNetworkAclsFilterResult']]]]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
+                            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                            vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkAclsResult]:
     """
     ## Example Usage

@@ -196,8 +196,8 @@ def get_environment(application_id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'))
 def get_environment_output(application_id: pulumi.Input[Optional[_builtins.str]] = None,
                            environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
+                           tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEnvironmentResult]:
     """
     Provides access to an AppConfig Environment.

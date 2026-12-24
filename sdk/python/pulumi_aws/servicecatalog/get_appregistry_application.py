@@ -151,7 +151,7 @@ def get_appregistry_application(id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_appregistry_application_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       region: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppregistryApplicationResult]:
     """
     Data source for managing an AWS Service Catalog AppRegistry Application.

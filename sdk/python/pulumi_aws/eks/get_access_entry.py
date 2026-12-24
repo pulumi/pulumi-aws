@@ -220,9 +220,9 @@ def get_access_entry(cluster_name: Optional[_builtins.str] = None,
         user_name=pulumi.get(__ret__, 'user_name'))
 def get_access_entry_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
                             principal_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                            tags_all: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
+                            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                            tags_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessEntryResult]:
     """
     Access Entry Configurations for an EKS Cluster.

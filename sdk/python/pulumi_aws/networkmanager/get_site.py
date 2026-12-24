@@ -155,7 +155,7 @@ def get_site(global_network_id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'))
 def get_site_output(global_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                     site_id: pulumi.Input[Optional[_builtins.str]] = None,
-                    tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                    tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSiteResult]:
     """
     Provides details about an existing Network Manager site.

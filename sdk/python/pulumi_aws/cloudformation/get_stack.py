@@ -238,8 +238,8 @@ def get_stack(name: Optional[_builtins.str] = None,
         template_body=pulumi.get(__ret__, 'template_body'),
         timeout_in_minutes=pulumi.get(__ret__, 'timeout_in_minutes'))
 def get_stack_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
+                     tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStackResult]:
     """
     The CloudFormation Stack data source allows access to stack

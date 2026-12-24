@@ -150,10 +150,10 @@ def get_hosts(filters: Optional[Sequence[Union['GetHostsFilterArgs', 'GetHostsFi
         outpost_arn=pulumi.get(__ret__, 'outpost_arn'),
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_hosts_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetHostsFilterArgs', 'GetHostsFilterArgsDict', 'outputs.GetHostsFilterResult']]]]] = None,
-                     outpost_arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_hosts_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetHostsFilterArgs', 'GetHostsFilterArgsDict', 'outputs.GetHostsFilterResult']]]]] = None,
+                     outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
+                     tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHostsResult]:
     """
     Provides a list of EC2 Dedicated Host IDs matching the provided filters. More information about Dedicated Hosts can be found in the [EC2 User Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html).

@@ -31,7 +31,7 @@ import (
 // func main() {
 // pulumi.Run(func(ctx *pulumi.Context) error {
 // _, err := ecs.GetTaskExecution(ctx, &ecs.GetTaskExecutionArgs{
-// NetworkConfiguration: ecs.GetTaskExecutionNetworkConfiguration{
+// NetworkConfiguration: &ecs.GetTaskExecutionNetworkConfiguration{
 // Subnets: []string(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:2,22-44)),
 // SecurityGroups: []string{
 // exampleAwsSecurityGroup.Id,

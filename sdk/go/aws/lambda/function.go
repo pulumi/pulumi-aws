@@ -187,111 +187,119 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
+// func main() {
+// pulumi.Run(func(ctx *pulumi.Context) error {
+// // EFS file system for Lambda
+// example, err := efs.NewFileSystem(ctx, "example", &efs.FileSystemArgs{
+// Encrypted: pulumi.Bool(true),
+// Tags: pulumi.StringMap{
+// "Name": pulumi.String("lambda-efs"),
+// },
+// })
+// if err != nil {
+// return err
+// }
+// cfg := config.New(ctx, "")
+// // List of subnet IDs for EFS mount targets
+// subnetIds := []string{
+// "subnet-12345678",
+// "subnet-87654321",
+// };
+// if param := cfg.GetObject("subnetIds"); param != nil {
+// subnetIds = param
+// }
+// // Mount target in each subnet
+// var exampleMountTarget []*efs.MountTarget
 //
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// EFS file system for Lambda
-//			example, err := efs.NewFileSystem(ctx, "example", &efs.FileSystemArgs{
-//				Encrypted: pulumi.Bool(true),
-//				Tags: pulumi.StringMap{
-//					"Name": pulumi.String("lambda-efs"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			cfg := config.New(ctx, "")
-//			// List of subnet IDs for EFS mount targets
-//			subnetIds := []string{
-//				"subnet-12345678",
-//				"subnet-87654321",
-//			}
-//			if param := cfg.GetObject("subnetIds"); param != nil {
-//				subnetIds = param
-//			}
-//			// Mount target in each subnet
-//			var exampleMountTarget []*efs.MountTarget
-//			for index := 0; index < len(subnetIds); index++ {
-//				key0 := index
-//				val0 := index
-//				__res, err := efs.NewMountTarget(ctx, fmt.Sprintf("example-%v", key0), &efs.MountTargetArgs{
-//					FileSystemId: example.ID(),
-//					SubnetId:     subnetIds[val0],
-//					SecurityGroups: pulumi.StringArray{
-//						efs.Id,
-//					},
-//				})
-//				if err != nil {
-//					return err
-//				}
-//				exampleMountTarget = append(exampleMountTarget, __res)
-//			}
-//			// Access point for Lambda
-//			exampleAccessPoint, err := efs.NewAccessPoint(ctx, "example", &efs.AccessPointArgs{
-//				RootDirectory: &efs.AccessPointRootDirectoryArgs{
-//					CreationInfo: &efs.AccessPointRootDirectoryCreationInfoArgs{
-//						OwnerGid:    pulumi.Int(1000),
-//						OwnerUid:    pulumi.Int(1000),
-//						Permissions: pulumi.String("755"),
-//					},
-//					Path: pulumi.String("/lambda"),
-//				},
-//				PosixUser: &efs.AccessPointPosixUserArgs{
-//					Gid: pulumi.Int(1000),
-//					Uid: pulumi.Int(1000),
-//				},
-//				FileSystemId: example.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			current, err := aws.GetPartition(ctx, &aws.GetPartitionArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			// Execution role permissions for VPC networking and EFS access
-//			vpcAccess, err := iam.NewRolePolicyAttachment(ctx, "vpc_access", &iam.RolePolicyAttachmentArgs{
-//				Role:      pulumi.Any(exampleAwsIamRole.Name),
-//				PolicyArn: pulumi.Sprintf("arn:%v:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole", current.Partition),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Lambda function with EFS
-//			_, err = lambda.NewFunction(ctx, "example", &lambda.FunctionArgs{
-//				VpcConfig: &lambda.FunctionVpcConfigArgs{
-//					SubnetIds: subnetIds,
-//					SecurityGroupIds: pulumi.StringArray{
-//						lambda.Id,
-//					},
-//				},
-//				FileSystemConfig: &lambda.FunctionFileSystemConfigArgs{
-//					Arn:            exampleAccessPoint.Arn,
-//					LocalMountPath: pulumi.String("/mnt/data"),
-//				},
-//				Code:    pulumi.NewFileArchive("function.zip"),
-//				Name:    pulumi.String("example_efs_function"),
-//				Role:    pulumi.Any(exampleAwsIamRole.Arn),
-//				Handler: pulumi.String("index.handler"),
-//				Runtime: pulumi.String(lambda.RuntimeNodeJS24dX),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				exampleMountTarget,
-//				vpcAccess,
-//			}))
-//			if err != nil {
-//				return err
-//			}
-//			_, err = iam.NewRolePolicyAttachment(ctx, "efs_access", &iam.RolePolicyAttachmentArgs{
-//				Role:      pulumi.Any(exampleAwsIamRole.Name),
-//				PolicyArn: pulumi.Sprintf("arn:%v:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess", current.Partition),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
+//	for index := 0; index < len(subnetIds); index++ {
+//	    key0 := index
+//	    val0 := index
 //
+// __res, err := efs.NewMountTarget(ctx, fmt.Sprintf("example-%v", key0), &efs.MountTargetArgs{
+// FileSystemId: example.ID(),
+// SubnetId: subnetIds[val0],
+// SecurityGroups: pulumi.StringArray{
+// efs.Id,
+// },
+// })
+// if err != nil {
+// return err
+// }
+// exampleMountTarget = append(exampleMountTarget, __res)
+// }
+// // Access point for Lambda
+// exampleAccessPoint, err := efs.NewAccessPoint(ctx, "example", &efs.AccessPointArgs{
+// RootDirectory: &efs.AccessPointRootDirectoryArgs{
+// CreationInfo: &efs.AccessPointRootDirectoryCreationInfoArgs{
+// OwnerGid: pulumi.Int(1000),
+// OwnerUid: pulumi.Int(1000),
+// Permissions: pulumi.String("755"),
+// },
+// Path: pulumi.String("/lambda"),
+// },
+// PosixUser: &efs.AccessPointPosixUserArgs{
+// Gid: pulumi.Int(1000),
+// Uid: pulumi.Int(1000),
+// },
+// FileSystemId: example.ID(),
+// })
+// if err != nil {
+// return err
+// }
+// current, err := aws.GetPartition(ctx, &aws.GetPartitionArgs{
+// }, nil);
+// if err != nil {
+// return err
+// }
+// // Execution role permissions for VPC networking and EFS access
+// vpcAccess, err := iam.NewRolePolicyAttachment(ctx, "vpc_access", &iam.RolePolicyAttachmentArgs{
+// Role: pulumi.Any(exampleAwsIamRole.Name),
+// PolicyArn: pulumi.Sprintf("arn:%v:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole", current.Partition),
+// })
+// if err != nil {
+// return err
+// }
+// // Lambda function with EFS
+// _, err = lambda.NewFunction(ctx, "example", &lambda.FunctionArgs{
+// VpcConfig: &lambda.FunctionVpcConfigArgs{
+// SubnetIds: toPulumiArray(subnetIds),
+// SecurityGroupIds: pulumi.StringArray{
+// lambda.Id,
+// },
+// },
+// FileSystemConfig: &lambda.FunctionFileSystemConfigArgs{
+// Arn: exampleAccessPoint.Arn,
+// LocalMountPath: pulumi.String("/mnt/data"),
+// },
+// Code: pulumi.NewFileArchive("function.zip"),
+// Name: pulumi.String("example_efs_function"),
+// Role: pulumi.Any(exampleAwsIamRole.Arn),
+// Handler: pulumi.String("index.handler"),
+// Runtime: pulumi.String(lambda.RuntimeNodeJS24dX),
+// }, pulumi.DependsOn([]pulumi.Resource{
+// exampleMountTarget,
+// vpcAccess,
+// }))
+// if err != nil {
+// return err
+// }
+// _, err = iam.NewRolePolicyAttachment(ctx, "efs_access", &iam.RolePolicyAttachmentArgs{
+// Role: pulumi.Any(exampleAwsIamRole.Name),
+// PolicyArn: pulumi.Sprintf("arn:%v:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess", current.Partition),
+// })
+// if err != nil {
+// return err
+// }
+// return nil
+// })
+// }
+// func toPulumiArray(arr []) pulumi.Array {
+// var pulumiArr pulumi.Array
+// for _, v := range arr {
+// pulumiArr = append(pulumiArr, pulumi.(v))
+// }
+// return pulumiArr
+// }
 // ```
 //
 // ### Function with S3 Files File System

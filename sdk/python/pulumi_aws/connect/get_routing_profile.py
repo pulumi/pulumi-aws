@@ -220,10 +220,10 @@ def get_routing_profile(instance_id: Optional[_builtins.str] = None,
         routing_profile_id=pulumi.get(__ret__, 'routing_profile_id'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_routing_profile_output(instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               routing_profile_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                               region: pulumi.Input[Optional[_builtins.str]] = None,
+                               routing_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoutingProfileResult]:
     """
     Provides details about a specific Amazon Connect Routing Profile.

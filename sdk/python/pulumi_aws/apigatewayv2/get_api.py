@@ -270,8 +270,8 @@ def get_api(api_id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         version=pulumi.get(__ret__, 'version'))
 def get_api_output(api_id: pulumi.Input[Optional[_builtins.str]] = None,
-                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                   tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                   region: pulumi.Input[Optional[_builtins.str]] = None,
+                   tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiResult]:
     """
     Provides details about a specific Amazon API Gateway Version 2 API.

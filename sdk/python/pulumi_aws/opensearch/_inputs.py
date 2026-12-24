@@ -3360,11 +3360,11 @@ class VpcEndpointVpcOptionsArgs:
 
 
 class GetServerlessSecurityConfigIamFederationOptionArgsDict(TypedDict):
-    group_attribute: _builtins.str
+    group_attribute: pulumi.Input[_builtins.str]
     """
     Group attribute for this SAML integration.
     """
-    user_attribute: _builtins.str
+    user_attribute: pulumi.Input[_builtins.str]
     """
     User attribute for this SAML integration.
     """
@@ -3372,50 +3372,50 @@ class GetServerlessSecurityConfigIamFederationOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetServerlessSecurityConfigIamFederationOptionArgs:
     def __init__(__self__, *,
-                 group_attribute: _builtins.str,
-                 user_attribute: _builtins.str):
+                 group_attribute: pulumi.Input[_builtins.str],
+                 user_attribute: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str group_attribute: Group attribute for this SAML integration.
-        :param _builtins.str user_attribute: User attribute for this SAML integration.
+        :param pulumi.Input[_builtins.str] group_attribute: Group attribute for this SAML integration.
+        :param pulumi.Input[_builtins.str] user_attribute: User attribute for this SAML integration.
         """
         pulumi.set(__self__, "group_attribute", group_attribute)
         pulumi.set(__self__, "user_attribute", user_attribute)
 
     @_builtins.property
     @pulumi.getter(name="groupAttribute")
-    def group_attribute(self) -> _builtins.str:
+    def group_attribute(self) -> pulumi.Input[_builtins.str]:
         """
         Group attribute for this SAML integration.
         """
         return pulumi.get(self, "group_attribute")
 
     @group_attribute.setter
-    def group_attribute(self, value: _builtins.str):
+    def group_attribute(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "group_attribute", value)
 
     @_builtins.property
     @pulumi.getter(name="userAttribute")
-    def user_attribute(self) -> _builtins.str:
+    def user_attribute(self) -> pulumi.Input[_builtins.str]:
         """
         User attribute for this SAML integration.
         """
         return pulumi.get(self, "user_attribute")
 
     @user_attribute.setter
-    def user_attribute(self, value: _builtins.str):
+    def user_attribute(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_attribute", value)
 
 
 class GetServerlessSecurityConfigIamIdentityCenterOptionArgsDict(TypedDict):
-    group_attribute: _builtins.str
+    group_attribute: pulumi.Input[_builtins.str]
     """
     Group attribute for this SAML integration.
     """
-    instance_arn: _builtins.str
+    instance_arn: pulumi.Input[_builtins.str]
     """
     ARN of the IAM Identity Center instance used to integrate with OpenSearch Serverless.
     """
-    user_attribute: _builtins.str
+    user_attribute: pulumi.Input[_builtins.str]
     """
     User attribute for this SAML integration.
     """
@@ -3423,13 +3423,13 @@ class GetServerlessSecurityConfigIamIdentityCenterOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetServerlessSecurityConfigIamIdentityCenterOptionArgs:
     def __init__(__self__, *,
-                 group_attribute: _builtins.str,
-                 instance_arn: _builtins.str,
-                 user_attribute: _builtins.str):
+                 group_attribute: pulumi.Input[_builtins.str],
+                 instance_arn: pulumi.Input[_builtins.str],
+                 user_attribute: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str group_attribute: Group attribute for this SAML integration.
-        :param _builtins.str instance_arn: ARN of the IAM Identity Center instance used to integrate with OpenSearch Serverless.
-        :param _builtins.str user_attribute: User attribute for this SAML integration.
+        :param pulumi.Input[_builtins.str] group_attribute: Group attribute for this SAML integration.
+        :param pulumi.Input[_builtins.str] instance_arn: ARN of the IAM Identity Center instance used to integrate with OpenSearch Serverless.
+        :param pulumi.Input[_builtins.str] user_attribute: User attribute for this SAML integration.
         """
         pulumi.set(__self__, "group_attribute", group_attribute)
         pulumi.set(__self__, "instance_arn", instance_arn)
@@ -3437,55 +3437,55 @@ class GetServerlessSecurityConfigIamIdentityCenterOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="groupAttribute")
-    def group_attribute(self) -> _builtins.str:
+    def group_attribute(self) -> pulumi.Input[_builtins.str]:
         """
         Group attribute for this SAML integration.
         """
         return pulumi.get(self, "group_attribute")
 
     @group_attribute.setter
-    def group_attribute(self, value: _builtins.str):
+    def group_attribute(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "group_attribute", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceArn")
-    def instance_arn(self) -> _builtins.str:
+    def instance_arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of the IAM Identity Center instance used to integrate with OpenSearch Serverless.
         """
         return pulumi.get(self, "instance_arn")
 
     @instance_arn.setter
-    def instance_arn(self, value: _builtins.str):
+    def instance_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "instance_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="userAttribute")
-    def user_attribute(self) -> _builtins.str:
+    def user_attribute(self) -> pulumi.Input[_builtins.str]:
         """
         User attribute for this SAML integration.
         """
         return pulumi.get(self, "user_attribute")
 
     @user_attribute.setter
-    def user_attribute(self, value: _builtins.str):
+    def user_attribute(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_attribute", value)
 
 
 class GetServerlessSecurityConfigSamlOptionArgsDict(TypedDict):
-    group_attribute: _builtins.str
+    group_attribute: pulumi.Input[_builtins.str]
     """
     Group attribute for this SAML integration.
     """
-    metadata: _builtins.str
+    metadata: pulumi.Input[_builtins.str]
     """
     XML IdP metadata file generated from your identity provider.
     """
-    session_timeout: _builtins.int
+    session_timeout: pulumi.Input[_builtins.int]
     """
     Session timeout, in minutes. Minimum is 5 minutes and maximum is 720 minutes (12 hours). Default is 60 minutes.
     """
-    user_attribute: _builtins.str
+    user_attribute: pulumi.Input[_builtins.str]
     """
     User attribute for this SAML integration.
     """
@@ -3493,15 +3493,15 @@ class GetServerlessSecurityConfigSamlOptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetServerlessSecurityConfigSamlOptionArgs:
     def __init__(__self__, *,
-                 group_attribute: _builtins.str,
-                 metadata: _builtins.str,
-                 session_timeout: _builtins.int,
-                 user_attribute: _builtins.str):
+                 group_attribute: pulumi.Input[_builtins.str],
+                 metadata: pulumi.Input[_builtins.str],
+                 session_timeout: pulumi.Input[_builtins.int],
+                 user_attribute: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str group_attribute: Group attribute for this SAML integration.
-        :param _builtins.str metadata: XML IdP metadata file generated from your identity provider.
-        :param _builtins.int session_timeout: Session timeout, in minutes. Minimum is 5 minutes and maximum is 720 minutes (12 hours). Default is 60 minutes.
-        :param _builtins.str user_attribute: User attribute for this SAML integration.
+        :param pulumi.Input[_builtins.str] group_attribute: Group attribute for this SAML integration.
+        :param pulumi.Input[_builtins.str] metadata: XML IdP metadata file generated from your identity provider.
+        :param pulumi.Input[_builtins.int] session_timeout: Session timeout, in minutes. Minimum is 5 minutes and maximum is 720 minutes (12 hours). Default is 60 minutes.
+        :param pulumi.Input[_builtins.str] user_attribute: User attribute for this SAML integration.
         """
         pulumi.set(__self__, "group_attribute", group_attribute)
         pulumi.set(__self__, "metadata", metadata)
@@ -3510,50 +3510,50 @@ class GetServerlessSecurityConfigSamlOptionArgs:
 
     @_builtins.property
     @pulumi.getter(name="groupAttribute")
-    def group_attribute(self) -> _builtins.str:
+    def group_attribute(self) -> pulumi.Input[_builtins.str]:
         """
         Group attribute for this SAML integration.
         """
         return pulumi.get(self, "group_attribute")
 
     @group_attribute.setter
-    def group_attribute(self, value: _builtins.str):
+    def group_attribute(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "group_attribute", value)
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> _builtins.str:
+    def metadata(self) -> pulumi.Input[_builtins.str]:
         """
         XML IdP metadata file generated from your identity provider.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: _builtins.str):
+    def metadata(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter(name="sessionTimeout")
-    def session_timeout(self) -> _builtins.int:
+    def session_timeout(self) -> pulumi.Input[_builtins.int]:
         """
         Session timeout, in minutes. Minimum is 5 minutes and maximum is 720 minutes (12 hours). Default is 60 minutes.
         """
         return pulumi.get(self, "session_timeout")
 
     @session_timeout.setter
-    def session_timeout(self, value: _builtins.int):
+    def session_timeout(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "session_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="userAttribute")
-    def user_attribute(self) -> _builtins.str:
+    def user_attribute(self) -> pulumi.Input[_builtins.str]:
         """
         User attribute for this SAML integration.
         """
         return pulumi.get(self, "user_attribute")
 
     @user_attribute.setter
-    def user_attribute(self, value: _builtins.str):
+    def user_attribute(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_attribute", value)
 
 

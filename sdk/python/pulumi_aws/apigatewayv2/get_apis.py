@@ -135,10 +135,10 @@ def get_apis(name: Optional[_builtins.str] = None,
         protocol_type=pulumi.get(__ret__, 'protocol_type'),
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_apis_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    protocol_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_apis_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                    protocol_type: pulumi.Input[Optional[_builtins.str]] = None,
+                    region: pulumi.Input[Optional[_builtins.str]] = None,
+                    tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApisResult]:
     """
     Provides details about multiple Amazon API Gateway Version 2 APIs.

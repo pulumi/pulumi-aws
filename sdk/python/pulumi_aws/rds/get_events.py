@@ -189,13 +189,13 @@ def get_events(duration: Optional[_builtins.int] = None,
         source_identifier=pulumi.get(__ret__, 'source_identifier'),
         source_type=pulumi.get(__ret__, 'source_type'),
         start_time=pulumi.get(__ret__, 'start_time'))
-def get_events_output(duration: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                      end_time: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      event_categories: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      source_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      source_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      start_time: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_events_output(duration: pulumi.Input[Optional[_builtins.int]] = None,
+                      end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                      event_categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      region: pulumi.Input[Optional[_builtins.str]] = None,
+                      source_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                      source_type: pulumi.Input[Optional[_builtins.str]] = None,
+                      start_time: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEventsResult]:
     """
     Provides details about RDS events, as recorded in the RDS event stream. RDS

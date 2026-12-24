@@ -233,14 +233,14 @@ def get_objects(bucket: Optional[_builtins.str] = None,
         request_payer=pulumi.get(__ret__, 'request_payer'),
         start_after=pulumi.get(__ret__, 'start_after'))
 def get_objects_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                       delimiter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       encoding_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       fetch_owner: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       max_keys: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                       prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       request_payer: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       start_after: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       delimiter: pulumi.Input[Optional[_builtins.str]] = None,
+                       encoding_type: pulumi.Input[Optional[_builtins.str]] = None,
+                       fetch_owner: pulumi.Input[Optional[_builtins.bool]] = None,
+                       max_keys: pulumi.Input[Optional[_builtins.int]] = None,
+                       prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
+                       request_payer: pulumi.Input[Optional[_builtins.str]] = None,
+                       start_after: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetObjectsResult]:
     """
     > **NOTE on `max_keys`:** Retrieving very large numbers of keys can adversely affect the provider's performance.

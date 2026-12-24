@@ -11004,15 +11004,15 @@ class VectorsVectorBucketEncryptionConfigurationArgs:
 
 
 class GetFilesAccessPointPosixUserArgsDict(TypedDict):
-    gid: _builtins.int
+    gid: pulumi.Input[_builtins.int]
     """
     POSIX group ID.
     """
-    secondary_gids: Sequence[_builtins.int]
+    secondary_gids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
     """
     Set of secondary POSIX group IDs.
     """
-    uid: _builtins.int
+    uid: pulumi.Input[_builtins.int]
     """
     POSIX user ID.
     """
@@ -11020,13 +11020,13 @@ class GetFilesAccessPointPosixUserArgsDict(TypedDict):
 @pulumi.input_type
 class GetFilesAccessPointPosixUserArgs:
     def __init__(__self__, *,
-                 gid: _builtins.int,
-                 secondary_gids: Sequence[_builtins.int],
-                 uid: _builtins.int):
+                 gid: pulumi.Input[_builtins.int],
+                 secondary_gids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]],
+                 uid: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.int gid: POSIX group ID.
-        :param Sequence[_builtins.int] secondary_gids: Set of secondary POSIX group IDs.
-        :param _builtins.int uid: POSIX user ID.
+        :param pulumi.Input[_builtins.int] gid: POSIX group ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] secondary_gids: Set of secondary POSIX group IDs.
+        :param pulumi.Input[_builtins.int] uid: POSIX user ID.
         """
         pulumi.set(__self__, "gid", gid)
         pulumi.set(__self__, "secondary_gids", secondary_gids)
@@ -11034,47 +11034,47 @@ class GetFilesAccessPointPosixUserArgs:
 
     @_builtins.property
     @pulumi.getter
-    def gid(self) -> _builtins.int:
+    def gid(self) -> pulumi.Input[_builtins.int]:
         """
         POSIX group ID.
         """
         return pulumi.get(self, "gid")
 
     @gid.setter
-    def gid(self, value: _builtins.int):
+    def gid(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "gid", value)
 
     @_builtins.property
     @pulumi.getter(name="secondaryGids")
-    def secondary_gids(self) -> Sequence[_builtins.int]:
+    def secondary_gids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]:
         """
         Set of secondary POSIX group IDs.
         """
         return pulumi.get(self, "secondary_gids")
 
     @secondary_gids.setter
-    def secondary_gids(self, value: Sequence[_builtins.int]):
+    def secondary_gids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]):
         pulumi.set(self, "secondary_gids", value)
 
     @_builtins.property
     @pulumi.getter
-    def uid(self) -> _builtins.int:
+    def uid(self) -> pulumi.Input[_builtins.int]:
         """
         POSIX user ID.
         """
         return pulumi.get(self, "uid")
 
     @uid.setter
-    def uid(self, value: _builtins.int):
+    def uid(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "uid", value)
 
 
 class GetFilesAccessPointRootDirectoryArgsDict(TypedDict):
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     Root directory path.
     """
-    creation_permissions: NotRequired[Sequence['GetFilesAccessPointRootDirectoryCreationPermissionArgsDict']]
+    creation_permissions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetFilesAccessPointRootDirectoryCreationPermissionArgsDict']]]]]
     """
     Permissions set when the root directory was created. See `creation_permissions` below.
     """
@@ -11082,11 +11082,11 @@ class GetFilesAccessPointRootDirectoryArgsDict(TypedDict):
 @pulumi.input_type
 class GetFilesAccessPointRootDirectoryArgs:
     def __init__(__self__, *,
-                 path: _builtins.str,
-                 creation_permissions: Optional[Sequence['GetFilesAccessPointRootDirectoryCreationPermissionArgs']] = None):
+                 path: pulumi.Input[_builtins.str],
+                 creation_permissions: pulumi.Input[Optional[Sequence[pulumi.Input['GetFilesAccessPointRootDirectoryCreationPermissionArgs']]]] = None):
         """
-        :param _builtins.str path: Root directory path.
-        :param Sequence['GetFilesAccessPointRootDirectoryCreationPermissionArgs'] creation_permissions: Permissions set when the root directory was created. See `creation_permissions` below.
+        :param pulumi.Input[_builtins.str] path: Root directory path.
+        :param pulumi.Input[Sequence[pulumi.Input['GetFilesAccessPointRootDirectoryCreationPermissionArgs']]] creation_permissions: Permissions set when the root directory was created. See `creation_permissions` below.
         """
         pulumi.set(__self__, "path", path)
         if creation_permissions is not None:
@@ -11094,39 +11094,39 @@ class GetFilesAccessPointRootDirectoryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         Root directory path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="creationPermissions")
-    def creation_permissions(self) -> Optional[Sequence['GetFilesAccessPointRootDirectoryCreationPermissionArgs']]:
+    def creation_permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetFilesAccessPointRootDirectoryCreationPermissionArgs']]]]:
         """
         Permissions set when the root directory was created. See `creation_permissions` below.
         """
         return pulumi.get(self, "creation_permissions")
 
     @creation_permissions.setter
-    def creation_permissions(self, value: Optional[Sequence['GetFilesAccessPointRootDirectoryCreationPermissionArgs']]):
+    def creation_permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetFilesAccessPointRootDirectoryCreationPermissionArgs']]]]):
         pulumi.set(self, "creation_permissions", value)
 
 
 class GetFilesAccessPointRootDirectoryCreationPermissionArgsDict(TypedDict):
-    owner_gid: _builtins.int
+    owner_gid: pulumi.Input[_builtins.int]
     """
     Owner group ID.
     """
-    owner_uid: _builtins.int
+    owner_uid: pulumi.Input[_builtins.int]
     """
     Owner user ID.
     """
-    permissions: _builtins.str
+    permissions: pulumi.Input[_builtins.str]
     """
     POSIX permissions in octal notation.
     """
@@ -11134,13 +11134,13 @@ class GetFilesAccessPointRootDirectoryCreationPermissionArgsDict(TypedDict):
 @pulumi.input_type
 class GetFilesAccessPointRootDirectoryCreationPermissionArgs:
     def __init__(__self__, *,
-                 owner_gid: _builtins.int,
-                 owner_uid: _builtins.int,
-                 permissions: _builtins.str):
+                 owner_gid: pulumi.Input[_builtins.int],
+                 owner_uid: pulumi.Input[_builtins.int],
+                 permissions: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int owner_gid: Owner group ID.
-        :param _builtins.int owner_uid: Owner user ID.
-        :param _builtins.str permissions: POSIX permissions in octal notation.
+        :param pulumi.Input[_builtins.int] owner_gid: Owner group ID.
+        :param pulumi.Input[_builtins.int] owner_uid: Owner user ID.
+        :param pulumi.Input[_builtins.str] permissions: POSIX permissions in octal notation.
         """
         pulumi.set(__self__, "owner_gid", owner_gid)
         pulumi.set(__self__, "owner_uid", owner_uid)
@@ -11148,79 +11148,79 @@ class GetFilesAccessPointRootDirectoryCreationPermissionArgs:
 
     @_builtins.property
     @pulumi.getter(name="ownerGid")
-    def owner_gid(self) -> _builtins.int:
+    def owner_gid(self) -> pulumi.Input[_builtins.int]:
         """
         Owner group ID.
         """
         return pulumi.get(self, "owner_gid")
 
     @owner_gid.setter
-    def owner_gid(self, value: _builtins.int):
+    def owner_gid(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "owner_gid", value)
 
     @_builtins.property
     @pulumi.getter(name="ownerUid")
-    def owner_uid(self) -> _builtins.int:
+    def owner_uid(self) -> pulumi.Input[_builtins.int]:
         """
         Owner user ID.
         """
         return pulumi.get(self, "owner_uid")
 
     @owner_uid.setter
-    def owner_uid(self, value: _builtins.int):
+    def owner_uid(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "owner_uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> _builtins.str:
+    def permissions(self) -> pulumi.Input[_builtins.str]:
         """
         POSIX permissions in octal notation.
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: _builtins.str):
+    def permissions(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "permissions", value)
 
 
 class GetFilesFileSystemsFileSystemArgsDict(TypedDict):
-    arn: _builtins.str
+    arn: pulumi.Input[_builtins.str]
     """
     ARN of the file system.
     """
-    bucket: _builtins.str
+    bucket: pulumi.Input[_builtins.str]
     """
     S3 bucket ARN.
     """
-    creation_time: _builtins.str
+    creation_time: pulumi.Input[_builtins.str]
     """
     Creation time.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     Identifier of the file system.
     """
-    kms_key_id: _builtins.str
+    kms_key_id: pulumi.Input[_builtins.str]
     """
     KMS key ID for encryption.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     File system name.
     """
-    owner_id: _builtins.str
+    owner_id: pulumi.Input[_builtins.str]
     """
     AWS account ID of the owner.
     """
-    role_arn: _builtins.str
+    role_arn: pulumi.Input[_builtins.str]
     """
     IAM role ARN for S3 access.
     """
-    status: _builtins.str
+    status: pulumi.Input[_builtins.str]
     """
     File system status.
     """
-    status_message: _builtins.str
+    status_message: pulumi.Input[_builtins.str]
     """
     Status message.
     """
@@ -11228,27 +11228,27 @@ class GetFilesFileSystemsFileSystemArgsDict(TypedDict):
 @pulumi.input_type
 class GetFilesFileSystemsFileSystemArgs:
     def __init__(__self__, *,
-                 arn: _builtins.str,
-                 bucket: _builtins.str,
-                 creation_time: _builtins.str,
-                 id: _builtins.str,
-                 kms_key_id: _builtins.str,
-                 name: _builtins.str,
-                 owner_id: _builtins.str,
-                 role_arn: _builtins.str,
-                 status: _builtins.str,
-                 status_message: _builtins.str):
+                 arn: pulumi.Input[_builtins.str],
+                 bucket: pulumi.Input[_builtins.str],
+                 creation_time: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 kms_key_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 owner_id: pulumi.Input[_builtins.str],
+                 role_arn: pulumi.Input[_builtins.str],
+                 status: pulumi.Input[_builtins.str],
+                 status_message: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str arn: ARN of the file system.
-        :param _builtins.str bucket: S3 bucket ARN.
-        :param _builtins.str creation_time: Creation time.
-        :param _builtins.str id: Identifier of the file system.
-        :param _builtins.str kms_key_id: KMS key ID for encryption.
-        :param _builtins.str name: File system name.
-        :param _builtins.str owner_id: AWS account ID of the owner.
-        :param _builtins.str role_arn: IAM role ARN for S3 access.
-        :param _builtins.str status: File system status.
-        :param _builtins.str status_message: Status message.
+        :param pulumi.Input[_builtins.str] arn: ARN of the file system.
+        :param pulumi.Input[_builtins.str] bucket: S3 bucket ARN.
+        :param pulumi.Input[_builtins.str] creation_time: Creation time.
+        :param pulumi.Input[_builtins.str] id: Identifier of the file system.
+        :param pulumi.Input[_builtins.str] kms_key_id: KMS key ID for encryption.
+        :param pulumi.Input[_builtins.str] name: File system name.
+        :param pulumi.Input[_builtins.str] owner_id: AWS account ID of the owner.
+        :param pulumi.Input[_builtins.str] role_arn: IAM role ARN for S3 access.
+        :param pulumi.Input[_builtins.str] status: File system status.
+        :param pulumi.Input[_builtins.str] status_message: Status message.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "bucket", bucket)
@@ -11263,122 +11263,122 @@ class GetFilesFileSystemsFileSystemArgs:
 
     @_builtins.property
     @pulumi.getter
-    def arn(self) -> _builtins.str:
+    def arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN of the file system.
         """
         return pulumi.get(self, "arn")
 
     @arn.setter
-    def arn(self, value: _builtins.str):
+    def arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "arn", value)
 
     @_builtins.property
     @pulumi.getter
-    def bucket(self) -> _builtins.str:
+    def bucket(self) -> pulumi.Input[_builtins.str]:
         """
         S3 bucket ARN.
         """
         return pulumi.get(self, "bucket")
 
     @bucket.setter
-    def bucket(self, value: _builtins.str):
+    def bucket(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "bucket", value)
 
     @_builtins.property
     @pulumi.getter(name="creationTime")
-    def creation_time(self) -> _builtins.str:
+    def creation_time(self) -> pulumi.Input[_builtins.str]:
         """
         Creation time.
         """
         return pulumi.get(self, "creation_time")
 
     @creation_time.setter
-    def creation_time(self, value: _builtins.str):
+    def creation_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "creation_time", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier of the file system.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
-    def kms_key_id(self) -> _builtins.str:
+    def kms_key_id(self) -> pulumi.Input[_builtins.str]:
         """
         KMS key ID for encryption.
         """
         return pulumi.get(self, "kms_key_id")
 
     @kms_key_id.setter
-    def kms_key_id(self, value: _builtins.str):
+    def kms_key_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "kms_key_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         File system name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="ownerId")
-    def owner_id(self) -> _builtins.str:
+    def owner_id(self) -> pulumi.Input[_builtins.str]:
         """
         AWS account ID of the owner.
         """
         return pulumi.get(self, "owner_id")
 
     @owner_id.setter
-    def owner_id(self, value: _builtins.str):
+    def owner_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "owner_id", value)
 
     @_builtins.property
     @pulumi.getter(name="roleArn")
-    def role_arn(self) -> _builtins.str:
+    def role_arn(self) -> pulumi.Input[_builtins.str]:
         """
         IAM role ARN for S3 access.
         """
         return pulumi.get(self, "role_arn")
 
     @role_arn.setter
-    def role_arn(self, value: _builtins.str):
+    def role_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "role_arn", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> _builtins.str:
+    def status(self) -> pulumi.Input[_builtins.str]:
         """
         File system status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: _builtins.str):
+    def status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="statusMessage")
-    def status_message(self) -> _builtins.str:
+    def status_message(self) -> pulumi.Input[_builtins.str]:
         """
         Status message.
         """
         return pulumi.get(self, "status_message")
 
     @status_message.setter
-    def status_message(self, value: _builtins.str):
+    def status_message(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "status_message", value)
 
 

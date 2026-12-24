@@ -192,7 +192,7 @@ def get_inference_profile(inference_profile_id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_inference_profile_output(inference_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 region: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceProfileResult]:
     """
     Provides details about an AWS Bedrock Inference Profile.

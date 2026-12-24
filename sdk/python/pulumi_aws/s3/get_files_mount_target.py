@@ -229,7 +229,7 @@ def get_files_mount_target(id: Optional[_builtins.str] = None,
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
 def get_files_mount_target_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  region: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFilesMountTargetResult]:
     """
     Provides details about an S3 Files Mount Target.

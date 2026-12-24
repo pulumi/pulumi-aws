@@ -210,13 +210,13 @@ def get_bucket_objects(bucket: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         start_after=pulumi.get(__ret__, 'start_after'))
 def get_bucket_objects_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                              delimiter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              encoding_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              fetch_owner: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                              max_keys: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                              prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              start_after: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              delimiter: pulumi.Input[Optional[_builtins.str]] = None,
+                              encoding_type: pulumi.Input[Optional[_builtins.str]] = None,
+                              fetch_owner: pulumi.Input[Optional[_builtins.bool]] = None,
+                              max_keys: pulumi.Input[Optional[_builtins.int]] = None,
+                              prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                              region: pulumi.Input[Optional[_builtins.str]] = None,
+                              start_after: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketObjectsResult]:
     """
     > **NOTE:** The `s3_get_bucket_objects` data source is DEPRECATED and will be removed in a future version! Use `s3_get_objects` instead, where new features and fixes will be added.

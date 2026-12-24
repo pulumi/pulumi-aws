@@ -218,9 +218,9 @@ def get_repository(name: Optional[_builtins.str] = None,
         repository_url=pulumi.get(__ret__, 'repository_url'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_repository_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          registry_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
+                          registry_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryResult]:
     """
     The ECR Repository data source allows the ARN, Repository URI and Registry ID to be retrieved for an ECR repository.

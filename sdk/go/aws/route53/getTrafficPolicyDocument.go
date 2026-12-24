@@ -52,10 +52,10 @@ import (
 //				},
 //				Rules: []route53.GetTrafficPolicyDocumentRule{
 //					{
-//						Primary: {
+//						Primary: &route53.GetTrafficPolicyDocumentRulePrimary{
 //							EndpointReference: pulumi.StringRef("my_elb"),
 //						},
-//						Secondary: {
+//						Secondary: &route53.GetTrafficPolicyDocumentRuleSecondary{
 //							EndpointReference: pulumi.StringRef("site_down_banner"),
 //						},
 //						Id:   "site_switch",
@@ -123,10 +123,10 @@ import (
 //				},
 //				Rules: []route53.GetTrafficPolicyDocumentRule{
 //					{
-//						Primary: {
+//						Primary: &route53.GetTrafficPolicyDocumentRulePrimary{
 //							EndpointReference: pulumi.StringRef("na_endpoint_a"),
 //						},
-//						Secondary: {
+//						Secondary: &route53.GetTrafficPolicyDocumentRuleSecondary{
 //							EndpointReference: pulumi.StringRef("na_endpoint_b"),
 //						},
 //						Id:   "na_rule",

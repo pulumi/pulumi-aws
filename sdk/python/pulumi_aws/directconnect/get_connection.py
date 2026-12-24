@@ -296,8 +296,8 @@ def get_connection(name: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         vlan_id=pulumi.get(__ret__, 'vlan_id'))
 def get_connection_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
+                          tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionResult]:
     """
     Retrieve information about a Direct Connect Connection.

@@ -290,7 +290,7 @@ def get_custom_model(model_id: Optional[_builtins.str] = None,
         validation_data_configs=pulumi.get(__ret__, 'validation_data_configs'),
         validation_metrics=pulumi.get(__ret__, 'validation_metrics'))
 def get_custom_model_output(model_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomModelResult]:
     """
     Provides details about a specific Amazon Bedrock custom model.

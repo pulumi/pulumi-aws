@@ -152,7 +152,7 @@ def get_location(location_code: Optional[_builtins.str] = None,
         location_name=pulumi.get(__ret__, 'location_name'),
         region=pulumi.get(__ret__, 'region'))
 def get_location_output(location_code: pulumi.Input[Optional[_builtins.str]] = None,
-                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        region: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLocationResult]:
     """
     Retrieve information about a specific AWS Direct Connect location in the current AWS Region.

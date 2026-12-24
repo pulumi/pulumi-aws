@@ -199,13 +199,13 @@ def get_listener_rule(actions: Optional[Sequence[Union['GetListenerRuleActionArg
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'),
         transforms=pulumi.get(__ret__, 'transforms'))
-def get_listener_rule_output(actions: pulumi.Input[Optional[Optional[Sequence[Union['GetListenerRuleActionArgs', 'GetListenerRuleActionArgsDict', 'outputs.GetListenerRuleActionResult']]]]] = None,
-                             arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             conditions: pulumi.Input[Optional[Optional[Sequence[Union['GetListenerRuleConditionArgs', 'GetListenerRuleConditionArgsDict', 'outputs.GetListenerRuleConditionResult']]]]] = None,
-                             listener_arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             priority: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                             region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             transforms: pulumi.Input[Optional[Optional[Sequence[Union['GetListenerRuleTransformArgs', 'GetListenerRuleTransformArgsDict', 'outputs.GetListenerRuleTransformResult']]]]] = None,
+def get_listener_rule_output(actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetListenerRuleActionArgs', 'GetListenerRuleActionArgsDict', 'outputs.GetListenerRuleActionResult']]]]] = None,
+                             arn: pulumi.Input[Optional[_builtins.str]] = None,
+                             conditions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetListenerRuleConditionArgs', 'GetListenerRuleConditionArgsDict', 'outputs.GetListenerRuleConditionResult']]]]] = None,
+                             listener_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                             priority: pulumi.Input[Optional[_builtins.int]] = None,
+                             region: pulumi.Input[Optional[_builtins.str]] = None,
+                             transforms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetListenerRuleTransformArgs', 'GetListenerRuleTransformArgsDict', 'outputs.GetListenerRuleTransformResult']]]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetListenerRuleResult]:
     """
     Provides information about an AWS Elastic Load Balancing Listener Rule.

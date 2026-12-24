@@ -1043,14 +1043,14 @@ class UserAuthenticationModeArgs:
 
 
 class GetUserAuthenticationModeArgsDict(TypedDict):
-    password_count: NotRequired[_builtins.int]
-    type: NotRequired[_builtins.str]
+    password_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetUserAuthenticationModeArgs:
     def __init__(__self__, *,
-                 password_count: Optional[_builtins.int] = None,
-                 type: Optional[_builtins.str] = None):
+                 password_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         if password_count is not None:
             pulumi.set(__self__, "password_count", password_count)
         if type is not None:
@@ -1058,20 +1058,20 @@ class GetUserAuthenticationModeArgs:
 
     @_builtins.property
     @pulumi.getter(name="passwordCount")
-    def password_count(self) -> Optional[_builtins.int]:
+    def password_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "password_count")
 
     @password_count.setter
-    def password_count(self, value: Optional[_builtins.int]):
+    def password_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "password_count", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 

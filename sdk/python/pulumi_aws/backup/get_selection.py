@@ -150,7 +150,7 @@ def get_selection(plan_id: Optional[_builtins.str] = None,
         resources=pulumi.get(__ret__, 'resources'),
         selection_id=pulumi.get(__ret__, 'selection_id'))
 def get_selection_output(plan_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         region: pulumi.Input[Optional[_builtins.str]] = None,
                          selection_id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSelectionResult]:
     """

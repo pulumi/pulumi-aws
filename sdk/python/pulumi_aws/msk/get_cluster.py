@@ -311,8 +311,8 @@ def get_cluster(cluster_name: Optional[_builtins.str] = None,
         zookeeper_connect_string=pulumi.get(__ret__, 'zookeeper_connect_string'),
         zookeeper_connect_string_tls=pulumi.get(__ret__, 'zookeeper_connect_string_tls'))
 def get_cluster_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
+                       tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """
     Get information on an Amazon MSK Cluster.

@@ -196,7 +196,7 @@ def get_table(database_name: Optional[_builtins.str] = None,
         table_status=pulumi.get(__ret__, 'table_status'))
 def get_table_output(database_name: pulumi.Input[Optional[_builtins.str]] = None,
                      name: pulumi.Input[Optional[_builtins.str]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTableResult]:
     """
     Data source for managing an AWS Timestream Write Table.

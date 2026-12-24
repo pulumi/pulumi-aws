@@ -157,33 +157,33 @@ class DevEnvironmentRepositoryArgs:
 
 
 class GetDevEnvironmentRepositoryArgsDict(TypedDict):
-    branch_name: _builtins.str
-    repository_name: _builtins.str
+    branch_name: pulumi.Input[_builtins.str]
+    repository_name: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetDevEnvironmentRepositoryArgs:
     def __init__(__self__, *,
-                 branch_name: _builtins.str,
-                 repository_name: _builtins.str):
+                 branch_name: pulumi.Input[_builtins.str],
+                 repository_name: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "branch_name", branch_name)
         pulumi.set(__self__, "repository_name", repository_name)
 
     @_builtins.property
     @pulumi.getter(name="branchName")
-    def branch_name(self) -> _builtins.str:
+    def branch_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "branch_name")
 
     @branch_name.setter
-    def branch_name(self, value: _builtins.str):
+    def branch_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch_name", value)
 
     @_builtins.property
     @pulumi.getter(name="repositoryName")
-    def repository_name(self) -> _builtins.str:
+    def repository_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "repository_name")
 
     @repository_name.setter
-    def repository_name(self, value: _builtins.str):
+    def repository_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repository_name", value)
 
 

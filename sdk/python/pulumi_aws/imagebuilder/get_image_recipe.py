@@ -270,8 +270,8 @@ def get_image_recipe(arn: Optional[_builtins.str] = None,
         version=pulumi.get(__ret__, 'version'),
         working_directory=pulumi.get(__ret__, 'working_directory'))
 def get_image_recipe_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                            region: pulumi.Input[Optional[_builtins.str]] = None,
+                            tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImageRecipeResult]:
     """
     Provides details about an Image Builder Image Recipe.

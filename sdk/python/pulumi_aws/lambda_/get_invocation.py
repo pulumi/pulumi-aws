@@ -194,9 +194,9 @@ def get_invocation(function_name: Optional[_builtins.str] = None,
         tenant_id=pulumi.get(__ret__, 'tenant_id'))
 def get_invocation_output(function_name: pulumi.Input[Optional[_builtins.str]] = None,
                           input: pulumi.Input[Optional[_builtins.str]] = None,
-                          qualifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          tenant_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          qualifier: pulumi.Input[Optional[_builtins.str]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
+                          tenant_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInvocationResult]:
     """
     Invokes an AWS Lambda Function and returns its results. Use this data source to execute Lambda functions during Pulumi operations and use their results in other resources or outputs.

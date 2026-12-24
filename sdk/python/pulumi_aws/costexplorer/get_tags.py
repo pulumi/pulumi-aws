@@ -153,10 +153,10 @@ def get_tags(filter: Optional[Union['GetTagsFilterArgs', 'GetTagsFilterArgsDict'
         tag_key=pulumi.get(__ret__, 'tag_key'),
         tags=pulumi.get(__ret__, 'tags'),
         time_period=pulumi.get(__ret__, 'time_period'))
-def get_tags_output(filter: pulumi.Input[Optional[Optional[Union['GetTagsFilterArgs', 'GetTagsFilterArgsDict', 'outputs.GetTagsFilterResult']]]] = None,
-                    search_string: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    sort_bies: pulumi.Input[Optional[Optional[Sequence[Union['GetTagsSortByArgs', 'GetTagsSortByArgsDict', 'outputs.GetTagsSortByResult']]]]] = None,
-                    tag_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_tags_output(filter: pulumi.Input[Optional[Union['GetTagsFilterArgs', 'GetTagsFilterArgsDict', 'outputs.GetTagsFilterResult']]] = None,
+                    search_string: pulumi.Input[Optional[_builtins.str]] = None,
+                    sort_bies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTagsSortByArgs', 'GetTagsSortByArgsDict', 'outputs.GetTagsSortByResult']]]]] = None,
+                    tag_key: pulumi.Input[Optional[_builtins.str]] = None,
                     time_period: pulumi.Input[Optional[Union['GetTagsTimePeriodArgs', 'GetTagsTimePeriodArgsDict', 'outputs.GetTagsTimePeriodResult']]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTagsResult]:
     """

@@ -206,8 +206,8 @@ def get_cluster(cluster_name: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_cluster_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
+                       tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """
     The ECS Cluster data source allows access to details of a specific

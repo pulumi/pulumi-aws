@@ -123,7 +123,7 @@ import (
 //				}
 //				exampleSubnet = append(exampleSubnet, __res)
 //			}
-//			var splat0 pulumi.StringArray
+//			splat0 := pulumi.StringArray{}
 //			for _, val0 := range exampleSubnet {
 //				splat0 = append(splat0, val0.Arn)
 //			}

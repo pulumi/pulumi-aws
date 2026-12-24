@@ -187,9 +187,9 @@ def get_application(arn: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         tenant_id=pulumi.get(__ret__, 'tenant_id'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_application_output(arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           identity_center_instance_arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_application_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
+                           identity_center_instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApplicationResult]:
     """
     Looks up an existing AWS Account Access Application. Lookup is by Application ARN or by IAM Identity Center instance ARN (one Application per instance).

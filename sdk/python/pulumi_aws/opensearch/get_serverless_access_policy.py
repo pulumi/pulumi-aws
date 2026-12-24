@@ -149,7 +149,7 @@ def get_serverless_access_policy(name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         type=pulumi.get(__ret__, 'type'))
 def get_serverless_access_policy_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                        region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        region: pulumi.Input[Optional[_builtins.str]] = None,
                                         type: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServerlessAccessPolicyResult]:
     """

@@ -192,11 +192,11 @@ def get_log_data_protection_policy_document(configuration: Optional[Union['GetLo
         name=pulumi.get(__ret__, 'name'),
         statements=pulumi.get(__ret__, 'statements'),
         version=pulumi.get(__ret__, 'version'))
-def get_log_data_protection_policy_document_output(configuration: pulumi.Input[Optional[Optional[Union['GetLogDataProtectionPolicyDocumentConfigurationArgs', 'GetLogDataProtectionPolicyDocumentConfigurationArgsDict', 'outputs.GetLogDataProtectionPolicyDocumentConfigurationResult']]]] = None,
-                                                   description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_log_data_protection_policy_document_output(configuration: pulumi.Input[Optional[Union['GetLogDataProtectionPolicyDocumentConfigurationArgs', 'GetLogDataProtectionPolicyDocumentConfigurationArgsDict', 'outputs.GetLogDataProtectionPolicyDocumentConfigurationResult']]] = None,
+                                                   description: pulumi.Input[Optional[_builtins.str]] = None,
                                                    name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   statements: pulumi.Input[Optional[Sequence[Union['GetLogDataProtectionPolicyDocumentStatementArgs', 'GetLogDataProtectionPolicyDocumentStatementArgsDict', 'outputs.GetLogDataProtectionPolicyDocumentStatementResult']]]] = None,
-                                                   version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                   statements: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLogDataProtectionPolicyDocumentStatementArgs', 'GetLogDataProtectionPolicyDocumentStatementArgsDict', 'outputs.GetLogDataProtectionPolicyDocumentStatementResult']]]]] = None,
+                                                   version: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogDataProtectionPolicyDocumentResult]:
     """
     Generates a CloudWatch Log Group Data Protection Policy document in JSON format for use with the `cloudwatch.LogDataProtectionPolicy` resource.

@@ -116,8 +116,8 @@ def get_model_agreement_offers(model_id: Optional[_builtins.str] = None,
         offers=pulumi.get(__ret__, 'offers'),
         region=pulumi.get(__ret__, 'region'))
 def get_model_agreement_offers_output(model_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      offer_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      offer_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                      region: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelAgreementOffersResult]:
     """
     Provides details about AWS Bedrock Foundation Model Agreement Offers.

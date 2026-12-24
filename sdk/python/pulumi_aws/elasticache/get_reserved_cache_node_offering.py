@@ -162,7 +162,7 @@ def get_reserved_cache_node_offering_output(cache_node_type: pulumi.Input[Option
                                             duration: pulumi.Input[Optional[_builtins.str]] = None,
                                             offering_type: pulumi.Input[Optional[_builtins.str]] = None,
                                             product_description: pulumi.Input[Optional[_builtins.str]] = None,
-                                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            region: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReservedCacheNodeOfferingResult]:
     """
     Information about a single ElastiCache Reserved Cache Node Offering.

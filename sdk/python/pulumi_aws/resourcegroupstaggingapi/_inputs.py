@@ -20,11 +20,11 @@ __all__ = [
 ]
 
 class GetResourcesTagFilterArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     One part of a key-value pair that makes up a tag.
     """
-    values: NotRequired[Sequence[_builtins.str]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Optional part of a key-value pair that make up a tag.
     """
@@ -32,11 +32,11 @@ class GetResourcesTagFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetResourcesTagFilterArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Optional[Sequence[_builtins.str]] = None):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str key: One part of a key-value pair that makes up a tag.
-        :param Sequence[_builtins.str] values: Optional part of a key-value pair that make up a tag.
+        :param pulumi.Input[_builtins.str] key: One part of a key-value pair that makes up a tag.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Optional part of a key-value pair that make up a tag.
         """
         pulumi.set(__self__, "key", key)
         if values is not None:
@@ -44,26 +44,26 @@ class GetResourcesTagFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         One part of a key-value pair that makes up a tag.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence[_builtins.str]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Optional part of a key-value pair that make up a tag.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence[_builtins.str]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 

@@ -244,7 +244,7 @@ def get_alias(function_name: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'))
 def get_alias_output(function_name: pulumi.Input[Optional[_builtins.str]] = None,
                      name: pulumi.Input[Optional[_builtins.str]] = None,
-                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     region: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAliasResult]:
     """
     Provides details about an AWS Lambda Alias. Use this data source to retrieve information about an existing Lambda function alias for traffic management, deployment strategies, or API integrations.

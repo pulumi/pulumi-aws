@@ -193,7 +193,7 @@ def get_connection(connection_id: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'))
 def get_connection_output(connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                           global_network_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                          tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionResult]:
     """
     Provides details about an existing Network Manager connection.

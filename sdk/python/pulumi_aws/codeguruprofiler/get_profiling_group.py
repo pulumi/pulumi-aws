@@ -188,7 +188,7 @@ def get_profiling_group(name: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_profiling_group_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               region: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProfilingGroupResult]:
     """
     Data source for managing an AWS CodeGuru Profiler Profiling Group.

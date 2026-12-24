@@ -158,7 +158,7 @@ def get_environment_blueprint(domain_id: Optional[_builtins.str] = None,
 def get_environment_blueprint_output(domain_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      managed: pulumi.Input[Optional[_builtins.bool]] = None,
                                      name: pulumi.Input[Optional[_builtins.str]] = None,
-                                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     region: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEnvironmentBlueprintResult]:
     """
     Data source for managing an AWS DataZone Environment Blueprint.

@@ -122,7 +122,7 @@ def get_user_pool_clients(region: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         region=pulumi.get(__ret__, 'region'),
         user_pool_id=pulumi.get(__ret__, 'user_pool_id'))
-def get_user_pool_clients_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_user_pool_clients_output(region: pulumi.Input[Optional[_builtins.str]] = None,
                                  user_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserPoolClientsResult]:
     """

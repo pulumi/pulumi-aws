@@ -32,16 +32,16 @@ import (
 //			example, err := cloudwatch.GetLogDataProtectionPolicyDocument(ctx, &cloudwatch.GetLogDataProtectionPolicyDocumentArgs{
 //				Statements: []cloudwatch.GetLogDataProtectionPolicyDocumentStatement{
 //					{
-//						Operation: {
-//							Audit: {
-//								FindingsDestination: {
-//									CloudwatchLogs: {
+//						Operation: cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperation{
+//							Audit: &cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperationAudit{
+//								FindingsDestination: cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestination{
+//									CloudwatchLogs: &cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationCloudwatchLogs{
 //										LogGroup: audit.Name,
 //									},
-//									Firehose: {
+//									Firehose: &cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehose{
 //										DeliveryStream: auditAwsKinesisFirehoseDeliveryStream.Name,
 //									},
-//									S3: {
+//									S3: &cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationS3{
 //										Bucket: auditAwsS3Bucket.Bucket,
 //									},
 //								},
@@ -54,9 +54,9 @@ import (
 //						},
 //					},
 //					{
-//						Operation: {
-//							Deidentify: {
-//								MaskConfig: {},
+//						Operation: cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperation{
+//							Deidentify: &cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperationDeidentify{
+//								MaskConfig: cloudwatch.GetLogDataProtectionPolicyDocumentStatementOperationDeidentifyMaskConfig{},
 //							},
 //						},
 //						Sid: pulumi.StringRef("Deidentify"),

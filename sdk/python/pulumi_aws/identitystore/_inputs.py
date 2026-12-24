@@ -580,11 +580,11 @@ class UserPhoneNumbersArgs:
 
 
 class GetGroupAlternateIdentifierArgsDict(TypedDict):
-    external_id: NotRequired['GetGroupAlternateIdentifierExternalIdArgsDict']
+    external_id: NotRequired[pulumi.Input[Optional['GetGroupAlternateIdentifierExternalIdArgsDict']]]
     """
     Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
     """
-    unique_attribute: NotRequired['GetGroupAlternateIdentifierUniqueAttributeArgsDict']
+    unique_attribute: NotRequired[pulumi.Input[Optional['GetGroupAlternateIdentifierUniqueAttributeArgsDict']]]
     """
     An entity attribute that's unique to a specific entity. Detailed below.
 
@@ -594,11 +594,11 @@ class GetGroupAlternateIdentifierArgsDict(TypedDict):
 @pulumi.input_type
 class GetGroupAlternateIdentifierArgs:
     def __init__(__self__, *,
-                 external_id: Optional['GetGroupAlternateIdentifierExternalIdArgs'] = None,
-                 unique_attribute: Optional['GetGroupAlternateIdentifierUniqueAttributeArgs'] = None):
+                 external_id: pulumi.Input[Optional['GetGroupAlternateIdentifierExternalIdArgs']] = None,
+                 unique_attribute: pulumi.Input[Optional['GetGroupAlternateIdentifierUniqueAttributeArgs']] = None):
         """
-        :param 'GetGroupAlternateIdentifierExternalIdArgs' external_id: Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
-        :param 'GetGroupAlternateIdentifierUniqueAttributeArgs' unique_attribute: An entity attribute that's unique to a specific entity. Detailed below.
+        :param pulumi.Input['GetGroupAlternateIdentifierExternalIdArgs'] external_id: Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
+        :param pulumi.Input['GetGroupAlternateIdentifierUniqueAttributeArgs'] unique_attribute: An entity attribute that's unique to a specific entity. Detailed below.
                
                > Exactly one of the above arguments must be provided.
         """
@@ -609,19 +609,19 @@ class GetGroupAlternateIdentifierArgs:
 
     @_builtins.property
     @pulumi.getter(name="externalId")
-    def external_id(self) -> Optional['GetGroupAlternateIdentifierExternalIdArgs']:
+    def external_id(self) -> pulumi.Input[Optional['GetGroupAlternateIdentifierExternalIdArgs']]:
         """
         Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
         """
         return pulumi.get(self, "external_id")
 
     @external_id.setter
-    def external_id(self, value: Optional['GetGroupAlternateIdentifierExternalIdArgs']):
+    def external_id(self, value: pulumi.Input[Optional['GetGroupAlternateIdentifierExternalIdArgs']]):
         pulumi.set(self, "external_id", value)
 
     @_builtins.property
     @pulumi.getter(name="uniqueAttribute")
-    def unique_attribute(self) -> Optional['GetGroupAlternateIdentifierUniqueAttributeArgs']:
+    def unique_attribute(self) -> pulumi.Input[Optional['GetGroupAlternateIdentifierUniqueAttributeArgs']]:
         """
         An entity attribute that's unique to a specific entity. Detailed below.
 
@@ -630,16 +630,16 @@ class GetGroupAlternateIdentifierArgs:
         return pulumi.get(self, "unique_attribute")
 
     @unique_attribute.setter
-    def unique_attribute(self, value: Optional['GetGroupAlternateIdentifierUniqueAttributeArgs']):
+    def unique_attribute(self, value: pulumi.Input[Optional['GetGroupAlternateIdentifierUniqueAttributeArgs']]):
         pulumi.set(self, "unique_attribute", value)
 
 
 class GetGroupAlternateIdentifierExternalIdArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The identifier issued to this resource by an external identity provider.
     """
-    issuer: _builtins.str
+    issuer: pulumi.Input[_builtins.str]
     """
     The issuer for an external identifier.
     """
@@ -647,46 +647,46 @@ class GetGroupAlternateIdentifierExternalIdArgsDict(TypedDict):
 @pulumi.input_type
 class GetGroupAlternateIdentifierExternalIdArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 issuer: _builtins.str):
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str id: The identifier issued to this resource by an external identity provider.
-        :param _builtins.str issuer: The issuer for an external identifier.
+        :param pulumi.Input[_builtins.str] id: The identifier issued to this resource by an external identity provider.
+        :param pulumi.Input[_builtins.str] issuer: The issuer for an external identifier.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "issuer", issuer)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The identifier issued to this resource by an external identity provider.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def issuer(self) -> _builtins.str:
+    def issuer(self) -> pulumi.Input[_builtins.str]:
         """
         The issuer for an external identifier.
         """
         return pulumi.get(self, "issuer")
 
     @issuer.setter
-    def issuer(self, value: _builtins.str):
+    def issuer(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "issuer", value)
 
 
 class GetGroupAlternateIdentifierUniqueAttributeArgsDict(TypedDict):
-    attribute_path: _builtins.str
+    attribute_path: pulumi.Input[_builtins.str]
     """
     Attribute path that is used to specify which attribute name to search. For example: `DisplayName`. Refer to the [Group data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html).
     """
-    attribute_value: _builtins.str
+    attribute_value: pulumi.Input[_builtins.str]
     """
     Value for an attribute.
     """
@@ -694,46 +694,46 @@ class GetGroupAlternateIdentifierUniqueAttributeArgsDict(TypedDict):
 @pulumi.input_type
 class GetGroupAlternateIdentifierUniqueAttributeArgs:
     def __init__(__self__, *,
-                 attribute_path: _builtins.str,
-                 attribute_value: _builtins.str):
+                 attribute_path: pulumi.Input[_builtins.str],
+                 attribute_value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str attribute_path: Attribute path that is used to specify which attribute name to search. For example: `DisplayName`. Refer to the [Group data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html).
-        :param _builtins.str attribute_value: Value for an attribute.
+        :param pulumi.Input[_builtins.str] attribute_path: Attribute path that is used to specify which attribute name to search. For example: `DisplayName`. Refer to the [Group data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html).
+        :param pulumi.Input[_builtins.str] attribute_value: Value for an attribute.
         """
         pulumi.set(__self__, "attribute_path", attribute_path)
         pulumi.set(__self__, "attribute_value", attribute_value)
 
     @_builtins.property
     @pulumi.getter(name="attributePath")
-    def attribute_path(self) -> _builtins.str:
+    def attribute_path(self) -> pulumi.Input[_builtins.str]:
         """
         Attribute path that is used to specify which attribute name to search. For example: `DisplayName`. Refer to the [Group data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html).
         """
         return pulumi.get(self, "attribute_path")
 
     @attribute_path.setter
-    def attribute_path(self, value: _builtins.str):
+    def attribute_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "attribute_path", value)
 
     @_builtins.property
     @pulumi.getter(name="attributeValue")
-    def attribute_value(self) -> _builtins.str:
+    def attribute_value(self) -> pulumi.Input[_builtins.str]:
         """
         Value for an attribute.
         """
         return pulumi.get(self, "attribute_value")
 
     @attribute_value.setter
-    def attribute_value(self, value: _builtins.str):
+    def attribute_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "attribute_value", value)
 
 
 class GetUserAlternateIdentifierArgsDict(TypedDict):
-    external_id: NotRequired['GetUserAlternateIdentifierExternalIdArgsDict']
+    external_id: NotRequired[pulumi.Input[Optional['GetUserAlternateIdentifierExternalIdArgsDict']]]
     """
     Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
     """
-    unique_attribute: NotRequired['GetUserAlternateIdentifierUniqueAttributeArgsDict']
+    unique_attribute: NotRequired[pulumi.Input[Optional['GetUserAlternateIdentifierUniqueAttributeArgsDict']]]
     """
     An entity attribute that's unique to a specific entity. Detailed below.
 
@@ -743,11 +743,11 @@ class GetUserAlternateIdentifierArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserAlternateIdentifierArgs:
     def __init__(__self__, *,
-                 external_id: Optional['GetUserAlternateIdentifierExternalIdArgs'] = None,
-                 unique_attribute: Optional['GetUserAlternateIdentifierUniqueAttributeArgs'] = None):
+                 external_id: pulumi.Input[Optional['GetUserAlternateIdentifierExternalIdArgs']] = None,
+                 unique_attribute: pulumi.Input[Optional['GetUserAlternateIdentifierUniqueAttributeArgs']] = None):
         """
-        :param 'GetUserAlternateIdentifierExternalIdArgs' external_id: Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
-        :param 'GetUserAlternateIdentifierUniqueAttributeArgs' unique_attribute: An entity attribute that's unique to a specific entity. Detailed below.
+        :param pulumi.Input['GetUserAlternateIdentifierExternalIdArgs'] external_id: Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
+        :param pulumi.Input['GetUserAlternateIdentifierUniqueAttributeArgs'] unique_attribute: An entity attribute that's unique to a specific entity. Detailed below.
                
                > Exactly one of the above arguments must be provided.
         """
@@ -758,19 +758,19 @@ class GetUserAlternateIdentifierArgs:
 
     @_builtins.property
     @pulumi.getter(name="externalId")
-    def external_id(self) -> Optional['GetUserAlternateIdentifierExternalIdArgs']:
+    def external_id(self) -> pulumi.Input[Optional['GetUserAlternateIdentifierExternalIdArgs']]:
         """
         Configuration block for filtering by the identifier issued by an external identity provider. Detailed below.
         """
         return pulumi.get(self, "external_id")
 
     @external_id.setter
-    def external_id(self, value: Optional['GetUserAlternateIdentifierExternalIdArgs']):
+    def external_id(self, value: pulumi.Input[Optional['GetUserAlternateIdentifierExternalIdArgs']]):
         pulumi.set(self, "external_id", value)
 
     @_builtins.property
     @pulumi.getter(name="uniqueAttribute")
-    def unique_attribute(self) -> Optional['GetUserAlternateIdentifierUniqueAttributeArgs']:
+    def unique_attribute(self) -> pulumi.Input[Optional['GetUserAlternateIdentifierUniqueAttributeArgs']]:
         """
         An entity attribute that's unique to a specific entity. Detailed below.
 
@@ -779,16 +779,16 @@ class GetUserAlternateIdentifierArgs:
         return pulumi.get(self, "unique_attribute")
 
     @unique_attribute.setter
-    def unique_attribute(self, value: Optional['GetUserAlternateIdentifierUniqueAttributeArgs']):
+    def unique_attribute(self, value: pulumi.Input[Optional['GetUserAlternateIdentifierUniqueAttributeArgs']]):
         pulumi.set(self, "unique_attribute", value)
 
 
 class GetUserAlternateIdentifierExternalIdArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     The identifier issued to this resource by an external identity provider.
     """
-    issuer: _builtins.str
+    issuer: pulumi.Input[_builtins.str]
     """
     The issuer for an external identifier.
     """
@@ -796,46 +796,46 @@ class GetUserAlternateIdentifierExternalIdArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserAlternateIdentifierExternalIdArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 issuer: _builtins.str):
+                 id: pulumi.Input[_builtins.str],
+                 issuer: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str id: The identifier issued to this resource by an external identity provider.
-        :param _builtins.str issuer: The issuer for an external identifier.
+        :param pulumi.Input[_builtins.str] id: The identifier issued to this resource by an external identity provider.
+        :param pulumi.Input[_builtins.str] issuer: The issuer for an external identifier.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "issuer", issuer)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The identifier issued to this resource by an external identity provider.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def issuer(self) -> _builtins.str:
+    def issuer(self) -> pulumi.Input[_builtins.str]:
         """
         The issuer for an external identifier.
         """
         return pulumi.get(self, "issuer")
 
     @issuer.setter
-    def issuer(self, value: _builtins.str):
+    def issuer(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "issuer", value)
 
 
 class GetUserAlternateIdentifierUniqueAttributeArgsDict(TypedDict):
-    attribute_path: _builtins.str
+    attribute_path: pulumi.Input[_builtins.str]
     """
     Attribute path that is used to specify which attribute name to search. For example: `UserName`. Refer to the [User data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html).
     """
-    attribute_value: _builtins.str
+    attribute_value: pulumi.Input[_builtins.str]
     """
     Value for an attribute.
     """
@@ -843,37 +843,37 @@ class GetUserAlternateIdentifierUniqueAttributeArgsDict(TypedDict):
 @pulumi.input_type
 class GetUserAlternateIdentifierUniqueAttributeArgs:
     def __init__(__self__, *,
-                 attribute_path: _builtins.str,
-                 attribute_value: _builtins.str):
+                 attribute_path: pulumi.Input[_builtins.str],
+                 attribute_value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str attribute_path: Attribute path that is used to specify which attribute name to search. For example: `UserName`. Refer to the [User data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html).
-        :param _builtins.str attribute_value: Value for an attribute.
+        :param pulumi.Input[_builtins.str] attribute_path: Attribute path that is used to specify which attribute name to search. For example: `UserName`. Refer to the [User data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html).
+        :param pulumi.Input[_builtins.str] attribute_value: Value for an attribute.
         """
         pulumi.set(__self__, "attribute_path", attribute_path)
         pulumi.set(__self__, "attribute_value", attribute_value)
 
     @_builtins.property
     @pulumi.getter(name="attributePath")
-    def attribute_path(self) -> _builtins.str:
+    def attribute_path(self) -> pulumi.Input[_builtins.str]:
         """
         Attribute path that is used to specify which attribute name to search. For example: `UserName`. Refer to the [User data type](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html).
         """
         return pulumi.get(self, "attribute_path")
 
     @attribute_path.setter
-    def attribute_path(self, value: _builtins.str):
+    def attribute_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "attribute_path", value)
 
     @_builtins.property
     @pulumi.getter(name="attributeValue")
-    def attribute_value(self) -> _builtins.str:
+    def attribute_value(self) -> pulumi.Input[_builtins.str]:
         """
         Value for an attribute.
         """
         return pulumi.get(self, "attribute_value")
 
     @attribute_value.setter
-    def attribute_value(self, value: _builtins.str):
+    def attribute_value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "attribute_value", value)
 
 

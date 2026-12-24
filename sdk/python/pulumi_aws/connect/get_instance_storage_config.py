@@ -140,7 +140,7 @@ def get_instance_storage_config(association_id: Optional[_builtins.str] = None,
         storage_configs=pulumi.get(__ret__, 'storage_configs'))
 def get_instance_storage_config_output(association_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       region: pulumi.Input[Optional[_builtins.str]] = None,
                                        resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceStorageConfigResult]:
     """

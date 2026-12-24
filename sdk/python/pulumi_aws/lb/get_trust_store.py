@@ -123,9 +123,9 @@ def get_trust_store(arn: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         region=pulumi.get(__ret__, 'region'))
-def get_trust_store_output(arn: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_trust_store_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
+                           name: pulumi.Input[Optional[_builtins.str]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTrustStoreResult]:
     """
     Provides information about a Load Balancer Trust Store.

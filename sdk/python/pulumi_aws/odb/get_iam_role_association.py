@@ -141,7 +141,7 @@ def get_iam_role_association(iam_role_arn: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         status_reason=pulumi.get(__ret__, 'status_reason'))
 def get_iam_role_association_output(iam_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    region: pulumi.Input[Optional[_builtins.str]] = None,
                                     resource_arn: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamRoleAssociationResult]:
     """

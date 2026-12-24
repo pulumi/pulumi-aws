@@ -140,9 +140,9 @@ def get_ebs_volumes(filters: Optional[Sequence[Union['GetEbsVolumesFilterArgs', 
         ids=pulumi.get(__ret__, 'ids'),
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_ebs_volumes_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetEbsVolumesFilterArgs', 'GetEbsVolumesFilterArgsDict', 'outputs.GetEbsVolumesFilterResult']]]]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_ebs_volumes_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEbsVolumesFilterArgs', 'GetEbsVolumesFilterArgsDict', 'outputs.GetEbsVolumesFilterResult']]]]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
+                           tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEbsVolumesResult]:
     """
     `ebs_get_ebs_volumes` provides identifying information for EBS volumes matching given criteria.

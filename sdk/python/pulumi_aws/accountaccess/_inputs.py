@@ -360,7 +360,7 @@ class EntitlementEntitlementPrincipalRolePrincipalIdentityCenterArgs:
 
 
 class GetEntitlementsFilterArgsDict(TypedDict):
-    principal_role: NotRequired['GetEntitlementsFilterPrincipalRoleArgsDict']
+    principal_role: NotRequired[pulumi.Input[Optional['GetEntitlementsFilterPrincipalRoleArgsDict']]]
     """
     principal-to-role filter criteria for narrowing entitlement results. See `filter.principal_role` Block below.
     """
@@ -368,36 +368,36 @@ class GetEntitlementsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEntitlementsFilterArgs:
     def __init__(__self__, *,
-                 principal_role: Optional['GetEntitlementsFilterPrincipalRoleArgs'] = None):
+                 principal_role: pulumi.Input[Optional['GetEntitlementsFilterPrincipalRoleArgs']] = None):
         """
-        :param 'GetEntitlementsFilterPrincipalRoleArgs' principal_role: principal-to-role filter criteria for narrowing entitlement results. See `filter.principal_role` Block below.
+        :param pulumi.Input['GetEntitlementsFilterPrincipalRoleArgs'] principal_role: principal-to-role filter criteria for narrowing entitlement results. See `filter.principal_role` Block below.
         """
         if principal_role is not None:
             pulumi.set(__self__, "principal_role", principal_role)
 
     @_builtins.property
     @pulumi.getter(name="principalRole")
-    def principal_role(self) -> Optional['GetEntitlementsFilterPrincipalRoleArgs']:
+    def principal_role(self) -> pulumi.Input[Optional['GetEntitlementsFilterPrincipalRoleArgs']]:
         """
         principal-to-role filter criteria for narrowing entitlement results. See `filter.principal_role` Block below.
         """
         return pulumi.get(self, "principal_role")
 
     @principal_role.setter
-    def principal_role(self, value: Optional['GetEntitlementsFilterPrincipalRoleArgs']):
+    def principal_role(self, value: pulumi.Input[Optional['GetEntitlementsFilterPrincipalRoleArgs']]):
         pulumi.set(self, "principal_role", value)
 
 
 class GetEntitlementsFilterPrincipalRoleArgsDict(TypedDict):
-    account_id: NotRequired[_builtins.str]
+    account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     AWS account ID to filter entitlements by.
     """
-    principal: NotRequired['GetEntitlementsFilterPrincipalRolePrincipalArgsDict']
+    principal: NotRequired[pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalArgsDict']]]
     """
     principal to filter entitlements by. See `filter.principal_role.principal` Block below.
     """
-    role_arn: NotRequired[_builtins.str]
+    role_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     IAM role ARN to filter entitlements by.
     """
@@ -405,13 +405,13 @@ class GetEntitlementsFilterPrincipalRoleArgsDict(TypedDict):
 @pulumi.input_type
 class GetEntitlementsFilterPrincipalRoleArgs:
     def __init__(__self__, *,
-                 account_id: Optional[_builtins.str] = None,
-                 principal: Optional['GetEntitlementsFilterPrincipalRolePrincipalArgs'] = None,
-                 role_arn: Optional[_builtins.str] = None):
+                 account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal: pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalArgs']] = None,
+                 role_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str account_id: AWS account ID to filter entitlements by.
-        :param 'GetEntitlementsFilterPrincipalRolePrincipalArgs' principal: principal to filter entitlements by. See `filter.principal_role.principal` Block below.
-        :param _builtins.str role_arn: IAM role ARN to filter entitlements by.
+        :param pulumi.Input[_builtins.str] account_id: AWS account ID to filter entitlements by.
+        :param pulumi.Input['GetEntitlementsFilterPrincipalRolePrincipalArgs'] principal: principal to filter entitlements by. See `filter.principal_role.principal` Block below.
+        :param pulumi.Input[_builtins.str] role_arn: IAM role ARN to filter entitlements by.
         """
         if account_id is not None:
             pulumi.set(__self__, "account_id", account_id)
@@ -422,43 +422,43 @@ class GetEntitlementsFilterPrincipalRoleArgs:
 
     @_builtins.property
     @pulumi.getter(name="accountId")
-    def account_id(self) -> Optional[_builtins.str]:
+    def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         AWS account ID to filter entitlements by.
         """
         return pulumi.get(self, "account_id")
 
     @account_id.setter
-    def account_id(self, value: Optional[_builtins.str]):
+    def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def principal(self) -> Optional['GetEntitlementsFilterPrincipalRolePrincipalArgs']:
+    def principal(self) -> pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalArgs']]:
         """
         principal to filter entitlements by. See `filter.principal_role.principal` Block below.
         """
         return pulumi.get(self, "principal")
 
     @principal.setter
-    def principal(self, value: Optional['GetEntitlementsFilterPrincipalRolePrincipalArgs']):
+    def principal(self, value: pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalArgs']]):
         pulumi.set(self, "principal", value)
 
     @_builtins.property
     @pulumi.getter(name="roleArn")
-    def role_arn(self) -> Optional[_builtins.str]:
+    def role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         IAM role ARN to filter entitlements by.
         """
         return pulumi.get(self, "role_arn")
 
     @role_arn.setter
-    def role_arn(self, value: Optional[_builtins.str]):
+    def role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "role_arn", value)
 
 
 class GetEntitlementsFilterPrincipalRolePrincipalArgsDict(TypedDict):
-    identity_center: NotRequired['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgsDict']
+    identity_center: NotRequired[pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgsDict']]]
     """
     IAM Identity Center principal filter criteria. See `filter.principal_role.principal.identity_center` Block below.
     """
@@ -466,32 +466,32 @@ class GetEntitlementsFilterPrincipalRolePrincipalArgsDict(TypedDict):
 @pulumi.input_type
 class GetEntitlementsFilterPrincipalRolePrincipalArgs:
     def __init__(__self__, *,
-                 identity_center: Optional['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs'] = None):
+                 identity_center: pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs']] = None):
         """
-        :param 'GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs' identity_center: IAM Identity Center principal filter criteria. See `filter.principal_role.principal.identity_center` Block below.
+        :param pulumi.Input['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs'] identity_center: IAM Identity Center principal filter criteria. See `filter.principal_role.principal.identity_center` Block below.
         """
         if identity_center is not None:
             pulumi.set(__self__, "identity_center", identity_center)
 
     @_builtins.property
     @pulumi.getter(name="identityCenter")
-    def identity_center(self) -> Optional['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs']:
+    def identity_center(self) -> pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs']]:
         """
         IAM Identity Center principal filter criteria. See `filter.principal_role.principal.identity_center` Block below.
         """
         return pulumi.get(self, "identity_center")
 
     @identity_center.setter
-    def identity_center(self, value: Optional['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs']):
+    def identity_center(self, value: pulumi.Input[Optional['GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs']]):
         pulumi.set(self, "identity_center", value)
 
 
 class GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgsDict(TypedDict):
-    group_id: NotRequired[_builtins.str]
+    group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     IAM Identity Center group ID.
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     IAM Identity Center user ID.
     """
@@ -499,11 +499,11 @@ class GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgsDict(TypedDic
 @pulumi.input_type
 class GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs:
     def __init__(__self__, *,
-                 group_id: Optional[_builtins.str] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str group_id: IAM Identity Center group ID.
-        :param _builtins.str user_id: IAM Identity Center user ID.
+        :param pulumi.Input[_builtins.str] group_id: IAM Identity Center group ID.
+        :param pulumi.Input[_builtins.str] user_id: IAM Identity Center user ID.
         """
         if group_id is not None:
             pulumi.set(__self__, "group_id", group_id)
@@ -512,26 +512,26 @@ class GetEntitlementsFilterPrincipalRolePrincipalIdentityCenterArgs:
 
     @_builtins.property
     @pulumi.getter(name="groupId")
-    def group_id(self) -> Optional[_builtins.str]:
+    def group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         IAM Identity Center group ID.
         """
         return pulumi.get(self, "group_id")
 
     @group_id.setter
-    def group_id(self, value: Optional[_builtins.str]):
+    def group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_id", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         IAM Identity Center user ID.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 

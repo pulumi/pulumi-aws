@@ -163,8 +163,8 @@ def get_cluster(cluster_id: Optional[_builtins.str] = None,
         subnet_ids=pulumi.get(__ret__, 'subnet_ids'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
 def get_cluster_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       cluster_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       cluster_state: pulumi.Input[Optional[_builtins.str]] = None,
+                       region: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """
     Use this data source to get information about a CloudHSM v2 cluster

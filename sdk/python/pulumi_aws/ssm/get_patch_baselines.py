@@ -131,9 +131,9 @@ def get_patch_baselines(default_baselines: Optional[_builtins.bool] = None,
         default_baselines=pulumi.get(__ret__, 'default_baselines'),
         filters=pulumi.get(__ret__, 'filters'),
         region=pulumi.get(__ret__, 'region'))
-def get_patch_baselines_output(default_baselines: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPatchBaselinesFilterArgs', 'GetPatchBaselinesFilterArgsDict', 'outputs.GetPatchBaselinesFilterResult']]]]] = None,
-                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_patch_baselines_output(default_baselines: pulumi.Input[Optional[_builtins.bool]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPatchBaselinesFilterArgs', 'GetPatchBaselinesFilterArgsDict', 'outputs.GetPatchBaselinesFilterResult']]]]] = None,
+                               region: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPatchBaselinesResult]:
     """
     Data source for retrieving AWS SSM (Systems Manager) Patch Baselines.

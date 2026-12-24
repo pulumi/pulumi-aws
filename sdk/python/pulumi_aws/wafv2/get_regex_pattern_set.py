@@ -151,7 +151,7 @@ def get_regex_pattern_set(name: Optional[_builtins.str] = None,
         regular_expressions=pulumi.get(__ret__, 'regular_expressions'),
         scope=pulumi.get(__ret__, 'scope'))
 def get_regex_pattern_set_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 region: pulumi.Input[Optional[_builtins.str]] = None,
                                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegexPatternSetResult]:
     """

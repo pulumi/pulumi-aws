@@ -8052,15 +8052,15 @@ class TaskSetServiceRegistriesArgs:
 
 
 class GetTaskExecutionCapacityProviderStrategyArgsDict(TypedDict):
-    capacity_provider: _builtins.str
+    capacity_provider: pulumi.Input[_builtins.str]
     """
     Name of the capacity provider.
     """
-    base: NotRequired[_builtins.int]
+    base: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. Defaults to `0`.
     """
-    weight: NotRequired[_builtins.int]
+    weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Relative percentage of the total number of launched tasks that should use the specified capacity provider. The `weight` value is taken into consideration after the `base` count of tasks has been satisfied. Defaults to `0`.
     """
@@ -8068,13 +8068,13 @@ class GetTaskExecutionCapacityProviderStrategyArgsDict(TypedDict):
 @pulumi.input_type
 class GetTaskExecutionCapacityProviderStrategyArgs:
     def __init__(__self__, *,
-                 capacity_provider: _builtins.str,
-                 base: Optional[_builtins.int] = None,
-                 weight: Optional[_builtins.int] = None):
+                 capacity_provider: pulumi.Input[_builtins.str],
+                 base: pulumi.Input[Optional[_builtins.int]] = None,
+                 weight: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.str capacity_provider: Name of the capacity provider.
-        :param _builtins.int base: Number of tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. Defaults to `0`.
-        :param _builtins.int weight: Relative percentage of the total number of launched tasks that should use the specified capacity provider. The `weight` value is taken into consideration after the `base` count of tasks has been satisfied. Defaults to `0`.
+        :param pulumi.Input[_builtins.str] capacity_provider: Name of the capacity provider.
+        :param pulumi.Input[_builtins.int] base: Number of tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. Defaults to `0`.
+        :param pulumi.Input[_builtins.int] weight: Relative percentage of the total number of launched tasks that should use the specified capacity provider. The `weight` value is taken into consideration after the `base` count of tasks has been satisfied. Defaults to `0`.
         """
         pulumi.set(__self__, "capacity_provider", capacity_provider)
         if base is not None:
@@ -8084,51 +8084,51 @@ class GetTaskExecutionCapacityProviderStrategyArgs:
 
     @_builtins.property
     @pulumi.getter(name="capacityProvider")
-    def capacity_provider(self) -> _builtins.str:
+    def capacity_provider(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the capacity provider.
         """
         return pulumi.get(self, "capacity_provider")
 
     @capacity_provider.setter
-    def capacity_provider(self, value: _builtins.str):
+    def capacity_provider(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "capacity_provider", value)
 
     @_builtins.property
     @pulumi.getter
-    def base(self) -> Optional[_builtins.int]:
+    def base(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. Defaults to `0`.
         """
         return pulumi.get(self, "base")
 
     @base.setter
-    def base(self, value: Optional[_builtins.int]):
+    def base(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "base", value)
 
     @_builtins.property
     @pulumi.getter
-    def weight(self) -> Optional[_builtins.int]:
+    def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Relative percentage of the total number of launched tasks that should use the specified capacity provider. The `weight` value is taken into consideration after the `base` count of tasks has been satisfied. Defaults to `0`.
         """
         return pulumi.get(self, "weight")
 
     @weight.setter
-    def weight(self, value: Optional[_builtins.int]):
+    def weight(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "weight", value)
 
 
 class GetTaskExecutionNetworkConfigurationArgsDict(TypedDict):
-    subnets: Sequence[_builtins.str]
+    subnets: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Subnets associated with the task or service.
     """
-    assign_public_ip: NotRequired[_builtins.bool]
+    assign_public_ip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Assign a public IP address to the ENI (Fargate launch type only). Valid values are `true` or `false`. Default `false`.
     """
-    security_groups: NotRequired[Sequence[_builtins.str]]
+    security_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Security groups associated with the task or service. If you do not specify a security group, the default security group for the VPC is used.
     """
@@ -8136,13 +8136,13 @@ class GetTaskExecutionNetworkConfigurationArgsDict(TypedDict):
 @pulumi.input_type
 class GetTaskExecutionNetworkConfigurationArgs:
     def __init__(__self__, *,
-                 subnets: Sequence[_builtins.str],
-                 assign_public_ip: Optional[_builtins.bool] = None,
-                 security_groups: Optional[Sequence[_builtins.str]] = None):
+                 subnets: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 assign_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.str] subnets: Subnets associated with the task or service.
-        :param _builtins.bool assign_public_ip: Assign a public IP address to the ENI (Fargate launch type only). Valid values are `true` or `false`. Default `false`.
-        :param Sequence[_builtins.str] security_groups: Security groups associated with the task or service. If you do not specify a security group, the default security group for the VPC is used.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnets: Subnets associated with the task or service.
+        :param pulumi.Input[_builtins.bool] assign_public_ip: Assign a public IP address to the ENI (Fargate launch type only). Valid values are `true` or `false`. Default `false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: Security groups associated with the task or service. If you do not specify a security group, the default security group for the VPC is used.
         """
         pulumi.set(__self__, "subnets", subnets)
         if assign_public_ip is not None:
@@ -8152,59 +8152,59 @@ class GetTaskExecutionNetworkConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def subnets(self) -> Sequence[_builtins.str]:
+    def subnets(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Subnets associated with the task or service.
         """
         return pulumi.get(self, "subnets")
 
     @subnets.setter
-    def subnets(self, value: Sequence[_builtins.str]):
+    def subnets(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "subnets", value)
 
     @_builtins.property
     @pulumi.getter(name="assignPublicIp")
-    def assign_public_ip(self) -> Optional[_builtins.bool]:
+    def assign_public_ip(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Assign a public IP address to the ENI (Fargate launch type only). Valid values are `true` or `false`. Default `false`.
         """
         return pulumi.get(self, "assign_public_ip")
 
     @assign_public_ip.setter
-    def assign_public_ip(self, value: Optional[_builtins.bool]):
+    def assign_public_ip(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "assign_public_ip", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroups")
-    def security_groups(self) -> Optional[Sequence[_builtins.str]]:
+    def security_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Security groups associated with the task or service. If you do not specify a security group, the default security group for the VPC is used.
         """
         return pulumi.get(self, "security_groups")
 
     @security_groups.setter
-    def security_groups(self, value: Optional[Sequence[_builtins.str]]):
+    def security_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "security_groups", value)
 
 
 class GetTaskExecutionOverridesArgsDict(TypedDict):
-    container_overrides: NotRequired[Sequence['GetTaskExecutionOverridesContainerOverrideArgsDict']]
+    container_overrides: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideArgsDict']]]]]
     """
     One or more container overrides that are sent to a task. See below.
     """
-    cpu: NotRequired[_builtins.str]
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     CPU override for the task.
     """
-    execution_role_arn: NotRequired[_builtins.str]
+    execution_role_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ARN of the task execution role override for the task.
     """
-    memory: NotRequired[_builtins.str]
+    memory: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Memory override for the task.
     """
-    task_role_arn: NotRequired[_builtins.str]
+    task_role_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ARN of the role that containers in this task can assume.
     """
@@ -8212,17 +8212,17 @@ class GetTaskExecutionOverridesArgsDict(TypedDict):
 @pulumi.input_type
 class GetTaskExecutionOverridesArgs:
     def __init__(__self__, *,
-                 container_overrides: Optional[Sequence['GetTaskExecutionOverridesContainerOverrideArgs']] = None,
-                 cpu: Optional[_builtins.str] = None,
-                 execution_role_arn: Optional[_builtins.str] = None,
-                 memory: Optional[_builtins.str] = None,
-                 task_role_arn: Optional[_builtins.str] = None):
+                 container_overrides: pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideArgs']]]] = None,
+                 cpu: pulumi.Input[Optional[_builtins.str]] = None,
+                 execution_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 memory: pulumi.Input[Optional[_builtins.str]] = None,
+                 task_role_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param Sequence['GetTaskExecutionOverridesContainerOverrideArgs'] container_overrides: One or more container overrides that are sent to a task. See below.
-        :param _builtins.str cpu: CPU override for the task.
-        :param _builtins.str execution_role_arn: ARN of the task execution role override for the task.
-        :param _builtins.str memory: Memory override for the task.
-        :param _builtins.str task_role_arn: ARN of the role that containers in this task can assume.
+        :param pulumi.Input[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideArgs']]] container_overrides: One or more container overrides that are sent to a task. See below.
+        :param pulumi.Input[_builtins.str] cpu: CPU override for the task.
+        :param pulumi.Input[_builtins.str] execution_role_arn: ARN of the task execution role override for the task.
+        :param pulumi.Input[_builtins.str] memory: Memory override for the task.
+        :param pulumi.Input[_builtins.str] task_role_arn: ARN of the role that containers in this task can assume.
         """
         if container_overrides is not None:
             pulumi.set(__self__, "container_overrides", container_overrides)
@@ -8237,91 +8237,91 @@ class GetTaskExecutionOverridesArgs:
 
     @_builtins.property
     @pulumi.getter(name="containerOverrides")
-    def container_overrides(self) -> Optional[Sequence['GetTaskExecutionOverridesContainerOverrideArgs']]:
+    def container_overrides(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideArgs']]]]:
         """
         One or more container overrides that are sent to a task. See below.
         """
         return pulumi.get(self, "container_overrides")
 
     @container_overrides.setter
-    def container_overrides(self, value: Optional[Sequence['GetTaskExecutionOverridesContainerOverrideArgs']]):
+    def container_overrides(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideArgs']]]]):
         pulumi.set(self, "container_overrides", value)
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> Optional[_builtins.str]:
+    def cpu(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         CPU override for the task.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: Optional[_builtins.str]):
+    def cpu(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cpu", value)
 
     @_builtins.property
     @pulumi.getter(name="executionRoleArn")
-    def execution_role_arn(self) -> Optional[_builtins.str]:
+    def execution_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ARN of the task execution role override for the task.
         """
         return pulumi.get(self, "execution_role_arn")
 
     @execution_role_arn.setter
-    def execution_role_arn(self, value: Optional[_builtins.str]):
+    def execution_role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "execution_role_arn", value)
 
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> Optional[_builtins.str]:
+    def memory(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Memory override for the task.
         """
         return pulumi.get(self, "memory")
 
     @memory.setter
-    def memory(self, value: Optional[_builtins.str]):
+    def memory(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "memory", value)
 
     @_builtins.property
     @pulumi.getter(name="taskRoleArn")
-    def task_role_arn(self) -> Optional[_builtins.str]:
+    def task_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ARN of the role that containers in this task can assume.
         """
         return pulumi.get(self, "task_role_arn")
 
     @task_role_arn.setter
-    def task_role_arn(self, value: Optional[_builtins.str]):
+    def task_role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "task_role_arn", value)
 
 
 class GetTaskExecutionOverridesContainerOverrideArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the container that receives the override. This parameter is required if any override is specified.
     """
-    commands: NotRequired[Sequence[_builtins.str]]
+    commands: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Command to send to the container that overrides the default command from the Docker image or the task definition.
     """
-    cpu: NotRequired[_builtins.int]
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of CPU units reserved for the container, instead of the default value from the task definition.
     """
-    environments: NotRequired[Sequence['GetTaskExecutionOverridesContainerOverrideEnvironmentArgsDict']]
+    environments: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideEnvironmentArgsDict']]]]]
     """
     Environment variables to send to the container. You can add new environment variables, which are added to the container at launch, or you can override the existing environment variables from the Docker image or the task definition. See below.
     """
-    memory: NotRequired[_builtins.int]
+    memory: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Hard limit (in MiB) of memory to present to the container, instead of the default value from the task definition. If your container attempts to exceed the memory specified here, the container is killed.
     """
-    memory_reservation: NotRequired[_builtins.int]
+    memory_reservation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Soft limit (in MiB) of memory to reserve for the container, instead of the default value from the task definition.
     """
-    resource_requirements: NotRequired[Sequence['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgsDict']]
+    resource_requirements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgsDict']]]]]
     """
     Type and amount of a resource to assign to a container, instead of the default value from the task definition. The only supported resource is a GPU. See below.
     """
@@ -8329,21 +8329,21 @@ class GetTaskExecutionOverridesContainerOverrideArgsDict(TypedDict):
 @pulumi.input_type
 class GetTaskExecutionOverridesContainerOverrideArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 commands: Optional[Sequence[_builtins.str]] = None,
-                 cpu: Optional[_builtins.int] = None,
-                 environments: Optional[Sequence['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs']] = None,
-                 memory: Optional[_builtins.int] = None,
-                 memory_reservation: Optional[_builtins.int] = None,
-                 resource_requirements: Optional[Sequence['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs']] = None):
+                 name: pulumi.Input[_builtins.str],
+                 commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 cpu: pulumi.Input[Optional[_builtins.int]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs']]]] = None,
+                 memory: pulumi.Input[Optional[_builtins.int]] = None,
+                 memory_reservation: pulumi.Input[Optional[_builtins.int]] = None,
+                 resource_requirements: pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs']]]] = None):
         """
-        :param _builtins.str name: Name of the container that receives the override. This parameter is required if any override is specified.
-        :param Sequence[_builtins.str] commands: Command to send to the container that overrides the default command from the Docker image or the task definition.
-        :param _builtins.int cpu: Number of CPU units reserved for the container, instead of the default value from the task definition.
-        :param Sequence['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs'] environments: Environment variables to send to the container. You can add new environment variables, which are added to the container at launch, or you can override the existing environment variables from the Docker image or the task definition. See below.
-        :param _builtins.int memory: Hard limit (in MiB) of memory to present to the container, instead of the default value from the task definition. If your container attempts to exceed the memory specified here, the container is killed.
-        :param _builtins.int memory_reservation: Soft limit (in MiB) of memory to reserve for the container, instead of the default value from the task definition.
-        :param Sequence['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs'] resource_requirements: Type and amount of a resource to assign to a container, instead of the default value from the task definition. The only supported resource is a GPU. See below.
+        :param pulumi.Input[_builtins.str] name: Name of the container that receives the override. This parameter is required if any override is specified.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] commands: Command to send to the container that overrides the default command from the Docker image or the task definition.
+        :param pulumi.Input[_builtins.int] cpu: Number of CPU units reserved for the container, instead of the default value from the task definition.
+        :param pulumi.Input[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs']]] environments: Environment variables to send to the container. You can add new environment variables, which are added to the container at launch, or you can override the existing environment variables from the Docker image or the task definition. See below.
+        :param pulumi.Input[_builtins.int] memory: Hard limit (in MiB) of memory to present to the container, instead of the default value from the task definition. If your container attempts to exceed the memory specified here, the container is killed.
+        :param pulumi.Input[_builtins.int] memory_reservation: Soft limit (in MiB) of memory to reserve for the container, instead of the default value from the task definition.
+        :param pulumi.Input[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs']]] resource_requirements: Type and amount of a resource to assign to a container, instead of the default value from the task definition. The only supported resource is a GPU. See below.
         """
         pulumi.set(__self__, "name", name)
         if commands is not None:
@@ -8361,95 +8361,95 @@ class GetTaskExecutionOverridesContainerOverrideArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the container that receives the override. This parameter is required if any override is specified.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def commands(self) -> Optional[Sequence[_builtins.str]]:
+    def commands(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Command to send to the container that overrides the default command from the Docker image or the task definition.
         """
         return pulumi.get(self, "commands")
 
     @commands.setter
-    def commands(self, value: Optional[Sequence[_builtins.str]]):
+    def commands(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "commands", value)
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> Optional[_builtins.int]:
+    def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of CPU units reserved for the container, instead of the default value from the task definition.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: Optional[_builtins.int]):
+    def cpu(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "cpu", value)
 
     @_builtins.property
     @pulumi.getter
-    def environments(self) -> Optional[Sequence['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs']]:
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs']]]]:
         """
         Environment variables to send to the container. You can add new environment variables, which are added to the container at launch, or you can override the existing environment variables from the Docker image or the task definition. See below.
         """
         return pulumi.get(self, "environments")
 
     @environments.setter
-    def environments(self, value: Optional[Sequence['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs']]):
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideEnvironmentArgs']]]]):
         pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> Optional[_builtins.int]:
+    def memory(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Hard limit (in MiB) of memory to present to the container, instead of the default value from the task definition. If your container attempts to exceed the memory specified here, the container is killed.
         """
         return pulumi.get(self, "memory")
 
     @memory.setter
-    def memory(self, value: Optional[_builtins.int]):
+    def memory(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "memory", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryReservation")
-    def memory_reservation(self) -> Optional[_builtins.int]:
+    def memory_reservation(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Soft limit (in MiB) of memory to reserve for the container, instead of the default value from the task definition.
         """
         return pulumi.get(self, "memory_reservation")
 
     @memory_reservation.setter
-    def memory_reservation(self, value: Optional[_builtins.int]):
+    def memory_reservation(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "memory_reservation", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceRequirements")
-    def resource_requirements(self) -> Optional[Sequence['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs']]:
+    def resource_requirements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs']]]]:
         """
         Type and amount of a resource to assign to a container, instead of the default value from the task definition. The only supported resource is a GPU. See below.
         """
         return pulumi.get(self, "resource_requirements")
 
     @resource_requirements.setter
-    def resource_requirements(self, value: Optional[Sequence['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs']]):
+    def resource_requirements(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs']]]]):
         pulumi.set(self, "resource_requirements", value)
 
 
 class GetTaskExecutionOverridesContainerOverrideEnvironmentArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Name of the key-value pair. For environment variables, this is the name of the environment variable.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Value of the key-value pair. For environment variables, this is the value of the environment variable.
     """
@@ -8457,46 +8457,46 @@ class GetTaskExecutionOverridesContainerOverrideEnvironmentArgsDict(TypedDict):
 @pulumi.input_type
 class GetTaskExecutionOverridesContainerOverrideEnvironmentArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Name of the key-value pair. For environment variables, this is the name of the environment variable.
-        :param _builtins.str value: Value of the key-value pair. For environment variables, this is the value of the environment variable.
+        :param pulumi.Input[_builtins.str] key: Name of the key-value pair. For environment variables, this is the name of the environment variable.
+        :param pulumi.Input[_builtins.str] value: Value of the key-value pair. For environment variables, this is the value of the environment variable.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the key-value pair. For environment variables, this is the name of the environment variable.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Value of the key-value pair. For environment variables, this is the value of the environment variable.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetTaskExecutionOverridesContainerOverrideResourceRequirementArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of resource to assign to a container. Valid values are `GPU`.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Value for the specified resource type. If the `GPU` type is used, the value is the number of physical GPUs the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on.
     """
@@ -8504,46 +8504,46 @@ class GetTaskExecutionOverridesContainerOverrideResourceRequirementArgsDict(Type
 @pulumi.input_type
 class GetTaskExecutionOverridesContainerOverrideResourceRequirementArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 value: _builtins.str):
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str type: Type of resource to assign to a container. Valid values are `GPU`.
-        :param _builtins.str value: Value for the specified resource type. If the `GPU` type is used, the value is the number of physical GPUs the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on.
+        :param pulumi.Input[_builtins.str] type: Type of resource to assign to a container. Valid values are `GPU`.
+        :param pulumi.Input[_builtins.str] value: Value for the specified resource type. If the `GPU` type is used, the value is the number of physical GPUs the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on.
         """
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of resource to assign to a container. Valid values are `GPU`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Value for the specified resource type. If the `GPU` type is used, the value is the number of physical GPUs the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetTaskExecutionPlacementConstraintArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of constraint. Valid values are `distinctInstance` or `memberOf`. Use `distinctInstance` to ensure that each task in a particular group is running on a different container instance. Use `memberOf` to restrict the selection to a group of valid candidates.
     """
-    expression: NotRequired[_builtins.str]
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Cluster query language expression to apply to the constraint. The expression can have a maximum length of 2000 characters. You can't specify an expression if the constraint type is `distinctInstance`.
     """
@@ -8551,11 +8551,11 @@ class GetTaskExecutionPlacementConstraintArgsDict(TypedDict):
 @pulumi.input_type
 class GetTaskExecutionPlacementConstraintArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 expression: Optional[_builtins.str] = None):
+                 type: pulumi.Input[_builtins.str],
+                 expression: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str type: Type of constraint. Valid values are `distinctInstance` or `memberOf`. Use `distinctInstance` to ensure that each task in a particular group is running on a different container instance. Use `memberOf` to restrict the selection to a group of valid candidates.
-        :param _builtins.str expression: Cluster query language expression to apply to the constraint. The expression can have a maximum length of 2000 characters. You can't specify an expression if the constraint type is `distinctInstance`.
+        :param pulumi.Input[_builtins.str] type: Type of constraint. Valid values are `distinctInstance` or `memberOf`. Use `distinctInstance` to ensure that each task in a particular group is running on a different container instance. Use `memberOf` to restrict the selection to a group of valid candidates.
+        :param pulumi.Input[_builtins.str] expression: Cluster query language expression to apply to the constraint. The expression can have a maximum length of 2000 characters. You can't specify an expression if the constraint type is `distinctInstance`.
         """
         pulumi.set(__self__, "type", type)
         if expression is not None:
@@ -8563,35 +8563,35 @@ class GetTaskExecutionPlacementConstraintArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of constraint. Valid values are `distinctInstance` or `memberOf`. Use `distinctInstance` to ensure that each task in a particular group is running on a different container instance. Use `memberOf` to restrict the selection to a group of valid candidates.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> Optional[_builtins.str]:
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cluster query language expression to apply to the constraint. The expression can have a maximum length of 2000 characters. You can't specify an expression if the constraint type is `distinctInstance`.
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: Optional[_builtins.str]):
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expression", value)
 
 
 class GetTaskExecutionPlacementStrategyArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of placement strategy. Valid values are `random`, `spread`, and `binpack`.
     """
-    field: NotRequired[_builtins.str]
+    field: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field to apply the placement strategy against.
     """
@@ -8599,11 +8599,11 @@ class GetTaskExecutionPlacementStrategyArgsDict(TypedDict):
 @pulumi.input_type
 class GetTaskExecutionPlacementStrategyArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 field: Optional[_builtins.str] = None):
+                 type: pulumi.Input[_builtins.str],
+                 field: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str type: Type of placement strategy. Valid values are `random`, `spread`, and `binpack`.
-        :param _builtins.str field: Field to apply the placement strategy against.
+        :param pulumi.Input[_builtins.str] type: Type of placement strategy. Valid values are `random`, `spread`, and `binpack`.
+        :param pulumi.Input[_builtins.str] field: Field to apply the placement strategy against.
         """
         pulumi.set(__self__, "type", type)
         if field is not None:
@@ -8611,26 +8611,26 @@ class GetTaskExecutionPlacementStrategyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of placement strategy. Valid values are `random`, `spread`, and `binpack`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def field(self) -> Optional[_builtins.str]:
+    def field(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field to apply the placement strategy against.
         """
         return pulumi.get(self, "field")
 
     @field.setter
-    def field(self, value: Optional[_builtins.str]):
+    def field(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "field", value)
 
 

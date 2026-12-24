@@ -111,8 +111,8 @@ def get_db_backups(db_resource_id: Optional[_builtins.str] = None,
         backups=pulumi.get(__ret__, 'backups'),
         db_resource_id=pulumi.get(__ret__, 'db_resource_id'),
         region=pulumi.get(__ret__, 'region'))
-def get_db_backups_output(db_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_db_backups_output(db_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbBackupsResult]:
     """
     Data source for listing Amazon Timestream for InfluxDB backups.

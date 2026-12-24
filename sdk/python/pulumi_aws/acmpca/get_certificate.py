@@ -138,7 +138,7 @@ def get_certificate(arn: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'))
 def get_certificate_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
                            certificate_authority_arn: pulumi.Input[Optional[_builtins.str]] = None,
-                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCertificateResult]:
     """
     Get information on a Certificate issued by a AWS Certificate Manager Private Certificate Authority.

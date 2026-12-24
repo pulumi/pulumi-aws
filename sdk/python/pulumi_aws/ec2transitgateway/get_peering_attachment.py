@@ -204,10 +204,10 @@ def get_peering_attachment(filters: Optional[Sequence[Union['GetPeeringAttachmen
         state=pulumi.get(__ret__, 'state'),
         tags=pulumi.get(__ret__, 'tags'),
         transit_gateway_id=pulumi.get(__ret__, 'transit_gateway_id'))
-def get_peering_attachment_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPeeringAttachmentFilterArgs', 'GetPeeringAttachmentFilterArgsDict', 'outputs.GetPeeringAttachmentFilterResult']]]]] = None,
-                                  id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_peering_attachment_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPeeringAttachmentFilterArgs', 'GetPeeringAttachmentFilterArgsDict', 'outputs.GetPeeringAttachmentFilterResult']]]]] = None,
+                                  id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPeeringAttachmentResult]:
     """
     Get information on an EC2 Transit Gateway Peering Attachment.

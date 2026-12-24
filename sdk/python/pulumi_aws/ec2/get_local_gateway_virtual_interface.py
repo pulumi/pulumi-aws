@@ -225,10 +225,10 @@ def get_local_gateway_virtual_interface(filters: Optional[Sequence[Union['GetLoc
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'),
         vlan=pulumi.get(__ret__, 'vlan'))
-def get_local_gateway_virtual_interface_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLocalGatewayVirtualInterfaceFilterArgs', 'GetLocalGatewayVirtualInterfaceFilterArgsDict', 'outputs.GetLocalGatewayVirtualInterfaceFilterResult']]]]] = None,
-                                               id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_local_gateway_virtual_interface_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLocalGatewayVirtualInterfaceFilterArgs', 'GetLocalGatewayVirtualInterfaceFilterArgsDict', 'outputs.GetLocalGatewayVirtualInterfaceFilterResult']]]]] = None,
+                                               id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               region: pulumi.Input[Optional[_builtins.str]] = None,
+                                               tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLocalGatewayVirtualInterfaceResult]:
     """
     Provides details about an EC2 Local Gateway Virtual Interface. More information can be found in the [Outposts User Guide](https://docs.aws.amazon.com/outposts/latest/userguide/outposts-networking-components.html#routing).

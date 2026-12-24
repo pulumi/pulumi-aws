@@ -20,31 +20,31 @@ __all__ = [
 ]
 
 class GetVoicesVoiceArgsDict(TypedDict):
-    additional_language_codes: Sequence[_builtins.str]
+    additional_language_codes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Additional codes for languages available for the specified voice in addition to its default language.
     """
-    gender: _builtins.str
+    gender: pulumi.Input[_builtins.str]
     """
     Gender of the voice.
     """
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     Amazon Polly assigned voice ID.
     """
-    language_code: _builtins.str
+    language_code: pulumi.Input[_builtins.str]
     """
     Language identification tag for filtering the list of voices returned. If not specified, all available voices are returned.
     """
-    language_name: _builtins.str
+    language_name: pulumi.Input[_builtins.str]
     """
     Human readable name of the language in English.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the voice.
     """
-    supported_engines: Sequence[_builtins.str]
+    supported_engines: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Engines supported by a given voice.
     """
@@ -52,21 +52,21 @@ class GetVoicesVoiceArgsDict(TypedDict):
 @pulumi.input_type
 class GetVoicesVoiceArgs:
     def __init__(__self__, *,
-                 additional_language_codes: Sequence[_builtins.str],
-                 gender: _builtins.str,
-                 id: _builtins.str,
-                 language_code: _builtins.str,
-                 language_name: _builtins.str,
-                 name: _builtins.str,
-                 supported_engines: Sequence[_builtins.str]):
+                 additional_language_codes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 gender: pulumi.Input[_builtins.str],
+                 id: pulumi.Input[_builtins.str],
+                 language_code: pulumi.Input[_builtins.str],
+                 language_name: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 supported_engines: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param Sequence[_builtins.str] additional_language_codes: Additional codes for languages available for the specified voice in addition to its default language.
-        :param _builtins.str gender: Gender of the voice.
-        :param _builtins.str id: Amazon Polly assigned voice ID.
-        :param _builtins.str language_code: Language identification tag for filtering the list of voices returned. If not specified, all available voices are returned.
-        :param _builtins.str language_name: Human readable name of the language in English.
-        :param _builtins.str name: Name of the voice.
-        :param Sequence[_builtins.str] supported_engines: Engines supported by a given voice.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_language_codes: Additional codes for languages available for the specified voice in addition to its default language.
+        :param pulumi.Input[_builtins.str] gender: Gender of the voice.
+        :param pulumi.Input[_builtins.str] id: Amazon Polly assigned voice ID.
+        :param pulumi.Input[_builtins.str] language_code: Language identification tag for filtering the list of voices returned. If not specified, all available voices are returned.
+        :param pulumi.Input[_builtins.str] language_name: Human readable name of the language in English.
+        :param pulumi.Input[_builtins.str] name: Name of the voice.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] supported_engines: Engines supported by a given voice.
         """
         pulumi.set(__self__, "additional_language_codes", additional_language_codes)
         pulumi.set(__self__, "gender", gender)
@@ -78,86 +78,86 @@ class GetVoicesVoiceArgs:
 
     @_builtins.property
     @pulumi.getter(name="additionalLanguageCodes")
-    def additional_language_codes(self) -> Sequence[_builtins.str]:
+    def additional_language_codes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Additional codes for languages available for the specified voice in addition to its default language.
         """
         return pulumi.get(self, "additional_language_codes")
 
     @additional_language_codes.setter
-    def additional_language_codes(self, value: Sequence[_builtins.str]):
+    def additional_language_codes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "additional_language_codes", value)
 
     @_builtins.property
     @pulumi.getter
-    def gender(self) -> _builtins.str:
+    def gender(self) -> pulumi.Input[_builtins.str]:
         """
         Gender of the voice.
         """
         return pulumi.get(self, "gender")
 
     @gender.setter
-    def gender(self, value: _builtins.str):
+    def gender(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "gender", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         Amazon Polly assigned voice ID.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="languageCode")
-    def language_code(self) -> _builtins.str:
+    def language_code(self) -> pulumi.Input[_builtins.str]:
         """
         Language identification tag for filtering the list of voices returned. If not specified, all available voices are returned.
         """
         return pulumi.get(self, "language_code")
 
     @language_code.setter
-    def language_code(self, value: _builtins.str):
+    def language_code(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "language_code", value)
 
     @_builtins.property
     @pulumi.getter(name="languageName")
-    def language_name(self) -> _builtins.str:
+    def language_name(self) -> pulumi.Input[_builtins.str]:
         """
         Human readable name of the language in English.
         """
         return pulumi.get(self, "language_name")
 
     @language_name.setter
-    def language_name(self, value: _builtins.str):
+    def language_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "language_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the voice.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="supportedEngines")
-    def supported_engines(self) -> Sequence[_builtins.str]:
+    def supported_engines(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Engines supported by a given voice.
         """
         return pulumi.get(self, "supported_engines")
 
     @supported_engines.setter
-    def supported_engines(self, value: Sequence[_builtins.str]):
+    def supported_engines(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "supported_engines", value)
 
 

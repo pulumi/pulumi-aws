@@ -900,19 +900,19 @@ class RepositoryImageTagMutabilityExclusionFilterArgs:
 
 
 class GetLifecyclePolicyDocumentRuleArgsDict(TypedDict):
-    priority: _builtins.int
+    priority: pulumi.Input[_builtins.int]
     """
     Sets the order in which rules are evaluated, lowest to highest. When you add rules to a lifecycle policy, you must give them each a unique value for `priority`. Values do not need to be sequential across rules in a policy. A rule with a `tag_status` value of `any` must have the highest value for `priority` and be evaluated last.
     """
-    selection: 'GetLifecyclePolicyDocumentRuleSelectionArgsDict'
+    selection: pulumi.Input['GetLifecyclePolicyDocumentRuleSelectionArgsDict']
     """
     Collects parameters describing the selection criteria for the ECR lifecycle policy:
     """
-    action: NotRequired['GetLifecyclePolicyDocumentRuleActionArgsDict']
+    action: NotRequired[pulumi.Input[Optional['GetLifecyclePolicyDocumentRuleActionArgsDict']]]
     """
     Specifies the action to take.
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Describes the purpose of a rule within a lifecycle policy.
     """
@@ -920,15 +920,15 @@ class GetLifecyclePolicyDocumentRuleArgsDict(TypedDict):
 @pulumi.input_type
 class GetLifecyclePolicyDocumentRuleArgs:
     def __init__(__self__, *,
-                 priority: _builtins.int,
-                 selection: 'GetLifecyclePolicyDocumentRuleSelectionArgs',
-                 action: Optional['GetLifecyclePolicyDocumentRuleActionArgs'] = None,
-                 description: Optional[_builtins.str] = None):
+                 priority: pulumi.Input[_builtins.int],
+                 selection: pulumi.Input['GetLifecyclePolicyDocumentRuleSelectionArgs'],
+                 action: pulumi.Input[Optional['GetLifecyclePolicyDocumentRuleActionArgs']] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int priority: Sets the order in which rules are evaluated, lowest to highest. When you add rules to a lifecycle policy, you must give them each a unique value for `priority`. Values do not need to be sequential across rules in a policy. A rule with a `tag_status` value of `any` must have the highest value for `priority` and be evaluated last.
-        :param 'GetLifecyclePolicyDocumentRuleSelectionArgs' selection: Collects parameters describing the selection criteria for the ECR lifecycle policy:
-        :param 'GetLifecyclePolicyDocumentRuleActionArgs' action: Specifies the action to take.
-        :param _builtins.str description: Describes the purpose of a rule within a lifecycle policy.
+        :param pulumi.Input[_builtins.int] priority: Sets the order in which rules are evaluated, lowest to highest. When you add rules to a lifecycle policy, you must give them each a unique value for `priority`. Values do not need to be sequential across rules in a policy. A rule with a `tag_status` value of `any` must have the highest value for `priority` and be evaluated last.
+        :param pulumi.Input['GetLifecyclePolicyDocumentRuleSelectionArgs'] selection: Collects parameters describing the selection criteria for the ECR lifecycle policy:
+        :param pulumi.Input['GetLifecyclePolicyDocumentRuleActionArgs'] action: Specifies the action to take.
+        :param pulumi.Input[_builtins.str] description: Describes the purpose of a rule within a lifecycle policy.
         """
         pulumi.set(__self__, "priority", priority)
         pulumi.set(__self__, "selection", selection)
@@ -939,59 +939,59 @@ class GetLifecyclePolicyDocumentRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> _builtins.int:
+    def priority(self) -> pulumi.Input[_builtins.int]:
         """
         Sets the order in which rules are evaluated, lowest to highest. When you add rules to a lifecycle policy, you must give them each a unique value for `priority`. Values do not need to be sequential across rules in a policy. A rule with a `tag_status` value of `any` must have the highest value for `priority` and be evaluated last.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: _builtins.int):
+    def priority(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def selection(self) -> 'GetLifecyclePolicyDocumentRuleSelectionArgs':
+    def selection(self) -> pulumi.Input['GetLifecyclePolicyDocumentRuleSelectionArgs']:
         """
         Collects parameters describing the selection criteria for the ECR lifecycle policy:
         """
         return pulumi.get(self, "selection")
 
     @selection.setter
-    def selection(self, value: 'GetLifecyclePolicyDocumentRuleSelectionArgs'):
+    def selection(self, value: pulumi.Input['GetLifecyclePolicyDocumentRuleSelectionArgs']):
         pulumi.set(self, "selection", value)
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> Optional['GetLifecyclePolicyDocumentRuleActionArgs']:
+    def action(self) -> pulumi.Input[Optional['GetLifecyclePolicyDocumentRuleActionArgs']]:
         """
         Specifies the action to take.
         """
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: Optional['GetLifecyclePolicyDocumentRuleActionArgs']):
+    def action(self, value: pulumi.Input[Optional['GetLifecyclePolicyDocumentRuleActionArgs']]):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Describes the purpose of a rule within a lifecycle policy.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
 
 class GetLifecyclePolicyDocumentRuleActionArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Specify an action type. The supported values are `expire` (to delete images) and `transition` (to move images to archive storage).
     """
-    target_storage_class: NotRequired[_builtins.str]
+    target_storage_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The storage class you want the lifecycle policy to transition the image to. `archive` is the only supported value.
     """
@@ -999,11 +999,11 @@ class GetLifecyclePolicyDocumentRuleActionArgsDict(TypedDict):
 @pulumi.input_type
 class GetLifecyclePolicyDocumentRuleActionArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 target_storage_class: Optional[_builtins.str] = None):
+                 type: pulumi.Input[_builtins.str],
+                 target_storage_class: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str type: Specify an action type. The supported values are `expire` (to delete images) and `transition` (to move images to archive storage).
-        :param _builtins.str target_storage_class: The storage class you want the lifecycle policy to transition the image to. `archive` is the only supported value.
+        :param pulumi.Input[_builtins.str] type: Specify an action type. The supported values are `expire` (to delete images) and `transition` (to move images to archive storage).
+        :param pulumi.Input[_builtins.str] target_storage_class: The storage class you want the lifecycle policy to transition the image to. `archive` is the only supported value.
         """
         pulumi.set(__self__, "type", type)
         if target_storage_class is not None:
@@ -1011,55 +1011,55 @@ class GetLifecyclePolicyDocumentRuleActionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Specify an action type. The supported values are `expire` (to delete images) and `transition` (to move images to archive storage).
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="targetStorageClass")
-    def target_storage_class(self) -> Optional[_builtins.str]:
+    def target_storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The storage class you want the lifecycle policy to transition the image to. `archive` is the only supported value.
         """
         return pulumi.get(self, "target_storage_class")
 
     @target_storage_class.setter
-    def target_storage_class(self, value: Optional[_builtins.str]):
+    def target_storage_class(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_storage_class", value)
 
 
 class GetLifecyclePolicyDocumentRuleSelectionArgsDict(TypedDict):
-    count_number: _builtins.int
+    count_number: pulumi.Input[_builtins.int]
     """
     Specify a count number. If the `count_type` used is `imageCountMoreThan`, then the value is the maximum number of images that you want to retain in your repository. If the `count_type` used is `sinceImagePushed`, then the value is the maximum age limit for your images. If the `count_type` used is `sinceImagePulled`, then the value is the maximum number of days since the image was last pulled. If the `count_type` used is `sinceImageTransitioned`, then the value is the maximum number of days since the image was archived.
     """
-    count_type: _builtins.str
+    count_type: pulumi.Input[_builtins.str]
     """
     Specify a count type to apply to the images. If `count_type` is set to `imageCountMoreThan`, you also specify `count_number` to create a rule that sets a limit on the number of images that exist in your repository. If `count_type` is set to `sinceImagePushed`, `sinceImagePulled`, or `sinceImageTransitioned`, you also specify `count_unit` and `count_number` to specify a time limit on the images that exist in your repository.
     """
-    tag_status: _builtins.str
+    tag_status: pulumi.Input[_builtins.str]
     """
     Determines whether the lifecycle policy rule that you are adding specifies a tag for an image. Acceptable options are `tagged`, `untagged`, or `any`. If you specify `any`, then all images have the rule evaluated against them. If you specify `tagged`, then you must also specify a `tag_prefix_list` value or a `tag_pattern_list` value. If you specify `untagged`, then you must omit both `tag_prefix_list` and `tag_pattern_list`.
     """
-    count_unit: NotRequired[_builtins.str]
+    count_unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specify a count unit of `days` to indicate that as the unit of time, in addition to `count_number`, which is the number of days.
     """
-    storage_class: NotRequired[_builtins.str]
+    storage_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The rule will only select images of this storage class. When using a `count_type` of `imageCountMoreThan`, `sinceImagePushed`, or `sinceImagePulled`, the only supported value is `standard`. When using a `count_type` of `sinceImageTransitioned`, this is required, and the only supported value is `archive`. If you omit this, the value of `standard` will be used.
     """
-    tag_pattern_lists: NotRequired[Sequence[_builtins.str]]
+    tag_pattern_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     You must specify a comma-separated list of image tag patterns that may contain wildcards (\\*) on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag pattern list `["prod\\*"]` to specify all of them. If you specify multiple tags, only the images with all specified tags are selected. There is a maximum limit of four wildcards (\\*) per string. For example, `["*test*1*2*3", "test*1*2*3*"]` is valid but `["test*1*2*3*4*5*6"]` is invalid.
     """
-    tag_prefix_lists: NotRequired[Sequence[_builtins.str]]
+    tag_prefix_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     You must specify a comma-separated list of image tag prefixes on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag prefix "prod" to specify all of them. If you specify multiple tags, only images with all specified tags are selected.
     """
@@ -1067,21 +1067,21 @@ class GetLifecyclePolicyDocumentRuleSelectionArgsDict(TypedDict):
 @pulumi.input_type
 class GetLifecyclePolicyDocumentRuleSelectionArgs:
     def __init__(__self__, *,
-                 count_number: _builtins.int,
-                 count_type: _builtins.str,
-                 tag_status: _builtins.str,
-                 count_unit: Optional[_builtins.str] = None,
-                 storage_class: Optional[_builtins.str] = None,
-                 tag_pattern_lists: Optional[Sequence[_builtins.str]] = None,
-                 tag_prefix_lists: Optional[Sequence[_builtins.str]] = None):
+                 count_number: pulumi.Input[_builtins.int],
+                 count_type: pulumi.Input[_builtins.str],
+                 tag_status: pulumi.Input[_builtins.str],
+                 count_unit: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage_class: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag_pattern_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tag_prefix_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.int count_number: Specify a count number. If the `count_type` used is `imageCountMoreThan`, then the value is the maximum number of images that you want to retain in your repository. If the `count_type` used is `sinceImagePushed`, then the value is the maximum age limit for your images. If the `count_type` used is `sinceImagePulled`, then the value is the maximum number of days since the image was last pulled. If the `count_type` used is `sinceImageTransitioned`, then the value is the maximum number of days since the image was archived.
-        :param _builtins.str count_type: Specify a count type to apply to the images. If `count_type` is set to `imageCountMoreThan`, you also specify `count_number` to create a rule that sets a limit on the number of images that exist in your repository. If `count_type` is set to `sinceImagePushed`, `sinceImagePulled`, or `sinceImageTransitioned`, you also specify `count_unit` and `count_number` to specify a time limit on the images that exist in your repository.
-        :param _builtins.str tag_status: Determines whether the lifecycle policy rule that you are adding specifies a tag for an image. Acceptable options are `tagged`, `untagged`, or `any`. If you specify `any`, then all images have the rule evaluated against them. If you specify `tagged`, then you must also specify a `tag_prefix_list` value or a `tag_pattern_list` value. If you specify `untagged`, then you must omit both `tag_prefix_list` and `tag_pattern_list`.
-        :param _builtins.str count_unit: Specify a count unit of `days` to indicate that as the unit of time, in addition to `count_number`, which is the number of days.
-        :param _builtins.str storage_class: The rule will only select images of this storage class. When using a `count_type` of `imageCountMoreThan`, `sinceImagePushed`, or `sinceImagePulled`, the only supported value is `standard`. When using a `count_type` of `sinceImageTransitioned`, this is required, and the only supported value is `archive`. If you omit this, the value of `standard` will be used.
-        :param Sequence[_builtins.str] tag_pattern_lists: You must specify a comma-separated list of image tag patterns that may contain wildcards (\\*) on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag pattern list `["prod\\*"]` to specify all of them. If you specify multiple tags, only the images with all specified tags are selected. There is a maximum limit of four wildcards (\\*) per string. For example, `["*test*1*2*3", "test*1*2*3*"]` is valid but `["test*1*2*3*4*5*6"]` is invalid.
-        :param Sequence[_builtins.str] tag_prefix_lists: You must specify a comma-separated list of image tag prefixes on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag prefix "prod" to specify all of them. If you specify multiple tags, only images with all specified tags are selected.
+        :param pulumi.Input[_builtins.int] count_number: Specify a count number. If the `count_type` used is `imageCountMoreThan`, then the value is the maximum number of images that you want to retain in your repository. If the `count_type` used is `sinceImagePushed`, then the value is the maximum age limit for your images. If the `count_type` used is `sinceImagePulled`, then the value is the maximum number of days since the image was last pulled. If the `count_type` used is `sinceImageTransitioned`, then the value is the maximum number of days since the image was archived.
+        :param pulumi.Input[_builtins.str] count_type: Specify a count type to apply to the images. If `count_type` is set to `imageCountMoreThan`, you also specify `count_number` to create a rule that sets a limit on the number of images that exist in your repository. If `count_type` is set to `sinceImagePushed`, `sinceImagePulled`, or `sinceImageTransitioned`, you also specify `count_unit` and `count_number` to specify a time limit on the images that exist in your repository.
+        :param pulumi.Input[_builtins.str] tag_status: Determines whether the lifecycle policy rule that you are adding specifies a tag for an image. Acceptable options are `tagged`, `untagged`, or `any`. If you specify `any`, then all images have the rule evaluated against them. If you specify `tagged`, then you must also specify a `tag_prefix_list` value or a `tag_pattern_list` value. If you specify `untagged`, then you must omit both `tag_prefix_list` and `tag_pattern_list`.
+        :param pulumi.Input[_builtins.str] count_unit: Specify a count unit of `days` to indicate that as the unit of time, in addition to `count_number`, which is the number of days.
+        :param pulumi.Input[_builtins.str] storage_class: The rule will only select images of this storage class. When using a `count_type` of `imageCountMoreThan`, `sinceImagePushed`, or `sinceImagePulled`, the only supported value is `standard`. When using a `count_type` of `sinceImageTransitioned`, this is required, and the only supported value is `archive`. If you omit this, the value of `standard` will be used.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tag_pattern_lists: You must specify a comma-separated list of image tag patterns that may contain wildcards (\\*) on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag pattern list `["prod\\*"]` to specify all of them. If you specify multiple tags, only the images with all specified tags are selected. There is a maximum limit of four wildcards (\\*) per string. For example, `["*test*1*2*3", "test*1*2*3*"]` is valid but `["test*1*2*3*4*5*6"]` is invalid.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tag_prefix_lists: You must specify a comma-separated list of image tag prefixes on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag prefix "prod" to specify all of them. If you specify multiple tags, only images with all specified tags are selected.
         """
         pulumi.set(__self__, "count_number", count_number)
         pulumi.set(__self__, "count_type", count_type)
@@ -1097,86 +1097,86 @@ class GetLifecyclePolicyDocumentRuleSelectionArgs:
 
     @_builtins.property
     @pulumi.getter(name="countNumber")
-    def count_number(self) -> _builtins.int:
+    def count_number(self) -> pulumi.Input[_builtins.int]:
         """
         Specify a count number. If the `count_type` used is `imageCountMoreThan`, then the value is the maximum number of images that you want to retain in your repository. If the `count_type` used is `sinceImagePushed`, then the value is the maximum age limit for your images. If the `count_type` used is `sinceImagePulled`, then the value is the maximum number of days since the image was last pulled. If the `count_type` used is `sinceImageTransitioned`, then the value is the maximum number of days since the image was archived.
         """
         return pulumi.get(self, "count_number")
 
     @count_number.setter
-    def count_number(self, value: _builtins.int):
+    def count_number(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "count_number", value)
 
     @_builtins.property
     @pulumi.getter(name="countType")
-    def count_type(self) -> _builtins.str:
+    def count_type(self) -> pulumi.Input[_builtins.str]:
         """
         Specify a count type to apply to the images. If `count_type` is set to `imageCountMoreThan`, you also specify `count_number` to create a rule that sets a limit on the number of images that exist in your repository. If `count_type` is set to `sinceImagePushed`, `sinceImagePulled`, or `sinceImageTransitioned`, you also specify `count_unit` and `count_number` to specify a time limit on the images that exist in your repository.
         """
         return pulumi.get(self, "count_type")
 
     @count_type.setter
-    def count_type(self, value: _builtins.str):
+    def count_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "count_type", value)
 
     @_builtins.property
     @pulumi.getter(name="tagStatus")
-    def tag_status(self) -> _builtins.str:
+    def tag_status(self) -> pulumi.Input[_builtins.str]:
         """
         Determines whether the lifecycle policy rule that you are adding specifies a tag for an image. Acceptable options are `tagged`, `untagged`, or `any`. If you specify `any`, then all images have the rule evaluated against them. If you specify `tagged`, then you must also specify a `tag_prefix_list` value or a `tag_pattern_list` value. If you specify `untagged`, then you must omit both `tag_prefix_list` and `tag_pattern_list`.
         """
         return pulumi.get(self, "tag_status")
 
     @tag_status.setter
-    def tag_status(self, value: _builtins.str):
+    def tag_status(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tag_status", value)
 
     @_builtins.property
     @pulumi.getter(name="countUnit")
-    def count_unit(self) -> Optional[_builtins.str]:
+    def count_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specify a count unit of `days` to indicate that as the unit of time, in addition to `count_number`, which is the number of days.
         """
         return pulumi.get(self, "count_unit")
 
     @count_unit.setter
-    def count_unit(self, value: Optional[_builtins.str]):
+    def count_unit(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "count_unit", value)
 
     @_builtins.property
     @pulumi.getter(name="storageClass")
-    def storage_class(self) -> Optional[_builtins.str]:
+    def storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The rule will only select images of this storage class. When using a `count_type` of `imageCountMoreThan`, `sinceImagePushed`, or `sinceImagePulled`, the only supported value is `standard`. When using a `count_type` of `sinceImageTransitioned`, this is required, and the only supported value is `archive`. If you omit this, the value of `standard` will be used.
         """
         return pulumi.get(self, "storage_class")
 
     @storage_class.setter
-    def storage_class(self, value: Optional[_builtins.str]):
+    def storage_class(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "storage_class", value)
 
     @_builtins.property
     @pulumi.getter(name="tagPatternLists")
-    def tag_pattern_lists(self) -> Optional[Sequence[_builtins.str]]:
+    def tag_pattern_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         You must specify a comma-separated list of image tag patterns that may contain wildcards (\\*) on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag pattern list `["prod\\*"]` to specify all of them. If you specify multiple tags, only the images with all specified tags are selected. There is a maximum limit of four wildcards (\\*) per string. For example, `["*test*1*2*3", "test*1*2*3*"]` is valid but `["test*1*2*3*4*5*6"]` is invalid.
         """
         return pulumi.get(self, "tag_pattern_lists")
 
     @tag_pattern_lists.setter
-    def tag_pattern_lists(self, value: Optional[Sequence[_builtins.str]]):
+    def tag_pattern_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tag_pattern_lists", value)
 
     @_builtins.property
     @pulumi.getter(name="tagPrefixLists")
-    def tag_prefix_lists(self) -> Optional[Sequence[_builtins.str]]:
+    def tag_prefix_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         You must specify a comma-separated list of image tag prefixes on which to take action with your lifecycle policy. For example, if your images are tagged as `prod`, `prod1`, `prod2`, and so on, you would use the tag prefix "prod" to specify all of them. If you specify multiple tags, only images with all specified tags are selected.
         """
         return pulumi.get(self, "tag_prefix_lists")
 
     @tag_prefix_lists.setter
-    def tag_prefix_lists(self, value: Optional[Sequence[_builtins.str]]):
+    def tag_prefix_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tag_prefix_lists", value)
 
 

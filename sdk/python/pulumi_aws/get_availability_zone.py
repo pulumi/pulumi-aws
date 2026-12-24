@@ -300,12 +300,12 @@ def get_availability_zone(all_availability_zones: Optional[_builtins.bool] = Non
         state=pulumi.get(__ret__, 'state'),
         zone_id=pulumi.get(__ret__, 'zone_id'),
         zone_type=pulumi.get(__ret__, 'zone_type'))
-def get_availability_zone_output(all_availability_zones: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAvailabilityZoneFilterArgs', 'GetAvailabilityZoneFilterArgsDict', 'outputs.GetAvailabilityZoneFilterResult']]]]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_availability_zone_output(all_availability_zones: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAvailabilityZoneFilterArgs', 'GetAvailabilityZoneFilterArgsDict', 'outputs.GetAvailabilityZoneFilterResult']]]]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                                 zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAvailabilityZoneResult]:
     """
     `get_availability_zone` provides details about a specific availability zone (AZ)

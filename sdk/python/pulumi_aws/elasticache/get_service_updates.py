@@ -102,8 +102,8 @@ def get_service_updates(region: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         service_updates=pulumi.get(__ret__, 'service_updates'),
         statuses=pulumi.get(__ret__, 'statuses'))
-def get_service_updates_output(region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_service_updates_output(region: pulumi.Input[Optional[_builtins.str]] = None,
+                               statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceUpdatesResult]:
     """
     Provides details about AWS ElastiCache Service Updates.

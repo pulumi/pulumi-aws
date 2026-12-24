@@ -2803,19 +2803,19 @@ class ResourceLfTagsTableWithColumnsArgs:
 
 
 class GetPermissionsDataCellsFilterArgsDict(TypedDict):
-    database_name: _builtins.str
+    database_name: pulumi.Input[_builtins.str]
     """
     The name of the database.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the data cells filter.
     """
-    table_catalog_id: _builtins.str
+    table_catalog_id: pulumi.Input[_builtins.str]
     """
     The ID of the Data Catalog.
     """
-    table_name: _builtins.str
+    table_name: pulumi.Input[_builtins.str]
     """
     The name of the table.
     """
@@ -2823,15 +2823,15 @@ class GetPermissionsDataCellsFilterArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsDataCellsFilterArgs:
     def __init__(__self__, *,
-                 database_name: _builtins.str,
-                 name: _builtins.str,
-                 table_catalog_id: _builtins.str,
-                 table_name: _builtins.str):
+                 database_name: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 table_catalog_id: pulumi.Input[_builtins.str],
+                 table_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str database_name: The name of the database.
-        :param _builtins.str name: The name of the data cells filter.
-        :param _builtins.str table_catalog_id: The ID of the Data Catalog.
-        :param _builtins.str table_name: The name of the table.
+        :param pulumi.Input[_builtins.str] database_name: The name of the database.
+        :param pulumi.Input[_builtins.str] name: The name of the data cells filter.
+        :param pulumi.Input[_builtins.str] table_catalog_id: The ID of the Data Catalog.
+        :param pulumi.Input[_builtins.str] table_name: The name of the table.
         """
         pulumi.set(__self__, "database_name", database_name)
         pulumi.set(__self__, "name", name)
@@ -2840,61 +2840,61 @@ class GetPermissionsDataCellsFilterArgs:
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
-    def database_name(self) -> _builtins.str:
+    def database_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the database.
         """
         return pulumi.get(self, "database_name")
 
     @database_name.setter
-    def database_name(self, value: _builtins.str):
+    def database_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "database_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the data cells filter.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="tableCatalogId")
-    def table_catalog_id(self) -> _builtins.str:
+    def table_catalog_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the Data Catalog.
         """
         return pulumi.get(self, "table_catalog_id")
 
     @table_catalog_id.setter
-    def table_catalog_id(self, value: _builtins.str):
+    def table_catalog_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "table_catalog_id", value)
 
     @_builtins.property
     @pulumi.getter(name="tableName")
-    def table_name(self) -> _builtins.str:
+    def table_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the table.
         """
         return pulumi.get(self, "table_name")
 
     @table_name.setter
-    def table_name(self, value: _builtins.str):
+    def table_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "table_name", value)
 
 
 class GetPermissionsDataLocationArgsDict(TypedDict):
-    arn: _builtins.str
+    arn: pulumi.Input[_builtins.str]
     """
     ARN that uniquely identifies the data location resource.
 
     The following argument is optional:
     """
-    catalog_id: _builtins.str
+    catalog_id: pulumi.Input[_builtins.str]
     """
     Identifier for the Data Catalog where the location is registered with Lake Formation. By default, it is the account ID of the caller.
     """
@@ -2902,20 +2902,20 @@ class GetPermissionsDataLocationArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsDataLocationArgs:
     def __init__(__self__, *,
-                 arn: _builtins.str,
-                 catalog_id: _builtins.str):
+                 arn: pulumi.Input[_builtins.str],
+                 catalog_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str arn: ARN that uniquely identifies the data location resource.
+        :param pulumi.Input[_builtins.str] arn: ARN that uniquely identifies the data location resource.
                
                The following argument is optional:
-        :param _builtins.str catalog_id: Identifier for the Data Catalog where the location is registered with Lake Formation. By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] catalog_id: Identifier for the Data Catalog where the location is registered with Lake Formation. By default, it is the account ID of the caller.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "catalog_id", catalog_id)
 
     @_builtins.property
     @pulumi.getter
-    def arn(self) -> _builtins.str:
+    def arn(self) -> pulumi.Input[_builtins.str]:
         """
         ARN that uniquely identifies the data location resource.
 
@@ -2924,28 +2924,28 @@ class GetPermissionsDataLocationArgs:
         return pulumi.get(self, "arn")
 
     @arn.setter
-    def arn(self, value: _builtins.str):
+    def arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "arn", value)
 
     @_builtins.property
     @pulumi.getter(name="catalogId")
-    def catalog_id(self) -> _builtins.str:
+    def catalog_id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier for the Data Catalog where the location is registered with Lake Formation. By default, it is the account ID of the caller.
         """
         return pulumi.get(self, "catalog_id")
 
     @catalog_id.setter
-    def catalog_id(self, value: _builtins.str):
+    def catalog_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "catalog_id", value)
 
 
 class GetPermissionsDatabaseArgsDict(TypedDict):
-    catalog_id: _builtins.str
+    catalog_id: pulumi.Input[_builtins.str]
     """
     Identifier for the Data Catalog. By default, it is the account ID of the caller.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the database resource. Unique to the Data Catalog.
 
@@ -2955,11 +2955,11 @@ class GetPermissionsDatabaseArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsDatabaseArgs:
     def __init__(__self__, *,
-                 catalog_id: _builtins.str,
-                 name: _builtins.str):
+                 catalog_id: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
-        :param _builtins.str name: Name of the database resource. Unique to the Data Catalog.
+        :param pulumi.Input[_builtins.str] catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] name: Name of the database resource. Unique to the Data Catalog.
                
                The following argument is optional:
         """
@@ -2968,19 +2968,19 @@ class GetPermissionsDatabaseArgs:
 
     @_builtins.property
     @pulumi.getter(name="catalogId")
-    def catalog_id(self) -> _builtins.str:
+    def catalog_id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier for the Data Catalog. By default, it is the account ID of the caller.
         """
         return pulumi.get(self, "catalog_id")
 
     @catalog_id.setter
-    def catalog_id(self, value: _builtins.str):
+    def catalog_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "catalog_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the database resource. Unique to the Data Catalog.
 
@@ -2989,20 +2989,20 @@ class GetPermissionsDatabaseArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
 
 class GetPermissionsLfTagArgsDict(TypedDict):
-    catalog_id: _builtins.str
+    catalog_id: pulumi.Input[_builtins.str]
     """
     Identifier for the Data Catalog. By default, it is the account ID of the caller.
     """
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Key-name for the tag.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of possible values an attribute can take.
 
@@ -3012,13 +3012,13 @@ class GetPermissionsLfTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsLfTagArgs:
     def __init__(__self__, *,
-                 catalog_id: _builtins.str,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 catalog_id: pulumi.Input[_builtins.str],
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
-        :param _builtins.str key: Key-name for the tag.
-        :param Sequence[_builtins.str] values: List of possible values an attribute can take.
+        :param pulumi.Input[_builtins.str] catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] key: Key-name for the tag.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of possible values an attribute can take.
                
                The following argument is optional:
         """
@@ -3028,31 +3028,31 @@ class GetPermissionsLfTagArgs:
 
     @_builtins.property
     @pulumi.getter(name="catalogId")
-    def catalog_id(self) -> _builtins.str:
+    def catalog_id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier for the Data Catalog. By default, it is the account ID of the caller.
         """
         return pulumi.get(self, "catalog_id")
 
     @catalog_id.setter
-    def catalog_id(self, value: _builtins.str):
+    def catalog_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "catalog_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Key-name for the tag.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of possible values an attribute can take.
 
@@ -3061,22 +3061,22 @@ class GetPermissionsLfTagArgs:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetPermissionsLfTagPolicyArgsDict(TypedDict):
-    catalog_id: _builtins.str
+    catalog_id: pulumi.Input[_builtins.str]
     """
     Identifier for the Data Catalog. By default, it is the account ID of the caller.
     """
-    expressions: Sequence['GetPermissionsLfTagPolicyExpressionArgsDict']
+    expressions: pulumi.Input[Sequence[pulumi.Input['GetPermissionsLfTagPolicyExpressionArgsDict']]]
     """
     List of tag conditions that apply to the resource's tag policy. Configuration block for tag conditions that apply to the policy. See `expression` below.
 
     The following argument is optional:
     """
-    resource_type: _builtins.str
+    resource_type: pulumi.Input[_builtins.str]
     """
     Resource type for which the tag policy applies. Valid values are `DATABASE` and `TABLE`.
     """
@@ -3084,15 +3084,15 @@ class GetPermissionsLfTagPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsLfTagPolicyArgs:
     def __init__(__self__, *,
-                 catalog_id: _builtins.str,
-                 expressions: Sequence['GetPermissionsLfTagPolicyExpressionArgs'],
-                 resource_type: _builtins.str):
+                 catalog_id: pulumi.Input[_builtins.str],
+                 expressions: pulumi.Input[Sequence[pulumi.Input['GetPermissionsLfTagPolicyExpressionArgs']]],
+                 resource_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
-        :param Sequence['GetPermissionsLfTagPolicyExpressionArgs'] expressions: List of tag conditions that apply to the resource's tag policy. Configuration block for tag conditions that apply to the policy. See `expression` below.
+        :param pulumi.Input[_builtins.str] catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
+        :param pulumi.Input[Sequence[pulumi.Input['GetPermissionsLfTagPolicyExpressionArgs']]] expressions: List of tag conditions that apply to the resource's tag policy. Configuration block for tag conditions that apply to the policy. See `expression` below.
                
                The following argument is optional:
-        :param _builtins.str resource_type: Resource type for which the tag policy applies. Valid values are `DATABASE` and `TABLE`.
+        :param pulumi.Input[_builtins.str] resource_type: Resource type for which the tag policy applies. Valid values are `DATABASE` and `TABLE`.
         """
         pulumi.set(__self__, "catalog_id", catalog_id)
         pulumi.set(__self__, "expressions", expressions)
@@ -3100,19 +3100,19 @@ class GetPermissionsLfTagPolicyArgs:
 
     @_builtins.property
     @pulumi.getter(name="catalogId")
-    def catalog_id(self) -> _builtins.str:
+    def catalog_id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier for the Data Catalog. By default, it is the account ID of the caller.
         """
         return pulumi.get(self, "catalog_id")
 
     @catalog_id.setter
-    def catalog_id(self, value: _builtins.str):
+    def catalog_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "catalog_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def expressions(self) -> Sequence['GetPermissionsLfTagPolicyExpressionArgs']:
+    def expressions(self) -> pulumi.Input[Sequence[pulumi.Input['GetPermissionsLfTagPolicyExpressionArgs']]]:
         """
         List of tag conditions that apply to the resource's tag policy. Configuration block for tag conditions that apply to the policy. See `expression` below.
 
@@ -3121,28 +3121,28 @@ class GetPermissionsLfTagPolicyArgs:
         return pulumi.get(self, "expressions")
 
     @expressions.setter
-    def expressions(self, value: Sequence['GetPermissionsLfTagPolicyExpressionArgs']):
+    def expressions(self, value: pulumi.Input[Sequence[pulumi.Input['GetPermissionsLfTagPolicyExpressionArgs']]]):
         pulumi.set(self, "expressions", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
-    def resource_type(self) -> _builtins.str:
+    def resource_type(self) -> pulumi.Input[_builtins.str]:
         """
         Resource type for which the tag policy applies. Valid values are `DATABASE` and `TABLE`.
         """
         return pulumi.get(self, "resource_type")
 
     @resource_type.setter
-    def resource_type(self, value: _builtins.str):
+    def resource_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "resource_type", value)
 
 
 class GetPermissionsLfTagPolicyExpressionArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Key-name of an LF-Tag.
     """
-    values: Sequence[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of possible values of an LF-Tag.
     """
@@ -3150,56 +3150,56 @@ class GetPermissionsLfTagPolicyExpressionArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsLfTagPolicyExpressionArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 values: Sequence[_builtins.str]):
+                 key: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param _builtins.str key: Key-name of an LF-Tag.
-        :param Sequence[_builtins.str] values: List of possible values of an LF-Tag.
+        :param pulumi.Input[_builtins.str] key: Key-name of an LF-Tag.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: List of possible values of an LF-Tag.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Key-name of an LF-Tag.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of possible values of an LF-Tag.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
 
 class GetPermissionsTableArgsDict(TypedDict):
-    catalog_id: _builtins.str
+    catalog_id: pulumi.Input[_builtins.str]
     """
     Identifier for the Data Catalog. By default, it is the account ID of the caller.
     """
-    database_name: _builtins.str
+    database_name: pulumi.Input[_builtins.str]
     """
     Name of the database for the table. Unique to a Data Catalog.
 
     The following arguments are optional:
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the table. At least one of `name` or `wildcard` is required.
     """
-    wildcard: NotRequired[_builtins.bool]
+    wildcard: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
     """
@@ -3207,17 +3207,17 @@ class GetPermissionsTableArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsTableArgs:
     def __init__(__self__, *,
-                 catalog_id: _builtins.str,
-                 database_name: _builtins.str,
-                 name: _builtins.str,
-                 wildcard: Optional[_builtins.bool] = None):
+                 catalog_id: pulumi.Input[_builtins.str],
+                 database_name: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 wildcard: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
-        :param _builtins.str database_name: Name of the database for the table. Unique to a Data Catalog.
+        :param pulumi.Input[_builtins.str] catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] database_name: Name of the database for the table. Unique to a Data Catalog.
                
                The following arguments are optional:
-        :param _builtins.str name: Name of the table. At least one of `name` or `wildcard` is required.
-        :param _builtins.bool wildcard: Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] name: Name of the table. At least one of `name` or `wildcard` is required.
+        :param pulumi.Input[_builtins.bool] wildcard: Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
         """
         pulumi.set(__self__, "catalog_id", catalog_id)
         pulumi.set(__self__, "database_name", database_name)
@@ -3227,19 +3227,19 @@ class GetPermissionsTableArgs:
 
     @_builtins.property
     @pulumi.getter(name="catalogId")
-    def catalog_id(self) -> _builtins.str:
+    def catalog_id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier for the Data Catalog. By default, it is the account ID of the caller.
         """
         return pulumi.get(self, "catalog_id")
 
     @catalog_id.setter
-    def catalog_id(self, value: _builtins.str):
+    def catalog_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "catalog_id", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
-    def database_name(self) -> _builtins.str:
+    def database_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the database for the table. Unique to a Data Catalog.
 
@@ -3248,58 +3248,58 @@ class GetPermissionsTableArgs:
         return pulumi.get(self, "database_name")
 
     @database_name.setter
-    def database_name(self, value: _builtins.str):
+    def database_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "database_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the table. At least one of `name` or `wildcard` is required.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def wildcard(self) -> Optional[_builtins.bool]:
+    def wildcard(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
         """
         return pulumi.get(self, "wildcard")
 
     @wildcard.setter
-    def wildcard(self, value: Optional[_builtins.bool]):
+    def wildcard(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "wildcard", value)
 
 
 class GetPermissionsTableWithColumnsArgsDict(TypedDict):
-    catalog_id: _builtins.str
+    catalog_id: pulumi.Input[_builtins.str]
     """
     Identifier for the Data Catalog. By default, it is the account ID of the caller.
     """
-    database_name: _builtins.str
+    database_name: pulumi.Input[_builtins.str]
     """
     Name of the database for the table with columns resource. Unique to the Data Catalog.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the table resource.
 
     The following arguments are optional:
     """
-    column_names: NotRequired[Sequence[_builtins.str]]
+    column_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Set of column names for the table. At least one of `column_names` or `excluded_column_names` is required.
     """
-    excluded_column_names: NotRequired[Sequence[_builtins.str]]
+    excluded_column_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Set of column names for the table to exclude. At least one of `column_names` or `excluded_column_names` is required.
     """
-    wildcard: NotRequired[_builtins.bool]
+    wildcard: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
     """
@@ -3307,21 +3307,21 @@ class GetPermissionsTableWithColumnsArgsDict(TypedDict):
 @pulumi.input_type
 class GetPermissionsTableWithColumnsArgs:
     def __init__(__self__, *,
-                 catalog_id: _builtins.str,
-                 database_name: _builtins.str,
-                 name: _builtins.str,
-                 column_names: Optional[Sequence[_builtins.str]] = None,
-                 excluded_column_names: Optional[Sequence[_builtins.str]] = None,
-                 wildcard: Optional[_builtins.bool] = None):
+                 catalog_id: pulumi.Input[_builtins.str],
+                 database_name: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 excluded_column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 wildcard: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
-        :param _builtins.str database_name: Name of the database for the table with columns resource. Unique to the Data Catalog.
-        :param _builtins.str name: Name of the table resource.
+        :param pulumi.Input[_builtins.str] catalog_id: Identifier for the Data Catalog. By default, it is the account ID of the caller.
+        :param pulumi.Input[_builtins.str] database_name: Name of the database for the table with columns resource. Unique to the Data Catalog.
+        :param pulumi.Input[_builtins.str] name: Name of the table resource.
                
                The following arguments are optional:
-        :param Sequence[_builtins.str] column_names: Set of column names for the table. At least one of `column_names` or `excluded_column_names` is required.
-        :param Sequence[_builtins.str] excluded_column_names: Set of column names for the table to exclude. At least one of `column_names` or `excluded_column_names` is required.
-        :param _builtins.bool wildcard: Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] column_names: Set of column names for the table. At least one of `column_names` or `excluded_column_names` is required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_column_names: Set of column names for the table to exclude. At least one of `column_names` or `excluded_column_names` is required.
+        :param pulumi.Input[_builtins.bool] wildcard: Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
         """
         pulumi.set(__self__, "catalog_id", catalog_id)
         pulumi.set(__self__, "database_name", database_name)
@@ -3335,31 +3335,31 @@ class GetPermissionsTableWithColumnsArgs:
 
     @_builtins.property
     @pulumi.getter(name="catalogId")
-    def catalog_id(self) -> _builtins.str:
+    def catalog_id(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier for the Data Catalog. By default, it is the account ID of the caller.
         """
         return pulumi.get(self, "catalog_id")
 
     @catalog_id.setter
-    def catalog_id(self, value: _builtins.str):
+    def catalog_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "catalog_id", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
-    def database_name(self) -> _builtins.str:
+    def database_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the database for the table with columns resource. Unique to the Data Catalog.
         """
         return pulumi.get(self, "database_name")
 
     @database_name.setter
-    def database_name(self, value: _builtins.str):
+    def database_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "database_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the table resource.
 
@@ -3368,43 +3368,43 @@ class GetPermissionsTableWithColumnsArgs:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="columnNames")
-    def column_names(self) -> Optional[Sequence[_builtins.str]]:
+    def column_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Set of column names for the table. At least one of `column_names` or `excluded_column_names` is required.
         """
         return pulumi.get(self, "column_names")
 
     @column_names.setter
-    def column_names(self, value: Optional[Sequence[_builtins.str]]):
+    def column_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "column_names", value)
 
     @_builtins.property
     @pulumi.getter(name="excludedColumnNames")
-    def excluded_column_names(self) -> Optional[Sequence[_builtins.str]]:
+    def excluded_column_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Set of column names for the table to exclude. At least one of `column_names` or `excluded_column_names` is required.
         """
         return pulumi.get(self, "excluded_column_names")
 
     @excluded_column_names.setter
-    def excluded_column_names(self, value: Optional[Sequence[_builtins.str]]):
+    def excluded_column_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "excluded_column_names", value)
 
     @_builtins.property
     @pulumi.getter
-    def wildcard(self) -> Optional[_builtins.bool]:
+    def wildcard(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to use a wildcard representing every table under a database. At least one of `name` or `wildcard` is required. Defaults to `false`.
         """
         return pulumi.get(self, "wildcard")
 
     @wildcard.setter
-    def wildcard(self, value: Optional[_builtins.bool]):
+    def wildcard(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "wildcard", value)
 
 

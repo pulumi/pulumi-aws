@@ -204,7 +204,7 @@ def get_v2_policy(arn: Optional[_builtins.str] = None,
         sharing_enabled=pulumi.get(__ret__, 'sharing_enabled'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_v2_policy_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         region: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetV2PolicyResult]:
     """
     Data source for reading an AWS Resilience Hub V2 Policy.

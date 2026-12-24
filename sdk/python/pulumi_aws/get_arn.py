@@ -151,7 +151,7 @@ def get_arn(arn: Optional[_builtins.str] = None,
         resource=pulumi.get(__ret__, 'resource'),
         service=pulumi.get(__ret__, 'service'))
 def get_arn_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                   id: pulumi.Input[Optional[_builtins.str]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetArnResult]:
     """
     Parses an ARN into its constituent parts.

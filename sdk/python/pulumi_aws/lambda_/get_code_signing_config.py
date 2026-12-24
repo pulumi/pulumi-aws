@@ -246,7 +246,7 @@ def get_code_signing_config(arn: Optional[_builtins.str] = None,
         policies=pulumi.get(__ret__, 'policies'),
         region=pulumi.get(__ret__, 'region'))
 def get_code_signing_config_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
-                                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   region: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCodeSigningConfigResult]:
     """
     Provides details about an AWS Lambda Code Signing Config. Use this data source to retrieve information about an existing code signing configuration for Lambda functions to ensure code integrity and authenticity.

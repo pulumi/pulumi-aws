@@ -474,10 +474,10 @@ def get_bucket_object(bucket: Optional[_builtins.str] = None,
         website_redirect_location=pulumi.get(__ret__, 'website_redirect_location'))
 def get_bucket_object_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
                              key: pulumi.Input[Optional[_builtins.str]] = None,
-                             range: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                             version_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             range: pulumi.Input[Optional[_builtins.str]] = None,
+                             region: pulumi.Input[Optional[_builtins.str]] = None,
+                             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                             version_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBucketObjectResult]:
     """
     > **NOTE:** The `s3.BucketObject` data source is DEPRECATED and will be removed in a future version! Use `s3.BucketObjectv2` instead, where new features and fixes will be added.

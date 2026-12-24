@@ -99,7 +99,7 @@ def get_default_tags(id: Optional[_builtins.str] = None,
     return AwaitableGetDefaultTagsResult(
         id=pulumi.get(__ret__, 'id'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_default_tags_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_default_tags_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDefaultTagsResult]:
     """
     Use this data source to get the default tags configured on the provider.

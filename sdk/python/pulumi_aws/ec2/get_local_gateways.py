@@ -133,9 +133,9 @@ def get_local_gateways(filters: Optional[Sequence[Union['GetLocalGatewaysFilterA
         ids=pulumi.get(__ret__, 'ids'),
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_local_gateways_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLocalGatewaysFilterArgs', 'GetLocalGatewaysFilterArgsDict', 'outputs.GetLocalGatewaysFilterResult']]]]] = None,
-                              region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              tags: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_local_gateways_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLocalGatewaysFilterArgs', 'GetLocalGatewaysFilterArgsDict', 'outputs.GetLocalGatewaysFilterResult']]]]] = None,
+                              region: pulumi.Input[Optional[_builtins.str]] = None,
+                              tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLocalGatewaysResult]:
     """
     Provides information for multiple EC2 Local Gateways, such as their identifiers.
