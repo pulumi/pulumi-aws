@@ -82,6 +82,8 @@ jobs:
     name: publish
     permissions:
       contents: write
+      issues: write
+      pull-requests: write
       id-token: write
     needs:
       - prerequisites
@@ -100,41 +102,20 @@ jobs:
   tag_release_if_labeled_needs_release:
     name: Tag release if labeled as needs-release
     needs: publish
+    if: ${{ github.repository_owner == 'pulumi' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # For ESC secrets.
+      pull-requests: read
+      id-token: write
     steps:
-    - name: Checkout Repo
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false    
-    - id: esc-auth
-      name: Authenticate with Pulumi Cloud
-      uses: pulumi/auth-actions@141415910c3beb54e03b48e9057c204c97b956f2
-      with:
-        export-environment-variables: "false"
-        organization: pulumi
-        requested-token-type: urn:pulumi:token-type:access_token:organization
-    - id: esc-secrets
-      name: Fetch secrets from ESC
-      uses: pulumi/esc-action@ce885ce2ea6bf59194b7b0a3e94a4d3f7bacece0
-      with:
-        environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
-        export-environment-variables: "false"
-        pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
     - name: check if this commit needs release
-      if: ${{ env.RELEASE_BOT_ENDPOINT != '' }}
-      uses: pulumi/action-release-by-pr-label@main
+      uses: pulumi/engineering-system/actions/release-by-pr-label@eabb8cc67ba3e55d254ba77261a89fbd9fb155c393c0f2b0ef0ee3e12e646848 # v1.4.0
       with:
         command: "release-if-needed"
         repo: ${{ github.repository }}
         commit: ${{ github.sha }}
-        slack_channel: C02MGR8JVST
-      env:
-        RELEASE_BOT_ENDPOINT: ${{ steps.esc-secrets.outputs.RELEASE_BOT_ENDPOINT }}
-        RELEASE_BOT_KEY: ${{ steps.esc-secrets.outputs.RELEASE_BOT_KEY }}
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        slack-channel: C02MGR8JVST
 
   test:
     uses: ./.github/workflows/test.yml
