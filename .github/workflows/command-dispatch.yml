@@ -36,7 +36,7 @@ jobs:
         environment: github-secrets/${{ github.repository_owner }}-${{ github.event.repository.name }}
         export-environment-variables: "false"
         pulumi-access-token: ${{ steps.esc-auth.outputs.pulumi-access-token }}
-    - uses: peter-evans/slash-command-dispatch@9bdcd7914ec1b75590b790b844aa3b8eee7c683a # v5
+    - uses: peter-evans/slash-command-dispatch@bd8f7821bf5a9bd2298333307f9068097c44dcb0 # v5
       with:
         commands: |
           run-acceptance-tests
